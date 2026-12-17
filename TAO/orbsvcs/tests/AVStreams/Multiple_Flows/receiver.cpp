@@ -172,14 +172,18 @@ Receiver::init (int argc,
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
+  {
     return result;
+  }
 
   // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);
   if (result != 0)
+  {
     return result;
+  }
 
 
   // Register the receiver mmdevice object with the ORB
@@ -251,7 +255,9 @@ ACE_TMAIN (int argc,
                                      argv);
 
       if (result != 0)
+      {
         return result;
+      }
 
       while (endstream != 2)
         {

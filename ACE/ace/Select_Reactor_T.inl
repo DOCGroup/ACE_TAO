@@ -25,7 +25,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handler (ACE_Handle_Set c
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->resume_i (h) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -50,7 +52,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handler (ACE_Handle_Set 
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->suspend_i (h) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }

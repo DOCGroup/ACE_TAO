@@ -163,9 +163,13 @@ TAO_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *sh,
          {
            ACE_TCHAR const *error_message {};
            if (f->activate_server_connections ())
-             error_message = ACE_TEXT("could not activate new connection");
+             {
+               error_message = ACE_TEXT("could not activate new connection");
+             }
            else
-             error_message = ACE_TEXT("could not register new connection in the reactor");
+             {
+               error_message = ACE_TEXT("could not register new connection in the reactor");
+             }
 
            TAOLIB_ERROR ((LM_ERROR,
                        ACE_TEXT("TAO (%P|%t) - Concurrency_Strategy::activate_svc_handler, ")

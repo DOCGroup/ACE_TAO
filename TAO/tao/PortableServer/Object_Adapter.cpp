@@ -319,7 +319,9 @@ TAO_Object_Adapter::dispatch_servant (TAO::ObjectKey const &key,
   int result = servant_upcall.prepare_for_upcall (key, operation, forward_to);
 
   if (result != TAO_Adapter::DS_OK)
+  {
     return result;
+  }
 
   // Preprocess request.
   if (req.collocated ())
@@ -380,7 +382,9 @@ TAO_Object_Adapter::locate_poa (TAO::ObjectKey const &key,
   }
 
   if (result != 0)
+  {
     throw ::CORBA::OBJ_ADAPTER ();
+  }
 
   {
     ACE_FUNCTION_TIMEPROBE (TAO_OBJECT_ADAPTER_FIND_POA_START);
@@ -393,7 +397,9 @@ TAO_Object_Adapter::locate_poa (TAO::ObjectKey const &key,
   }
 
   if (result != 0)
+  {
     throw ::CORBA::OBJECT_NOT_EXIST (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+  }
 }
 
 int
@@ -410,9 +416,13 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
   TAO_Root_POA *parent = this->root_;
   if (parent == nullptr || parent->name () != *iterator)
-    throw ::CORBA::OBJ_ADAPTER ();
+    {
+      throw ::CORBA::OBJ_ADAPTER ();
+    }
   else
+  {
     ++iterator;
+  }
 
   for (;
        iterator != end;
@@ -461,7 +471,9 @@ TAO_Object_Adapter::find_transient_poa (poa_name const &system_name,
 
   if (poa == nullptr
       || (result == 0 && !poa->validate_lifespan (false, poa_creation_time)))
+  {
     result = -1;
+  }
 
   return result;
 }
@@ -472,9 +484,13 @@ TAO_Object_Adapter::bind_poa (poa_name const &folded_name,
                               poa_name_out system_name)
 {
   if (poa->persistent ())
-    return this->bind_persistent_poa (folded_name, poa, system_name);
+    {
+      return this->bind_persistent_poa (folded_name, poa, system_name);
+    }
   else
+  {
     return this->bind_transient_poa (poa, system_name);
+  }
 }
 
 int
@@ -483,9 +499,13 @@ TAO_Object_Adapter::unbind_poa (TAO_Root_POA *poa,
                                 poa_name const &system_name)
 {
   if (poa->persistent ())
-    return this->unbind_persistent_poa (folded_name, system_name);
+    {
+      return this->unbind_persistent_poa (folded_name, system_name);
+    }
   else
+  {
     return this->unbind_transient_poa (system_name);
+  }
 }
 
 int
@@ -641,7 +661,9 @@ TAO_Object_Adapter::close (int wait_for_completion)
   {
     ACE_GUARD (ACE_Lock, ace_mon, this->lock ());
     if (this->root_ == nullptr)
+    {
       return;
+    }
     root = this->root_;
     this->root_ = nullptr;
 
@@ -964,7 +986,9 @@ TAO_Object_Adapter::Active_Hint_Strategy::bind_persistent_poa (
         this->object_adapter_->persistent_poa_name_map_->bind (folded_name, poa);
 
       if (result != 0)
-        this->persistent_poa_system_map_.unbind (name);
+        {
+          this->persistent_poa_system_map_.unbind (name);
+        }
       else
         ACE_NEW_RETURN (system_name,
                         poa_name (std::move(name)),
@@ -982,8 +1006,10 @@ TAO_Object_Adapter::Active_Hint_Strategy::unbind_persistent_poa (
   int result = this->persistent_poa_system_map_.unbind (system_name);
 
   if (result == 0)
-    result =
-      this->object_adapter_->persistent_poa_name_map_->unbind (folded_name);
+    {
+      result =
+        this->object_adapter_->persistent_poa_name_map_->unbind (folded_name);
+    }
 
   return result;
 }
@@ -1042,7 +1068,9 @@ TAO_Object_Adapter::poa_name_iterator::poa_name_iterator (
       this->operator++ ();
     }
   else
+  {
     this->position_ = this->size_;
+  }
 }
 
 bool
@@ -1085,10 +1113,14 @@ TAO_Object_Adapter::poa_name_iterator::operator++ ()
       if (this->position_ < this->size_)
         {
           if (this->folded_buffer_[this->position_] == TAO_Root_POA::name_separator ())
+          {
             break;
+          }
         }
       else
+      {
         break;
+      }
     }
 
   return *this;
@@ -1129,7 +1161,9 @@ TAO_Object_Adapter::wait_for_non_servant_upcalls_to_complete ()
       // If so wait...
       int const result = this->non_servant_upcall_condition_.wait ();
       if (result == -1)
+      {
         throw ::CORBA::OBJ_ADAPTER ();
+      }
     }
 }
 

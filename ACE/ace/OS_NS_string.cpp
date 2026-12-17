@@ -26,7 +26,9 @@ ACE_OS::strdup_emulation (char const *s)
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   if (t == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   return ACE_OS::strcpy (t, s);
 }
@@ -42,7 +44,9 @@ ACE_OS::strdup_emulation (const wchar_t *s)
     static_cast<wchar_t *> (ACE_OS::malloc ((ACE_OS::strlen (s) + 1)
                                 * sizeof (wchar_t)));
   if (buffer == nullptr)
+  {
     return nullptr;
+  }
 
   return ACE_OS::strcpy (buffer, s);
 }
@@ -112,7 +116,9 @@ ACE_OS::strerror (int errnum)
 # else
 #  if defined (ACE_WIN32)
   if (errnum < 0 || errnum >= _sys_nerr)
-    errno = EINVAL;
+    {
+      errno = EINVAL;
+    }
 #  endif /* ACE_WIN32 */
   errmsg = ::strerror (errnum);
 
@@ -147,7 +153,9 @@ ACE_OS::strsignal (int signum)
 
 # if defined (ACE_NEEDS_STRSIGNAL_RANGE_CHECK)
   if (signum < 0 || signum >= ACE_NSIG)
-    ret_val = nullptr;
+    {
+      ret_val = nullptr;
+    }
   else
 # endif /* (ACE_NEEDS_STRSIGNAL_RANGE_CHECK */
   ret_val = ::strsignal (signum);
@@ -179,7 +187,9 @@ ACE_OS::strerror_r (int errnum, char *buf, size_t buflen)
 #ifdef ACE_HAS_STRERROR_R
 # ifdef ACE_HAS_STRERROR_R_XSI
   if (::strerror_r (errnum, buf, buflen) == 0)
-    return buf;
+    {
+      return buf;
+    }
   return const_cast <char*> ("Unknown Error");
 # else
   return ::strerror_r (errnum, buf, buflen);
@@ -194,7 +204,9 @@ ACE_OS::strnchr (char const *s, int c, size_t len)
 {
   for (size_t i = 0; i < len; ++i)
     if (s[i] == c)
-      return s + i;
+      {
+        return s + i;
+      }
 
   return nullptr;
 }
@@ -221,7 +233,9 @@ ACE_OS::strnstr (char const *s1, char const *s2, size_t len2)
 
   // Check if the substring is longer than the string being searched.
   if (len2 > len1)
+  {
     return nullptr;
+  }
 
   // Go upto <len>
   size_t const len = len1 - len2;
@@ -246,7 +260,9 @@ ACE_OS::strnstr (ACE_WCHAR_T const *s1, ACE_WCHAR_T const *s2, size_t len2)
 
   // Check if the substring is longer than the string being searched.
   if (len2 > len1)
+  {
     return nullptr;
+  }
 
   // Go upto <len>
   size_t const len = len1 - len2;
@@ -320,20 +336,32 @@ char *
 ACE_OS::strtok_r_emulation (char *s, char const *tokens, char **lasts)
 {
   if (s == nullptr)
-    s = *lasts;
+    {
+      s = *lasts;
+    }
   else
-    *lasts = s;
+    {
+      *lasts = s;
+    }
   if (*s == 0)                  // We have reached the end
-    return nullptr;
+    {
+      return nullptr;
+    }
   size_t const l_org = ACE_OS::strlen (s);
   s = ::strtok (s, tokens);
   if (s == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
   size_t const l_sub = ACE_OS::strlen (s);
   if (s + l_sub < *lasts + l_org)
-    *lasts = s + l_sub + 1;
+    {
+      *lasts = s + l_sub + 1;
+    }
   else
-    *lasts = s + l_sub;
+    {
+      *lasts = s + l_sub;
+    }
   return s ;
 }
 #endif /* ACE_LACKS_STRTOK_R */
@@ -354,7 +382,9 @@ ACE_OS::strtok_r_emulation (ACE_WCHAR_T *s,
   }
   ACE_WCHAR_T*send = sbegin + ACE_OS::strcspn(sbegin, tokens);
   if (*send != 0)
+    {
       *send++ = 0;
+    }
   *lasts = send;
   return sbegin;
 }

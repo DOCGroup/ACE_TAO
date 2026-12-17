@@ -40,7 +40,9 @@ TAO::SSLIOP::Server_Invocation_Interceptor::Server_Invocation_Interceptor (
           tao_current->tss_slot (tss_slot);
         }
       else
+      {
         throw CORBA::INTERNAL ();
+      }
     }
 
   obj = info->resolve_initial_references ("SecurityLevel2:SecurityManager");
@@ -55,9 +57,13 @@ char *
 TAO::SSLIOP::Server_Invocation_Interceptor::name ()
 {
   if (this->collocated_)
-    return CORBA::string_dup ("TAO::SSLIOP::Server_Invocation_Interceptor::Collocated");
+    {
+      return CORBA::string_dup ("TAO::SSLIOP::Server_Invocation_Interceptor::Collocated");
+    }
   else
+  {
     return CORBA::string_dup ("TAO::SSLIOP::Server_Invocation_Interceptor::Remote");
+  }
 }
 
 void
@@ -147,7 +153,9 @@ TAO::SSLIOP::Server_Invocation_Interceptor::receive_request (
         }
 
       if (! it_should_happen)
+      {
         throw CORBA::NO_PERMISSION ();
+      }
     }
 }
 

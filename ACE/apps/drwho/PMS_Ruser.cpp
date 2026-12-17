@@ -69,7 +69,9 @@ PMS_Ruser::decode (char *packet, int &packet_length)
                 packet_length));
 
   if (*packet)
+  {
     Options::set_opt (Options::PRINT_LOGIN_NAME);
+  }
 
   ACE_NEW_RETURN (this->ss,
                   HT_Server,
@@ -88,7 +90,9 @@ PMS_Ruser::insert_protocol_info (Protocol_Record &protocol_record)
                                          prp->drwho_list_);
 
   if (Options::get_opt (Options::PRINT_LOGIN_NAME))
-    np->set_real_name ("");
+    {
+      np->set_real_name ("");
+    }
   else
     {
       passwd *pwent = ACE_OS::getpwnam (np->get_login_name ());
@@ -98,7 +102,9 @@ PMS_Ruser::insert_protocol_info (Protocol_Record &protocol_record)
                                                     : ACE::strnew (pwent->pw_gecos)),
                                  ','));
       if (cp != nullptr)
+      {
         *cp = '\0';
+      }
     }
 
   if (current_node->get_idle_time () >= MAX_USER_TIMEOUT)

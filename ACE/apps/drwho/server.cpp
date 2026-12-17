@@ -94,11 +94,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   SMR_Server smr_server (Options::port_number);
 
   if (inetd_controlled)
-    do_drwho (smr_server);
+    {
+      do_drwho (smr_server);
+    }
   else
     {
       for (;;)
-        do_drwho (smr_server);
+        {
+          do_drwho (smr_server);
+        }
 
       /* NOTREACHED */
     }

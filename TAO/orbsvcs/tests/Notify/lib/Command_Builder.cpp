@@ -73,7 +73,9 @@ void
 TAO_Notify_Tests_Command_Builder::execute ()
 {
   if (this->start_command_)
+  {
     this->start_command_->execute ();
+  }
 }
 
 ACE_STATIC_SVC_DEFINE(TAO_Notify_Tests_Command_Builder,

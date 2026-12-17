@@ -50,7 +50,9 @@ ACE_Array_Base<T>::ACE_Array_Base (typename ACE_Array_Base<T>::size_type size,
     allocator_ (alloc)
 {
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   if (size != 0)
     {
@@ -72,7 +74,9 @@ ACE_Array_Base<T>::ACE_Array_Base (ACE_Array_Base<T> const &s)
     allocator_ (s.allocator_)
 {
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   ACE_ALLOCATOR (this->array_,
                  static_cast<T *> (this->allocator_->malloc (s.size () * sizeof (T))));
@@ -139,7 +143,9 @@ ACE_Array_Base<T>::set (T const &new_item,
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 // Get an item in the array at location slot.
@@ -156,7 +162,9 @@ ACE_Array_Base<T>::get (T &item,
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template<class T> int
@@ -195,7 +203,9 @@ ACE_Array_Base<T>::size (typename ACE_Array_Base<T>::size_type new_size)
   int const r = this->max_size (new_size);
 
   if (r == 0)
-    this->cur_size_ = new_size;
+    {
+      this->cur_size_ = new_size;
+    }
 
   return r;
 }

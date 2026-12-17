@@ -24,7 +24,9 @@ public:
     if (flags != -1
         && ACE_OS::fcntl (ACE_STDOUT,
                           F_SETFL, flags | O_NONBLOCK) != -1)
-      return;
+      {
+        return;
+      }
     else
       ACE_DEBUG ((LM_DEBUG,
                   "Unable to set stdout to non-block."));

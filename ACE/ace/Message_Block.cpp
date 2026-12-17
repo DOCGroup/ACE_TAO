@@ -60,7 +60,9 @@ ACE_Message_Block::data_block (ACE_Data_Block *db)
   if (ACE_BIT_DISABLED (this->flags_,
                         ACE_Message_Block::DONT_DELETE)
       && this->data_block_ != nullptr)
+  {
     this->data_block_->release ();
+  }
 
   this->data_block_ = db;
 
@@ -126,7 +128,9 @@ ACE_Message_Block::crunch ()
   if (this->rd_ptr_ != 0)
     {
       if (this->rd_ptr_ > this->wr_ptr_)
+      {
         return -1;
+      }
 
       size_t const len = this->length ();
       (void) ACE_OS::memmove (this->base (),
@@ -212,7 +216,9 @@ ACE_Data_Block::size (size_t length)
   ACE_TRACE ("ACE_Data_Block::size");
 
   if (length <= this->max_size_)
-    this->cur_size_ = length;
+    {
+      this->cur_size_ = length;
+    }
   else
     {
       // We need to resize!
@@ -245,7 +251,9 @@ ACE_Message_Block::size (size_t length)
 
   // Resize the underlying <ACE_Data_Block>.
   if (this->data_block ()->size (length) == -1)
+  {
     return -1;
+  }
 
   return 0;
 }
@@ -274,7 +282,9 @@ ACE_Message_Block::total_size () const
   for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
-    size += i->size ();
+    {
+      size += i->size ();
+    }
 
   return size;
 }
@@ -288,7 +298,9 @@ ACE_Message_Block::total_length () const
   for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
-    length += i->length ();
+    {
+      length += i->length ();
+    }
 
   return length;
 }
@@ -303,7 +315,9 @@ ACE_Message_Block::total_capacity () const
   for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
-    size += i->capacity ();
+    {
+      size += i->capacity ();
+    }
 
   return size;
 }
@@ -879,11 +893,15 @@ ACE_Message_Block::release ()
       // This is the case when we have a valid data block but no lock
       else
         // Call non-guarded release with no lock
-        destroy_dblock = this->release_i (nullptr);
+        {
+          destroy_dblock = this->release_i (nullptr);
+        }
     }
   else
     // This is the case when we don't even have a valid data block
-    destroy_dblock = this->release_i (nullptr);
+    {
+      destroy_dblock = this->release_i (nullptr);
+    }
 
   if (destroy_dblock != 0)
     {
@@ -934,14 +952,18 @@ ACE_Message_Block::release_i (ACE_Lock *lock)
       this->data_block ())
     {
       if (this->data_block ()->release_no_delete (lock) == nullptr)
+      {
         result = 1;
+      }
       this->data_block_ = nullptr;
     }
 
   // We will now commit suicide: this object *must* have come from the
   // allocator given.
   if (this->message_block_allocator_ == nullptr)
-    delete this;
+    {
+      delete this;
+    }
   else
     {
       ACE_Allocator *allocator = this->message_block_allocator_;
@@ -958,9 +980,13 @@ ACE_Message_Block::release (ACE_Message_Block *mb)
   ACE_TRACE ("ACE_Message_Block::release");
 
   if (mb != nullptr)
-    return mb->release ();
+    {
+      return mb->release ();
+    }
   else
+  {
     return nullptr;
+  }
 }
 
 ACE_Message_Block::~ACE_Message_Block ()
@@ -992,7 +1018,9 @@ ACE_Data_Block::duplicate ()
       ++this->reference_count_;
     }
   else
+  {
     ++this->reference_count_;
+  }
 
   return this;
 }
@@ -1106,9 +1134,13 @@ ACE_Message_Block::duplicate (ACE_Message_Block const *mb)
 {
   ACE_TRACE ("ACE_Message_Block::duplicate");
   if (mb == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
-    return mb->duplicate ();
+    {
+      return mb->duplicate ();
+    }
 }
 
 ACE_Data_Block *
@@ -1191,7 +1223,9 @@ ACE_Message_Block::clone (Message_Flags mask) const
       ACE_Data_Block *db = old_message_block->data_block ()->clone (mask);
 
       if (!db)
+      {
         return nullptr;
+      }
 
       if(old_message_block->message_block_allocator_ == nullptr)
         {
@@ -1250,7 +1284,9 @@ ACE_Message_Block::clone (Message_Flags mask) const
       new_message_block->wr_ptr (old_message_block->wr_ptr_);
       // save the root message block to return
       if (new_root_message_block == nullptr)
+      {
         new_root_message_block = new_message_block;
+      }
       if (new_previous_message_block != nullptr)
         // we're a continuation of the previous block, add ourself to its chain
         new_previous_message_block->cont_ = new_message_block;

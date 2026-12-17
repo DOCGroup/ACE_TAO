@@ -82,7 +82,9 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
   // Open the underlying PEER_ACCEPTOR.
   if (this->peer_acceptor_.open (local_addr, reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Set the peer acceptor's handle into non-blocking mode.  This is a
   // safe-guard against the race condition that can otherwise occur
@@ -95,9 +97,13 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
   int const result = reactor->register_handler (this,
                                                 ACE_Event_Handler::ACCEPT_MASK);
   if (result != -1)
-    this->reactor (reactor);
+    {
+      this->reactor (reactor);
+    }
   else
-    this->peer_acceptor_.close ();
+    {
+      this->peer_acceptor_.close ();
+    }
 
   return result;
 }
@@ -168,9 +174,13 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   typename PEER_ACCEPTOR::PEER_ADDR addr;
 
   if (this->acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (addr_str, sizeof addr_str) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   //
   // gcc10 complains that it is possible that buf could be truncated by up to
@@ -324,7 +334,9 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::accept_svc_handler
       return -1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Bridge method for activating a <svc_handler> with the appropriate
@@ -349,11 +361,15 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
                        ACE_NONBLOCK))
     {
       if (svc_handler->peer ().enable (ACE_NONBLOCK) == -1)
-        result = -1;
+        {
+          result = -1;
+        }
     }
   // Otherwise, make sure it's disabled by default.
   else if (svc_handler->peer ().disable (ACE_NONBLOCK) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
 
   if (result == 0 && svc_handler->open ((void *) this) == -1)
     result = -1;
@@ -466,9 +482,13 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::suspend ()
 
   // First suspend the SVC_HANDLER's we've created.
   if (this->scheduling_strategy_->suspend () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else   // Then suspend ourselves.
-    return ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::suspend ();
+    {
+      return ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::suspend ();
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
@@ -478,9 +498,13 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::resume ()
 
   // First resume ourselves.
   if (ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::resume () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else // Then resume the SVC_HANDLER's we've created.
-    return this->scheduling_strategy_->resume ();
+    {
+      return this->scheduling_strategy_->resume ();
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> void
@@ -603,7 +627,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
   this->accept_strategy_ = acc_s;
 
   if (this->accept_strategy_->open (local_addr, reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Set the peer acceptor's handle into non-blocking mode.  This is a
   // safe-guard against the race condition that can otherwise occur
@@ -612,7 +638,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
   // interval, the client can shutdown the connection, in which case,
   // the <accept> call can hang!
   if (this->accept_strategy_->acceptor ().enable (ACE_NONBLOCK) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Initialize the concurrency strategy.
 
@@ -728,22 +756,30 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
       ACE_HANDLE handle = this->get_handle ();
 
       if (this->delete_creation_strategy_)
-        delete this->creation_strategy_;
+        {
+          delete this->creation_strategy_;
+        }
       this->delete_creation_strategy_ = false;
       this->creation_strategy_ = nullptr;
 
       if (this->delete_accept_strategy_)
-        delete this->accept_strategy_;
+        {
+          delete this->accept_strategy_;
+        }
       this->delete_accept_strategy_ = false;
       this->accept_strategy_ = nullptr;
 
       if (this->delete_concurrency_strategy_)
-        delete this->concurrency_strategy_;
+        {
+          delete this->concurrency_strategy_;
+        }
       this->delete_concurrency_strategy_ = false;
       this->concurrency_strategy_ = nullptr;
 
       if (this->delete_scheduling_strategy_)
-        delete this->scheduling_strategy_;
+        {
+          delete this->scheduling_strategy_;
+        }
       this->delete_scheduling_strategy_ = false;
       this->scheduling_strategy_ = nullptr;
 
@@ -834,7 +870,9 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   typename PEER_ACCEPTOR::PEER_ADDR addr;
 
   if (this->acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (service_addr_str,
                                 sizeof service_addr_str) == -1)
     return -1;
@@ -975,9 +1013,11 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
   // ACE_Reactor then it's ok for this call to fail...
 
   if (this->reactor ())
-    this->reactor ()->remove_handler
-      (this,
-       ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
+    {
+      this->reactor ()->remove_handler
+        (this,
+         ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
+    }
 
   if (this->peer_acceptor_.close () == -1)
     ACELIB_ERROR ((LM_ERROR,
@@ -994,14 +1034,18 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_timeout
   errno = ETIME;
 
   if (this->svc_handler_->handle_timeout (tv, arg) == -1)
-    this->svc_handler_->handle_close (this->svc_handler_->get_handle (),
-                                      ACE_Event_Handler::TIMER_MASK);
+    {
+      this->svc_handler_->handle_close (this->svc_handler_->get_handle (),
+                                        ACE_Event_Handler::TIMER_MASK);
+    }
 
   // Since we aren't necessarily registered with the Reactor, don't
   // bother to check the return value here...
   if (this->reactor ())
-    this->reactor ()->remove_handler (this,
-                                      ACE_Event_Handler::ACCEPT_MASK);
+    {
+      this->reactor ()->remove_handler (this,
+                                        ACE_Event_Handler::ACCEPT_MASK);
+    }
   return 0;
 }
 
@@ -1035,11 +1079,15 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::register_handler
           && this->reactor ()->schedule_timer (this,
                                                synch_options.arg (),
                                                *tv) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
-        return this->reactor ()->register_handler
-          (this,
-           ACE_Event_Handler::ACCEPT_MASK);
+        {
+          return this->reactor ()->register_handler
+            (this,
+             ACE_Event_Handler::ACCEPT_MASK);
+        }
     }
 }
 
@@ -1074,7 +1122,9 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::shared_accept
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::shared_accept");
   if (svc_handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Accept connection into the Svc_Handler.
   else if (this->peer_acceptor_.accept (svc_handler->peer (), // stream
@@ -1094,7 +1144,9 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::shared_accept
   // strategy (note that this method becomes responsible for handling
   // errors and freeing up the memory if things go awry...)
   else
-    return this->activate_svc_handler (svc_handler);
+    {
+      return this->activate_svc_handler (svc_handler);
+    }
 }
 
 // Make a SVC_HANDLER, accept the connection into the SVC_HANDLER, and
@@ -1181,7 +1233,9 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE)
                            this->restart_, // restart
                            reset_new_handle // reset new handle
                            ) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
 
   return result;
 }
@@ -1212,9 +1266,13 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   typename PEER_ACCEPTOR::PEER_ADDR addr;
 
   if (this->peer_acceptor_.get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (addr_str, sizeof addr_str) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::snprintf (buf, BUFSIZ,
                     ACE_TEXT ("%s\t %s %s"),

@@ -360,7 +360,9 @@ Counting_Service::handle_input (ACE_HANDLE)
   // Read the PDU length first.
   ssize_t bytes = this->peer ().recv_n (&len, sizeof len, timeout);
   if (bytes != sizeof len || len >= sizeof buf)
-    return -1;
+    {
+      return -1;
+    }
 
   bytes = this->peer ().recv (buf, len);
 
@@ -396,7 +398,9 @@ Counting_Service::svc ()
               ACE_TEXT ("(%P|%t) handling thread\n")));
 
   while (this->handle_input () >= 0)
-    continue;
+    {
+      continue;
+    }
 
   return 0;
 }
@@ -439,7 +443,9 @@ Counting_Service::open (void *)
       // won't behave properly since it's meant to handle connection
       // establishment, *not* data transfer.
       while (this->handle_input () >= 0)
-        continue;
+        {
+          continue;
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) About to exit from the child\n")));

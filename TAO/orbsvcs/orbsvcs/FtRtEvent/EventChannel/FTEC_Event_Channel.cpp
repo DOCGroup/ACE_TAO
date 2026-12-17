@@ -42,7 +42,9 @@ void setup_object_group(TAO_FTEC_Event_Channel* es,
       member_list[0].ior = FTRT::ObjectGroupManager::_duplicate(ec);
 
       if (membership == TAO_FTEC_Event_Channel::PRIMARY)
-        es->create_group(member_list, 0);
+        {
+          es->create_group(member_list, 0);
+        }
 
       else { // BACKUP
         FtRtecEventChannelAdmin::EventChannel_var primary =
@@ -74,7 +76,9 @@ TAO_FTEC_Event_Channel::activate(TAO_FTEC_Event_Channel::MEMBERSHIP membership)
     GroupInfoPublisher::instance()->set_naming_context(naming_context);
 
     if (FTRTEC::Replication_Service::instance()->init(0, nullptr) == -1)
+    {
       return nullptr;
+    }
 
     GroupInfoPublisher::instance()->subscribe(FTRTEC::Replication_Service::instance());
 
@@ -162,7 +166,9 @@ void
 TAO_FTEC_Event_Channel::destroy ()
 {
   if (Fault_Detector::instance())
+  {
     Fault_Detector::instance()->stop();
+  }
 
   ec_impl_->destroy ();
   this->orb_->shutdown ();

@@ -32,7 +32,9 @@ HTTP_Response::~HTTP_Response ()
 {
 #if defined (ACE_JAWS_BASELINE)
   if (this->HTTP_HEADER != EMPTY_HEADER)
-    delete [] this->HTTP_HEADER;
+    {
+      delete [] this->HTTP_HEADER;
+    }
   // The [] is important.  Without it, there was a huge memory leak!
 #endif /* ACE_JAWS_BASELINE */
 }
@@ -117,7 +119,9 @@ HTTP_Response::error_response (int status_code, char const *log_message)
   char const *error_header = error_header1;
 
   if (status_code == HTTP_Status_Code::STATUS_UNAUTHORIZED)
+  {
     error_header = error_header2;
+  }
 
   length =
     ACE_OS::sprintf (buf2, error_message,
@@ -126,7 +130,9 @@ HTTP_Response::error_response (int status_code, char const *log_message)
 
   if (this->request_.version () == nullptr
       || std::strcmp ("HTTP/0.9", this->request_.version ()) == 0)
-    buf = buf2;
+    {
+      buf = buf2;
+    }
   else
     {
       length =
@@ -185,8 +191,10 @@ HTTP_Response::normal_response ()
       // deny it
       hv = this->request_.headers ()["Authorization"].value ();
       if (hv == nullptr || *hv == '\0')
-        this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
-                              "Unauthorized to use PUT method");
+        {
+          this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
+                                "Unauthorized to use PUT method");
+        }
       else if (ACE_OS::strncmp (hv, "Basic ", 6) != 0)
         // ``6'' is the length of the string "Basic "
         this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
@@ -226,11 +234,15 @@ HTTP_Response::cgi_response ()
   ACE_Process_Options cgi_options;
 
   if (this->request_.cgi_args ())
-    cgi_options.command_line ("%s %s",
-                              this->request_.path (),
-                              this->request_.cgi_args ());
+    {
+      cgi_options.command_line ("%s %s",
+                                this->request_.path (),
+                                this->request_.cgi_args ());
+    }
   else
+  {
     cgi_options.command_line ("%s", this->request_.path ());
+  }
 
   // Build environment variables
   cgi_options.setenv (ACE_TEXT ("SERVER_SOFTWARE"), ACE_TEXT ("%s"), ACE_TEXT ("JAWS/1.0"));
@@ -260,9 +272,11 @@ HTTP_Response::cgi_response ()
                       this->request_.uri ());
 
   if (this->request_.query_string ())
-    cgi_options.setenv (ACE_TEXT ("QUERY_STRING"),
-                        ACE_TEXT ("%s"),
-                        this->request_.query_string ());
+    {
+      cgi_options.setenv (ACE_TEXT ("QUERY_STRING"),
+                          ACE_TEXT ("%s"),
+                          this->request_.query_string ());
+    }
 
   if (this->request_.cgi_env ())
     for (size_t i = 0; this->request_.cgi_env ()[i]; i += 2)
@@ -281,18 +295,26 @@ HTTP_Response::cgi_response ()
 
       for (char c; (c = this->request_.header_strings (i)[j++]) != '\0'; )
         if (ACE_OS::ace_isalpha (c))
-          *q++ = ACE_OS::ace_toupper (c);
+          {
+            *q++ = ACE_OS::ace_toupper (c);
+          }
         else if (c == '-')
-          *q++ = '_';
+          {
+            *q++ = '_';
+          }
         else
-          *q++ = c;
+          {
+            *q++ = c;
+          }
 
       *q = '\0';
 
       char const *hv = this->request_.header_values (i);
 
       if (hv && *hv)
+      {
         cgi_options.setenv (buf, "%s", hv);
+      }
       q = p;
     }
 

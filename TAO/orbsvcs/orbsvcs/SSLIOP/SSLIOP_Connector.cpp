@@ -44,7 +44,9 @@ TAO::SSLIOP::Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   if (this->TAO::IIOP_SSL_Connector::open (orb_core) == -1)
+  {
     return -1;
+  }
 
   // Our connect creation strategy
   CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
@@ -93,13 +95,17 @@ TAO::SSLIOP::Connector::connect (TAO::Profile_Transport_Resolver *resolver,
   TAO_Endpoint *endpoint = desc->endpoint ();
 
   if (endpoint->tag () != IOP::TAG_INTERNET_IOP)
+  {
     return nullptr;
+  }
 
   TAO_SSLIOP_Endpoint *ssl_endpoint =
     dynamic_cast<TAO_SSLIOP_Endpoint *> (endpoint);
 
   if (ssl_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   // @@ TODO:  The EstablishTrust policy should be evaluated once per
   //           connection, not once per invocation.  This should
@@ -266,7 +272,9 @@ TAO::SSLIOP::Connector::corbaloc_scan (char const *endpoint, size_t &len)
    else
    {
        if (this->TAO_IIOP_Connector::check_prefix (endpoint) != 0)
+       {
          return nullptr;
+       }
    }
 
    // Determine the (first in a list of possibly > 1) endpoint address
@@ -397,11 +405,13 @@ TAO::SSLIOP::Connector::ssliop_connect (
   // SSL connection from occuring.
   if (ACE_BIT_ENABLED (ssl_component.target_requires,
                        ::Security::NoProtection))
-    throw CORBA::NO_PERMISSION (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        EPERM),
-      CORBA::COMPLETED_NO);
+    {
+      throw CORBA::NO_PERMISSION (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          EPERM),
+        CORBA::COMPLETED_NO);
+    }
 
   // If the invocation wants integrity without confidentiality but the
   // server does not support "no protection," then it won't be
@@ -413,7 +423,9 @@ TAO::SSLIOP::Connector::ssliop_connect (
   if (ACE_BIT_DISABLED (ssl_component.target_supports,
                         ::Security::NoProtection)
       && qop == ::Security::SecQOPIntegrity)
+  {
     throw CORBA::INV_POLICY ();
+  }
 
   ACE_INET_Addr const &remote_address = ssl_endpoint->object_addr ();
 
@@ -559,16 +571,22 @@ TAO::SSLIOP::Connector::ssliop_connect (
           // In SSLIOP's case, trust_in_client also implies
           // trust_in_target.
           if (trust.trust_in_client)
-            verify_mode = SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+            {
+              verify_mode = SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+            }
 
           // Require verification of the target's certificate.
           else if (trust.trust_in_target)
-            verify_mode = SSL_VERIFY_PEER;
+            {
+              verify_mode = SSL_VERIFY_PEER;
+            }
 
           // Trust in neither the client nor the target is explicitly
           // specified.  Use the default setting.
           else
+          {
             verify_mode = ACE_SSL_Context::instance ()->default_verify_mode ();
+          }
 
           ::SSL_set_verify (svc_handler->peer ().ssl (), verify_mode, nullptr);
 
@@ -799,7 +817,9 @@ TAO::SSLIOP::Connector::retrieve_credentials (TAO_Stub *stub,
             {
               TAO::SSLIOP::X509_var x509 = ssliop_credentials->x509 ();
               if (::SSL_use_certificate (ssl, x509.in ()) != 1)
+              {
                 return TAO::SSLIOP::OwnCredentials::_nil ();
+              }
 
               TAO::SSLIOP::EVP_PKEY_var evp = ssliop_credentials->evp ();
               if (evp.in () != nullptr

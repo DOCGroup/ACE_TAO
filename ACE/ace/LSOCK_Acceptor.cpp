@@ -91,7 +91,9 @@ ACE_LSOCK_Acceptor::accept (ACE_LSOCK_Stream &new_stream,
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       sockaddr *addr {};
@@ -104,9 +106,11 @@ ACE_LSOCK_Acceptor::accept (ACE_LSOCK_Stream &new_stream,
         }
 
       do
-        new_stream.set_handle (ACE_OS::accept (this->get_handle (),
-                                               addr,
-                                               &len));
+        {
+          new_stream.set_handle (ACE_OS::accept (this->get_handle (),
+                                                 addr,
+                                                 &len));
+        }
       while (new_stream.get_handle () == ACE_INVALID_HANDLE
              && restart != 0
              && errno == EINTR
@@ -116,7 +120,9 @@ ACE_LSOCK_Acceptor::accept (ACE_LSOCK_Stream &new_stream,
       // domain sockets.
       if (new_stream.get_handle () != ACE_INVALID_HANDLE
           && remote_addr != nullptr)
+      {
         remote_addr->set_size (len);
+      }
     }
 
   return this->shared_accept_finish (new_stream,

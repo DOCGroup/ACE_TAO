@@ -39,7 +39,9 @@ protected:
                 nullptr,        // no write_fds
                 nullptr,        // no except_fds
                 nullptr) == -1) // no timeout
-      return -1;
+      {
+        return -1;
+      }
     active_handles_.sync (width);
     return 0;
   }

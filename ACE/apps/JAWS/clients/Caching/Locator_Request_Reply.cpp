@@ -20,7 +20,9 @@ ACE_URL_Locator_Request::url_query (const int how,
   ACE_TRACE ("ACE_URL_Locator_Request::url_query");
 
   if (how >= ACE_URL_Locator::INVALID_SELECTION)
-    return -1;
+    {
+      return -1;
+    }
   ACE_NEW_RETURN (this->seq1_, ACE_URL_Property_Seq (pseq), -1);
   this->how_ = how;
   this->how_many_ = how_many;
@@ -138,7 +140,9 @@ ACE_URL_Locator_Request::decode (void *buffer)
   ACE_TRACE ("ACE_URL_Locator_Request::decode");
 
   if (buffer == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   // Check if we have a valid buffer available.
 
   char *cbuffer = static_cast<char *> (buffer);
@@ -260,7 +264,9 @@ ACE_URL_Locator_Request::dump () const
 
   ACE_DEBUG ((LM_DEBUG, "Offer: %x\n", this->offer_));
   if (this->offer_ != nullptr)
-    this->offer_->dump ();
+    {
+      this->offer_->dump ();
+    }
 
   if (this->id_.length () > 0)
     ACE_DEBUG ((LM_DEBUG, "Offer ID: %s\n",
@@ -355,7 +361,9 @@ ACE_URL_Locator_Reply::decode (void *buffer)
   ACE_TRACE ("ACE_URL_Locator_Reply::decode");
 
   if (buffer == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   // Check if we have a buffer available.
 
   char *cbuffer = static_cast<char *> (buffer);
@@ -442,7 +450,9 @@ ACE_URL_Locator_Reply::dump () const
 
   ACE_DEBUG ((LM_DEBUG, "Offer: %x\n", this->offer_));
   if (this->offer_ != nullptr)
-    this->offer_->dump ();
+    {
+      this->offer_->dump ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "Offer sequence: %x\n", this->offers_));
   if (this->offers_ != nullptr)

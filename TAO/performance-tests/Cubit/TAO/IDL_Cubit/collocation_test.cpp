@@ -43,7 +43,9 @@ svr_worker (void *arg)
                                       args.argv ());
 
       if (result == -1)
+      {
         return (void *) 1;
+      }
 
       thread_barrier->server_init_.wait ();
       cubit_server.run ();
@@ -111,9 +113,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // Make sure the server shuts itself down afterward.
 
   if (cubit_client.init (args.argc (), args.argv ()) == -1)
-    return 1;
+    {
+      return 1;
+    }
   else
+  {
     retv = cubit_client.run ();
+  }
 
   thread_barrier.client_fini_.wait ();
   tm.wait ();

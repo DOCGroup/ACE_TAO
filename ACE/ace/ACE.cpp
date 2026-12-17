@@ -78,7 +78,9 @@ ACE::out_of_handles (int error)
       error == ENFILE)
     return 1;
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 u_int
@@ -184,11 +186,17 @@ ACE::select (int width,
 #if !defined (ACE_WIN32)
       // This isn't needed for Windows... it's a no-op anyway.
       if (readfds)
-        readfds->sync (width);
+        {
+          readfds->sync (width);
+        }
       if (writefds)
-        writefds->sync (width);
+        {
+          writefds->sync (width);
+        }
       if (exceptfds)
-        exceptfds->sync (width);
+        {
+          exceptfds->sync (width);
+        }
 #endif /* ACE_WIN32 */
     }
   return result;
@@ -207,7 +215,9 @@ ACE::select (int width,
 
 #if !defined (ACE_WIN32)
   if (result > 0)
-    readfds.sync (width);
+    {
+      readfds.sync (width);
+    }
 #endif /* ACE_WIN32 */
   return result;
 }
@@ -224,7 +234,9 @@ ACE::terminate_process (pid_t pid)
 
   if (process_handle == ACE_INVALID_HANDLE
       || process_handle == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Kill the process associated with process_handle.
@@ -244,17 +256,25 @@ ACE::process_active (pid_t pid)
 {
 #if !defined(ACE_WIN32)
   if (ACE_OS::kill (pid, 0) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (errno == ESRCH)
-    return 0;
+    {
+      return 0;
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 #else
   // Create a handle for the given process id.
   ACE_HANDLE process_handle =
     ::OpenProcess (PROCESS_QUERY_INFORMATION, FALSE, pid);
   if (process_handle == ACE_INVALID_HANDLE || process_handle == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       DWORD status;
@@ -262,7 +282,9 @@ ACE::process_active (pid_t pid)
       if (::GetExitCodeProcess (process_handle,
                                 &status) == 0
           || status != STILL_ACTIVE)
-        result = 0;
+        {
+          result = 0;
+        }
 
       ::CloseHandle (process_handle);
       return result;
@@ -394,9 +416,13 @@ ACE::basename (ACE_TCHAR const *pathname, ACE_TCHAR delim)
   ACE_TCHAR const *temp = ACE_OS::strrchr (pathname, delim);
 
   if (temp == nullptr)
-    return pathname;
+    {
+      return pathname;
+    }
   else
-    return temp + 1;
+    {
+      return temp + 1;
+    }
 }
 
 ACE_TCHAR const *
@@ -420,7 +446,9 @@ ACE::dirname (ACE_TCHAR const *pathname, ACE_TCHAR delim)
       // not happen in normal circomstances
       size_t len = temp - pathname + 1;
       if (len > (sizeof return_dirname / sizeof (ACE_TCHAR)))
-        len = sizeof return_dirname / sizeof (ACE_TCHAR);
+        {
+          len = sizeof return_dirname / sizeof (ACE_TCHAR);
+        }
 
       ACE_OS::strsncpy (return_dirname,
                         pathname,
@@ -442,7 +470,9 @@ ACE::recv (ACE_HANDLE handle,
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred =
@@ -468,7 +498,9 @@ ACE::t_rcv (ACE_HANDLE handle,
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred =
@@ -488,12 +520,16 @@ ACE::recv (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE::recv_i (handle, buf, n);
+    {
+      return ACE::recv_i (handle, buf, n);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred = ACE::recv_i (handle, buf, n);
@@ -510,12 +546,16 @@ ACE::recvmsg (ACE_HANDLE handle,
               ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::recvmsg (handle, msg, flags);
+    {
+      return ACE_OS::recvmsg (handle, msg, flags);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred = ACE_OS::recvmsg (handle, msg, flags);
@@ -535,12 +575,16 @@ ACE::recvfrom (ACE_HANDLE handle,
                ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
+    {
+      return ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred =
@@ -573,7 +617,9 @@ ACE::recv_n_i (ACE_HANDLE handle,
                         flags);
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -662,9 +708,13 @@ ACE::recv_n_i (ACE_HANDLE handle,
   ACE::restore_non_blocking_mode (handle, val);
 
   if (error)
-    return result;
+    {
+      return result;
+    }
   else
-    return static_cast<ssize_t> (bytes_transferred);
+    {
+      return static_cast<ssize_t> (bytes_transferred);
+    }
 }
 
 #if defined (ACE_HAS_TLI)
@@ -691,7 +741,9 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
                          flags);
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -780,9 +832,13 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
   ACE::restore_non_blocking_mode (handle, val);
 
   if (error)
-    return result;
+    {
+      return result;
+    }
   else
-    return bytes_transferred;
+    {
+      return bytes_transferred;
+    }
 }
 
 #endif /* ACE_HAS_TLI */
@@ -895,9 +951,13 @@ ACE::recv_n_i (ACE_HANDLE handle,
   ACE::restore_non_blocking_mode (handle, val);
 
   if (error)
-    return result;
+    {
+      return result;
+    }
   else
-    return static_cast<ssize_t> (bytes_transferred);
+    {
+      return static_cast<ssize_t> (bytes_transferred);
+    }
 }
 
 // This is basically an interface to ACE_OS::readv, that doesn't use
@@ -954,12 +1014,16 @@ ACE::recvv (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::recvv (handle, iov, iovcnt);
+    {
+      return ACE_OS::recvv (handle, iov, iovcnt);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred = ACE_OS::recvv (handle, iov, iovcnt);
@@ -985,7 +1049,9 @@ ACE::recvv_n_i (ACE_HANDLE handle,
       ssize_t n = ACE_OS::recvv (handle, iov + s, iovcnt - s);
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -1160,7 +1226,9 @@ ACE::recv_n (ACE_HANDLE handle,
 
                   // Errors.
                   if (result == -1 || result == 0)
-                    return result;
+                    {
+                      return result;
+                    }
 
                   // Reset iovec counter.
                   iovcnt = 0;
@@ -1214,7 +1282,9 @@ ACE::send (ACE_HANDLE handle,
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t const bytes_transferred =
@@ -1240,7 +1310,9 @@ ACE::t_snd (ACE_HANDLE handle,
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t const bytes_transferred =
@@ -1260,12 +1332,16 @@ ACE::send (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE::send_i (handle, buf, n);
+    {
+      return ACE::send_i (handle, buf, n);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t const bytes_transferred = ACE::send_i (handle, buf, n);
@@ -1282,12 +1358,16 @@ ACE::sendmsg (ACE_HANDLE handle,
               ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::sendmsg (handle, msg, flags);
+    {
+      return ACE_OS::sendmsg (handle, msg, flags);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t const bytes_transferred =
@@ -1308,12 +1388,16 @@ ACE::sendto (ACE_HANDLE handle,
              ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::sendto (handle, buf, len, flags, addr, addrlen);
+    {
+      return ACE_OS::sendto (handle, buf, len, flags, addr, addrlen);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t const bytes_transferred =
@@ -1346,7 +1430,9 @@ ACE::send_n_i (ACE_HANDLE handle,
                         flags);
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -1471,7 +1557,9 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
                          flags);
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -1560,9 +1648,13 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
   ACE::restore_non_blocking_mode (handle, val);
 
   if (error)
-    return result;
+    {
+      return result;
+    }
   else
-    return bytes_transferred;
+    {
+      return bytes_transferred;
+    }
 }
 
 #endif /* ACE_HAS_TLI */
@@ -1738,12 +1830,16 @@ ACE::sendv (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::sendv (handle, iov, iovcnt);
+    {
+      return ACE_OS::sendv (handle, iov, iovcnt);
+    }
   else
     {
       int val = 0;
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           ssize_t bytes_transferred = ACE_OS::sendv (handle, iov, iovcnt);
@@ -1774,7 +1870,9 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
       // Check EOF.
       if (n == 0)
-        return 0;
+        {
+          return 0;
+        }
 
       // Check for other errors.
       if (n == -1)
@@ -1953,7 +2051,9 @@ ACE::write_n (ACE_HANDLE handle,
 
                   // Errors.
                   if (result == -1 || result == 0)
-                    return result;
+                    {
+                      return result;
+                    }
 
                   // Reset iovec counter.
                   iovcnt = 0;
@@ -1984,7 +2084,9 @@ ACE::write_n (ACE_HANDLE handle,
 
       // Errors.
       if (result == -1 || result == 0)
-        return result;
+        {
+          return result;
+        }
     }
 
   // Return total bytes transferred.
@@ -2050,7 +2152,9 @@ ACE::send_n (ACE_HANDLE handle,
 
                   // Errors.
                   if (result == -1 || result == 0)
-                    return result;
+                    {
+                      return result;
+                    }
 
                   // Reset iovec counter.
                   iovcnt = 0;
@@ -2110,7 +2214,9 @@ ACE::readv_n (ACE_HANDLE handle,
                                  iovcnt - s);
 
       if (n == -1 || n == 0)
-        return n;
+        {
+          return n;
+        }
 
       for (bytes_transferred += n;
            s < iovcnt
@@ -2232,7 +2338,9 @@ ACE::enter_recv_timedwait (ACE_HANDLE handle,
   int const result = ACE::handle_read_ready (handle, timeout);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE::record_and_set_non_blocking_mode (handle, val);
 
@@ -2247,7 +2355,9 @@ ACE::enter_send_timedwait (ACE_HANDLE handle,
   int const result = ACE::handle_write_ready (handle, timeout);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE::record_and_set_non_blocking_mode (handle, val);
 
@@ -2303,7 +2413,9 @@ ACE::format_hexdump (char const *buffer,
   ACE_TCHAR const *const obuf_start = obuf;
 
   if (size > max_input_bytes)
-    size = max_input_bytes;
+    {
+      size = max_input_bytes;
+    }
 
   size_t i;
 
@@ -2333,7 +2445,9 @@ ACE::format_hexdump (char const *buffer,
                        textver);
 
       while (*obuf != '\0')
-        ++obuf;
+        {
+          ++obuf;
+        }
     }
 
   if (size % bytes_per_line)
@@ -2519,7 +2633,9 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   if (n <= 0)
     {
       if (n == 0 && timeout != nullptr)
-        errno = ETIME;
+        {
+          errno = ETIME;
+        }
       return ACE_INVALID_HANDLE;
     }
 
@@ -2599,7 +2715,9 @@ ACE::handle_timed_complete (ACE_HANDLE h,
               h = ACE_INVALID_HANDLE;
             }
           else if (errno != EWOULDBLOCK && errno != EAGAIN)
-            h = ACE_INVALID_HANDLE;
+            {
+              h = ACE_INVALID_HANDLE;
+            }
         }
 #endif
     }
@@ -2620,7 +2738,9 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
   ACE_TRACE ("ACE::handle_timed_accept");
   // Make sure we don't bomb out on erroneous values.
   if (listener == ACE_INVALID_HANDLE)
-    return -1;
+    {
+      return -1;
+    }
 
 #if defined (ACE_HAS_POLL)
 
@@ -2655,15 +2775,23 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
         {
         case -1:
           if (errno == EINTR && restart)
-            continue;
+            {
+              continue;
+            }
           else
-            return -1;
+            {
+              return -1;
+            }
           /* NOTREACHED */
         case 0:
           if (timeout != nullptr && *timeout == ACE_Time_Value::zero)
-            errno = EWOULDBLOCK;
+            {
+              errno = EWOULDBLOCK;
+            }
           else
-            errno = ETIMEDOUT;
+            {
+              errno = ETIMEDOUT;
+            }
           return -1;
           /* NOTREACHED */
         case 1:
@@ -2689,7 +2817,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   pid_t pid = ACE_OS::fork ();
 
   if (pid == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (pid != 0)
     ACE_OS::exit (0); // Parent exits.
 
@@ -2744,7 +2874,9 @@ ACE::fork (ACE_TCHAR const *program_name,
            int avoid_zombies)
 {
   if (avoid_zombies == 0)
-    return ACE_OS::fork (program_name);
+    {
+      return ACE_OS::fork (program_name);
+    }
   else
     {
       // This algorithm is adapted from an example in the Stevens book
@@ -2775,20 +2907,28 @@ ACE::fork (ACE_TCHAR const *program_name,
       // Parent process waits for child to terminate.
       ACE_exitcode status;
       if (pid < 0 || ACE_OS::waitpid (pid, &status, 0) < 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // child terminated by calling exit()?
       if (WIFEXITED ((status)))
         {
           // child terminated normally?
           if (WEXITSTATUS ((status)) == 0)
-            return 1;
+            {
+              return 1;
+            }
           else
-            errno = WEXITSTATUS ((status));
+            {
+              errno = WEXITSTATUS ((status));
+            }
         }
       else
         // child didn't call exit(); perhaps it received a signal?
-        errno = EINTR;
+        {
+          errno = EINTR;
+        }
 
       return -1;
     }
@@ -2803,10 +2943,14 @@ ACE::max_handles ()
   int const r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
 # if !defined (RLIM_INFINITY)
   if (r == 0)
-    return rl.rlim_cur;
+    {
+      return rl.rlim_cur;
+    }
 # else
   if (r == 0 && rl.rlim_cur != RLIM_INFINITY)
-    return rl.rlim_cur;
+    {
+      return rl.rlim_cur;
+    }
   // If == RLIM_INFINITY, fall through to the ACE_LACKS_RLIMIT sections
 # endif /* RLIM_INFINITY */
 #endif /* RLIMIT_NOFILE && !ACE_LACKS_RLIMIT */
@@ -2834,7 +2978,9 @@ ACE::set_handle_limit (int new_limit,
   int max_limit = cur_limit;
 
   if (cur_limit == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #if !defined (ACE_LACKS_RLIMIT) && defined (RLIMIT_NOFILE)
   struct rlimit rl;
@@ -2842,11 +2988,15 @@ ACE::set_handle_limit (int new_limit,
   ACE_OS::memset ((void *) &rl, 0, sizeof rl);
   int r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
   if (r == 0)
-    max_limit = rl.rlim_max;
+    {
+      max_limit = rl.rlim_max;
+    }
 #endif /* ACE_LACKS_RLIMIT */
 
   if (new_limit == -1)
-    new_limit = max_limit;
+    {
+      new_limit = max_limit;
+    }
 
   if (new_limit < 0)
     {
@@ -2950,7 +3100,9 @@ ACE::is_prime (u_long const n,
          factor <= max_factor;
          ++factor)
       if (n / factor * factor == n)
-        return factor;
+        {
+          return factor;
+        }
 
   return 0;
 }
@@ -3282,7 +3434,9 @@ char const *
 ACE::strend (char const *s)
 {
   while (*s++ != '\0')
-    continue;
+    {
+      continue;
+    }
 
   return s;
 }
@@ -3292,7 +3446,9 @@ const wchar_t *
 ACE::strend (const wchar_t *s)
 {
   while (*s++ != ACE_TEXT_WIDE ('\0'))
-    continue;
+    {
+      continue;
+    }
 
   return s;
 }
@@ -3302,7 +3458,9 @@ char *
 ACE::strnew (char const *s)
 {
   if (s == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
   char *t {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
@@ -3322,7 +3480,9 @@ wchar_t *
 ACE::strnew (const wchar_t *s)
 {
   if (s == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   size_t const n = ACE_OS::strlen (s) + 1;
   wchar_t *t {};
@@ -3346,7 +3506,9 @@ namespace
   inline bool equal_char (char a, char b, bool case_sensitive)
   {
     if (case_sensitive)
-      return a == b;
+      {
+        return a == b;
+      }
     return ACE_OS::ace_tolower (a) == ACE_OS::ace_tolower (b);
   }
 
@@ -3400,9 +3562,13 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
                 bool character_classes)
 {
   if (str == pat)
-    return true;
+    {
+      return true;
+    }
   if (pat == nullptr || str == nullptr)
-    return false;
+    {
+      return false;
+    }
 
   bool star = false, escape = false;
   char const *s = str;
@@ -3421,7 +3587,9 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
           while (*++pat == '*') {}
 
           if (*pat == '\0')
-            return true;
+            {
+              return true;
+            }
           p = pat;
         }
       else if (!escape && *p == '?')
@@ -3438,7 +3606,9 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
            else
             {
               if (!star)
-                return false;
+                {
+                  return false;
+                }
               p = pat;
             }
           ++s;
@@ -3446,7 +3616,9 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
       else if (!equal_char (*s, *p, case_sensitive))
         {
           if (!star)
-            return false;
+            {
+              return false;
+            }
           ++s;
           p = pat;
           escape = false;

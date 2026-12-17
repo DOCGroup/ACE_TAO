@@ -214,9 +214,13 @@ Client_Test::handle_input (ACE_HANDLE)
     }
 
   if (result == -1)
-    ACE_Reactor::instance ()->end_reactor_event_loop ();
+    {
+      ACE_Reactor::instance ()->end_reactor_event_loop ();
+    }
   else
+  {
     this->display_menu ();
+  }
   return result;
 }
 

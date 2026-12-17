@@ -249,7 +249,9 @@ Peer_Router<PH, PK>::init (int argc, ACE_TCHAR *argv[])
 
   if (this->acceptor_->init (argc, argv) == -1
       || this->peer_map_.open () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_UPIPE_Addr addr;

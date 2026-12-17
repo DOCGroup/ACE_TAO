@@ -57,7 +57,9 @@ TAO_Active_Object_Map::set_system_id_size (
           size_t hint_size = 0;
 
           if (creation_parameters.use_active_hint_in_ids_)
+          {
             hint_size = ACE_Active_Map_Manager_Key::size ();
+          }
 
           TAO_Active_Object_Map::system_id_size_ += hint_size;
         }

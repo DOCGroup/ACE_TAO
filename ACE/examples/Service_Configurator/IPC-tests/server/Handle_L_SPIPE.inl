@@ -17,9 +17,13 @@ ACE_INLINE int
 Handle_L_SPIPE::open (ACE_SPIPE_Addr const &rendezvous_spipe)
 {
   if (this->ACE_SPIPE_Acceptor::open (rendezvous_spipe) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -29,7 +33,9 @@ Handle_L_SPIPE::info (ACE_TCHAR **strp, size_t length) const
   ACE_SPIPE_Addr sa;
 
   if (ACE_SPIPE_Acceptor::get_local_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::strcpy (buf, sa.get_path_name ());
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local STREAM pipe\n"));
@@ -94,7 +100,9 @@ Handle_L_SPIPE::handle_input (int)
 
   /* Accept communication requests */
   if (this->ACE_SPIPE_Acceptor::accept (new_spipe) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_SPIPE_Addr sa;
@@ -110,10 +118,14 @@ Handle_L_SPIPE::handle_input (int)
     if (msg.len != 0)
       ACE_OS::write (ACE_STDOUT, (const char *) msg.buf, (int) msg.len);
     else
-      break;
+      {
+        break;
+      }
 
   if (new_spipe.close () == -1)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 

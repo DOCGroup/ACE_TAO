@@ -41,18 +41,22 @@ ACE::recv_n (ACE_HANDLE handle,
              size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::recv_n_i (handle,
-                          buf,
-                          len,
-                          flags,
-                          bytes_transferred);
+    {
+      return ACE::recv_n_i (handle,
+                            buf,
+                            len,
+                            flags,
+                            bytes_transferred);
+    }
   else
-    return ACE::recv_n_i (handle,
-                          buf,
-                          len,
-                          flags,
-                          timeout,
-                          bytes_transferred);
+    {
+      return ACE::recv_n_i (handle,
+                            buf,
+                            len,
+                            flags,
+                            timeout,
+                            bytes_transferred);
+    }
 }
 
 #if defined (ACE_HAS_TLI)
@@ -66,18 +70,22 @@ ACE::t_rcv_n (ACE_HANDLE handle,
               size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::t_rcv_n_i (handle,
-                           buf,
-                           len,
-                           flags,
-                           bytes_transferred);
+    {
+      return ACE::t_rcv_n_i (handle,
+                             buf,
+                             len,
+                             flags,
+                             bytes_transferred);
+    }
   else
-    return ACE::t_rcv_n_i (handle,
-                           buf,
-                           len,
-                           flags,
-                           timeout,
-                           bytes_transferred);
+    {
+      return ACE::t_rcv_n_i (handle,
+                             buf,
+                             len,
+                             flags,
+                             timeout,
+                             bytes_transferred);
+    }
 }
 
 #endif /* ACE_HAS_TLI */
@@ -90,16 +98,20 @@ ACE::recv_n (ACE_HANDLE handle,
              size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::recv_n_i (handle,
-                          buf,
-                          len,
-                          bytes_transferred);
+    {
+      return ACE::recv_n_i (handle,
+                            buf,
+                            len,
+                            bytes_transferred);
+    }
   else
-    return ACE::recv_n_i (handle,
-                          buf,
-                          len,
-                          timeout,
-                          bytes_transferred);
+    {
+      return ACE::recv_n_i (handle,
+                            buf,
+                            len,
+                            timeout,
+                            bytes_transferred);
+    }
 }
 
 ACE_INLINE ssize_t
@@ -110,16 +122,20 @@ ACE::recvv_n (ACE_HANDLE handle,
               size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::recvv_n_i (handle,
-                           iov,
-                           iovcnt,
-                           bytes_transferred);
+    {
+      return ACE::recvv_n_i (handle,
+                             iov,
+                             iovcnt,
+                             bytes_transferred);
+    }
   else
-    return ACE::recvv_n_i (handle,
-                           iov,
-                           iovcnt,
-                           timeout,
-                           bytes_transferred);
+    {
+      return ACE::recvv_n_i (handle,
+                             iov,
+                             iovcnt,
+                             timeout,
+                             bytes_transferred);
+    }
 }
 
 ACE_INLINE ssize_t
@@ -131,18 +147,22 @@ ACE::send_n (ACE_HANDLE handle,
              size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::send_n_i (handle,
-                          buf,
-                          len,
-                          flags,
-                          bytes_transferred);
+    {
+      return ACE::send_n_i (handle,
+                            buf,
+                            len,
+                            flags,
+                            bytes_transferred);
+    }
   else
-    return ACE::send_n_i (handle,
-                          buf,
-                          len,
-                          flags,
-                          timeout,
-                          bytes_transferred);
+    {
+      return ACE::send_n_i (handle,
+                            buf,
+                            len,
+                            flags,
+                            timeout,
+                            bytes_transferred);
+    }
 }
 
 #if defined (ACE_HAS_TLI)
@@ -156,18 +176,22 @@ ACE::t_snd_n (ACE_HANDLE handle,
               size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::t_snd_n_i (handle,
-                           buf,
-                           len,
-                           flags,
-                           bytes_transferred);
+    {
+      return ACE::t_snd_n_i (handle,
+                             buf,
+                             len,
+                             flags,
+                             bytes_transferred);
+    }
   else
-    return ACE::t_snd_n_i (handle,
-                           buf,
-                           len,
-                           flags,
-                           timeout,
-                           bytes_transferred);
+    {
+      return ACE::t_snd_n_i (handle,
+                             buf,
+                             len,
+                             flags,
+                             timeout,
+                             bytes_transferred);
+    }
 }
 
 #endif /* ACE_HAS_TLI */
@@ -180,16 +204,20 @@ ACE::send_n (ACE_HANDLE handle,
              size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::send_n_i (handle,
-                          buf,
-                          len,
-                          bytes_transferred);
+    {
+      return ACE::send_n_i (handle,
+                            buf,
+                            len,
+                            bytes_transferred);
+    }
   else
-    return ACE::send_n_i (handle,
-                          buf,
-                          len,
-                          timeout,
-                          bytes_transferred);
+    {
+      return ACE::send_n_i (handle,
+                            buf,
+                            len,
+                            timeout,
+                            bytes_transferred);
+    }
 }
 
 ACE_INLINE ssize_t
@@ -200,16 +228,20 @@ ACE::sendv_n (ACE_HANDLE handle,
               size_t *bytes_transferred)
 {
   if (timeout == nullptr)
-    return ACE::sendv_n_i (handle,
-                           iov,
-                           iovcnt,
-                           bytes_transferred);
+    {
+      return ACE::sendv_n_i (handle,
+                             iov,
+                             iovcnt,
+                             bytes_transferred);
+    }
   else
-    return ACE::sendv_n_i (handle,
-                           iov,
-                           iovcnt,
-                           timeout,
-                           bytes_transferred);
+    {
+      return ACE::sendv_n_i (handle,
+                             iov,
+                             iovcnt,
+                             timeout,
+                             bytes_transferred);
+    }
 }
 
 ACE_INLINE ssize_t
@@ -298,7 +330,9 @@ ACE::log2 (u_long num)
   u_long log = 0;
 
   for (; num > 1; ++log)
-    num >>= 1;
+    {
+      num >>= 1;
+    }
 
   return log;
 }
@@ -321,11 +355,17 @@ ACE_INLINE u_char
 ACE::hex2byte (ACE_TCHAR c)
 {
   if (ACE_OS::ace_isdigit (c))
-    return (u_char) (c - ACE_TEXT ('0'));
+    {
+      return (u_char) (c - ACE_TEXT ('0'));
+    }
   else if (ACE_OS::ace_islower (c))
-    return (u_char) (10 + c - ACE_TEXT ('a'));
+    {
+      return (u_char) (10 + c - ACE_TEXT ('a'));
+    }
   else
-    return (u_char) (10 + c - ACE_TEXT ('A'));
+    {
+      return (u_char) (10 + c - ACE_TEXT ('A'));
+    }
 }
 
 // Close versioned namespace, if enabled by the user.

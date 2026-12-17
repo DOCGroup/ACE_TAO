@@ -60,7 +60,9 @@ Benchmark_Method_Base::exec (ACE_Service_Repository_Iterator *sri)
           notused = notused;
         }
       else
+      {
         return 0;
+      }
     }
   return 0;
 }

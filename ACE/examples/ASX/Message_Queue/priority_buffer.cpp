@@ -35,7 +35,9 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       ACE_Message_Block *mb {};
 
       if (msg_queue->dequeue_head (mb) == -1)
+      {
         break;
+      }
 
       int length = ACE_Utils::truncate_cast<int> (mb->length ());
 
@@ -47,7 +49,9 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
   return nullptr;

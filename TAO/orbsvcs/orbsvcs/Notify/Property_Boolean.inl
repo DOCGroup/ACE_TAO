@@ -5,7 +5,9 @@ ACE_INLINE TAO_Notify_Property_Boolean&
 TAO_Notify_Property_Boolean::operator= (TAO_Notify_Property_Boolean const& rhs)
 {
   if (this == std::addressof (rhs))
-    return *this;
+    {
+      return *this;
+    }
 
   if (rhs.is_valid ())
     {

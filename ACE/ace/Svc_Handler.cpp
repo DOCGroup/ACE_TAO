@@ -201,7 +201,9 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::shutdown ()
 
   // Remove self from the recycler.
   if (this->recycler ())
-    this->recycler ()->purge (this->recycling_act_);
+    {
+      this->recycler ()->purge (this->recycling_act_);
+    }
 
   this->peer ().close ();
 }
@@ -213,8 +215,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::cleanup_hint (void **act_holder)
 
   // Remove as hint.
   if (this->recycler ())
-    this->recycler ()->cleanup_hint (this->recycling_act_,
-                                     act_holder);
+    {
+      this->recycler ()->cleanup_hint (this->recycling_act_,
+                                       act_holder);
+    }
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void
@@ -336,17 +340,23 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::idle (u_long flags)
 {
   if (this->recycler ())
-    return this->recycler ()->cache (this->recycling_act_);
+    {
+      return this->recycler ()->cache (this->recycling_act_);
+    }
   else
-    return this->close (flags);
+    {
+      return this->close (flags);
+    }
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycle_state (ACE_Recyclable_State new_state)
 {
   if (this->recycler ())
-    return this->recycler ()->recycle_state (this->recycling_act_,
-                                             new_state);
+    {
+      return this->recycler ()->recycle_state (this->recycling_act_,
+                                               new_state);
+    }
 
   return 0;
 }
@@ -355,7 +365,9 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS> ACE_Recyclable_State
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::recycle_state () const
 {
   if (this->recycler ())
-    return this->recycler ()->recycle_state (this->recycling_act_);
+    {
+      return this->recycler ()->recycle_state (this->recycling_act_);
+    }
 
   return ACE_RECYCLABLE_UNKNOWN;
 }
@@ -436,9 +448,13 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::put (ACE_Message_Block *mb,
       if (this->current_buffer_size_ >= this->maximum_buffer_size_
           || (this->timeoutp_ != nullptr
               && this->next_timeout_ <= ACE_OS::gettimeofday ()))
-        return this->flush_i ();
+        {
+          return this->flush_i ();
+        }
       else
-        return 0;
+        {
+          return 0;
+        }
     }
 }
 

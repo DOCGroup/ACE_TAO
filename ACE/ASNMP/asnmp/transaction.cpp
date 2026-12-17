@@ -54,7 +54,9 @@ int transaction::run ()
   // 1. register io port for read access
   if (reactor->register_handler (session_.get_handle (), this,
                                 ACE_Event_Handler::READ_MASK) == -1)
+  {
     return SNMP_CLASS_INTERNAL_ERROR;
+  }
 
   // register a time handler and a socket with this
 
@@ -62,8 +64,10 @@ int transaction::run ()
     if ((rc = this->send()) < 0)      // send pkt to agent
         return rc;
     else {
-      if (retry_counter++ > params_.get_retry ())
+      if (retry_counter++ > params_.get_retry())
+      {
         return SNMP_CLASS_TIMEOUT;
+      }
     }
 
     // 2. wait for events (timeout, returned msg)
@@ -74,7 +78,9 @@ int transaction::run ()
          to.set(params_.get_timeout(), 0);
       }
       else
+      {
         return SNMP_CLASS_INTERNAL_ERROR;
+      }
     }
    }
   return SNMP_CLASS_INTERNAL_ERROR;
@@ -128,8 +134,10 @@ int transaction::handle_input (ACE_HANDLE)
 
 int transaction::handle_timeout (ACE_Time_Value const &, void const *)
 {
-    if (this->send () < 0) // send pkt to agent
-        result_->result (this, 0);
+    if (this->send() < 0)      // send pkt to agent
+      {
+        result_->result(this, 0);
+      }
     else
         if (retry_counter_++ > params_.get_retry())
             result_->result (this, SNMP_CLASS_TIMEOUT);
@@ -152,7 +160,9 @@ int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
 
  // any data to return?
  if (receive_iovec_.iov_len == 0)
+ {
    return -1;
+ }
 
  wpdu tmp(receive_iovec_);
 

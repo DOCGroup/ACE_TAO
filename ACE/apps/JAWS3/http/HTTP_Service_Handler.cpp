@@ -20,7 +20,9 @@ JAWS_HTTP_Service_Handler::open (void *)
 {
   int result = JAWS_Concurrency::instance ()->putq (this);
   if (result < 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -52,7 +54,9 @@ JAWS_HTTP_Acceptor::init (int argc, ACE_TCHAR *argv[])
       }
 
   if (p == 0)
-    p = 8000;
+    {
+      p = 8000;
+    }
 
   if (this->open (ACE_INET_Addr (p)) == -1)
     {

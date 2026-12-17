@@ -57,7 +57,9 @@ TAO_Set_Update_Interceptor::send_request (
 
       if (transaction_depth) {
         if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)))
+        {
           throw CORBA::MARSHAL ();
+        }
 
         // Add Transaction Depth Context
         if ((cdr << transaction_depth) == 0)
@@ -94,7 +96,9 @@ TAO_Set_Update_Interceptor::send_request (
       ORBSVCS_DEBUG((LM_DEBUG, "send_request : sequence_number = %d\n", sequence_number));
       if (sequence_number != 0) {
         if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)))
+        {
           throw CORBA::MARSHAL ();
+        }
         if ((cdr << sequence_number) == 0)
           throw CORBA::MARSHAL ();
         sc.context_id = FTRT::FT_SEQUENCE_NUMBER;

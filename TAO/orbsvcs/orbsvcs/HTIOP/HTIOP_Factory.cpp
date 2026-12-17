@@ -61,13 +61,17 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         {
           if (++i < argc)
             if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              config_file = argv[i];
+              {
+                config_file = argv[i];
+              }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-env_persist")) == 0)
         {
           if (++i < argc)
             if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              persist_file = argv[i];
+              {
+                persist_file = argv[i];
+              }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-win32_reg")) == 0)
         {
@@ -88,7 +92,9 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         {
           if (++i < argc)
             if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              proxy_host = argv[i];
+              {
+                proxy_host = argv[i];
+              }
         }
     }
 
@@ -99,13 +105,19 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
                   -1);
 
   if (config_file != nullptr)
-    this->ht_env_->import_config (config_file);
+    {
+      this->ht_env_->import_config (config_file);
+    }
   else
     {
       if (proxy_port != 0)
+      {
         this->ht_env_->set_proxy_port (proxy_port);
+      }
       if (proxy_host != nullptr)
+      {
         this->ht_env_->set_proxy_host (proxy_host);
+      }
     }
   return 0;
 }

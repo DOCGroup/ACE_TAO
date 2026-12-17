@@ -78,7 +78,9 @@ Peer_Router_Context::release ()
   this->reference_count_--;
 
   if (this->reference_count_ == 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 Peer_Router_Context::Peer_Router_Context (u_short port)

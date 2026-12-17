@@ -78,7 +78,9 @@ static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       result = msg_queue->dequeue_head (mb, std::addressof (timeout));
 
       if (result == -1)
+      {
         break;
+      }
 
       int length = ACE_Utils::truncate_cast<int> (mb->length ());
 
@@ -88,7 +90,9 @@ static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
   if (result == -1 && errno == EWOULDBLOCK)

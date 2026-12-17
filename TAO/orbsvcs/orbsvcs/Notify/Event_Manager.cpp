@@ -137,7 +137,9 @@ TAO_Notify_Event_Manager::offer_change (TAO_Notify_ProxyConsumer* proxy_consumer
   TAO_Notify_ProxySupplier_Update_Worker worker (new_added, last_removed);
 
   if (updates_collection != nullptr)
+  {
     updates_collection->for_each (&worker);
+  }
 }
 
 void

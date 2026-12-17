@@ -138,7 +138,9 @@ TAO_ORB_Core_Static_Resources::instance ()
             (global,"TAO_ORB_Core_Static_Resources");
 
           if (global_tocsr != nullptr)
-            *tocsr = *global_tocsr;
+            {
+              *tocsr = *global_tocsr;
+            }
         }
     }
 
@@ -600,7 +602,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // BEGIN COMMENTS FROM IIOP-1.4
           ACE_TCHAR const *opt = current_arg;
           if (ACE_OS::strcasecmp (opt, ACE_TEXT("URL")) == 0)
-            use_ior = false;
+            {
+              use_ior = false;
+            }
           else if (ACE_OS::strcasecmp (opt, ACE_TEXT("IOR")) == 0)
             use_ior = true;
 
@@ -796,9 +800,13 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int const ami_collocation = ACE_OS::atoi (current_arg);
           if (ami_collocation)
-            this->orb_params ()->ami_collication (true);
+            {
+              this->orb_params ()->ami_collication (true);
+            }
           else
+          {
             this->orb_params ()->ami_collication (false);
+          }
 
           arg_shifter.consume_arg ();
         }
@@ -999,13 +1007,17 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // specifies endpoints for each lane.
 
           if (arg_shifter.is_option_next ())
-            return -1;
+            {
+              return -1;
+            }
 
           ACE_CString lane (ACE_TEXT_ALWAYS_CHAR (current_arg));
           arg_shifter.consume_arg ();
 
           if (arg_shifter.is_option_next ())
-            return -1;
+            {
+              return -1;
+            }
 
           ACE_CString endpoints (ACE_TEXT_ALWAYS_CHAR
                                   (arg_shifter.get_current ()));
@@ -1066,9 +1078,13 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int disable_rt_collocation = ACE_OS::atoi (current_arg);
           if (disable_rt_collocation)
-            this->orb_params ()->disable_rt_collocation_resolver (true);
+            {
+              this->orb_params ()->disable_rt_collocation_resolver (true);
+            }
           else
+          {
             this->orb_params ()->disable_rt_collocation_resolver (false);
+          }
 
           arg_shifter.consume_arg ();
         }
@@ -1098,9 +1114,13 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int const forward = ACE_OS::atoi (current_arg);
           if (forward)
-            this->orb_params_.forward_invocation_on_object_not_exist (true);
+            {
+              this->orb_params_.forward_invocation_on_object_not_exist (true);
+            }
           else
+          {
             this->orb_params_.forward_invocation_on_object_not_exist (false);
+          }
 
           arg_shifter.consume_arg ();
         }
@@ -1156,7 +1176,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int const forward = ACE_OS::atoi (current_arg);
           if (forward)
-            this->orb_params_.forward_once_exception (TAO::FOE_OBJECT_NOT_EXIST);
+            {
+              this->orb_params_.forward_once_exception (TAO::FOE_OBJECT_NOT_EXIST);
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -1165,7 +1187,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int const forward = ACE_OS::atoi (current_arg);
           if (forward)
-            this->orb_params_.forward_once_exception (TAO::FOE_COMM_FAILURE);
+            {
+              this->orb_params_.forward_once_exception (TAO::FOE_COMM_FAILURE);
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -1174,7 +1198,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int const forward = ACE_OS::atoi (current_arg);
           if (forward)
-            this->orb_params_.forward_once_exception (TAO::FOE_TRANSIENT);
+            {
+              this->orb_params_.forward_once_exception (TAO::FOE_TRANSIENT);
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -1183,7 +1209,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           int forward = ACE_OS::atoi (current_arg);
           if (forward)
-            this->orb_params_.forward_once_exception (TAO::FOE_INV_OBJREF);
+            {
+              this->orb_params_.forward_once_exception (TAO::FOE_INV_OBJREF);
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -1409,18 +1437,26 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   this->orb_params ()->ip_hoplimit (ip_hoplimit);
   this->orb_params ()->ip_multicastloop (ip_multicastloop);
   if (rcv_sock_size >= 0)
-    this->orb_params ()->sock_rcvbuf_size (rcv_sock_size);
+    {
+      this->orb_params ()->sock_rcvbuf_size (rcv_sock_size);
+    }
   if (snd_sock_size >= 0)
-    this->orb_params ()->sock_sndbuf_size (snd_sock_size);
+    {
+      this->orb_params ()->sock_sndbuf_size (snd_sock_size);
+    }
   if (cdr_tradeoff >= 0)
-    this->orb_params ()->cdr_memcpy_tradeoff (cdr_tradeoff);
+    {
+      this->orb_params ()->cdr_memcpy_tradeoff (cdr_tradeoff);
+    }
 
   this->orb_params ()->std_profile_components (std_profile_components);
 
   this->orb_params ()->negotiate_codesets (negotiate_codesets);
 
   if (this->codeset_manager())
-    this->codeset_manager_->open(*this);
+    {
+      this->codeset_manager_->open(*this);
+    }
   else
     if  (TAO_debug_level > 0)
         TAOLIB_DEBUG ((LM_DEBUG,
@@ -1432,11 +1468,13 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   // all factories loaded by the service configurator.
   // Load all protocol factories!
   if (trf->init_protocol_factories () == -1)
-    throw ::CORBA::INITIALIZE (
-      CORBA::SystemException::_tao_minor_code (
-        TAO_ORB_CORE_INIT_LOCATION_CODE,
-        0),
-      CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::INITIALIZE (
+        CORBA::SystemException::_tao_minor_code (
+          TAO_ORB_CORE_INIT_LOCATION_CODE,
+          0),
+        CORBA::COMPLETED_NO);
+    }
 
   // init the ORB core's pointer
   this->protocol_factories_ = trf->get_protocol_factories ();
@@ -1555,7 +1593,9 @@ TAO_ORB_Core::fini ()
   // @todo Fix potential seg fault in
   //       TAO_ORB_Core::thread_lane_resources_manager().
   if (this->thread_lane_resources_manager_ != nullptr)
-    this->thread_lane_resources_manager_->finalize ();
+    {
+      this->thread_lane_resources_manager_->finalize ();
+    }
 
   // Destroy the object_key table
   this->object_key_table_.destroy ();
@@ -1680,7 +1720,9 @@ TAO_ORB_Core::thread_lane_resources_manager ()
 {
   // Check if there is a cached reference.
   if (this->thread_lane_resources_manager_ != nullptr)
-    return *this->thread_lane_resources_manager_;
+    {
+      return *this->thread_lane_resources_manager_;
+    }
 
   // If not, lookup the corresponding factory and ask it to make one.
   char const *thread_lane_resources_manager_factory_name =
@@ -1702,7 +1744,9 @@ TAO_ORB_Core::collocation_resolver ()
 {
   // Check if there is a cached reference.
   if (this->collocation_resolver_ != nullptr)
-    return *this->collocation_resolver_;
+    {
+      return *this->collocation_resolver_;
+    }
 
   // If not, lookup it up.
   this->collocation_resolver_ =
@@ -1749,7 +1793,9 @@ TAO_ORB_Core::ziop_adapter_i ()
 {
   // Check if there is a cached reference.
   if (this->ziop_adapter_ != nullptr)
-    return this->ziop_adapter_;
+    {
+      return this->ziop_adapter_;
+    }
 
   this->ziop_adapter_ =
     ACE_Dynamic_Service<TAO_ZIOP_Adapter>::instance
@@ -1797,7 +1843,9 @@ TAO_ORB_Core::stub_factory ()
 {
   // Check if there is a cached reference.
   if (this->stub_factory_ != nullptr)
-    return this->stub_factory_;
+    {
+      return this->stub_factory_;
+    }
 
   // If not, look in the service repository for an instance.
   char const *stub_factory_name =
@@ -1816,7 +1864,9 @@ TAO_ORB_Core::endpoint_selector_factory ()
 {
   // Check if there is a cached reference.
   if (this->endpoint_selector_factory_ != nullptr)
-    return this->endpoint_selector_factory_;
+    {
+      return this->endpoint_selector_factory_;
+    }
 
   // If not, look in the service repository for an instance.
   char const* endpoint_selector_factory_name =
@@ -2186,13 +2236,19 @@ TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
   }
 
   if (!orb_core->optimize_collocation_objects ())
-    return false;
+    {
+      return false;
+    }
 
   if (!orb_core->use_global_collocation () && orb_core != this)
-    return false;
+    {
+      return false;
+    }
 
   if (!orb_core->is_collocated (profile ? mp_temp : mp))
-    return false;
+    {
+      return false;
+    }
 
   return true;
 }
@@ -2273,9 +2329,13 @@ TAO_ORB_Core::run (ACE_Time_Value *tv, int perform_work)
       if (result != 0)
         {
           if (errno == ETIME)
-            return 0;
+            {
+              return 0;
+            }
           else
+          {
             return result;
+          }
         }
 
       // Set the owning thread of the Reactor to the one which we're
@@ -2936,7 +2996,9 @@ TAO_ORB_Core::list_initial_references ()
   for (TAO_Object_Ref_Table::iterator i = this->object_ref_table_.begin ();
        i != obj_ref_end;
        ++i, ++index)
-    list[index] = CORBA::string_dup ((*i).first.in ());
+    {
+      list[index] = CORBA::string_dup ((*i).first.in ());
+    }
 
   // References registered via INS.
   InitRefMap::iterator const end = this->init_ref_map_.end ();
@@ -2944,7 +3006,9 @@ TAO_ORB_Core::list_initial_references ()
   for (InitRefMap::iterator j = this-> init_ref_map_.begin ();
        j != end;
        ++j, ++index)
-    list[index] = (*j).first.c_str ();
+    {
+      list[index] = (*j).first.c_str ();
+    }
 
   return list._retn ();
 }
@@ -3067,7 +3131,9 @@ CORBA::Object_ptr
 TAO_ORB_Core::implrepo_service ()
 {
   if (!this->use_implrepo_)
-    return CORBA::Object::_nil ();
+    {
+      return CORBA::Object::_nil ();
+    }
 
   if (CORBA::is_nil (this->implrepo_service_))
     {
@@ -3182,7 +3248,9 @@ TAO_ORB_Core::connection_timeout (TAO_Stub *stub,
     TAO_ORB_Core_Static_Resources::instance ()->alt_connection_timeout_hook_;
 
   if (alt_connection_timeout_hook == nullptr)
-    return;
+    {
+      return;
+    }
 
   if (!has_timeout || time_value == ACE_Time_Value::zero )
     {
@@ -3196,7 +3264,9 @@ TAO_ORB_Core::connection_timeout (TAO_Stub *stub,
   bool ht1;
   (*alt_connection_timeout_hook) (this, stub, ht1,tv1);
   if (ht1 && tv1 > ACE_Time_Value::zero && tv1 < time_value)
-    time_value = tv1;
+    {
+      time_value = tv1;
+    }
 }
 
 void

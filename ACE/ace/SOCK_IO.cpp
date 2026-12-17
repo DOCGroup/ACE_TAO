@@ -46,7 +46,9 @@ ACE_SOCK_IO::recvv (iovec *io_vec,
   if (ACE_OS::ioctl (this->get_handle (),
                      FIONREAD,
                      &inlen) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (inlen > 0)
     {
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -70,7 +72,9 @@ ACE_SOCK_IO::recvv (iovec *io_vec,
       return recv_len;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 #else
   ACE_UNUSED_ARG (io_vec);
   ACE_UNUSED_ARG (timeout);

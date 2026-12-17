@@ -138,7 +138,9 @@ Counting_Test_Producer::svc ()
         {
           ACE_NEW_NORETURN (b, ACE_Message_Block (1));
           if (b == nullptr)
+          {
             break;
+          }
           prev->next (b);
           b->prev (prev);
           prev = b;

@@ -82,7 +82,9 @@ namespace ACE_RMCast
         Lock l (mutex_);
 
         if (stop_)
+        {
           break;
+        }
 
         if (hold_.current_size () != 0)
         {
@@ -150,12 +152,16 @@ namespace ACE_RMCast
             if (errno != ETIME)
               ACE_OS::abort ();
             else
-              break;
+              {
+                break;
+              }
           }
         }
 
         if (stop_)
-          break;
+          {
+            break;
+          }
       }
     }
   }
@@ -334,7 +340,9 @@ namespace ACE_RMCast
           Profile_ptr nrtm (create_nrtm (max_elem));
 
           if (nrtm.get ())
+          {
             m->add (nrtm);
+          }
         }
       }
 
@@ -364,14 +372,20 @@ namespace ACE_RMCast
         nrtm->insert (addr, q.sn ());
 
         if (--max_elem == 0)
-          break;
+          {
+            break;
+          }
       }
     }
 
     if (nrtm->empty ())
-      return Profile_ptr (nullptr);
+      {
+        return Profile_ptr (nullptr);
+      }
     else
-      return Profile_ptr (nrtm.release ());
+      {
+        return Profile_ptr (nrtm.release ());
+      }
   }
 
   ACE_THR_FUNC_RETURN Acknowledge::

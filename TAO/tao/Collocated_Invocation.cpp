@@ -41,7 +41,9 @@ namespace TAO
     s = this->send_request_interception ();
 
     if (s != TAO_INVOKE_SUCCESS)
+    {
       return s;
+    }
 #endif /*TAO_HAS_INTERCEPTORS */
 
     try
@@ -102,7 +104,9 @@ namespace TAO
             this->response_expected_ == false)
           {
             if (this->reply_status_ == GIOP::LOCATION_FORWARD)
+            {
               this->invoke_status (TAO_INVOKE_RESTART);
+            }
 
             s = this->receive_other_interception ();
           }
@@ -114,7 +118,9 @@ namespace TAO
             s = this->receive_reply_interception ();
           }
         if (s != TAO_INVOKE_SUCCESS)
+        {
           return s;
+        }
 #endif /*TAO_HAS_INTERCEPTORS */
       }
     catch ( ::CORBA::UserException& ex)
@@ -129,7 +135,9 @@ namespace TAO
 
         if (status == PortableInterceptor::LOCATION_FORWARD ||
             status == PortableInterceptor::TRANSPORT_RETRY)
-          s = TAO_INVOKE_RESTART;
+          {
+            s = TAO_INVOKE_RESTART;
+          }
         else
 #endif /* TAO_HAS_INTERCEPTORS */
           {
@@ -158,7 +166,9 @@ namespace TAO
 
         if (status == PortableInterceptor::LOCATION_FORWARD ||
             status == PortableInterceptor::TRANSPORT_RETRY)
-          s = TAO_INVOKE_RESTART;
+          {
+            s = TAO_INVOKE_RESTART;
+          }
         else
 #endif /* TAO_HAS_INTERCEPTORS */
           throw;
@@ -173,14 +183,20 @@ namespace TAO
 
         if (st == PortableInterceptor::LOCATION_FORWARD ||
             st == PortableInterceptor::TRANSPORT_RETRY)
-          s = TAO_INVOKE_RESTART;
+          {
+            s = TAO_INVOKE_RESTART;
+          }
         else
+        {
           throw;
+        }
       }
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
     if (this->reply_status_ == GIOP::LOCATION_FORWARD)
+    {
       s =  TAO_INVOKE_RESTART;
+    }
 
     return s;
   }

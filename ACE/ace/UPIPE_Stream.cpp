@@ -60,7 +60,9 @@ ACE_UPIPE_Stream::close ()
       // checking to see if closing it now fails.
 
       if (this->ACE_SPIPE::get_handle () != ACE_INVALID_HANDLE)
+      {
         this->ACE_SPIPE::close ();
+      }
 
       // Close down the ACE_stream.
       return this->stream_.close ();

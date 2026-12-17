@@ -76,9 +76,13 @@ ACE_Token_Proxy_Queue::head ()
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::head");
   if (this->head_ == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
-    return this->head_;
+    {
+      return this->head_;
+    }
 }
 
 ACE_INLINE void
@@ -107,9 +111,13 @@ ACE_Tokens::owner_id ()
 {
   ACE_TRACE ("ACE_Tokens::owner_id");
   if (this->owner () == 0)
-    return ACE_TEXT ("no owner");
+    {
+      return ACE_TEXT ("no owner");
+    }
   else
-    return this->owner ()->client_id ();
+    {
+      return this->owner ()->client_id ();
+    }
 }
 
 ACE_INLINE ACE_TCHAR const *
@@ -157,7 +165,9 @@ ACE_TPQ_Entry::call_sleep_hook ()
     this->sleep_hook () (static_cast<void *> (this->proxy ()));
   else
     // otherwise, call back the sleep_hook method
-    this->proxy ()->sleep_hook ();
+    {
+      this->proxy ()->sleep_hook ();
+    }
 }
 
 ACE_INLINE int
@@ -182,12 +192,16 @@ ACE_Token_Name::name (ACE_TCHAR const *new_name)
   ACE_TRACE ("ACE_Token_Name::name");
 
   if (new_name == nullptr)
-    new_name = ACE_TEXT ("no name");
+    {
+      new_name = ACE_TEXT ("no name");
+    }
 
   size_t n = ACE_OS::strlen (new_name) + 1;
 
   if (n >= ACE_MAXTOKENNAMELEN)
-    n = ACE_MAXTOKENNAMELEN - 1;
+    {
+      n = ACE_MAXTOKENNAMELEN - 1;
+    }
 
   ACE_OS::strsncpy (this->token_name_, (ACE_TCHAR *) new_name, n);
 }

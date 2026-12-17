@@ -159,7 +159,9 @@ TAO_Notify_Object::destroy_proxy_poa ()
     catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
+      {
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
+      }
     }
   }
 }
@@ -185,7 +187,9 @@ TAO_Notify_Object::destroy_object_poa ()
     catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
+      {
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
+      }
     }
   }
 }
@@ -245,7 +249,9 @@ TAO_Notify_Object::set_qos (CosNotification::QoSProperties const & qos)
   TAO_Notify_QoSProperties new_qos_properties;
 
   if (new_qos_properties.init (qos, err_seq) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   // Apply the appropriate concurrency QoS
   if (new_qos_properties.thread_pool ().is_valid ())
@@ -261,8 +267,10 @@ TAO_Notify_Object::set_qos (CosNotification::QoSProperties const & qos)
       }
   }
   else if (new_qos_properties.thread_pool_lane ().is_valid ())
-    TAO_Notify_PROPERTIES::instance()->builder()->
-    apply_lane_concurrency (*this, new_qos_properties.thread_pool_lane ().value ());
+    {
+      TAO_Notify_PROPERTIES::instance()->builder()->
+      apply_lane_concurrency (*this, new_qos_properties.thread_pool_lane ().value ());
+    }
 
   // Update the Thread Task's QoS properties..
   this->worker_task_->update_qos_properties (new_qos_properties);
@@ -272,10 +280,14 @@ TAO_Notify_Object::set_qos (CosNotification::QoSProperties const & qos)
 
   // Init the the overall QoS on this object.
   if (new_qos_properties.copy (this->qos_properties_) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   if (err_seq.length () > 0) // Unsupported Property
-    throw CosNotification::UnsupportedQoS (err_seq);
+    {
+      throw CosNotification::UnsupportedQoS (err_seq);
+    }
 }
 
 CosNotification::QoSProperties*

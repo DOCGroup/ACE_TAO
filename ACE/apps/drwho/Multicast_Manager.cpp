@@ -44,7 +44,9 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
   char *host_ptr = static_cast<char *> (mmap.addr ());
 
   if (host_ptr == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       for (char *end_ptr = host_ptr + mmap.size ();
@@ -114,7 +116,9 @@ Multicast_Manager::get_host_entry (char const *host)
       u_long ia = ACE_OS::inet_addr (host);
 
       if (ia == (u_long) -1)
-        hp = nullptr;
+        {
+          hp = nullptr;
+        }
       else
         hp = ACE_OS::gethostbyaddr ((char *) std::addressof (ia),
                                     sizeof ia,
@@ -122,7 +126,9 @@ Multicast_Manager::get_host_entry (char const *host)
     }
   else
     // Host name.
-    hp = ACE_OS::gethostbyname (host);
+    {
+      hp = ACE_OS::gethostbyname (host);
+    }
 
 
   return hp == 0 ? 0 : static_cast<hostent *> (ACE_OS::memcpy (std::addressof (host_entry), hp, sizeof *hp));

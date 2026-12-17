@@ -25,9 +25,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
 
         if (ior1 == nullptr)
-          ior1 = get_opts.opt_arg ();
+          {
+            ior1 = get_opts.opt_arg ();
+          }
         else if (ior2 == nullptr)
-          ior2 = get_opts.opt_arg ();
+          {
+            ior2 = get_opts.opt_arg ();
+          }
 
         break;
       default:
@@ -66,7 +70,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
@@ -99,7 +105,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       i));
 
           if (i > 1)
+          {
             old_number = number;
+          }
 
           number = server->number ();
 

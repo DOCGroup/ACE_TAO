@@ -41,7 +41,9 @@ TAO_UTF8_Latin1_Translator::read_char_i (ACE_InputCDR &cdr, ACE_CDR::Char &x)
       if ( upper >= 0xC4) // Anything with a leading char > 110001xx converts
                           // to a codepoint value > 0x00FF, thus won't fit in
                           // a single char.
-        return 0;
+        {
+          return 0;
+        }
       if ( upper < 0xC0 )
         {
           x = static_cast<ACE_CDR::Char>(upper);
@@ -166,7 +168,9 @@ TAO_UTF8_Latin1_Translator::write_char (ACE_OutputCDR &cdr,
 {
   ACE_CDR::Octet ox = x;
   if (ox < 0xC0)
-    return this->write_1 (cdr,&ox);
+    {
+      return this->write_1 (cdr,&ox);
+    }
   else
     { // character cannot be represented in a single octet
       errno = EINVAL;
@@ -184,7 +188,9 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
 
   ACE_CDR::Octet ox = x;
   if (ox < 0xC0)
-    return this->write_1 (cdr,&ox);
+    {
+      return this->write_1 (cdr,&ox);
+    }
   else
     { // character cannot be represented in a single octet
       // Since the source will never be > 0xFF, we don't have to worry about
@@ -192,7 +198,9 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
       ACE_CDR::Octet upper = 0xC0 + (ox >> 6);
       ACE_CDR::Octet lower = 0x80 + (ox & 0x3F);
       if (this->write_1(cdr, &upper))
+      {
         return this->write_1(cdr, &lower);
+      }
     }
   return 0;
 }

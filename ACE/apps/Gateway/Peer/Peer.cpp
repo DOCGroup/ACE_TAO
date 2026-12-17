@@ -302,7 +302,9 @@ Peer_Handler::send (ACE_Message_Block *mb)
   ssize_t n = this->peer ().send (mb->rd_ptr (), len);
 
   if (n <= 0)
-    return errno == EWOULDBLOCK ? 0 : n;
+    {
+      return errno == EWOULDBLOCK ? 0 : n;
+    }
   else if (n < (ssize_t) len)
     {
       // Re-adjust pointer to skip over the part we did send.
@@ -470,7 +472,9 @@ Peer_Handler::handle_input (ACE_HANDLE sd)
               ACE_TEXT ("in handle_input, sd = %H\n"),
               sd));
   if (sd == ACE_STDIN) // Handle event from stdin.
-    return this->transmit_stdin ();
+    {
+      return this->transmit_stdin ();
+    }
   else
     // Perform the appropriate action depending on the state we are
     // in.
@@ -509,7 +513,9 @@ Peer_Handler::await_connection_id ()
 
   // Subscribe for events if we're a Consumer.
   if (Options::instance ()->enabled (Options::CONSUMER_CONNECTOR))
-    this->subscribe ();
+    {
+      this->subscribe ();
+    }
 
   // No need to disconnect by timeout.
   ACE_Reactor::instance ()->cancel_timer (this);
@@ -757,12 +763,16 @@ Peer_Connector::open (ACE_Reactor *, int)
   if (Options::instance ()->enabled (Options::SUPPLIER_CONNECTOR)
       && this->open_connector (this->supplier_peer_handler_,
                                Options::instance ()->supplier_connector_port ()) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (Options::instance ()->enabled (Options::CONSUMER_CONNECTOR)
       && this->open_connector (this->consumer_peer_handler_,
                                Options::instance ()->consumer_connector_port ()) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -792,12 +802,16 @@ Peer_Factory::info (ACE_TCHAR **strp, size_t length) const
   ACE_INET_Addr addr;
 
   if (this->consumer_acceptor_.acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (consumer_addr_str,
                                 sizeof addr) == -1)
     return -1;
   else if (this->supplier_acceptor_.acceptor ().get_local_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (addr.addr_to_string (supplier_addr_str,
                                 sizeof addr) == -1)
     return -1;

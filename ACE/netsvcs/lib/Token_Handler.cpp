@@ -108,7 +108,9 @@ ACE_Token_Handler::send_reply (ACE_UINT32 err)
                        ACE_TEXT ("%p, expected len = %d, actual len = %d\n"),
                        ACE_TEXT ("send failed"), len, n), -1);
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Acquire the token.
@@ -152,7 +154,9 @@ ACE_Token_Handler::acquire (ACE_Token_Proxy *proxy)
       return 0;
     }
   else // success
-    return this->send_reply (0);
+    {
+      return this->send_reply (0);
+    }
 }
 
 // Try to acquire the token.  Never block.
@@ -169,9 +173,13 @@ ACE_Token_Handler::try_acquire (ACE_Token_Proxy *proxy)
 
   // @@ add notify in token request reply
   if (proxy->tryacquire () == -1)
-    return this->send_reply (errno);
+    {
+      return this->send_reply (errno);
+    }
   else
-    return this->send_reply (0);
+    {
+      return this->send_reply (0);
+    }
 }
 
 // Release the token and allow the next client that is waiting to
@@ -240,7 +248,9 @@ ACE_Token_Handler::renew (ACE_Token_Proxy *proxy)
     }
   else
     // Success, we still hold the token.
-    return this->send_reply (0);
+    {
+      return this->send_reply (0);
+    }
 }
 
 /* VIRTUAL */ int
@@ -355,7 +365,9 @@ ACE_Token_Handler::create_proxy ()
 
   // Check for failed new.
   if (proxy == 0)
-    errno = ENOMEM;
+    {
+      errno = ENOMEM;
+    }
 
   return proxy;
 }
@@ -367,7 +379,9 @@ ACE_Token_Handler::dispatch ()
   ACE_Token_Proxy *proxy = this->get_proxy ();
 
   if (proxy == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Dispatch the appropriate request.
   switch (this->token_request_.operation_type ())
@@ -471,9 +485,13 @@ ACE_Token_Handler::handle_input (ACE_HANDLE)
 #endif /* 0 */
 
   if (this->recv_request () == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return this->dispatch ();
+    {
+      return this->dispatch ();
+    }
 }
 
 void
@@ -514,9 +532,13 @@ ACE_Token_Handler::abandon (int send_error)
   collection_.release ();
 
   if (send_error)
-    return this->send_reply (EIO);
+    {
+      return this->send_reply (EIO);
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 ACE_TS_Mutex::ACE_TS_Mutex (ACE_TCHAR const *name,

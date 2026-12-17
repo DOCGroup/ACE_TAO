@@ -31,7 +31,9 @@ ACE_OS::argv_to_string (ACE_TCHAR **argv,
                         bool quote_args)
 {
   if (argv == nullptr || argv[0] == nullptr)
+  {
     return 0;
+  }
 
   int argc;
   for (argc = 0; argv[argc] != nullptr; ++argc)
@@ -52,7 +54,9 @@ ACE_OS::argv_to_string (int argc,
                         bool quote_args)
 {
   if (argc <= 0 || argv == nullptr || argv[0] == nullptr)
+  {
     return 0;
+  }
 
   size_t buf_len = 0;
 
@@ -121,7 +125,9 @@ ACE_OS::argv_to_string (int argc,
             {
               for (int j = 0; temp[j] != 0; ++j)
                 if (temp[j] == ACE_TEXT ('"'))
-                  ++quotes;
+                  {
+                    ++quotes;
+                  }
             }
           argv_p[i] =
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -151,12 +157,16 @@ ACE_OS::argv_to_string (int argc,
                    *p != 0;
                    *end++ = *p++)
                 if (*p == ACE_TEXT ('"'))
-                  *end++ = ACE_TEXT ('\\');
+                  {
+                    *end++ = ACE_TEXT ('\\');
+                  }
 
               *end++ = ACE_TEXT ('\0');
             }
           else
+          {
             end = ACE_OS::strecpy (end, temp);
+          }
 
           end[-1] = ACE_TEXT ('"');
 
@@ -271,7 +281,9 @@ ACE_OS::fork (ACE_TCHAR const *program_name)
   // will not be updated.
 
   if (pid == 0)
-    ACE_Base_Thread_Adapter::sync_log_msg (program_name);
+    {
+      ACE_Base_Thread_Adapter::sync_log_msg (program_name);
+    }
 
 #else
 
@@ -392,9 +404,13 @@ ACE_OS::num_processors ()
   int mib[2] = { CTL_HW, HW_NCPU };
   size_t len = sizeof (num_processors);
   if (::sysctl (mib, 2, &num_processors, &len, 0, 0) != -1)
-    return num_processors;
+    {
+      return num_processors;
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 #else
   ACE_NOTSUP_RETURN (-1);
 #endif
@@ -413,7 +429,9 @@ ACE_OS::num_processors_online ()
   while (mask != 0)
     {
       if (mask & 1)
-        ++active_processors;
+        {
+          ++active_processors;
+        }
       mask >>= 1;
     }
   return active_processors;
@@ -438,9 +456,13 @@ ACE_OS::num_processors_online ()
   int mib[2] = { CTL_HW, HW_NCPU };
   size_t len = sizeof (num_processors);
   if (::sysctl (mib, 2, &num_processors, &len, 0, 0) != -1)
-    return num_processors;
+    {
+      return num_processors;
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 #else
   ACE_NOTSUP_RETURN (-1);
 #endif
@@ -532,7 +554,9 @@ ACE_OS::pread (ACE_HANDLE handle,
   if (result == FALSE)
     {
       if (::GetLastError () != ERROR_IO_PENDING)
-        return -1;
+        {
+          return -1;
+        }
 
       else
         {
@@ -541,7 +565,9 @@ ACE_OS::pread (ACE_HANDLE handle,
                                           &bytes_read,
                                           TRUE);
           if (result == FALSE)
-            return -1;
+            {
+              return -1;
+            }
         }
     }
 
@@ -553,7 +579,9 @@ ACE_OS::pread (ACE_HANDLE handle,
                             &bytes_read,
                             0);
   if (result == FALSE)
-    return -1;
+    {
+      return -1;
+    }
 
 #     endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
@@ -586,18 +614,24 @@ ACE_OS::pread (ACE_HANDLE handle,
                                                SEEK_CUR);
 
   if (original_position == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Go to the correct position
   ACE_OFF_T altered_position = ACE_OS::lseek (handle, offset, SEEK_SET);
 
   if (altered_position == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ssize_t const bytes_read = ACE_OS::read (handle, buf, nbytes);
 
   if (bytes_read == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (ACE_OS::lseek (handle,
                      original_position,
@@ -666,7 +700,9 @@ ACE_OS::pwrite (ACE_HANDLE handle,
                                           &bytes_written,
                                           TRUE);
           if (result == FALSE)
-            return -1;
+            {
+              return -1;
+            }
         }
     }
 
@@ -688,7 +724,9 @@ ACE_OS::pwrite (ACE_HANDLE handle,
                              &bytes_written,
                              0);
   if (result == FALSE)
-    return -1;
+    {
+      return -1;
+    }
 
 #     endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
@@ -721,20 +759,26 @@ ACE_OS::pwrite (ACE_HANDLE handle,
                                                0,
                                                SEEK_CUR);
   if (original_position == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Go to the correct position
   ACE_OFF_T altered_position = ACE_OS::lseek (handle,
                                               offset,
                                               SEEK_SET);
   if (altered_position == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ssize_t const bytes_written = ACE_OS::write (handle,
                                                buf,
                                                nbytes);
   if (bytes_written == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (ACE_OS::lseek (handle,
                      original_position,
@@ -755,7 +799,9 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
   argc = 0;
 
   if (buf == nullptr)
+  {
     return -1;
+  }
 
   ACE_TCHAR *cp = buf;
 
@@ -766,11 +812,15 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
     {
       // Skip whitespace..
       while (ACE_OS::ace_isspace (*cp))
-        ++cp;
+        {
+          ++cp;
+        }
 
       // Increment count and move to next whitespace..
       if (*cp != ACE_TEXT ('\0'))
-        ++argc;
+        {
+          ++argc;
+        }
 
       while (*cp != ACE_TEXT ('\0') && !ACE_OS::ace_isspace (*cp))
         {
@@ -791,10 +841,14 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
                   break;
                 }
               else
+              {
                 ++cp;
+              }
             }
           else
+          {
             ++cp;
+          }
         }
     }
 

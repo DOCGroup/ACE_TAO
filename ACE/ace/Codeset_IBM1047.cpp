@@ -98,7 +98,9 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
                       0);
 
       if (this->read_char_array (in, x, len))
-        return 1;
+        {
+          return 1;
+        }
 
     }
 
@@ -169,7 +171,9 @@ ACE_CDR::Boolean
 ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out, ACE_CDR::ULong len, ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
-    return this->write_char_array (out, x, len + 1);
+    {
+      return this->write_char_array (out, x, len + 1);
+    }
   return 0;
 }
 
@@ -230,7 +234,9 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR &in,
                       0);
 
       if (this->read_char_array (in, x, len))
-        return 1;
+        {
+          return 1;
+        }
 
     }
 
@@ -301,9 +307,13 @@ ACE_CDR::Boolean
 ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out, ACE_CDR::ULong len, ACE_CDR::Char const * x)
 {
   if (out.write_ulong (len + 1))
-    return this->write_char_array (out, x, len + 1);
+    {
+      return this->write_char_array (out, x, len + 1);
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_CDR::Boolean

@@ -27,7 +27,9 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
       ACE_OS::atoi (JAWS_DEFAULT_MIN_THYBRID_THREADS);
 
   if (this->min_number_of_threads_ <= 0)
+  {
     this->min_number_of_threads_ = 1;
+  }
 
   value = JAWS_Options::instance ()->getenv ("JAWS_MAX_THYBRID_THREADS");
   if (value != nullptr)
@@ -37,9 +39,13 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
       ACE_OS::atoi (JAWS_DEFAULT_MAX_THYBRID_THREADS);
 
   if (this->max_number_of_threads_ <= 0)
-    this->max_number_of_threads_ = -1;
+    {
+      this->max_number_of_threads_ = -1;
+    }
   else if (this->max_number_of_threads_ < this->min_number_of_threads_)
-    this->max_number_of_threads_ = this->min_number_of_threads_;
+    {
+      this->max_number_of_threads_ = this->min_number_of_threads_;
+    }
 
   int r;
   r = this->activate (THR_BOUND | THR_JOINABLE, this->min_number_of_threads_);
@@ -54,7 +60,9 @@ int
 JAWS_THYBRID_Concurrency::putq (JAWS_Protocol_Handler *ph)
 {
   if (this->error_)
+  {
     return -1;
+  }
 
   JAWS_CONCURRENCY_TASK *task = this;
   int result = task->putq (& ph->mb_);
@@ -89,7 +97,9 @@ JAWS_THYBRID_Concurrency::getq (JAWS_Protocol_Handler *&ph)
   JAWS_CONCURRENCY_TASK *task = this;
 
   if (this->shutdown_task_ && task->msg_queue ()->message_count () == 0)
+  {
     return -1;
+  }
 
   int getting = ++(this->getting_);
 

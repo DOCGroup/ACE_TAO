@@ -51,7 +51,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       result = ::update_counter (HKEY_LOCAL_MACHINE,
                                  current_counter);
       if (result == 0)
-        cout << "Machine counter: " << current_counter << endl;
+        {
+          cout << "Machine counter: " << current_counter << endl;
+        }
     }
 
   if (result != 0)
@@ -118,7 +120,9 @@ update_counter (HKEY predefined,
   if (result != 0)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
   else
-    current_counter = counter;
+    {
+      current_counter = counter;
+    }
 
   return 0;
 }

@@ -72,7 +72,9 @@ ACE_SPIPE_Connector::connect (ACE_SPIPE_Stream &new_io,
   // calculate the absolute time at which we give up.
   ACE_Time_Value absolute_time;
   if (timeout != 0)
-    absolute_time = ACE_OS::gettimeofday () + *timeout;
+    {
+      absolute_time = ACE_OS::gettimeofday () + *timeout;
+    }
 
   // Loop until success or failure.
   for (;;)
@@ -105,9 +107,13 @@ ACE_SPIPE_Connector::connect (ACE_SPIPE_Stream &new_io,
               // Mimick the errno value returned by
               // ACE::handle_timed_open.
               if (*timeout == ACE_Time_Value::zero)
-                errno = EWOULDBLOCK;
+                {
+                  errno = EWOULDBLOCK;
+                }
               else
-                errno = ETIMEDOUT;
+                {
+                  errno = ETIMEDOUT;
+                }
               // Exit the connect loop with the failure.
               break;
             }

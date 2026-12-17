@@ -81,7 +81,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Give a chance to flush all OS buffers for client.
       while (orb->work_pending ())
-        orb->perform_work ();
+        {
+          orb->perform_work ();
+        }
 
       ACE_DEBUG ((LM_DEBUG, "Client shutting down\n"));
       orb->destroy ();

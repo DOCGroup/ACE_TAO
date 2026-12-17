@@ -36,7 +36,9 @@ ACE_ID_Generator::get_serial_id (time_t &t, size_t &s)
       s = ACE_ID_Generator::last_number_ = 0;
     }
   else
+    {
       s = ACE_ID_Generator::last_number_++;
+    }
 }
 
 ACE_SYNCH_MUTEX *

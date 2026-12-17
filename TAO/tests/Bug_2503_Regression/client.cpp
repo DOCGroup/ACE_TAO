@@ -83,7 +83,9 @@ void test_impl (
   orb->run (wait_for_responses_interval);
 
   if (shutdown)
+  {
     test->shutdown ();
+  }
 }
 
 void test_remote_calls (CORBA::ORB_ptr orb)

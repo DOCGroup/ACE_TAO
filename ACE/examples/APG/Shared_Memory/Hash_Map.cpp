@@ -31,7 +31,9 @@ HASH_MAP* smap (ALLOCATOR *shmem_allocator)
   size_t hash_table_size = sizeof (HASH_MAP);
   void *hash_map = shmem_allocator->malloc (hash_table_size);
   if (hash_map == nullptr)
+  {
     return nullptr;
+  }
   new (hash_map) HASH_MAP (hash_table_size, shmem_allocator);
   if (shmem_allocator->bind (MAP_NAME, hash_map) == -1)
     {

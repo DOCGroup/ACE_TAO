@@ -83,7 +83,9 @@ int
 TAO_SCIOP_Connection_Handler::open (void*)
 {
   if (this->shared_open() == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   TAO_SCIOP_Protocol_Properties protocol_properties;
 
@@ -121,7 +123,9 @@ TAO_SCIOP_Connection_Handler::open (void*)
   if (this->set_socket_option (this->peer (),
                                protocol_properties.send_buffer_size_,
                                protocol_properties.recv_buffer_size_) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (IPPROTO_SCTP,
@@ -187,7 +191,9 @@ TAO_SCIOP_Connection_Handler::open (void*)
   if (this->transport ()->wait_strategy ()->non_blocking ())
     {
       if (this->peer ().enable (ACE_NONBLOCK) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   // Called by the <Strategy_Acceptor> when the handler is
@@ -195,11 +201,15 @@ TAO_SCIOP_Connection_Handler::open (void*)
 
   ACE_INET_Addr remote_addr;
   if (this->peer ().get_remote_addr (remote_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_INET_Addr local_addr;
   if (this->peer ().get_local_addr (local_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (TAO_debug_level > 2)
     TAOLIB_DEBUG ((LM_DEBUG,
@@ -234,7 +244,9 @@ TAO_SCIOP_Connection_Handler::open (void*)
 
       // Verify that we can resolve the peer hostname.
       if (remote_addr.addr_to_string (client, sizeof (client)) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - SCIOP_Connection_Handler::open, SCIOP ")
@@ -246,7 +258,9 @@ TAO_SCIOP_Connection_Handler::open (void*)
   // Use C-style cast b/c otherwise we get warnings on lots of
   // compilers
   if (!this->transport ()->post_open ((size_t) this->get_handle ()))
-    return -1;
+    {
+      return -1;
+    }
 
   this->state_changed (TAO_LF_Event::LFS_SUCCESS,
                        this->orb_core ()->leader_follower ());
@@ -337,7 +351,9 @@ TAO_SCIOP_Connection_Handler::add_transport_to_cache ()
 
   // Get the peername.
   if (this->peer ().get_remote_addr (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Construct an  SCIOP_Endpoint object
   TAO_SCIOP_Endpoint endpoint (
@@ -389,7 +405,9 @@ TAO_SCIOP_Connection_Handler::process_listen_point_list (
       // handler with this property
       int const retval = this->transport ()->recache_transport (std::addressof (prop));
       if (retval == -1)
-        return retval;
+        {
+          return retval;
+        }
 
       // Make the handler idle and ready for use
       this->transport ()->make_idle ();
@@ -420,7 +438,9 @@ TAO_SCIOP_Connection_Handler::set_tos (int tos)
 
       // On successful setting of TOS field.
       if (result == 0)
-        this->dscp_codepoint_ = tos;
+        {
+          this->dscp_codepoint_ = tos;
+        }
     }
 
   return 0;

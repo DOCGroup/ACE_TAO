@@ -221,7 +221,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   printf("HZ = %d\n", HZ);
   if (argc < 2)
-    goto usage;
+    {
+      goto usage;
+    }
 
   while ((c = getopt (argc, argv, "drstU:uvBDTb:f:l:n:p:A:O:L:xh:")) != -1)
     {
@@ -537,9 +539,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       (void) Nwrite (connection_stream, message_buf, 4); /* rcvr end */
     }
   if (cput <= 0.0)
-    cput = 0.001;
+    {
+      cput = 0.001;
+    }
   if (realt <= 0.0)
-    realt = 0.001;
+    {
+      realt = 0.001;
+    }
 
 #if defined (LM_RESULTS)
   if (trans && (title != 0))
@@ -728,7 +734,9 @@ read_timer (char *str, int len)
   tvsub (&td, &tend, &tstart);
   cput = td.tv_sec + ((double) td.tv_usec) / 1000000;
   if (cput < 0.00001)
-    cput = 0.00001;
+    {
+      cput = 0.00001;
+    }
   return (cput);
 }
 

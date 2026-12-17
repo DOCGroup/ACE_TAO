@@ -146,7 +146,9 @@ ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Allocator *alloc)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack");
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   ACE_NEW_MALLOC (this->head_,
                   (ACE_Node<T> *) this->allocator_->malloc (sizeof (ACE_Node<T>)),
@@ -202,7 +204,9 @@ ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Unbounded_Stack<T> const &s)
     allocator_ (s.allocator_)
 {
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   ACE_NEW_MALLOC (this->head_,
                   (ACE_Node<T> *) this->allocator_->malloc (sizeof (ACE_Node<T>)),
@@ -259,7 +263,9 @@ ACE_Unbounded_Stack<T>::pop (T &item)
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::pop");
 
   if (this->is_empty ())
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_Node<T> *temp = this->head_->next_;
@@ -286,7 +292,9 @@ ACE_Unbounded_Stack<T>::find (T const &item) const
 
   // Keep looping until we find the item.
   while (!(temp->item_ == item))
-    temp = temp->next_;
+    {
+      temp = temp->next_;
+    }
 
   // If we found the dummy node then it's not really there, otherwise,
   // it is there.
@@ -299,9 +307,13 @@ ACE_Unbounded_Stack<T>::insert (T const &item)
   // ACE_TRACE ("ACE_Unbounded_Stack<T>::insert");
 
   if (this->find (item) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else
-    return this->push (item);
+    {
+      return this->push (item);
+    }
 }
 
 template <class T> int
@@ -315,10 +327,14 @@ ACE_Unbounded_Stack<T>::remove (T const &item)
   ACE_Node<T> *curr = this->head_;
 
   while (!(curr->next_->item_ == item))
-    curr = curr->next_;
+    {
+      curr = curr->next_;
+    }
 
   if (curr->next_ == this->head_)
-    return -1; // Item was not found.
+    {
+      return -1; // Item was not found.
+    }
   else
     {
       ACE_Node<T> *temp = curr->next_;
@@ -402,9 +418,13 @@ template <class T> T *
 ACE_Double_Linked_List_Iterator_Base<T>::not_done () const
 {
   if (this->current_ != this->dllist_->head_)
-    return this->current_;
+    {
+      return this->current_;
+    }
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 }
 
 template <class T> T *
@@ -416,7 +436,9 @@ ACE_Double_Linked_List_Iterator_Base<T>::do_advance ()
       return this->not_done ();
     }
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 }
 
 template <class T> T *
@@ -428,7 +450,9 @@ ACE_Double_Linked_List_Iterator_Base<T>::do_retreat ()
       return this->not_done ();
     }
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 }
 
 template <class T> void
@@ -476,7 +500,9 @@ ACE_Double_Linked_List_Iterator<T>::advance_and_remove (bool dont_remove)
 {
   T* item {};
   if (dont_remove)
-    this->do_advance ();
+    {
+      this->do_advance ();
+    }
   else
     {
       item = this->next ();
@@ -632,7 +658,9 @@ ACE_Double_Linked_List<T>:: ACE_Double_Linked_List (ACE_Allocator *alloc)
   : size_ (0), allocator_ (alloc)
 {
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   ACE_NEW_MALLOC (this->head_,
                   static_cast<T *> (this->allocator_->malloc (sizeof (T))),
@@ -645,7 +673,9 @@ ACE_Double_Linked_List<T>::ACE_Double_Linked_List (ACE_Double_Linked_List<T> con
   : allocator_ (cx.allocator_)
 {
   if (this->allocator_ == 0)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   ACE_NEW_MALLOC (this->head_,
                   static_cast<T *> (this->allocator_->malloc (sizeof (T))),
@@ -708,7 +738,9 @@ template <class T> T *
 ACE_Double_Linked_List<T>::delete_head ()
 {
   if (this->is_empty ())
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   T *temp = static_cast<T *> (this->head_->next_);
   // Detach it from the list.
@@ -720,7 +752,9 @@ template <class T> T *
 ACE_Double_Linked_List<T>::delete_tail ()
 {
   if (this->is_empty ())
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   T *temp = static_cast <T *> (this->head_->prev_);
   // Detach it from the list.
@@ -809,10 +843,14 @@ ACE_Double_Linked_List<T>::insert_element (T *new_item,
                                            T *old_item)
 {
   if (old_item == nullptr)
-    old_item = this->head_;
+    {
+      old_item = this->head_;
+    }
 
   if (before)
-    old_item = static_cast<T *> (old_item->prev_);
+    {
+      old_item = static_cast<T *> (old_item->prev_);
+    }
 
   new_item->next_ = old_item->next_;
   new_item->next_->prev_ = new_item;
@@ -830,7 +868,9 @@ ACE_Double_Linked_List<T>::remove_element (T *item)
 
   if (item == this->head_ || item->next_ == nullptr
       || item->prev_ == nullptr || this->size () == 0)      // Can't remove head
-    return -1;
+    {
+      return -1;
+    }
 
   item->prev_->next_ = item->next_;
   item->next_->prev_ = item->prev_;
@@ -908,7 +948,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::find (T const &item) const
     if (this->search_structure_[i].is_free_ == 0)
       {
         if (this->search_structure_[i].item_ == item)
-          return 0;
+          {
+            return 0;
+          }
         ++j;
       }
 
@@ -931,7 +973,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::insert (T const &item)
     if (this->search_structure_[i].is_free_ == 0)
       {
         if (this->search_structure_[i].item_ == item)
-          return 1;
+          {
+            return 1;
+          }
       }
     else
       first_free = static_cast<ssize_t> (i);
@@ -971,7 +1015,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::remove (T const &item)
             return 0;
           }
         else
-          ++j;
+          {
+            ++j;
+          }
       }
 
   return -1;
@@ -1014,7 +1060,9 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::advance ()
         }
     }
   else
-    ++this->next_;
+    {
+      ++this->next_;
+    }
 
   return 0;
 }
@@ -1262,7 +1310,9 @@ ACE_Bounded_Set<T>::insert (T const &item)
         && this->search_structure_[i].is_free_ == 0)
       return 1;
     else if (this->search_structure_[i].is_free_ && first_free == -1)
-      first_free = static_cast<int> (i);
+      {
+        first_free = static_cast<int> (i);
+      }
 
   if (first_free > -1)   // If we found a free spot let's reuse it.
     {
@@ -1302,9 +1352,13 @@ ACE_Bounded_Set<T>::remove (T const &item)
               continue;
 
             if (i == 0 && this->search_structure_[i].is_free_)
-              this->cur_size_ = 0;
+              {
+                this->cur_size_ = 0;
+              }
             else
-              this->cur_size_ = i + 1;
+              {
+                this->cur_size_ = i + 1;
+              }
           }
         return 0;
       }
@@ -1373,7 +1427,9 @@ ACE_Bounded_Set_Iterator<T>::next (T *&item)
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_DNode)
@@ -1429,7 +1485,9 @@ ACE_Unbounded_Stack_Iterator<T>::next (T *&item)
 {
   // ACE_TRACE ("ACE_Unbounded_Stack_Iterator<T>::next");
   if (this->current_ == this->stack_.head_)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       item = std::addressof (this->current_->item_);
@@ -1449,7 +1507,9 @@ ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Allocator *alloc)
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet");
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 }
 
 template <class T>
@@ -1462,7 +1522,9 @@ ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Ordered_MultiSet<T> const &us
   ACE_TRACE ("ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet");
 
   if (this->allocator_ == 0)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   this->copy_nodes (us);
 }
@@ -1517,14 +1579,22 @@ ACE_Ordered_MultiSet<T>::remove (T const &item)
   if (node && (result == 0))
     {
       if (node->prev_)
-        node->prev_->next_ = node->next_;
+        {
+          node->prev_->next_ = node->next_;
+        }
       else
-        head_ = node->next_;
+        {
+          head_ = node->next_;
+        }
 
       if (node->next_)
-        node->next_->prev_ = node->prev_;
+        {
+          node->next_->prev_ = node->prev_;
+        }
       else
-        tail_ = node->prev_;
+        {
+          tail_ = node->prev_;
+        }
 
       --this->cur_size_;
 
@@ -1619,7 +1689,9 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
             }
           else
             // appending to the end of the set
-            tail_ = temp;
+            {
+              tail_ = temp;
+            }
 
           // link up with the preceeding node
           temp->prev_ = position;
@@ -1640,7 +1712,9 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
             }
           else
             // prepending to the start of the set
-            head_ = temp;
+            {
+              head_ = temp;
+            }
 
           // link up with the preceeding node
           temp->next_ = position;
@@ -1661,7 +1735,9 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
 
   ++this->cur_size_;
   if (new_position)
-    *new_position = temp;
+    {
+      *new_position = temp;
+    }
 
   return 0;
 }
@@ -1671,31 +1747,45 @@ ACE_Ordered_MultiSet<T>::locate (T const &item, ACE_DNode<T> *start_position,
                                  ACE_DNode<T> *&new_position) const
 {
   if (! start_position)
-    start_position = this->head_;
+    {
+      start_position = this->head_;
+    }
 
   // If starting before the item, move forward until at or just before
   // item.
   while (start_position && start_position->item_ < item &&
          start_position->next_)
-    start_position = start_position->next_;
+    {
+      start_position = start_position->next_;
+    }
 
   // If starting after the item, move back until at or just after item
   while (start_position && item < start_position->item_ &&
          start_position->prev_)
-    start_position = start_position->prev_;
+    {
+      start_position = start_position->prev_;
+    }
 
   // Save the (approximate) location in the passed pointer.
   new_position = start_position;
 
   // Show the location is after (1), before (-1) , or at (0) the item
   if (!new_position)
-    return 1;
+    {
+      return 1;
+    }
   else if (item < new_position->item_)
-    return 1;
+    {
+      return 1;
+    }
   else if (new_position->item_ < item)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <class T> void
@@ -1706,7 +1796,9 @@ ACE_Ordered_MultiSet<T>::copy_nodes (ACE_Ordered_MultiSet<T> const &us)
   for (ACE_DNode<T> *curr = us.head_;
        curr != 0;
        curr = curr->next_)
-    this->insert_from (curr->item_, insertion_point, &insertion_point);
+    {
+      this->insert_from (curr->item_, insertion_point, &insertion_point);
+    }
 }
 
 template <class T> void
@@ -1816,14 +1908,20 @@ template <class T> bool
 ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 {
   if (this == std::addressof (s))
-    return true;
+    {
+      return true;
+    }
   else if (this->size () != s.size ())
-    return false;
+    {
+      return false;
+    }
 
   size_t const len = s.size ();
   for (size_t slot = 0; slot < len; ++slot)
     if ((*this)[slot] != s[slot])
-      return false;
+      {
+        return false;
+      }
 
   return true;
 }

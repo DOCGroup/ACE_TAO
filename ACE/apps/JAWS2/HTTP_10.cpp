@@ -20,7 +20,9 @@ JAWS_HTTP_10_Helper::HTTP_decode_string (char *path)
           path[j] = static_cast<char> (ACE_OS::strtol (percentcode, (char **) 0, 16));
         }
       else
-        path[j] = path[i];
+        {
+          path[j] = path[i];
+        }
     }
 
   path[j] = path[i];

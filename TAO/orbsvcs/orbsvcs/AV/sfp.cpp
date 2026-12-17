@@ -288,9 +288,13 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
       new_node->fragment_info_.frag_sz = static_cast<CORBA::ULong> (data->length ());
       new_node->fragment_info_.frag_number = 0;
       if (state.frame_.source_ids.length () > 0)
-        new_node->fragment_info_.source_id = state.frame_.source_ids [0];
+        {
+          new_node->fragment_info_.source_id = state.frame_.source_ids [0];
+        }
       else
-        new_node->fragment_info_.source_id = 0;
+        {
+          new_node->fragment_info_.source_id = 0;
+        }
       new_node->data_ = data;
       //          TAO_SFP_Base::dump_buf (data->rd_ptr (),data->length ());
       if (fragment_table->find (state.frame_.sequence_num,fragment_entry) == 0)
@@ -614,7 +618,9 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
       *reinterpret_cast<CORBA::ULong *> (buf + offset) = total_len;
 #else
       if (!stream.do_byte_swap ())
-        *reinterpret_cast<CORBA::ULong *> (buf + offset) = total_len;
+        {
+          *reinterpret_cast<CORBA::ULong *> (buf + offset) = total_len;
+        }
       else
         ACE_CDR::swap_4 (reinterpret_cast<char *> (&total_len),
                          buf + offset);
@@ -714,7 +720,9 @@ TAO_SFP_Base::read_start_message (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> start))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -733,7 +741,9 @@ TAO_SFP_Base::read_start_reply_message (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> start_reply))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -752,7 +762,9 @@ TAO_SFP_Base::read_credit_message (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> credit))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -771,7 +783,9 @@ TAO_SFP_Base::read_endofstream_message (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> endofstream))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -791,7 +805,9 @@ TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> header))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -811,7 +827,9 @@ TAO_SFP_Base::peek_fragment_header (TAO_AV_Transport *transport,
   else
     {
       if (!(input >> fragment))
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -882,12 +900,16 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
           if (frame_info != nullptr)
             {
               if (frame_info->boundary_marker)
+              {
                 flags |= 4;
+              }
               CORBA::Boolean result = TAO_SFP_Base::start_frame (flags,
                                                                  flowProtocol::Frame_Msg,
                                                                  out_stream);
               if (result == 0)
+              {
                 return 0;
+              }
               flowProtocol::my_seq_ulong source_ids;
               source_ids.length (1);
               source_ids [0] = 0;
@@ -903,7 +925,9 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
                                                                  flowProtocol::SimpleFrame_Msg,
                                                                  out_stream);
               if (result == 0)
+              {
                 return 0;
+              }
             }
           TAO_SFP_Base::send_message (this->transport_,
                                       out_stream,
@@ -915,12 +939,16 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
           if (frame_info != nullptr)
             {
               if (frame_info->boundary_marker)
+              {
                 flags |= 4;
+              }
               result = TAO_SFP_Base::start_frame (flags,
                                                   flowProtocol::Frame_Msg,
                                                   out_stream);
               if (result == 0)
+              {
                 return result;
+              }
               flowProtocol::my_seq_ulong source_ids;
               source_ids.length (1);
               source_ids [0] = 0;
@@ -936,7 +964,9 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
                                                                  flowProtocol::SimpleFrame_Msg,
                                                                  out_stream);
               if (result == 0)
+              {
                 return 0;
+              }
             }
           size_t last_len,current_len;
           int message_len = static_cast<int> (out_stream.total_length ());
@@ -969,7 +999,9 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
                   flags = TAO_ENCAP_BYTE_ORDER;
                 }
               if (fragment_mb == nullptr)
+              {
                 break;
+              }
               if (frame_info != nullptr)
                 {
                   TAO_SFP_Base::write_fragment_message (flags,
@@ -1047,7 +1079,9 @@ TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,
       prev_len = message_len;
       message_len += mb->length ();
       if (fragment_mb == nullptr)
+      {
         fragment_mb = temp_mb = mb->duplicate ();
+      }
       if (message_len > TAO_SFP_MAX_PACKET_SIZE)
         {
           // get only the length that we can accomodate.
@@ -1105,7 +1139,9 @@ TAO_SFP_Consumer_Object::TAO_SFP_Consumer_Object (TAO_AV_Callback *callback,
 {
   TAO_AV_PolicyList policies = callback->get_policies ();
   if (policies.length () == 0)
+  {
     return;
+  }
   this->set_policies (policies);
   if (this->max_credit_ > 0)
     {
@@ -1128,7 +1164,9 @@ TAO_SFP_Consumer_Object::handle_input ()
   if (result < 0)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"ERROR in TAO_SFP_Consumer_Object::handle_input"),result);
   if (this->state_.frame_header_.message_type == flowProtocol::EndofStream_Msg)
+  {
     this->callback_->handle_destroy ();
+  }
   if (this->state_.is_complete ())
     {
       this->callback_->receive_frame (this->state_.frame_block_,
@@ -1187,7 +1225,9 @@ TAO_SFP_Producer_Object::handle_input ()
         if (result < 0)
           return result;
       if (!this->credit_sequence_num_)
+      {
         this->credit_sequence_num_ = credit.cred_num;
+      }
       else
         {
           // check that the sequence number is above the last sequence number
@@ -1228,7 +1268,9 @@ int
 TAO_AV_SFP_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"sfp",3) == 0)
+  {
     return 1;
+  }
   return 0;
 }
 

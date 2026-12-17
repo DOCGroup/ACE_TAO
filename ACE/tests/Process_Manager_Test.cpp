@@ -87,7 +87,9 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
   if (debug_test)
     ACE_OS::strcpy (cmd, ACE_TEXT ("-d"));
   else
+  {
     cmd[0] = ACE_TEXT ('\0');
+  }
 
 #if defined (ACE_HAS_WIN32_PRIORITY_CLASS)
   if (my_process_id == 1)
@@ -116,7 +118,9 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
       ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'normal'"));
     }
   else
-    prio[0] = ACE_TEXT ('\0');
+    {
+      prio[0] = ACE_TEXT ('\0');
+    }
 
   ACE_TCHAR pd [16];
   ACE_OS::snprintf (pd, 16, ACE_TEXT (" -p %d"), my_process_id);
@@ -337,7 +341,9 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   if (get_opt.opt_ind () != argc)      // incorrect usage
-    usage (argv[0]);
+    {
+      usage (argv[0]);
+    }
 
   ACE_START_TEST (ACE_TEXT ("Process_Manager_Test"));
 
@@ -347,7 +353,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   int result = 0;
   if ((result = command_line_test ()) != 0)
+  {
     test_status = result;
+  }
 
   // Try the explicit <ACE_Process_Manager::wait> functions
   ACE_Process_Manager mgr;

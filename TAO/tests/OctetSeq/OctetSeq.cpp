@@ -97,13 +97,17 @@ run (char* buf, size_t bufsize,
           TAO_OutputCDR output;
 
           if (writer (output, buf, x) != 0)
+          {
             return -1;
+          }
           writing.stop_incr ();
 
           TAO_InputCDR input (output);
           reading.start_incr ();
           if (reader (input, buf, x) != 0)
+          {
             return -1;
+          }
           reading.stop_incr ();
         }
 

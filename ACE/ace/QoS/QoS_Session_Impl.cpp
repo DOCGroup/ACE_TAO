@@ -307,10 +307,14 @@ ACE_RAPI_Session::qos (ACE_SOCK * /* socket */,
   // If both : call sending_qos () and receiving_qos ()
 
   if (this->flags_ != ACE_QOS_RECEIVER)
-    return this->sending_qos (ace_qos);
+    {
+      return this->sending_qos (ace_qos);
+    }
 
   if (this->flags_ != ACE_QOS_SENDER)
-    return this->receiving_qos (ace_qos);
+    {
+      return this->receiving_qos (ace_qos);
+    }
 
   return 0;
 }

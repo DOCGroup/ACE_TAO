@@ -33,9 +33,13 @@ JAWS_Cached_Allocator<T, ACE_LOCK>::extend_pool ()
     }
 
   if (this->pool_head_ == nullptr)
-    this->pool_head_ = this->pool_tail_ = new_pool;
+    {
+      this->pool_head_ = this->pool_tail_ = new_pool;
+    }
   else
-    this->set_next_pool (this->pool_tail_, new_pool);
+    {
+      this->set_next_pool (this->pool_tail_, new_pool);
+    }
 
   this->pool_tail_ = new_pool;
 }
@@ -67,7 +71,9 @@ template <class T, class ACE_LOCK> void *
 JAWS_Cached_Allocator<T, ACE_LOCK>::malloc (size_t nbytes)
 {
   if (nbytes > sizeof (T))
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_Cached_Mem_Pool_Node<T> *node = 0;
   node = this->free_list_.remove ();

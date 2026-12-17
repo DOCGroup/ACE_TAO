@@ -50,7 +50,9 @@ ACE_Sig_Handler::~ACE_Sig_Handler ()
 {
   for (int s = 1; s < ACE_NSIG; ++s)
     if (ACE_Sig_Handler::signal_handlers_[s])
+    {
       ACE_Sig_Handler::remove_handler_i (s);
+    }
 }
 
 void
@@ -113,7 +115,9 @@ ACE_Sig_Handler::handler_i (int signum,
       return sh;
     }
   else
+  {
     return nullptr;
+  }
 }
 
 ACE_Event_Handler *
@@ -149,19 +153,25 @@ ACE_Sig_Handler::register_handler_i (int signum,
       // Return a pointer to the old ACE_Event_Handler if the user
       // asks for this.
       if (old_sh != nullptr)
+      {
         *old_sh = sh;
+      }
 
       // Make sure that @a new_disp points to a valid location if the
       // user doesn't care...
       if (new_disp == nullptr)
+      {
         new_disp = &sa;
+      }
 
       new_disp->handler (ace_signal_handler_dispatcher);
       new_disp->flags (new_disp->flags () | SA_SIGINFO);
       return new_disp->register_action (signum, old_disp);
     }
   else
+  {
     return -1;
+  }
 }
 
 /// Register an ACE_Event_Handler along with the corresponding SIGNUM.
@@ -198,7 +208,9 @@ ACE_Sig_Handler::remove_handler_i (int signum,
   ACE_Sig_Action sa (SIG_DFL, (sigset_t *) nullptr); // Reset to default disposition.
 
   if (new_disp == nullptr)
+  {
     new_disp = &sa;
+  }
 
   ACE_Event_Handler *eh = ACE_Sig_Handler::signal_handlers_[signum];
   ACE_Sig_Handler::signal_handlers_[signum] = nullptr;
@@ -255,7 +267,9 @@ ACE_Sig_Handler::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext)
   if (eh != nullptr)
     {
       if (eh->handle_signal (signum, siginfo, ucontext) == -1)
+      {
         ACE_Sig_Handler::remove_handler_i (signum);
+      }
 #if defined (ACE_WIN32)
       else
         // Win32 is weird in the sense that it resets the signal
@@ -304,7 +318,9 @@ ACE_SIG_HANDLERS_SET *
 ACE_Sig_Handlers_Set::instance (int signum)
 {
   if (signum <= 0 || signum >= ACE_NSIG)
-    return nullptr; // This will cause problems...
+    {
+      return nullptr; // This will cause problems...
+    }
   else if (ACE_Sig_Handlers_Set::sig_handlers_[signum] == nullptr)
     ACE_NEW_RETURN (ACE_Sig_Handlers_Set::sig_handlers_[signum],
                     ACE_SIG_HANDLERS_SET,
@@ -406,7 +422,9 @@ ACE_Sig_Handlers::register_handler (int signum,
         }
       // If ACE_Sig_Handlers::dispatch() was set we're done.
       else if (sa.handler () == ace_signal_handlers_dispatcher)
-        return ace_sig_adapter->sigkey ();
+        {
+          return ace_sig_adapter->sigkey ();
+        }
 
       // Otherwise, we need to register our handler function so that
       // all signals will be dispatched through ACE.
@@ -415,7 +433,9 @@ ACE_Sig_Handlers::register_handler (int signum,
           // Make sure that new_disp points to a valid location if the
           // user doesn't care...
           if (new_disp == nullptr)
+          {
             new_disp = &sa;
+          }
 
           new_disp->handler (ace_signal_handlers_dispatcher);
 
@@ -440,7 +460,9 @@ ACE_Sig_Handlers::register_handler (int signum,
             }
           else // Return the signal key so that programs can cancel this
             // handler if they want!
-            return ace_sig_adapter->sigkey ();
+            {
+              return ace_sig_adapter->sigkey ();
+            }
         }
     }
 
@@ -496,7 +518,9 @@ ACE_Sig_Handlers::remove_handler (int signum,
           ACE_Sig_Action sa (SIG_DFL, (sigset_t *) nullptr);
 
           if (new_disp == nullptr)
+          {
             new_disp = &sa;
+          }
 
           return new_disp->register_action (signum, old_disp);
         }

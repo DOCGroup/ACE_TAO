@@ -44,7 +44,9 @@ Event_Analyzer::put (ACE_Message_Block *mb, ACE_Time_Value *)
                 this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer")));
 
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL)
+  {
     this->control (mb);
+  }
 
   // Just pass the message along to the next Module in the stream...
   return this->put_next (mb);

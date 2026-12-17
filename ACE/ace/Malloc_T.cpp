@@ -72,7 +72,9 @@ ACE_Cached_Allocator<T, ACE_LOCK>::malloc (size_t nbytes)
 {
   // Check if size requested fits within pre-determined size.
   if (nbytes > sizeof (T))
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_Cached_Mem_Pool_Node<T> *allocated = this->free_list_.remove ();
   return allocated == nullptr ? nullptr : allocated->addr();
@@ -84,7 +86,9 @@ ACE_Cached_Allocator<T, ACE_LOCK>::calloc (size_t nbytes,
 {
   // Check if size requested fits within pre-determined size.
   if (nbytes > sizeof (T))
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_Cached_Mem_Pool_Node<T> *allocated = this->free_list_.remove ();
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
@@ -144,7 +148,9 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::malloc (size_t nbytes)
 {
   // Check if size requested fits within pre-determined size.
   if (nbytes > chunk_size_)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_Cached_Mem_Pool_Node<char> *allocated = this->free_list_.remove ();
   return allocated == nullptr ? nullptr : allocated->addr();
@@ -156,7 +162,9 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::calloc (size_t nbytes,
 {
   // Check if size requested fits within pre-determined size.
   if (nbytes > chunk_size_)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_Cached_Mem_Pool_Node<char> *allocated = this->free_list_.remove ();
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
@@ -377,7 +385,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::dump () const
   this->cb_ptr_->dump ();
 #if defined (ACE_HAS_MALLOC_STATS)
   if (this->cb_ptr_ != nullptr)
-    this->cb_ptr_->malloc_stats_.dump ();
+    {
+      this->cb_ptr_->malloc_stats_.dump ();
+    }
 #endif /* ACE_HAS_MALLOC_STATS */
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -392,7 +402,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::print_stats () const
   ACE_GUARD (ACE_LOCK, ace_mon, *this->lock_);
 
   if (this->cb_ptr_ == nullptr)
-    return;
+    {
+      return;
+    }
   this->cb_ptr_->malloc_stats_.dump ();
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) contents of freelist:\n")));
@@ -407,7 +419,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::print_stats () const
                   currp->size_,
                   currp->size_ * sizeof (MALLOC_HEADER)));
       if (currp == this->cb_ptr_->freep_)
-        break;
+        {
+          break;
+        }
     }
 }
 #endif /* ACE_HAS_MALLOC_STATS */
@@ -490,7 +504,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::open ()
         }
     }
   else
-    ++this->cb_ptr_->ref_counter_;
+    {
+      ++this->cb_ptr_->ref_counter_;
+    }
   return 0;
 }
 
@@ -589,7 +605,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::remove ()
 
   // Remove the ACE_LOCK.
   if (this->delete_lock_)
-    this->lock_->remove ();
+    {
+      this->lock_->remove ();
+    }
 
   // Give the memory pool a chance to release its resources.
   int const result = this->memory_pool_.release ();
@@ -615,7 +633,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
 #endif /* !ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
   if (this->cb_ptr_ == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // Round up request to a multiple of the MALLOC_HEADER size.
   size_t const nunits =
@@ -773,7 +793,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_free (void *ap)
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
   if (ap == nullptr || this->cb_ptr_ == nullptr)
-    return;
+    {
+      return;
+    }
 
   // Adjust AP to point to the block MALLOC_HEADER
   MALLOC_HEADER *blockp = (static_cast<MALLOC_HEADER *> (ap)) - 1;
@@ -803,7 +825,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_free (void *ap)
           blockp->next_block_ = currp->next_block_->next_block_;
         }
       else
-        blockp->next_block_ = currp->next_block_;
+        {
+          blockp->next_block_ = currp->next_block_;
+        }
 
       // Join to lower neighbor.
       if ((currp + currp->size_) == blockp)
@@ -813,7 +837,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_free (void *ap)
           currp->next_block_ = blockp->next_block_;
         }
       else
-        currp->next_block_ = blockp;
+        {
+          currp->next_block_ = blockp;
+        }
 
       ACE_MALLOC_STATS (--this->cb_ptr_->malloc_stats_.ninuse_);
       this->cb_ptr_->freep_ = currp;
@@ -833,7 +859,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_find (char const *name)
 #endif /* !ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
   if (!this->cb_ptr_)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_SEH_TRY
     {
@@ -854,7 +882,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_bind (char const *name,
                                                              void *pointer)
 {
   if (!this->cb_ptr_)
-    return -1;
+    {
+      return -1;
+    }
 
   // Combine the two allocations into one to avoid overhead...
   NAME_NODE *new_node {};
@@ -924,7 +954,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::find (char const *name,
   NAME_NODE *node = static_cast<NAME_NODE *> (this->shared_find (name));
 
   if (node == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   pointer = (char *) node->pointer_;
   return 0;
@@ -946,7 +978,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
   if (this->cb_ptr_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   size_t count = 0;
   // Avoid dividing by 0...
@@ -957,7 +991,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
   do {
     size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
     if (avail_size * sizeof (MALLOC_HEADER) >= size)
-      count += avail_size * sizeof (MALLOC_HEADER) / size;
+      {
+        count += avail_size * sizeof (MALLOC_HEADER) / size;
+      }
     currp = currp->next_block_;
   }
   while (currp != this->cb_ptr_->freep_);
@@ -981,7 +1017,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::unbind (char const *name, void *
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
   if (this->cb_ptr_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   NAME_NODE *prev {};
 
@@ -994,12 +1032,18 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::unbind (char const *name, void *
           pointer = (char *) curr->pointer_;
 
           if (prev == nullptr)
-            this->cb_ptr_->name_head_ = curr->next_;
+            {
+              this->cb_ptr_->name_head_ = curr->next_;
+            }
           else
-            prev->next_ = curr->next_;
+            {
+              prev->next_ = curr->next_;
+            }
 
           if (curr->next_)
-            curr->next_->prev_ = prev;
+            {
+              curr->next_->prev_ = prev;
+            }
 
           // This will free up both the node and the name due to our
           // clever trick in <bind>!
@@ -1085,7 +1129,9 @@ ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1099,7 +1145,9 @@ ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1118,11 +1166,15 @@ ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::advance ()
   this->curr_ = this->curr_->next_;
 
   if (this->name_ == nullptr)
-    return this->curr_ != nullptr;
+    {
+      return this->curr_ != nullptr;
+    }
 
   while (this->curr_ != nullptr
          && std::strcmp (this->name_, this->curr_->name ()) != 0)
-    this->curr_ = this->curr_->next_;
+    {
+      this->curr_ = this->curr_->next_;
+    }
 
   return this->curr_ != nullptr;
 }
@@ -1180,7 +1232,9 @@ ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1194,7 +1248,9 @@ ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1213,11 +1269,15 @@ ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::advance ()
   this->curr_ = this->curr_->prev_;
 
   if (this->name_ == nullptr)
-    return this->curr_ != nullptr;
+    {
+      return this->curr_ != nullptr;
+    }
 
   while (this->curr_ != nullptr
          && std::strcmp (this->name_, this->curr_->name ()) != 0)
-    this->curr_ = this->curr_->prev_;
+    {
+      this->curr_ = this->curr_->prev_;
+    }
 
   return this->curr_ != nullptr;
 }

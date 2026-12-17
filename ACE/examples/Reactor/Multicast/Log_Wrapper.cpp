@@ -30,7 +30,9 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
   ACE_utsname host_data;
 
   if (ACE_OS::uname (&host_data) < 0)
+  {
     return -1;
+  }
 
   if ((host_info = ACE_OS::gethostbyname (host_data.nodename)) == 0)
     return -1;

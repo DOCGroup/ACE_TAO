@@ -57,7 +57,9 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     }
 
     if (has_et_exp)
+    {
       et_exp += " or ";
+    }
     et_exp += "(";
 
     has_et_exp = has_et_exp || 1;
@@ -72,7 +74,9 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     if (! t)
     {
       if (!d)
+      {
         et_exp += " and ";
+      }
 
       et_exp += "$type_name=='";
       et_exp += exp.event_types [ii].type_name.in ();
@@ -93,9 +97,13 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     exp_str += "))";
   }
   else if (has_et_exp)
-    exp_str = et_exp;
+    {
+      exp_str = et_exp;
+    }
   else if (valid_constraint)
-    exp_str = exp.constraint_expr.in ();
+    {
+      exp_str = exp.constraint_expr.in ();
+    }
 
   if (TAO_debug_level > 0)
     {

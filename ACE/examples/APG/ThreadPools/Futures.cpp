@@ -107,12 +107,16 @@ public:
       {
         ACE_Method_Request *request = this->queue_.dequeue ();
         if (request == nullptr)
+        {
           return -1;
+        }
 
         // Invoke the request
         int result = request->call ();
         if (result == -1)
+        {
           break;
+        }
 
         // Return to work.
         this->manager_->return_to_work (this);
@@ -206,7 +210,9 @@ private:
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, nullptr)
 
       while (this->workers_.is_empty ())
-        workers_cond_.wait ();
+        {
+          workers_cond_.wait ();
+        }
 
     Worker *worker = nullptr;
     this->workers_.dequeue_head (worker);

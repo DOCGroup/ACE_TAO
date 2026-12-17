@@ -43,7 +43,9 @@ ACE_TS_Clerk_Handler::timeout (long to)
 {
   ACE_TRACE ("ACE_TS_Clerk_Handler::timeout");
   if (to > this->max_timeout_)
+  {
     to = this->max_timeout_;
+  }
 
   this->timeout_ = to;
 }
@@ -59,7 +61,9 @@ ACE_TS_Clerk_Handler::timeout ()
   this->timeout_ *= 2;
 
   if (this->timeout_ > this->max_timeout_)
+  {
     this->timeout_ = this->max_timeout_;
+  }
 
   return old_timeout;
 }
@@ -178,7 +182,9 @@ ACE_TS_Clerk_Handler::handle_input (ACE_HANDLE)
   // We're getting a time update message from a server
   ACE_Time_Request reply;
   if (this->recv_reply (reply) != 0)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Get current local time
@@ -383,7 +389,9 @@ ACE_TS_Clerk_Processor::update_time ()
       if ((*handler)->state () == ACE_TS_Clerk_Handler::ESTABLISHED)
         {
           if ((*handler)->send_request (this->cur_sequence_num_, time_info) == -1)
-            return -1;
+            {
+              return -1;
+            }
           // Check if sequence numbers match; otherwise discard
           else if (expected_sequence_num != 0 &&
                    time_info.sequence_num_ == expected_sequence_num)
@@ -429,7 +437,9 @@ ACE_TS_Clerk_Processor::fini ()
 
   // Cancel the timer
   if (this->timer_id_ != -1)
+  {
     ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+  }
 
   // Destroy all the handlers
   ACE_TS_Clerk_Handler **handler {};
@@ -537,7 +547,9 @@ ACE_TS_Clerk_Processor::initiate_connection (ACE_TS_Clerk_Handler *handler,
           else
             // Failures on synchronous connects are reported as errors
             // so that the caller can decide how to proceed.
-            return -1;
+            {
+              return -1;
+            }
         }
       else
         {
