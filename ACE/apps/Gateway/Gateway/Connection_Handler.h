@@ -34,7 +34,7 @@ class Connection_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
   /// Default constructor (needed to make @c ACE_Connector happy).
-  Connection_Handler ();
+  Connection_Handler () = default;
 
   /// Real constructor.
   Connection_Handler (Connection_Config_Info const &);

@@ -54,7 +54,7 @@ private:
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker ();
+  Worker () = default;
 
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;

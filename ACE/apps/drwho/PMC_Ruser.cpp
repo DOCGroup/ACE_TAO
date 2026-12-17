@@ -196,5 +196,3 @@ PMC_Ruser::process ()
                   "\n"));
     }
 }
-
-PMC_Ruser::PMC_Ruser () = default;

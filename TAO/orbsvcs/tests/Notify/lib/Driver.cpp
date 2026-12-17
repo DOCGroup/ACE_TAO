@@ -104,8 +104,6 @@ TAO_Notify_Tests_Worker::svc ()
 
 /*****************************************************************/
 
-TAO_Notify_Tests_ORB_Run_Worker::TAO_Notify_Tests_ORB_Run_Worker () = default;
-
 void
 TAO_Notify_Tests_ORB_Run_Worker::orb (CORBA::ORB_ptr orb)
 {

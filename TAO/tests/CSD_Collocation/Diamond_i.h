@@ -11,7 +11,7 @@ class Top_i : public POA_Diamond::Top
 {
 public:
   /// Constructor and destructor.
-  Top_i ();
+  Top_i () = default;
   ~Top_i () override;
   // Ctor and dtor.
 
@@ -38,7 +38,7 @@ class Right_i : public POA_Diamond::Right
 {
 public:
   /// Constructor and destructor.
-  Right_i ();
+  Right_i () = default;
   ~Right_i () override;
   // Ctor, dtor.
 
@@ -57,7 +57,7 @@ class Buttom_i : public POA_Diamond::Buttom
 {
 public:
   /// Constructor and destructor.
-  Buttom_i ();
+  Buttom_i () = default;
   ~Buttom_i () override;
   // Ctor, dtor.
 
