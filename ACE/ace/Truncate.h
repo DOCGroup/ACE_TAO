@@ -17,7 +17,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Global_Macros.h"
-#include "ace/If_Then_Else.h"
 #include <limits>
 #include <type_traits>
 
@@ -252,7 +251,7 @@ namespace ACE_Utils
 
     static constexpr bool USABLE = USE_LEFT || USE_RIGHT;
 
-    using promote_type = typename ACE::If_Then_Else<USE_LEFT, LEFT, typename ACE::If_Then_Else<USE_RIGHT, RIGHT, void>::result_type>::result_type;
+    using promote_type = std::conditional_t<USE_LEFT, LEFT, std::conditional_t<USE_RIGHT, RIGHT, void>>;
 
     static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
     {
@@ -293,7 +292,9 @@ namespace ACE_Utils
   template<typename LEFT, typename RIGHT>
   struct Comparator
   {
-    using comp_type = typename ACE::If_Then_Else<Fast_Comparator<LEFT, RIGHT>::USABLE, Fast_Comparator<LEFT, RIGHT>, Safe_Comparator<LEFT, RIGHT, Sign_Check<LEFT>::is_signed, Sign_Check<RIGHT>::is_signed>>::result_type;
+    using comp_type = std::conditional_t<Fast_Comparator<LEFT, RIGHT>::USABLE, Fast_Comparator<LEFT, RIGHT>,
+                                         Safe_Comparator<LEFT, RIGHT, Sign_Check<LEFT>::is_signed,
+                                                         Sign_Check<RIGHT>::is_signed>>;
   };
 
   /**
@@ -313,13 +314,14 @@ namespace ACE_Utils
                             || (sizeof(FROM) == sizeof (TO)
                                 && Sign_Check<FROM>::is_signed == 0));
 
-    using comp_to_type = typename ACE::If_Then_Else<MAX_FROM_GT_MAX_TO, FROM, TO>::result_type;
+    using comp_to_type = std::conditional_t<MAX_FROM_GT_MAX_TO, FROM, TO>;
 
     // Take advantage of knowledge that we're casting a positive value
     // to a type large enough to hold it so that we can bypass
     // negative value checks at compile-time.  Otherwise fallback on
     // the safer comparison.
-    using comparator = typename ACE::If_Then_Else<MAX_FROM_GT_MAX_TO, Fast_Comparator<FROM, comp_to_type>, typename Comparator<FROM, comp_to_type>::comp_type>::result_type;
+    using comparator = std::conditional_t<MAX_FROM_GT_MAX_TO, Fast_Comparator<FROM, comp_to_type>,
+                                          typename Comparator<FROM, comp_to_type>::comp_type>;
 
     /// Truncate a value of type @c FROM to value of type @c TO, if
     /// the value is larger than the maximum of value of type @c TO.
@@ -381,12 +383,8 @@ namespace ACE_Utils
     // If the size of FROM is less than the size of TO, "val" will
     // never be greater than the maximum "TO" value, so there is no
     // need to attempt to truncate.
-    using truncator = typename ACE::If_Then_Else<
-      (sizeof (FROM) < sizeof (TO)),
-      Noop_Truncator<FROM, TO>,
-      Truncator<FROM, TO>>::result_type;
-
-    return truncator() (val);
+    using truncator = std::conditional_t<(sizeof (FROM) < sizeof (TO)), Noop_Truncator<FROM, TO>, Truncator<FROM, TO>>;
+    return truncator () (val);
   }
 
 } // namespace ACE_Utils
