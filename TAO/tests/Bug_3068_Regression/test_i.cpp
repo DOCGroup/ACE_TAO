@@ -22,7 +22,9 @@ Callback_i::callback_method (CORBA::OctetSeq const &)
 {
   static int count = 0;
   if (count++ > 0)
+  {
     ACE_OS::exit (0);
+  }
 }
 
 CORBA::Long
@@ -39,7 +41,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback)
 void
 Simple_Server_i::ow_test ()
 {
-  int iter = this->ow_count_++;
+  int const iter = this->ow_count_++;
   ACE_DEBUG ((LM_DEBUG, "%t: Invoking ow test, iter = %d\n", iter));
 }
 

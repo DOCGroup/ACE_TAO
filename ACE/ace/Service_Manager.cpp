@@ -220,7 +220,7 @@ ACE_Service_Manager::list_services ()
 
       if (len > 0)
         {
-          ssize_t n = this->client_stream_.send_n (buf, len);
+          ssize_t const n = this->client_stream_.send_n (buf, len);
 
           if (n <= 0 && errno != EPIPE)
             {

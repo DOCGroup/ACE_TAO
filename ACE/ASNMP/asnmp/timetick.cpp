@@ -125,14 +125,20 @@ char const *TimeTicks::to_string ()
   hseconds = tt;
 
   if (days == 0)
-    ACE_OS::sprintf( output_buffer,"%ld:%02ld:%02ld.%02ld", hours,
-                     minutes,seconds,hseconds);
+    {
+      ACE_OS::sprintf( output_buffer,"%ld:%02ld:%02ld.%02ld", hours,
+                       minutes,seconds,hseconds);
+    }
   else if (days == 1)
-    ACE_OS::sprintf( output_buffer,"1 day %ld:%02ld:%02ld.%02ld", hours,
-                     minutes,seconds,hseconds);
+    {
+      ACE_OS::sprintf( output_buffer,"1 day %ld:%02ld:%02ld.%02ld", hours,
+                       minutes,seconds,hseconds);
+    }
   else
-    ACE_OS::sprintf( output_buffer,"%ld days, %ld:%02ld:%02ld.%02ld",
-                     days, hours, minutes, seconds, hseconds);
+    {
+      ACE_OS::sprintf( output_buffer,"%ld days, %ld:%02ld:%02ld.%02ld",
+                       days, hours, minutes, seconds, hseconds);
+    }
 
   return output_buffer;
 }

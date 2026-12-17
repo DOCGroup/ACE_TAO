@@ -62,7 +62,7 @@ class Multiple
   int init_CosEC ();
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// An instance of the name client used for resolving the factory
   /// objects.

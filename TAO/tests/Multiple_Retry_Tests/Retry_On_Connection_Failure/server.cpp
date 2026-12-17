@@ -46,14 +46,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -64,9 +68,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (hello_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (hello.in ());
 
@@ -76,9 +80,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       IORTable::Table_var table =
         IORTable::Table::_narrow (table_object.in ());
       if (CORBA::is_nil (table.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the IORTable.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the IORTable.\n"),
+                            1);
+        }
       table->bind ("Simple_Server", ior.in ());
 
       // Output the IOR to the <ior_output_file>

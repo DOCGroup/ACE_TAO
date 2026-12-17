@@ -77,7 +77,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Manager manager;
+  Manager manager {};
 
   try
     {
@@ -86,14 +86,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // the command line arguments
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Merge the different IORS
       manager.make_merged_iors ();
 
       // Write IOR to file
       if (manager.write_to_files ())
+      {
         return -1;
+      }
 
       ACE_OS::sleep (sleep_delay);
 
@@ -145,7 +149,9 @@ Manager::make_merged_iors ()
     this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
   if (CORBA::is_nil (IORM.in()))
+  {
     return -1;
+  }
 
   TAO_IOP::TAO_IOR_Manipulation_var iorm =
     TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());

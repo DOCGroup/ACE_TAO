@@ -94,7 +94,10 @@ TAO_Connector::corbaloc_scan (char const *str, size_t &len)
     {
       len = (slash_pos - str);
     }
-  else len = comma_pos - str;
+  else
+    {
+      len = comma_pos - str;
+    }
   return this->make_profile ();
 }
 
@@ -313,7 +316,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
        ep = ep->next_filtered(this->orb_core(),root_ep))
     {
       TAO_Base_Transport_Property desc2(ep,0);
-      size_t busy_count = 0;
+      size_t busy_count {};
       if (tcm.find_transport (std::addressof (desc2), base_transport, busy_count) ==
           TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
         {
@@ -335,7 +338,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
   // connection establishment. Maybe a custom wait strategy is needed
   // at this point to register several potential transports so that
   // when one succeeds the rest are cancelled or closed.
-  unsigned int endpoint_count = 0;
+  unsigned int endpoint_count {};
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(),nullptr);
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
@@ -414,7 +417,7 @@ TAO_Connector::wait_for_transport (TAO::Profile_Transport_Resolver *r,
       // another thread has called ORB::run() prior to this attempted
       // connection, the wait() call will block forever (or until the ORB
       // thread leaves the reactor, which may not happen).
-      int result = 0;
+      int result {};
       if (timeout == nullptr && !r->blocked_connect ())
         {
           ACE_Time_Value tv (0, 500);
@@ -502,7 +505,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
       // Find a connection in the cache
       // If transport found, reference count is incremented on assignment
       TAO_Transport *base_transport {};
-      size_t busy_count = 0;
+      size_t busy_count {};
       TAO::Transport_Cache_Manager::Find_Result found =
           tcm.find_transport (desc,
                               base_transport,
@@ -539,7 +542,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
             {
               if (TAO_debug_level > 4)
                 {
-                  TAO::Connection_Role cr = base_transport->opened_as ();
+                  TAO::Connection_Role const cr = base_transport->opened_as ();
 
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - Transport_Connector::connect, ")
@@ -934,9 +937,11 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("%d transports, ["),
                   count));
       for (unsigned int i = 0; i < count; i++)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("%B%C"),transport[i]->id (),
-                    (i < (count -1) ? ", " : "]\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("%B%C"),transport[i]->id (),
+                      (i < (count -1) ? ", " : "]\n")));
+        }
     }
 
   int result = -1;

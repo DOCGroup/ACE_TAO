@@ -33,7 +33,7 @@ log2_test ()
 int
 ace_debug_test ()
 {
-  int test_status = 0;
+  int const test_status = 0;
 
   // Check if ACE::debug() is by default false when no ACE_DEBUG environment variable
   // is there
@@ -41,12 +41,16 @@ ace_debug_test ()
   if (debug == nullptr)
     {
       if (ACE::debug())
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("ACE::debug() returns true.\n")));
+      }
     }
   else
     {
       if (!ACE::debug())
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("ACE::debug() returns false.\n")));
+      }
     }
 
   return test_status;
@@ -116,7 +120,9 @@ run_main (int, ACE_TCHAR *[])
   }
 
   if ((result = ace_debug_test ()) != 0)
+  {
       status = result;
+  }
 
   ACE_END_TEST;
   return status;

@@ -24,7 +24,7 @@ public:
   }
 
 private:
-  ACE_Thread_Mutex mutex_;
+  ACE_Thread_Mutex mutex_ {};
 };
 // Listing 1
 // Listing 2 code/ch12
@@ -45,7 +45,9 @@ public:
     ACE_DEBUG
       ((LM_DEBUG, ACE_TEXT ("(%t) Handler Thread running\n")));
     for (int i=0; i < NUM_USES; i++)
-      this->rep_.update_device (i);
+      {
+        this->rep_.update_device (i);
+      }
     return 0;
   }
 

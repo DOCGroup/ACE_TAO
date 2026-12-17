@@ -23,9 +23,13 @@ ACE_Activation_Queue::dump () const
               this->delete_queue_));
   ACELIB_DEBUG ((LM_INFO, ACE_TEXT ("queue_:\n")));
   if (this->queue_)
-    this->queue_->dump ();
+    {
+      this->queue_->dump ();
+    }
   else
-    ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(nullptr)\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(nullptr)\n")));
+    }
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */

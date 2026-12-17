@@ -20,7 +20,7 @@ ORB_Task::svc ()
         orb_->string_to_object (
           "corbaloc:iiop:10.175.12.99:15025/NameService");
 
-    CORBA::PolicyList policies;
+    CORBA::PolicyList policies {};
 
     TimeBase::TimeT timeout = 5000 * 10000;
 

@@ -95,13 +95,17 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
     {
       TAO_InputCDR cdr_component (reinterpret_cast<char const *> (component.component_data.get_buffer ()),
                                   component.component_data.length ());
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if ((cdr_component >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      {
         return -1;
+      }
       cdr_component.reset_byte_order (static_cast<int> (byte_order));
 
       if (cdr_component >> this->ssl_endpoint_.ssl_component_)
+      {
         ssl_component_found = 1;
+      }
       else
       {
         return -1;
@@ -178,7 +182,9 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
 
   // Make sure we have a TAO_SSLIOP_Profile.
   if (op == nullptr)
+  {
     return 0;
+  }
 
   // Now verify TAO_SSLIOP_Endpoint equivalence.
   TAO_SSLIOP_Endpoint const *other_endp = std::addressof (op->ssl_endpoint_);
@@ -191,7 +197,9 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
         other_endp = other_endp->next_;
       }
       else
+      {
         return 0;
+      }
     }
 
   return 1;
@@ -245,7 +253,9 @@ TAO_SSLIOP_Profile::encode_endpoints ()
       if (((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
            == 0)
           || (out_cdr << endpoints) == 0)
+      {
         return -1;
+      }
 
       CORBA::ULong const length = static_cast<CORBA::ULong> (out_cdr.total_length ());
 
@@ -290,13 +300,17 @@ TAO_SSLIOP_Profile::decode_tagged_endpoints ()
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      {
         return -1;
+      }
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       TAO_SSLEndpointSequence endpoints;
       if ((in_cdr >> endpoints) == 0)
+      {
         return -1;
+      }
 
       // Use information extracted from the tagged component to
       // populate the profile.  Begin from the end of the sequence to

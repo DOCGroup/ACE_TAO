@@ -16,7 +16,7 @@
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 int use_rt_corba = 0;
-int nthreads = 0;
+int nthreads {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -106,10 +106,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the ior to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
-                              1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s",
+                             ior_output_file),
+                                1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 

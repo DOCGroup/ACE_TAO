@@ -45,7 +45,7 @@ protected:
   void work (TYPE* object) override;
 
   /// The id we're looking for.
-  TAO_Notify_Object::ID id_;
+  TAO_Notify_Object::ID id_ {};
 
   /// The result
   TYPE* result_ {};

@@ -23,7 +23,7 @@ namespace TAO
     {
       for (CORBA::ULong i = 0; i < policy_set.num_policies (); i++)
         {
-          CORBA::Policy_var policy = policy_set.get_policy_by_index (i);
+          CORBA::Policy_var const policy = policy_set.get_policy_by_index (i);
 
           this->update_policy (policy.in ());
         }

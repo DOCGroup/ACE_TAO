@@ -110,10 +110,10 @@ protected:
   ACE_INET_Addr local_addr_;
 
   /// The assigned connection ID of this entry.
-  CONNECTION_ID connection_id_;
+  CONNECTION_ID connection_id_ {};
 
   /// The total number of bytes sent/received on this proxy.
-  size_t total_bytes_;
+  size_t total_bytes_ {};
 
   /// The current state of the proxy.
   State state_;
@@ -126,7 +126,7 @@ protected:
 
   /// Indicates which role the proxy plays ('S' == Supplier and 'C' ==
   /// Consumer).
-  char connection_role_;
+  char connection_role_ {};
 
   /// Reference to the @c Event_Channel that we use to forward all
   /// the events from Consumers and Suppliers.

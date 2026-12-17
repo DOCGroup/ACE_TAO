@@ -22,9 +22,11 @@ ACE_Client_Logging_Handler::ACE_Client_Logging_Handler (ACE_HANDLE output_handle
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   if (ACE_Reactor::instance ()->register_handler (SIGPIPE,
                                                   this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%n: %p\n"),
-                ACE_TEXT ("register_handler (SIGPIPE)")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%n: %p\n"),
+                  ACE_TEXT ("register_handler (SIGPIPE)")));
+    }
 #endif /* !ACE_LACKS_UNIX_SIGNALS */
 }
 
@@ -59,16 +61,20 @@ ACE_Client_Logging_Handler::open (void *)
        this,
        ACE_Event_Handler::READ_MASK
        | ACE_Event_Handler::EXCEPT_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%n: %p\n"),
-                       ACE_TEXT ("register_handler")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n: %p\n"),
+                         ACE_TEXT ("register_handler")),
+                         -1);
+    }
   // Figure out what remote port we're really bound to.
   if (this->peer ().get_remote_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_remote_addr")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_remote_addr")),
+                        -1);
+    }
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Connected to client on handle %H\n"),
               this->peer ().get_handle ()));
@@ -127,7 +133,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   ACE_SPIPE_Stream spipe;
   spipe.set_handle (handle);
-  int flags = 0;
+  int flags {};
 
   // We've got a framed IPC mechanism, so we can just to a <recv>.
   ssize_t result = spipe.recv (std::addressof (header_msg),
@@ -172,16 +178,20 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
            ACE_Event_Handler::READ_MASK
            | ACE_Event_Handler::EXCEPT_MASK
            | ACE_Event_Handler::DONT_CALL) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%n: %p\n"),
-                           ACE_TEXT ("remove_handler")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%n: %p\n"),
+                             ACE_TEXT ("remove_handler")),
+                            0);
+        }
       if (handle == this->peer ().get_handle ())
         {
           this->peer ().close ();
         }
       else
+      {
         ACE_OS::closesocket (handle);
+      }
       // Release the memory to prevent a leak.
       return 0;
       /* NOTREACHED */
@@ -271,9 +281,11 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
            ACE_Event_Handler::READ_MASK
            | ACE_Event_Handler::EXCEPT_MASK
            | ACE_Event_Handler::DONT_CALL) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%n: %p\n"),
-                    ACE_TEXT ("remove_handler")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%n: %p\n"),
+                      ACE_TEXT ("remove_handler")));
+        }
 
       ACE_OS::closesocket (handle);
       return 0;
@@ -296,9 +308,11 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   // Forward the logging record to the server.
   if (this->send (log_record) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("send")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("send")));
+    }
   return 0;
 }
 
@@ -315,7 +329,9 @@ int
 ACE_Client_Logging_Handler::close (u_long)
 {
   if (this->logging_output_ != ACE_STDERR)
+  {
     ACE_OS::closesocket (this->logging_output_);
+  }
 
   this->destroy ();
   return 0;
@@ -418,9 +434,11 @@ ACE_Client_Logging_Handler::send (ACE_Log_Record &log_record)
             this->logging_output_ = ACE_STDERR;
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "Sent logging message %s successfully to Server Logging Daemon!\n",
-                    log_record.priority_name (ACE_Log_Priority (log_record.type ()))));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Sent logging message %s successfully to Server Logging Daemon!\n",
+                      log_record.priority_name (ACE_Log_Priority (log_record.type ()))));
+        }
     }
 
   return 0;
@@ -520,9 +538,13 @@ ACE_Client_Logging_Acceptor::info (ACE_TCHAR **strp, size_t length) const
                    "# client logging daemon\n");
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     ACE_OS::strncpy (*strp, buf, length);
+  }
   return ACE_OS::strlen (buf);
 }
 
@@ -539,9 +561,11 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
 {
   // We'll log *our* error and debug messages to stderr!
   if (ACE_LOG_MSG->open (ACE_TEXT ("Client Logging Service")) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Can't open ACE_Log_Msg\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Can't open ACE_Log_Msg\n")),
+                        -1);
+    }
 
   // Use the options hook to parse the command line arguments and set
   // options.
@@ -553,10 +577,12 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
 
   // Initialize the acceptor endpoint.
   if (this->open (LOGGING_ADDR (this->logger_key_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       this->logger_key_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         this->logger_key_),
+                        -1);
+    }
 
   // Establish connection with the server.
   ACE_SOCK_Connector con;
@@ -568,10 +594,12 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
 
   // Figure out what local port we're really bound to.
   if (this->acceptor ().get_local_addr (lserver_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_local_addr")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_local_addr")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Starting up Client Logging Daemon, ")
@@ -583,10 +611,12 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
 
   // Figure out what local port we're really bound to.
   if (this->acceptor ().get_local_addr (lserver_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_local_addr")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_local_addr")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Starting up Client Logging Daemon, ")
@@ -616,10 +646,12 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
     {
       // Figure out what remote port we're really bound to.
       if (stream.get_remote_addr (server_addr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("get_remote_addr")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("get_remote_addr")),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Client Logging Daemon is connected to Server ")
                   ACE_TEXT ("Logging Daemon %C on port %d on handle %H\n"),
@@ -676,16 +708,20 @@ ACE_Client_Logging_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
       }
       ACE_TCHAR *local_addr_cstr = local_addr_str.rep ();
       if (-1 == local_addr_.string_to_addr (ACE_TEXT_ALWAYS_CHAR (local_addr_cstr)))
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), local_addr_cstr));
+      }
       delete [] local_addr_cstr;
     }
 
   if (this->server_addr_.set (this->server_port_,
                               this->server_host_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       this->server_host_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         this->server_host_),
+                        -1);
+    }
   return 0;
 }
 

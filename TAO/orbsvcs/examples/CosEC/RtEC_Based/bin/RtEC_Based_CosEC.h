@@ -76,13 +76,13 @@ protected:
   const ACE_TCHAR *rt_service_name;
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Reference to the root poa.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
   /// A naming context.
-  CosNaming::NamingContext_var naming_;
+  CosNaming::NamingContext_var naming_ {};
 
   /// Flag to indicate if the RtEC is local/remote,
   /// 0 => local, 1 => remote, default is local.

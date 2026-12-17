@@ -45,7 +45,7 @@ RPS_Monitor::loads ()
 {
   ACE_Time_Value const current_time = ACE_OS::gettimeofday ();
 
-  ACE_Time_Value elapsed_time;
+  ACE_Time_Value elapsed_time {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, monitor, this->lock_, nullptr);

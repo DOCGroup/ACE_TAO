@@ -68,7 +68,7 @@ Test_String_Sequence::init_parameters (Param_Test_ptr)
     "four"
   };
 
-  CORBA::ULong len = sizeof(choiceList)/sizeof(char *) - 1;
+  CORBA::ULong const len = sizeof(choiceList)/sizeof(char *) - 1;
 
   // set the length of the sequences
   this->in_->length (len);
@@ -97,7 +97,7 @@ Test_String_Sequence::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::StringSeq_out out (this->out_.out ());
+      CORBA::StringSeq_out const out (this->out_.out ());
 
       this->ret_ = objref->test_strseq (this->in_.in (),
                                         this->inout_.inout (),
@@ -154,7 +154,9 @@ Test_String_Sequence::print_values ()
                   this->in_[i]? (char const *)this->in_[i]:"<nul>"));
     }
   if (!this->in_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); i++)
     {
@@ -165,7 +167,9 @@ Test_String_Sequence::print_values ()
                   (this->inout_[i]? (char const *)this->inout_[i]:"<nul>")));
     }
   if (!this->inout_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->out_.ptr () && (i < this->out_->length ()); i++)
     {
@@ -176,7 +180,9 @@ Test_String_Sequence::print_values ()
                   (this->out_[i]? (char const *)this->out_[i]:"<nul>")));
     }
   if (!this->out_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nout sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); i++)
     {
@@ -187,6 +193,8 @@ Test_String_Sequence::print_values ()
                   (this->ret_[i]? (char const *)this->ret_[i]:"<nul>")));
     }
   if (!this->ret_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
 }

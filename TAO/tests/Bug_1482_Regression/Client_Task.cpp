@@ -28,7 +28,7 @@ Client_Task::svc ()
               this->receiver_->sendc_next_prime (this->handler_var_.in ());
             }
 
-          CORBA::Short repl = 0;
+          CORBA::Short repl {};
           while (repl != 25)
             {
               CORBA::Boolean pending =

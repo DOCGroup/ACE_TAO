@@ -31,9 +31,11 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (get_opts.opt_arg (), "w");
 
         if (this->ior_output_file_ == nullptr)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case '?':
       default:
@@ -111,9 +113,11 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
           return -1;
         }
       else if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Object Group Factory ior: %s\n",
-                    ior.in ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Object Group Factory ior: %s\n",
+                      ior.in ()));
+        }
     }
   catch (CORBA::Exception const & ex)
     {

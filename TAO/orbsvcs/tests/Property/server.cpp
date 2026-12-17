@@ -19,11 +19,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Using naming server.
       TAO_Naming_Client my_name_client;
@@ -45,13 +47,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       propsetdef_name[0].id = CORBA::string_dup ("PropertySetDef");
       my_name_client->bind (propsetdef_name,
                             propsetdef.in ());
-      CORBA::Any any_val;
+      CORBA::Any any_val {};
 
       // Make this IOR as one of the properties in there.
       any_val <<= propsetdef.in ();
 
       CORBA::Object_var ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in());
-      CORBA::Object_ptr ior_ptr = ior.in ();
+      CORBA::Object_ptr const ior_ptr = ior.in ();
       any_val <<= ior_ptr;
 
       propsetdef_impl->define_property_with_mode ("PropertySetDef_IOR",

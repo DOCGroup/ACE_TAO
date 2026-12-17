@@ -443,7 +443,7 @@ private:
 #if defined (ACE_HAS_TSS_EMULATION)
   /// Main thread's thread-specific storage array.
   void *ts_storage_[ACE_TSS_Emulation::ACE_TSS_THREAD_KEYS_MAX];
-  bool ts_storage_initialized_;
+  bool ts_storage_initialized_ {};
 #endif /* ACE_HAS_TSS_EMULATION */
 
 #if !defined (ACE_HAS_NONSTATIC_OBJECT_MANAGER)

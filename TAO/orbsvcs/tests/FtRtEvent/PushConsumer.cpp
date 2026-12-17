@@ -11,8 +11,8 @@ PushConsumer_impl::PushConsumer_impl (CORBA::ORB_ptr orb)
 void
 PushConsumer_impl::push (RtecEventComm::EventSet const &event)
 {
-  CORBA::ULong x;
-  ACE_Time_Value time_val = ACE_OS::gettimeofday ();
+  CORBA::ULong x {};
+  ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
 
   if (event.length () > 0)
     {

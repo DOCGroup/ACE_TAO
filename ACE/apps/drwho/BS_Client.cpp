@@ -12,9 +12,11 @@ BS_Client::BS_Client ()
   this->count_ = FILE_MANAGER::instance ()->open_file (Options::friend_file);
 
   if (this->count_ < 0)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                Options::program_name));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  Options::program_name));
+    }
   else
     {
       ACE_NEW (this->protocol_record_,
@@ -62,9 +64,9 @@ BS_Client::insert (char const *key_name, int)
 
   while (lo <= hi)
     {
-      int mid   = (lo + hi) / 2;
+      int const mid = (lo + hi) / 2;
       Protocol_Record *prp = sorted_buffer[mid];
-      int cmp = std::strcmp (key_name, prp->get_login ());
+      int const cmp = std::strcmp (key_name, prp->get_login ());
       if (cmp == 0)
         {
           return prp;

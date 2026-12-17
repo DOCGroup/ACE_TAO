@@ -196,7 +196,9 @@ Reactor_Timer_Queue_Test_Driver::run_test ()
 
   // Run until we say stop.
   while (thandler_.done () == 0)
+  {
     ACE_Reactor::instance ()->handle_events ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "TIMER TEST ENDED\n"));

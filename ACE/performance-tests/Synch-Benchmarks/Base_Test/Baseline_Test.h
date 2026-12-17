@@ -115,7 +115,7 @@ private:
   int current_yield_method_;
   // yield or sleep.
 
-  size_t current_iteration_;
+  size_t current_iteration_ {};
   // Number of iteration.
 
   size_t total_iteration_;

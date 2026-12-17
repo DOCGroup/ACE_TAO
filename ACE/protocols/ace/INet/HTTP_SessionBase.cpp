@@ -74,7 +74,7 @@ namespace ACE
 
         this->close ();
 
-        unsigned long f_reactor = use_reactor ? ACE_Synch_Options::USE_REACTOR : 0;
+        unsigned long const f_reactor = use_reactor ? ACE_Synch_Options::USE_REACTOR : 0;
         ACE_Synch_Options sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
                                     this->http_timeout_);
 
@@ -109,10 +109,12 @@ namespace ACE
             if (this->cannot_reconnect_ || !this->connect(this->reactive_))
               {
                 if (!this->cannot_reconnect_)
-                  INET_ERROR (1, (LM_ERROR, DLINFO
-                                  ACE_TEXT ("(%d) HTTP_SessionBase::send_request - ")
-                                  ACE_TEXT ("reconnect failed\n"),
-                                  ACE_OS::last_error ()));
+                  {
+                    INET_ERROR (1, (LM_ERROR, DLINFO
+                                    ACE_TEXT ("(%d) HTTP_SessionBase::send_request - ")
+                                    ACE_TEXT ("reconnect failed\n"),
+                                    ACE_OS::last_error ()));
+                  }
                 return ACE::IOS::Null::out_stream_;
               }
           }

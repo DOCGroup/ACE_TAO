@@ -174,7 +174,9 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
   for (int i = 0; i < nargs; ++i)
     {
       if (i != 0)
-        len += ACE_OS::sprintf (&buf[len], ", ");
+        {
+          len += ACE_OS::sprintf (&buf[len], ", ");
+        }
       len += ACE_OS::sprintf(&buf[len], "0x" ACE_VX_ARG_FORMAT, args[i]);
     }
 
@@ -226,7 +228,10 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   size_t const MAX_FRAMES = 128;
   ssize_t const INITIAL_FRAME = 2;
 
-  if (num_frames == 0) num_frames = MAX_FRAMES;
+  if (num_frames == 0)
+    {
+      num_frames = MAX_FRAMES;
+    }
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
@@ -234,7 +239,10 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   setjmp (regs);
 
   TASK_DESC desc;
-  if (taskInfoGet (taskIdSelf (), &desc) == ERROR) return;
+  if (taskInfoGet (taskIdSelf (), &desc) == ERROR)
+    {
+      return;
+    }
 
   TRC_OS_CTX osCtx;
   osCtx.stackBase = desc.td_pStackBase;
@@ -262,7 +270,10 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           return;
         }
 
-      if(prevPc == 0 || prevFp == 0) break;
+      if(prevPc == 0 || prevFp == 0)
+        {
+          break;
+        }
 
       if (depth >= starting_frame)
         {
@@ -279,9 +290,12 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                     buf, N_ARGS, &pArgs);
 
           // VxWorks can return -1 for "numArgs" if there was an error
-          if (numArgs == -1) numArgs = 0;
+          if (numArgs == -1)
+            {
+              numArgs = 0;
+            }
 
-          size_t len = std::strlen (this->buf_);
+          size_t const len = std::strlen (this->buf_);
           size_t space = SYMBUFSIZ - len - 1;
           char *cursor = this->buf_ + len;
           size_t written = ACE_OS::snprintf (cursor, space, "%p %s",
@@ -472,7 +486,10 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
     {
       ACE_OS::strcpy (static_cast<char *> (usrarg),
                       "<error loading dbghelp.dll>");
-      if (dbg.hMod) FreeLibrary (dbg.hMod);
+      if (dbg.hMod)
+        {
+          FreeLibrary (dbg.hMod);
+        }
       return 1;
     }
 

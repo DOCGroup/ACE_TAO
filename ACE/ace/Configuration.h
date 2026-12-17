@@ -811,7 +811,7 @@ private:
 
   ACE_Allocator *allocator_;
   SECTION_MAP *index_ {};
-  size_t default_map_size_;
+  size_t default_map_size_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

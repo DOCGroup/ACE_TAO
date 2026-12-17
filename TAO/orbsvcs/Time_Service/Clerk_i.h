@@ -105,13 +105,13 @@ private:
   TAO_Time_Service_Clerk *time_service_clerk_impl_ {};
 
   /// Reference of the time service clerk.
-  CosTime::TimeService_var time_service_clerk_;
+  CosTime::TimeService_var time_service_clerk_ {};
 
   /// Naming context for the Naming Service.
   CosNaming::NamingContext_var time_service_clerk_context_;
 
   /// My orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Clerk seeks time periodically after this interval in secs. from the
   /// servers in the network.

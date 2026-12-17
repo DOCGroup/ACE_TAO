@@ -27,16 +27,16 @@ public:
   ::CORBA::ValueBase *_copy_value () override;
 
   ::Message::AddrList *getAddresses () override;
-  virtual void addAddress(char const*);
+  void addAddress(char const*) override;
 
   char *user () override;
-  virtual void user(char const*);
+  void user(char const*) override;
 
   char *subject () override;
-  virtual void subject(char const*);
+  void subject(char const*) override;
 
   char *text () override;
-  virtual void text(char const*);
+  void text(char const*) override;
 
   void print () override;
 

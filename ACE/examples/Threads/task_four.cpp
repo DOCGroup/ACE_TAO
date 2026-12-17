@@ -169,9 +169,11 @@ Invoker_Task::Invoker_Task (ACE_Thread_Manager *thr_mgr,
                       -1,
                       -1,
                       this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "activate failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "activate failed"));
+    }
 }
 
 // Iterate <n_iterations> time printing off a message and "waiting"
@@ -222,9 +224,11 @@ Invoker_Task::svc ()
        task++)
     if (thr_mgr->set_grp (worker_task[task],
                           1) == -1)
-      ACE_ERROR ((LM_DEBUG,
-                  " (%t) %p\n",
-                  "set_grp"));
+      {
+        ACE_ERROR ((LM_DEBUG,
+                    " (%t) %p\n",
+                    "set_grp"));
+      }
 
   size_t n_tasks =
     thr_mgr->num_tasks_in_group (1);
@@ -238,9 +242,11 @@ Invoker_Task::svc ()
               " (%t) suspending group\n"));
 
   if (thr_mgr->suspend_grp (1) == -1)
-    ACE_ERROR ((LM_DEBUG,
-                " (%t) %p\n",
-                "suspend_grp"));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  " (%t) %p\n",
+                  "suspend_grp"));
+    }
 
   // Wait for 3 more second and then resume every thread in the group.
   ACE_OS::sleep (ACE_Time_Value (2));
@@ -249,9 +255,11 @@ Invoker_Task::svc ()
               " (%t) resuming group\n"));
 
   if (thr_mgr->resume_grp (1) == -1)
-    ACE_ERROR ((LM_DEBUG,
-                " (%t) %p\n",
-                "resume_grp"));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  " (%t) %p\n",
+                  "resume_grp"));
+    }
 
   // Wait for all the tasks to reach their exit point.
   thr_mgr->wait ();
@@ -268,9 +276,9 @@ static constexpr size_t DEFAULT_ITERATIONS = 5;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  size_t n_tasks = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_TASKS;
-  size_t n_threads = argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_THREADS;
-  size_t n_iterations = argc > 3 ? ACE_OS::atoi (argv[3]) : DEFAULT_ITERATIONS;
+  size_t const n_tasks = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_TASKS;
+  size_t const n_threads = argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_THREADS;
+  size_t const n_iterations = argc > 3 ? ACE_OS::atoi (argv[3]) : DEFAULT_ITERATIONS;
 
   // Since ACE_Thread_Manager can only wait for all threads, we'll
   // have special manager for the Invoker_Task.
@@ -287,9 +295,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               " (%t) suspending invoker task\n"));
 
   if (invoker_manager.suspend_task (std::addressof (invoker)) == -1)
-    ACE_ERROR ((LM_DEBUG,
-                " (%t) %p\n",
-                "suspend_task"));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  " (%t) %p\n",
+                  "suspend_task"));
+    }
 
   // Wait for 3 more second and then resume the invoker task.
   ACE_OS::sleep (ACE_Time_Value (3));
@@ -298,9 +308,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               " (%t) resuming invoker task\n"));
 
   if (invoker_manager.resume_task (std::addressof (invoker)) == -1)
-    ACE_ERROR ((LM_DEBUG,
-                " (%t) %p\n",
-                "resume_task"));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  " (%t) %p\n",
+                  "resume_task"));
+    }
 
   // Wait for all the threads to reach their exit point.
   invoker_manager.wait ();

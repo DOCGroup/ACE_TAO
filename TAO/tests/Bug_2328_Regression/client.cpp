@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
@@ -54,9 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::String_var A = CORBA::string_dup ("DKWC");
-      CORBA::String_var B = CORBA::string_dup ("kwc");
-      CORBA::String_var C = CORBA::string_dup ("MV-files");
+      CORBA::String_var const A = CORBA::string_dup ("DKWC");
+      CORBA::String_var const B = CORBA::string_dup ("kwc");
+      CORBA::String_var const C = CORBA::string_dup ("MV-files");
       CORBA::String_var the_string =
         hello->get_string (A.in (), B.in (), C.in ());
 

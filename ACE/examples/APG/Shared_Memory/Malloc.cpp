@@ -20,7 +20,7 @@ public:
   Record (int id1, int id2, char *name)
     : id1_(id1), id2_(id2), name_ {}
   {
-    size_t len = std::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     this->name_ =
       reinterpret_cast<char *> (g_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
@@ -68,16 +68,20 @@ int addRecords ()
       ACE_OS::sprintf (buf, "%s:%d", "Record", i);
       void *memory = g_allocator->malloc (sizeof (Record));
       if (memory == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("Unable to malloc")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("Unable to malloc")),
+                            -1);
+        }
 
       // Allocate and place record
       Record* newRecord = new (memory) Record (i, i+1, buf);
       if (g_allocator->bind (buf, newRecord) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("bind failed")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("bind failed")),
+                            -1);
+        }
     }
 
   return 0;

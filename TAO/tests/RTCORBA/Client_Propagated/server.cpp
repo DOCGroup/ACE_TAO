@@ -56,9 +56,11 @@ Test_i::test_method (CORBA::Short priority)
 
   // Print out the info.
   if (servant_thread_priority != priority)
-    ACE_DEBUG ((LM_DEBUG,
-                "ERROR: servant thread priority is not equal "
-                "to method argument.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "ERROR: servant thread priority is not equal "
+                  "to method argument.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Client priority: %d  "
@@ -131,15 +133,17 @@ Task::svc ()
         PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Panic <RootPOA> is nil\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Panic <RootPOA> is nil\n"),
+                            -1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       object = this->orb_->resolve_initial_references ("RTORB");
-      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
@@ -204,15 +208,19 @@ Task::svc ()
         current->the_priority ();
 
       if (final_thread_priority != initial_thread_priority)
-        ACE_DEBUG ((LM_DEBUG,
-                    "ERROR: Priority of the servant thread "
-                    "has been permanently changed!\n"
-                    "Initial priority: %d  Final priority: %d\n",
-                    initial_thread_priority, final_thread_priority));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERROR: Priority of the servant thread "
+                      "has been permanently changed!\n"
+                      "Initial priority: %d  Final priority: %d\n",
+                      initial_thread_priority, final_thread_priority));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "Final priority of the servant thread"
-                    " = its initial priority\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Final priority of the servant thread"
+                      " = its initial priority\n"));
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -235,7 +243,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.

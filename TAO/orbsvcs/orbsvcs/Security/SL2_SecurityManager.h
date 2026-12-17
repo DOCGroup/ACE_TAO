@@ -81,14 +81,14 @@ namespace TAO
        * This is the default value that's returned from access_allowed()
        * when the access table doesn't contain an entry for the reference.
        */
-      ::CORBA::Boolean default_allowance_decision_;
+      ::CORBA::Boolean default_allowance_decision_ {};
 
       /*!
        * This is the default value that's returned from access_allowed()
        * when the access table doesn't contain an entry for the reference and
        * we are handling a collocated call
        */
-      ::CORBA::Boolean default_collocated_decision_;
+      ::CORBA::Boolean default_collocated_decision_ {};
       /*!
        * Map containing references and their designated insecure access.
        */

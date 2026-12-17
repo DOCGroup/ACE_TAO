@@ -27,8 +27,10 @@ HASH_MAP* smap (ALLOCATOR *shmem_allocator)
 {
   void *db {};
   if (shmem_allocator->find (MAP_NAME, db) == 0)
+  {
     return static_cast<HASH_MAP *> (db);
-  size_t hash_table_size = sizeof (HASH_MAP);
+  }
+  size_t const hash_table_size = sizeof (HASH_MAP);
   void *hash_map = shmem_allocator->malloc (hash_table_size);
   if (hash_map == nullptr)
   {
@@ -62,7 +64,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
       iter != map->end ();
       iter++)
     {
-      int key = (*iter).ext_id_;
+      int const key = (*iter).ext_id_;
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) [%d] Preprocessing %d:%@\n"),
                   i+1, key, std::addressof ((*iter).ext_id_)));
@@ -71,15 +73,19 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
 
       // Illustrate the find feature of the map.
       Record record;
-      int result = map->find (key, record, shmem_allocator);
+      int const result = map->find (key, record, shmem_allocator);
       if (result == -1)
-        ACE_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("Could not find record for %d\n"),
-                    key));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("Could not find record for %d\n"),
+                      key));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Record name: %C|id1:%d|id2:%d\n"),
-                    record.name (), record.id1(), record.id2()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Record name: %C|id1:%d|id2:%d\n"),
+                      record.name (), record.id1(), record.id2()));
+        }
     }
 
   // Delete everything we processed.
@@ -88,15 +94,19 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
       int result = map->unbind (todelete[j],
                                 shmem_allocator);
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Failed on key %d: %p\n"),
-                           ACE_TEXT ("unbind"),
-                           todelete[j]),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed on key %d: %p\n"),
+                             ACE_TEXT ("unbind"),
+                             todelete[j]),
+                            -1);
+        }
       else
-        ACE_DEBUG ((LM_INFO,
-                    ACE_TEXT ("Fully processed and removed %d\n"),
-                    j));
+        {
+          ACE_DEBUG ((LM_INFO,
+                      ACE_TEXT ("Fully processed and removed %d\n"),
+                      j));
+        }
     }
 
   delete [] todelete;
@@ -120,14 +130,16 @@ int addRecords(HASH_MAP *map, ALLOCATOR *shmem_allocator)
       ACE_OS::sprintf (buf, "%s:%d", "Record", i);
 
       // Allocate new record on stack;
-      Record newRecord (i, i+1, buf);
+      Record const newRecord (i, i+1, buf);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Adding a record for %d\n"), i));
 
-      int result = map->bind (i, newRecord, shmem_allocator);
+      int const result = map->bind (i, newRecord, shmem_allocator);
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("bind failed")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("bind failed")), -1);
+        }
     }
 
   return 0;

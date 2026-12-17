@@ -116,7 +116,7 @@ public:
         }
 
         // Invoke the request
-        int result = request->call ();
+        int const result = request->call ();
         if (result == -1)
         {
           break;
@@ -222,7 +222,7 @@ private:
           workers_cond_.wait ();
         }
 
-    Worker *worker = nullptr;
+    Worker *worker {};
     this->workers_.dequeue_head (worker);
     return worker;
   }

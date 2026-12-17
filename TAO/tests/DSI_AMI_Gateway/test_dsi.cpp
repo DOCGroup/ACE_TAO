@@ -77,7 +77,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
 
   request->arguments (opList);
 
-  CORBA::Request_var target_request;
+  CORBA::Request_var target_request {};
 
   this->target_->_create_request (nullptr, // ctx
                                   request->operation (),

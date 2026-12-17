@@ -36,7 +36,7 @@ public:
 protected:
   Naming_Test (PortableServer::POA_ptr poa);
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 /**
@@ -81,10 +81,10 @@ public:
 
 private:
   /// Number of threads to spawn.  By default is set to 10.
-  int size_;
+  int size_ {};
 
   /// A pointer to our ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /**
    * IOR in the string format for Naming Service we are to deal with.
@@ -93,16 +93,16 @@ private:
    * Naming Service.  If all threads try to use the same stub, bad things
    * happen...
    */
-  CORBA::String_var name_service_ior_;
+  CORBA::String_var name_service_ior_ {};
 
   // This can be replaced with CORBA::String_var when <string_to_object>
   // is fixed - this will clean up the memory properly.
 
   /// Holds name used for registering the object with Naming Service.
-  CosNaming::Name test_name_;
+  CosNaming::Name test_name_ {};
 
   /// Holds object to be registered with the Naming Service by each thread.
-  Test_Object_var test_ref_;
+  Test_Object_var test_ref_ {};
 };
 
 /**
@@ -242,7 +242,7 @@ public:
 
 private:
   /// A pointer to our ORB (needed for object/string conversion).
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// File where we output the ior for use by part 2 of persistent test.
   FILE* file_;
@@ -275,7 +275,7 @@ public:
 
 private:
   /// A pointer to our ORB (used for string/object conversion).
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// IOR of @c level1_context recorded during the run of part 1 of
   /// persistent test.
@@ -304,7 +304,7 @@ public:
 
 private:
   /// A pointer to our ORB (used for string/object conversion).
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -349,7 +349,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR** argv_ {};

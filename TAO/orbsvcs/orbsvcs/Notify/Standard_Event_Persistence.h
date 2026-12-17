@@ -87,7 +87,7 @@ namespace TAO_Notify
     Routing_Slip_Persistence_Manager root_;
     Persistent_Storage_Block* psb_ {};
     ACE_UINT64 serial_number_;
-    bool is_reloading_;
+    bool is_reloading_ {};
   };
 
   /// \brief The standard implementation of the

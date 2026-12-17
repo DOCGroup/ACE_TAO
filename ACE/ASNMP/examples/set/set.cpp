@@ -229,7 +229,7 @@ int set::run ()
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " SET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
-   int rc;
+   int rc {};
    char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
@@ -243,7 +243,7 @@ int set::run ()
          community_.to_string() << " ]"<< endl;
 
    if (snmp_.set (pdu_, target_) == SNMP_CLASS_SUCCESS) {
-       Vb vb;
+       Vb vb {};
       // check to see if there are any errors
       if (pdu_.get_error_status ()) {
         cout << "ERROR: agent replied as follows\n";

@@ -589,7 +589,9 @@ TAO_Log_i::get_availability_status_i ()
 
     }
   else
+  {
     this->avail_status_.off_duty = 1;
+  }
   // The log_full flag is set by the write operations.
   return this->avail_status_;
 }
@@ -635,7 +637,9 @@ TAO_Log_i::set_capacity_alarm_thresholds (const
   // In the mean time, we're interepreting it to mean that events are
   // only sent when the value has changed.
   if (threshs == old_threshs.in ())
+  {
       return;
+  }
 
   this->recordstore_->set_capacity_alarm_thresholds (threshs);
 
@@ -883,13 +887,13 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
       throw DsLogAdmin::LogOffDuty ();
     }
 
-  CORBA::Short num_written (0);
+  CORBA::Short num_written {};
 
   for (CORBA::ULong i = 0; i < reclist.length (); i++)
     {
       // retval == 1 => log store reached max size.
 
-      int retval = this->recordstore_->log (reclist[i]);
+      int const retval = this->recordstore_->log (reclist[i]);
 
       if (retval == 1)
         {
@@ -1137,9 +1141,11 @@ TAO_Log_i::check_capacity_alarm_threshold ()
           else
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                            "threshold of %d breached\n",
-                            this->thresholds_[this->current_threshold_]));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                              "threshold of %d breached\n",
+                              this->thresholds_[this->current_threshold_]));
+                }
             }
 
           ++this->current_threshold_;
@@ -1252,12 +1258,12 @@ TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const & qos)
   // validate properties..
   for (CORBA::ULong i = 0; i < qos.length (); ++i)
     {
-      DsLogAdmin::QoSType qostype = qos[i];
+      DsLogAdmin::QoSType const qostype = qos[i];
       if (qostype != DsLogAdmin::QoSNone &&
           qostype != DsLogAdmin::QoSFlush &&
           qostype != DsLogAdmin::QoSReliability)
         {
-          CORBA::ULong len = denied.length();
+          CORBA::ULong const len = denied.length();
           denied.length(len + 1);
           denied[len] = qostype;
         }
@@ -1274,7 +1280,7 @@ TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const & qos)
 void
 TAO_Log_i::reset_week_mask (DsLogAdmin::WeekMask const & masks)
 {
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   weekly_intervals_.length (100);
 
   // convert the weekmask into a sequence of time intervals.

@@ -108,7 +108,10 @@ public:
        (i, char_argv.get (), ACE_Reactor::instance ()));
     for (i = 0; i < argc; ++i) ACE::strdelete (char_argv[i]);
     if (logging_dispatcher_ == 0) return -1;
-    else return TP_LOGGING_TASK::instance ()->open ();
+    else
+      {
+        return TP_LOGGING_TASK::instance ()->open ();
+      }
   }
 
   int fini () override {

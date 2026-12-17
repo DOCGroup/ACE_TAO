@@ -37,7 +37,7 @@ private:
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id);
 
   char const *conf_file;
-  int id;
+  int id {};
   CORBA::ORB_ptr orb;
   using Objects = ACE_Hash_Map_Manager<int, CORBA::Object_var, ACE_Null_Mutex>;
   Objects objects;

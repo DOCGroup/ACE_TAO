@@ -68,7 +68,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
@@ -77,10 +79,12 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         Test::Server::_narrow(tmp.in ());
 
       if (CORBA::is_nil (test_server.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "ERROR: Nil reference in Test::Server reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "ERROR: Nil reference in Test::Server reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_NONE;
@@ -99,18 +103,22 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         Test::Server::_narrow(tmp.in ());
 
       if (CORBA::is_nil (test_server_no_sync.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "ERROR: Nil reference in Test::Server reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "ERROR: Nil reference in Test::Server reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());

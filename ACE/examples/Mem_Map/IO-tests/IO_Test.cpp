@@ -33,17 +33,19 @@ Slow_Read_Write_Test::run_test (int iterations,
                                 FILE *input_fp,
                                 FILE *output_fp)
 {
-  ACE_HANDLE ifd = ACE_OS::fileno (input_fp);
-  ACE_HANDLE ofd = ACE_OS::fileno (output_fp);
+  ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
+  ACE_HANDLE const ofd = ACE_OS::fileno (output_fp);
 
   this->tm_.start ();
 
   while (--iterations >= 0)
     {
-      char c;
+      char c {};
 
       while (ACE_OS::read (ifd, &c, sizeof c) > 0)
-        ACE_OS::write (ofd, &c, sizeof c);
+        {
+          ACE_OS::write (ofd, &c, sizeof c);
+        }
 
       ACE_OS::lseek (ifd, 0, SEEK_SET);
       ACE_OS::lseek (ofd, 0, SEEK_SET);
@@ -71,7 +73,9 @@ Stdio_Test::run_test (int iterations,
       int c;
 
       while ((c = ACE_OS::getc (input_fp)) != EOF)
-        ACE_OS::putc (c, output_fp);
+        {
+          ACE_OS::putc (c, output_fp);
+        }
 
       ACE_OS::rewind (input_fp);
       ACE_OS::rewind (output_fp);
@@ -91,7 +95,7 @@ Block_Read_Write_Test::run_test (int iterations,
                                  FILE *input_fp,
                                  FILE *output_fp)
 {
-  ACE_HANDLE ifd = ACE_OS::fileno (input_fp);
+  ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
   ACE_HANDLE ofd = ACE_OS::fileno (output_fp);
 
   this->tm_.start ();
@@ -171,10 +175,12 @@ Mmap1_Test::run_test (int iterations,
         if (ACE_OS::write (ACE_OS::fileno (output_fp),
                            src,
                            map_input.size ()) == -1)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%C"),
-                             this->name ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("%C"),
+                               this->name ()),
+                              -1);
+          }
         ACE_OS::lseek (ACE_OS::fileno (output_fp),
                        0,
                        SEEK_SET);
@@ -184,10 +190,12 @@ Mmap1_Test::run_test (int iterations,
     }
 
   if (map_input.unmap () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%C"),
-                       this->name ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%C"),
+                         this->name ()),
+                        -1);
+    }
   else
     return 0;
 }

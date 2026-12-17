@@ -27,7 +27,7 @@ TAO_Time_Service_Server::universal_time ()
 {
   TAO_UTO * uto {};
 
-  TimeBase::TimeT timestamp;
+  TimeBase::TimeT timestamp {};
   ORBSVCS_Time::Absolute_Time_Value_to_TimeT(timestamp, ACE_OS::gettimeofday());
 
   // Return the local time of the system as a UTO.
@@ -39,8 +39,10 @@ TAO_Time_Service_Server::universal_time ()
   PortableServer::ServantBase_var xfer = uto;
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "Returning a UTO\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "Returning a UTO\n"));
+    }
 
   return uto->_this ();
 }

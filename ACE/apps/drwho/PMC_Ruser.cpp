@@ -18,8 +18,10 @@ int
 PMC_Ruser::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMC_Ruser::encode\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMC_Ruser::encode\n"));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   HT_Client,
@@ -83,7 +85,7 @@ PMC_Ruser::insert_protocol_info (Protocol_Record &protocol_record)
   Drwho_Node *np = this->get_drwho_node (ACE::strnnew (current_node->get_login_name (),
                                                        MAXUSERIDNAMELEN),
                                          prp->drwho_list_);
-  int length = std::strlen (prp->get_host ());
+  int const length = std::strlen (prp->get_host ());
 
   np->set_real_name (ACE::strnew (current_node->get_real_name ()));
 
@@ -155,17 +157,23 @@ PMC_Ruser::process ()
           if (np->get_inactive_count () != 0)
             {
               if (np->get_active_count () != 0)
-                ACE_DEBUG ((LM_DEBUG,
-                            "*(%d)",
-                            np->get_active_count ()));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              "*(%d)",
+                              np->get_active_count ()));
+                }
             }
           else if (np->get_active_count () > 1)
-            ACE_DEBUG ((LM_DEBUG,
-                        "*(%d)",
-                        np->get_active_count ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "*(%d)",
+                          np->get_active_count ()));
+            }
           else if (np->get_active_count () == 1)
-            ACE_DEBUG ((LM_DEBUG,
-                        "*"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "*"));
+            }
 
           np = np->next_;
           if (np == nullptr)
@@ -173,11 +181,15 @@ PMC_Ruser::process ()
               break;
             }
           else if (Options::get_opt (Options::PRINT_LOGIN_NAME))
-            ACE_DEBUG ((LM_DEBUG,
-                        " "));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          " "));
+            }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        ", "));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ", "));
+            }
         }
 
       ACE_DEBUG ((LM_DEBUG,

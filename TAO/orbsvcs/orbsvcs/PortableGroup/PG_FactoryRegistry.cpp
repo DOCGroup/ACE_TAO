@@ -166,7 +166,7 @@ void TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb, PortableServer::POA_ptr 
 
 int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
@@ -175,9 +175,11 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                        -1);
+    }
 
   // Get the POA object.
   this->poa_ =
@@ -298,7 +300,7 @@ void TAO::PG_FactoryRegistry::register_factory (
     }
 
   PortableGroup::FactoryInfos & infos = role_info->infos_;
-  CORBA::ULong length = infos.length();
+  CORBA::ULong const length = infos.length();
   for (CORBA::ULong nInfo = 0u; nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -341,7 +343,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
     int found = 0;
-    CORBA::ULong length = infos.length();
+    CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -612,7 +614,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
 
-  size_t result_length = 0;
+  size_t result_length {};
 
   // iterate through the registery
   for (RegistryType_Iterator it = this->registry_.begin();
@@ -625,7 +627,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     PortableGroup::FactoryInfos & found_infos = role_info->infos_;
     // iterate through the entry for this type
     int found = 0;
-    CORBA::ULong length = found_infos.length();
+    CORBA::ULong const length = found_infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = found_infos[nInfo];

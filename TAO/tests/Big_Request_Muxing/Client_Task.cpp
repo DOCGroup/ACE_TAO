@@ -4,7 +4,7 @@
 namespace
 {
   ACE_Time_Value const TRANSIENT_HOLDOFF (0, 2000); // 2ms delay
-  const int TRANSIENT_LIMIT = 100;
+  int constexpr TRANSIENT_LIMIT = 100;
 }
 
 Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
@@ -84,7 +84,7 @@ Client_Task::svc ()
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s sending %d payloads.\n",
                      this->ID (), this->event_count_));
         }
-      int transient_count= 0;
+      int transient_count {};
       for (int i = 0; i != this->event_count_; ++i)
         {
           try
@@ -141,7 +141,7 @@ Client_Task::validate_connection ()
 {
   try
     {
-      int transient_count= 0;
+      int transient_count {};
       Test::Payload payload(0);
       for (int i = 0; i != 100; ++i)
         {

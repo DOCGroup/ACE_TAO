@@ -41,9 +41,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
@@ -52,14 +54,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Controller controller_impl;
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (controller_impl));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       Test::Controller_var controller =
         Test::Controller::_narrow (object_act.in ());
@@ -70,9 +74,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Manager::_narrow (object.in ());
 
       if (CORBA::is_nil (manager.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Manager is nil\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Manager is nil\n"),
+                            1);
+        }
 
 
       poa_manager->activate ();

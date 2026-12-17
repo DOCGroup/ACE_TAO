@@ -174,7 +174,7 @@ namespace ACE
 
         while (1)
           {
-            bool create_connection = false;
+            bool create_connection {};
             ConnectionCacheValue::State state = ConnectionCacheValue::CST_NONE;
             do
               {

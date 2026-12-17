@@ -47,7 +47,7 @@ int iterations = 100;
 CORBA::Short priority1 = -1;
 CORBA::Short priority2 = -1;
 CORBA::ULong protocol1 = 1413566210;
-CORBA::ULong protocol2 = 0;
+CORBA::ULong protocol2 {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -69,36 +69,44 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "%hd",
                            &priority1);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-a> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-a> option"),
+                              -1);
+          }
         break;
       case 'b':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%hd",
                            &priority2);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-b> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-b> option"),
+                              -1);
+          }
         break;
       case 'e':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%u",
                            &protocol1);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-e> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-e> option"),
+                              -1);
+          }
         break;
       case 'f':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%u",
                            &protocol2);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-f> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-f> option"),
+                              -1);
+          }
         break;
       case '?':
       default:
@@ -128,10 +136,12 @@ int
 check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%C> is nil\n",
-                       msg),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%C> is nil\n",
+                         msg),
+                        -1);
+    }
   else
     return 0;
 }
@@ -189,7 +199,7 @@ Task::svc ()
       // Obtain Test object reference.
       object =
         this->orb_->string_to_object (ior);
-      Test_var server = Test::_narrow (object.in ());
+      Test_var const server = Test::_narrow (object.in ());
       if (check_for_nil (server.in (), "Test object") == -1)
       {
         return -1;
@@ -211,10 +221,12 @@ Task::svc ()
       RTCORBA::PriorityModel priority_model =
         priority_policy->priority_model ();
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: priority_model != "
-                           "RTCORBA::CLIENT_PROPAGATED!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: priority_model != "
+                             "RTCORBA::CLIENT_PROPAGATED!\n"),
+                            -1);
+        }
 
       // Spawn two worker threads.
       ACE_Barrier thread_barrier (2);
@@ -229,7 +241,7 @@ Task::svc ()
                              protocol1,
                              &thread_barrier);
 
-      CORBA::Short native_priority1 = 0;
+      CORBA::Short native_priority1 {};
       if (pm->to_native (priority1, native_priority1) == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot convert corba priority %d to native priority\n",
@@ -249,7 +261,7 @@ Task::svc ()
                              protocol2,
                              &thread_barrier);
 
-      CORBA::Short native_priority2 = 0;
+      CORBA::Short native_priority2 {};
       if (pm->to_native (priority2, native_priority2) == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot convert corba priority %d to native priority\n",
@@ -294,7 +306,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
@@ -369,7 +383,7 @@ Worker_Thread::svc ()
       // RTORB.
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
-      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
       {
         return 0;

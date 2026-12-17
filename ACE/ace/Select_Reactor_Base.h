@@ -527,22 +527,22 @@ protected:
 
   /// Keeps track of whether we should delete the timer queue (if we
   /// didn't create it, then we don't delete it).
-  bool delete_timer_queue_;
+  bool delete_timer_queue_ {};
 
   /// Keeps track of whether we should delete the signal handler (if we
   /// didn't create it, then we don't delete it).
-  bool delete_signal_handler_;
+  bool delete_signal_handler_ {};
 
   /// Keeps track of whether we need to delete the notify handler (if
   /// we didn't create it, then we don't delete it).
-  bool delete_notify_handler_;
+  bool delete_notify_handler_ {};
 
   /// True if we've been initialized yet...
-  bool initialized_;
+  bool initialized_ {};
 
   /// Restart the <handle_events> event-loop method automatically when
   /// <select> is interrupted via <EINTR>.
-  bool restart_;
+  bool restart_ {};
 
   /**
    * Position that the main ACE_Select_Reactor thread is requeued in
@@ -562,7 +562,7 @@ protected:
    * whether we need to make another trip through the
    * @c ACE_Select_Reactor's @c wait_for_multiple_events() loop.
    */
-  bool state_changed_;
+  bool state_changed_ {};
 
   /**
    * If false then the Reactor will not mask the signals during the event
@@ -580,7 +580,7 @@ protected:
 private:
   /// Determine whether we should renew Select_Reactor's token after handling
   /// the notification message.
-  bool supress_renew_;
+  bool supress_renew_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

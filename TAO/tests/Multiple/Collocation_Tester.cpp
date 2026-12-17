@@ -40,7 +40,7 @@ Collocation_Tester::test_top ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 1;
   Multiple::Top_var top =
     Multiple::Top::_narrow (this->object_.in ());
@@ -55,13 +55,15 @@ Collocation_Tester::test_top ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\nCalling all method supported by the Interface Top\n\n")));
 
-  CORBA::String_var msg = top->top_quote ();
+  CORBA::String_var const msg = top->top_quote ();
 
   failure += this->match_answer (Quote::top, msg.in (), "top_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
@@ -74,7 +76,7 @@ Collocation_Tester::test_right ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 2;
   Multiple::Right_var right =
     Multiple::Right::_narrow (this->object_.in ());
@@ -98,8 +100,10 @@ Collocation_Tester::test_right ()
   failure += this->match_answer (Quote::right, msg.in (), "right_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
@@ -112,7 +116,7 @@ Collocation_Tester::test_left ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 2;
 
   Multiple::Left_var left =
@@ -137,8 +141,10 @@ Collocation_Tester::test_left ()
   failure += this->match_answer (Quote::left, msg.in (), "left_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
@@ -151,7 +157,7 @@ Collocation_Tester::test_bottom ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
-  int failure = 0;
+  int failure {};
   int call_num = 4;
 
   Multiple::Bottom_var bottom =
@@ -184,8 +190,10 @@ Collocation_Tester::test_bottom ()
   failure += this->match_answer (Quote::bottom, msg.in (), "bottom_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
@@ -224,11 +232,15 @@ Collocation_Tester::run ()
   failure_num += this->test_bottom ();
 
   if (failure_num)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    }
 
   this->shutdown ();
 }

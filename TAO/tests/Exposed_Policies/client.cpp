@@ -10,13 +10,13 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
       Policy_Verifier policy_verifier;
 
-      bool retval = policy_verifier.init (argc, argv);
+      bool const retval = policy_verifier.init (argc, argv);
 
       if (retval)
         {

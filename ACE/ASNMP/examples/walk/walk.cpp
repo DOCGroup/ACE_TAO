@@ -168,8 +168,8 @@ MibIter::MibIter(Snmp* snmp, Pdu& pdu, UdpTarget *target):
  valid_(0)
 {
   // verify we have a valid oid to begin iterating with
-  Oid oid;
-  Vb vb;
+  Oid oid {};
+  Vb vb {};
   pdu.get_vb (vb, 0);
   vb.get_oid (oid);
   if (oid.valid())
@@ -179,7 +179,7 @@ MibIter::MibIter(Snmp* snmp, Pdu& pdu, UdpTarget *target):
 // return vb of next oid in agent tree, return 1 else return 0, reason set
 int MibIter::next(Vb& vb, char *& reason)
 {
-  int rc;
+  int rc {};
 
   if (valid_ == 0) // not valid object
      return -1;
@@ -206,7 +206,7 @@ int MibIter::next(Vb& vb, char *& reason)
 
   // 3. return vb to caller
   pdu_.get_vb(vb, 0);
-  Oid nextoid;
+  Oid nextoid {};
   vb.get_oid (nextoid); // and setup next oid to get
   Vb nextvb (nextoid);
   pdu_.delete_all_vbs();
@@ -235,7 +235,7 @@ int walkapp::run ()
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " WALK SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
-   int rc;
+   int rc {};
    char const *name = address_.resolve_hostname(rc);
 
   cout << "Device: " << address_ << " ";
@@ -250,7 +250,7 @@ int walkapp::run ()
 
    MibIter iter(&snmp_, pdu_, &target_);
    char *err_str {};
-   Vb vb;
+   Vb vb {};
    unsigned ctr = 0;
    while (iter.next(vb, err_str))  {
      cout << "\tOid = " << vb.to_string_oid() << "\n";

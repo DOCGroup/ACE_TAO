@@ -39,12 +39,12 @@ public:
 private:
   CORBA::ORB_var orb_;
   bool hang_;
-  unsigned count_;
+  unsigned count_ {};
   ORB_task orbtask_;
 
   TAO_SYNCH_MUTEX mtx_;
   ACE_Condition<TAO_SYNCH_MUTEX> cond_;
-  bool shutdown_;
+  bool shutdown_ {};
 };
 
 #endif

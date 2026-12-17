@@ -449,7 +449,7 @@ private:
   ACE_TCHAR *nextchar_ {};
 
   /// Most recently matched short option character.
-  int optopt_;
+  int optopt_ {};
 
   /// Keeps track of ordering mode (default @c PERMUTE_ARGS).
   int ordering_;

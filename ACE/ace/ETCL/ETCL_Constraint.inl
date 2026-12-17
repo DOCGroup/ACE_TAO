@@ -28,7 +28,7 @@ ETCL_Union_Value::ETCL_Union_Value (int sign,
 
 ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (ETCL_Constraint *string)
-  :  sign_ (0),
+  :  sign_ {},
      integer_ {}
 {
   this->string_ =

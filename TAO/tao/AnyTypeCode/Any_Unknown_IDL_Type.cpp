@@ -18,7 +18,7 @@ TAO::Unknown_IDL_Type::~Unknown_IDL_Type () = default;
 TAO::Unknown_IDL_Type::LOCK const
 TAO::Unknown_IDL_Type::lock_i ()
 {
-  static LOCK base_lock_ (new ACE_Lock_Adapter<TAO_SYNCH_MUTEX>());
+  static LOCK const base_lock_ (new ACE_Lock_Adapter<TAO_SYNCH_MUTEX>());
   return base_lock_;
 }
 
@@ -156,8 +156,8 @@ TAO::Unknown_IDL_Type::_tao_decode (TAO_InputCDR & cdr)
 
   // Take over the GIOP version, the input cdr can have a different
   // version then our current GIOP version.
-  ACE_CDR::Octet major_version;
-  ACE_CDR::Octet minor_version;
+  ACE_CDR::Octet major_version {};
+  ACE_CDR::Octet minor_version {};
   cdr.get_version (major_version, minor_version);
   this->cdr_.set_version (major_version, minor_version);
 }
@@ -259,7 +259,7 @@ TAO::Unknown_IDL_Type::to_abstract_base (CORBA::AbstractBase_ptr & obj) const
 
       TAO_Valuetype_Adapter * const adapter =
         orb_core->valuetype_adapter ();
-      CORBA::Boolean ret = adapter->stream_to_abstract_base (for_reading, obj);
+      CORBA::Boolean const ret = adapter->stream_to_abstract_base (for_reading, obj);
 
       return ret;
     }

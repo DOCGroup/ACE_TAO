@@ -12,7 +12,7 @@ class DynAnyAnalyzer
 private:
   unsigned int level_;
   CORBA::ORB_var orb_;
-  DynamicAny::DynAnyFactory_var dany_fact_;
+  DynamicAny::DynAnyFactory_var dany_fact_ {};
 
 public:
   DynAnyAnalyzer (int argc, ACE_TCHAR *argv[]);

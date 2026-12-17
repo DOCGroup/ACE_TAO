@@ -126,7 +126,9 @@ TAO::SSLIOP::Connection_Handler::open (void *)
                                 TCP_NODELAY,
                                 (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
+  {
     return -1;
+  }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
   //support ORBKeepalive in SSL mode
@@ -194,8 +196,8 @@ TAO::SSLIOP::Connection_Handler::open (void *)
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
           (void) remote_addr.addr_to_string (remote_as_string,
                                              sizeof (remote_as_string) / sizeof (ACE_TCHAR));

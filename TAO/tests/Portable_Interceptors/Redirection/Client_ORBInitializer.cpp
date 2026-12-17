@@ -22,14 +22,16 @@ Client_ORBInitializer::post_init (
 
   CORBA::StringSeq_var args = info->arguments ();
 
-  CORBA::String_var forward_str;
+  CORBA::String_var forward_str {};
 
   // Extract the last forward reference from the argument list.
   CORBA::ULong args_len = args->length ();
   for (CORBA::ULong i = 0; i < args_len; ++i)
     if (std::strcmp ("-s", args[i]) == 0
         && i < (args_len - 1))
+    {
       forward_str = args[i + 1];
+    }
 
   PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
     PortableInterceptor::ClientRequestInterceptor::_nil ();

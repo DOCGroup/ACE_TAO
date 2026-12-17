@@ -54,7 +54,9 @@ void
 EC_Consumer::disconnect ()
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
+  {
     return;
+  }
 
   this->supplier_proxy_->disconnect_push_supplier ();
 
@@ -66,7 +68,9 @@ void
 EC_Consumer::shutdown ()
 {
   if (!this->is_active_)
+  {
     return;
+  }
 
   // Deactivate the servant
   PortableServer::POA_var poa =
@@ -104,7 +108,9 @@ EC_Consumer::push (RtecEventComm::EventSet const & events)
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   if (this->push_count_ == 0)
+  {
     this->throughput_start_ = ACE_OS::gethrtime ();
+  }
 
   this->push_count_ += events.length ();
 
@@ -129,7 +135,9 @@ EC_Consumer::push (RtecEventComm::EventSet const & events)
                                 now - creation);
 
       if (e.header.type == this->shutdown_event_type_)
+      {
         this->driver_->consumer_shutdown (this->cookie_);
+      }
     }
 }
 

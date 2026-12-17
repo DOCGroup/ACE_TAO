@@ -49,13 +49,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 class TestConsumer : public POA_CosEventComm::PushConsumer
 {
-  int num_events_;
+  int num_events_ {};
 
-  CosEventChannelAdmin::ConsumerAdmin_var admin_;
-  CosEventChannelAdmin::ProxyPushSupplier_var supplier_;
-  PortableServer::ObjectId_var id_;
-  int event_count_;
-  bool connected_;
+  CosEventChannelAdmin::ConsumerAdmin_var admin_ {};
+  CosEventChannelAdmin::ProxyPushSupplier_var supplier_ {};
+  PortableServer::ObjectId_var id_ {};
+  int event_count_ {};
+  bool connected_ {};
   PortableServer::POA_ptr poa_;
   CORBA::ORB_ptr orb_;
 public:
@@ -166,7 +166,9 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     CORBA::ORB_var orb = CORBA::ORB_init(ac, av);
 
     if (parse_args (ac, av) != 0)
+    {
       return 1;
+    }
 
     CORBA::ValueFactoryBase_var factory = new MyEventFactory;
     CORBA::String_var id = _tc_MyEvent->id();

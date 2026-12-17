@@ -204,9 +204,11 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance ()
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)
-            ACE_NEW_RETURN (singleton,
-                            (ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>),
-                            nullptr);
+            {
+              ACE_NEW_RETURN (singleton,
+                              (ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>),
+                              nullptr);
+            }
         }
     }
 
@@ -371,9 +373,11 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)
-            ACE_NEW_RETURN (singleton,
-                            (ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>),
-                            nullptr);
+            {
+              ACE_NEW_RETURN (singleton,
+                              (ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>),
+                              nullptr);
+            }
         }
     }
 
@@ -468,9 +472,11 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance ()
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)
-            ACE_NEW_RETURN (singleton,
-                            (ACE_DLL_Singleton_T<TYPE, ACE_LOCK>),
-                            nullptr);
+            {
+              ACE_NEW_RETURN (singleton,
+                              (ACE_DLL_Singleton_T<TYPE, ACE_LOCK>),
+                              nullptr);
+            }
         }
       //ACE_REGISTER_FRAMEWORK_COMPONENT(ACE_DLL_Singleton<TYPE,ACE_LOCK>, singleton);
       ACE_Framework_Repository::instance ()->register_component

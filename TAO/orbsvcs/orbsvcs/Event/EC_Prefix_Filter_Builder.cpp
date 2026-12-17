@@ -24,7 +24,7 @@ TAO_EC_Prefix_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   return this->recursive_build (supplier, qos, pos);
 }
 
@@ -34,7 +34,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
     RtecEventChannelAdmin::ConsumerQOS& qos,
     CORBA::ULong& pos) const
 {
-  CORBA::ULong l = qos.dependencies.length ();
+  CORBA::ULong const l = qos.dependencies.length ();
   if (pos == l)
   {
     return nullptr;
@@ -101,8 +101,8 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
       {
         return nullptr;
       }
-      CORBA::ULong source_mask = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_mask = qos.dependencies[pos].event.header.type;
+      CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
       pos++;
 
       TAO_EC_Filter *child =
@@ -119,16 +119,16 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
       {
         return nullptr;
       }
-      CORBA::ULong source_mask = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_mask = qos.dependencies[pos].event.header.type;
+      CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
       pos++;
 
       if (pos == qos.dependencies.length ())
       {
         return nullptr;
       }
-      CORBA::ULong source_value = qos.dependencies[pos].event.header.source;
-      CORBA::ULong type_value = qos.dependencies[pos].event.header.type;
+      CORBA::ULong const source_value = qos.dependencies[pos].event.header.source;
+      CORBA::ULong const type_value = qos.dependencies[pos].event.header.type;
       pos++;
 
       return new TAO_EC_Masked_Type_Filter (source_mask,

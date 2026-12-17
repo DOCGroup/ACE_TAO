@@ -8,11 +8,11 @@
 
 TAO_Notify_Tests_Activation_Manager::TAO_Notify_Tests_Activation_Manager ()
   : barrier_ (0)
-  , active_suppliers_ (0)
-  , active_consumers_ (0)
+  , active_suppliers_ {}
+  , active_consumers_ {}
   , active_done_ (lock_)
   , ior_output_file_ (0)
-  , started_ (0)
+  , started_ {}
   , started_condition_ (lock_)
 {
   LOOKUP_MANAGER->_register (this);
@@ -52,7 +52,9 @@ TAO_Notify_Tests_Activation_Manager::done (TAO_Notify_Tests_Periodic_Supplier * 
   --active_suppliers_;
 
   if (active_suppliers_ == 0)
-    this->active_done_.broadcast ();
+    {
+      this->active_done_.broadcast ();
+    }
 }
 
 void
@@ -63,7 +65,9 @@ TAO_Notify_Tests_Activation_Manager::done (TAO_Notify_Tests_Periodic_Consumer * 
   --active_consumers_;
 
   if (active_consumers_ == 0)
-    this->active_done_.broadcast ();
+    {
+      this->active_done_.broadcast ();
+    }
 }
 
 void
@@ -93,10 +97,12 @@ TAO_Notify_Tests_Activation_Manager::_register (TAO_Notify_Tests_Periodic_Suppli
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
   // Register in supplier map.
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->supplier_map_.bind (name, supplier) == -1)
-    ACE_ERROR ((LM_ERROR, "Failed to bind supplier %s in LookupMap\n", obj_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Failed to bind supplier %s in LookupMap\n", obj_name));
+    }
 
   // Designate application manager as the callback object.
   supplier->task_callback (this);
@@ -110,10 +116,12 @@ TAO_Notify_Tests_Activation_Manager::_register (TAO_Notify_Tests_Periodic_Consum
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
   // Register in consumer map.
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->consumer_map_.bind (name, consumer) == -1)
-    ACE_ERROR ((LM_ERROR, "Failed to bind consumer %s in LookupMap\n", obj_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Failed to bind consumer %s in LookupMap\n", obj_name));
+    }
 
   // Designate application manager as the callback object.
   consumer->task_callback (this);
@@ -126,10 +134,12 @@ TAO_Notify_Tests_Activation_Manager::resolve (TAO_Notify_Tests_Periodic_Supplier
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->supplier_map_.find (name, supplier) == -1)
-    ACE_ERROR ((LM_ERROR, "Failed to find supplier %s in LookupMap\n", obj_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Failed to find supplier %s in LookupMap\n", obj_name));
+    }
 }
 
 void
@@ -137,10 +147,12 @@ TAO_Notify_Tests_Activation_Manager::resolve (TAO_Notify_Tests_Periodic_Consumer
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  ACE_CString name (obj_name);
+  ACE_CString const name (obj_name);
 
   if (this->consumer_map_.find (name, consumer) == -1)
-    ACE_ERROR ((LM_ERROR, "Failed to find consumer %s in LookupMap\n", obj_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Failed to find consumer %s in LookupMap\n", obj_name));
+    }
 }
 
 int
@@ -177,11 +189,11 @@ TAO_Notify_Tests_Activation_Manager::activate_suppliers ()
 void
 TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 {
-  char hostname[MAXHOSTNAMELEN];
+  char hostname[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (hostname, MAXHOSTNAMELEN);
 
   /// dump suppliers:
-  ACE_TCHAR msg[BUFSIZ];
+  ACE_TCHAR msg[BUFSIZ] {};
   ACE_OS::sprintf (msg, ACE_TEXT("# Stats generated on %s\n"), hostname);
 
   TAO_Notify_Tests_PeriodicSupplier_Iterator sup_iter(this->supplier_map_);
@@ -219,9 +231,9 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 void
 TAO_Notify_Tests_Activation_Manager::write_ior ()
 {
-  PortableServer::ServantBase_var servant_var (this);
+  PortableServer::ServantBase_var const servant_var (this);
 
-  Notify_Test::Activation_Manager_var am_object = _this ();
+  Notify_Test::Activation_Manager_var const am_object = _this ();
 
   CORBA::ORB_var orb;
   LOOKUP_MANAGER->resolve (orb);
@@ -268,7 +280,7 @@ TAO_Notify_Tests_Activation_Manager::signal_peer ()
   CORBA::Object_var object =
     orb->string_to_object (this->ior_input_file_.c_str ());
 
-  Notify_Test::Activation_Manager_var peer = Notify_Test::Activation_Manager::_narrow (object.in ());
+  Notify_Test::Activation_Manager_var const peer = Notify_Test::Activation_Manager::_narrow (object.in ());
 
   if (CORBA::is_nil (peer.in ()))
     {

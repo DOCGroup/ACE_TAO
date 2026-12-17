@@ -65,7 +65,9 @@ ACE_Read_Buffer::~ACE_Read_Buffer ()
   ACE_TRACE ("ACE_Read_Buffer::~ACE_Read_Buffer");
 
   if (this->close_on_delete_)
-    ACE_OS::fclose (this->stream_);
+    {
+      ACE_OS::fclose (this->stream_);
+    }
 }
 
 /// Reads from the stream up to the termination character.
@@ -95,7 +97,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
   char buf[BUFSIZ];
 
   int c = EOF;
-  size_t slot = 0;
+  size_t slot {};
   int done = 0;
 
   // Read in the file char by char
@@ -110,7 +112,9 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
           break;
         }
       else if (c == term)
-        done = 1;
+        {
+          done = 1;
+        }
 
       // Check for possible substitutions.
       if (c == search)

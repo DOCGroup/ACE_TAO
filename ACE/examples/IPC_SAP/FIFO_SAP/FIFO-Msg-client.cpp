@@ -14,7 +14,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_FIFO_Send_Msg client (ACE_DEFAULT_RENDEZVOUS);
 
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
   ACE_Str_Buf msg (buf);
 
   ACE_OS::srand (unsigned (ACE_OS::time (nullptr)));

@@ -28,16 +28,20 @@ public:
     ACE_TRACE ("Manager::doWork");
 
     // Spawn the new process; prepare() hook is called first.
-    ACE_Process_Options options;
-    pid_t pid = this->spawn (options);
+    ACE_Process_Options options {};
+    pid_t const pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
-      ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("spawn")), -1);
+      {
+        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("spawn")), -1);
+      }
 
     // Wait forever for my child to exit.
     if (this->wait () == -1)
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("wait")), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("wait")), -1);
+      }
 
     // Dump whatever happened.
     this->dumpRun ();
@@ -52,8 +56,10 @@ private:
     ACE_TRACE ("Manager::dumpRun");
 
     if (ACE_OS::lseek (this->outputfd_, 0, SEEK_SET) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("lseek")), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("lseek")), -1);
+      }
 
     char buf[1024];
     ssize_t length = 0;
@@ -178,10 +184,10 @@ public:
   {
     ACE_TRACE ("Slave::readLine");
 
-    int i = 0;
+    int i {};
     while (true)
       {
-        ssize_t retval = ACE_OS::read (ACE_STDIN, &str[i], 1);
+        ssize_t const retval = ACE_OS::read (ACE_STDIN, &str[i], 1);
         if (retval > 0)
           {
             if (str[i] == '\n')

@@ -87,7 +87,7 @@ private:
   // = Command line configurable parameters.
 
   Conformance conformance_;
-  CORBA::Boolean threadsafe_;
+  CORBA::Boolean threadsafe_ {};
   CORBA::Boolean supports_dynamic_properties_;
   CORBA::Boolean supports_modifiable_properties_;
   CORBA::ULong def_search_card_;
@@ -173,7 +173,7 @@ private:
   CORBA::Boolean supports_dynamic_properties_;
 
   /// Indicator of whether the trader supports proxy offers.
-  CORBA::Boolean supports_proxy_offers_;
+  CORBA::Boolean supports_proxy_offers_ {};
 
   /// A reference to the TypeRepostitory used by the trader.
   CORBA::Object_var type_repos_;

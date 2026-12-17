@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var object_temp =
       orb->string_to_object (ior);
@@ -46,7 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     SimpleMessenger::Messenger_var messenger =
       SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
 
-    CORBA::PolicyList_var unused;
+    CORBA::PolicyList_var unused {};
     messenger->_validate_connection (unused);
 
       messenger->send ();

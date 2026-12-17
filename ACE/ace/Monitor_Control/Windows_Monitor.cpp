@@ -25,7 +25,7 @@ namespace ACE
     Windows_Monitor::update_i ()
     {
       PdhCollectQueryData (this->query_);
-      PDH_FMT_COUNTERVALUE pdh_value;
+      PDH_FMT_COUNTERVALUE pdh_value {};
 
       PdhGetFormattedCounterValue (this->counter_,
                                    PDH_FMT_DOUBLE,

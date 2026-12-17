@@ -11,7 +11,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   constexpr size_t extra_argc = 4;
   constexpr size_t second_extra_argc = 3;
 
@@ -79,11 +79,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (result == 0)
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Test passed!")));
+  }
   else
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Test failed. Result: %d\n"),
                 result));
+  }
   return result;
 }

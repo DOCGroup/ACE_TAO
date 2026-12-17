@@ -12,8 +12,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   RTScheduling::Current_var current;
 
   char const * name {};
-  CORBA::Policy_ptr sched_param {};
-  CORBA::Policy_ptr implicit_sched_param {};
+  CORBA::Policy_ptr const sched_param {};
+  CORBA::Policy_ptr const implicit_sched_param {};
 
   Test_Thread_Action thread_action;
 
@@ -70,7 +70,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          sched_param,
                                          implicit_sched_param);
 
-      size_t count = 0;
+      size_t count {};
       RTScheduling::Current::IdType_var id = current->id ();
       ACE_OS::memcpy (&count,
                       id->get_buffer (),
@@ -81,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   count));
 
       //Initialize data to be passed to the Thread_Action::do method
-      Data spawn_data;
+      Data spawn_data {};
       spawn_data.data = "Harry Potter";
       spawn_data.current = RTScheduling::Current::_duplicate (current.in ());
 

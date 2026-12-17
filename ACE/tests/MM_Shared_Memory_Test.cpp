@@ -123,8 +123,10 @@ parent (void * = nullptr)
 
   // Perform a "busy wait" until the child sets the character to '*'.
   while (*shm != '*')
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) spinning in parent!\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) spinning in parent!\n")));
+    }
 
   result = shm_parent.remove ();
   ACE_TEST_ASSERT (result != -1);
@@ -206,7 +208,9 @@ run_main (int, ACE_TCHAR *[])
   // Get the temporary directory,
   // The - 24 is for the filename, mm_shared_mem_testXXXXXX
   if (ACE::get_temp_dir (temp_file, MAXPATHLEN - 24) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Temporary path too long\n")), -1);
+  }
 
   // Add the filename to the end
   ACE_OS::strcat (temp_file, ACE_TEXT ("mm_shared_mem_testXXXXXX"));
@@ -217,10 +221,12 @@ run_main (int, ACE_TCHAR *[])
   if (ACE_OS::mktemp (shm_key) == nullptr
       || (ACE_OS::unlink (shm_key) == -1
           && errno == EPERM))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       shm_key),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         shm_key),
+                        1);
+    }
   spawn ();
 
 #else /* !ACE_LACKS_MMAP */

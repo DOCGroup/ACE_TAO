@@ -105,7 +105,9 @@ public:
 
         // Invoke the method request.
         if (request->call () == -1)
-          break;
+          {
+            break;
+          }
       }
 
     return 0;
@@ -166,7 +168,7 @@ public:
 
   void update (const ACE_Future<int> &future) override
   {
-    int result = 0;
+    int result {};
     ((ACE_Future<int>)future).get (result);
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("(%t) New Status %d\n"), result));

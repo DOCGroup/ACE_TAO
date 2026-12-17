@@ -28,7 +28,7 @@ public:
   bool ok () const;
 
 private:
-  bool ok_;
+  bool ok_ {};
 };
 
 int
@@ -67,7 +67,7 @@ Backend::ok () const
 
 int ACE_TMAIN (int, ACE_TCHAR *argv[])
 {
-  Backend b;
+  Backend b {};
   ACE_Log_Msg_Backend *old_b = ACE_Log_Msg::msg_backend (std::addressof (b));
 
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::CUSTOM);

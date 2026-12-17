@@ -49,7 +49,7 @@ TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   ACE_GUARD (Busy_Lock, ace_mon, this->lock_);
 
   worker->set_size (this->collection_.size ());
-  ITERATOR end = this->collection_.end ();
+  ITERATOR const end = this->collection_.end ();
   for (ITERATOR i = this->collection_.begin (); i != end; ++i)
     {
       worker->work (*i);
@@ -92,7 +92,7 @@ TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
 {
   while (!this->command_queue_.is_empty ())
     {
-      ACE_Command_Base* command = nullptr;
+      ACE_Command_Base* command {};
       this->command_queue_.dequeue_head (command);
 
       command->execute ();

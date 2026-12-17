@@ -41,7 +41,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
   CORBA::ULong i=0,found=0;
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   CORBA::Long npos = -1;
   int establish_final_consumer_dependency=0;
 
@@ -449,7 +449,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
       return;
     }
 
-  RtecScheduler::handle_t body_info = qos.dependencies[pos].rt_info;
+  RtecScheduler::handle_t const body_info = qos.dependencies[pos].rt_info;
 
   RtecScheduler::RT_Info_var info =
     scheduler->get (body_info);
@@ -465,7 +465,7 @@ TAO_EC_Kokyu_Filter_Builder::
     count_children (RtecEventChannelAdmin::ConsumerQOS& qos,
                     CORBA::ULong pos) const
 {
-  CORBA::ULong l = qos.dependencies.length ();
+  CORBA::ULong const l = qos.dependencies.length ();
   CORBA::ULong i;
   for (i = pos; i != l; ++i)
     {

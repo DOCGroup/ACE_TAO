@@ -56,7 +56,7 @@ namespace
     CORBA::Long const correctTSCvalue,
     CORBA::Long const correctRSCvalue)
   {
-    CORBA::Long number= 0;
+    CORBA::Long number {};
     CORBA::String_var
       op= ri->operation ();
 
@@ -293,7 +293,7 @@ public:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ORBInitializer_var orb_initializer (new ORB_Initializer ());
+  ORBInitializer_var const orb_initializer (new ORB_Initializer ());
   register_orb_initializer (orb_initializer.in ());
 
   ORB_var orb (ORB_init (argc, argv));
@@ -303,20 +303,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 1;
   }
 
-  Object_var obj (orb->resolve_initial_references ("RootPOA"));
+  Object_var const obj (orb->resolve_initial_references ("RootPOA"));
 
-  POA_var root_poa (POA::_narrow (obj.in ()));
-  POAManager_var poa_manager (root_poa->the_POAManager ());
+  POA_var const root_poa (POA::_narrow (obj.in ()));
+  POAManager_var const poa_manager (root_poa->the_POAManager ());
 
   InvokeMeImpl* impl = new InvokeMeImpl (orb.in ());
-  ServantBase_var impl_var (impl);
+  ServantBase_var const impl_var (impl);
 
   PortableServer::ObjectId_var id_act =
     root_poa->activate_object (impl);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
-  InvokeMe_var ref = InvokeMe::_narrow (object.in ());
+  InvokeMe_var const ref = InvokeMe::_narrow (object.in ());
   String_var ior (orb->object_to_string (ref.in ()));
 
   poa_manager->activate ();

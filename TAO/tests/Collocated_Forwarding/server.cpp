@@ -10,7 +10,7 @@
 #include "tao/IORManipulation/IORManipulation.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const CORBA::ULong passes_before_forward = 6;
+constexpr CORBA::ULong passes_before_forward = 6;
 
 bool direct_collocation = false;
 
@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 void test_colocal (Collocated_ForwardRequestTest::test_ptr server)
 {
-  CORBA::ULong number = 0;
+  CORBA::ULong number {};
   for (int i = 1; i <= 10; ++i)
     {
       ACE_DEBUG ((LM_INFO,
@@ -77,15 +77,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "Server ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -119,10 +123,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           server_interceptor.in ());
 
       if (CORBA::is_nil (interceptor.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Could not obtain reference to "
-                           "server request interceptor.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Could not obtain reference to "
+                             "server request interceptor.\n"),
+                            -1);
+        }
 
       if (direct_collocation)
         {

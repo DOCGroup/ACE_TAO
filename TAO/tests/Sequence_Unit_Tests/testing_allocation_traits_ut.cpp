@@ -15,7 +15,7 @@ try { statement; } catch(...) { \
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
 
 
-CORBA::ULong const MAXIMUM = 32;
+CORBA::ULong constexpr MAXIMUM = 32;
 
 template<class value_type>
 struct Tester
@@ -131,7 +131,7 @@ struct Tester
 
   int test_all()
   {
-    int status = 0;
+    int status {};
     status += this->test_default_buffer_allocation_value();
     status += this->test_default_buffer_allocation_unbounded();
     status += this->test_default_buffer_allocation_bounded();
@@ -148,7 +148,7 @@ struct Foo { int y; };
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
 
   try
     {

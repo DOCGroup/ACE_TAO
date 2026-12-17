@@ -28,12 +28,16 @@ RT_Thread_Per_Connection_Logging_Server::open (u_short port)
 
   if (ACE_OS::sched_params (fifo_sched_params) != 0) {
     if (errno == EPERM || errno == ENOTSUP)
+    {
       ACE_DEBUG ((LM_DEBUG,
                   "Warning: user's not superuser, so "
                   "we're running in time-shared class\n"));
+    }
     else
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n", "ACE_OS::sched_params()"), -1);
+    }
   }
   // Initialize the parent classes.
   return Thread_Per_Connection_Logging_Server::open (port);
@@ -99,7 +103,7 @@ Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   // Keep handling log records until client closes connection
   // or this thread is asked to cancel itself.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   while (!mgr->testcancel (me) &&
          logging_handler.log_record () != -1)
   {
@@ -119,7 +123,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   RT_Thread_Per_Connection_Logging_Server server;
 
   if (server.run (argc, argv) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+  }
 
   // Cooperative thread cancellation and barrier synchronization.
   ACE_Thread_Manager::instance ()->cancel_all ();

@@ -50,7 +50,9 @@ TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::E
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1 && this->admin_properties().queue_full ())
+  {
     throw CORBA::IMP_LIMIT ();
+  }
 
   if (this->is_connected () == 0)
     {
@@ -114,7 +116,7 @@ TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& att
         ps = CosNotifyComm::SequencePushSupplier::_unchecked_narrow(obj.in());
       }
       // minor hack: suppress generating subscription updates during reload.
-      bool save_updates = this->updates_off_;
+      bool const save_updates = this->updates_off_;
       this->updates_off_ = true;
       this->connect_sequence_push_supplier(ps.in());
       this->updates_off_ = save_updates;

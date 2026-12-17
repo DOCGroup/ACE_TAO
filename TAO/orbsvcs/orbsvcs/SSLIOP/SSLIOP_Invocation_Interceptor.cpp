@@ -36,7 +36,9 @@ TAO::SSLIOP::Server_Invocation_Interceptor::Server_Invocation_Interceptor (
       if (tao_current != nullptr)
         {
           if (TAO_debug_level > 3)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG, "TAO (%P|%t) SSLIOP_Invocation_Interceptor::CTOR--setting up SSLIOP Current with slot %d\n", tss_slot));
+          }
           tao_current->tss_slot (tss_slot);
         }
       else
@@ -90,7 +92,9 @@ TAO::SSLIOP::Server_Invocation_Interceptor::receive_request (
     this->ssliop_current_->no_context ();
 
   if (TAO_debug_level >= 3)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "SSLIOP (%P|%t) Interceptor (context), ssl=%d collocated=%d\n", !(no_ssl), this->collocated_));
+  }
 
   // if
   // (1) no SSL session state is available (which means that the

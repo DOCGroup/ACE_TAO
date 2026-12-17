@@ -113,9 +113,11 @@ LB_server::start_orb_and_poa ()
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -131,9 +133,11 @@ LB_server::start_orb_and_poa ()
         CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->lm_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to get Load Manager Reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to get Load Manager Reference\n"),
+                            1);
+        }
     }
   catch (CORBA::Exception const & ex)
     {
@@ -211,12 +215,12 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
 
       property_three.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.InitialNumberMembers");
-      PortableGroup::InitialNumberMembersValue init_value = 2;
+      PortableGroup::InitialNumberMembersValue const init_value = 2;
       property_three.val <<= init_value;
 
       property_four.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MinimumNumberMembers");
-      PortableGroup::MinimumNumberMembersValue min_value = 2;
+      PortableGroup::MinimumNumberMembersValue const min_value = 2;
       property_four.val <<= min_value;
 
       this->object_group_ = this->lm_->create_object (repository_id,

@@ -51,11 +51,11 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA *poa)
                           ENOMEM),
                        CORBA::COMPLETED_NO));
 
-  PortableInterceptor::IORInfo_var info = tao_info;
+  PortableInterceptor::IORInfo_var const info = tao_info;
 
   // Release the POA during IORInterceptor calls to avoid potential
   // deadlocks.
-  TAO::Portable_Server::Non_Servant_Upcall non_servant_upcall (*poa);
+  TAO::Portable_Server::Non_Servant_Upcall const non_servant_upcall (*poa);
   ACE_UNUSED_ARG (non_servant_upcall);
 
   for (size_t i = 0; i < interceptor_count; ++i)

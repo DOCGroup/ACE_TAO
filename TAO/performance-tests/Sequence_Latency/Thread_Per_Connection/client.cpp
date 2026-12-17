@@ -33,7 +33,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_OS::strcmp (data_type, ACE_TEXT("short")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("double")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("longlong")) != 0)
+        {
           return -1;
+        }
         break;
 
       case 's':
@@ -88,8 +90,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   try
@@ -98,7 +102,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -121,14 +127,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Client_Task task2(data_type, sz, roundtrip.in (), niterations);
       Client_Task task3(data_type, sz, roundtrip.in (), niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
       task0.activate(THR_NEW_LWP | THR_JOINABLE);
       task1.activate(THR_NEW_LWP | THR_JOINABLE);
       task2.activate(THR_NEW_LWP | THR_JOINABLE);
       task3.activate(THR_NEW_LWP | THR_JOINABLE);
 
       task0.thr_mgr()->wait ();
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "Threads finished\n"));
 

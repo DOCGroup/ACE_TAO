@@ -246,9 +246,11 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                        -1);
+    }
 
   // Get the POA object.
   this->poa_ =
@@ -602,7 +604,7 @@ void TAO::FT_FaultNotifier_i::disconnect_consumer (FT::FaultNotifier::ConsumerId
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::disconnect_consumer);
 
-  size_t index = static_cast<size_t> (connection);
+  size_t const index = static_cast<size_t> (connection);
   if (index < this->proxy_infos_.size())
   {
     ProxyInfo & info = this->proxy_infos_[index];

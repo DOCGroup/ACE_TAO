@@ -83,10 +83,12 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // option and try the next line.
             return 0;
           if (packet_count_cmd_->execute ((void *) &count) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set packet count failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set packet count failed"),
+                                -1);
+            }
           break;
         }
       case 2:  // Set the arrival period.
@@ -100,10 +102,12 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // option and try the next line.
             return 0;
           if (arrival_period_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set arrival period failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set arrival period failed"),
+                                -1);
+            }
           break;
         }
       case 3:  // Set transmit period.
@@ -117,10 +121,12 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // option and try the next line.
             return 0;
           if (transmit_period_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set transmit period failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set transmit period failed"),
+                                -1);
+            }
           break;
         }
       case 4:  // Set duration limit.
@@ -134,10 +140,12 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // option and try the next line.
             return 0;
           if (duration_limit_cmd_->execute ((void *) &usec) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "\nSet duration limit failed."),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "\nSet duration limit failed."),
+                                -1);
+            }
           break;
         }
       case 5:  // Set logging level.
@@ -155,10 +163,12 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             }
 
           if (logging_level_cmd_->execute ((void *) &level) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%t %p\n",
-                               "set logging level failed"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%t %p\n",
+                                 "set logging level failed"),
+                                -1);
+            }
           break;
         }
       case 6: // Run one transmission.

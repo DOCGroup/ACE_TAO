@@ -35,7 +35,9 @@ TAO_FT_Round_Robin::next_location (
 
   // No locations exist, so we can't get the next one
   if (len == 0)
+  {
     return false;
+  }
 
   TAO_FT_Location_Index_Map::ENTRY * entry;
   if (this->location_index_map_.find (id, entry) == 0)
@@ -55,7 +57,7 @@ TAO_FT_Round_Robin::next_location (
 
   // Could not find an entry
   // Create an entry at location 0
-  CORBA::ULong start = 0;
+  CORBA::ULong start {};
   location = locations[start++];
   if (this->location_index_map_.bind (id, start) != 0)
   { // The location was already bound or some failure occurred. Should not happen.

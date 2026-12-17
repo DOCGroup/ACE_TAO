@@ -79,7 +79,7 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
 
   CORBA::NamedValue_ptr nv = list->item (0);
 
-  CORBA::Any_ptr ap = nv->value ();
+  CORBA::Any_ptr const ap = nv->value ();
   char const *value {};
   *ap >>= value;
 
@@ -141,7 +141,7 @@ DatabaseImpl::Agent::create_entry (char const *key,
   }
 
   char const *name {};
-  CORBA::Long id = 0;
+  CORBA::Long id {};
 
   Database::NamedValue const &first =
     initial_attributes[0];

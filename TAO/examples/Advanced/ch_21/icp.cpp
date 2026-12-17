@@ -27,7 +27,7 @@ struct DeviceState {                // State for a device
     DeviceType      type;
     char const *    model {};
     string          location;
-    short           nominal_temp;   // For thermostats only
+    short           nominal_temp {};   // For thermostats only
 };
 using StateMap = map<unsigned long, DeviceState>;
 
@@ -68,7 +68,7 @@ ICP_online (unsigned long id)
         return -1;                      // Already exists
 
     // Fill in state.
-    DeviceState ds;
+    DeviceState ds {};
     ds.type = (id % 2) ? thermometer : thermostat;
     ds.model = (ds.type == thermometer)
                 ? "Sens-A-Temp" : "Select-A-Temp";
@@ -113,17 +113,27 @@ long
 vary_temp (long temp)
 {
     long r = ACE_OS::rand() % 50;
-    long delta;
+    long delta {};
     if (r < 5)
+      {
         delta = 3;
+      }
     else if (r < 15)
+      {
         delta = 2;
+      }
     else if (r < 30)
+      {
         delta = 1;
+      }
     else
+      {
         delta = 0;
+      }
     if (ACE_OS::rand() % 2)
+      {
         delta = -delta;
+      }
     return temp + delta;
 }
 
@@ -165,8 +175,8 @@ static
 long
 actual_temp(const StateMap::iterator & pos)
 {
-    long sum = 0;
-    long count = 0;
+    long sum {};
+    long count {};
     StateMap::iterator where = std::find_if(
                                     dstate.begin(), dstate.end(),
                                     ThermostatInSameRoom(pos)
@@ -263,10 +273,12 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
-        short temp;
+        short temp {};
         ACE_OS::memcpy(&temp, value, sizeof(temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
+          {
             return -1;
+          }
         pos->second.nominal_temp = temp;
     } else {
         return -1;                          // No such attribute
@@ -303,17 +315,17 @@ ICP_Persist (char const *file) : m_filename (file)
     }
 
     // Read device details, one attribute per line.
-    DeviceState ds;
-    unsigned long id;
+    DeviceState ds {};
+    unsigned long id {};
     while (db >> id) {
         // Read device type and set model string accordingly.
-        int dtype;
+        int dtype {};
         db >> dtype;
         ds.type = dtype == thermometer
                     ? thermometer : thermostat;
         ds.model = dtype == thermometer
                     ? "Sens-A-Temp" : "Select-A-Temp";
-        char loc[MAXSTR];
+        char loc[MAXSTR] {};
         db.get (loc[0]);                 // Skip newline
         db.getline (loc, sizeof (loc));   // Read location
         ds.location = loc;
@@ -348,7 +360,9 @@ ICP_Persist::
         db << static_cast<unsigned long> (i->second.type) << std::endl;
         db << i->second.location << std::endl;
         if (i->second.type == thermostat)
+          {
             db << i->second.nominal_temp << std::endl;
+          }
     }
     if (!db) {
         std::cerr << "Error writing " << m_filename << std::endl;

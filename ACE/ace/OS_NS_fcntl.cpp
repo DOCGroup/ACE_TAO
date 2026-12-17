@@ -133,7 +133,9 @@ ACE_OS::open (char const *filename,
     }
 
   if (h == ACE_INVALID_HANDLE)
-    ACE_FAIL_RETURN (h);
+    {
+      ACE_FAIL_RETURN (h);
+    }
   else
     {
       return h;
@@ -288,7 +290,9 @@ ACE_OS::open (const wchar_t *filename,
     }
 
   if (h == ACE_INVALID_HANDLE)
-    ACE_FAIL_RETURN (h);
+    {
+      ACE_FAIL_RETURN (h);
+    }
   else
     {
       return h;

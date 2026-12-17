@@ -50,7 +50,7 @@ int failure = 0;
   try
     {
       // Command line argument interpretation.
-      CORBA::Boolean verbose = 0;
+      CORBA::Boolean verbose {};
       if (parse_args (argc, argv, verbose) != 0)
       {
         return 1;

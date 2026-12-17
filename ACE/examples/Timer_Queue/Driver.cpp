@@ -44,7 +44,7 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::~Timer_Queue_Test_Driver () = def
 template <class TQ, class RECEIVER, class ACTION> int
 Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::get_next_request ()
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
   this->display_menu ();
 
@@ -108,10 +108,14 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (char const *buf)
         // We just reread the option, this simplies parsing (since
         // sscanf can do it for us.)
         if (::sscanf (buf, "%d %lu", &option, &useconds) < 2)
-          return 0;
+          {
+            return 0;
+          }
 
         if (schedule_cmd_->execute ((void *) &useconds) == -1)
+        {
           ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n", "new timer failed"), -1);
+        }
       }
       break; // Cancel an existing timer.
       /* NOTREACHED */
@@ -121,7 +125,9 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (char const *buf)
         // We just reread the option, this simplies parsing (since
         // sscanf can do it for us.)
         if (::sscanf (buf, "%d %lu", &option, &id) < 2)
-          return 0;
+          {
+            return 0;
+          }
 
         if (cancel_cmd_->execute ((void *) &id) == -1)
           ACE_DEBUG ((LM_DEBUG, "Timer #%d is not valid\n", id));

@@ -34,16 +34,16 @@ class Control
 
  private:
   /// A frame widget...
-  Widget frame_;
+  Widget frame_ {};
 
   /// A row column widget..
-  Widget rowcolumn_;
+  Widget rowcolumn_ {};
 
   /// Pushbutton  Widget that is used to start the  timer..
-  Widget startwidget_;
+  Widget startwidget_ {};
 
   /// Pushbutton widget that is used to stop the timer..
-  Widget stopwidget_;
+  Widget stopwidget_ {};
 };
 
 #endif /* CONTROL_H */

@@ -43,9 +43,11 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -163,7 +165,9 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "EC_Mcast: running the test\n"));
       while (this->federations_running_ > 0)
-        this->orb_->perform_work ();
+        {
+          this->orb_->perform_work ();
+        }
 
       this->dump_results ();
 
@@ -405,7 +409,7 @@ ECM_Driver::parse_config_file ()
       reader.alloc()->free (buf);
 
 
-      int port;
+      int port {};
       if (this->skip_blanks (cfg, "reading federation port number"))
       {
         return -1;
@@ -489,9 +493,11 @@ ECM_Driver::parse_config_file ()
             }
         }
       if (k == this->all_federations_count_)
-        ACE_ERROR ((LM_ERROR,
-                    "Cannot find federations <%s>\n",
-                    this->local_names_[j]));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Cannot find federations <%s>\n",
+                      this->local_names_[j]));
+        }
     }
 
   return 0;
@@ -973,12 +979,16 @@ ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const
           if (type == this->federation_->consumer_ipaddr(j))
             {
               if (this->subscribed_bit (j) == 0)
+              {
                 this->unfiltered_count_++;
+              }
               break;
             }
         }
       if (j == this->federation_->consumer_types ())
+      {
         this->invalid_count_++;
+      }
     }
 }
 
@@ -1030,12 +1040,12 @@ ECM_Local_Federation::close_receiver ()
 void
 ECM_Local_Federation::dump_results () const
 {
-  double unfiltered_ratio = 0;
+  double unfiltered_ratio {};
   if (this->recv_count_ != 0)
   {
     unfiltered_ratio = double(this->unfiltered_count_)/this->recv_count_;
   }
-  double invalid_ratio = 0;
+  double invalid_ratio {};
   if (this->recv_count_ != 0)
   {
     invalid_ratio = double(this->invalid_count_)/this->recv_count_;
@@ -1062,7 +1072,9 @@ void
 ECM_Local_Federation::subscribed_bit (int i, CORBA::Boolean x)
 {
   if (i > this->consumer_types ())
+  {
     return;
+  }
   this->subscription_subset_[i] = x;
 }
 

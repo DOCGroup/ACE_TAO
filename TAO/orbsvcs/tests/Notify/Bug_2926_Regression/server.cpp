@@ -79,10 +79,10 @@ void loadunloadcycle()
     p_notifyService->create (v_rootPOA.in (), "");
 
   // create an event channel
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
-  CosNotification::QoSProperties initialQos;
-  CosNotification::AdminProperties initialAdmin;
+  CosNotification::QoSProperties initialQos {};
+  CosNotification::AdminProperties initialAdmin {};
 
   CosNotifyChannelAdmin::EventChannel_var  v_ec;
   v_ec = v_notifyFactory->create_channel(

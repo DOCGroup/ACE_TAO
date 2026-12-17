@@ -214,7 +214,9 @@ TAO::HTIOP::Transport::tear_listen_point_list (TAO_InputCDR &cdr)
 
   ::HTIOP::ListenPointList listen_list;
   if ((cdr >> listen_list) == 0)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"tear_listen_point_list: no list\n"),-1);
+  }
   //return -1;
 
   // As we have received a bidirectional information, set the flag to

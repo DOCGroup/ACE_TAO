@@ -78,7 +78,9 @@ DT_Test::check_supported_priorities ()
   else
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_OTHER\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_OTHER\n"));
+        }
 
       sched_policy_ = ACE_SCHED_OTHER;
     }
@@ -141,8 +143,10 @@ DT_Test::init (int argc, ACE_TCHAR *argv [])
                           "test runs in time-shared class\n"));
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "(%P|%t): sched_params failed\n"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%P|%t): sched_params failed\n"));
+            }
         }
     }
 
@@ -228,9 +232,11 @@ DT_Test::activate_task ()
                       50) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                            -1);
+        }
     }
 
   return 0;

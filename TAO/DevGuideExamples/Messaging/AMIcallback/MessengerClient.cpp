@@ -8,7 +8,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://MessengerServer.ior");
-bool automated = false;
+bool automated {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -47,7 +47,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
-      return 1;
+      {
+        return 1;
+      }
 
     CORBA::Object_var obj = orb->string_to_object(ior);
     if (CORBA::is_nil(obj.in())) {

@@ -62,7 +62,7 @@ private:
   ACE_TCHAR **argv_;
 
   /// Naming context
-  CosNaming::NamingContextExt_var naming_context_;
+  CosNaming::NamingContextExt_var naming_context_ {};
 
   /// Flag to check if '-v' option is set.
   CORBA::Boolean view_;

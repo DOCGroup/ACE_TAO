@@ -15,7 +15,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {
-    if (argc < 2) throw args ();
+    if (argc < 2)
+    {
+      throw args ();
+    }
 
     ACE_INET_Addr addr (argv[1]);
 
@@ -25,7 +28,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     ACE_RMCast::Socket socket (addr, false, true);
     //FUZZ: enable check_for_lack_ACE_OS
 
-    Message msg;
+    Message msg {};
     msg.sn = 0;
 
     for (unsigned short i = 0; i < payload_size; i++)

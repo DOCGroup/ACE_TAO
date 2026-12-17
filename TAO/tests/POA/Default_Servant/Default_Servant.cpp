@@ -18,7 +18,7 @@ class test_i : public POA_test
 void
 test_get_servant_manager (PortableServer::POA_ptr poa)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Getting the servant manager should give a wrong policy exception
@@ -46,7 +46,7 @@ test_get_servant_manager (PortableServer::POA_ptr poa)
 void
 test_set_servant_manager (PortableServer::POA_ptr poa)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Setting the servant manager should give a wrong policy exception
@@ -71,7 +71,7 @@ test_set_servant_manager (PortableServer::POA_ptr poa)
 void
 test_get_servant_with_no_set (PortableServer::POA_ptr poa)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Getting the default servant without one set whould give a NoServant
@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
       CORBA::Object_var object =
@@ -172,7 +172,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            i < policies.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies[i];
+          CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
         }
 

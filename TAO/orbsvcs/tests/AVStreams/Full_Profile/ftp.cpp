@@ -59,12 +59,16 @@ FTP_Client_Callback::handle_timeout (void *)
               }
             }
           else
+          {
             ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+          }
         }
       mb.wr_ptr (n);
-      int result = this->protocol_object_->send_frame (&mb);
+      int const result = this->protocol_object_->send_frame (&mb);
       if (result < 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
+      }
       ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
     }
   catch (CORBA::Exception const &ex)
@@ -288,7 +292,7 @@ Client::run ()
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 
       ACE_High_Res_Timer timer;
-      ACE_Time_Value elapsed;
+      ACE_Time_Value elapsed {};
       timer.start ();
 
 
@@ -305,7 +309,9 @@ Client::run ()
       timer.elapsed_time (elapsed);
       elapsed.dump ();
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind failed\n"),-1);
+      }
 
       AVStreams::flowSpec start_spec (1);
       this->streamctrl_.start (start_spec);
@@ -341,7 +347,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int result = 0;
       result = CLIENT::instance ()->init (argc, argv);
       if (result < 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);
+      }
       result = CLIENT::instance ()->run ();
 
       poa->destroy (true, true);
@@ -349,7 +357,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->destroy ();
 
       if (result < 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
+      }
     }
   catch (const CORBA::Exception& ex)
 

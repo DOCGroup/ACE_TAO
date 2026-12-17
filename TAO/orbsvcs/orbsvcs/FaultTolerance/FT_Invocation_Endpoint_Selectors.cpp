@@ -26,7 +26,9 @@ TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
   bool retval = this->select_primary (r, val);
 
   if (retval)
+  {
     return;
+  }
 
   retval = this->select_secondary (r, val);
 

@@ -45,7 +45,7 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      double value_;
+      double value_ {};
 
     private:
       /// Code common to constructor and clear_impl().
@@ -55,8 +55,8 @@ namespace ACE
     /// created & destroyed with each update.
     private:
       ACE_TString path_;
-      HQUERY query_;
-      HCOUNTER counter_;
+      HQUERY query_ {};
+      HCOUNTER counter_ {};
       PDH_STATUS status_;
     };
   }

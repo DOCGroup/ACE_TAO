@@ -34,7 +34,7 @@ Messenger_i::send_message (CORBA::OctetSeq const & user_name)
       IOP::Codec_var codec =
         codec_factory->create_codec (encoding);
 
-      CORBA::Any_var user_name_as_any;
+      CORBA::Any_var user_name_as_any {};
       user_name_as_any = codec->decode(user_name);
 
       char const * name {};

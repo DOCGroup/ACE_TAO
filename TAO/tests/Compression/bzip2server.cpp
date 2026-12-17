@@ -7,7 +7,7 @@
 bool
 test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Get an invalid compression factory
@@ -35,7 +35,7 @@ test_duplicate_compression_factory (
   Compression::CompressionManager_ptr cm,
   Compression::CompressorFactory_ptr cf)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Register duplicate
@@ -62,7 +62,7 @@ bool
 test_register_nil_compression_factory (
   Compression::CompressionManager_ptr cm)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Register nil factory
@@ -92,7 +92,7 @@ bool
 test_compression (CORBA::ULong nelements,
               Compression::CompressionManager_ptr cm)
 {
-  bool succeed = false;
+  bool succeed {};
 
   CORBA::OctetSeq mytest;
   mytest.length (nelements);
@@ -131,7 +131,7 @@ test_compression (CORBA::ULong nelements,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       CORBA::ORB_var orb =
@@ -144,9 +144,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Compression::CompressionManager::_narrow (compression_manager.in ());
 
       if (CORBA::is_nil (manager.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil compression manager\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil compression manager\n"),
+                            1);
+        }
 
       Compression::CompressorFactory_ptr compressor_factory;
 

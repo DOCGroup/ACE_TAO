@@ -192,7 +192,9 @@ ACE_OS::wcsncat_emulation (ACE_WCHAR_T *destination,
       do
         {
           if ((*d = *s++) == 0)
-            break;
+            {
+              break;
+            }
 
           ++d;
         } while (--count != 0);
@@ -338,7 +340,9 @@ ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
         return nullptr;
       }
     else
-      p--;
+      {
+        p--;
+      }
 
   return p;
 }
@@ -354,7 +358,9 @@ ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
         return nullptr;
       }
     else
-      p--;
+      {
+        p--;
+      }
 
   return p;
 }
@@ -374,7 +380,9 @@ cont:
   c = *p++;
   for (spanp = charset; (sc = *spanp++) != 0;)
     if (sc == c)
-      goto cont;
+      {
+        goto cont;
+      }
   return (p - 1 - string);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */

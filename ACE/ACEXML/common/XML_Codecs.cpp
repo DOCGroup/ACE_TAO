@@ -17,7 +17,9 @@ ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
   std::unique_ptr<ACE_Byte[]> cleanup_buf (buf);
 
   for (size_t i = 0; i < len; ++i)
-    buf[i] = static_cast<ACE_Byte> (input[i]);
+    {
+      buf[i] = static_cast<ACE_Byte> (input[i]);
+    }
   buf[len] = 0;
 
   size_t encode_len = 0;
@@ -32,7 +34,9 @@ ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
                   nullptr);
 
   for (size_t j = 0; j < encode_len; ++j)
-    result[j] = static_cast<ACEXML_Char> (encodedBuf[j]);
+    {
+      result[j] = static_cast<ACEXML_Char> (encodedBuf[j]);
+    }
   result[encode_len] = 0;
 
   *output_len = encode_len;
@@ -57,7 +61,9 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
   std::unique_ptr<ACE_Byte[]> cleanup (buf);
 
   for (size_t i = 0; i < len; ++i)
-    buf[i] = static_cast<ACE_Byte> (input[i]);
+    {
+      buf[i] = static_cast<ACE_Byte> (input[i]);
+    }
 
   buf[len] = 0;
 
@@ -75,7 +81,9 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
                   nullptr);
 
   for (size_t j = 0; j < decode_len; ++j)
-    result[j] = static_cast<ACEXML_Char> (decodedBuf[j]);
+    {
+      result[j] = static_cast<ACEXML_Char> (decodedBuf[j]);
+    }
 
   result[decode_len] = 0;
 

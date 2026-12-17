@@ -69,9 +69,11 @@ Thread_Pool::Thread_Pool (ACE_Thread_Manager *thr_mgr,
   // Create the pool of worker threads.
   if (this->activate (THR_NEW_LWP,
                       n_threads) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "activate failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "activate failed"));
+    }
 }
 
 Thread_Pool::~Thread_Pool () = default;
@@ -118,12 +120,14 @@ Thread_Pool::svc ()
       size_t length = mb->length ();
 
       if (length > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%t) in iteration %d, length = %d, text = \"%*s\"\n",
-                    count,
-                    length,
-                    length - 1,
-                    mb->rd_ptr ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%t) in iteration %d, length = %d, text = \"%*s\"\n",
+                      count,
+                      length,
+                      length - 1,
+                      mb->rd_ptr ()));
+        }
 
       // We're responsible for deallocating this.
       mb->release ();
@@ -181,10 +185,14 @@ producer (Thread_Pool &thread_pool)
               n = 1; // Indicate that we need to shut down.
             }
           else
+          {
             count++;
+          }
 
           if (count == 0 || (count % 20 == 0))
+          {
             ACE_OS::sleep (1);
+          }
         }
 
       if (n > 1)
@@ -195,9 +203,11 @@ producer (Thread_Pool &thread_pool)
 
           // Pass the message to the Thread_Pool.
           if (thread_pool.put (mb) == -1)
+            {
                   ACE_ERROR ((LM_ERROR,
                               " (%t) %p\n",
                               "put"));
+            }
         }
       else
         {
@@ -220,9 +230,11 @@ producer (Thread_Pool &thread_pool)
               ACE_NEW (mb,
                        ACE_Message_Block);
               if (thread_pool.put (mb) == -1)
+                {
                       ACE_ERROR ((LM_ERROR,
                                   " (%t) %p\n",
                                   "put"));
+                }
             }
 
           ACE_DEBUG ((LM_DEBUG,
@@ -236,7 +248,7 @@ producer (Thread_Pool &thread_pool)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
   n_iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : n_iterations;
   manual = argc > 3 ? 1 : 0;
 

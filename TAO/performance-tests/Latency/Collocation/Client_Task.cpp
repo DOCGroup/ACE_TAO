@@ -28,7 +28,7 @@ Client_Task::svc ()
       }
 
       //// Start Test ///////////////////////////////
-      CORBA::Long test_time = 1234L;
+      CORBA::Long const test_time = 1234L;
 
       // Warm up the system
       for (int i=0; i < 1000; i++)
@@ -37,18 +37,18 @@ Client_Task::svc ()
       // Start for actual Measurements
       ACE_Sample_History history (niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
       for (int itercounter = 0; itercounter < niterations; ++itercounter)
         {
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
           (void) this->remote_ref_->test_method (start);
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           history.sample (now - start);
         }
 
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

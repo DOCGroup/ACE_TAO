@@ -210,7 +210,7 @@ ACE_SPIPE_Acceptor::close ()
 #endif /* ACE_HAS_WIN32_NAMED_PIPES */
 
   // This behavior is shared by UNIX and Win32...
-  int result = this->ACE_SPIPE::close ();
+  int const result = this->ACE_SPIPE::close ();
   this->set_handle (ACE_INVALID_HANDLE);
 
 #if defined (ACE_HAS_STREAM_PIPES)
@@ -250,9 +250,11 @@ ACE_SPIPE_Acceptor::ACE_SPIPE_Acceptor (ACE_SPIPE_Addr const &local_sap,
   ACE_TRACE ("ACE_SPIPE_Acceptor::ACE_SPIPE_Acceptor");
 
   if (this->open (local_sap, reuse_addr, perms, sa, pipe_mode) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_SPIPE_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_SPIPE_Acceptor")));
+    }
 }
 
 // General purpose routine for accepting new connections.

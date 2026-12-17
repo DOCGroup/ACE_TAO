@@ -18,7 +18,7 @@ JAWS_HTTP_Service_Handler::JAWS_HTTP_Service_Handler ()
 int
 JAWS_HTTP_Service_Handler::open (void *)
 {
-  int result = JAWS_Concurrency::instance ()->putq (this);
+  int const result = JAWS_Concurrency::instance ()->putq (this);
   if (result < 0)
     {
       return -1;
@@ -40,7 +40,7 @@ JAWS_HTTP_Acceptor::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opt (argc, argv, ACE_TEXT("p:"));
 
-  unsigned short p = 0;
+  unsigned short p {};
 
   int c;
   while ((c = opt ()) != -1)

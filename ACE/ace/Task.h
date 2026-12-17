@@ -256,13 +256,13 @@ protected:
    * of @c thr_count_ is the number of active threads at this instant.
    * If the value == 0, then we're a passive object.
    */
-  size_t thr_count_;
+  size_t thr_count_ {};
 
   /// Multi-threading manager.
   ACE_Thread_Manager *thr_mgr_ {};
 
   /// ACE_Task flags.
-  u_long flags_;
+  u_long flags_ {};
 
   /// This maintains the group id of the Task.
   int grp_id_;
@@ -274,7 +274,7 @@ protected:
 #endif /* ACE_MT_SAFE */
 
   /// Holds the thread ID of the last thread to exit svc() in this object.
-  ACE_thread_t  last_thread_id_;
+  ACE_thread_t  last_thread_id_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

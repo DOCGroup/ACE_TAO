@@ -12,10 +12,10 @@ public:
 
 private:
   u_long n_;
-  ACE_hrtime_t sum_;
-  ACE_hrtime_t sum2_;
-  ACE_hrtime_t min_;
-  ACE_hrtime_t max_;
+  ACE_hrtime_t sum_ {};
+  ACE_hrtime_t sum2_ {};
+  ACE_hrtime_t min_ {};
+  ACE_hrtime_t max_ {};
 };
 
 inline
@@ -122,8 +122,8 @@ public:
 
 private:
   u_long n_;
-  ACE_hrtime_t start_;
-  ACE_hrtime_t stop_;
+  ACE_hrtime_t start_ {};
+  ACE_hrtime_t stop_ {};
 };
 
 inline void
@@ -167,7 +167,7 @@ Throughput_Stats::dump_results (ACE_TCHAR const *test_name,
       return;
     }
 
-  ACE_Time_Value tv;
+  ACE_Time_Value tv {};
   ACE_High_Res_Timer::hrtime_to_tv (tv, this->stop_ - this->start_);
 
   double f = 1.0/(tv.sec () + tv.usec () / 1000000.0);

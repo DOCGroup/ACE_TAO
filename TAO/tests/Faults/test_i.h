@@ -25,7 +25,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -58,7 +58,7 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -91,10 +91,10 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The real server
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
 };
 
 #if defined(__ACE_INLINE__)

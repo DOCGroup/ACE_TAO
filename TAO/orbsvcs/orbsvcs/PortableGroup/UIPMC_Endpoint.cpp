@@ -79,7 +79,9 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 #endif /* ACE_HAS_IPV6 */
 
   if (length < actual_len)
+  {
     return -1;
+  }
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
@@ -120,7 +122,9 @@ TAO_UIPMC_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     dynamic_cast<TAO_UIPMC_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
+  {
     return false;
+  }
 
   return
     (this->port_ == endpoint->port_
@@ -131,7 +135,9 @@ CORBA::ULong
 TAO_UIPMC_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -140,7 +146,9 @@ TAO_UIPMC_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
     this->hash_val_ = this->object_addr_.hash ();
   }
@@ -158,7 +166,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
   TAO_UIPMC_Endpoint *latest = this;
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   while (i < count)
     {
@@ -180,10 +188,12 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
           latest->preferred_path_.host = CORBA::string_dup (preferred[i].c_str());
 
           if (TAO_debug_level > 3)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, adding path [%C]"
-                      " as preferred local address for [%C] \n",
-                      latest->preferred_path_.host.in(), this->host_.in ()));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                        "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, adding path [%C]"
+                        " as preferred local address for [%C] \n",
+                        latest->preferred_path_.host.in(), this->host_.in ()));
+            }
         }
 
       ++i;

@@ -72,7 +72,7 @@ private:
   ACE_TCHAR const *prefix_ {};
   ACE_TCHAR const *name_ {};
   ACE_TCHAR const *file_ {};
-  int line_;
+  int line_ {};
 };
 // Listing 1
 

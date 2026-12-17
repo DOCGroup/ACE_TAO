@@ -26,7 +26,7 @@ public:
   CORBA::ULong replies () const;
 
 private:
-  CORBA::ULong replies_;
+  CORBA::ULong replies_ {};
 };
 
 #endif /* Echo_Handler__h_ */

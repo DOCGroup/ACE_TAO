@@ -106,7 +106,7 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      bool done = false;
+      bool done {};
       static const size_t lsize = 1024;
       char prev[lsize];
 

@@ -13,8 +13,8 @@
 
 #include "shared.h"
 
-const int DEFAULT_SIZE = 4 * 1024;
-const int DEFAULT_COUNT = 100;
+constexpr int DEFAULT_SIZE = 4 * 1024;
+constexpr int DEFAULT_COUNT = 100;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -26,17 +26,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_NEW_RETURN (buf, char[size], -1);
 
   if (argc > 3)
-    rendezvous = argv[3];
+    {
+      rendezvous = argv[3];
+    }
 
   ACE_SPIPE_Stream cli_stream;
   ACE_SPIPE_Connector con;
   int i;
 
   if (con.connect (cli_stream, ACE_SPIPE_Addr (rendezvous)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), 1);
+    }
 
   for (i = 0; i < size; i++)
-    buf[i] = 'a';
+    {
+      buf[i] = 'a';
+    }
 
   ACE_Str_Buf buffer (buf, size);
 
@@ -45,10 +51,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          &buffer,
                          1,
                          MSG_BAND) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), 1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), 1);
+      }
 
   if (cli_stream.close () == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), 1);
+    }
 
   delete buf;
   return 0;

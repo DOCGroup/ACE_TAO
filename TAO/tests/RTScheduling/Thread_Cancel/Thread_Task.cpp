@@ -32,9 +32,11 @@ Thread_Task::activate_task (CORBA::ORB_ptr orb)
                                             4) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                            -1);
+        }
     }
   active_thread_count_ = 4;
 
@@ -59,7 +61,7 @@ Thread_Task::svc ()
                                                 sched_param,
                                                 implicit_sched_param);
 
-      size_t count = 0;
+      size_t count {};
       RTScheduling::Current::IdType_var id = this->current_->id ();
       ACE_OS::memcpy (&count,
                       id->get_buffer (),

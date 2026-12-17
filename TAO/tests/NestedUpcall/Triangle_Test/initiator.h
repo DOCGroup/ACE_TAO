@@ -69,7 +69,7 @@ private:
   Initiator_i *initiator_i_ptr_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_ {};

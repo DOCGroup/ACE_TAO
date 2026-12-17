@@ -6,10 +6,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       MessageFactory *mf = new MessageFactory ();
-      CORBA::String_var id = _tc_Message->id ();
+      CORBA::String_var const id = _tc_Message->id ();
 
       ACE_DEBUG ((LM_DEBUG, "Registering factory reference\n"));
       orb->register_value_factory (id.in (), mf);

@@ -132,12 +132,14 @@ TAO_SCIOP_Connection_Handler::open (void*)
                                 SCTP_NODELAY,
                                 (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
-    return -1;
+    {
+      return -1;
+    }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
   if (protocol_properties.hop_limit_ >= 0)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       ACE_INET_Addr local_addr;
       if (this->peer ().get_local_addr (local_addr) == -1)
@@ -212,18 +214,20 @@ TAO_SCIOP_Connection_Handler::open (void*)
     }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT("TAO(%P|%t) - SCIOP_Connection_Handler::open, ")
-                ACE_TEXT("The local addr is (%C)\n"),
-                local_addr.get_host_addr ()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("TAO(%P|%t) - SCIOP_Connection_Handler::open, ")
+                  ACE_TEXT("The local addr is (%C)\n"),
+                  local_addr.get_host_addr ()));
+    }
 
   if (local_addr.get_ip_address () == remote_addr.get_ip_address ()
       && local_addr.get_port_number () == remote_addr.get_port_number ())
     {
       if (TAO_debug_level > 0)
         {
-          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16];
-          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16];
+          ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
+          ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
           (void) remote_addr.addr_to_string (remote_as_string,
                                              sizeof(remote_as_string));

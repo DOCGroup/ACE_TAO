@@ -43,13 +43,13 @@ public:
 
 private:
   /// Reference to the ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Reference to the POA.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
   /// Reference to the POA Manager.
-  PortableServer::POAManager_var poa_manager_;
+  PortableServer::POAManager_var poa_manager_ {};
 
   /// The servant that implements the "Test" object.
   Test_i servant_;

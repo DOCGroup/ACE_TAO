@@ -20,7 +20,7 @@ public:
   bool received_callback ();
 
  private:
-  bool received_callback_;
+  bool received_callback_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -56,9 +56,11 @@ void
 Hello::test_unbounded_string_arg (char const *message)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_string_arg ")
-                        ACE_TEXT("got unbounded string: %s\n"),
-                        message));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_string_arg ")
+                          ACE_TEXT("got unbounded string: %s\n"),
+                          message));
+    }
   if (ACE_OS::strncmp (message, TEST_STR, ACE_OS::strlen (TEST_STR) != 0))
   {
     ERROR_COUNT ("Hello::test_unbounded_string_arg")
@@ -69,9 +71,11 @@ void
 Hello::test_unbounded_string_arg_out (char const *message, ::CORBA::String_out out_message)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_string_arg_out ")
-                        ACE_TEXT("got unbounded string: %s\n"),
-                        message));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_string_arg_out ")
+                          ACE_TEXT("got unbounded string: %s\n"),
+                          message));
+    }
   if (ACE_OS::strncmp (message, TEST_STR, ACE_OS::strlen (TEST_STR) != 0))
   {
     ERROR_COUNT ("Hello::test_unbounded_string_arg_out")
@@ -83,9 +87,11 @@ void
 Hello::test_bounded_string_arg (char const *message)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_string_arg ")
-                        ACE_TEXT("got bounded string: %s\n"),
-                        message));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_string_arg ")
+                          ACE_TEXT("got bounded string: %s\n"),
+                          message));
+    }
   if (ACE_OS::strncmp (message, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
   {
     ERROR_COUNT ("Hello::test_bounded_string_arg")
@@ -98,9 +104,11 @@ Hello::test_fixed_array_arg (::Test::Fixed_Array const message)
   for (unsigned i = 0; i < ::Test::FIX_ARRAY_SIZE; i++)
   {
     if (debug)
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_array_arg ")
-        ACE_TEXT("got fixed array: %d\n"),
-        message[i]));
+      {
+        ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_array_arg ")
+          ACE_TEXT("got fixed array: %d\n"),
+          message[i]));
+      }
     if (message[i] != static_cast<CORBA::Long> (i + 999))
       ERROR_COUNT ("Hello::test_fixed_array_arg")
   }
@@ -110,8 +118,10 @@ void
 Hello::test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_var_size_arg ")
-      ACE_TEXT("got bounded var size arg\n")));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_var_size_arg ")
+        ACE_TEXT("got bounded var size arg\n")));
+    }
   if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
     ERROR_COUNT ("Hello::test_bounded_var_size_arg")
 }
@@ -120,8 +130,10 @@ void
 Hello::test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &message)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_var_size_arg ")
-                        ACE_TEXT("got unbounded var size arg.\n")));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_var_size_arg ")
+                          ACE_TEXT("got unbounded var size arg.\n")));
+    }
   if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_unbounded_var_size_arg")
 }
@@ -130,9 +142,11 @@ void
 Hello::test_fixed_size_arg (::Test::TimeOfDay const &t)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_size_arg ")
-                        ACE_TEXT("got timeofday: %d:%d:%d\n"),
-                        t.hour, t.minute, t.second));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_size_arg ")
+                          ACE_TEXT("got timeofday: %d:%d:%d\n"),
+                          t.hour, t.minute, t.second));
+    }
 
   if (t.hour != TEST_HOUR
       || t.minute != TEST_MINUTE
@@ -146,8 +160,10 @@ Hello::test_var_array_arg (Test::Var_Array const messages)
   for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
   {
     if (debug)
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_var_array_arg ")
-                        ACE_TEXT("messages[%d] = %s\n"), i, messages[i].in ()));
+      {
+        ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_var_array_arg ")
+                          ACE_TEXT("messages[%d] = %s\n"), i, messages[i].in ()));
+      }
     if (ACE_OS::strncmp (messages[i].in (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
       ERROR_COUNT ("Hello::test_var_array_arg")
   }
@@ -157,8 +173,10 @@ void
 Hello::test_special_basic_arg (CORBA::Char value)
 {
   if (debug)
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_special_basic_arg ")
-                          ACE_TEXT(" got special basic arg: %c\n"), value));
+    {
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_special_basic_arg ")
+                            ACE_TEXT(" got special basic arg: %c\n"), value));
+    }
   if (value != TEST_SPECIAL_VALUE)
     ERROR_COUNT ("Hello::test_special_basic_arg")
 }
@@ -166,7 +184,9 @@ Hello::test_special_basic_arg (CORBA::Char value)
 void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
 {
   if (debug)
+  {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_objref_arg\n")));
+  }
 
   if (CORBA::is_nil (test))
     ERROR_COUNT ("Hello::test_objref_arg")
@@ -174,7 +194,7 @@ void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
   {
     // Increment the error_count before calling test_method() and decrement
     // the error_count when the server handling the test_method() call.
-    CORBA::ULong error_count = 0;
+    CORBA::ULong error_count {};
     error_count ++;
     test->test_method (error_count);
     if (error_count != 0)
@@ -187,10 +207,12 @@ void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
 void Hello::test_object_arg (::CORBA::Object_ptr o)
 {
   if (debug)
+  {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_object_arg\n")));
-  ::Test::Simple_Test_var simple_test = ::Test::Simple_Test::_narrow (o);
+  }
+  ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (o);
 
-  CORBA::ULong error_count = 0;
+  CORBA::ULong error_count {};
   error_count ++;
   simple_test->test_method (error_count);
   if (error_count != 0)
@@ -202,10 +224,12 @@ void Hello::test_object_arg (::CORBA::Object_ptr o)
 void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::Simple_Test_ptr arg3)
 {
   if (debug)
+  {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_1\n")));
-  ::Test::Simple_Test_var simple_test = ::Test::Simple_Test::_narrow (arg1);
+  }
+  ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (arg1);
 
-  CORBA::ULong error_count = 0;
+  CORBA::ULong error_count {};
   error_count ++;
   simple_test->test_method (error_count);
   error_count ++;
@@ -223,7 +247,9 @@ void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::S
 void Hello::test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const &arg3)
 {
   if (debug)
+  {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_2\n")));
+  }
   if (ACE_OS::strncmp (arg1, TEST_STR, ACE_OS::strlen (TEST_STR)) != 0 )
     ERROR_COUNT ("Hello::test_args_2")
 
@@ -246,7 +272,9 @@ void Hello::test_args_3 (
     ::Test::Var_Array const arg4)
 {
   if (debug)
+  {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_3\n")));
+  }
   if (ACE_OS::strncmp (arg1, TEST_STR, std::strlen (arg1)) != 0)
     ERROR_COUNT ("Hello::test_args_3")
   if (ACE_OS::strncmp (arg2.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
@@ -264,8 +292,10 @@ char *
 Hello::get_string ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) Upcall in process ..\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) Upcall in process ..\n"));
+    }
 
   if (ACE_Thread::self () == this->thr_id_)
     {

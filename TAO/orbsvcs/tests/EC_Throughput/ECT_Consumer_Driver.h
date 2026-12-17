@@ -79,11 +79,11 @@ private:
   ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // A reference to the ORB, to shut it down properly.
 
   TAO_SYNCH_MUTEX lock_;
-  int active_count_;
+  int active_count_ {};
   // How many consumers are still receiving events.
 };
 

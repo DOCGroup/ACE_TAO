@@ -15,7 +15,7 @@ int producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try releasing the semaphore (%d): ",
                   i));
 
-      int result = sema.release ();
+      int const result = sema.release ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",
@@ -33,7 +33,7 @@ int consumer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try acquiring the semaphore (%d): ",
                   i));
 
-      int result = sema.acquire ();
+      int const result = sema.acquire ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",
@@ -90,11 +90,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (is_consumer != 0)
     consumer (sema, iteration);
   else
+  {
     producer (sema, iteration);
+  }
 
   ACE_OS::sleep (exit_delay);
 
   if (delete_sema != 0)
+  {
     sema.remove ();
+  }
   return 0;
 }

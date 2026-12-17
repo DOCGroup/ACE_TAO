@@ -170,11 +170,13 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
         ACE_OS::fopen (ior_file_, "r");
 
       if (ior_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Task_State::parse_args; "
-                           "unable to open IOR file \"%s\"\n",
-                           ior_file_),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Task_State::parse_args; "
+                             "unable to open IOR file \"%s\"\n",
+                             ior_file_),
+                            -1);
+        }
       char buf[BUFSIZ];
       u_int i;
 
@@ -211,14 +213,18 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
                         ACE_Barrier (thread_count_ + 2),
                         -1);
       else
-        ACE_NEW_RETURN (barrier_,
-                        ACE_Barrier (thread_count_ + 1),
-                        -1);
+        {
+          ACE_NEW_RETURN (barrier_,
+                          ACE_Barrier (thread_count_ + 1),
+                          -1);
+        }
     }
   else
-    ACE_NEW_RETURN (this->barrier_,
-                    ACE_Barrier (thread_count_),
-                    -1);
+    {
+      ACE_NEW_RETURN (this->barrier_,
+                      ACE_Barrier (thread_count_),
+                      -1);
+    }
   ACE_NEW_RETURN (this->semaphore_,
                   ACE_SYNCH_SEMAPHORE (0),
                   -1);
@@ -239,11 +245,15 @@ Task_State::~Task_State ()
   int i;
 
   if (this->ior_file_ != 0)
+  {
     ACE_OS::free (this->ior_file_);
+  }
 
   // Delete the strduped memory.
   for (i = 0; i < this->iors_count_; i++)
-    ACE_OS::free (this->iors_ [i]);
+    {
+      ACE_OS::free (this->iors_ [i]);
+    }
 
   delete [] this->iors_;
   // Delete the barrier.
@@ -328,7 +338,9 @@ Client::get_low_priority_latency ()
   for (u_int i = 1;
        i < this->ts_->thread_count_;
        i++)
-    l += (ACE_timer_t) this->ts_->latency_[i];
+    {
+      l += (ACE_timer_t) this->ts_->latency_[i];
+    }
 
   // Return the average latency for the low priority threads.
   return l / (ACE_timer_t) (this->ts_->thread_count_ - 1);
@@ -372,7 +384,9 @@ Client::get_high_priority_jitter ()
       jitter += difference * difference;
 
       if (stats.sample (ACE_round (*latency)) == -1)
+      {
         ACE_DEBUG ((LM_DEBUG, "Error: stats.sample returned -1\n"));
+      }
     }
 
   // Return the square root of the sum of the differences computed
@@ -629,26 +643,32 @@ Client::get_cubit (CORBA::ORB_ptr orb)
   }
 
   if (my_ior == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Must specify valid ior filename with -f option\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Must specify valid ior filename with -f option\n"),
+                        -1);
+    }
 
   CORBA::Object_var objref =
     orb->string_to_object (my_ior);
 
   if (CORBA::is_nil (objref.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%t) string_to_object Failed!\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%t) string_to_object Failed!\n"),
+                        -1);
+    }
 
   // Narrow the CORBA::Object reference to the stub object,
   // checking the type along the way using _is_a.
   this->cubit_ = Cubit::_narrow (objref.in ());
 
   if (CORBA::is_nil (this->cubit_))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Create cubit failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Create cubit failed\n"),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Binding succeeded\n"));
@@ -691,8 +711,10 @@ Client::svc ()
       ACE_DEBUG ((LM_DEBUG,
                   "(%t; %D) Everyone's done, here I go!!\n"));
       if (this->ts_->oneway_ == 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%t) **** USING ONEWAY CALLS ****\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%t) **** USING ONEWAY CALLS ****\n"));
+        }
 
       // Perform the tests.
       int result = this->run_tests ();
@@ -734,9 +756,13 @@ Client::svc ()
   ACE_THR_FUNC_RETURN status = 0;
 
   if (thr_mgr ())
-    thr_mgr ()->exit (status, 1);
+    {
+      thr_mgr ()->exit (status, 1);
+    }
   else
+  {
     ACE_OS::thr_exit (status);
+  }
 
   return 0;
 }
@@ -1061,7 +1087,9 @@ Client::do_test ()
           this->latency_ += real_time * this->ts_->granularity_;
 
           if ((result = this->my_jitter_array_->enqueue_tail (real_time)) != 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "(%t) Error: my_jitter_array->enqueue_tail() returned %d\n", result));
+          }
         }
       if (this->ts_->thread_per_rate_ == 1
           && id_ < (this->ts_->thread_count_ - 1))

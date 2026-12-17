@@ -78,9 +78,9 @@ Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
       if (number_of_resets > this->opt_.excessive_resets ())
         {
           // Exclude 5
-          EMail notification;
+          EMail notification {};
 
-          char message[BUFSIZ];
+          char message[BUFSIZ] {};
           ACE_OS::sprintf (message,
                            "Thermometer: %s\n"
                            "Reset Count: %d\n",
@@ -110,7 +110,7 @@ void Temperature_Monitor::monitor ()
 
   for(;;)
     {
-      float temp = this->thermometer_->temperature ();
+      float const temp = this->thermometer_->temperature ();
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("Read temperature %.2f\n"),
                   temp));
 

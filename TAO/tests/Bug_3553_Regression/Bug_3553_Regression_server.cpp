@@ -47,9 +47,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -61,9 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
-      CORBA::Object_var table_obj = orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_obj = orb->resolve_initial_references ("IORTable");
       IORTable::Table_var table = IORTable::Table::_narrow (table_obj.in ());
       for (int i = 1; i <= cache_size; ++i)
         {
@@ -75,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           table->bind (identifier, ior_string.in ());
         }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
       poa_manager->activate ();
 
       orb->run ();

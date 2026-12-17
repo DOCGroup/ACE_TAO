@@ -58,10 +58,12 @@ init_buffer (size_t index)
  if (ACE::recv_n (poll_array[index].fd,
                   (void *) &len,
                   sizeof (ACE_INT32)) != sizeof (ACE_INT32))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "recv_n failed"),
-                      -1);
+   {
+     ACE_ERROR_RETURN ((LM_ERROR,
+                        "(%P|%t) %p\n",
+                        "recv_n failed"),
+                       -1);
+   }
   else
     {
       len = ntohl (len);
@@ -106,9 +108,11 @@ handle_data (size_t &n_handles)
           // <recv> will not block in this case!
 
           if (n == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "%p\n",
-                        "read failed"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%p\n",
+                          "read failed"));
+            }
           else if (n == 0)
             {
               ACE_DEBUG ((LM_DEBUG,
@@ -124,10 +128,12 @@ handle_data (size_t &n_handles)
               buffer_array[index].len_ = 0;
             }
           else if (verbose)
-            ACE_DEBUG ((LM_DEBUG,
-                        "(%P|%t) %*s",
-                        n,
-                        buffer_array[index].buf_));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%P|%t) %*s",
+                          n,
+                          buffer_array[index].buf_));
+            }
         }
     }
 }
@@ -148,7 +154,9 @@ handle_connections (ACE_SSL_SOCK_Acceptor &peer_acceptor,
 
       while (ACE_OS::poll (poll_array, 1, nonblock) > 0)
         if (peer_acceptor.accept (new_stream, &client) == -1)
-          ACE_OS::perror ("accept");
+          {
+            ACE_OS::perror ("accept");
+          }
         else
           {
             char const *s = client.get_host_name ();
@@ -165,10 +173,10 @@ handle_connections (ACE_SSL_SOCK_Acceptor &peer_acceptor,
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  u_short port = ACE_DEFAULT_SERVER_PORT + 1;
+  u_short const port = ACE_DEFAULT_SERVER_PORT + 1;
 
   // Create a server end-point.
-  ACE_INET_Addr addr (port);
+  ACE_INET_Addr const addr (port);
   ACE_SSL_SOCK_Acceptor peer_acceptor (addr);
 
   ACE_HANDLE s_handle = peer_acceptor.get_handle ();

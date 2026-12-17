@@ -87,7 +87,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       CORBA::Object_var object = orb->string_to_object (ior);
 
@@ -95,7 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Transport_Idle_Timeout_Test::Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "nil Test reference\n"), 1);
+        }
 
       // Y=2, X=2. Reuse for five seconds, beyond the first Y+X window.
       // Process closure notifications and check before each new invocation

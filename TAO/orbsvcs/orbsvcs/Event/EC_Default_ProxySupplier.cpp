@@ -26,7 +26,9 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
 {
   // Nil PushConsumers are illegal
   if (CORBA::is_nil (push_consumer))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   {
     ACE_GUARD_THROW_EX (
@@ -37,7 +39,9 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
     if (this->is_connected_i ())
       {
         if (this->event_channel_->consumer_reconnect () == 0)
+        {
           throw RtecEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed....
         this->cleanup_i ();
@@ -74,7 +78,7 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
       {
         // Validate connection during connect.
         CORBA::PolicyList_var unused;
-        int status = push_consumer->_validate_connection (unused);
+        int const status = push_consumer->_validate_connection (unused);
 #if TAO_EC_ENABLE_DEBUG_MESSAGES
         ORBSVCS_DEBUG ((LM_DEBUG, "Validated connection to PushConsumer on connect. Status[%d]\n", status));
 #else
@@ -107,7 +111,7 @@ void
 TAO_EC_Default_ProxyPushSupplier::disconnect_push_supplier ()
 {
   RtecEventComm::PushConsumer_var consumer;
-  int connected = 0;
+  int connected {};
 
   {
     ACE_GUARD_THROW_EX (
@@ -119,7 +123,9 @@ TAO_EC_Default_ProxyPushSupplier::disconnect_push_supplier ()
     consumer = this->consumer_._retn ();
 
     if (connected)
+    {
       this->cleanup_i ();
+    }
   }
 
   // Notify the event channel....

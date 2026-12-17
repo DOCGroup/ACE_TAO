@@ -127,7 +127,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager_var->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // We reuse the object_var smart pointer!
       CORBA::Object_var ior_object = orb->string_to_object (ior);

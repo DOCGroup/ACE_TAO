@@ -85,7 +85,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   // @@ The random seed and default values should be configurable
   // using command line options.
 
-  ACE_hrtime_t current_hrtime = ACE_OS::gethrtime ();
+  ACE_hrtime_t const current_hrtime = ACE_OS::gethrtime ();
   ACE_UINT32 seed =
     ACE_CU64_TO_CU32(current_hrtime);
   ACE_OS::srand (seed);
@@ -95,8 +95,8 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   TAO_Queued_Message *head {};
   TAO_Queued_Message *tail {};
 
-  int add_count = 0;
-  int del_count = 0;
+  int add_count {};
+  int del_count {};
 
   const int iterations = 100;
   int i;

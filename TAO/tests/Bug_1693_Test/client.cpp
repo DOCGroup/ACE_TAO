@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
-      IOP::Encoding encoding;
+      IOP::Encoding encoding {};
       encoding.format = IOP::ENCODING_CDR_ENCAPS;
       encoding.major_version = 1;
       encoding.minor_version = 1;
@@ -36,9 +36,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::OctetSeq_var encoded_data;
         CORBA::Any_var decoded_data;
 
-        Foo::type_ulong l = 9192631;
+        constexpr Foo::type_ulong l = 9192631;
 
-        CORBA::Any tmp;
+        CORBA::Any tmp {};
 
         tmp <<= l;
 
@@ -52,16 +52,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Foo::type_ulong check = 0;
 
         if (!(decoded_data >>= check))
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "ERROR: Unable to extract typedefed decoded "
-                             "data from Any\n"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "ERROR: Unable to extract typedefed decoded "
+                               "data from Any\n"),
+                              -1);
+          }
 
         if (check != l)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "ERROR: Extracted value not equal "
-                             "to the encoded value\n"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "ERROR: Extracted value not equal "
+                               "to the encoded value\n"),
+                              -1);
+          }
       }
 
       ACE_DEBUG ((LM_DEBUG,

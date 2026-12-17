@@ -33,7 +33,7 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
 
       mv_orb = p_orb->orb ();
 
-      CORBA::Object_var v_poa = mv_orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const v_poa = mv_orb->resolve_initial_references ("RootPOA");
 
       mv_rootPOA = PortableServer::POA::_narrow (v_poa.in ());
 

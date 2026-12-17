@@ -90,7 +90,7 @@ TAO_Notify_ETCL_FilterFactory::create_filter (char const *constraint_grammar)
   }
 
   TAO_Notify_Object::ID id = filter_ids_.id ();
-  TAO_Notify_ETCL_Filter* filter = nullptr;
+  TAO_Notify_ETCL_Filter* filter {};
   return this->create_filter (constraint_grammar, id, filter);
 }
 
@@ -159,8 +159,8 @@ TAO_Notify_ETCL_FilterFactory::remove_filter (
 
   FILTERMAP::ITERATOR iterator (this->filters_);
 
-  bool found = false;
-  TAO_Notify_ETCL_Filter* filter_servant = nullptr;
+  bool found {};
+  TAO_Notify_ETCL_Filter* filter_servant {};
   FILTERMAP::ENTRY *entry {};
   while ( !found && iterator.next (entry) != 0 ) {
     if (svt == entry->int_id_) {
@@ -197,7 +197,7 @@ TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver &save
 
   if (this->filters_.current_size () > 0)
   {
-    int index = 0;
+    int index {};
     FILTERMAP::ITERATOR iterator (this->filters_);
 
     for (FILTERMAP::ENTRY *entry = nullptr;
@@ -224,14 +224,16 @@ TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type, CORBA::Long 
     {
       TAO_Notify_Object::ID const id = ACE_OS::atoi (value);
       if (DEBUG_LEVEL)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) reload filter %d\n"),
-                    static_cast<int> (id)
-                    ));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) reload filter %d\n"),
+                      static_cast<int> (id)
+                      ));
+        }
 
       filter_ids_.set_last_used (id);
 
-      TAO_Notify_ETCL_Filter* filter = nullptr;
+      TAO_Notify_ETCL_Filter* filter {};
       this->create_filter (0, id, filter);
       filter->load_attrs (attrs);
 
@@ -282,7 +284,9 @@ TAO_Notify_ETCL_FilterFactory::find_filter (TAO_Notify_Object::ID const& id)
 
   TAO_Notify_ETCL_Filter* filter = nullptr;
   if (filters_.find (id, filter) == -1)
-    return CosNotifyFilter::Filter::_nil ();
+    {
+      return CosNotifyFilter::Filter::_nil ();
+    }
   else
   {
     CORBA::Object_var obj =

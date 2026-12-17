@@ -97,7 +97,9 @@ JAWS_Concurrency_Base::svc_loop (JAWS_Data_Block *db)
   for (;;)
     {
       if (this->svc_hook (ts_db) != 0)
+      {
         break;
+      }
       ts_db->task (db->task ());
       ts_db->policy (db->policy ());
       ts_db->payload (nullptr);
@@ -156,7 +158,10 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
         {
           handler = mb->io_handler ();
         }
-      else handler = nullptr;
+      else
+      {
+        handler = nullptr;
+      }
 
       if (result == 1 || result == 2)
         {
@@ -179,7 +184,9 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
         {
           JAWS_TRACE ("JAWS_Concurrency_Base::svc_hook, negative result");
           if (result == -1)
+          {
             ACE_ERROR ((LM_ERROR, "%p\n", "JAWS_Concurrency_Base::svc_hook"));
+          }
 
           if (handler)
           {
@@ -264,7 +271,7 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
 
   for (int i = 0; i < nthreads; i++)
     {
-      JAWS_Thread_ID thr_id(thr_names[i]);
+      JAWS_Thread_ID const thr_id(thr_names[i]);
       JAWS_IO_Handler *dummy {};
 
       JAWS_Waiter_Singleton::instance ()->insert (thr_id, dummy);
@@ -275,8 +282,10 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
   this->thr_mgr_->resume_all ();
 
   if (this->reaper_->open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Reaper::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Reaper::open"),
+                        -1);
+    }
 
   return 0;
 }
@@ -325,7 +334,7 @@ JAWS_Thread_Per_Task::activate_hook ()
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
                       -1);
 
-  JAWS_Thread_ID thr_id (thr_name);
+  JAWS_Thread_ID const thr_id (thr_name);
   JAWS_IO_Handler *dummy {};
 
   // In the thread-per-request strategy, need to take care of the
@@ -336,8 +345,10 @@ JAWS_Thread_Per_Task::activate_hook ()
   this->thr_mgr_->resume (thr_name);
 
   if (this->reaper_->open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Reaper::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Reaper::open"),
+                        -1);
+    }
 
   return 0;
 }

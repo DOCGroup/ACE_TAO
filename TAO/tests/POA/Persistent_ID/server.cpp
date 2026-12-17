@@ -98,7 +98,7 @@ test_i::create_POA ()
   PortableServer::POAManager_var poa_manager =
     this->poa_->the_POAManager ();
 
-  ACE_CString name = "childPOA";
+  ACE_CString const name = "childPOA";
   this->child_poa_ =
     this->poa_->create_POA (name.c_str (),
                             poa_manager.in (),
@@ -129,7 +129,7 @@ test_i::create_POA ()
                                                  servant);
     }
 
-  CORBA::Object_var object = this->child_poa_->id_to_reference (this->oid_.in ());
+  CORBA::Object_var const object = this->child_poa_->id_to_reference (this->oid_.in ());
 
   test_var test = test::_narrow (object.in ());
 
@@ -177,9 +177,11 @@ write_ior_to_file (char const *ior)
     ACE_OS::fopen (ior_file, "w");
 
   if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                       ior_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
+                         ior_file),
+                        -1);
+    }
 
   u_int result = 0;
 
@@ -227,7 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       test_var test =
         test::_narrow (object.in ());

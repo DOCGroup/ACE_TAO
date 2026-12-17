@@ -43,10 +43,12 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
   ACE_ARGV *this_obj = const_cast<ACE_ARGV *> (this);
 
   for (int i = 0; i < this->argc_; i++)
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\nargv_[%i] = %s"),
-                i,
-                this_obj->argv ()[i]));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\nargv_[%i] = %s"),
+                  i,
+                  this_obj->argv ()[i]));
+    }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nbuf = %s\n"), this->buf_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\n")));
@@ -85,7 +87,9 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE[] to CHAR_TYPE *[]");
 
   if (buf == nullptr || buf[0] == 0)
-    return;
+    {
+      return;
+    }
 
   // Make an internal copy of the string.
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -100,9 +104,11 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
 
   // Create this->argv_.
   if (this->string_to_argv () == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("string_to_argv")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("string_to_argv")));
+    }
 }
 
 template <typename CHAR_TYPE>
@@ -167,8 +173,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] + CHAR_TYPE *[] to CHAR_TYPE[]");
 
-  int first_argc = 0;
-  int second_argc = 0;
+  int first_argc {};
+  int second_argc {};
 
   CHAR_TYPE *first_buf {};
   CHAR_TYPE *second_buf {};
@@ -250,7 +256,10 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
       this->length_ += 2;
       if (ACE_OS::strchr (next_arg, '"') != nullptr)
         for (CHAR_TYPE const *p = next_arg; *p != '\0'; ++p)
-          if (*p == '"') ++this->length_;
+          if (*p == '"')
+            {
+              ++this->length_;
+            }
     }
   else
     {
@@ -259,9 +268,11 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
 
   // Put the new argument at the end of the queue.
   if (this->queue_.enqueue_tail (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> (next_arg, quote_arg)) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Can't add more to ARGV queue")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Can't add more to ARGV queue")),
+                        -1);
+    }
 
   ++this->argc_;
 
@@ -363,7 +374,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 
   ACE_ARGV_Queue_Entry_T<CHAR_TYPE> *arg {};
   CHAR_TYPE *ptr = this->buf_;
-  size_t len;
+  size_t len {};
 
   while (!iter.done ())
     {

@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Inserting into an any\n"));
-      CORBA::Any myAny;
+      CORBA::Any myAny {};
       myAny <<= myBoxedLong.in ();
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Extracting from an any\n"));
@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_boxed (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_boxed (analyzer.DynAny (myAny));
       analyzer.analyze (dany_boxed.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-null\n"));
@@ -242,7 +242,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
         "..%N:%l Attempting to get_long from dynamic any\n"));
-      CORBA::Long myLongExtracted = dany_boxed->get_long ();
+      CORBA::Long const myLongExtracted = dany_boxed->get_long ();
       ACE_DEBUG ((LM_DEBUG,
                   "..%N:%l checking value, long is %d\n",
                   myLongExtracted ));
@@ -317,7 +317,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_nested = analyzer.DynAny (myAny);
+      DynamicAny::DynAny_var const dany_nested = analyzer.DynAny (myAny);
       analyzer.analyze (dany_nested.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -586,7 +586,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_null (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_null (analyzer.DynAny (myAny));
       analyzer.analyze (dany_null.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -823,7 +823,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_trunc (analyzer.DynAny (myAny));
+      DynamicAny::DynAny_var const dany_trunc (analyzer.DynAny (myAny));
       analyzer.analyze (dany_trunc.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -1095,7 +1095,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ///////////////////////////////////////////////////
 
       ACE_DEBUG ((LM_DEBUG, "\n%N:%l Placing DynValue_Test::Trunc into DynValue_Test::BaseValue\n"));
-      DynValue_Test::BaseValue::_ptr_type p_myBaseValue = myTrunc.in ();
+      DynValue_Test::BaseValue::_ptr_type const p_myBaseValue = myTrunc.in ();
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l checking values, "));
       p_myBaseValue->print ();

@@ -47,8 +47,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Obtain a Proxy Consumer
-    CosNotifyChannelAdmin::ProxyID proxy_id;
-    CosNotifyChannelAdmin::ClientType ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
+    CosNotifyChannelAdmin::ProxyID proxy_id {};
+    CosNotifyChannelAdmin::ClientType const ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
 
     CosNotifyChannelAdmin::ProxyConsumer_var proxyCon_obj;
     try
@@ -84,7 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     //Demo::demo_send_heart_beat(ppc);
     //Send a Demo Notification
 
-    CosNotification::StructuredEvent event;
+    CosNotification::StructuredEvent event {};
 
     event.header.fixed_header.event_type.domain_name =
       CORBA::string_dup("Test_domain");

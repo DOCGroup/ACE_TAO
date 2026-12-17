@@ -113,7 +113,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id = root_poa->reference_to_id (obj.in ());
+    PortableServer::ObjectId_var const id = root_poa->reference_to_id (obj.in ());
 
     root_poa->activate_object_with_id (id.in (),
                                        std::addressof (servant));
@@ -150,7 +150,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id_from_servant = root_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = root_poa->servant_to_id (std::addressof (servant));
 
     ACE_ASSERT (id_from_servant.in () == id.in ());
 
@@ -172,7 +172,7 @@ test_poas (CORBA::ORB_ptr orb,
   {
     test_i servant (root_poa);
 
-    PortableServer::ObjectId_var id = root_poa->activate_object (std::addressof (servant));
+    PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
     CORBA::Object_var obj = root_poa->id_to_reference (id.in ());
 
@@ -199,7 +199,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id = first_poa->reference_to_id (obj.in ());
+    PortableServer::ObjectId_var const id = first_poa->reference_to_id (obj.in ());
 
     first_poa->activate_object_with_id (id.in (),
                                         std::addressof (servant));
@@ -242,7 +242,7 @@ test_poas (CORBA::ORB_ptr orb,
   {
     test_i servant (first_poa);
 
-    PortableServer::ObjectId_var id = first_poa->activate_object (std::addressof (servant));
+    PortableServer::ObjectId_var const id = first_poa->activate_object (std::addressof (servant));
 
     CORBA::Object_var obj = first_poa->id_to_reference (id.in ());
 
@@ -269,7 +269,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id = second_poa->reference_to_id (obj.in ());
+    PortableServer::ObjectId_var const id = second_poa->reference_to_id (obj.in ());
 
     second_poa->activate_object_with_id (id.in (),
                                          std::addressof (servant));
@@ -306,7 +306,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id_from_servant = second_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = second_poa->servant_to_id (std::addressof (servant));
 
     ACE_ASSERT (id_from_servant.in () == id.in ());
 
@@ -328,7 +328,7 @@ test_poas (CORBA::ORB_ptr orb,
   {
     test_i servant (second_poa);
 
-    PortableServer::ObjectId_var id = second_poa->activate_object (std::addressof (servant));
+    PortableServer::ObjectId_var const id = second_poa->activate_object (std::addressof (servant));
 
     CORBA::Object_var obj = second_poa->id_to_reference (id.in ());
 
@@ -348,7 +348,7 @@ test_poas (CORBA::ORB_ptr orb,
 
   {
     test_i servant (third_poa);
-    PortableServer::ObjectId_var id = PortableServer::string_to_ObjectId ("hello");
+    PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("hello");
 
     CORBA::Object_var obj = third_poa->create_reference_with_id (id.in (),
                                                                  "IDL:test:1.0");
@@ -357,7 +357,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id_from_reference = third_poa->reference_to_id (obj.in ());
+    PortableServer::ObjectId_var const id_from_reference = third_poa->reference_to_id (obj.in ());
 
     string = PortableServer::ObjectId_to_string (id_from_reference.in ());
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
@@ -399,7 +399,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id_from_servant = third_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = third_poa->servant_to_id (std::addressof (servant));
 
     string = PortableServer::ObjectId_to_string (id_from_servant.in ());
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
@@ -423,7 +423,7 @@ test_poas (CORBA::ORB_ptr orb,
 
   {
     test_i servant (forth_poa);
-    PortableServer::ObjectId_var id = PortableServer::string_to_ObjectId ("hello");
+    PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("hello");
 
     CORBA::Object_var obj = forth_poa->create_reference_with_id (id.in (),
                                                                  "IDL:test:1.0");
@@ -432,7 +432,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var id_from_reference = forth_poa->reference_to_id (obj.in ());
+    PortableServer::ObjectId_var const id_from_reference = forth_poa->reference_to_id (obj.in ());
 
     string = PortableServer::ObjectId_to_string (id_from_reference.in ());
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
@@ -483,13 +483,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters =
         TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();

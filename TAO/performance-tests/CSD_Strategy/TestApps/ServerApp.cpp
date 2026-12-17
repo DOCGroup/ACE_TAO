@@ -140,7 +140,7 @@ ServerApp::collocated_setup ()
       ++client_id;
 
       // Dole out the servant object references in a round-robin fashion.
-      unsigned servant_index = i % this->num_servants_;
+      unsigned const servant_index = i % this->num_servants_;
 
       ServantListType::T_stub_var obj = this->servants_.objref (servant_index);
 
@@ -198,7 +198,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':

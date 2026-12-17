@@ -46,7 +46,9 @@ public:
   void name (char const *name)
   {
     if (this->name_)
+    {
       shmem_allocator->free (this->name_);
+    }
 
     size_t len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
@@ -80,7 +82,7 @@ private:
   char *name_ {};
   // Employee name.
 
-  u_long id_;
+  u_long id_ {};
   // Employee ID.
 };
 
@@ -112,26 +114,32 @@ public:
         return 0;
       }
 
-    int result = 0;
+    int result {};
     switch (option[0])
       {
       case 'I' :
       case 'i' :
         if (::scanf ("%s %s", buf1, buf2) <= 0)
+        {
           break;
+        }
         result = insert_employee (buf1,
                                   ACE_OS::atoi (buf2));
         break;
       case 'F' :
       case 'f' :
         if (::scanf ("%s", buf1) <= 0)
+        {
           break;
+        }
         result = find_employee (buf1);
         break;
       case 'D' :
       case 'd' :
         if (::scanf ("%s", buf1) <= 0)
+        {
           break;
+        }
         result = delete_employee (buf1);
         break;
       case 'L' :
@@ -146,9 +154,13 @@ public:
         cout << "unrecognized command" << endl;
       }
     if (result == 0)
+    {
       cout << "Last operation was successful!!" << endl;
+    }
     else
+    {
       cout << "Last operation failed!! " << endl;
+    }
 
     menu ();
 
@@ -184,9 +196,11 @@ GUI_Handler::insert_employee (const char *name,
                               u_long id)
 {
   if (find_employee (name) == 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Employee already exists\n"),
                       -1);
+  }
 
   Employee *new_employee {};
 
@@ -196,9 +210,11 @@ GUI_Handler::insert_employee (const char *name,
 
   if (shmem_allocator->bind (name,
                              new_employee) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "bind failed\n"),
                       -1);
+  }
   return 0;
 }
 
@@ -298,7 +314,9 @@ void
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)
+  {
     ACE_OS::strcpy (backing_store, argv[1]);
+  }
 }
 
 int
@@ -332,7 +350,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   TEST_MALLOC (backing_store),
                   -1);
 
-  GUI_Handler handler;
+  GUI_Handler handler {};
 
   for (;;)
     if (handler.service () == -1)

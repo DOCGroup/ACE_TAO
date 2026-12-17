@@ -109,7 +109,9 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   smival.value.hNumber.lopart = 0;      // pessimsitic - assume no mapping
   smival.value.hNumber.hipart = 0;
@@ -179,9 +181,13 @@ int Counter64::valid() const
 char const *Counter64::to_string ()
 {
   if ( high() != 0 )
-    ACE_OS::sprintf(output_buffer, "0x%X%08X",
-                    static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
+    {
+      ACE_OS::sprintf(output_buffer, "0x%X%08X",
+                      static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
+    }
   else
+  {
     ACE_OS::sprintf(output_buffer, "%d", (int) low());
+  }
   return output_buffer;
 }

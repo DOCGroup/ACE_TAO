@@ -10,11 +10,10 @@ bool
 show_help (int argc, ACE_TCHAR *argv[])
 {
   static const ACE_TCHAR options[] = ACE_TEXT("h");
-  static const int skip_args     = 1;
-  static const int report_errors = 0;
-  static const int ordering      = ACE_Get_Opt::RETURN_IN_ORDER;
-  static const int long_only     = 0;
-
+  static constexpr int skip_args = 1;
+  static const int report_errors {};
+  static constexpr int ordering = ACE_Get_Opt::RETURN_IN_ORDER;
+  static const int long_only {};
   // Not enough arguments indicates help is required
   if (argc < 2)
     {
@@ -134,8 +133,8 @@ NSGROUP::NSGROUP (int argc, ACE_TCHAR **argv)
 int
 NSGROUP::start_orb ()
 {
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   = -1;
+  const int RC_SUCCESS {};
+  constexpr int RC_ERROR = -1;
 
   try
   {
@@ -209,8 +208,8 @@ NSGROUP::start_orb ()
 int
 NSGROUP::run_cmd ()
 {
-  const int RC_ERROR   = -1;
-  const int RC_BADARG  = -2;
+  constexpr int RC_ERROR = -1;
+  constexpr int RC_BADARG = -2;
 
   int rc = RC_ERROR;
 
@@ -290,9 +289,9 @@ NSGROUP::parse_command_line ()
   #endif
 
   static const ACE_TCHAR options[] = ACE_TEXT("g:p:t:l:i:n:h");
-  static const int skip_args     = 1;
-  static const int report_errors = 0;
-  static const int ordering      = ACE_Get_Opt::PERMUTE_ARGS;
+  static constexpr int skip_args = 1;
+  static const int report_errors {};
+  static constexpr int ordering = ACE_Get_Opt::PERMUTE_ARGS;
   static const int long_only     = 1;
 
   ACE_Get_Opt get_opts (
@@ -374,7 +373,7 @@ NSGROUP::parse_command_line ()
       }
 
   // handle non-option arguments
-  int non_option_arg_count = 0;
+  int non_option_arg_count {};
   for( int i = get_opts.opt_ind (); i < this->argc_; ++i)
   {
     non_option_arg_count++;
@@ -449,7 +448,7 @@ NSGROUP::parse_command_line ()
 int
 NSGROUP::show_usage ()
 {
-  const int RC_SUCCESS =  0;
+  const int RC_SUCCESS {};
 
   ACE_DEBUG ((LM_INFO,
     ACE_TEXT ("Usage:\n")
@@ -472,9 +471,8 @@ NSGROUP::show_usage ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  const int RC_ERROR   = -1;
-  const int RC_SUCCESS =  0;
-
+  constexpr int RC_ERROR = -1;
+  const int RC_SUCCESS {};
   int rc = RC_ERROR;
 
   try

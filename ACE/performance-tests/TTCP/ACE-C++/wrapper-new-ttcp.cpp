@@ -311,7 +311,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   if (trans)
     {
       if (address.set (port, host) == -1)
-        perror ("address.set"), exit (1);
+        {
+          perror ("address.set"), exit (1);
+        }
     }
 
   /* else, receiver create address to listen on */
@@ -325,7 +327,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // allocate the buffer
   message_buf = (Data_Control_Message *) malloc (total_msg_len);
   if (message_buf == 0)
-    err ("malloc");
+    {
+      err ("malloc");
+    }
 
 //  if (bufalign != 0)
 //    message_buf += (bufalign - ((int) message_buf % bufalign) + bufoffset) % bufalign;
@@ -346,7 +350,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                "ttcp-t: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
                data_buf_len, nbuf, bufalign, bufoffset, port);
       if (sockbufsize)
-        fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        {
+          fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        }
       fprintf (stdout, "  %s  -> %s\n",
                domain == PF_INET ? (udp ? "udp" : "tcp") : "unix",
                host == nullptr ? domainname : host);
@@ -357,7 +363,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                "ttcp-r: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
                data_buf_len, nbuf, bufalign, bufoffset, port);
       if (sockbufsize)
-        fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        {
+          fprintf (stdout, ", sockbufsize=%d", sockbufsize);
+        }
       fprintf (stdout, "  %s\n", domain == PF_INET ? (udp ? "udp" : "tcp") : "unix");
     }
 
@@ -387,7 +395,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               mes ("nodelay");
             }
           if (connector_factory.connect (connection_stream, address) == -1)
-            perror ("connection failed"), exit (1);
+            {
+              perror ("connection failed"), exit (1);
+            }
           fprintf (stdout,
                   "ttcp-t: data_buf_len=%d, nbuf=%d, align=%d/%d, port=%d",
                   data_buf_len, nbuf, bufalign, bufoffset, port);
@@ -407,7 +417,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       else
         {
           if (acceptor_factory.open (address, 1) == -1)
-            perror ("acceptor open"), exit (1);
+            {
+              perror ("acceptor open"), exit (1);
+            }
 
           if (sockbufsize)
             {
@@ -469,7 +481,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           nbytes += data_buf_len;
 
           if (connection_stream.recv_n ((char *) &ack, sizeof ack) != sizeof ack)
-            ACE_ERROR_RETURN ((LM_ERROR, "%p recv of ack failed\n", "ttcp"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p recv of ack failed\n", "ttcp"), -1);
+            }
 
           if (ack != data_buf_len)
             ACE_DEBUG ((LM_DEBUG, "received ack for only %d bytes\n", ack));
@@ -483,10 +497,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (connection_stream.recv_n ((char *) &session_control_buf,
                                     sizeof (Session_Control_Message))
           != sizeof (Session_Control_Message))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p recv session control failed\n",
-                           "ttcp"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p recv session control failed\n",
+                             "ttcp"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "received session control message"
                   " nbuf %d, size %d\n", session_control_buf.nbuf_,
@@ -556,7 +572,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf (filename, "%s.results", title);
       fd = fopen(filename,"a+");
       if (new_line)
-        fprintf(fd,"\n  -l %ldk \t", data_buf_len/1024);
+        {
+          fprintf(fd,"\n  -l %ldk \t", data_buf_len/1024);
+        }
       tmp = ((double) nbytes) / realt;
       fprintf(fd,"%.2f ", tmp * 8.0 / 1024.0 / 1024.0);
       fclose(fd);

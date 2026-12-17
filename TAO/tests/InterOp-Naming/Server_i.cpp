@@ -21,7 +21,7 @@ int
 Server_i::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:ni:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -64,10 +64,12 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
   try
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Adding (KEY:IOR) %C:%C\n",
-                    this->ins_,
-                    ior.in ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Adding (KEY:IOR) %C:%C\n",
+                      this->ins_,
+                      ior.in ()));
+        }
 
       CORBA::Object_var table_object =
         this->orb_manager_.orb ()->resolve_initial_references (
@@ -97,10 +99,12 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
                                                   "child_poa");
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
                        "init_child_poa"),
                       -1);
+  }
 
   this->argc_ = argc;
   this->argv_ = argv;
@@ -154,12 +158,14 @@ int
 Server_i::run ()
 {
   // Run the main event loop for the ORB.
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Server_i::run"),
                       -1);
+  }
 
   return 0;
 }

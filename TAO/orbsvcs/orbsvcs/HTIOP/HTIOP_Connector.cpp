@@ -40,7 +40,9 @@ TAO::HTIOP::Connector::open (TAO_ORB_Core *orb_core)
 
   // Create our connect strategy
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   /// Our connect creation strategy
   ACE_NEW_RETURN (this->connect_creation_strategy_,
@@ -82,7 +84,9 @@ TAO::HTIOP::Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
     this->remote_endpoint (endpoint);
 
   if (htiop_endpoint == nullptr)
+  {
     return -1;
+  }
 
    ACE::HTBP::Addr const &remote_address =
      htiop_endpoint->object_addr ();
@@ -135,7 +139,9 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
     this->remote_endpoint (desc.endpoint ());
 
   if (htiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
 
   ACE::HTBP::Session_Id_t session_id;
@@ -157,7 +163,9 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
     }
 
   if (proxy_port == 0)
+  {
     return nullptr;
+  }
 
   session_id.peer_ = htiop_endpoint->object_addr ();
   session_id.id_ = ACE::HTBP::Session::next_session_id();
@@ -200,10 +208,12 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       0);
       ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id,proxy, 1), 0);
       if (ACE::HTBP::Session::add_session (session) == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "ACE::HTBP::Initial_Filter::recv_data_header %p",
-                           "add_session"),
-                          0);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "ACE::HTBP::Initial_Filter::recv_data_header %p",
+                             "add_session"),
+                            0);
+        }
     }
 
   // Make the svc_handler
@@ -243,11 +253,13 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
     }
 
   if (TAO_debug_level > 2)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT("(%P|%t) - TAO::HTIOP::Connector::make_connection, ")
-                ACE_TEXT("new connection to <%s:%d> on Transport[%H]\n"),
-                htiop_endpoint->host (), htiop_endpoint->port (),
-                svc_handler->peer ().get_handle ()));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("(%P|%t) - TAO::HTIOP::Connector::make_connection, ")
+                  ACE_TEXT("new connection to <%s:%d> on Transport[%H]\n"),
+                  htiop_endpoint->host (), htiop_endpoint->port (),
+                  svc_handler->peer ().get_handle ()));
+    }
 
   TAO_Transport *transport = svc_handler->transport ();
 
@@ -366,13 +378,15 @@ TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 
   size_t slot = ACE_OS::strchr (endpoint, ':') - endpoint;
 
-  size_t len0 = std::strlen (protocol[0]);
+  size_t const len0 = std::strlen (protocol[0]);
 
   // Check for the proper prefix in the IOR.  If the proper prefix
   // isn't in the IOR then it is not an IOR we can use.
   if (slot == len0
       && ACE_OS::strncasecmp (endpoint, protocol[0], len0) == 0)
+  {
     return 0;
+  }
 
   return -1;
   // Failure: not an TAO_HTIOP IOR
@@ -389,13 +403,17 @@ TAO::HTIOP::Endpoint *
 TAO::HTIOP::Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != OCI_TAG_HTIOP_PROFILE)
+  {
     return nullptr;
+  }
 
   TAO::HTIOP::Endpoint *htiop_endpoint =
     dynamic_cast<TAO::HTIOP::Endpoint *> (endpoint );
 
  if (htiop_endpoint == nullptr)
+ {
     return nullptr;
+ }
 
   return htiop_endpoint;
 }

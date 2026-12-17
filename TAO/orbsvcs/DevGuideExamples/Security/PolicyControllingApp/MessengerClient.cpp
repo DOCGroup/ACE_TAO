@@ -90,6 +90,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'e':
         which = ACE_OS::atoi(get_opts.optarg);
     if(which < 1 || 2 < which)
+      {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Usage:  %s "
                                "-e [12] "
@@ -97,6 +98,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                                "\n",
                                argv [0]),
                               -1);
+      }
         break;
       case '?':
       default:

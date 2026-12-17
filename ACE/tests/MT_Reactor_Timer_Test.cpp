@@ -73,7 +73,9 @@ Time_Handler::verify_results ()
   ACE_TEST_ASSERT (this->timer_id_[6] == Time_Handler::TIMER_FIRED);
 
   for (int i = 7; i < Time_Handler::TIMER_SLOTS; i++)
-    ACE_TEST_ASSERT (this->timer_id_[i] == Time_Handler::TIMER_NOTSET);
+    {
+      ACE_TEST_ASSERT (this->timer_id_[i] == Time_Handler::TIMER_NOTSET);
+    }
 
   return 0;
 }
@@ -119,7 +121,7 @@ int
 Time_Handler::handle_timeout (ACE_Time_Value const &tv,
                               void const *arg)
 {
-  long time_tag = static_cast <long> (reinterpret_cast <size_t> (arg));
+  long const time_tag = static_cast <long> (reinterpret_cast <size_t> (arg));
   ACE_UNUSED_ARG(tv);
 
   ACE_GUARD_RETURN (ACE_Thread_Mutex, id_lock, this->lock_, 0);
@@ -150,28 +152,36 @@ Dispatch_Count_Handler::Dispatch_Count_Handler ()
 
   // Initialize the pipe.
   if (this->pipe_.open () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Pipe::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Pipe::open")));
+    }
   // Register the "read" end of the pipe.
   else if (r->register_handler (this->pipe_.read_handle (),
                                 this,
                                 ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("register_handler")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("register_handler")));
+    }
   // Put something in our pipe and smoke it... ;-)
   else if (ACE::send (this->pipe_.write_handle (),
                       "z",
                       1) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("send")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("send")));
+    }
   // Call notify to prime the pump for this, as well.
   else if (r->notify (this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("notify")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("notify")));
+    }
 }
 
 int
@@ -196,10 +206,12 @@ Dispatch_Count_Handler::handle_input (ACE_HANDLE h)
   this->input_seen_ = 1;
 
   if (ACE::recv (h, &c, 1) != 1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("recv")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("recv")),
+                        -1);
+    }
 
   ACE_TEST_ASSERT (c == 'z');
   ACE_DEBUG ((LM_DEBUG,
@@ -229,7 +241,7 @@ Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
 
   ++this->timers_fired_;
 
-  long value = static_cast <long> (reinterpret_cast <size_t> (arg));
+  long const value = static_cast <long> (reinterpret_cast <size_t> (arg));
 
   // This case just tests to make sure the Reactor is counting timer
   // expiration correctly.
@@ -289,17 +301,19 @@ run_main (int, ACE_TCHAR *[])
     if (r->schedule_timer (std::addressof (callback),
                            reinterpret_cast <void const *> (static_cast <size_t> (i)),
                            ACE_Time_Value (0)) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("schedule_timer")),
-                        1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("schedule_timer")),
+                          1);
+      }
 
   ACE_Time_Value no_waiting (0);
   size_t events = 0;
 
   while (true)
     {
-      int result = r->handle_events (no_waiting);
+      int const result = r->handle_events (no_waiting);
 
       // Timeout.
       if (result == 0)

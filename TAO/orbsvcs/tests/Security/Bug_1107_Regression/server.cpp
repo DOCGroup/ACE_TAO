@@ -59,7 +59,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       obj =
         orb->resolve_initial_references ("SecurityLevel3:SecurityCurrent");
@@ -68,10 +70,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         SecurityLevel3::SecurityCurrent::_narrow (obj.in ());
 
       if (CORBA::is_nil (security_current.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) ERROR: SecurityCurrent reference "
-                           "is nil.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) ERROR: SecurityCurrent reference "
+                             "is nil.\n"),
+                            1);
+        }
 
       Foo_i *server_impl {};
 

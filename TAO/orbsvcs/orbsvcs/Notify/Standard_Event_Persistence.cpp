@@ -53,8 +53,8 @@ Standard_Event_Persistence::reset ()
 int
 Standard_Event_Persistence::init (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
-  bool verbose = false;
+  int result {};
+  bool verbose {};
   for (int narg = 0; narg < argc; ++narg)
   {
     ACE_TCHAR * av = argv[narg];
@@ -121,7 +121,7 @@ Standard_Event_Persistence_Factory::Standard_Event_Persistence_Factory ()
 bool
 Standard_Event_Persistence_Factory::open (ACE_TCHAR const *filename, ACE_UINT32 block_size)
 {
-  bool result = false;
+  bool result {};
   if (allocator_.open (filename, block_size))
   {
     this->is_reloading_ = this->root_.load(ROUTING_SLIP_ROOT_BLOCK_NUMBER, ROUTING_SLIP_ROOT_SERIAL_NUMBER);

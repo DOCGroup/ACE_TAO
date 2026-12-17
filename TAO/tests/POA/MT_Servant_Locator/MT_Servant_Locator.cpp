@@ -165,7 +165,7 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
 bool
 set_nil_servant_manager (PortableServer::POA_ptr poa)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Setting a nil servant manager should give an OBJ_Adapter exception with
@@ -195,7 +195,7 @@ set_nil_servant_manager (PortableServer::POA_ptr poa)
 bool
 overwrite_servant_manager (PortableServer::POA_ptr poa)
 {
-  bool succeed = false;
+  bool succeed {};
   try
     {
       Servant_Locator servant_locator (poa);
@@ -227,7 +227,7 @@ overwrite_servant_manager (PortableServer::POA_ptr poa)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
 
   try
     {

@@ -12,7 +12,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Supplier supplier;
+  Supplier supplier {};
 
   return supplier.run (argc, argv);
 }
@@ -68,9 +68,9 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "\nCalling EventLogFactory::create...\n"));
 
-      DsLogAdmin::LogFullActionType logfullaction = DsLogAdmin::halt;
+      DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
       DsLogAdmin::CapacityAlarmThresholdList threshold {};
-      CORBA::ULongLong max_size = 0; // 0 means "infinite"
+      CORBA::ULongLong max_size {}; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
 
@@ -97,7 +97,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       this->consumer_->connect_push_supplier (supplier.in ());
 
       // Create some fake log events.
-      CORBA::Any event;
+      CORBA::Any event {};
       event <<= CORBA::ULong (10);
 
       for (int d = 0; d < LOG_EVENT_COUNT; d++)

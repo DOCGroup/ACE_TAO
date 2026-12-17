@@ -38,7 +38,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               "(%P) opened with %d\n",
               i));
   if (i != 0)
+  {
     return -1;
+  }
 
   i = ns_ptr->bind ("Key_Value",
                     "Val_Value",
