@@ -211,6 +211,11 @@ ACE_Time_Value::normalize (bool saturate)
 ACE_Time_Value &
 ACE_Time_Value::operator *= (double d)
 {
+  if (d == 1.0)
+    {
+      return *this;
+    }
+
   // To work around the lack of precision of a long double to contain
   // a 64-bits time_t + 6 digits after the decimal point for the usec part,
   // we perform the multiplication of the 2 timeval parts separately.
@@ -231,12 +236,14 @@ ACE_Time_Value::operator *= (double d)
   sec_total *= d;
 
   // shall we saturate the result?
-  static float_type const max_int =
-    (std::numeric_limits<time_t>::max) () + 0.999999;
+  // The exclusive upper bound is exact even when float_type cannot
+  // distinguish the maximum time_t from the next integer.
+  static float_type const seconds_limit =
+    std::ldexp (float_type {1}, std::numeric_limits<time_t>::digits);
   static float_type const min_int =
     (std::numeric_limits<time_t>::min) () - 0.999999;
 
-  if (sec_total > max_int)
+  if (sec_total >= seconds_limit)
     {
       this->set((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS-1);
     }
@@ -273,7 +280,7 @@ ACE_Time_Value::operator *= (double d)
       sec_total += time_sec;
 
       // recheck for saturation
-      if (sec_total > max_int)
+      if (sec_total >= seconds_limit)
         {
           this->set ((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS - 1);
         }
@@ -296,7 +303,9 @@ ACE_Time_Value::operator *= (double d)
               --time_usec;
             }
 
-          this->set (time_sec, time_usec);
+          this->tv_.tv_sec = time_sec;
+          this->tv_.tv_usec = time_usec;
+          this->normalize (true);
         }
     }
   return *this;

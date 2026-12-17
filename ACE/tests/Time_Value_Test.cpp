@@ -14,6 +14,7 @@
 #include "ace/ACE.h"
 #include "ace/Time_Value.h"
 #include "ace/Date_Time.h"
+#include <cmath>
 #include <limits>
 #include <sstream>
 #include <type_traits>
@@ -158,6 +159,20 @@ run_main (int, ACE_TCHAR *[])
   tv2.set (static_cast<time_t> (-19), -999990);
   tv1 *= -10.0;
   ACE_TEST_ASSERT (tv1 == tv2);
+
+  tv1.set ((std::numeric_limits<time_t>::max) (), 1);
+  tv2 = tv1;
+  tv1 *= 1.0;
+  ACE_TEST_ASSERT (tv1 == tv2);
+
+  // The first value above the time_t range is an exact power of two.
+  double const past_max = std::ldexp (1.0, std::numeric_limits<time_t>::digits);
+  tv1.set (1, 0);
+  tv1 *= past_max;
+  ACE_TEST_ASSERT (tv1 == ACE_Time_Value::max_time);
+  tv1.set (0, 500000);
+  tv1 *= 2.0 * past_max;
+  ACE_TEST_ASSERT (tv1 == ACE_Time_Value::max_time);
 
   // Test correct msec() convert; also checks for compile error reported in
   // Bugzilla 3336.
