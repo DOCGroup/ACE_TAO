@@ -40,7 +40,7 @@ public:
   /// the file is complete and valid.
   bool open (ACE_TString const &file_name);
 
-  /// Overrides the Topology_Loader operation.
+  // See Topology_Loader.h for the load() contract.
   void load (Topology_Object *root) override;
 
 

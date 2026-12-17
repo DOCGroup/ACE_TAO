@@ -32,7 +32,6 @@ class LCD_Display_imp : public QObject,
 public:
   LCD_Display_imp (CORBA::ORB_ptr);
 
-
   void shutdown ();
 
   void send_val (CORBA::Long val);

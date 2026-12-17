@@ -16,7 +16,6 @@ public:
 
   /// Initializes the server multicast.
   int init (int &argc, ACE_TCHAR **argv);
-  // Initialize the server multicast.
 
 private:
   /// Sets the IOR_Multicast class to listen for multicast requests for this server.
@@ -28,7 +27,6 @@ private:
 private:
   /// Number of command-line arguments.
   int argc_ {};
-  // # of arguments on the command line.
 
   ACE_TCHAR** argv_ {};
   // arguments from command line.

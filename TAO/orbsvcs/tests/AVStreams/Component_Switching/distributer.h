@@ -213,7 +213,7 @@ protected:
   //// Our name.
   ACE_CString distributer_name_;
 
-  /// Whether all streams have been destroyed.
+  /// Whether to stop after all streams have been destroyed or SIGINT was received.
   bool done_ {};
 
   /// Number of active streams.

@@ -145,6 +145,7 @@ public:
   ssize_t sendv_n (const iovec iov[],
                    int n) const;
 
+  /// Receive data into the @a n buffers in @a iov.
   /// On POSIX, calls readv() once and may read fewer bytes than requested.
   ssize_t recvv_n (iovec iov[],
                    int n) const;

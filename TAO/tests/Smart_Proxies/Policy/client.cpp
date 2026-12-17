@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // proxy designer who now can manage the lifetime of the object
       // much surely.
       // The default policy keeps the factory registered for this interface.
-      // Set -f 0 to create a separate smart proxy for each object instance.
+      // Set -f 0 to unregister the factory after its first use.
       Smart_Test_Factory *test_factory {};
       ACE_NEW_RETURN (test_factory,
                       Smart_Test_Factory (one_shot_factory),

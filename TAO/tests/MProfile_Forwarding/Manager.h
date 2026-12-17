@@ -12,7 +12,6 @@ class Manager
     Manager &operator= (Manager const &) = delete;
     Manager &operator= (Manager &&) = delete;
 
-
   /// Initializes the ORB and POA.
   int init (int argc, ACE_TCHAR *argv[]);
 

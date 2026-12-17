@@ -75,7 +75,6 @@ private:
   int recv_count_ {};
   /// Time at which the first event arrived.
   ACE_hrtime_t first_event_ {};
-  // How many events we have received.
 
   /// Accumulated throughput and latency measurements.
   ACE_Throughput_Stats throughput_;

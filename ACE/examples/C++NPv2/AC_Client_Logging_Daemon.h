@@ -45,7 +45,7 @@ public:
   int close (u_long = 0) override; // Shutdown hook method.
 
 protected:
-  /// Reactor hook methods.
+  // Reactor hook methods.
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = 0) override;

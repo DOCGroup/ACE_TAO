@@ -23,15 +23,12 @@ public:
 
   /// Performs the work of the service handler.
   int open (void *) override;
-  // Perform the work of the SVC_HANDLER.
 
   /// Handles data from the client.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
-  // Handle data from the client.
 
   /// Handles an unexpected service-handler shutdown.
   int close (u_long) override;
-  // Called if ACE_Svc_Handler is closed down unexpectedly.
 
   int handle_timeout (ACE_Time_Value const &, void const *arg) override;
   // Handles acceptor timeouts.
@@ -68,7 +65,6 @@ public:
 
   /// Closes down the server.
   int fini () override;
-  // Close down the server.
 
   /// Runs the interactive service.
   virtual int svc ();

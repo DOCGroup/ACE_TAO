@@ -27,11 +27,9 @@ public:
 
   /// Activates the handler after a connection is established.
   int open (void * = nullptr) override;
-  // Activate the handler when connection is established.
 
   /// Handles a failed connection attempt.
   int close (u_long flags = 0) override;
-  // Called on failed connection attempt.
 
   // = Demultiplexing hooks.
   int handle_output (ACE_HANDLE) override;
@@ -78,7 +76,6 @@ public:
 
   /// Destroys the IPC client.
   int fini () override;
-  // Destroy the IPC client.
 
   /// Runs the client service.
   virtual int svc ();

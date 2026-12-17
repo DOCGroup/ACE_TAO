@@ -42,13 +42,13 @@ protected:
   int close (u_long flags = 0) override;
   // Called by the Stream to shutdown the router.
 
-  /// Queue a message received from a peer for forwarding up the stream.
+  /// Broadcast reader messages to consumers and queue writer messages for forwarding.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   // Called by the <Peer_Handler> to pass a message to the
   // <Consumer_Router>.  The <Consumer_Router> queues up this message,
   // which is then processed in the <svc> method in a separate thread.
 
-  /// Dequeue messages and pass them up the stream.
+  /// Dequeue writer messages and forward them down the stream.
   int svc () override;
   // Runs in a separate thread to dequeue messages and pass them up
   // the stream.

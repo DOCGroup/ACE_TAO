@@ -17,7 +17,6 @@ public:
   /// Constructor
   Simple ();
 
-
   void destroy () override;
 };
 

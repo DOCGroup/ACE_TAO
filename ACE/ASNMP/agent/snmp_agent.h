@@ -29,11 +29,9 @@ public:
 
   /// Sets runtime arguments such as the community strings and port.
   int set_args (int argc, char *argv[]);
-  // runtime arguments such as community strings, port to use
 
   /// Begins processing requests.
   int run ();
-  // begin processing requests
 
 private:
   snmp_agent(const snmp_agent&);

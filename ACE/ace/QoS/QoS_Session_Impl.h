@@ -87,7 +87,7 @@ public:
   /// Set the last QoS event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
-  ///Get the RAPI event that last occurred
+  /// Get the last RAPI event.
   RSVP_Event_Type rsvp_event_type () override;
 
   /// Get the destination address for this RAPI session.
@@ -221,10 +221,9 @@ public:
 
   /// Set the last QoS event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
-  ///Set the RAPI event that last occurred
 
+  /// Get the last QoS event.
   RSVP_Event_Type rsvp_event_type () override;
-  ///Get the RAPI event that last occurred
 
   /// GQoS version.
   int version () override;

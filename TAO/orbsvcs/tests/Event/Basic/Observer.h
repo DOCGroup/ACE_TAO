@@ -87,7 +87,7 @@ public:
   void print_args () const override;
   void print_usage () override;
 
-  /// Run the suppliers using the @c thread_manager.
+  /// Run the suppliers for this test.
   void execute_test () override;
   void run_cleanup () override;
 

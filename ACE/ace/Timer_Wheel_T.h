@@ -141,7 +141,7 @@ public:
 
   /// Run the @c functor for all timers whose values are <= @a current_time.
   /// This does not account for @c timer_skew. Returns the number of
-  /// timers canceled.
+  /// timers expired.
   int expire (ACE_Time_Value const &current_time) override;
 
   /// Returns a pointer to this @c ACE_Timer_Queue_T's iterator.

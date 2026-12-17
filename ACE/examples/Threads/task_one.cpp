@@ -23,10 +23,8 @@ public:
   Barrier_Task &operator= (Barrier_Task const &) = delete;
   Barrier_Task &operator= (Barrier_Task &&) = delete;
 
-  /// Waits at the barrier for the other worker threads at the end of each iteration.
+  /// Logs each iteration, then waits at the barrier for the other workers.
   int svc () override;
-  // Iterate <n_iterations> time printing off a message and "waiting"
-  // for all other threads to complete this iteration.
 
 private:
   /// Synchronizes the worker threads on each iteration.
@@ -34,7 +32,6 @@ private:
 
   /// Number of iterations to run.
   int n_iterations_;
-  // Number of iterations to run.
 };
 
 Barrier_Task::Barrier_Task (ACE_Thread_Manager *thr_mgr,

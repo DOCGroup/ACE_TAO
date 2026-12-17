@@ -67,7 +67,7 @@ protected:
   // Pointer to write task..
 
 private:
-  /// Not used by this handler.
+  /// Receive messages from the peer on the handler thread.
   int svc () override;
 };
 

@@ -202,8 +202,8 @@ protected:
   /// Name of the collection.
   ACE_TCHAR name_[ACE_MAXTOKENNAMELEN];
 
-  /// Required implementations for pure virtual methods inherited from
-  /// ACE_Token_Proxy.
+  // Required implementations for pure virtual methods inherited from
+  // ACE_Token_Proxy.
   ACE_Token_Proxy *clone () const override;
   ACE_Tokens *create_token (ACE_TCHAR const *name) override;
 };

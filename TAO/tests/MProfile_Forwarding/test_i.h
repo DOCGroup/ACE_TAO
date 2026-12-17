@@ -20,7 +20,6 @@ class Simple_Server_i : public POA_Simple_Server
 public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
-
   /// ctor
   Simple_Server_i ();
   Simple_Server_i (Simple_Server_i const &) = delete;

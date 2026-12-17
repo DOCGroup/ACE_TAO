@@ -58,7 +58,7 @@ public:
   Worker &operator= (Worker &&) = delete;
   // Constructor
 
-  /// Task_Base methods.
+  // Task_Base methods.
   int svc () override;
 
   /// Returns the kind of exception received by the worker.
