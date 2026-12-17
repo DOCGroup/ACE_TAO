@@ -54,7 +54,7 @@ protected:
 
   /// Flag used with the DUMP_STATE command that asks for all samples to be put into the
   /// output data file.
-  int dump_samples_;
+  bool dump_samples_ {};
 
   /// @name Command handlers
   /// @{

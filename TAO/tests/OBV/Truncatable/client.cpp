@@ -18,7 +18,7 @@ int verbose = 0;
 { \
     if ((Condition)==0) \
     { \
-        fail++; \
+        ++fail; \
         if (!verbose) \
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client - Failure at line %l\n"))); \
     } \
@@ -279,7 +279,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (!caught_expected_exception)
           {
-            fail++;
+            ++fail;
             if (verbose)
             {
               ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("faileded\n")));

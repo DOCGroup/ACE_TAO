@@ -34,8 +34,8 @@ TAO_Log_i::TAO_Log_i (CORBA::ORB_ptr orb,
     log_flush_handler_ (reactor_, this, log_flush_interval_)
 {
   // TODO: get log parameters from (persistent?) store.
-  avail_status_.off_duty = 0;
-  avail_status_.log_full = 0;
+  avail_status_.off_duty = false;
+  avail_status_.log_full = false;
 }
 
 void
@@ -583,14 +583,14 @@ TAO_Log_i::get_availability_status_i ()
 
   if (this->op_state_ == DsLogAdmin::enabled
       && admin_state == DsLogAdmin::unlocked
-      && s == 1)
+      && s)
     {
-      this->avail_status_.off_duty = 0; // "on duty"
+      this->avail_status_.off_duty = false; // "on duty"
 
     }
   else
   {
-    this->avail_status_.off_duty = 1;
+    this->avail_status_.off_duty = true;
   }
   // The log_full flag is set by the write operations.
   return this->avail_status_;
@@ -790,7 +790,7 @@ TAO_Log_i::delete_records (char const *grammar,
 
           if (current_size < max_size)
             {
-              avail_status_.log_full = 0;
+              avail_status_.log_full = false;
             }
         }
 
@@ -823,7 +823,7 @@ TAO_Log_i::delete_records_by_id (DsLogAdmin::RecordIdList const &ids)
 
           if (current_size < max_size)
             {
-              avail_status_.log_full = 0;
+              avail_status_.log_full = false;
             }
         }
 
@@ -882,7 +882,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
     {
       throw DsLogAdmin::LogDisabled ();
     }
-  else if (avail_stat.off_duty == 1)
+  else if (avail_stat.off_duty)
     {
       throw DsLogAdmin::LogOffDuty ();
     }
@@ -901,7 +901,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
           // appropriate action.
           if (log_full_action == DsLogAdmin::halt)
             {
-              avail_status_.log_full = 1;
+              avail_status_.log_full = true;
               throw DsLogAdmin::LogFull (num_written);
             }
 
@@ -1093,7 +1093,7 @@ TAO_Log_i::remove_old_records ()
 
           if (current_size < max_size)
             {
-              avail_status_.log_full = 0;
+              avail_status_.log_full = false;
             }
         }
 

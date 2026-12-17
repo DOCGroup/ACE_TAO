@@ -17,14 +17,14 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   bool error {};
-  for(int i = 1; i < argc; i++)
+  for (int i = 1; i < argc; ++i)
     {
       if (ACE_OS::strncasecmp (argv[i], ACE_TEXT ("-ORB"), 4) != 0)
         {
           switch (argv[i][1])
             {
               case 'o':
-              i++;
+              ++i;
               if (i < argc)
                 {
                   ior_output_file = argv[i];
@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_HAS_THREADS)
               argv[i] = const_cast<ACE_TCHAR*> (ACE_TEXT("-ORBSvcConfDirective"));
 #endif /* ACE_HAS_THREADS */
-              i++;
+              ++i;
               if (i < argc)
 #if defined (ACE_HAS_THREADS)
                 argv[i] = const_cast<ACE_TCHAR*> (ACE_TEXT("static Server_Strategy_Factory \"-ORBConcurrency thread-per-connection\""));

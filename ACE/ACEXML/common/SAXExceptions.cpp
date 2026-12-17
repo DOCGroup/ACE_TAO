@@ -65,7 +65,7 @@ ACEXML_SAXException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXException::exception_name_, name) == 0
@@ -118,7 +118,7 @@ ACEXML_SAXNotSupportedException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXNotSupportedException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXNotSupportedException::exception_name_,
@@ -171,7 +171,7 @@ ACEXML_SAXNotRecognizedException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXNotRecognizedException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXNotRecognizedException::exception_name_,
@@ -224,7 +224,7 @@ ACEXML_SAXParseException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXParseException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXParseException::exception_name_,

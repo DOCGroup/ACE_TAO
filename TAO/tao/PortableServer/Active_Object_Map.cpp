@@ -350,7 +350,7 @@ TAO_Active_Object_Map::is_user_id_in_map (
   bool &deactivated)
 {
   TAO_Active_Object_Map_Entry *entry {};
-  bool result {};
+  bool result {false};
   int const find_result = this->user_id_map_->find (user_id, entry);
 
   if (find_result == 0)
@@ -615,7 +615,7 @@ TAO_Unique_Id_Strategy::remaining_activations (
   ACE_UNUSED_ARG (servant);
 
   // Since servant are always unique here, return false.
-  return 0;
+  return false;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -771,11 +771,11 @@ TAO_Multiple_Id_Strategy::remaining_activations (
 
       if (entry->servant_ == servant)
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 #endif
 

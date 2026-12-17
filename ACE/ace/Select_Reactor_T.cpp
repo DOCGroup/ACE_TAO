@@ -496,7 +496,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
   this->token_.reactor (*this);
   // First try to open the Reactor with the hard-coded default.
   if (this->open (ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::DEFAULT_SIZE,
-                  0,
+                  false,
                   sh,
                   tq,
                   disable_notify_pipe,
@@ -517,7 +517,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
       // number of file descriptors available to the process.  This
       // size is not necessarily the maximum limit.
       if (this->open (static_cast<size_t> (ACE::max_handles ()),
-                      0,
+                      false,
                       sh,
                       tq,
                       disable_notify_pipe,
@@ -952,20 +952,14 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
     {
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
            || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-          && this->wait_set_.rd_mask_.is_set (handle) == 0)
-        {
-          return -1;
-        }
+          && !this->wait_set_.rd_mask_.is_set (handle))
+        return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK)
-          && this->wait_set_.wr_mask_.is_set (handle) == 0)
-        {
-          return -1;
-        }
+          && !this->wait_set_.wr_mask_.is_set (handle))
+        return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
-          && this->wait_set_.ex_mask_.is_set (handle) == 0)
-        {
-          return -1;
-        }
+          && !this->wait_set_.ex_mask_.is_set (handle))
+        return -1;
     }
 
   if (eh != nullptr)
@@ -1042,14 +1036,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
 
 // Must be called with locks held
 
-template <class ACE_SELECT_REACTOR_TOKEN> int
+template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
-  if (this->handler_rep_.find (handle) == nullptr)
-    {
-      return 0;
-    }
+  if (this->handler_rep_.find (handle) == 0)
+    return false;
 
   return this->suspend_set_.rd_mask_.is_set (handle) ||
          this->suspend_set_.wr_mask_.is_set (handle) ||

@@ -54,7 +54,7 @@ CORBA::Boolean
 TAO_Constraint_Evaluator::evaluate_constraint (TAO_Constraint* root)
 {
   CORBA::Boolean result {};
-  this->queue_.reset ();
+  this->queue_.clear ();
 
   // Evaluate the offer according to the constraints in root_;
   if (root != nullptr)

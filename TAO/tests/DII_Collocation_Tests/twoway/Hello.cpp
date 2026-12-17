@@ -32,7 +32,7 @@ Test_Simple_Test_i::~Test_Simple_Test_i ()
 
 void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {
-  error_count --;
+  --error_count;
 }
 
 Hello::Hello (CORBA::ORB_ptr orb,
@@ -281,7 +281,7 @@ void Hello::test_args_3 (
     ERROR_COUNT ("Hello::test_args_3")
   if (ACE_OS::strncmp (arg3.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
+  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
     if (ACE_OS::strncmp (arg4[i].in (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
       ERROR_COUNT ("Hello::test_args_3")

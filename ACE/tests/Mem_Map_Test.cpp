@@ -46,9 +46,7 @@ reverse_file (ACE_HANDLE file_handle,
           count = 0;
         }
       else
-      {
-        count++;
-      }
+        ++count;
     }
   ACE_OS::write (file_handle, array, count+1);
 }
@@ -80,12 +78,12 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
                         -1);
     }
 
-  for (int j = 0; j < num_lines; j++)
+  for (int j = 0; j < num_lines; ++j)
     {
-      for (int i = 0; i < line_length; i++)
+      for (int i = 0; i < line_length; ++i)
         {
           mybuf[i] = *c;
-          c++;
+          ++c;
         }
 
       mybuf[line_length] = '\0';

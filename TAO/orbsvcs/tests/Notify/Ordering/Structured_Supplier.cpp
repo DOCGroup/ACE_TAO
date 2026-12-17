@@ -214,16 +214,54 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-        "Cannot open output file %s for "
-        "writing IOR: %C",
-        ior_output_file,
-        ior.in ()),
-        1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      Supplier_Client client;
+      int const status = client.init (argc, argv);
+      if (status != 0)
+      {
+        return status;
+      }
+      Supplier_Options const& options = client.options ();
+
+      CosNotifyChannelAdmin::EventChannel_var const ec =
+        client.create_event_channel ("MyEventChannel", false);
+      CosNotification::QoSProperties qos (1);
+      qos.length (1);
+      qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
+      qos[0].value <<= options.order_policy;
+      ec->set_qos (qos);
+
+      std::unique_ptr<sig_i> signal = std::make_unique<sig_i> (client.orb ());
+      sig_var const sig = signal->_this ();
+      CORBA::String_var const ior = client.orb ()->object_to_string (sig.in ());
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR\n")), 1);
+        }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
+
+      CosNotifyChannelAdmin::SupplierAdmin_var const admin = create_supplieradmin (ec.in ());
+      ACE_ASSERT (!CORBA::is_nil (admin.in ()));
+      TAO_Notify_Tests_StructuredPushSupplier* supplier {};
+      // connect() transfers the initial servant reference to the POA; this pointer is borrowed.
+      create_suppliers (admin.in (), client.root_poa (), supplier);
+
+      signal->wait_for_startup ();
+      ACE_DEBUG ((LM_DEBUG, "1 supplier sending %d events...\n", options.num_events));
+      for (int i {}; i < options.num_events; ++i)
+        {
+          ACE_DEBUG ((LM_DEBUG, "+"));
+          send_event (*supplier, i, options.num_events);
+        }
+      ACE_DEBUG ((LM_DEBUG, "\nSupplier sent %d events.\n", options.num_events));
+      signal->wait_for_completion ();
+      ACE_OS::unlink (options.ior_output_file);
+      supplier->disconnect ();
+      ec->destroy ();
+      return 0;
     }
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =

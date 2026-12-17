@@ -186,7 +186,8 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
         }
     }
 
-  pfiles_[last_++] = pfile;
+  pfiles_[last_] = pfile;
+  ++last_;
 
   if (pfile && pfile->_incr_refcnt () == 0)
     {
@@ -256,8 +257,9 @@ TAO_MProfile::remove_profile (TAO_Profile const *pfile)
               this->pfiles_[inner] = this->pfiles_[inner + 1];
             }
           // subtract 1 from last_ to indicate we have one fewer profiles
-          this->last_--;
-          found = 1;
+          --this->last_;
+          this->pfiles_[this->last_] = nullptr;
+          found = true;
           break;
         }
     }
@@ -288,11 +290,9 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
   for (TAO_PHandle h1 = 0; h1 < this->last_; ++h1)
     for (TAO_PHandle h2 = 0; h2 < rhs->last_; ++h2)
       if (this->pfiles_[h1]->is_equivalent (rhs->pfiles_[h2]))
-        {
-          return 1;
-        }
+        return true;
 
-  return 0;
+  return false;
 }
 
 CORBA::ULong

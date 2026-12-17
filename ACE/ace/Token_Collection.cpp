@@ -64,8 +64,8 @@ ACE_Token_Collection::is_member (ACE_TCHAR const *token_name)
   return collection_.find (name, temp) == -1 ? nullptr : temp;
 }
 
-int
-ACE_Token_Collection::is_member (ACE_Token_Proxy const &token)
+bool
+ACE_Token_Collection::is_member (const ACE_Token_Proxy &token)
 {
   ACE_TRACE ("ACE_Token_Collection::is_member");
   TOKEN_NAME const token_name (token.name ());

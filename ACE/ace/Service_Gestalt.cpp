@@ -296,10 +296,8 @@ ACE_Service_Gestalt::load_static_svcs ()
     {
       ACE_Static_Svc_Descriptor *ssd = *ssdp;
 
-      if (this->process_directive (*ssd, 1) == -1)
-        {
-          return -1;
-        }
+      if (this->process_directive (*ssd, true) == -1)
+        return -1;
     }
   return 0;
 } /* load_static_svcs () */
@@ -457,15 +455,15 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
     }
 #endif
 
-  ACE_Service_Type const *srp {};
-  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; i++)
+  const ACE_Service_Type *srp {};
+  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; ++i)
     //  if (this->repo_->find (svc_name, &srp) == -1)
     {
       ACE_Static_Svc_Descriptor const *assd =
         ACE_Service_Config::global()->find_processed_static_svc(svc_name);
       if (assd != nullptr)
         {
-          this->process_directive_i(*assd, 0);
+          this->process_directive_i (*assd, false);
         }
       else
         {
@@ -499,7 +497,7 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
     }
 
   // If everything is ok, activate it
-  const_cast<ACE_Service_Type *>(srp)->active (1);
+  const_cast<ACE_Service_Type *>(srp)->active (true);
   return 0;
 }
 
@@ -755,7 +753,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
 
   if (!force_replace)
     {
-      if (this->repo_->find (ssd.name_, nullptr, 0) >= 0)
+      if (this->repo_->find (ssd.name_, nullptr, false) >= 0)
         {
           // The service is already there, just return
           return 0;
@@ -894,7 +892,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
   // being processed. Anytime we have to open a new file, we then can check
   // to see if it is not already being processed by searching for a dummy
   // service with a matching name.
-  if (this->repo_->find (file, nullptr, 0) >=0)
+  if (this->repo_->find (file, nullptr, false) >= 0)
     {
       ACELIB_DEBUG ((LM_WARNING,
                   ACE_TEXT ("ACE (%P|%t) Configuration file %s is currently")
@@ -1168,7 +1166,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
     }
 
   // See if we need to load the static services.
-  if (this->no_static_svcs_ == 0
+  if (!this->no_static_svcs_
       && this->load_static_svcs () == -1)
     {
       result = -1;
@@ -1268,7 +1266,7 @@ ACE_Service_Gestalt::parse_args_i (int argc,
     switch (c)
       {
       case 'd':
-        ACE::debug (1);
+        ACE::debug (true);
         break;
       case 'f':
         if (this->svc_conf_file_queue_->enqueue_tail (ACE_TString (get_opt.opt_arg ())) == -1)
@@ -1288,10 +1286,10 @@ ACE_Service_Gestalt::parse_args_i (int argc,
         this->logger_key_ = get_opt.opt_arg ();
         break;
       case 'n':
-        this->no_static_svcs_ = 1;
+        this->no_static_svcs_ = true;
         break;
       case 'y':
-        this->no_static_svcs_ = 0;
+        this->no_static_svcs_ = false;
         break;
       case 'S':
         if (this->svc_queue_ == nullptr)

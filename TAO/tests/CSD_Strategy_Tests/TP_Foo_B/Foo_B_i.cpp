@@ -16,20 +16,20 @@ Foo_B_i::Foo_B_i()
 void
 Foo_B_i::op1()
 {
-  this->op_count_[0] ++;
+  ++this->op_count_[0];
 }
 
 void
 Foo_B_i::op2(CORBA::Long value)
 {
-  this->op_count_[1] ++;
+  ++this->op_count_[1];
   this->in_long_[1].push_back (value);
 }
 
 CORBA::Long
 Foo_B_i::op3(CORBA::Long value)
 {
-  this->op_count_[2] ++;
+  ++this->op_count_[2];
   this->in_long_[2].push_back (value);
   return value;
 }
@@ -37,37 +37,37 @@ Foo_B_i::op3(CORBA::Long value)
 void
 Foo_B_i::op4(CORBA::Long value)
 {
-  this->op_count_[3] ++;
+  ++this->op_count_[3];
   this->in_long_[3].push_back (value);
 }
 
 void
 Foo_B_i::op5()
 {
-  this->op_count_[4] ++;
+  ++this->op_count_[4];
   throw FooException();
 }
 
 CORBA::Boolean
 Foo_B_i::op6(TimeOfDay const & t, char*& message)
 {
-  this->op_count_[5] ++;
+  ++this->op_count_[5];
   char buf [20];
   ACE_OS::sprintf (buf, "%s %d:%d:%d", message, t.hour, t.minute, t.second);
   CORBA::string_free (message);
   message = CORBA::string_dup (buf);
 
-  return 1;
+  return true;
 }
 
 void
 Foo_B_i::op7(Callback_ptr cb)
 {
-  this->op_count_[6] ++;
+  ++this->op_count_[6];
 
   if (CORBA::is_nil (cb))
     {
-      error_count_ ++;
+      ++error_count_;
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_B_i::op7  nil callback error_count %u\n",
         error_count_));
       throw FooException ();
@@ -81,7 +81,7 @@ Foo_B_i::op7(Callback_ptr cb)
 void
 Foo_B_i::test_unbounded_string_arg(char const *message)
 {
-  this->op_count_[7] ++;
+  ++this->op_count_[7];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_unbounded_string_arg ")
   //                     ACE_TEXT("got unbounded string %s\n"),
   //                     message));
@@ -91,7 +91,7 @@ Foo_B_i::test_unbounded_string_arg(char const *message)
 void
 Foo_B_i::test_bounded_string_arg(char const *message)
 {
-  this->op_count_[8] ++;
+  ++this->op_count_[8];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_bounded_string_arg ")
   //                     ACE_TEXT("got bounded string %s\n"),
   //                     message));
@@ -101,9 +101,9 @@ Foo_B_i::test_bounded_string_arg(char const *message)
 void
 Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
 {
-  this->op_count_[9] ++;
+  ++this->op_count_[9];
 
-  for (unsigned i = 0; i < 19; i++)
+  for (unsigned i = 0; i < 19; ++i)
     {
       //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_fixed_array_arg ")
       //                     ACE_TEXT("got fixed array[i] = %d\n"),
@@ -111,7 +111,7 @@ Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
 
       if (message[i] != message[i + 1] -1)
         {
-          error_count_ ++;
+          ++error_count_;
           ACE_ERROR((LM_ERROR, "(%P|%t)Foo_B_i::test_fixed_array_arg:  value checking failed "
             "- message[%u]=%d message[%u]=%d error_count=%u\n",
             i, message[i], i+1, message[i + 1], error_count_));
@@ -125,7 +125,7 @@ Foo_B_i::test_fixed_array_arg(const Fixed_Array message)
 void
 Foo_B_i::test_bounded_var_size_arg(Bounded_Var_Size const & message)
 {
-  this->op_count_[10] ++;
+  ++this->op_count_[10];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_bounded_var_size_arg ")
   //                    ACE_TEXT("got var array chars %s\n"),
   //                    message.get_buffer ()));
@@ -135,7 +135,7 @@ Foo_B_i::test_bounded_var_size_arg(Bounded_Var_Size const & message)
 void
 Foo_B_i::test_unbounded_var_size_arg(Unbounded_Var_Size const & message)
 {
-  this->op_count_[11] ++;
+  ++this->op_count_[11];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_unbounded_var_size_arg ")
   //                     ACE_TEXT("got var array chars %s\n"),
   //                     message.get_buffer ()));
@@ -147,7 +147,7 @@ Foo_B_i::test_fixed_size_arg(TimeOfDay const & t)
 {
   ACE_UNUSED_ARG(t);
 
-  this->op_count_[12] ++;
+  ++this->op_count_[12];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_fixed_size_arg ")
   //                     ACE_TEXT("got timeofday %d:%d:%d\n"),
   //                     t.hour, t.minute, t.second));
@@ -156,7 +156,7 @@ Foo_B_i::test_fixed_size_arg(TimeOfDay const & t)
 void
 Foo_B_i::test_var_array_arg(const Var_Array messages)
 {
-  this->op_count_[13] ++;
+  ++this->op_count_[13];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")
   //                     ACE_TEXT(" %s\n"), messages[0].in ()));
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")
@@ -165,7 +165,7 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
   //                     ACE_TEXT(" %s\n"), messages[2].in ()));
   unsigned cur_client_id = 0;
 
-  for (unsigned i = 0 ; i < 3; i ++)
+  for (unsigned i = 0 ; i < 3; ++i)
   {
     unsigned client_id = 0;
     unsigned str_id = 0;
@@ -174,7 +174,7 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
 
     if (str_id != i)
     {
-      error_count_ ++;
+      ++error_count_;
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_B_i::test_var_array_arg:  str_id checking failed "
         "- str_id=%u i=%u error_count_=%u\n", str_id, i, error_count_));
     }
@@ -185,7 +185,7 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
     }
     else if (client_id != cur_client_id)
     {
-       error_count_ ++;
+       ++error_count_;
        ACE_ERROR((LM_ERROR, "(%P|%t)Foo_B_i::test_var_array_arg:  client_id checking failed "
         "- client_id=%u cur_client_id=%u error_count_=%u\n",
         client_id, cur_client_id, error_count_));
@@ -198,14 +198,14 @@ void
 Foo_B_i::test_special_basic_arg(CORBA::Boolean value,
                                 CORBA::Long client_id)
 {
-  this->op_count_[14] ++;
+  ++this->op_count_[14];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_special_basic_arg ")
   //                     ACE_TEXT(" got special basic arg: %d\n"), value));
 
   CORBA::Boolean const expected_special_value = client_id % 2;
   if (expected_special_value != value)
     {
-      error_count_ ++;
+      ++error_count_;
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_B_i::test_special_basic_arg  "
         "value checking failed - client_id %d got value %d error_count=%u\n",
         client_id, value, error_count_));
@@ -216,7 +216,7 @@ void
 Foo_B_i::test_objref_arg(Callback_ptr cb)
 {
   ACE_UNUSED_ARG(cb);
-  this->op_count_[15] ++;
+  ++this->op_count_[15];
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_objref_arg ")
   //                     ACE_TEXT(" got callback object.\n")));
 }
@@ -230,7 +230,7 @@ Foo_B_i::done()
 void
 Foo_B_i::gather_stats (Foo_B_Statistics& stats)
 {
-  for (unsigned i = 0; i < 16; i++)
+  for (unsigned i = 0; i < 16; ++i)
     {
       stats.actual (i+1, this->op_count_[i]);
       stats.actual (i+1, this->in_string_[i]);

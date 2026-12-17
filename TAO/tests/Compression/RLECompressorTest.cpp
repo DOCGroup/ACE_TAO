@@ -314,8 +314,8 @@ static int testArray_compressor (::Compression::Compressor_var const& compressor
 
     ACE_HEX_DUMP((LM_INFO, comp_data, (sizeof(comp_data) - 1), ACE_TEXT("Compression Data")));
 
-    for (unsigned i = 0; i < sizeof(comp_data); i++) {
-        COMP_RESULT &result = comp_result[i]; // Get A reference to our result for testing output
+    for (size_t i = 0; i < comp_result.size (); ++i) {
+        COMP_RESULT const &result = comp_result[i]; // Get a reference to our result for testing output
 
         Compression::Buffer in_data(i, i, reinterpret_cast<CORBA::Octet*>(comp_data), false), &out_data = result.out;
 

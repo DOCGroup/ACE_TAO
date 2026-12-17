@@ -781,12 +781,11 @@ public:
   int previous ();
 
   /**
-   * @deprecated: use the base class @c done() method instead.
-   * Returns 0 if the iterator is positioned over a valid ACE_RB_Tree
-   * node, 1 if not.
+   * @deprecated: use the base class <done> method instead.
+   * Returns true if the iterator is not positioned over a valid
+   * ACE_RB_Tree node.
    */
-  int is_done ();
-  /// @}
+  bool is_done ();
 };
 
 /**

@@ -113,7 +113,6 @@ void CORBA::ORB::InvalidName::_tao_decode (TAO_InputCDR &)
 CORBA::ORB::ORB (TAO_ORB_Core *orb_core)
   : refcount_ (1)
   , orb_core_ (orb_core)
-  , use_omg_ior_format_ (1)
   , timeout_ (nullptr)
 {
 }
@@ -1504,8 +1503,9 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
           char const *bytes = i->rd_ptr ();
           size_t len = i->length ();
 
-          while (len--)
+          while (len > 0)
             {
+              --len;
               *cp++ = static_cast<char> (ACE::nibble2hex ((*bytes) >> 4));
               *cp++ = static_cast<char> (ACE::nibble2hex (*bytes));
               ++bytes;
@@ -1690,7 +1690,8 @@ CORBA::ORB::ior_string_to_object (char const *str)
       byte = (u_char) (ACE::hex2byte (tmp [0]) << 4);
       byte |= ACE::hex2byte (tmp [1]);
 
-      buffer [len++] = byte;
+      buffer [len] = byte;
+      ++len;
       tmp += 2;
     }
 

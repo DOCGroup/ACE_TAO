@@ -70,7 +70,7 @@ static Linked_List *linked_list_ptr;
 static int
 find_last ()
 {
-  find_called++;
+  ++find_called;
 
   char search_string[MAX_STRING_SIZE];
   ACE_OS::snprintf (search_string, MAX_STRING_SIZE, "%d", n_entries - 1);
@@ -154,7 +154,7 @@ Reader_Task::svc ()
 
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
       ACE_Thread::yield ();
 
@@ -178,7 +178,7 @@ Reader_Task::svc ()
           {
             //find_last (); try to find something which is not in
             //there
-            upgraded++;
+            ++upgraded;
             continue;
           }
       }
@@ -192,7 +192,7 @@ Reader_Task::svc ()
           ACE_GUARD_RETURN (ACE_Thread_Mutex, g, mutex, 1);
 #endif /* RW_MUTEX */
 
-          not_upgraded++;
+          ++not_upgraded;
           find_last ();
         }
       else if (result == -1 && errno != EBUSY)
@@ -229,7 +229,7 @@ Writer_Task::svc ()
 
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
       ACE_Thread::yield ();
 
@@ -241,7 +241,7 @@ Writer_Task::svc ()
 
       find_last ();
 
-      current_writers--;
+      --current_writers;
     }
 
   // Stop the timer.
@@ -262,7 +262,7 @@ Time_Calculation::report_time (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time
   this->times_.user_time += elapsed_time.user_time;
   this->times_.system_time += elapsed_time.system_time;
 
-  this->reported_times_++;
+  ++this->reported_times_;
 }
 
 void
@@ -321,7 +321,7 @@ init ()
                   Linked_List,
                   -1);
 
-  for (u_int i = 0; i < n_entries; i++)
+  for (u_int i = 0; i < n_entries; ++i)
     {
       ACE_OS::snprintf (entry, MAX_STRING_SIZE, "%d", i);
       ACE_NEW_RETURN (cString_ptr,
@@ -376,7 +376,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_readers;
-       i++)
+       ++i)
     {
       ACE_NEW_RETURN (reader_tasks[i],
                       Reader_Task (time_Calculation,
@@ -398,7 +398,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_writers;
-       i++)
+       ++i)
     {
       ACE_NEW_RETURN (writer_tasks[i],
                       Writer_Task (time_Calculation,
@@ -453,7 +453,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_entries;
-       i++)
+       ++i)
     {
       if (nullptr != (element_ptr = linked_list_ptr->delete_head ()))
         {
@@ -467,19 +467,15 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_writers;
-       i++)
-    {
-      delete writer_tasks[i];
-    }
+       ++i)
+    delete writer_tasks[i];
 
   delete [] writer_tasks;
 
   for (i = 0;
        i < n_readers;
-       i++)
-    {
-      delete reader_tasks [i];
-    }
+       ++i)
+    delete reader_tasks [i];
 
   delete [] reader_tasks;
 #else

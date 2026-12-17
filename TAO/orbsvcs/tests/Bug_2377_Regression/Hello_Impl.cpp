@@ -56,11 +56,11 @@ MessageLog::register_message_send (int message_num)
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
     {
-      this->sent_[message_num]++;
+      ++this->sent_[message_num];
     }
   else
     {
-      this->overdoseS_++;
+      ++this->overdose_sent_;
     }
 
   if (!this->supress_)
@@ -77,11 +77,11 @@ MessageLog::register_message_recv (int message_num)
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
     {
-      this->rcvd_[message_num]++;
+      ++this->rcvd_[message_num];
     }
   else
     {
-      this->overdoseR_++;
+      ++this->overdose_received_;
     }
 
   if (!this->supress_)

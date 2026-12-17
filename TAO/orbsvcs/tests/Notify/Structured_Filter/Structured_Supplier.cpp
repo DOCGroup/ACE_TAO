@@ -185,10 +185,53 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         client.orb ()->object_to_string (sig.in ());
 
-      FILE *output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_file), "w");
-      ACE_ASSERT (output_file != 0);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      CosNotifyChannelAdmin::EventChannel_var ec =
+        client.create_event_channel ("MyEventChannel", false);
+      ACE_ASSERT (!CORBA::is_nil (ec.in ()));
+
+      CORBA::ORB_ptr const orb = client.orb ();
+
+      // sig_impl is a borrowed alias; sig_owner manages its servant reference.
+      sig_i* sig_impl {};
+      ACE_NEW_THROW_EX (sig_impl, sig_i (orb), CORBA::NO_MEMORY ());
+      PortableServer::ServantBase_var sig_owner (sig_impl);
+      sig_var sig = sig_impl->_this ();
+
+      CosNotifyChannelAdmin::SupplierAdmin_var admin =
+        create_supplieradmin (ec.in ());
+      ACE_ASSERT (!CORBA::is_nil (admin.in ()));
+
+      TAO_Notify_Tests_StructuredPushSupplier* supplier =
+        create_supplier (admin.in (), client.root_poa ());
+
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
+
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (client.options ().ior_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open output file %s for writing IOR\n"),
+                             client.options ().ior_file),
+                            1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
+
+      ACE_DEBUG ((LM_DEBUG, "Supplier ready...\n"));
+      sig_impl->wait_for_startup ();
+
+      ACE_DEBUG ((LM_DEBUG, "Supplier sending %d events...\n", event_count));
+      for (int i {}; i < event_count; ++i)
+        if (send_event (*supplier, i) != 0)
+        {
+          return 1;
+        }
+      ACE_DEBUG ((LM_DEBUG, "\nSupplier sent %d events.\n", event_count));
+
+      sig_impl->wait_for_completion ();
+      ACE_OS::unlink (client.options ().ior_file);
+      ec->destroy ();
+      return 0;
     }
 
     ACE_DEBUG((LM_DEBUG, "Supplier ready...\n"));

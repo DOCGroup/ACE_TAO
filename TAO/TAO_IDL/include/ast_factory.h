@@ -90,9 +90,10 @@ public:
   /// Return the count of arguments.
   virtual int argument_count ();
 
-  /// Check whether an argument has a native type, for which stub code
-  /// should not be generated.
   virtual bool has_native ();
+  // Any of the arguments or the return value is a <native> type.
+  // This is important because in that case no code should be
+  // generated for the stubs.
 
   void dump (ACE_OSTREAM_TYPE &o) override;
 
@@ -117,8 +118,8 @@ protected:
   /// Number of arguments.
   int argument_count_ {-1};
 
-  /// Whether any argument has a native type.
   bool has_native_ {};
+  // Is any argument of type native.
 
 private:
   // Operations.

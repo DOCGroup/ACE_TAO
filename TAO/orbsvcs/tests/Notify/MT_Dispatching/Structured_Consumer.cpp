@@ -77,7 +77,7 @@ static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for (unsigned int i = 0; i < consumer_count; i++)
+  for (unsigned int i = 0; i < options.consumer_count; ++i)
   {
     // startup the consumers
     char name[64] = "";
@@ -98,7 +98,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
 static void
 disconnect_consumers ()
 {
-  for (unsigned int i = 0; i < consumer_count; i++)
+  for (unsigned int i = 0; i < consumer_count; ++i)
   {
     consumers[i]->disconnect ();
   }
@@ -118,7 +118,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (status == 0)
     {
       CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 1);
+        client.create_event_channel ("MyEventChannel", true);
 
       CORBA::Object_var object =
         client.orb ()->string_to_object (ior);

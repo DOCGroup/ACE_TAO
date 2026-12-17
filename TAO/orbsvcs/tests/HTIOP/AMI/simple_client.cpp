@@ -188,7 +188,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Long l = 931247;
 
-      for (ssize_t ni = 0; ni < niterations; ni++)
+      for (ssize_t ni = 0; ni < niterations; ++ni)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sending asynch message: %d\n",
@@ -242,8 +242,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ami_test_var->shutdown ();
         }
 
-      poa_var->destroy (1,  // ethernalize objects
-                        0);  // wait for completion
+      poa_var->destroy (true,  // ethernalize objects
+                        false);  // wait for completion
 
       orb->destroy ();
     }

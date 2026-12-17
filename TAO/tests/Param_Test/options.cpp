@@ -17,8 +17,8 @@ Options::Options ()
     test_type_ (Options::NO_TEST),
     invoke_type_ (Options::SII),
     loop_count_ (1),
-    debug_ (0),
-    shutdown_ (0)
+    debug_ (false),
+    shutdown_ (false)
 {
 }
 
@@ -39,12 +39,12 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
-        this->debug_ = 1;
+        ++TAO_debug_level;
+        this->debug_ = true;
         break;
 
       case 'x':
-        this->shutdown_ = 1;
+        this->shutdown_ = true;
         break;
 
       case 'n':                 // loop count

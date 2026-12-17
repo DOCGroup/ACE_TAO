@@ -328,15 +328,16 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 int
 ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
-  ACE_SHLIB_HANDLE new_handle = adll.get_handle (0);
+  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (false);
 
-  for (size_t i = begin; i < end; i++)
+  for (size_t i = begin; i < end; ++i)
     {
       ACE_Service_Type *type =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
-      ACE_SHLIB_HANDLE old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
-                                                : type->dll ().get_handle (0);
+      ACE_SHLIB_HANDLE const old_handle =
+        (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
+                          : type->dll ().get_handle (false);
 
 #ifndef ACE_NLOGGING
       if (ACE::debug ())
@@ -597,9 +598,7 @@ ACE_Service_Repository_Iterator::ACE_Service_Repository_Iterator
     ignore_suspended_ (ignored_suspended)
 {
   while (!(done() || valid()))
-    {
-      this->next_++;
-    }
+    ++this->next_;
 }
 
 /// Obtains a pointer to the next valid service in the table.  If there
@@ -632,7 +631,7 @@ ACE_Service_Repository_Iterator::advance ()
       return 0;
     }
 
-  do this->next_++; while (!(done () || valid ()));
+  do ++this->next_; while (!(done () || valid ()));
 
   return !done();
 }

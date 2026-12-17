@@ -136,14 +136,14 @@ Receiver::Receiver ()
     nIOCount ( 0 )
 {
   ACE_GUARD (MyMutex, locker, m_Mtx);
-  nSessions ++ ;
+  ++nSessions;
   ACE_DEBUG ((LM_DEBUG, "Receiver Ctor nSessions=%d\n", nSessions ));
 }
 
 Receiver::~Receiver ()
 {
   ACE_GUARD (MyMutex, locker, m_Mtx);
-  nSessions -- ;
+  --nSessions;
   ACE_OS::closesocket (this->handle_);
   ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor nSessions=%d\n", nSessions ));
 }
@@ -219,7 +219,7 @@ int Receiver::initiate_read_stream ()
                         -1);
     }
 
-  nIOCount++ ;
+  ++nIOCount;
   return 0;
 }
 
@@ -235,7 +235,7 @@ int Receiver::initiate_write_stream (ACE_Message_Block & mb, int nBytes )
                        -1);
     }
 
-  nIOCount++ ;
+  ++nIOCount;
   return 0;
 }
 
@@ -478,7 +478,7 @@ int Sender::initiate_write_stream ()
                        -1);
     }
 
-  nIOCount++ ;
+  ++nIOCount;
   return 0;
 }
 
@@ -508,7 +508,7 @@ int Sender::initiate_read_stream ()
                         -1);
     }
 
-  nIOCount++ ;
+  ++nIOCount;
   return 0;
 }
 
@@ -660,7 +660,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_POSIX_SIG_Proactor *  pImpl = new ACE_POSIX_SIG_Proactor;
 #endif
 
-  ACE_Proactor Proactor ( pImpl ,1 );
+  ACE_Proactor Proactor ( pImpl, true );
 
   ACE_Proactor::instance( & Proactor );
 
@@ -679,7 +679,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if ( host == 0 ) // Acceptor
     {
       // Simplify , initial read with  zero size
-      Rc = acceptor.open (ACE_INET_Addr (port),0,1);
+      Rc = acceptor.open (ACE_INET_Addr (port),0,true);
     }
   else
     {
@@ -753,7 +753,7 @@ int PrintSigMask ()
                     "Error:(%P | %t):%p\n",
                     "ACE_OS::pthread_sigmask failed"));
       }
-    else  for (int i = 1 ; i < 1000; i++)
+    else  for (int i = 1 ; i < 1000; ++i)
       {
         member = ACE_OS::sigismember (&mask,i);
 

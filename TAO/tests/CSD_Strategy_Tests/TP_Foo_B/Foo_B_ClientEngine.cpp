@@ -22,7 +22,7 @@ Foo_B_ClientEngine::execute()
 {
   // Make sure the connection is established before making
   // remote invocations.
-  if (AppHelper::validate_connection (this->obj_.in ()) == false)
+  if (!AppHelper::validate_connection (this->obj_.in ()))
     {
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_A_ClientEngine::execute  " \
                           "client %d connect failed.\n", this->client_id_));
@@ -43,7 +43,7 @@ Foo_B_ClientEngine::execute()
       check_validity = false;
     }
 
-  for (CORBA::ULong j = 1; j <= 5; j++)
+  for (CORBA::ULong j = 1; j <= 5; ++j)
     {
       this->obj_->op4(495 + (this->client_id_ * 5) + j);
     }
@@ -102,7 +102,7 @@ Foo_B_ClientEngine::execute()
 
   Fixed_Array fixed_array;
 
-  for (CORBA::ULong m = 0 ; m < 20; m ++)
+  for (CORBA::ULong m = 0 ; m < 20; ++m)
   {
      fixed_array[m] = this->client_id_ + m;
   }
@@ -111,7 +111,7 @@ Foo_B_ClientEngine::execute()
 
   Var_Array var_array;
 
-  for (CORBA::ULong k = 0; k < 3; k++)
+  for (CORBA::ULong k = 0; k < 3; ++k)
     {
       ACE_OS::sprintf (buffer, "%d %s %d",
                        this->client_id_, ONEWAY_ARG_TEST_STR, k);
@@ -134,7 +134,7 @@ Foo_B_ClientEngine::execute()
 
   this->obj_->test_fixed_size_arg (t);
 
-  this->obj_->test_special_basic_arg (this->client_id_ % 2,
+  this->obj_->test_special_basic_arg (this->client_id_ % 2 != 0,
                                       this->client_id_);
 
   this->obj_->test_objref_arg (this->callback_.in ());

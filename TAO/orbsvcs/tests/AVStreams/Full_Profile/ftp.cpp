@@ -43,14 +43,13 @@ FTP_Client_Callback::handle_timeout (void *)
           if (feof (CLIENT::instance ()->file ()))
             {
               // wait for sometime for the data to be flushed to the other side.
-              this->count_++;
+              ++this->count_;
               if (this->count_ == 2)
                 {
                   ACE_DEBUG ((LM_DEBUG,"handle_timeout:End of file\n"));
                   AVStreams::flowSpec stop_spec (1);
                   CLIENT::instance ()->streamctrl ()->stop (stop_spec);
-                  //CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
-                  TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+                  TAO_AV_CORE::instance ()->orb ()->shutdown (false);
                   return 0;
                 }
               else

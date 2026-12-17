@@ -108,10 +108,8 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
-    {
-      ACE_OS::sigaddset (&signal_set, i);
-    }
+  for (int i = sigmin; i <= sigmax; ++i)
+    ACE_OS::sigaddset (&signal_set, i);
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -511,7 +509,7 @@ Receiver::handle_input (ACE_HANDLE handle)
       if (this->thr_count () == 0 &&
           this->nested_upcalls_)
         {
-          this->nested_upcalls_level_++;
+          ++this->nested_upcalls_level_;
 
           if (debug)
             {
@@ -526,7 +524,7 @@ Receiver::handle_input (ACE_HANDLE handle)
               global_event_loop_thread_variable->svc ();
             }
 
-          this->nested_upcalls_level_--;
+          --this->nested_upcalls_level_;
           return 0;
         }
       else
@@ -1327,7 +1325,7 @@ test<REACTOR_IMPL>::test (int ignore_nested_upcalls,
 {
   for (int i = 0;
        i < (int) (sizeof test_configs / (sizeof (int) * number_of_options));
-       i++)
+       ++i)
     {
       if ((make_invocations == -1 ||
            make_invocations == test_configs[i][0]) &&

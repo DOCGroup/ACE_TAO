@@ -39,7 +39,7 @@ Airplane_Server_i::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
@@ -207,7 +207,7 @@ Airplane_Server_i::run ()
 
       ACE_Time_Value tvEnd = ACE_OS::gettimeofday();
 
-      this->root_poa_->destroy(1, 1);
+      this->root_poa_->destroy (true, true);
       this->orb_->destroy ();
 
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))

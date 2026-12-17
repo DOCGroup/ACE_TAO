@@ -57,14 +57,14 @@ Notify_Structured_Push_Consumer::push_structured_event (
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
 
-  this->count_++;
-  if (this->count_ > max_events_per_consumer_ + 1)
-  {
-    this->client_.consumer_done (this);
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
-      ACE_TEXT ("many events received (%d).\n"), this->count_));
-  }
+  ++this->count_;
+  if (this->count_ > this->max_events_per_consumer_ + 1)
+    {
+      this->client_.consumer_done (this);
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
+                  ACE_TEXT ("many events received (%d).\n"), this->count_));
+    }
 
   ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;

@@ -249,17 +249,15 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
-TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_IIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_IIOP_Endpoint const *endp =
     dynamic_cast<TAO_IIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    {
-      return 0;
-    }
+    return false;
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
@@ -270,13 +268,11 @@ TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       // https://github.com/DOCGroup/bugzilla/issues/1220
       //
       if (endp->port() == this->addrs_[i].get_port_number()
-          && std::strcmp(endp->host(), this->hosts_[i]) == 0)
-      {
-        return 1;
-      }
+          && ACE_OS::strcmp(endp->host(), this->hosts_[i]) == 0)
+        return true;
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -1246,9 +1242,7 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
 
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
-      {
-        argc++;
-      }
+      ++argc;
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.

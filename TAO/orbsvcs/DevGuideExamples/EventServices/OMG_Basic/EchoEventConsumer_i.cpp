@@ -18,17 +18,18 @@ EchoEventConsumer_i::EchoEventConsumer_i (
 void
 EchoEventConsumer_i::push (CORBA::Any const & data)
 {
-  // Extract event data from the any.
-  char const * eventData;
-  if (data >>= eventData)
-  {
-    std::cout << "EchoEventConsumer_i::push(): Received event: "
-         << eventData << std::endl;
-  }
-  if (--event_limit_ <= 0) {
-    supplier_->disconnect_push_supplier();
-    orb_->shutdown(0);
-  }
+  char const *event_data {};
+  if (data >>= event_data)
+    {
+      std::cout << "EchoEventConsumer_i::push(): Received event: "
+                << event_data << std::endl;
+    }
+
+  if (--this->event_limit_ <= 0)
+    {
+      this->supplier_->disconnect_push_supplier ();
+      this->orb_->shutdown (false);
+    }
 }
 
 // Override the disconnect_push_consumer() operation.

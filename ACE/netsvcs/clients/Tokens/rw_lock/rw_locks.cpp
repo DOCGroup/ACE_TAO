@@ -88,7 +88,7 @@ run_thread (void *)
 
       READ_DEADLOCK:
 
-      for (; y > 0; y--)
+      for (; y > 0; ++y)
         {
           ACE_TOKEN_INVARIANTS::instance ()->releasing (global_rlock);
           if (global_rlock->release () == 0)

@@ -225,10 +225,10 @@ TAO_Property_Evaluator::~TAO_Property_Evaluator ()
   delete [] this->dp_cache_;
 }
 
-int
+bool
 TAO_Property_Evaluator::is_dynamic_property (int index)
 {
-  int return_value = 0;
+  bool return_value {};
   int num_properties = this->props_.length();
 
   // Ensure index is in bounds.
@@ -242,9 +242,7 @@ TAO_Property_Evaluator::is_dynamic_property (int index)
       CORBA::Boolean equal = type->equal (CosTradingDynamic::_tc_DynamicProp);
 
       if (equal)
-      {
-        return_value = 1;
-      }
+        return_value = true;
     }
 
   return return_value;
@@ -375,11 +373,11 @@ TAO_Property_Evaluator_By_Name(CosTrading::Offer& offer,
     }
 }
 
-int
+bool
 TAO_Property_Evaluator_By_Name::
 is_dynamic_property(char const *property_name)
 {
-  int predicate = 0;
+  bool predicate {};
   int index {};
   CORBA::String_var prop_name (property_name);
 
@@ -971,7 +969,7 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
   policy_seq.replace (REQUEST_ID + 1,
                       counter,
                       policy_buffer,
-                      1);
+                      true);
 }
 
 void
@@ -1019,7 +1017,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
                   CosTrading::TraderName new_name (length - 1,
                                                    length - 1,
                                                    buf,
-                                                   1);
+                                                   true);
 
                   new_policy.value <<= new_name;
                   counter++;
@@ -1037,7 +1035,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
   // Create the new sequence
   policy_seq.replace (REQUEST_ID + 1,
                       counter,
-                      policy_buffer, 1);
+                      policy_buffer, true);
 }
 
 TAO_Offer_Modifier::
@@ -1443,7 +1441,7 @@ TAO_Offer_Filter::limits_applied ()
       temp[i++] = CORBA::string_dup (policy_name_ptr->in ());
     }
 
-  return new CosTrading::PolicyNameSeq (size, size, temp, 1);
+  return new CosTrading::PolicyNameSeq (size, size, temp, true);
 }
 
 TAO_Property_Filter::

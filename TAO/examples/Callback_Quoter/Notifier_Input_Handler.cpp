@@ -83,7 +83,7 @@ Notifier_Input_Handler::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;  ///*****
+        ++TAO_debug_level;  ///*****
         break;
 
       case 'f':  // output the IOR toi a file.
@@ -125,7 +125,11 @@ Notifier_Input_Handler::init (int argc,
   // Call the init of <TAO_ORB_Manager> to initialize the ORB and
   // create the child poa under the root POA.
   this->argc_ = argc;
-  this->argv_ = argv;
+  ACE_TCHAR **argv_copy {};
+  ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+  this->argv_.reset (argv_copy);
+  for (int i = 0; i < argc; ++i)
+    this->argv_[i] = argv[i];
 
   if (this->orb_manager_.init_child_poa (this->argc_,
                                          this->argv_,

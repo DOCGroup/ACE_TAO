@@ -235,9 +235,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif /* ACE_WIN32 */
     {
       for (size_t i = 0;
-           i < Options::instance ()->spawn_count ();
-           i++)
-      {
+           i < options->spawn_count ();
+           ++i)
         spawn ();
       }
 

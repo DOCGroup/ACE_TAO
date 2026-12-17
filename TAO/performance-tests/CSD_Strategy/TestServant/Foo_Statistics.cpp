@@ -39,7 +39,7 @@ Foo_Statistics::actual (unsigned op_num, unsigned count)
 bool
 Foo_Statistics::actual_vs_expected()
 {
-  for (unsigned i = 0; i < 5; i++)
+  for (unsigned i = 0; i < this->expected_.size (); ++i)
     {
       if (this->expected_[i] != this->actual_[i])
         {
@@ -59,7 +59,7 @@ Foo_Statistics::total () const
 {
   unsigned t = 0;
 
-  for (unsigned i = 0 ; i < 5; i++)
+  for (unsigned i = 0; i < this->expected_.size (); ++i)
     {
       t += this->expected_[i];
     }

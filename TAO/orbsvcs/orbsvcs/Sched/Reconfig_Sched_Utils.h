@@ -178,27 +178,27 @@ public:
 
   /// Accessor for flag indicating whether node is a thread
   /// delineator.
-  int is_thread_delineator () const;
+  bool is_thread_delineator () const;
 
   /// Mutator for flag indicating whether node is a thread
   /// delineator.
-  void is_thread_delineator (int i);
+  void is_thread_delineator (bool value);
 
   /// Accessor for flag indicating whether node has unresolved remote
   /// dependencies.
-  int has_unresolved_remote_dependencies () const;
+  bool has_unresolved_remote_dependencies () const;
 
   /// Mutator for flag indicating whether node has unresolved remote
   /// dependencies.
-  void has_unresolved_remote_dependencies (int i);
+  void has_unresolved_remote_dependencies (bool value);
 
   /// Accessor for flag indicating whether node has unresolved local
   /// dependencies.
-  int has_unresolved_local_dependencies () const;
+  bool has_unresolved_local_dependencies () const;
 
   /// Mutator for flag indicating whether node has unresolved local
   /// dependencies.
-  void has_unresolved_local_dependencies (int i);
+  void has_unresolved_local_dependencies (bool value);
 
   /**
    * Accessor for effective execution time of the corresponding
@@ -324,15 +324,15 @@ private:
   long rev_finished_;
 
   /// Flag identifying threads in the call graph.
-  int is_thread_delineator_;
+  bool is_thread_delineator_ {};
 
   /// Flag indicating whether or not there are unresolved remote
   /// dependencies in the entry's dependency call chain.
-  int has_unresolved_remote_dependencies_;
+  bool has_unresolved_remote_dependencies_ {};
 
   /// Flag indicating whether or not there are unresolved local
   /// dependencies in the entry's dependency call chain.
-  int has_unresolved_local_dependencies_;
+  bool has_unresolved_local_dependencies_ {};
 
   /// Effective execution time for corresponding RT_Info and its
   /// disjunctively executed dependants.
@@ -455,12 +455,12 @@ public:
   static int comp_entry_finish_times (void const *first, void const *second);
 
   /// Determines whether or not an entry is critical, based on
-  /// operation characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_Reconfig_Scheduler_Entry &rse);
+  /// operation characteristics.
+  static bool is_critical (TAO_Reconfig_Scheduler_Entry &rse);
 
   /// Determines whether or not a tuple is critical, based on operation
-  /// characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_RT_Info_Tuple &t);
+  /// characteristics.
+  static bool is_critical (TAO_RT_Info_Tuple &t);
 
   /// Compares two entries by subpriority alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.

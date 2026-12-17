@@ -116,8 +116,7 @@ disable_signal (int sigmin, int sigmax)
                 ACE_TEXT ("sigemptyset failed")));
   }
 
-  for (int i = sigmin; i <= sigmax; i++)
-  {
+  for (int i = sigmin; i <= sigmax; ++i)
     ACE_OS::sigaddset (&signal_set, i);
   }
 
@@ -254,7 +253,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
 
   // Always delete the implementation, even when it is nullptr.
   ACE_NEW_RETURN (this->proactor_,
-                  ACE_Proactor (proactor_impl, 1 ),
+                  ACE_Proactor (proactor_impl, true),
                   -1);
   // Set new singleton and delete it in close_singleton()
   ACE_Proactor::instance (this->proactor_, true);
@@ -299,7 +298,7 @@ MyTask::start (int num_threads,
                       -1);
   }
 
-  for (; num_threads > 0; num_threads--)
+  for (; num_threads > 0; --num_threads)
     {
       sem_.acquire ();
     }
@@ -1114,8 +1113,8 @@ Server::initiate_read ()
                         -1);
     }
 
-  this->io_count_++;
-  this->total_r_++;
+  ++this->io_count_;
+  ++this->total_r_;
   return 0;
 }
 
@@ -1147,8 +1146,8 @@ Server::initiate_write (ACE_Message_Block *mb, size_t nbytes)
                        -1);
     }
 
-  this->io_count_++;
-  this->total_w_++;
+  ++this->io_count_;
+  ++this->total_w_;
   return 0;
 }
 
@@ -1418,7 +1417,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
 
   int rc = 0;
 
-  for (; rc < num;  rc++)
+  for (; rc < num;  ++rc)
     {
       ACE_SOCK_CODgram sock;
       if (sock.open (addr) == -1)
@@ -1648,8 +1647,8 @@ Client::initiate_write ()
                             -1);
         }
 
-      this->io_count_++;
-      this->total_w_++;
+      ++this->io_count_;
+      ++this->total_w_;
       return 0;
     }
 
@@ -1718,8 +1717,8 @@ Client::initiate_write ()
     }
 #endif /* ACE_WIN32 */
 
-  this->io_count_++;
-  this->total_w_++;
+  ++this->io_count_;
+  ++this->total_w_;
   return 0;
 }
 
@@ -1810,8 +1809,8 @@ Client::initiate_read ()
     }
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
-  this->io_count_++;
-  this->total_r_++;
+  ++this->io_count_;
+  ++this->total_r_;
   return 0;
 }
 

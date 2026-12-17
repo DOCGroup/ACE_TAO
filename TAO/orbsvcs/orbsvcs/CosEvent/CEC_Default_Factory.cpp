@@ -518,7 +518,7 @@ TAO_CEC_Default_Factory::create_pulling_strategy (TAO_CEC_EventChannel *ec)
   if (this->pulling_strategy_ == 0)
     {
       int argc {};
-      ACE_TCHAR **argv {};
+      ACE_TCHAR **argv = nullptr;
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
 
@@ -1515,12 +1515,8 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 {
   if (this->consumer_control_ == 0)
     {
-      return new TAO_CEC_ConsumerControl ();
-    }
-  else if (this->consumer_control_ == 1)
-    {
       int argc {};
-      ACE_TCHAR **argv {};
+      ACE_TCHAR **argv = nullptr;
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
 
@@ -1542,7 +1538,7 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_TypedEventChannel* ec)
   else if (this->consumer_control_ == 1)
     {
       int argc {};
-      ACE_TCHAR **argv {};
+      ACE_TCHAR **argv = nullptr;
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
 
@@ -1567,12 +1563,8 @@ TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 {
   if (this->supplier_control_ == 0)
     {
-      return new TAO_CEC_SupplierControl ();
-    }
-  else if (this->supplier_control_ == 1)
-    {
       int argc {};
-      ACE_TCHAR **argv {};
+      ACE_TCHAR **argv = nullptr;
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
 
@@ -1591,12 +1583,8 @@ TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
 {
   if (this->supplier_control_ == 0)
     {
-      return new TAO_CEC_SupplierControl ();
-    }
-  else if (this->supplier_control_ == 1)
-    {
       int argc {};
-      ACE_TCHAR **argv {};
+      ACE_TCHAR **argv = nullptr;
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_);
 
@@ -1621,7 +1609,7 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
 {
   //get the existing orb
   int fake_argc {};
-  ACE_TCHAR **fake_argv {};
+  ACE_TCHAR **fake_argv = nullptr;
   CORBA::ORB_var orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_);
 
   CORBA::Any value;

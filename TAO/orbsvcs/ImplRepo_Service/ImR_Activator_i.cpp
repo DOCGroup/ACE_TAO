@@ -306,7 +306,7 @@ ImR_Activator_i::fini ()
 
       this->process_mgr_.close ();
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       if (! CORBA::is_nil (this->locator_.in ()) && this->registration_token_ != 0)
         {
@@ -423,7 +423,7 @@ ImR_Activator_i::kill_server (char const* name, CORBA::Long lastpid, CORBA::Shor
   bool found = false;
   int result = -1;
   for (ProcessMap::iterator iter = process_map_.begin();
-       !found && iter != process_map_.end (); iter++)
+       !found && iter != process_map_.end (); ++iter)
     {
       if (iter->item () == name)
         {
@@ -495,7 +495,7 @@ ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
       pid = ACE_INVALID_PID;
       for (ProcessMap::ITERATOR iter = this->process_map_.begin ();
            iter != process_map_.end ();
-           iter++)
+           ++iter)
         {
           if (std::strcmp (name, iter->item ().c_str()) == 0)
             {
@@ -559,7 +559,7 @@ ImR_Activator_i::start_server(char const* name,
     }
 
   ACE_Process_Options proc_opts (
-                                 1,
+                                 true,
                                  cmdline_buf_len + 1,
                                  this->env_buf_len_, this->max_env_vars_);
   proc_opts.command_line (ACE_TEXT("%") ACE_TEXT_PRIs, ACE_TEXT_CHAR_TO_TCHAR(cmdline));

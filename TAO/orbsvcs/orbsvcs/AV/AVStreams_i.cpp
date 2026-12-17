@@ -207,7 +207,7 @@ CORBA::Boolean
 TAO_Basic_StreamCtrl::modify_QoS (AVStreams::streamQoS & /*new_qos*/,
                                   AVStreams::flowSpec const &/*flowspec*/)
 {
-  return 1;
+  return true;
 }
 
 // Used by StreamEndPoint and VDev to inform StreamCtrl of events.
@@ -287,7 +287,7 @@ TAO_Negotiator::negotiate (AVStreams::Negotiator_ptr /* remote_negotiator */,
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "TAO_Negotiator::negotiate\n"));
-  return 0;
+  return false;
 }
 
 // MMDevice_Map_Hash_Key
@@ -318,7 +318,7 @@ MMDevice_Map_Hash_Key::~MMDevice_Map_Hash_Key ()
 bool
 MMDevice_Map_Hash_Key::operator == (MMDevice_Map_Hash_Key const &hash_key) const
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result = false;
   try
     {
       result =
@@ -572,7 +572,7 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
                     ORBSVCS_DEBUG ((LM_DEBUG, "mmdevice a_party is already bound\n"));
                   }
                 }
-              return 1;
+              return true;
             }
           else
             {
@@ -639,7 +639,7 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, "mmdevice b_party is already bound\n"));
               }
-              return 1;
+              return true;
             }
           else
             {
@@ -888,9 +888,9 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_StreamCtrl::bind_devs");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 // Used to establish a connection between two endpoints
@@ -945,7 +945,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
       ACE_NEW_RETURN (b_fep_map,
                       FlowEndPoint_Map,
                       0);
-      for (i=0;i<a_flows.length ();i++)
+      for (i=0;i<a_flows.length ();++i)
         {
           char const *flowname = a_flows[i];
           // get the flowendpoint references.
@@ -959,7 +959,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
             if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamCtrl::bind failed for %s\n", flowname));
         }
       // get the flowendpoints for streamendpoint_b
-      for (i=0;i<b_flows.length ();i++)
+      for (i=0;i<b_flows.length ();++i)
         {
           char const *flowname = b_flows[i];
           // get the flowendpoint references.
@@ -987,7 +987,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
           ACE_NEW_RETURN (spec_fep_map_b,
                           FlowEndPoint_Map,
                           0);
-          for (i=0; i< flow_spec.length ();i++)
+          for (i=0; i< flow_spec.length ();++i)
             {
               TAO_Forward_FlowSpec_Entry *entry = nullptr;
               ACE_NEW_RETURN (entry,
@@ -1153,7 +1153,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
       catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("TAO_StreamCtrl::bind:flow_connect block");
-          return 0;
+          return false;
         }
     }
   catch (CORBA::Exception const&)
@@ -1164,7 +1164,7 @@ TAO_StreamCtrl::bind (AVStreams::StreamEndPoint_A_ptr sep_a,
                              stream_qos,
                              flow_spec);
     }
-  return 1;
+  return true;
 }
 
 void
@@ -1316,11 +1316,11 @@ TAO_StreamCtrl::modify_QoS (AVStreams::streamQoS &new_qos,
       catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("TAO_StreamCtrl::modify_QoS");
-          return 0;
+          return false;
         }
 
     }
-  return 1;
+  return true;
 }
 
 // TAO_MCastConfigIf
@@ -1355,9 +1355,9 @@ TAO_MCastConfigIf::set_peer (CORBA::Object_ptr peer,
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_MCastConfigIf::set_peer");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 // In future this should be a multicast message instead of point-to-point unicasts.
@@ -1453,10 +1453,7 @@ TAO_MCastConfigIf::in_flowSpec (AVStreams::flowSpec const& flow_spec, char const
 
 // TAO_Base_StreamEndPoint
 
-TAO_Base_StreamEndPoint::TAO_Base_StreamEndPoint ()
-  : protocol_object_set_ (0)
-{
-}
+TAO_Base_StreamEndPoint::TAO_Base_StreamEndPoint () = default;
 
 TAO_Base_StreamEndPoint::~TAO_Base_StreamEndPoint () = default;
 
@@ -1496,7 +1493,7 @@ TAO_Base_StreamEndPoint::handle_destroy (AVStreams::flowSpec const &)
 CORBA::Boolean
 TAO_Base_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &)
 {
-  return 1;
+  return true;
 }
 
 // The following function is for backward compatibility.
@@ -1507,14 +1504,14 @@ TAO_Base_StreamEndPoint::handle_postconnect (AVStreams::flowSpec &)
     {
       TAO_AV_CORE::instance ()->orb ()->perform_work ();
     }
-  return 1;
+  return true;
 }
 
 // The following function is for backward compatibility.
 CORBA::Boolean
 TAO_Base_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &)
 {
-  return 1;
+  return true;
 }
 
 int
@@ -1527,12 +1524,12 @@ TAO_Base_StreamEndPoint::set_protocol_object (char const * /*flowname*/,
 void
 TAO_Base_StreamEndPoint::protocol_object_set ()
 {
-  this->protocol_object_set_ = 1;
+  this->protocol_object_set_ = true;
 }
 
 
-int
-TAO_Base_StreamEndPoint::is_protocol_object_set ()
+bool
+TAO_Base_StreamEndPoint::is_protocol_object_set () const
 {
   return this->protocol_object_set_;
 }
@@ -1601,8 +1598,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
   if (TAO_debug_level > 0)
   {
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::Connect ()\n"));
-  }
-  CORBA::Boolean retv = 0;
+  CORBA::Boolean retv = false;
   this->peer_sep_ = AVStreams::StreamEndPoint::_duplicate (responder);
   try
     {
@@ -1696,7 +1692,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
                       flow_spec.length ()));
         }
       u_int i;
-      for (i=0;i<flow_spec.length ();i++)
+      for (i=0;i<flow_spec.length ();++i)
         {
           TAO_Forward_FlowSpec_Entry *entry = nullptr;
           ACE_NEW_RETURN (entry,
@@ -1705,7 +1701,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
 
           if (entry->parse (flow_spec[i]) == -1)
           {
-            return 0;
+            return false;
           }
 
           if (TAO_debug_level > 0)
@@ -1713,7 +1709,15 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
             ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::Connect: %s\n",  entry->entry_to_string ()));
           }
 
-          this->forward_flow_spec_set.insert (entry);
+          int const insert_result = this->forward_flow_spec_set.insert (entry.get ());
+          if (insert_result < 0)
+          {
+            return false;
+          }
+          if (insert_result == 0)
+          {
+            entry.release ();
+          }
         }
 
       int result =TAO_AV_CORE::instance ()->init_forward_flows (this,
@@ -1730,7 +1734,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
       AVStreams::StreamEndPoint_var streamendpoint = this->_this ();
 
       retv = responder->request_connection (streamendpoint.in (),
-                                            0,
+                                            false,
                                             network_qos,
                                             flow_spec);
 
@@ -1742,8 +1746,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
       if (retv == 0)
       {
         return retv;
-      }
-      for (i=0;i<flow_spec.length ();i++)
+      for (i=0;i<flow_spec.length ();++i)
         {
           TAO_Reverse_FlowSpec_Entry *entry = nullptr;
           ACE_NEW_RETURN (entry,
@@ -1763,7 +1766,15 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
                         entry->entry_to_string ()));
           }
 
-          this->reverse_flow_spec_set.insert (entry);
+          int const insert_result = this->reverse_flow_spec_set.insert (entry.get ());
+          if (insert_result < 0)
+          {
+            return false;
+          }
+          if (insert_result == 0)
+          {
+            entry.release ();
+          }
         }
 
       result = TAO_AV_CORE::instance ()->init_reverse_flows (this,
@@ -1783,7 +1794,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_StreamEndPoint::connect");
-      return 0;
+      return false;
     }
   return retv;
 }
@@ -2143,7 +2154,7 @@ TAO_StreamEndPoint::request_connection (AVStreams::StreamEndPoint_ptr /*initiato
                                   "%N:%l Error parsing flow_spec: [%C]\n",
                                   string_entry.in ()));
                 }
-              return 0;
+              return false;
             }
           if (TAO_debug_level > 0)
             {
@@ -2152,7 +2163,15 @@ TAO_StreamEndPoint::request_connection (AVStreams::StreamEndPoint_ptr /*initiato
                               entry->entry_to_string ()));
             }
 
-          this->forward_flow_spec_set.insert (entry);
+          int const insert_result = this->forward_flow_spec_set.insert (entry.get ());
+          if (insert_result < 0)
+          {
+            return false;
+          }
+          if (insert_result == 0)
+          {
+            entry.release ();
+          }
         }
 
       result = TAO_AV_CORE::instance ()->init_forward_flows (this,
@@ -2162,7 +2181,7 @@ TAO_StreamEndPoint::request_connection (AVStreams::StreamEndPoint_ptr /*initiato
 
       if (result < 0)
         {
-          return 0;
+          return false;
         }
 
       // Make the upcall to the app
@@ -2171,7 +2190,7 @@ TAO_StreamEndPoint::request_connection (AVStreams::StreamEndPoint_ptr /*initiato
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("TAO_StreamEndpoint::request_connection");
-      return 0;
+      return false;
     }
   return result;
 }
@@ -2229,10 +2248,10 @@ TAO_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
 
   if (result != 0)
   {
-    return 0;
+    return false;
   }
 
-  return 1;
+  return true;
 }
 
 // Sets the list of protocols this streamendpoint can understand.
@@ -2253,9 +2272,9 @@ TAO_StreamEndPoint::set_protocol_restriction (AVStreams::protocolSpec const &pro
     {
       ex._tao_print_exception (
         "TAO_StreamEndPoint::set_protocol_restriction");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 void
@@ -2359,7 +2378,7 @@ TAO_StreamEndPoint::add_fep (CORBA::Object_ptr fep_obj)
           throw AVStreams::streamOpFailed ();
         }
       // increment the flow count.
-      this->flow_count_++;
+      ++this->flow_count_;
       this->flows_.length (this->flow_count_);
       this->flows_[this->flow_count_-1] = flow_name;
       // define/modify the "Flows" property.
@@ -2391,7 +2410,7 @@ TAO_StreamEndPoint::remove_fep (char const *flow_name)
       // redefine the "Flows" property
       AVStreams::flowSpec new_flows (this->flows_.length ());
       new_flows.length(this->flows_.length ());
-      for (u_int i=0, j=0 ; i <this->flows_.length (); i++)
+      for (u_int i=0, j=0 ; i <this->flows_.length (); ++i)
         if (std::strcmp (flow_name, this->flows_[i]) != 0)
         {
           new_flows[j++] = this->flows_[i];
@@ -2464,7 +2483,7 @@ TAO_StreamEndPoint::multiconnect (AVStreams::streamQoS &/*the_qos*/,
   {
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::multiconnect\n"));
   }
-  return 0;
+  return false;
 }
 
 TAO_StreamEndPoint::~TAO_StreamEndPoint ()
@@ -2577,7 +2596,7 @@ TAO_StreamEndPoint_A::multiconnect (AVStreams::streamQoS &stream_qos,
                                           0);
                           //@@ Strategize the multicast address allocation.
                           flowConnection->set_mcast_addr (this->mcast_addr_, this->mcast_port_);
-                          this->mcast_port_++;
+                          ++this->mcast_port_;
                           flowConnection->set_protocol (forward_entry->carrier_protocol_str ());
                           flow_connection = flowConnection->_this ();
                           this->streamctrl_->set_flow_connection (forward_entry->flowname (),
@@ -2641,7 +2660,7 @@ TAO_StreamEndPoint_A::multiconnect (AVStreams::streamQoS &stream_qos,
                                         ACE_INET_Addr,
                                         0);
                         mcast_addr->set (this->mcast_port_, this->mcast_addr_.c_str ());
-                        this->mcast_port_++;
+                        ++this->mcast_port_;
                         ACE_TCHAR buf[BUFSIZ];
                         mcast_addr->addr_to_string (buf, BUFSIZ);
                         if (TAO_debug_level > 0)
@@ -2690,9 +2709,9 @@ TAO_StreamEndPoint_A::multiconnect (AVStreams::streamQoS &stream_qos,
     {
       ex._tao_print_exception (
         "TAO_StreamEndPoint_A::multiconnect");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 // ATM style Multicast is not supported yet.
@@ -2780,7 +2799,7 @@ TAO_StreamEndPoint_B::multiconnect (AVStreams::streamQoS &stream_qos,
                 {
                   ex._tao_print_exception (
                     "TAO_StreamEndPoint_B::multiconnect::get_flow_connection");
-                  return 0;
+                  return false;
                 }
               result = flow_connection->add_consumer (consumer.in (),
                                                       flow_qos);
@@ -2845,9 +2864,9 @@ TAO_StreamEndPoint_B::multiconnect (AVStreams::streamQoS &stream_qos,
     {
       ex._tao_print_exception (
         "TAO_StreamEndPoint_B::multiconnect");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 TAO_StreamEndPoint_B::~TAO_StreamEndPoint_B () = default;
@@ -2871,7 +2890,7 @@ TAO_VDev::set_peer (AVStreams::StreamCtrl_ptr the_ctrl,
   ACE_UNUSED_ARG (the_qos);
   ACE_UNUSED_ARG (the_spec);
 
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result = false;
   try
     {
       if (TAO_debug_level > 0)
@@ -2900,7 +2919,7 @@ TAO_VDev::set_peer (AVStreams::StreamCtrl_ptr the_ctrl,
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_VDev::set_peer");
-      return 0;
+      return false;
     }
   return result;
 }
@@ -2913,7 +2932,7 @@ TAO_VDev::set_media_ctrl (CORBA::Object_ptr media_ctrl)
 
   CORBA::release( media_ctrl);
 
-  return 1;
+  return true;
 }
 
 // Sets the multicast VDev peer.
@@ -2924,7 +2943,7 @@ TAO_VDev::set_Mcast_peer (AVStreams::StreamCtrl_ptr /* the_ctrl */,
                           AVStreams::flowSpec const &/* the_spec */)
 {
   this->mcast_peer_ = AVStreams::MCastConfigIf::_duplicate (mcast_peer);
-  return 1;
+  return true;
 }
 
 // applications should override this to handle configuration changes.
@@ -3020,7 +3039,7 @@ TAO_VDev::modify_QoS (AVStreams::streamQoS &the_qos,
           sep_b->modify_QoS (the_qos, flowspec);
         }
   }
-  return 1;
+  return true;
 }
 
 TAO_VDev::~TAO_VDev () = default;
@@ -3388,7 +3407,7 @@ TAO_MMDevice::add_fdev (CORBA::Object_ptr fdev_obj)
     throw AVStreams::streamOpFailed ();
   }
   // increment the flow count.
-  this->flow_count_++;
+  ++this->flow_count_;
   this->flows_.length (this->flow_count_);
   this->flows_ [this->flow_count_-1] = flow_name;
   // define/modify the "Flows" property.
@@ -3435,7 +3454,7 @@ TAO_MMDevice::remove_fdev (char const *flow_name)
       }
 
       AVStreams::flowSpec new_flows (this->flows_.length ());
-      for (u_int i=0, j=0 ; i <this->flows_.length (); i++)
+      for (u_int i=0, j=0 ; i <this->flows_.length (); ++i)
         if (std::strcmp (flow_name, this->flows_[i]) != 0)
         {
           new_flows[j++] = this->flows_[i];
@@ -3463,7 +3482,6 @@ TAO_MMDevice::~TAO_MMDevice ()
 
 TAO_FlowConnection::TAO_FlowConnection ()
   :fp_name_ (CORBA::string_dup ("")),
-   ip_multicast_ (0),
    mcastconfigif_i_ (nullptr)
 {
 }
@@ -3607,7 +3625,7 @@ CORBA::Boolean
 TAO_FlowConnection::modify_QoS (AVStreams::QoS & new_qos)
 {
   ACE_UNUSED_ARG (new_qos);
-  return 0;
+  return false;
 }
 
 // use the specified flow protocol for this flow.
@@ -3635,7 +3653,7 @@ TAO_FlowConnection::use_flow_protocol (char const * fp_name,
       (*consumer_begin)->use_flow_protocol
         (fp_name, fp_settings);
     }
-  return 1;
+  return true;
 }
 
 void
@@ -3649,7 +3667,7 @@ TAO_FlowConnection::connect_devs (AVStreams::FDev_ptr a_party,
                                   AVStreams::FDev_ptr b_party,
                                   AVStreams::QoS & flow_qos)
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result = false;
   try
     {
       AVStreams::FlowConnection_var flowconnection = this->_this ();
@@ -3673,7 +3691,7 @@ TAO_FlowConnection::connect_devs (AVStreams::FDev_ptr a_party,
     {
       ex._tao_print_exception (
         "TAO_FlowConnection::connect_devs");
-      return 0;
+      return false;
     }
   return result;
 }
@@ -3735,13 +3753,13 @@ TAO_FlowConnection::connect (AVStreams::FlowProducer_ptr producer,
     {
       ex._tao_print_exception ("TAO_FlowConnection::connect");
     }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 TAO_FlowConnection::disconnect ()
 {
-  return  0;
+  return false;
 }
 
 CORBA::Boolean
@@ -3808,7 +3826,7 @@ TAO_FlowConnection::add_producer (AVStreams::FlowProducer_ptr producer,
               else
                 {
                   // ATM Multicasting is in use.
-                  this->ip_multicast_ = 0;
+                  this->ip_multicast_ = false;
                 }
             }
           // set the multicast peer.
@@ -3828,9 +3846,9 @@ TAO_FlowConnection::add_producer (AVStreams::FlowProducer_ptr producer,
     {
       ex._tao_print_exception (
         "TAO_FlowConnection::add_producer");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -3872,7 +3890,7 @@ TAO_FlowConnection::add_consumer (AVStreams::FlowConsumer_ptr consumer,
           flow_consumer->set_protocol_restriction (protocols);
           char * address =
             flow_consumer->go_to_listen (the_qos,
-                                         1,
+                                         true,
                                          flow_producer,
                                          this->fp_name_.inout ());
           CORBA::Boolean is_met;
@@ -3916,25 +3934,22 @@ TAO_FlowConnection::add_consumer (AVStreams::FlowConsumer_ptr consumer,
     {
       ex._tao_print_exception (
         "TAO_FlowConnection::add_consumer");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
 TAO_FlowConnection::drop (AVStreams::FlowEndPoint_ptr target)
 {
   ACE_UNUSED_ARG (target);
-  return 0;
+  return false;
 }
 
 // TAO_FlowEndPoint
 
 //default constructor.
-TAO_FlowEndPoint::TAO_FlowEndPoint ()
-  :lock_ (0)
-{
-}
+TAO_FlowEndPoint::TAO_FlowEndPoint () = default;
 
 TAO_FlowEndPoint::TAO_FlowEndPoint (char const *flowname,
                                     AVStreams::protocolSpec &protocols,
@@ -4010,17 +4025,17 @@ TAO_FlowEndPoint::lock ()
 
   if (this->lock_)
   {
-    return 0;
+    return false;
   }
-  this->lock_ = 1;
-  return 1;
+  this->lock_ = true;
+  return true;
 }
 
 // unlocks the flowendpoint , becomes free to be used in another flow.
 void
 TAO_FlowEndPoint::unlock ()
 {
-  this->lock_ = 0;
+  this->lock_ = false;
 }
 
 void
@@ -4084,9 +4099,9 @@ TAO_FlowEndPoint::use_flow_protocol (char const * fp_name,
     {
       ex._tao_print_exception (
         "TAO_FlowEndPoint::use_flow_protocol");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 void
@@ -4133,7 +4148,7 @@ TAO_FlowEndPoint::set_protocol_restriction (AVStreams::protocolSpec const & prot
     {
       u_int i = 0;
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
-      for (i=0;i<protocols.length ();i++)
+      for (i=0;i<protocols.length ();++i)
         {
           char const *protocol = (protocols)[i];
           if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%s\n", protocol));
@@ -4146,7 +4161,7 @@ TAO_FlowEndPoint::set_protocol_restriction (AVStreams::protocolSpec const & prot
       CORBA::Any_var temp_any = this->get_property_value ("AvailableProtocols");
       temp_any.in () >>= temp_spec;
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
-      for (i=0;i<temp_spec->length ();i++)
+      for (i=0;i<temp_spec->length ();++i)
         {
           char const *protocol = (*temp_spec)[i];
           if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%s\n", protocol));
@@ -4185,7 +4200,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       peer_format = CORBA::string_dup (temp_format);
       if (std::strcmp (my_format.in (), peer_format.in ()) != 0)
       {
-        return 0;
+        return false;
       }
 
       // since formats are same, check for a common protocol
@@ -4205,8 +4220,8 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       AvailableProtocols_ptr.in () >>= temp_protocols;
       peer_protocol_spec = *temp_protocols;
 
-      int protocol_match = 0;
-      for (u_int i=0;i<my_protocol_spec.length ();i++)
+      bool protocol_match = false;
+      for (u_int i {}; i < my_protocol_spec.length (); ++i)
         {
           CORBA::String_var my_protocol_string;
           for (u_int j=0;j<peer_protocol_spec.length ();j++)
@@ -4216,7 +4231,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
               peer_protocol_string = CORBA::string_dup (peer_protocol_spec[j]);
               if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
                 {
-                  protocol_match = 1;
+                  protocol_match = true;
                   break;
                 }
             }
@@ -4227,7 +4242,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
         }
       if (!protocol_match)
       {
-        return 0;
+        return false;
       }
     }
   catch (CosPropertyService::PropertyNotFound const& nf)
@@ -4237,9 +4252,9 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_FlowEndPoint::is_fep_compatible");
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -4249,7 +4264,7 @@ TAO_FlowEndPoint::set_peer (AVStreams::FlowConnection_ptr /* the_fc */,
 {
   this->peer_fep_ =
     AVStreams::FlowEndPoint::_duplicate (the_peer_fep);
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -4258,7 +4273,7 @@ TAO_FlowEndPoint::set_Mcast_peer (AVStreams::FlowConnection_ptr /* the_fc */,
                                   AVStreams::QoS & /* the_qos */)
 {
   this->mcast_peer_ = AVStreams::MCastConfigIf::_duplicate (mcast_peer);
-  return 0;
+  return false;
 }
 
 char *
@@ -4290,13 +4305,13 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
     this->get_property_value ("AvailableProtocols");
   AvailableProtocols_ptr.in () >>= temp_protocols;
   my_protocol_spec = *temp_protocols;
-  int protocol_match = 0;
+  bool protocol_match = false;
   CORBA::String_var listen_protocol;
   u_int i =0;
-  for (i=0;i<my_protocol_spec.length ();i++)
+  for (i=0;i<my_protocol_spec.length ();++i)
     {
       CORBA::String_var my_protocol_string;
-      for (u_int j=0;j<peer_protocol_spec.length ();j++)
+      for (u_int j=0;j<peer_protocol_spec.length ();++j)
         {
           CORBA::String_var peer_protocol_string;
           my_protocol_string = CORBA::string_dup (my_protocol_spec[i]);
@@ -4304,7 +4319,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
           if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
             {
               listen_protocol = my_protocol_string;
-              protocol_match = 1;
+              protocol_match = true;
               break;
             }
         }
@@ -4387,7 +4402,7 @@ TAO_FlowEndPoint::connect_to_peer_i (TAO_FlowSpec_Entry::Role role,
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_FlowEndPoint::connector_registry::open failed\n"), 0);
   }
   this->reverse_channel_ = entry->get_local_addr_str ();
-  return 1;
+  return true;
 }
 
 int
@@ -4652,7 +4667,8 @@ TAO_Tokenizer::parse (char const *string, char delimiter)
           if (result == -1)
             ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_Tokenizer::parse error"), -1);
         }
-      count++;
+      ++count;
+      this->num_tokens_ = count;
     }
 
   /*

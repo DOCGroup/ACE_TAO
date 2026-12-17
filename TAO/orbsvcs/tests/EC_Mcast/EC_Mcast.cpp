@@ -782,14 +782,14 @@ ECM_Consumer::connect (unsigned int *seed)
                       "Federation %s leaves group %s\n",
                       federation->name (),
                       federation->consumer_name (i)));
-          this->federation_->subscribed_bit (i, 0);
+          this->federation_->subscribed_bit (i, false);
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
                   "Federation %s joins group %s\n",
                   federation->name (),
                   federation->consumer_name (i)));
-      this->federation_->subscribed_bit (i, 1);
+      this->federation_->subscribed_bit (i, true);
       qos.insert_type (federation->consumer_ipaddr (i), 0);
     }
 
@@ -923,7 +923,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
   ACE_hrtime_t t = ACE_OS::gethrtime ();
   ORBSVCS_Time::hrtime_to_TimeT (s.header.creation_time, t);
 
-  this->event_count_--;
+  --this->event_count_;
 
   // ACE_DEBUG ((LM_DEBUG, "Federation <%s> event count <%d>\n",
   //          this->name (), this->event_count_));
@@ -938,7 +938,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
 
   consumer->push (sent);
 
-  this->send_count_++;
+  ++this->send_count_;
 
   ACE_Time_Value delta = ACE_OS::gettimeofday () -
     this->last_subscription_change_;
@@ -970,7 +970,7 @@ ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const
     {
       RtecEventComm::Event const& e = event[i];
 
-      this->recv_count_++;
+      ++this->recv_count_;
 
       int j = 0;
       for (; j < this->federation_->consumer_types (); ++j)
@@ -979,16 +979,12 @@ ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const
           if (type == this->federation_->consumer_ipaddr(j))
             {
               if (this->subscribed_bit (j) == 0)
-              {
-                this->unfiltered_count_++;
-              }
+                ++this->unfiltered_count_;
               break;
             }
         }
       if (j == this->federation_->consumer_types ())
-      {
-        this->invalid_count_++;
-      }
+        ++this->invalid_count_;
     }
 }
 
@@ -1081,8 +1077,10 @@ ECM_Local_Federation::subscribed_bit (int i, CORBA::Boolean x)
 CORBA::Boolean
 ECM_Local_Federation::subscribed_bit (int i) const
 {
-  if (i > this->consumer_types ())
-    return 0;
+  if (i >= this->consumer_types ())
+  {
+    return false;
+  }
   return this->subscription_subset_[i];
 }
 

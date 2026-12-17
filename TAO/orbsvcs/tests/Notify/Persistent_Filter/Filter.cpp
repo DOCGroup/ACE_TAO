@@ -29,7 +29,7 @@ FilterClient::FilterClient ()
   channel_id_ (0),
   use_persistent_ (false),
   modify_constraint_ (false),
-  done_ (0)
+  done_ (false)
 {
   g_result_count = 0;
   // No-Op.
@@ -131,7 +131,7 @@ FilterClient::init_consumer (int argc, ACE_TCHAR *argv [])
 void
 FilterClient::wait_ready ()
 {
-  while ( 1 )
+  while (true)
   {
     CosNotifyChannelAdmin::AdminIDSeq_var cons_ids
       = ec_->get_all_consumeradmins ();
@@ -216,7 +216,7 @@ FilterClient::run_consumer ()
 void
 FilterClient::done ()
 {
-  this->done_ = 1;
+  this->done_ = true;
 }
 
 void
@@ -587,7 +587,7 @@ FilterClient::send_events ()
   // any
   event.remainder_of_body <<= (CORBA::Long)4;
 
-   for (int i = 0; i < EVENTS_TO_SEND; i++)
+   for (int i = 0; i < EVENTS_TO_SEND; ++i)
     {
       event.filterable_data[0].value <<= (CORBA::Long)i;
 

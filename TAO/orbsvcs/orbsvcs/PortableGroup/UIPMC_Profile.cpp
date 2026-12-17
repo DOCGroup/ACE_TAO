@@ -490,9 +490,7 @@ TAO_UIPMC_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast<TAO_UIPMC_Profile const *> (other_profile);
 
   if (op == nullptr)
-  {
-    return 0;
-  }
+    return false;
 
   return this->endpoint_.is_equivalent (std::addressof (op->endpoint_));
 }
@@ -715,7 +713,7 @@ TAO_UIPMC_Profile::update_cached_group_component ()
   CORBA::Octet *buf =
     tagged_component.component_data.get_buffer ();
 
-  for (ACE_Message_Block const *iterator = out_cdr.begin ();
+  for (const ACE_Message_Block *iterator = out_cdr.begin ();
        iterator != nullptr;
        iterator = iterator->cont ())
     {

@@ -328,7 +328,7 @@ ACE::hash_pjw (char const *str, size_t len)
 {
   u_long hash = 0;
 
-  for (size_t i = 0; i < len; i++)
+  for (size_t i = 0; i < len; ++i)
     {
       char const temp = str[i];
       hash = (hash << 4) + (temp * 13);
@@ -357,7 +357,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
 {
   u_long hash = 0;
 
-  for (size_t i = 0; i < len; i++)
+  for (size_t i = 0; i < len; ++i)
     {
       // @@ UNICODE: Does this function do the correct thing with wchar's?
 
@@ -992,7 +992,7 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; i++)
+  for (int i = 0; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1081,10 +1081,8 @@ ACE::recvv_n_i (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -1149,10 +1147,8 @@ ACE::recvv_n_i (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -1816,7 +1812,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; i++)
+  for (int i = 0; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1910,10 +1906,8 @@ ACE::sendv_n_i (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -1984,10 +1978,8 @@ ACE::sendv_n_i (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -2237,10 +2229,8 @@ ACE::readv_n (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -2282,10 +2272,8 @@ ACE::writev_n (ACE_HANDLE handle,
       for (bytes_transferred += n;
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
-           s++)
-        {
-          n -= iov[s].iov_len;
-        }
+           ++s)
+        n -= iov[s].iov_len;
 
       if (n != 0)
         {
@@ -2440,11 +2428,11 @@ ACE::format_hexdump (char const *buffer,
   size_t i;
 
   size_t const lines = size / bytes_per_line;
-  for (i = 0; i < lines; i++)
+  for (i = 0; i < lines; ++i)
     {
       size_t j;
 
-      for (j = 0 ; j < bytes_per_line; j++)
+      for (j = 0 ; j < bytes_per_line; ++j)
         {
           c = (u_char) buffer[(i * bytes_per_line) + j];
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
@@ -2472,7 +2460,7 @@ ACE::format_hexdump (char const *buffer,
 
   if (size % bytes_per_line)
     {
-      for (i = 0 ; i < size % bytes_per_line; i++)
+      for (i = 0 ; i < size % bytes_per_line; ++i)
         {
           c = (u_char) buffer[size - size % bytes_per_line + i];
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
@@ -2486,7 +2474,7 @@ ACE::format_hexdump (char const *buffer,
           textver[i] = ACE_OS::ace_isprint (c) ? c : u_char ('.');
         }
 
-      for (i = size % bytes_per_line; i < bytes_per_line; i++)
+      for (i = size % bytes_per_line; i < bytes_per_line; ++i)
         {
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("   "));
@@ -2872,10 +2860,8 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   // Close down the I/O handles.
   if (close_all_handles)
     {
-      for (int i = ACE::max_handles () - 1; i >= 0; i--)
-        {
-          ACE_OS::close (i);
-        }
+      for (int i = ACE::max_handles () - 1; i >= 0; --i)
+        ACE_OS::close (i);
 
       int const fd = ACE_OS::open ("/dev/null", O_RDWR, 0);
       if (fd != -1)
@@ -3363,10 +3349,8 @@ ACE::strndup (char const *str, size_t n)
 
   for (len = 0;
        len < n && *t++ != '\0';
-       len++)
-    {
-      continue;
-    }
+       ++len)
+    continue;
 
   char *s;
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -3393,10 +3377,8 @@ ACE::strndup (const wchar_t *str, size_t n)
 
   for (len = 0;
        len < n && *t++ != '\0';
-       len++)
-    {
-      continue;
-    }
+       ++len)
+    continue;
 
   size_t const size = (len + 1) * sizeof (wchar_t);
   wchar_t *s {};
@@ -3425,10 +3407,8 @@ ACE::strnnew (char const *str, size_t n)
 
   for (len = 0;
        len < n && *t++ != L'\0';
-       len++)
-    {
-      continue;
-    }
+       ++len)
+    continue;
 
   char *s;
 
@@ -3457,10 +3437,8 @@ ACE::strnnew (const wchar_t *str, size_t n)
 
   for (len = 0;
        len < n && *t++ != ACE_TEXT_WIDE ('\0');
-       len++)
-    {
-      continue;
-    }
+       ++len)
+    continue;
 
   wchar_t *s;
   ACE_NEW_RETURN (s,

@@ -183,7 +183,7 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
       for (i = 0;
            ACE_OS::fgets (buf, BUFSIZ, ior_file) != 0
              && i < thread_count_;
-           i++)
+           ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       buf));
@@ -250,10 +250,8 @@ Task_State::~Task_State ()
   }
 
   // Delete the strduped memory.
-  for (i = 0; i < this->iors_count_; i++)
-    {
-      ACE_OS::free (this->iors_ [i]);
-    }
+  for (i = 0; i < this->iors_count_; ++i)
+    ACE_OS::free (this->iors_ [i]);
 
   delete [] this->iors_;
   // Delete the barrier.
@@ -337,10 +335,8 @@ Client::get_low_priority_latency ()
 
   for (u_int i = 1;
        i < this->ts_->thread_count_;
-       i++)
-    {
-      l += (ACE_timer_t) this->ts_->latency_[i];
-    }
+       ++i)
+    l += (ACE_timer_t) this->ts_->latency_[i];
 
   // Return the average latency for the low priority threads.
   return l / (ACE_timer_t) (this->ts_->thread_count_ - 1);
@@ -425,7 +421,7 @@ Client::get_low_priority_jitter ()
 
   for (u_int j = 1;
        j < this->ts_->thread_count_;
-       j++)
+       ++j)
     {
       ACE_DEBUG ((LM_DEBUG, "count: %u\n", ts_->count_[j]));
 
@@ -756,9 +752,7 @@ Client::svc ()
   ACE_THR_FUNC_RETURN status = 0;
 
   if (thr_mgr ())
-    {
-      thr_mgr ()->exit (status, 1);
-    }
+    thr_mgr ()->exit (status, true);
   else
   {
     ACE_OS::thr_exit (status);
@@ -772,7 +766,7 @@ Client::cube_octet ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
       // Cube an octet.
       CORBA::Octet arg_octet = func (this->num_);
       CORBA::Octet ret_octet = 0;
@@ -795,7 +789,7 @@ Client::cube_octet ()
 
       if (arg_octet != ret_octet)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR_RETURN ((LM_ERROR,
                              "** cube_octet (%d) (--> %d)\n",
                              arg_octet,
@@ -817,7 +811,7 @@ Client::cube_short ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
 
       CORBA::Short arg_short = func (this->num_);
       CORBA::Short ret_short;
@@ -829,7 +823,7 @@ Client::cube_short ()
 
       if (arg_short != ret_short)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR_RETURN ((LM_ERROR,
                              "** cube_short (%d) (--> %d)\n",
                              arg_short ,
@@ -850,7 +844,7 @@ Client::cube_long ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
 
       CORBA::Long arg_long = func (this->num_);
       CORBA::Long ret_long;
@@ -863,7 +857,7 @@ Client::cube_long ()
 
       if (arg_long != ret_long)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR ((LM_ERROR,
                       "** cube_long (%d) (--> %d)\n",
                       arg_long,
@@ -886,7 +880,7 @@ Client::cube_struct ()
       Cubit::Many arg_struct;
       Cubit::Many ret_struct;
 
-      this->call_count_++;
+      ++this->call_count_;
 
       arg_struct.l = func (this->num_);
       arg_struct.s = func (this->num_);
@@ -904,7 +898,7 @@ Client::cube_struct ()
           || arg_struct.s  != ret_struct.s
           || arg_struct.o  != ret_struct.o )
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR ((LM_ERROR,
                       "**cube_struct error!\n"));
         }
@@ -955,7 +949,7 @@ Client::make_request ()
     {
       try
         {
-          this->call_count_++;
+          ++this->call_count_;
           START_QUANTIFY;
           this->cubit_->noop ();
           STOP_QUANTIFY;
@@ -1048,7 +1042,7 @@ Client::do_test ()
        // lowest frequency thread.
        || (this->ts_->thread_per_rate_ == 1
            && id_ < (this->ts_->thread_count_ - 1));
-       i++)
+       ++i)
     {
       // Start timing a call.
       if ((i % this->ts_->granularity_) == 0 &&
@@ -1108,7 +1102,7 @@ Client::do_test ()
           {
             if (this->ts_->semaphore_->tryacquire () != -1)
               {
-                low_priority_client_count --;
+                --low_priority_client_count;
                 // If all clients are done then break out of loop.
                 if (low_priority_client_count <= 0)
                 {

@@ -72,8 +72,39 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (hello->has_ft_request_service_context ())
         {
-          ACE_DEBUG ((LM_ERROR, "ERROR - REGRESSION - Request made on a plain IOR has a FT_REQUEST service context.\n" ));
-          result = 1;
+          ACE_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("ERROR - REGRESSION - Request on a plain IOR has a FT_REQUEST context.\n")));
+          result = true;
+        }
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Request made on a plain IOR has no FT_REQUEST service context. This is OK.\n")));
+        }
+
+      // Now repeat the test (for the converse result) with an IOGR
+      CORBA::Object_var const iogr_object =
+        orb->string_to_object (options.iogr);
+
+      Test::Hello_var const iogr_hello =
+        Test::Hello::_narrow (iogr_object.in ());
+
+      if (CORBA::is_nil (iogr_hello.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
+                             options.iogr),
+                            1);
+        }
+
+      // Check this isn't generating transients for any other reason
+      iogr_hello->ping ();
+
+      if (!iogr_hello->has_ft_request_service_context ())
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("ERROR - REGRESSION - Request made on an IOGR has no FT_REQUEST service context.\n")));
+          result = true;
         }
       else
         {

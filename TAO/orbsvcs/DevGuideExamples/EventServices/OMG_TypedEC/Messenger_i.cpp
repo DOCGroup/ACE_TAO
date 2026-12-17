@@ -28,8 +28,9 @@ void Messenger_i::send_message (char const * user_name, char const *subject, cha
   std::cout << "Subject:      " << subject << std::endl;
   std::cout << "Message:      " << message << std::endl;
 
-  if (--event_limit_ <= 0) {
-    supplier_->disconnect_push_supplier();
-    orb_->shutdown(0);
-  }
+  if (--this->event_limit_ <= 0)
+    {
+      this->supplier_->disconnect_push_supplier ();
+      this->orb_->shutdown (false);
+    }
 }

@@ -80,7 +80,7 @@ CORBA::Any*
 TAO_CEC_ProxyPullConsumer::try_pull_from_supplier (
     CORBA::Boolean_out has_event)
 {
-  has_event = 0;
+  has_event = false;
   CosEventComm::PullSupplier_var supplier;
   {
     ACE_GUARD_THROW_EX (
@@ -268,8 +268,7 @@ TAO_CEC_ProxyPullConsumer::connect_pull_supplier (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->supplier_reconnect () == 0)
-        {
+        if (!this->event_channel_->supplier_reconnect ())
           throw CosEventChannelAdmin::AlreadyConnected ();
         }
 

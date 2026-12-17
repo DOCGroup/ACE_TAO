@@ -290,22 +290,22 @@ IpAddress::IpAddress( GenAddress const &genaddr)
 IpAddress::~IpAddress() = default;
 
 // assumes member data is word aligned to avoid sigbus
-int IpAddress::is_loopback() const
+bool IpAddress::is_loopback() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
-   return (*pl == INADDR_LOOPBACK);
+   return ACE_NTOHL (*pl) == INADDR_LOOPBACK;
  }
-  return 0;
+  return false;
 }
 
-int IpAddress::is_multicast() const
+bool IpAddress::is_multicast() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
-   return (IN_MULTICAST(*pl));
+   return IN_MULTICAST (ACE_NTOHL (*pl));
  }
-  return 0;
+  return false;
 }
 
 // Private addressess not are not assignable in the Internet, they are
@@ -316,24 +316,18 @@ int IpAddress::is_multicast() const
 // but don't expect SNMP based networks to handle cross-NAT address spaces.
 // assumes storage in network byte order  mrm@cisco.com 7/28/97
 
-int IpAddress::is_private() const
+bool IpAddress::is_private() const
 {
  if (valid()) {
    if (address_buffer[0] == 10)
-   {
-     return 1;
-   }
+     return true;
    if (address_buffer[0] == 172 && address_buffer[1] == 16)
-   {
-     return 1;
-   }
+     return true;
    if (address_buffer[0] == 192 && address_buffer[1] == 168  &&
       address_buffer[2] == 0)
-   {
-     return 1;
-   }
+     return true;
  }
-  return 0;
+  return false;
 }
 
 // convert address into octet string format in network byte order
@@ -343,13 +337,13 @@ void IpAddress::to_octet(OctetStr& octet) const
 }
 
 
-int IpAddress::is_broadcast() const
+bool IpAddress::is_broadcast() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
-   return ( (*pl) & INADDR_BROADCAST);
+   return ACE_NTOHL (*pl) == INADDR_BROADCAST;
  }
-  return 0;
+  return false;
 }
 
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
@@ -910,7 +904,7 @@ int UdpAddress::parse_address( char const *inaddr)
 
   if ( tmp != nullptr) {
     *tmp=0;   // null terminator
-    tmp++;
+    ++tmp;
     port = ACE_OS::atoi( tmp);
   }
 
@@ -1354,19 +1348,15 @@ int IpxAddress::parse_address( char const *inaddr)
 
   // convert the string to all lower case
   // this allows hex values to be in upper or lower
-  for (z=0;z< tmplen;z++)
-    {
-      temp[z] = ACE_OS::ace_tolower(temp[z]);
-    }
+  for (z=0;z< tmplen;++z)
+    temp[z] = ACE_OS::ace_tolower(temp[z]);
 
   // check for separated nodeid
   // if found remove it
   if (temp[15] == '-')
   {
-     for(z=16;z<tmplen;z++)
-       {
-         temp[z-1] = temp[z];
-       }
+     for(z=16;z<tmplen;++z)
+        temp[z-1] = temp[z];
      temp[tmplen-1] = 0;
   }
 
@@ -1382,7 +1372,10 @@ int IpxAddress::parse_address( char const *inaddr)
 
   // separate the strings
   str1 = ( unsigned char *) temp;
-  while( *str1 != separator) str1++;
+  while( *str1 != separator)
+    {
+      ++str1;
+    }
   str2 = str1 + 1;
   *str1 = 0;
   str1= ( unsigned char *) temp;
@@ -1405,7 +1398,7 @@ int IpxAddress::parse_address( char const *inaddr)
   while( *tmp != 0)
     if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      tmp++;
+      ++tmp;
     else
       {
         return 0;
@@ -1416,7 +1409,7 @@ int IpxAddress::parse_address( char const *inaddr)
   while( *tmp != 0)
     if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      tmp++;
+      ++tmp;
     else
       {
         return 0;
@@ -1430,7 +1423,7 @@ int IpxAddress::parse_address( char const *inaddr)
     *tmp = *tmp - (char unsigned )'0';
   else
     *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
-  tmp++;
+  ++tmp;
   }
 
   // network id portion
@@ -1446,7 +1439,7 @@ int IpxAddress::parse_address( char const *inaddr)
     *tmp = *tmp - (char unsigned) '0';
   else
     *tmp = *tmp - (char unsigned) 'a'+ (char unsigned) 10;
-  tmp++;
+  ++tmp;
   }
 
   address_buffer[4] = (str2[0]*16)  + str2[1];
@@ -1723,7 +1716,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
    if (tmp != nullptr)
    {
      *tmp=0;   // null terminator
-     tmp++;
+     ++tmp;
      socketid = ACE_OS::atoi( tmp);
    }
    set_socket(socketid);
@@ -1918,25 +1911,22 @@ int MacAddress::parse_address( char const *inaddr)
      if (*tmp != ':')
      {
         temp[i] = *tmp;
-        i++;
+        ++i;
      }
-     tmp++;
+     ++tmp;
   }
   temp[i] = 0;
 
   // convert to lower
-  for(z=0;z<std::strlen(temp);z++)
-    {
-      temp[z] = ACE_OS::ace_tolower( temp[z]);
-    }
-
+  for(z=0;z<std::strlen (temp);++z)
+    temp[z] = ACE_OS::ace_tolower( temp[z]);
 
   // check out the MAC address
   tmp = ( unsigned char *) temp;
   while( *tmp != 0)
     if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      tmp++;
+      ++tmp;
     else
       {
         return 0;
@@ -1950,7 +1940,7 @@ int MacAddress::parse_address( char const *inaddr)
     *tmp = *tmp - (char unsigned )'0';
   else
     *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
-  tmp++;
+  ++tmp;
   }
 
   address_buffer[0] =  (temp[0]*16) + temp[1];

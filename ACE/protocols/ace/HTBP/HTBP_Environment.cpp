@@ -32,7 +32,7 @@ ACE::HTBP::Environment::clear ()
     {
       this->config_->remove_section (config_->root_section (),
                                      ACE_TEXT("htbp"),
-                                     1);
+                                     true);
     }
 }
 
@@ -66,7 +66,7 @@ ACE::HTBP::Environment::initialize (int use_registry, ACE_TCHAR const* persisten
                   -1);
 
   if (this->config_->open_section (config_->root_section (),
-                                   ACE_TEXT("htbp"), 1,
+                                   ACE_TEXT("htbp"), true,
                                    this->htbp_key_) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

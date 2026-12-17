@@ -58,10 +58,10 @@ ClientTask::svc()
   try
   {
     bool exec_ret = engine->execute();
-    if (exec_ret == false)
+    if (!exec_ret)
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
-        this->failure_count_ ++;
+        ++this->failure_count_;
       }
   }
   catch (CORBA::Exception const & ex)
@@ -70,7 +70,7 @@ ClientTask::svc()
       "ClientTask::svc Caught exception from execute():");
 
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
-    this->failure_count_ ++;
+    ++this->failure_count_;
   }
   catch (...)
   {
@@ -78,7 +78,7 @@ ClientTask::svc()
                "(%P|%t) ClientTask::svc caught unknown (...) exception "\
                "in execute() " ));
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
-    this->failure_count_ ++;
+    ++this->failure_count_;
   }
 
   if(this->shutdown_after_done_)

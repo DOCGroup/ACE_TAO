@@ -129,7 +129,7 @@ int
 ACE_Thread_Descriptor::at_exit (ACE_At_Thread_Exit& cleanup)
 {
   ACE_TRACE ("ACE_Thread_Descriptor::at_exit");
-  at_push (&cleanup, 1);
+  at_push (&cleanup, true);
   return 0;
 }
 
@@ -484,9 +484,7 @@ ACE_Thread_Manager::close ()
 
   // Clean up the thread descriptor list.
   if (this->automatic_wait_)
-    {
-      this->wait (nullptr, 1);
-    }
+    this->wait (nullptr, true);
   else
     {
       ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
@@ -764,7 +762,7 @@ ACE_Thread_Manager::spawn_n (size_t n,
   if (grp_id == -1)
     grp_id = this->grp_id_++; // Increment the group id.
 
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -809,7 +807,7 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
   if (grp_id == -1)
     grp_id = this->grp_id_++; // Increment the group id.
 
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -1810,7 +1808,7 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
     // Just hold onto the guard while waiting.
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-    if (ACE_Object_Manager::shutting_down () == false)
+    if (!ACE_Object_Manager::shutting_down ())
       {
         // Program is not shutting down.  Perform a normal wait on threads.
         if (abandon_detached_threads != 0)
@@ -2385,7 +2383,7 @@ ACE_Thread_Manager::thread_grp_list (int grp_id,
       if (iter.next ()->grp_id_ == grp_id)
         {
           thread_list[thread_count] = iter.next ()->thr_id_;
-          thread_count++;
+          ++thread_count;
         }
     }
 
@@ -2416,7 +2414,7 @@ ACE_Thread_Manager::hthread_grp_list (int grp_id,
       if (iter.next ()->grp_id_ == grp_id)
         {
           hthread_list[hthread_count] = iter.next ()->thr_handle_;
-          hthread_count++;
+          ++hthread_count;
         }
     }
 

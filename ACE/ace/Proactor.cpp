@@ -82,13 +82,12 @@ protected:
   ACE_Proactor &proactor_;
 
   /// Flag used to indicate when we are shutting down.
-  int shutting_down_;
+  bool shutting_down_ {false};
 };
 
 ACE_Proactor_Timer_Handler::ACE_Proactor_Timer_Handler (ACE_Proactor &proactor)
   : ACE_Task <ACE_NULL_SYNCH> (&proactor.thr_mgr_),
-    proactor_ (proactor),
-    shutting_down_ (0)
+    proactor_ (proactor)
 {
 }
 
@@ -101,7 +100,7 @@ int
 ACE_Proactor_Timer_Handler::destroy ()
 {
   // Mark for closing down.
-  this->shutting_down_ = 1;
+  this->shutting_down_ = true;
 
   // Signal timer event.
   this->timer_event_.signal ();
@@ -124,10 +123,10 @@ ACE_Proactor_Timer_Handler::svc ()
   ACE_Time_Value relative_time;
   int result = 0;
 
-  while (this->shutting_down_ == 0)
+  while (!this->shutting_down_)
     {
       // Check whether the timer queue has any items in it.
-      if (this->proactor_.timer_queue ()->is_empty () == 0)
+      if (!this->proactor_.timer_queue ()->is_empty ())
         {
           // Get the earliest absolute time.
           absolute_time = this->proactor_.timer_queue ()->earliest_time ();
@@ -472,7 +471,7 @@ ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
     }
 
     // First time you are in. Increment the thread count.
-    this->event_loop_thread_count_ ++;
+    ++this->event_loop_thread_count_;
   }
 
   // Run the event loop.
@@ -506,7 +505,7 @@ ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
 
     // Decrement the thread count.
-    this->event_loop_thread_count_ --;
+    --this->event_loop_thread_count_;
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)
@@ -539,7 +538,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
     }
 
     // First time you are in. Increment the thread count.
-    this->event_loop_thread_count_ ++;
+    ++this->event_loop_thread_count_;
   }
 
   // Run the event loop.
@@ -572,7 +571,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
 
     // Decrement the thread count.
-    this->event_loop_thread_count_ --;
+    --this->event_loop_thread_count_;
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)

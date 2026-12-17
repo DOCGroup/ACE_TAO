@@ -41,112 +41,14 @@ ACE_Handle_Set::max_set () const
   return this->max_handle_;
 }
 
-ACE_INLINE int
-ACE_Handle_Set::select_width () const
-{
-#if defined (ACE_WIN32)
-  return 0;
-#elif defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  return this->num_set ();
-#else
-  return this->max_set () + 1;
-#endif /* ACE_WIN32 */
-}
-
-ACE_INLINE int
-ACE_Handle_Set::handle_error (ACE_HANDLE handle)
-{
-#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  // Array-based sets (Windows, MQX) store socket values as is. MQX RTCS
-  // handles are addresses, so a valid handle can be negative as an int.
-  return handle == ACE_INVALID_HANDLE ? EBADF : 0;
-#else
-  if (handle < 0)
-    {
-      return EBADF;
-    }
-  return handle < ACE_Handle_Set::MAXSIZE ? 0 : EINVAL;
-#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-}
-
-#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-ACE_INLINE SOCKET
-ACE_Handle_Set::to_socket (ACE_HANDLE handle)
-{
-#if defined (ACE_WIN32)
-  return reinterpret_cast<SOCKET> (handle);
-#else
-  return static_cast<SOCKET> (handle);
-#endif /* ACE_WIN32 */
-}
-#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-
-ACE_INLINE bool
-ACE_Handle_Set::is_set_i (ACE_HANDLE handle) const
-{
-  fd_set *set = const_cast<fd_set *> (std::addressof (this->mask_));
-  return FD_ISSET (handle, set);
-}
-
-ACE_INLINE void
-ACE_Handle_Set::set_bit_i (ACE_HANDLE handle)
-{
-  if (!this->is_set_i (handle))
-    {
-#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-      FD_SET (ACE_Handle_Set::to_socket (handle),
-              std::addressof (this->mask_));
-#else /* ACE_HANDLE_SET_USES_FD_ARRAY */
-#if defined (ACE_HAS_BIG_FD_SET)
-      if (handle < this->min_handle_)
-        {
-          this->min_handle_ = handle;
-        }
-#endif /* ACE_HAS_BIG_FD_SET */
-
-      FD_SET (handle,
-              std::addressof (this->mask_));
-      ++this->size_;
-
-      if (handle > this->max_handle_)
-        {
-          this->max_handle_ = handle;
-        }
-#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-    }
-}
-
-ACE_INLINE void
-ACE_Handle_Set::clr_bit_i (ACE_HANDLE handle)
-{
-  if (this->is_set_i (handle))
-    {
-#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-      FD_CLR (ACE_Handle_Set::to_socket (handle),
-              std::addressof (this->mask_));
-#else
-      FD_CLR (handle,
-              std::addressof (this->mask_));
-      --this->size_;
-      if (handle == this->max_handle_)
-        {
-          this->set_max (this->max_handle_);
-        }
-#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-    }
-}
-
 /// Checks whether handle is enabled.
 ACE_INLINE bool
 ACE_Handle_Set::is_set (ACE_HANDLE handle) const
 {
   ACE_TRACE ("ACE_Handle_Set::is_set");
 
-  // A handle the set cannot represent is never enabled; do not read
-  // past mask_.
-  return ACE_Handle_Set::handle_error (handle) == 0
-    && this->is_set_i (handle);
-}
+  fd_set *set = const_cast<fd_set*> (&this->mask_);
+  bool ret = FD_ISSET (handle, set);
 
 ACE_INLINE int
 ACE_Handle_Set::is_set_checked (ACE_HANDLE handle) const

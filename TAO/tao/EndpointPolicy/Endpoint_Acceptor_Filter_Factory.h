@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Endpoint_Acceptor_Filter_Factory.h
  *  @brief The factory of the TAO_Endpoint_Acceptor_Filter objects.

@@ -52,7 +52,7 @@ Test_Task::Test_Task ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon, reclock_);
 
-  Test_Task::task_count_++;
+  ++Test_Task::task_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%t) TT+ Test_Task::task_count_ = %d\n",
               Test_Task::task_count_));
@@ -79,7 +79,7 @@ Test_Task::close (u_long)
 {
   ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon, reclock_, -1);
 
-  Test_Task::task_count_--;
+  --Test_Task::task_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%t) close Test_Task::task_count_ = %d\n",
               Test_Task::task_count_));
@@ -89,7 +89,7 @@ Test_Task::close (u_long)
 int
 Test_Task::svc ()
 {
-  for (int i = 0; i < NUM_INVOCATIONS; i++)
+  for (int i = 0; i < NUM_INVOCATIONS; ++i)
     {
       ACE_OS::thr_yield ();
 
@@ -119,11 +119,11 @@ Test_Task::handle_input (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) handle_input\n"));
 
-  this->handled_++;
+  ++this->handled_;
 
   if (this->handled_ == NUM_INVOCATIONS)
     {
-      done_count--;
+      --done_count;
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) handle_input, handled_ = %d, done_count = %d\n",
                   this->handled_, done_count.value ()));
@@ -170,7 +170,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   Test_Task tt1[MAX_TASKS] {};
   Test_Task tt2[MAX_TASKS] {};
 
-  for (int i = 0; i < MAX_TASKS; i++)
+  for (int i = 0; i < MAX_TASKS; ++i)
     {
       tt1[i].open (react1);
       tt2[i].open (react2);

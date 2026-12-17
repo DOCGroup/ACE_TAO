@@ -148,7 +148,7 @@ Activity::activate_job_list ()
 
       // find your poa
       PortableServer::POA_var host_poa =
-        root_poa_->find_POA (job->poa ().c_str (), 0);
+        root_poa_->find_POA (job->poa ().c_str (), false);
 
       PortableServer::ServantBase_var servant_var (job);
 
@@ -175,7 +175,7 @@ Activity::activate_job_list ()
                   "Registered %C with the naming service\n",
                   job_name.c_str ()));
 
-      active_job_count_++;
+      ++active_job_count_;
     } /* while */
 }
 
@@ -237,8 +237,8 @@ Activity::activate_schedule ()
         } /*  if (TAO_debug_level > 0) */
 
       task->job (job.in ());
-      task->activate_task (this->barrier_, this->priority_mapping_);
-      active_task_count_++;
+      task->activate_task (this->barrier_.get (), this->priority_mapping_);
+      ++active_task_count_;
 
       ACE_DEBUG ((LM_DEBUG, "Job %C scheduled\n", task->job ()));
     }

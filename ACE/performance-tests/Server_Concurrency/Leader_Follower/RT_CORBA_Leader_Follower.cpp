@@ -51,7 +51,7 @@ Synchronisers::start_synchronization ()
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
 
-    ready_threads ++;
+    ++ready_threads;
 
     if (debug)
       {
@@ -92,7 +92,7 @@ Synchronisers::end_synchronization ()
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
 
-    ready_threads ++;
+    ++ready_threads;
 
     if (debug)
       {

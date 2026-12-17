@@ -131,13 +131,13 @@ MyTask::create_proactor ()
         }
 #endif
 
-      proactor_ = new ACE_Proactor (proactor, 1);
+      proactor_ = new ACE_Proactor (proactor, true);
 
       ACE_Proactor::instance(proactor_);
       event_.signal ();
     }
 
-  threads_++;
+  ++threads_;
 }
 
 void
@@ -217,14 +217,14 @@ Receiver::Receiver ()
     io_count_ (0)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
-  sessions_++;
+  ++sessions_;
   ACE_DEBUG ((LM_DEBUG, "Receiver Ctor sessions_=%d\n", sessions_));
 }
 
 Receiver::~Receiver ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
-  sessions_--;
+  --sessions_;
   ACE_OS::closesocket (this->handle_);
   ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%d\n", sessions_));
 }
@@ -295,7 +295,7 @@ Receiver::initiate_read_stream ()
                         -1);
     }
 
-  io_count_++;
+  ++io_count_;
   return 0;
 }
 
@@ -320,7 +320,7 @@ Receiver::initiate_write_stream (ACE_Message_Block &mb, int nbytes)
                        -1);
     }
 
-  io_count_++;
+  ++io_count_;
   return 0;
 }
 
@@ -551,13 +551,11 @@ Sender::initiate_write_stream ()
 
   if (this->ws_.write (welcome_message_,
                        welcome_message_.length ()) == -1)
-    {
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "%p\n",
-                        "ACE_Asynch_Write_Stream::write"),
-                       -1);
-    }
-  io_count_++;
+    ACE_ERROR_RETURN((LM_ERROR,
+                      "%p\n",
+                      "ACE_Asynch_Write_Stream::write"),
+                     -1);
+  ++io_count_;
   return 0;
 }
 
@@ -587,7 +585,7 @@ Sender::initiate_read_stream ()
                         -1);
     }
 
-  io_count_++;
+  ++io_count_;
   return 0;
 }
 
@@ -791,7 +789,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (host == 0) // Acceptor
     {
       // Simplify, initial read with  zero size
-      if (acceptor.open (ACE_INET_Addr (port),0,1) == 0)
+      if (acceptor.open (ACE_INET_Addr (port),0,true) == 0)
         {
           rc = 1;
         }
@@ -805,9 +803,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (i = 0; i < senders; ++i)
         if (send_list[i]->open (host, port) == 0)
-        {
-          rc++;
-        }
+          ++rc;
     }
 
   if (rc > 0)
@@ -858,10 +854,8 @@ disable_signal (int sigmin, int sigmax)
                   "sigemptyset failed"));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
-    {
-      ACE_OS::sigaddset (&signal_set, i);
-    }
+  for (int i = sigmin; i <= sigmax; ++i)
+    ACE_OS::sigaddset (&signal_set, i);
 
   //  Put the <signal_set>.
   if (ACE_OS::pthread_sigmask (SIG_BLOCK, &signal_set, 0) != 0)
@@ -895,7 +889,7 @@ print_sigmask ()
                 "Error:(%P | %t):%p\n",
                 "ACE_OS::pthread_sigmask failed"));
   else
-    for (int i = 1; i < 1000; i++)
+    for (int i = 1; i < 1000; ++i)
       {
         member = ACE_OS::sigismember (&mask,i);
 

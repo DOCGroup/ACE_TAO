@@ -45,10 +45,10 @@ ETCL_Interpreter::build_tree (char const *constraints)
   return return_value;
 }
 
-int
-ETCL_Interpreter::is_empty_string (char const *str)
+bool
+ETCL_Interpreter::is_empty_string (const char* str)
 {
-  int return_value = 0;
+  bool return_value = false;
 
   if (str != nullptr)
     {
@@ -66,7 +66,7 @@ ETCL_Interpreter::is_empty_string (char const *str)
 
       if (str[i] == '\0')
         {
-          return_value = 1;
+          return_value = true;
         }
     }
 

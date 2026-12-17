@@ -92,7 +92,7 @@ Demux_Stats::calculate_avg_latency ()
     {
       if(std::strcmp (str1,"POA::locate_poa_i")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items = items + 1; counter++; }
+          if (items < 1) { items = items + 1; ++counter; }
           else
             {
               sum_poa += time;
@@ -104,85 +104,85 @@ Demux_Stats::calculate_avg_latency ()
 
       if(std::strcmp (str1,"POA::find_servant")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items = items + 1; counter++; }
+          if (items < 1) { items = items + 1; ++counter; }
           else
             {
               sum_servant += time;
               last_servant_time = time;
               items = items + 1;
-              counter++;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"Servant::_dispatch")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { ++items; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_dispatch += time;
               last_dispatch_time = time;
-              ++items;items++;
-              counter++;
+              ++items;++items;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"TAO_Dynamic_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { ++items; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_dynamic += time;
               last_dynamic_time = time;
               ++items;
-              counter++;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"TAO_Linear_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items++; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_linear += time;
               last_linear_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"TAO_Perfect_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items++; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_perfect += time;
               last_perfect_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"TAO_Binary_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items++; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_binary += time;
               last_binary_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 
       if(std::strcmp (str1,"POA::parse_key")==0 && (std::strcmp (str3,"end") == 0))
         {
-          if (items < 1) { items++; counter++; }
+          if (items < 1) { ++items; ++counter; }
           else
             {
               sum_parse += time;
               last_parse_time = time;
-              items++;
-              counter++;
+              ++items;
+              ++counter;
             }
         }
 

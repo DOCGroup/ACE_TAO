@@ -104,7 +104,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This is the ACT associated with the handle on which the

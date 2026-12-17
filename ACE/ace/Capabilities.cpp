@@ -123,7 +123,7 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       ACE_CapEntry *ce;
 
       // Skip blanks
-      while (*buf && ACE_OS::ace_isspace(*buf)) buf++;
+      while (*buf && ACE_OS::ace_isspace(*buf)) ++buf;
       // If we get end of line return
 
       if (*buf == ACE_TEXT ('\0'))
@@ -134,13 +134,9 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       if (*buf == ACE_TEXT ('#'))
         {
           while (*buf && *buf != ACE_TEXT ('\n'))
-            {
-              buf++;
-            }
+            ++buf;
           if (*buf == ACE_TEXT ('\n'))
-            {
-              buf++;
-            }
+            ++buf;
           continue;
         }
       while(*buf && *buf != ACE_TEXT ('=')
@@ -201,8 +197,8 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
   return 0;
 }
 
-int
-ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
+bool
+ACE_Capabilities::is_entry (const ACE_TCHAR *name, const ACE_TCHAR *line)
 {
   for (;;)
     {
@@ -227,9 +223,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
 
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
-        {
-          return 1;
-        }
+        return true;
 
       // Skip puntuaction char if neccesary.
       if (*line == ACE_TEXT ('|') || *line == ACE_TEXT (','))
@@ -243,7 +237,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
           break;
         }
     }
-  return 0;
+  return false;
 }
 
 int
@@ -251,7 +245,7 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
 {
   int ch;
 
-  line.set (nullptr, 0);
+  line.set (nullptr, false);
 
   while ((ch = ACE_OS::fgetc (fp)) != EOF && ch != ACE_TEXT ('\n'))
     {
@@ -314,8 +308,8 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, int &val)
   return 0;
 }
 
-static int
-is_empty (ACE_TCHAR const *line)
+static bool
+is_empty (const ACE_TCHAR *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
     {
@@ -325,8 +319,8 @@ is_empty (ACE_TCHAR const *line)
   return *line == ACE_TEXT ('\0') || *line == ACE_TEXT ('#');
 }
 
-static int
-is_line (ACE_TCHAR const *line)
+static bool
+is_line (const ACE_TCHAR *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
     {

@@ -10,21 +10,21 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Properties::TAO_Notify_Properties ()
-  : factory_ (0)
-  , builder_ (0)
-  , orb_(0)
-  , dispatching_orb_ (0)
+  : factory_ (nullptr)
+  , builder_ (nullptr)
+  , orb_ (nullptr)
+  , dispatching_orb_ (nullptr)
   , asynch_updates_ (false)
   , allow_reconnect_ (false)
   , validate_client_ (false)
   , separate_dispatching_orb_ (false)
-  , updates_ (1)
+  , updates_ (true)
   , defaultConsumerAdminFilterOp_ (CosNotifyChannelAdmin::OR_OP)
   , defaultSupplierAdminFilterOp_ (CosNotifyChannelAdmin::OR_OP)
 {
   // In case no conf. file is specified, the EC will default to reactive concurrency.
   NotifyExt::ThreadPoolParams tp_params =
-    {NotifyExt::CLIENT_PROPAGATED,0, 0, 0, 0, 0, 0, 0,0};
+    {NotifyExt::CLIENT_PROPAGATED,0, 0, 0, 0, 0, false, 0,0};
 
   this->ec_qos_.length (1);
   this->ec_qos_[0].name = CORBA::string_dup (NotifyExt::ThreadPool);

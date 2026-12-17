@@ -49,13 +49,13 @@ TAO_Naming_Server::TAO_Naming_Server (size_t bsize)
     context_index_ (0),
     persistence_dir_ (0),
     base_address_ (TAO_NAMING_BASE_ADDR),
-    use_storable_context_ (0),
+    use_storable_context_ (false),
     use_servant_activator_ (false),
     servant_activator_ (0),
 #endif /* CORBA_E_MICRO */
-    use_redundancy_(0),
+    use_redundancy_ (false),
     round_trip_timeout_ (0),
-    use_round_trip_timeout_ (0)
+    use_round_trip_timeout_ (false)
 {
   ACE_NEW (iors_, IOR_Bundle[bsize]);
 }
@@ -86,9 +86,9 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
     use_servant_activator_ (false),
     servant_activator_ (0),
 #endif /* CORBA_E_MICRO */
-    use_redundancy_(0),
+    use_redundancy_ (false),
     round_trip_timeout_ (0),
-    use_round_trip_timeout_ (0)
+    use_round_trip_timeout_ (false)
 {
   ACE_NEW (iors_, IOR_Bundle[bsize]);
   if (this->init (orb,
@@ -204,9 +204,9 @@ TAO_Naming_Server::parse_args (int argc,
 #endif /* CORBA_E_MICRO */
 
   // Make sure only one persistence option is specified
-  int f_opt_used = 0;
-  int u_opt_used = 0;
-  int r_opt_used = 0;
+  bool f_opt_used = false;
+  bool u_opt_used = false;
+  bool r_opt_used = false;
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -249,24 +249,24 @@ TAO_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = 1;
+        f_opt_used = true;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
-        this->use_redundancy_ = 1;
-        this->use_storable_context_ = 1;
+        this->use_redundancy_ = true;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = 1;
+        r_opt_used = true;
         break;
       case 'u':
-        this->use_storable_context_ = 1;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = 1;
+        u_opt_used = true;
         break;
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
 #endif /* !CORBA_E_MICRO */
       case 'z':
-        this->use_round_trip_timeout_ = 1;
+        this->use_round_trip_timeout_ = true;
         this->round_trip_timeout_ = (int)1.0e7 * ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
@@ -300,13 +300,11 @@ TAO_Naming_Server::parse_args (int argc,
                           -1);
       }
 
-  if (f_opt_used + u_opt_used + r_opt_used > 1)
-    {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Only one persistence option can be passed")
-                         ACE_TEXT ("\n")),
-                        -1);
-    }
+  if ((f_opt_used && (u_opt_used || r_opt_used)) || (u_opt_used && r_opt_used))
+    ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Only one persistence option can be passed")
+                       ACE_TEXT ("\n")),
+                      -1);
 
   return 0;
 }
@@ -415,7 +413,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            0,
                            0,
                            this->multicast_,
@@ -427,7 +425,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            this->persistence_dir_,
                            this->base_address_,
                            this->multicast_,
@@ -818,9 +816,7 @@ TAO_Naming_Server::fini ()
   try
     {
       if (!CORBA::is_nil (this->ns_poa_.in ()))
-      {
-        this->ns_poa_->destroy (1, 1);
-      }
+        this->ns_poa_->destroy (true, true);
     }
   catch (CORBA::Exception const &)
     {

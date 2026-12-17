@@ -535,7 +535,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
 
                   // move past the executable name
                 do
-                  extra_path_info++;
+                  ++extra_path_info;
                 while (*extra_path_info != '/'
                        && *extra_path_info != '?'
                        && *extra_path_info != '\0');
@@ -626,12 +626,10 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
                 *ptr = ' ';
               }
             else if (*ptr == '&' || *ptr == '=')
-              {
-                count++;
-              }
+              ++count;
           while (*++ptr);
 
-          count++;
+          ++count;
 
           if (ACE_OS::strchr (cgi_question, '='))
             {
@@ -678,7 +676,7 @@ HTTP_Request::path (char const *uri_string)
 
   if (*file_name == '/')
     {
-      file_name++;
+      ++file_name;
       if (*file_name == '~')
         {
           char *ptr = buf;

@@ -151,8 +151,8 @@ TAO_COIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
-TAO_COIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_COIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_COIOP_Endpoint const *endp =
     dynamic_cast<TAO_COIOP_Endpoint const *> (endpoint);
@@ -307,9 +307,7 @@ TAO_COIOP_Acceptor::parse_options (char const *str)
   // before the object key.
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
-      {
-        option_count++;
-      }
+      ++option_count;
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.

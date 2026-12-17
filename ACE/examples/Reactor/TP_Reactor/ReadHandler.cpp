@@ -20,7 +20,7 @@
   do { \
      if (mInvocationCounter > 0) \
        ACE_ERROR((LM_ERROR, ACE_TEXT("Multiple invocations detected.\n"))); \
-     mInvocationCounter++; } \
+     ++mInvocationCounter; } \
   while (0)
 
 /**
@@ -29,7 +29,7 @@
  * here for convenience to decrease the invocation counter also when returning
  * due to errors.
  */
-#define INVOCATION_RETURN(retval) do { mInvocationCounter--; \
+#define INVOCATION_RETURN(retval) do { --mInvocationCounter; \
                                     return retval; } while(0)
 
 ReadHandler::ReadHandler() : ACE_Event_Handler(), mStream(), mDataSize(0),
@@ -73,7 +73,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
          */
 
         // increase the call counter so the next client request goes to else-if
-        mCallCounter++;
+        ++mCallCounter;
 
         // get the desired size from the client
         // Note: only use the sizeof and pointer to int on compatible
@@ -124,7 +124,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
 
         // increase the call counter, this read handler should not be called
         // again
-        mCallCounter++;
+        ++mCallCounter;
 
         // receive the data from the client
         if (mStream.recv_n(mData, mDataSize, &connTimeout) != mDataSize) {

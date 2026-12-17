@@ -72,7 +72,6 @@ TAO_FTNS_Notifier::handle_exception (ACE_HANDLE )
 TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
   : TAO_Naming_Server (IOR_ARRAY_SIZE),
     naming_manager_ (),
-    use_object_group_persistence_ (0),
     server_role_ (STANDALONE),
     ft_endpoint_ (""),
     ft_update_delay_ (ACE_Time_Value::zero),
@@ -451,10 +450,10 @@ TAO_FT_Naming_Server::parse_args (int argc,
 #endif /* CORBA_E_MICRO */
 
   // Make sure only one naming context persistence option is specified
-  int f_opt_used = 0;
-  int u_opt_used = 0;
-  int r_opt_used = 0;
-  int v_opt_used = 0;
+  bool f_opt_used = false;
+  bool u_opt_used = false;
+  bool r_opt_used = false;
+  bool v_opt_used = false;
 
   // TODO: remove unsupported options with FT Naming Server
   while ((c = get_opts ()) != -1)
@@ -511,30 +510,30 @@ TAO_FT_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = 1;
+        f_opt_used = true;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
-        this->use_redundancy_ = 1;
-        this->use_storable_context_ = 1;
+        this->use_redundancy_ = true;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = 1;
+        r_opt_used = true;
         break;
       case 'u':
-        this->use_storable_context_ = 1;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = 1;
+        u_opt_used = true;
         break;
       case 'v':
-        this->use_object_group_persistence_ = 1;
+        this->use_object_group_persistence_ = true;
         this->object_group_dir_ = get_opts.opt_arg ();
-        v_opt_used = 1;
+        v_opt_used = true;
         break;
 
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
 #endif /* !CORBA_E_MICRO */
       case 'z':
-        this->use_round_trip_timeout_ = 1;
+        this->use_round_trip_timeout_ = true;
         this->round_trip_timeout_ =
           (int)1.0e7 * ACE_OS::atoi (get_opts.opt_arg ());
         break;
@@ -602,13 +601,11 @@ TAO_FT_Naming_Server::parse_args (int argc,
       }
 
 
-  if (f_opt_used + u_opt_used + r_opt_used > 1)
-    {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ERROR: Only one persistence option ")
-                         ACE_TEXT ("can be provided.\n\n")),
-                        -1);
-    }
+  if ((f_opt_used && (u_opt_used || r_opt_used)) || (u_opt_used && r_opt_used))
+    ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("ERROR: Only one persistence option ")
+                       ACE_TEXT ("can be provided.\n\n")),
+                      -1);
 
   // If naming context or object group persistence is being used then
   // enable backup/restore compatibility of persistent files.
@@ -649,9 +646,7 @@ TAO_FT_Naming_Server::fini ()
   try
     {
       if (!CORBA::is_nil (this->naming_manager_poa_.in ()))
-      {
-        this->naming_manager_poa_->destroy (1, 1);
-      }
+        this->naming_manager_poa_->destroy (true, true);
       this->naming_manager_poa_ = PortableServer::POA::_nil ();
     }
   catch (CORBA::Exception const &)

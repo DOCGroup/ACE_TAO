@@ -53,7 +53,9 @@ TAO_MProfile::get_cnext ()
       current_ = 0;
     }
 
-  return pfiles_[current_++];
+  TAO_Profile * const profile = pfiles_[current_];
+  ++current_;
+  return profile;
 }
 
 /// This will return the next element until either null is found or the
@@ -68,7 +70,9 @@ TAO_MProfile::get_next ()
     }
   else
     {
-      return pfiles_[current_++];
+      TAO_Profile * const profile = pfiles_[current_];
+      ++current_;
+      return profile;
     }
 }
 
@@ -180,7 +184,8 @@ TAO_MProfile::give_profile (TAO_Profile *pfile, int share)
   if (last_ == size_) // full!
     return -1;
 
-  pfiles_[last_++] = pfile;
+  pfiles_[last_] = pfile;
+  ++last_;
 
   return static_cast<int> (last_ - 1);
 }

@@ -40,12 +40,10 @@ supplier (void *)
 
   std::unique_ptr<char[]> mybuf (new char[size]);
 
-  for (int i = 0; i < size; i++)
-    {
-      mybuf[i] = 'a';
-    }
+  for (int i = 0; i < size; ++i)
+    mybuf[i] = 'a';
 
-  for (int j = 0; j < iterations; j++)
+  for (int j = 0; j < iterations; ++j)
     if (s_stream.send (mybuf.get (), size) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -106,7 +104,7 @@ consumer (void *)
   int result = 0;
   int blocks = 0;
 
-  for (;; blocks++)
+  for (;; ++blocks)
     {
       result = c_stream.recv (mybuf.get (), size);
       if (result <= 0)

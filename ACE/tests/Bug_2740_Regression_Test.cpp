@@ -301,10 +301,8 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
-    {
-      ACE_OS::sigaddset (&signal_set, i);
-    }
+  for (int i = sigmin; i <= sigmax; ++i)
+    ACE_OS::sigaddset (&signal_set, i);
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)

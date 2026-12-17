@@ -204,8 +204,61 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", max_events));
         for (int i = 0; i < max_events; ++i)
         {
-          ACE_DEBUG ((LM_DEBUG, "+"));
-          SendEvent (i);
+          CosNotifyChannelAdmin::EventChannel_var ec =
+            client.create_event_channel ("MyEventChannel", false);
+
+          CORBA::ORB_ptr orb = client.orb ();
+
+          // The Root POA takes ownership when it activates the servant.
+          sig_i* sig_impl {};
+          ACE_NEW_THROW_EX (sig_impl, sig_i (orb), CORBA::NO_MEMORY ());
+          PortableServer::ServantBase_var owner_transfer (sig_impl);
+          sig_var sig = sig_impl->_this ();
+
+          CORBA::String_var ior = orb->object_to_string (sig.in ());
+
+          {
+            std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+              ACE_OS::fopen (client.options ().ior_output_file, ACE_TEXT ("w")),
+              ACE_OS::fclose);
+            if (!output_file)
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file %s for writing IOR: %C"),
+                                 client.options ().ior_output_file,
+                                 ior.in ()),
+                                1);
+            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          }
+
+          CosNotifyChannelAdmin::SupplierAdmin_var admin =
+            create_supplieradmin (ec.in ());
+          if (!CORBA::is_nil (admin.in ()))
+            {
+              TAO_Notify_Tests_StructuredPushSupplier* const supplier =
+                create_suppliers (admin.in (), client.root_poa ());
+
+              sig_impl->wait_for_startup ();
+
+              ACE_DEBUG ((LM_DEBUG,
+                          "1 supplier sending %d events...\n",
+                          client.options ().max_events));
+              for (int i {}; i < client.options ().max_events; ++i)
+                {
+                  ACE_DEBUG ((LM_DEBUG, "+"));
+                  SendEvent (supplier, i);
+                }
+              ACE_DEBUG ((LM_DEBUG,
+                          "\nSupplier sent %d events.\n",
+                          client.options ().max_events));
+
+              sig_impl->wait_for_completion ();
+
+              ACE_OS::unlink (client.options ().ior_output_file);
+
+              supplier->disconnect ();
+
+              ec->destroy ();
+            }
         }
         ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", max_events));
 

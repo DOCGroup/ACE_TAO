@@ -102,7 +102,9 @@ ACE_TSS_Emulation::ts_object (ACE_thread_key_t const key)
 
 #endif /* ACE_HAS_TSS_EMULATION */
 
-ACE_INLINE int
+/*****************************************************************************/
+
+ACE_INLINE bool
 ACE_OS::thr_equal (ACE_thread_t t1, ACE_thread_t t2)
 {
 #if defined (ACE_HAS_PTHREADS)
@@ -615,7 +617,7 @@ ACE_OS::recursive_mutex_cond_unlock (ACE_recursive_thread_mutex_t *m,
 
 #    if !defined (ACE_NDEBUG)
   if (m->nesting_level_ == 0
-      || ACE_OS::thr_equal (ACE_OS::thr_self (), m->owner_id_) == 0)
+      || !ACE_OS::thr_equal (ACE_OS::thr_self (), m->owner_id_))
     {
       ACE_OS::thread_mutex_unlock (&m->nesting_mutex_);
       errno = EINVAL;
@@ -790,7 +792,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
       }
       // If we already own the lock, then increment the nesting level
       // and return.
-    else if (ACE_OS::thr_equal (t_id, m->owner_id_) == 0)
+    else if (!ACE_OS::thr_equal (t_id, m->owner_id_))
     {
           // Wait until the nesting level has dropped to zero, at
           // which point we can acquire the lock.
@@ -846,7 +848,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m,
         }
       // If we already own the lock, then increment the nesting level
       // and return.
-      else if (ACE_OS::thr_equal (t_id, m->owner_id_) == 0)
+      else if (!ACE_OS::thr_equal (t_id, m->owner_id_))
         {
           // Wait until the nesting level has dropped to zero, at
           // which point we can acquire the lock.
@@ -874,7 +876,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m,
 
       // At this point, we can safely increment the nesting_level_ no
       // matter how we got here!
-      m->nesting_level_++;
+      ++m->nesting_level_;
 
       // Save/restore errno.
       ACE_Errno_Guard error (errno);
@@ -922,9 +924,7 @@ ACE_OS::recursive_mutex_trylock (ACE_recursive_thread_mutex_t *m)
       // If we already own the lock, then increment the nesting level
       // and proceed.
     else if (ACE_OS::thr_equal (t_id, m->owner_id_))
-      {
-        m->nesting_level_++;
-      }
+      ++m->nesting_level_;
     else
     {
       errno = EBUSY;
@@ -966,7 +966,7 @@ ACE_OS::recursive_mutex_unlock (ACE_recursive_thread_mutex_t *m)
   {
 #    if !defined (ACE_NDEBUG)
       if (m->nesting_level_ == 0
-          || ACE_OS::thr_equal (t_id, m->owner_id_) == 0)
+          || !ACE_OS::thr_equal (t_id, m->owner_id_))
 {
   errno = EINVAL;
   result = -1;
@@ -974,7 +974,7 @@ ACE_OS::recursive_mutex_unlock (ACE_recursive_thread_mutex_t *m)
       else
 #    endif /* ACE_NDEBUG */
 {
-  m->nesting_level_--;
+  --m->nesting_level_;
   if (m->nesting_level_ == 0)
   {
               // This may not be strictly necessary, but it does put
@@ -1030,19 +1030,17 @@ ACE_OS::rw_rdlock (ACE_rwlock_t *rw)
       // Give preference to writers who are waiting.
       while (rw->ref_count_ < 0 || rw->num_waiting_writers_ > 0)
         {
-          rw->num_waiting_readers_++;
+          ++rw->num_waiting_readers_;
           if (ACE_OS::cond_wait (&rw->waiting_readers_, &rw->lock_) == -1)
             {
               result = -2; // -2 means that we need to release the mutex.
               break;
             }
-          rw->num_waiting_readers_--;
+          --rw->num_waiting_readers_;
         }
     }
   if (result == 0)
-    {
-      rw->ref_count_++;
-    }
+    ++rw->ref_count_;
   if (result != -1)
     {
       ACE_OS::mutex_unlock (&rw->lock_);
@@ -1087,7 +1085,7 @@ ACE_OS::rw_tryrdlock (ACE_rwlock_t *rw)
         }
       else
         {
-          rw->ref_count_++;
+          ++rw->ref_count_;
           result = 0;
         }
 
@@ -1188,7 +1186,7 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
     {
       while (rw->ref_count_ > 1) // wait until only I am left
         {
-          rw->num_waiting_writers_++; // prohibit any more readers
+          ++rw->num_waiting_writers_; // prohibit any more readers
           rw->important_writer_ = true;
 
           if (ACE_OS::cond_wait (&rw->waiting_important_writer_, &rw->lock_) == -1)
@@ -1198,7 +1196,7 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
               // but something went wrong
             }
           rw->important_writer_ = false;
-          rw->num_waiting_writers_--;
+          --rw->num_waiting_writers_;
         }
       if (result == 0)
         {
@@ -1246,7 +1244,7 @@ ACE_OS::rw_unlock (ACE_rwlock_t *rw)
     }
 
   if (rw->ref_count_ > 0) // Releasing a reader.
-    rw->ref_count_--;
+    --rw->ref_count_;
   else if (rw->ref_count_ == -1) // Releasing a writer.
     rw->ref_count_ = 0;
   else
@@ -1312,7 +1310,7 @@ ACE_OS::rw_wrlock (ACE_rwlock_t *rw)
     {
       while (rw->ref_count_ != 0)
         {
-          rw->num_waiting_writers_++;
+          ++rw->num_waiting_writers_;
 
           if (ACE_OS::cond_wait (&rw->waiting_writers_, &rw->lock_) == -1)
             {
@@ -1320,7 +1318,7 @@ ACE_OS::rw_wrlock (ACE_rwlock_t *rw)
               break;
             }
 
-          rw->num_waiting_writers_--;
+          --rw->num_waiting_writers_;
         }
     }
   if (result == 0)
@@ -1967,7 +1965,7 @@ ACE_OS::sema_post (ACE_sema_t *s)
           result = 0;
         }
 
-      s->count_++;
+      ++s->count_;
       ACE_OS::mutex_unlock (&s->lock_);
     }
   return result;
@@ -2001,7 +1999,7 @@ ACE_OS::sema_post (ACE_sema_t *s, u_int release_count)
   // first initialized.  Posix doesn't seem to have
   // this restriction.  Should we impose the restriction in
   // our semaphore simulation?
-  for (size_t i = 0; i < release_count; i++)
+  for (size_t i = 0; i < release_count; ++i)
     if (ACE_OS::sema_post (s) == -1)
       {
         return -1;
@@ -2133,7 +2131,7 @@ ACE_OS::sema_wait (ACE_sema_t *s)
     {
       // Keep track of the number of waiters so that we can signal
       // them properly in <ACE_OS::sema_post>.
-      s->waiters_++;
+      ++s->waiters_;
 
       // Wait until the semaphore count is > 0.
       while (s->count_ == 0)
@@ -2303,7 +2301,7 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
     {
       // Keep track of the number of waiters so that we can signal
       // them properly in <ACE_OS::sema_post>.
-      s->waiters_++;
+      ++s->waiters_;
 
       // Wait until the semaphore count is > 0 or until we time out.
       while (s->count_ == 0)
@@ -2734,7 +2732,7 @@ ACE_OS::thr_getspecific (ACE_thread_key_t key, void **data)
 //   ACE_OS_TRACE ("ACE_OS::thr_getspecific");
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_TSS_EMULATION)
-    if (ACE_TSS_Emulation::is_key (key) == 0)
+    if (!ACE_TSS_Emulation::is_key (key))
       {
         errno = EINVAL;
         data = 0;

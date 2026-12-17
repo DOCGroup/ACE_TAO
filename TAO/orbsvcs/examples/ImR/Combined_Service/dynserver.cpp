@@ -41,11 +41,14 @@ public:
   DynServer_ORB_Runner &operator= (DynServer_ORB_Runner const &) = delete;
   DynServer_ORB_Runner (DynServer_ORB_Runner &&) = delete;
   DynServer_ORB_Runner &operator= (DynServer_ORB_Runner &&) = delete;
-  void end() {
-    if (! is_nil(orb_.in())) {
-      orb_->shutdown(1);
-      this->wait ();
-    }
+
+  void end ()
+  {
+    if (!is_nil (orb_.in ()))
+      {
+        orb_->shutdown (true);
+        this->wait ();
+      }
   }
 
   int svc () override
@@ -122,7 +125,7 @@ DynServer_Loader::fini ()
     runner_->end ();
     runner_.reset(0);
 
-    root_poa_->destroy(1, 1);
+    root_poa_->destroy (true, true);
     orb_->destroy ();
 
     ACE_DEBUG((LM_DEBUG, "dynserver: shut down successfully.\n"));

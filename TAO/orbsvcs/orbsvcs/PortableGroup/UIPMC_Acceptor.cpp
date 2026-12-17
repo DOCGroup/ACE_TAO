@@ -18,11 +18,11 @@ TAO_UIPMC_Acceptor::TAO_UIPMC_Acceptor (
   bool listen_on_all_ifs,
   char const *listener_interfaces)
   : TAO_Acceptor (IOP::TAG_UIPMC),
-    addrs_ (0),
-    hosts_ (0),
+    addrs_ (nullptr),
+    hosts_ (nullptr),
     endpoint_count_ (0),
     version_ (TAO_DEF_GIOP_MAJOR, TAO_DEF_GIOP_MINOR),
-    orb_core_ (0),
+    orb_core_ (nullptr),
     listen_on_all_ (listen_on_all_ifs),
     listener_interfaces_ (listener_interfaces)
 {
@@ -58,7 +58,7 @@ TAO_UIPMC_Acceptor::create_profile (
   return 0;
 }
 
-int
+bool
 TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
 {
   // @@ Not clear how
@@ -66,7 +66,7 @@ TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
   // be collocated, but we still need to send the request out on
   // the network to see if there are any other servants in the
   // group.
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int
@@ -144,9 +144,7 @@ TAO_UIPMC_Acceptor::open (
           if (cp_pos[1] == ':')    // Look for a port
             port_separator_loc = cp_pos + 1;
           else
-            {
-              port_separator_loc = nullptr;
-            }
+            port_separator_loc = nullptr;
           // Extract out just the host part of the address.
           size_t const len = cp_pos - (address + 1);
           ACE_OS::memcpy (tmp_host, address + 1, len);

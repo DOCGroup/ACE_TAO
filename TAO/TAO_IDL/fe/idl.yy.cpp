@@ -4272,7 +4272,7 @@ idl_atof (char const *s)
       if (*s == '-')
         {
             negexp = 1;
-            s++;
+            ++s;
         }
       else if (*s == '+')
         {
@@ -4399,7 +4399,7 @@ idl_wchar_escape_reader (char *str)
 
   int i;
   // get the hex digits
-  for (i = 2; str[i] != '\0' && isxdigit (str[i]); i++)
+  for (i = 2; str[i] != '\0' && isxdigit (str[i]); ++i)
     {
       continue;
     }

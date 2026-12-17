@@ -31,7 +31,7 @@ public:
                 ACE_TEXT("Main::Test_SIGINT_Handler (%u) - Result %i\n"),
                 this,
                 result));
-    Test_SIGINT_Handler::registration_count_++;
+    ++Test_SIGINT_Handler::registration_count_;
   }
 
   ~Test_SIGINT_Handler() override
@@ -46,7 +46,7 @@ public:
                 ACE_TEXT("Main::Test_SIGINT_Handler (%u) - %s\n"),
                 this,
                 this->message_.c_str()));
-    Test_SIGINT_Handler::handle_signal_count_++;
+    ++Test_SIGINT_Handler::handle_signal_count_;
     return 0;
   }
 

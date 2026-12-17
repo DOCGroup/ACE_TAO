@@ -494,7 +494,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters =
         TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
-      int perform_deactivation_test = creation_parameters.allow_reactivation_of_system_ids_;
+      bool perform_deactivation_test = creation_parameters.allow_reactivation_of_system_ids_;
 
       PortableServer::POA_var first_poa;
       PortableServer::POA_var second_poa;
@@ -516,17 +516,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  forth_poa.in (),
                  perform_deactivation_test);
 
-      first_poa->destroy (1,
-                          1);
+      first_poa->destroy (true,
+                          true);
 
-      second_poa->destroy (1,
-                           1);
+      second_poa->destroy (true,
+                           true);
 
-      third_poa->destroy (1,
-                          1);
+      third_poa->destroy (true,
+                          true);
 
-      forth_poa->destroy (1,
-                          1);
+      forth_poa->destroy (true,
+                          true);
 
       create_poas (root_poa.in (),
                    PortableServer::PERSISTENT,

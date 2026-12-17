@@ -377,8 +377,8 @@ OctetStr& OctetStr::operator+=( const char c)
     if ( smival.value.string.ptr )      // delete the original
       reset_octet_smi(smival);
 
-    smival.value.string.ptr = tmp;      // point to one
-    smival.value.string.len++;          // up the len
+    smival.value.string.ptr = tmp.release ();
+    ++smival.value.string.len;          // up the len
     return *this;
 }
 
@@ -432,7 +432,7 @@ int OctetStr::left_comparison( const long n, OctetStr const &o) const
             return -1;                          // less than
       if ( smival.value.string.ptr[z] > o.smival.value.string.ptr[z])
             return 1;                           // greater than
-      z++;
+      ++z;
    }
 
    if (( z == 0) &&
@@ -483,7 +483,7 @@ SnmpSyntax *OctetStr::clone () const
 //================[ ASCII format return ]=============================
 char const *OctetStr::to_string ()
 {
-  for ( unsigned long i=0; i < smival.value.string.len; i++) {
+  for ( unsigned long i=0; i < smival.value.string.len; ++i) {
     if (( smival.value.string.ptr[i] != '\r')&&
                 ( smival.value.string.ptr[i] != '\n')&&
                 (ACE_OS::ace_isprint((int) (smival.value.string.ptr[i]))==0))
@@ -572,11 +572,11 @@ char const *OctetStr::to_string_hex ()
       if (ACE_OS::ace_isprint(*bytes))
         ACE_OS::sprintf(buf_ptr, "%c", *bytes);
       else
-        ACE_OS::sprintf(buf_ptr, ".");
-      bytes++;
-      buf_ptr++;
+        std::sprintf (buf_ptr, ".");
+      ++bytes;
+      ++buf_ptr;
     }
-    cnt++;
+    ++cnt;
 
        /*----------------------------------------------------------*/
        /* this is to make sure that the ASCII displays line up for */

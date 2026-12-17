@@ -48,20 +48,20 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
       args.add (ACE_TEXT ("-s"));
       args.add (signum);
 
-    result = serviceConfig.open (
-      args.argc (),
-      args.argv (),
-      ACE_DEFAULT_LOGGER_KEY,
-      1,  // ignore_static_svcs
-      1,  // ignore_default_svc_conf_file
-      0   // ignore_debug_flag
-    );
-    if (result != 0)
-      {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Error: serviceConfig.open failed\n")));
-      return result;
-      }
-    ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.open done\n")));
+      result = service_config.open (
+        args.argc (),
+        args.argv (),
+        ACE_DEFAULT_LOGGER_KEY,
+        true,  // ignore_static_svcs
+        true,  // ignore_default_svc_conf_file
+        false  // ignore_debug_flag
+      );
+      if (result != 0)
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Error: serviceConfig.open failed\n")));
+          return result;
+        }
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.open done\n")));
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.process_file ...\n")));
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)

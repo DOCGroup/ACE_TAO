@@ -65,7 +65,7 @@ TAO_FT_IOGR_Property::set_property (
     }
 
   // Success
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -201,7 +201,7 @@ TAO_FT_IOGR_Property::set_primary (
     throw TAO_IOP::NotFound ();
   }
 
-  CORBA::Boolean val = 1;
+  CORBA::Boolean val = true;
 
   TAO_OutputCDR cdr;
   cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER);
@@ -231,7 +231,7 @@ TAO_FT_IOGR_Property::set_primary (
 
   tagg.set_component (tagged_components);
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -242,12 +242,10 @@ TAO_FT_IOGR_Property::encode_properties (
   if (this->ft_group_tagged_component_ == nullptr)
     {
       if (TAO_debug_level > 2)
-        {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "TAO-FT (%P|%t) - The group tagged component ",
-                             "is null\n"),
-                            0);
-        }
+        ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                           "TAO-FT (%P|%t) - The group tagged component ",
+                           "is null\n"),
+                          false);
     }
 
   // the version info
@@ -351,16 +349,13 @@ TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::Ta
                             tc.component_data.length ());
           CORBA::Boolean byte_order {};
 
-          if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-          {
+          if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
             throw CORBA::MARSHAL ();
           }
 
           cdr.reset_byte_order (static_cast<int> (byte_order));
 
-          if ((cdr >> fgtc) == 1)
-            return 1;
-          else
+          if (!(cdr >> fgtc))
             throw CORBA::MARSHAL ();
         }
     }
@@ -388,7 +383,7 @@ TAO_FT_IOGR_Property::remove_primary_tag (
 
       if (pfile_tagged.remove_component (IOP::TAG_FT_PRIMARY))
         {
-          return 1;
+          return true;
         }
     }
   return false;

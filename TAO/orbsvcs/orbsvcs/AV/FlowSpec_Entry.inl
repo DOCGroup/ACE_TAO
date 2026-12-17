@@ -37,7 +37,7 @@ TAO_FlowSpec_Entry::parse_flow_protocol_string (char const *flow_string)
         return 0;
     }
 
-  this->use_flow_protocol_ = 1;
+  this->use_flow_protocol_ = true;
   // do some flow protocol processing.
   this->flow_protocol_ = flow_string;
 
@@ -340,8 +340,8 @@ TAO_FlowSpec_Entry::control_protocol_object (TAO_AV_Protocol_Object *object)
 }
 
 ACE_INLINE
-int
-TAO_FlowSpec_Entry::is_multicast ()
+bool
+TAO_FlowSpec_Entry::is_multicast () const
 {
   return this->is_multicast_;
 }

@@ -54,7 +54,7 @@ be_visitor_operation::has_param_type (be_operation *node,
 bool
 be_visitor_operation::is_amh_exception_holder (be_interface *node)
 {
-  bool is_an_amh_exception_holder {};
+  bool is_an_amh_exception_holder = false;
 
   if (node->local_name ().substr (0, 4) == "AMH_")
     {

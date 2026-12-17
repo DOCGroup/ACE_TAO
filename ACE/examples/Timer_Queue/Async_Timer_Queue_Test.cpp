@@ -43,16 +43,12 @@ Async_Timer_Queue::instance ()
 {
   if (Async_Timer_Queue::instance_ == nullptr)
     {
-      // Initialize with all signals enabled.
-      ACE_Sig_Set ss (1);
-
-      // But, don't block out SIGQUIT since we always want that
-      // signal to interrupt the program.
-      ss.sig_del (SIGQUIT);
-
-      ACE_NEW_RETURN (Async_Timer_Queue::instance_, Async_Timer_Queue (&ss), 0);
-    }
-  return Async_Timer_Queue::instance_;
+      ACE_Sig_Set result (true);
+      result.sig_del (SIGQUIT);
+      return result;
+    } ();
+  static Async_Timer_Queue instance (&signal_mask);
+  return &instance;
 }
 
 // Sets the signal set to mask, for the timer queue.

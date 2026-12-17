@@ -29,6 +29,8 @@ TAO_DynCommon::TAO_DynCommon (CORBA::Boolean allow_truncation)
 {
 }
 
+TAO_DynCommon::~TAO_DynCommon () = default;
+
 CORBA::TypeCode_ptr
 TAO_DynCommon::type ()
 {
@@ -471,7 +473,7 @@ TAO_DynCommon::get_string ()
 
       // We will have caught a type mismatch above, so if this fails,
       // it must be for some other reason.
-      if ((this->any_ >>= CORBA::Any::to_string (retval, bound)) == 0)
+      if (!(this->any_ >>= CORBA::Any::to_string (retval, bound)))
         {
           throw DynamicAny::DynAny::InvalidValue ();
         }
@@ -499,7 +501,7 @@ TAO_DynCommon::get_reference ()
     {
       CORBA::Object_var retval;
 
-      if ((this->any_ >>= CORBA::Any::to_object (retval.inout ())) == 0)
+      if (!(this->any_ >>= CORBA::Any::to_object (retval.inout ())))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -526,7 +528,7 @@ TAO_DynCommon::get_typecode ()
     {
       CORBA::TypeCode_ptr retval;
 
-      if ((this->any_ >>= retval) == 0)
+      if (!(this->any_ >>= retval))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -571,7 +573,7 @@ TAO_DynCommon::get_wchar ()
     {
       CORBA::WChar retval;
 
-      if ((this->any_ >>= CORBA::Any::to_wchar (retval)) == 0)
+      if (!(this->any_ >>= CORBA::Any::to_wchar (retval)))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -633,7 +635,7 @@ TAO_DynCommon::get_any ()
     {
       CORBA::Any const *tmp {};
 
-      if ((this->any_ >>= tmp) == 0)
+      if (!(this->any_ >>= tmp))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
         }
@@ -725,7 +727,7 @@ TAO_DynCommon::seek (CORBA::Long slot)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  if (this->has_components_ == 0)
+  if (!this->has_components_)
     {
       ACE_UNUSED_ARG (slot);
       this->current_position_ = -1;
@@ -764,7 +766,7 @@ TAO_DynCommon::next ()
 
   CORBA::Long const component_count = static_cast<CORBA::Long> (this->component_count_);
 
-  if (this->has_components_ == 0
+  if (!this->has_components_
       || this->current_position_ + 1 >= component_count)
     {
       this->current_position_ = -1;

@@ -640,7 +640,7 @@ order_merged_sequence (TAO_Preference_Interpreter& pref_inter,
   CORBA::ULong length = offers.length ();
 
   // Grab ownership of the offers already in the target sequence.
-  CosTrading::Offer* target_buf = offers.get_buffer (1);
+  CosTrading::Offer* target_buf = offers.get_buffer (true);
 
   // Order the sequence.
   for (j = 0; j < length; j++)
@@ -740,6 +740,7 @@ seen_request_id (TAO_Policies& policies,
                  CosTrading::Admin::OctetSeq const*& seq)
 {
   CORBA::Boolean return_value {};
+  std::unique_ptr<CosTrading::Admin::OctetSeq const> request_id;
 
   seq = policies.request_id ();
 
@@ -1600,7 +1601,7 @@ TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::list_links ()
     link_seq[i++] = CORBA::string_dup ((*links_iter).ext_id_.in ());
 
   // Return a sequence of the buf names.
-  return new CosTrading::LinkNameSeq (i, i, link_seq, 1);
+  return new CosTrading::LinkNameSeq (i, i, link_seq, true);
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>

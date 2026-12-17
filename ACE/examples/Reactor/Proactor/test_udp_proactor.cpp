@@ -210,7 +210,7 @@ Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
   result.message_block ()->release ();
 
   // Note that we are done with the test.
-  done++;
+  ++done;
 }
 
 /**
@@ -367,7 +367,7 @@ Sender::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
   result.message_block ()->release ();
 
   // Note that we are done with the test.
-  done++;
+  ++done;
 }
 
 static int

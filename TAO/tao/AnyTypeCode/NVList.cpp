@@ -258,12 +258,12 @@ CORBA::NVList::_tao_incoming_cdr (TAO_InputCDR &cdr,
   // @@ There are other cases where we can use lazy evaluation, for
   //    example if the list is not empty but the anys own all their
   //    objects.
-  if (lazy_evaluation == false && this->max_ == 0)
+  if (!lazy_evaluation && this->max_ == 0)
     {
       lazy_evaluation = true;
     }
 
-  if (lazy_evaluation == false)
+  if (!lazy_evaluation)
     {
       this->_tao_decode (cdr, flag);
       return;
@@ -445,11 +445,11 @@ CORBA::NVList::_lazy_has_arguments () const
 {
   if (this->incoming_ != nullptr)
     {
-      return this->incoming_->length () <= 1 ? false : true;
+      return this->incoming_->length () > 1;
     }
   else
     {
-      return this->count () <= 1 ? false : true;
+      return this->count () > 1;
     }
 }
 

@@ -74,7 +74,7 @@ TAO_CORBALOC_Parser::parse_string_rir_helper (char const *ior, CORBA::ORB_ptr or
   char const *objkey = ior + rir_token_len;
   if (*objkey == '/') // there is an explicit object key, which may
                       // validly be null.
-    objkey++;
+    ++objkey;
 
   CORBA::Object_var rir_obj =
     orb->resolve_initial_references (*objkey == '\0' ? "NameService" : objkey);
@@ -252,7 +252,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   if (ior[0] != ':' && ACE_OS::strncmp (ior,iiop_token,iiop_token_len) != 0)
     {
       canonical_endpoint.set (separator+1,
-                              prot_addr_len - (separator - ior) - 1,1);
+                              prot_addr_len - (separator - ior) - 1,true);
       return;
     }
 
@@ -262,7 +262,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   separator = std::strchr (addr_base,'@');
   if (separator != nullptr && separator < addr_tail)
     {
-      canonical_endpoint.set (addr_base,(separator - addr_base)+1,1);
+      canonical_endpoint.set (addr_base,(separator - addr_base)+1,true);
       addr_base = separator + 1;
     }
   else
@@ -310,16 +310,14 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   if (separator != nullptr && separator < addr_tail)
     {
       // we have a port number
-      raw_host.set (addr_base, (separator - addr_base), 1);
-      raw_port.set (separator, (addr_tail - separator), 1);
+      raw_host.set (addr_base, (separator - addr_base), true);
+      raw_port.set (separator, (addr_tail - separator), true);
     }
   else
     {
       // we must default port #
       if (addr_base < addr_tail)
-        {
-          raw_host.set (addr_base, (addr_tail - addr_base),1);
-        }
+        raw_host.set (addr_base, (addr_tail - addr_base), true);
       raw_port.set (":2809");
     }
 

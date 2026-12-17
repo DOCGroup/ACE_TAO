@@ -92,9 +92,9 @@ public:
 
   /**
    * Is the specified token in the collection?
-   * Returns 1 when the specified token is in the collection, 0 otherwise.
+   * Returns true when the specified token is in the collection.
    */
-  int is_member (ACE_Token_Proxy const &token);
+  bool is_member (const ACE_Token_Proxy &token);
 
 // = Collective operation semantics.
 

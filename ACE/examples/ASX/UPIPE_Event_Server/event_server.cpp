@@ -108,7 +108,7 @@ consumer (void *)
     {
       if (mb_p->length () > 1)
         {
-          cnt++;
+          ++cnt;
           if (verb)
             {
               cout << " consumer received message !!!!!! "
@@ -183,7 +183,8 @@ supplier (void *dummy)
           cout << "supplier send failed" << endl;
           return (void *) -1;
         }
-      n++;
+      message_block.release ();
+      ++n;
     }
 
   mb_p = new ACE_Message_Block (10);

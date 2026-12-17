@@ -101,14 +101,14 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
               int k = j;
 
-              for (; buffer[k] != delim; k--)
+              for (; buffer[k] != delim; ++k)
                 {
                   // No action.
                 }
 
-              k--;
+              --k;
 
-              for (; buffer[k] != delim; k--)
+              for (; buffer[k] != delim; ++k)
                 {
                   // No action.
                 }
@@ -148,7 +148,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   if (buffer[j - 1] == delim)
     {
-      j--;
+      --j;
     }
 
   buffer[j] ='\0';
@@ -407,11 +407,11 @@ void TestServer::run ()
     {
       ACE_Time_Value tv(useItLoseItSecs_);
       orb_->run (tv);
-    } while (orb_->orb_core()->has_shutdown() == 0
-      && servant_->acknowledgeHit ());
+    } while (!orb_->orb_core ()->has_shutdown ()
+             && servant_->acknowledgeHit ());
   }
 
-  if (orb_->orb_core()->has_shutdown() != 0)
+  if (orb_->orb_core ()->has_shutdown ())
   {
     ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) ended.\n",
                serverID_, serverInstanceID_));

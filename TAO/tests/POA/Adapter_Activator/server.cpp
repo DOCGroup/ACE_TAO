@@ -104,7 +104,7 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
       servant->_remove_ref ();
 
       // Finally everything is fine
-      return 1;
+      return true;
     }
   else if (std::strcmp (name, "secondPOA") == 0)
     {
@@ -135,7 +135,7 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
       servant->_remove_ref ();
 
       // Finally everything is fine
-      return 1;
+      return true;
     }
   else
     {

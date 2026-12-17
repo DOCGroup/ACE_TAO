@@ -349,7 +349,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_SSLIOP_Endpoint const *endp =
@@ -357,22 +357,18 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-  {
-    return 0;
-  }
+    return false;
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
 
   for (size_t i = 0; i < this->endpoint_count_; ++i)
     {
       if (iiop->port () == this->addrs_[i].get_port_number ()
-          && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
-      {
-        return 1;
-      }
+          && ACE_OS::strcmp (iiop->host (), this->hosts_[i]) == 0)
+        return true;
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -525,7 +521,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
     {
       ACE_INET_Addr a(addr);
 
-      int found_a_port = 0;
+      bool found_a_port = false;
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
       for (ACE_UINT32 p = requested_port; p <= last_port; p++)
@@ -547,7 +543,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
                                         0, 0, 0, 1,
                                         this->reuse_addr_) != -1)
             {
-              found_a_port = 1;
+              found_a_port = true;
               break;
             }
         }

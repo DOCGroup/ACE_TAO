@@ -21,9 +21,6 @@ Task_Entry::Task_Entry ()
     dfs_status_ (NOT_VISITED),
     discovered_ (-1),
     finished_ (-1),
-    is_thread_delineator_ (0),
-    has_unresolved_remote_dependencies_ (0),
-    has_unresolved_local_dependencies_ (0),
     calls_ (),
     callers_ ()
 {
@@ -206,7 +203,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved remote dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_remote_dependencies (1);
+              this->has_unresolved_remote_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
@@ -229,7 +226,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved local dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_local_dependencies (1);
+              this->has_unresolved_local_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
@@ -307,7 +304,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved remote dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_remote_dependencies (1);
+              this->has_unresolved_remote_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
@@ -330,7 +327,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved local dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_local_dependencies (1);
+              this->has_unresolved_local_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
@@ -710,13 +707,13 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
   // lowest arrival time first
   if (this->arrival_ != d.arrival_)
   {
-    return this->arrival_ < d.arrival_ ? true : false;
+    return this->arrival_ < d.arrival_;
   }
 
   // highest priority second
   if (this->priority_ != d.priority_)
   {
-    return this->priority_ > d.priority_ ? true : false;
+    return this->priority_ > d.priority_;
   }
 
   // lowest laxity (highest dynamic sub-priority) third Just use low
@@ -733,12 +730,11 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
 
   if (this_laxity != that_laxity)
   {
-    return (this_laxity < that_laxity) ? true : false;
+    return this_laxity < that_laxity;
   }
 
   // finally, by higher importance
-  return (task_entry ().rt_info ()->importance >
-          d.task_entry ().rt_info ()->importance) ? true : false;
+  return task_entry ().rt_info ()->importance > d.task_entry ().rt_info ()->importance;
 }
 
 Dispatch_Entry_Link::Dispatch_Entry_Link (Dispatch_Entry &d)

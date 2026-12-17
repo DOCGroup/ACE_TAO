@@ -36,7 +36,7 @@ int Quoter_Factory_i::init ()
                   Quoter_i *[this->quoter_num_],
                   -1);
 
-  for (size_t i = 0; i < this->quoter_num_; i++)
+  for (size_t i = 0; i < this->quoter_num_; ++i)
     {
       ACE_NEW_RETURN (this->my_quoters_[i],
                       Quoter_i("x",  // name
@@ -148,7 +148,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       // Now it is known that there is at least one factory.
       Stock::Quoter_var quoter_var;
 
-      for (u_int i = 0; i < factories_ptr->length (); i++)
+      for (CORBA::ULong i = 0; i < factories->length (); ++i)
       {
         // Get the first object reference to a factory.
         CORBA::Object_ptr generic_FactoryObj_ptr = (*factories_ptr)[i];

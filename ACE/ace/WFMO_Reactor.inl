@@ -335,13 +335,9 @@ ACE_INLINE int
 ACE_WFMO_Reactor_Handler_Repository::scheduled_for_deletion (size_t slot) const
 {
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
-    {
-      return this->current_info_[slot].delete_entry_ == true;
-    }
+    return this->current_info_[slot].delete_entry_;
   else
-    {
-      return this->current_info_[slot + 1].delete_entry_ == true;
-    }
+    return this->current_info_[slot + 1].delete_entry_;
 }
 
 ACE_INLINE int
@@ -497,12 +493,12 @@ ACE_WFMO_Reactor::register_handler (ACE_Event_Handler *event_handler,
   // This GUARD is necessary since we are updating shared state.
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
-  return this->handler_rep_.bind_i (0,
+  return this->handler_rep_.bind_i (false,
                                     event_handler,
                                     0,
                                     ACE_INVALID_HANDLE,
                                     event_handle,
-                                    0);
+                                    false);
 }
 
 ACE_INLINE int
@@ -998,7 +994,7 @@ ACE_WFMO_Reactor::register_handler (ACE_Sig_Set const &sigset,
   int result = 0;
 
 #if (ACE_NSIG > 0)
-  for (int s = 1; s < ACE_NSIG; s++)
+  for (int s = 1; s < ACE_NSIG; ++s)
     if (sigset.is_member (s)
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
@@ -1031,7 +1027,7 @@ ACE_WFMO_Reactor::remove_handler (ACE_Sig_Set const &sigset)
   int result = 0;
 
 #if (ACE_NSIG > 0)
-  for (int s = 1; s < ACE_NSIG; s++)
+  for (int s = 1; s < ACE_NSIG; ++s)
     if (sigset.is_member (s)
         && this->signal_handler_->remove_handler (s) == -1)
       result = -1;

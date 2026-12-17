@@ -92,7 +92,7 @@ Read_Handler::open (void *)
   const int max_priority = 15;
 
   this->priority (ACE_Event_Handler::LO_PRIORITY + started_ % max_priority);
-  started_++;
+  ++started_;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) created svc_handler for handle %H ")
@@ -121,11 +121,9 @@ Read_Handler::handle_input (ACE_HANDLE h)
       }
 
       if (result != 0)
-        {
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
-                      ACE_TEXT ("Read_Handler::handle_input")));
-        }
-      waiting_--;
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
+                    ACE_TEXT ("Read_Handler::handle_input")));
+      --waiting_;
 
       if (waiting_ == 0)
         {
@@ -195,7 +193,7 @@ client (void *arg)
   options.timeout (msec);
 
   // Try up to <max_retries> to connect to the server.
-  for (int i = 0; i < max_retries; i++)
+  for (int i = 0; i < max_retries; ++i)
     {
       if (connector.connect (writer,
                              *connection_addr,
@@ -284,7 +282,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       std::unique_ptr<ACE_Select_Reactor> auto_impl (impl_ptr);
 
       ACE_Reactor *reactor_ptr;
-      ACE_NEW_RETURN (reactor_ptr, ACE_Reactor (impl_ptr, 1), -1);
+      ACE_NEW_RETURN (reactor_ptr, ACE_Reactor (impl_ptr, true), -1);
       auto_impl.release ();   // ACE_Reactor dtor will take it from here
       std::unique_ptr<ACE_Reactor> auto_reactor (reactor_ptr);
       reactor = std::move (auto_reactor);

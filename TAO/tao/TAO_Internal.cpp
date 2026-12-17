@@ -1028,7 +1028,7 @@ namespace
               {
                 // Later, replace all of these
                 // warning this turns on a daemon.
-                ACE::debug (1);
+                ACE::debug (true);
               }
 
             arg_shifter.consume_arg ();
@@ -1060,7 +1060,7 @@ namespace
                           ACE_TCHAR **argv,
                           bool &skip_service_config_open)
   {
-    bool with_global_gestalt = true;
+    bool with_global_gestalt {true};
 
     ACE_Arg_Shifter arg_shifter (argc, argv);
 

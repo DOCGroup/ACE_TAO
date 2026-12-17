@@ -137,7 +137,7 @@ SendEvent (int id)
 
   try
   {
-    for (unsigned int i = 0; i < supplier_count; i++)
+    for (unsigned int i = 0; i < supplier_count; ++i)
     {
       suppliers[i]->send_event (event);
     }
@@ -152,7 +152,7 @@ static void
 create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for (unsigned int i = 0; i < supplier_count; i++)
+  for (unsigned int i = 0; i < supplier_count; ++i)
   {
     ACE_NEW_THROW_EX (suppliers[i],
       TAO_Notify_Tests_StructuredPushSupplier (),
@@ -186,7 +186,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ASSERT(status == 0);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 0);
+      client.create_event_channel ("MyEventChannel", false);
 
     CORBA::ORB_ptr orb = client.orb ();
 

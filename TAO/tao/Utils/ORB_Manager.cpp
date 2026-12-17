@@ -182,8 +182,7 @@ TAO_ORB_Manager::run (ACE_Time_Value &tv)
 int
 TAO_ORB_Manager::fini ()
 {
-  PortableServer::POA_var const poa = this->poa_;
-  CORBA::ORB_var const orb = this->orb_;
+  this->poa_->destroy (true, true);
 
   this->child_poa_   = PortableServer::POA::_nil ();
   this->poa_         = PortableServer::POA::_nil ();
@@ -261,7 +260,14 @@ TAO_ORB_Manager::~TAO_ORB_Manager ()
 {
   try
     {
-      this->fini ();
+      if (!CORBA::is_nil (this->poa_.in ()))
+        {
+          this->poa_->destroy (true, true);
+        }
+      if (!CORBA::is_nil (this->orb_.in ()))
+        {
+          this->orb_->destroy ();
+        }
     }
   catch (...)
     {

@@ -70,7 +70,7 @@ public:
 
 protected:
   /// The Collection
-  COLLECTION* collection_;
+  COLLECTION* collection_ {};
 
   /// Count of PROXY's connected in the collection;
   int count_ {};

@@ -55,8 +55,8 @@ TAO_EC_Kokyu_Scheduling::schedule_event (RtecEventComm::EventSet const &event,
     {
       RtecEventComm::Event const & e = event[j];
       RtecEventComm::Event* buffer =
-        const_cast<RtecEventComm::Event*> (std::addressof (e));
-      RtecEventComm::EventSet single_event (1, 1, buffer, 0);
+        const_cast<RtecEventComm::Event*> (&e);
+      RtecEventComm::EventSet single_event (1, 1, buffer, false);
 
       TAO_EC_QOS_Info qos_info;
 

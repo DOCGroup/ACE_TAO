@@ -235,11 +235,13 @@ create_reactor ()
       return singleton_reactor;
     }
 
-  ACE_Reactor *reactor = 0;
-  ACE_NEW_RETURN (reactor,
-                  ACE_Reactor (impl,
-                               1),
-                  0);
+  std::unique_ptr<ACE_Reactor_Impl> impl (impl_raw);
+  ACE_Reactor *reactor_raw {};
+  ACE_NEW_RETURN (reactor_raw,
+                  ACE_Reactor (impl.get (),
+                               true),
+                  nullptr);
+  impl.release ();
 
   return reactor;
 }

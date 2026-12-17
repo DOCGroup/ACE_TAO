@@ -60,9 +60,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core,
                           ::SSLIOP::SSL const * ssl_component);
 
-      /// Profile constructor. ssl_only != 0 will force secure
-      /// connections, pnly.
-      TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, int ssl_only = 0);
+      /// Profile constructor. When ssl_only is true, only secure
+      /// connections are used.
+      explicit TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, bool ssl_only = false);
 
 
       /// @name Profile.h overrides
@@ -160,7 +160,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
        * Most likely the parse_string() will supply a subset of the
        * attributes - port number, for instance.
        */
-      int ssl_only_;
+      bool ssl_only_ {};
     };
 
 //   }  // End SSLIOP namespace.

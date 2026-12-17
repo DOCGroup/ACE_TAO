@@ -302,9 +302,7 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   // Make sure we have a TAO_DIOP_Profile.
   if (op == nullptr)
-  {
-    return 0;
-  }
+    return false;
 
   // Check endpoints equivalence.
   TAO_DIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
@@ -372,7 +370,7 @@ TAO_DIOP_Profile::add_endpoint (TAO_DIOP_Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
 
 char *
@@ -486,7 +484,7 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
     {
       ACE_CString tmp;
       size_t len = pos - host;
-      tmp.set (this->endpoint_.host (), len, 1);
+      tmp.set (this->endpoint_.host (), len, true);
       encap.write_string (tmp.c_str ());
     }
   else

@@ -469,8 +469,12 @@ protected:
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 
-  /// @return 1 if @a c is XML whitespace, otherwise 0.
-  int is_whitespace (ACEXML_Char const c) const;
+  /**
+   * Check if a character @a c is a whitespace.
+   *
+   * @retval true if @a c is a valid white space character, false otherwise.
+   */
+  bool is_whitespace (ACEXML_Char const c) const;
 
   /// @return 1 if @a c is an XML character, otherwise 0.
   int isChar (ACEXML_UCS4 c) const;

@@ -67,7 +67,7 @@ TAO_Notify_EventChannelFactory::destroy ()
   properties->orb (CORBA::ORB::_nil ());
   properties->default_poa (PortableServer::POA::_nil ());
 
-  ec_container_.reset( nullptr );
+  ec_container_.reset (nullptr);
 }
 
 void
@@ -113,7 +113,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
 
   this->load_event_persistence ();
 
-  if (TAO_Notify_PROPERTIES::instance()->validate_client() == true)
+  if (TAO_Notify_PROPERTIES::instance()->validate_client())
   {
     TAO_Notify_validate_client_Task* validate_client_task {};
     ACE_NEW_THROW_EX (validate_client_task,
@@ -432,7 +432,7 @@ TAO_Notify_EventChannelFactory::unregister_callback (
 CORBA::Boolean
 TAO_Notify_EventChannelFactory::is_alive ()
 {
-  return CORBA::Boolean (1);
+  return true;
 }
 
 void

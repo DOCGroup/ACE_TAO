@@ -14,7 +14,7 @@ TAO_Offer_Importer::perform_queries ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Importer::Federated Query.\n"));
 
   TAO_Policy_Creator policies;
-  policies.exact_type_match (0);
+  policies.exact_type_match (false);
   policies.search_card (16*NUM_OFFERS);
   policies.match_card (16*NUM_OFFERS);
   policies.return_card (16*NUM_OFFERS);
@@ -28,7 +28,7 @@ TAO_Offer_Importer::perform_directed_queries ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Importer::Directed Query.\n"));
 
   TAO_Policy_Creator policies;
-  policies.exact_type_match (0);
+  policies.exact_type_match (false);
   policies.search_card (16*NUM_OFFERS);
   policies.match_card (16*NUM_OFFERS);
   policies.return_card (16*NUM_OFFERS);
@@ -87,7 +87,7 @@ TAO_Offer_Importer::perform_directed_queries ()
               trader_name[0] = CORBA::string_dup (link_name_seq[0u]);
               trader_name[1] = CORBA::string_dup (link_name_seq2[i]);
               policies.starting_trader (new CosTrading::TraderName
-                                        (2, 2, trader_name, 1));
+                                        (2, 2, trader_name, true));
 
               this->perform_queries_with_policies (policies);
             }
@@ -120,10 +120,10 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
         (char*) TT_Info::REMOTE_IO_PROPERTY_NAMES[TT_Info::HOST_NAME]
       };
 
-      CosTrading::PropertyNameSeq prop_name_seq (4, 4, props, 0);
+      CosTrading::PropertyNameSeq prop_name_seq (4, 4, props, false);
       desired_props.prop_names (prop_name_seq);
 
-      for (int i = 0; i < TT_Info::NUM_QUERIES; i++)
+      for (int i = 0; i < TT_Info::NUM_QUERIES; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "\n"));
           ACE_DEBUG ((LM_DEBUG, "*** Performing query for %C.\n", TT_Info::QUERIES[i][0]));
@@ -193,7 +193,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                 ACE_DEBUG ((LM_DEBUG, "*** Limits Applied:\n\n"));
               }
 
-              for (int length = limits_applied->length (), j = 0; j < length; j++)
+              for (int length = limits_applied->length (), j = 0; j < length; ++j)
                 {
                   char const *policy_name = (*limits_applied.ptr ())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",
@@ -218,7 +218,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
       ACE_DEBUG ((LM_DEBUG, "Offers in the sequence:\n"));
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
-      for (CORBA::ULong i = 0; i < offer_seq.length (); i++)
+      for (CORBA::ULong i = 0; i < offer_seq.length (); ++i)
         {
           // Call back to the exported object.
           // FIXME: shouldn't this be done in a separate 'verify_results' method?
@@ -228,7 +228,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
 
           remote_output->confirm ();
 
-          TT_Info::dump_properties (offer_seq[i].properties, 1);
+          TT_Info::dump_properties (offer_seq[i].properties, true);
           ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
         }
 
@@ -247,7 +247,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
               CORBA::ULong how_many = 100;
               any_left = offer_iterator->next_n (how_many, offers.out ());
 
-              for (CORBA::ULong i = 0; i < offers->length (); i++)
+              for (CORBA::ULong i = 0; i < offers->length (); ++i)
                 {
                   // Call back to the exported object.
                   // FIXME: shouldn't this be done in a separate 'verify_results' method?
@@ -258,7 +258,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
                   remote_output->confirm ();
 
                   CosTrading::PropertySeq& props = (*offers)[i].properties;
-                  TT_Info::dump_properties (props, 1);
+                  TT_Info::dump_properties (props, true);
 
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
                 }

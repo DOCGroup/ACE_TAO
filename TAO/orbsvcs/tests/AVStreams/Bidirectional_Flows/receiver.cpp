@@ -122,7 +122,7 @@ Receiver_Callback::handle_destroy ()
     {
       try
         {
-          TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+          TAO_AV_CORE::instance ()->orb ()->shutdown (false);
         }
       catch (CORBA::Exception const &ex)
         {
@@ -176,7 +176,7 @@ Receiver::parse_args (int argc,
           this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown Option\n"));

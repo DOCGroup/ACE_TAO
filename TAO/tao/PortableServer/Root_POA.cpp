@@ -311,8 +311,7 @@ TAO_Root_POA::~TAO_Root_POA ()
 void
 TAO_Root_POA::complete_destruction_i ()
 {
-  bool doing_complete_destruction =
-    this->waiting_destruction_ != false;
+  bool doing_complete_destruction = this->waiting_destruction_;
 
   // No longer awaiting destruction.
   this->waiting_destruction_ = false;
@@ -619,7 +618,7 @@ TAO_Root_POA::find_POA_i (ACE_CString const &child_name,
               // Check our state
               this->check_state ();
 
-              CORBA::Boolean success {};
+              CORBA::Boolean success {false};
 
               {
                 // ATTENTION: Trick locking here, see class header for details
@@ -1061,7 +1060,7 @@ TAO_Root_POA::add_ior_component_to_profile (
 {
   // Add the given tagged component to all profiles matching the given
   // ProfileId.
-  bool found_profile {};
+  bool found_profile {false};
 
   CORBA::ULong const profile_count = mprofile.profile_count ();
 
@@ -1080,10 +1079,10 @@ TAO_Root_POA::add_ior_component_to_profile (
   // According to the Portable Interceptor specification, we're
   // supposed to throw a CORBA::BAD_PARAM exception if no profile
   // matched the given ProfileId.
-  if (found_profile == false)
-    {
-      throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 29, CORBA::COMPLETED_NO);
-    }
+  if (!found_profile)
+  {
+    throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 29, CORBA::COMPLETED_NO);
+  }
 }
 
 void
@@ -1116,7 +1115,7 @@ TAO_Root_POA::activate_object (PortableServer::Servant servant)
 {
   while (1)
     {
-      bool wait_occurred_restart_call {};
+      bool wait_occurred_restart_call {false};
 
       // Lock access for the duration of this transaction.
       TAO_POA_GUARD_RETURN (nullptr);
@@ -1146,7 +1145,7 @@ TAO_Root_POA::activate_object_with_id (PortableServer::ObjectId const &id,
 {
   while (1)
     {
-      bool wait_occurred_restart_call {};
+      bool wait_occurred_restart_call {false};
 
       // Lock access for the duration of this transaction.
       TAO_POA_GUARD;
@@ -1410,9 +1409,9 @@ TAO_Root_POA::is_poa_generated (CORBA::Object_ptr reference,
   TAO::ObjectKey_var const key = reference->_key ();
 
   TAO_Object_Adapter::poa_name poa_system_name;
-  CORBA::Boolean is_root {};
-  CORBA::Boolean is_persistent {};
-  CORBA::Boolean is_system_id {};
+  CORBA::Boolean is_root {false};
+  CORBA::Boolean is_persistent {false};
+  CORBA::Boolean is_system_id {false};
   TAO::Portable_Server::Temporary_Creation_Time poa_creation_time;
 
   int const result = this->parse_key (key.in (),
@@ -1676,7 +1675,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
       poa_system_name.replace (poa_name_size,
                                poa_name_size,
                                (CORBA::Octet *) key_data + starting_at,
-                               0);
+                               false);
 
       starting_at += poa_name_size;
     }
@@ -1721,7 +1720,7 @@ TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
                   TAO::ObjectKey (buffer_size,
                                   buffer_size,
                                   buffer,
-                                  1),
+                                  true),
                   nullptr);
 
   return key;
@@ -1825,8 +1824,8 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
     }
 }
 
-int
-TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
+bool
+TAO_Root_POA::is_poa_generated_id (const PortableServer::ObjectId &id)
 {
 #if defined (POA_NAME_IN_POA_GENERATED_ID)
 
@@ -1842,7 +1841,7 @@ TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return 1;
+  return true;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }
@@ -1884,9 +1883,9 @@ TAO_Root_POA::parse_ir_object_key (TAO::ObjectKey const &object_key,
                                    PortableServer::ObjectId &user_id)
 {
   TAO_Object_Adapter::poa_name poa_system_name;
-  CORBA::Boolean is_root {};
-  CORBA::Boolean is_persistent {};
-  CORBA::Boolean is_system_id {};
+  CORBA::Boolean is_root {false};
+  CORBA::Boolean is_persistent {false};
+  CORBA::Boolean is_system_id {false};
   TAO::Portable_Server::Temporary_Creation_Time poa_creation_time;
 
   return TAO_Root_POA::parse_key (object_key,
@@ -2095,7 +2094,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                   TAO_Acceptor_Filter *filter,
                                   TAO_Acceptor_Registry &acceptor_registry)
 {
-  bool error = false;
+  bool error {false};
 
   // Count the number of endpoints.
   size_t const profile_count = acceptor_registry.endpoint_count ();

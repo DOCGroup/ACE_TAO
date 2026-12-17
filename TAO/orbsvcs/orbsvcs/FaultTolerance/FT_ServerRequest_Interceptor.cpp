@@ -101,8 +101,7 @@ namespace TAO
 
     CORBA::Boolean byte_order {};
 
-    if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-    {
+    if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
       return;
     }
 
@@ -110,8 +109,7 @@ namespace TAO
 
     FT::FTGroupVersionServiceContext fgvsc;
 
-    if ((cdr >> fgvsc) == 0)
-    {
+    if (!(cdr >> fgvsc))
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
     }
 

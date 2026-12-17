@@ -41,7 +41,6 @@ AMI_Replication_Strategy::make_primary_strategy()
   if (result->activate() == 0)
   {
     return holder.release();
-  }
   return nullptr;
 }
 

@@ -6,7 +6,7 @@
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/CDR.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -14,6 +14,8 @@ TAO_DynEnum_i::TAO_DynEnum_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
 {
 }
+
+TAO_DynEnum_i::~TAO_DynEnum_i () = default;
 
 void
 TAO_DynEnum_i::init_common ()

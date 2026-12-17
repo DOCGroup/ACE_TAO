@@ -29,7 +29,10 @@ class TAO_DynamicAny_Export TAO_DynValueCommon_i
     public virtual TAO_DynAny_i
 {
 public:
-  // = Use copy() or assign() instead of these.
+  explicit TAO_DynValueCommon_i (CORBA::Boolean allow_truncation = true);
+
+  ~TAO_DynValueCommon_i () override;
+
   TAO_DynValueCommon_i (TAO_DynValueCommon_i const &src) = delete;
   TAO_DynValueCommon_i &operator= (TAO_DynValueCommon_i const &src) = delete;
   TAO_DynValueCommon_i (TAO_DynValueCommon_i &&) = delete;

@@ -104,7 +104,7 @@ void
 MIF_Scheduler::incr_thr_count ()
 {
   lock_.acquire ();
-  wait_++;
+  ++wait_;
   lock_.release ();
 }
 
@@ -125,7 +125,7 @@ MIF_Scheduler::wait ()
 void
 MIF_Scheduler::resume_main ()
 {
-  wait_--;
+  --wait_;
   wait_cond_.signal ();
 }
 
@@ -319,7 +319,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
   srv_con.context_data.length (cxt_data_length);
 
   int i = 0;
-  for (;i < guid_length;i++)
+  for (;i < guid_length;++i)
     {
       srv_con.context_data [i] = seq_buf [i];
     }
@@ -332,13 +332,13 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
                   sizeof (importance));
 
   int j = 0;
-  for (;i < cxt_data_length;i++)
+  for (;i < cxt_data_length;++i)
     {
       srv_con.context_data [i] = int_buf [j++];
     }
 
   request_info->add_request_service_context (srv_con,
-                                             0);
+                                             false);
 
   lock_.acquire ();
   if (ready_que_.message_count () > 0)
@@ -426,7 +426,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
       CORBA::OctetSeq int_buf (sizeof (long));
       int_buf.length (int_buf.maximum ());
       int i = sizeof (long);
-      for (unsigned int j = 0;j < sizeof (int);j++)
+      for (unsigned int j = 0;j < sizeof (int);++j)
         {
           int_buf [j] = serv_cxt->context_data [i++];
         }

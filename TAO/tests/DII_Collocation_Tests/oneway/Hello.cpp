@@ -32,7 +32,7 @@ Test_Simple_Test_i::~Test_Simple_Test_i ()
 
 void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {
-  error_count --;
+  --error_count;
 }
 
 Hello::Hello (CORBA::ORB_ptr orb,

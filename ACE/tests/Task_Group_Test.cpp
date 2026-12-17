@@ -33,7 +33,7 @@ Waiter_Task::svc()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|grp_id=%d) waiting for thread cancellation.\n"), this->grp_id ()));
 
-  run_count++;
+  ++run_count;
 
   // wait until canceled
   while (!ACE_Task_Base::thr_mgr ()->testcancel (ACE_OS::thr_self ()))
@@ -44,7 +44,7 @@ Waiter_Task::svc()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|grp_id=%d) thread cancelled.\n"), this->grp_id ()));
 
-  run_count--;
+  --run_count;
 
   return 0;
 }
@@ -74,7 +74,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
@@ -113,7 +113,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
@@ -170,7 +170,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));

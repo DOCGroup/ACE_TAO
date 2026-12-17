@@ -35,7 +35,7 @@ TAO_ORB_Parameters::TAO_ORB_Parameters ()
   , cache_incoming_by_dotted_decimal_address_ (0)
   , linger_ (-1)
   , accept_error_delay_ (0)
-  , std_profile_components_ (1)
+  , std_profile_components_ (true)
   , ace_sched_policy_ (ACE_SCHED_OTHER)
   , sched_policy_ (THR_SCHED_DEFAULT)
   , scope_policy_ (THR_SCOPE_PROCESS)
@@ -230,7 +230,7 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
   // treated as wildcards.
   bool expect_assign {};
   bool expect_comma {};
-  bool expect_wild = true;
+  bool expect_wild {true};
   bool found_remote {};
 
   for (char const *p = s; *p; ++p) switch (*p)

@@ -98,7 +98,7 @@ namespace TAO
     virtual Storable_Base * create_stream (char const * mode) = 0;
 
     /// The pointer to the actual file I/O (bridge pattern)
-    Storable_Base *fl_;
+    Storable_Base *fl_ {};
 
   private:
     /// Return 0 if successful.
@@ -107,7 +107,7 @@ namespace TAO
     bool redundant_;
 
     /// A flag to keep us from trying to close things more than once.
-    int closed_;
+    bool closed_ {true};
 
     /// The flags that we were opened with
     int rwflags_ {};

@@ -39,15 +39,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), 1);
     }
 
-  for (i = 0; i < size; i++)
-    {
-      buf[i] = 'a';
-    }
+  for (i = 0; i < size; ++i)
+    buf[i] = 'a';
 
   ACE_Str_Buf buffer (buf, size);
 
-  for (i = 0; i < iterations; i++)
-    if (cli_stream.send ((ACE_Str_Buf *) 0,
+  for (i = 0; i < iterations; ++i)
+    if (cli_stream.send (nullptr,
                          &buffer,
                          1,
                          MSG_BAND) == -1)

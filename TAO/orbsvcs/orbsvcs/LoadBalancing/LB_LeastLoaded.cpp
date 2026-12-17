@@ -321,9 +321,9 @@ TAO_LB_LeastLoaded::get_location (
   CORBA::Float min_load = FLT_MAX;  // Start out with the largest
                                     // positive value.
 
-  CORBA::ULong location_index {};
-  CORBA::Boolean found_location {};
-  CORBA::Boolean found_load {};
+  CORBA::ULong location_index = 0;
+  CORBA::Boolean found_location = false;
+  CORBA::Boolean found_load = false;
 
   CORBA::ULong const len = locations.length ();
 
@@ -340,7 +340,7 @@ TAO_LB_LeastLoaded::get_location (
           CosLoadBalancing::LoadList_var current_loads =
             load_manager->get_loads (loc);
 
-          found_load = 1;
+          found_load = true;
 
           CosLoadBalancing::Load load;
           load.value = 0.0;
@@ -420,7 +420,7 @@ TAO_LB_LeastLoaded::get_location (
                         {
                           min_load = load.value;
                           location_index = i;
-                          found_location = 1;
+                          found_location = true;
 
 //                           ORBSVCS_DEBUG ((LM_DEBUG,
 //                                       "** NEW MIN_LOAD == %f\n",
@@ -436,7 +436,7 @@ TAO_LB_LeastLoaded::get_location (
                     {
                       min_load = load.value;
                       location_index = i;
-                      found_location = 1;
+                      found_location = true;
 
 //                       ORBSVCS_DEBUG ((LM_DEBUG,
 //                                   "***** NEW MIN_LOAD == %f\n",
@@ -447,7 +447,7 @@ TAO_LB_LeastLoaded::get_location (
                 {
                   min_load = load.value;
                   location_index = i;
-                  found_location = 1;
+                  found_location = true;
 
 //                   ORBSVCS_DEBUG ((LM_DEBUG,
 //                               "NEW MIN_LOAD == %f\n",

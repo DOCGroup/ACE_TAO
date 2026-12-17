@@ -54,7 +54,7 @@ public:
   TAO_Thread_Lane_Resources &operator= (TAO_Thread_Lane_Resources &&) = delete;
 
   /// Does @a mprofile belong to us?
-  int is_collocated (TAO_MProfile const &mprofile);
+  bool is_collocated (const TAO_MProfile &mprofile);
 
   /// Open the acceptor registry.
   int open_acceptor_registry (TAO_EndpointSet const &endpoint_set,
@@ -143,7 +143,7 @@ public:
 
 private:
   /// Checks if the acceptor registry has been created.
-  int has_acceptor_registry_been_created () const;
+  bool has_acceptor_registry_been_created () const;
 
   /// Helper to get the resource factory in the ORB_Core
   TAO_Resource_Factory *resource_factory ();

@@ -94,7 +94,7 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
     for (int i=0; i<this->payload_size_; i++)
       {
         this->host_byte_order_payload_[i] = this->packet_[index];
-        index++;
+        ++index;
       }
 }
 
@@ -138,10 +138,10 @@ RTP_Packet::RTP_Packet(unsigned char padding,
                           ((0 & 0x1) << 4) |  // extension bit
                           ((csrc_count & 0xf));
 
-  index++;
+  ++index;
   this->packet_[index] = ((marker & 0x1) << 7 ) |
                          ((payload_type & 0x7f));
-  index++;
+  ++index;
   *((ACE_UINT16*)&this->packet_[index]) = (ACE_UINT16)htons(static_cast<u_short> (seq_num));
   index+=2;
   *((ACE_UINT32*)&this->packet_[index]) = (ACE_UINT32)htonl(timestamp);
@@ -174,7 +174,7 @@ RTP_Packet::RTP_Packet(unsigned char padding,
     for (int i=0; i<this->payload_size_; i++)
       {
         this->packet_[index] = data[i];
-        index++;
+        ++index;
       }
 }
 
@@ -262,7 +262,7 @@ RTP_Packet::get_frame_info (TAO_AV_frame_info *frame_info)
   frame_info->format = static_cast<CORBA::Octet> (this->pt());
 }
 
-int
+bool
 RTP_Packet::is_valid ()
 {
   // taken from RFC 1889 - Appendix A.1
@@ -270,29 +270,33 @@ RTP_Packet::is_valid ()
   // make sure the RTP version is correct
   if (this->ver() != RTP_VERSION)
     {
-      return 0;
+      return false;
     }
 
   // make sure the payload type is not SR or RR
   if ((this->pt() == RTCP_PT_SR) || (this->pt() == RTCP_PT_RR))
     {
-      return 0;
+      return false;
     }
 
   // if the p bit is set, the last octet of the packet must contain a valid
   // octet count, in particular, less than the total packet length minus
   // the header size.
   if (this->pad() != 0)
-    if ((unsigned int)this->packet_[this->packet_size_] >=
-        (this->packet_size_ - (12 + this->cc() + this->extension_bytes_)))
-      return 0;
+    {
+      if (static_cast<unsigned int> (this->packet_[this->packet_size_]) >=
+          (this->packet_size_ - (12 + this->cc() + this->extension_bytes_)))
+        {
+          return false;
+        }
+    }
 
   // If there is an extension, it is ignored (taken care of in constructor)
 
   // The length of the packet must be consistent with CC and payload type (if
   // payloads have a known length)
 
-  return 1;
+  return true;
 }
 
 void
@@ -342,7 +346,7 @@ TAO_AV_RTP_Object::handle_input ()
     {
       if ((errno == EADDRNOTAVAIL) || (errno == ECONNRESET))
         {
-          this->connection_gone_ = 1;
+          this->connection_gone_ = true;
           return -1;
         }
       else
@@ -424,7 +428,7 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
                                   (ACE_UINT16)frame->length ()),// data size
                                   -1);
 
-      frame_info->sequence_num ++;
+      ++frame_info->sequence_num;
     }
   else
     {
@@ -480,7 +484,7 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
                                   (ACE_UINT16)frame->length ()),// data size
                                   -1);
 
-      this->sequence_num_ ++;
+      ++this->sequence_num_;
     }
 
   char *data_ptr;
@@ -555,7 +559,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   data_size),                   // data size
                                   -1);
 
-      frame_info->sequence_num ++;
+      ++frame_info->sequence_num;
     }
   else
     {
@@ -613,7 +617,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   data_size),                   // data size
                                   -1);
 
-      this->sequence_num_ ++;
+      ++this->sequence_num_;
     }
 
   char *data_ptr;
@@ -623,10 +627,8 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
   iovec send_iov[ACE_IOV_MAX];
   send_iov [0].iov_base = data_ptr;
   send_iov [0].iov_len  = data_length;
-  for (int i=1;i<iovcnt; i++)
-    {
-      send_iov[i] = iov[i];
-    }
+  for (int i=1;i<iovcnt; ++i)
+    send_iov [i] = iov [i];
   result = this->transport_->send (send_iov, iovcnt);
 
   delete rtp_packet;
@@ -650,7 +652,6 @@ TAO_AV_RTP_Object::TAO_AV_RTP_Object (TAO_AV_Callback *callback,
   : TAO_AV_Protocol_Object (callback, transport)
   , format_ (0)
   , control_object_ (nullptr)
-  , connection_gone_ (0)
 {
   this->sequence_num_ = static_cast<ACE_UINT16> (ACE_OS::rand ());
   this->timestamp_offset_ = ACE_OS::rand ();
@@ -770,9 +771,11 @@ TAO_AV_RTP_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
 {
   TAO_AV_Callback *callback {};
 
-  if( endpoint->get_callback (entry->flowname (), callback) ) {
-    ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
-  }
+  if (endpoint->get_callback (entry->flowname (), callback))
+    {
+      ORBSVCS_ERROR ((LM_ERROR, "(%N,%l) Invalid callback\n"));
+      return nullptr;
+    }
 
   TAO_AV_Protocol_Object *object {};
   ACE_NEW_RETURN (object,

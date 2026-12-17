@@ -53,38 +53,30 @@ Gen_Perf::compute_disjoint_union (char *set1, char *set2, char *set3)
   char *base = set3;
 
   while (*set1 && *set2)
-    {
-      if (*set1 == *set2)
-        {
-          ++set1;
-          ++set2;
-        }
-      else
-        {
-          *set3 = *set1 < *set2 ? *set1++ : *set2++;
-          if (set3 == base || *set3 != *(set3 - 1))
-            {
-              ++set3;
-            }
-        }
-    }
+    if (*set1 == *set2)
+      {
+        ++set1;
+        ++set2;
+      }
+    else
+      {
+        *set3 = *set1 < *set2 ? *set1++ : *set2++;
+        if (set3 == base || *set3 != *(set3 - 1))
+          ++set3;
+      }
 
   while (*set1)
     {
       *set3 = *set1++;
       if (set3 == base || *set3 != *(set3 - 1))
-        {
-          ++set3;
-        }
+        ++set3;
     }
 
   while (*set2)
     {
       *set3 = *set2++;
       if (set3 == base || *set3 != *(set3 - 1))
-        {
-          ++set3;
-        }
+        ++set3;
     }
   *set3 = '\0';
   return ACE_Utils::truncate_cast<int> (set3 - base);
@@ -107,9 +99,7 @@ Gen_Perf::sort_set (char *union_set, int len)
            && Vectors::occurrences[Vectors::character_index (tmp)] <
              Vectors::occurrences[Vectors::character_index (union_set[curr - 1])];
            --curr)
-        {
-          union_set[curr] = union_set[curr - 1];
-        }
+        union_set[curr] = union_set[curr - 1];
 
       union_set[curr] = static_cast<char> (tmp);
     }
@@ -224,21 +214,17 @@ Gen_Perf::change (List_Node *prior, List_Node *curr)
   ++fewest_collisions;
 
   for (char *temp = this->union_set.get (); *temp != '\0'; ++temp)
-    {
-      if (affects_prev (*temp, curr) == 0)
-        {
-          if (option[DEBUGGING])
-            {
-              ACE_DEBUG ((LM_DEBUG,
-                          " by changing asso_value['%c'] (char #%d) to %d\n",
-                          *temp,
-                          temp - this->union_set.get () + 1,
-                          Vectors::asso_values[Vectors::character_index (*temp)]));
-            }
-          // Good, doesn't affect previous hash values, we'll take it.
-          return 0;
-        }
-    }
+    if (affects_prev (*temp, curr) == 0)
+      {
+        if (option[DEBUGGING])
+          ACE_DEBUG ((LM_DEBUG,
+                      " by changing asso_value['%c'] (char #%d) to %d\n",
+                      *temp,
+                      temp - this->union_set.get () + 1,
+                      Vectors::asso_values[Vectors::character_index (*temp)]));
+        // Good, doesn't affect previous hash values, we'll take it.
+        return 0;
+      }
 
   for (List_Node *ptr = this->key_list.head;
        ptr != curr;
@@ -409,16 +395,12 @@ Gen_Perf::compute_perfect_hash ()
       for (List_Node *ptr = this->key_list.head;
            ptr != curr;
            ptr = ptr->next)
-        {
-          if (ptr->hash_value == curr->hash_value)
-            {
-              if (this->change (ptr, curr) == -1)
-                {
-                  return -1;
-                }
-              break;
-            }
-        }
+        if (ptr->hash_value == curr->hash_value)
+          {
+            if (this->change (ptr, curr) == -1)
+              return -1;
+            break;
+          }
       ++num_done;
     }
 
@@ -510,17 +492,13 @@ Gen_Perf::~Gen_Perf ()
       ACE_DEBUG ((LM_DEBUG,
                   "\ndumping occurrence and associated values tables\n"));
       for (int i = 0; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
-        {
-          if (Vectors::occurrences[i])
-            {
-              ACE_DEBUG ((LM_DEBUG,
-                          "Vectors::asso_values[%c] = %6d, Vectors::occurrences[%c] = %6d\n",
-                          i,
-                          Vectors::asso_values[i],
-                          i,
-                          Vectors::occurrences[i]));
-            }
-        }
+        if (Vectors::occurrences[i])
+          ACE_DEBUG ((LM_DEBUG,
+                      "Vectors::asso_values[%c] = %6d, Vectors::occurrences[%c] = %6d\n",
+                      i,
+                      Vectors::asso_values[i],
+                      i,
+                      Vectors::occurrences[i]));
       ACE_DEBUG ((LM_DEBUG,
                   "end table dumping\n"));
     }

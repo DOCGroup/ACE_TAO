@@ -41,7 +41,7 @@ NContextExt_Client_i::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'v':  // output needed
         this->view_ = 0;

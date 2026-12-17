@@ -295,7 +295,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
             success = dyn_enum.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -312,7 +312,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
             success = dyn_struct.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -416,7 +416,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
             success = dyn_array.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -432,7 +432,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
             success = dyn_sequence.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }

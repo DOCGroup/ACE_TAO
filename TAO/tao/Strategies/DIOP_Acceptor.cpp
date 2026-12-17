@@ -219,17 +219,15 @@ TAO_DIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
-TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_DIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_DIOP_Endpoint const *endp =
     dynamic_cast<TAO_DIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    {
-      return 0;
-    }
+    return false;
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
@@ -240,11 +238,11 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       // https://github.com/DOCGroup/bugzilla/issues/1220
       //
       if (endp->port () == this->addrs_[i].get_port_number ()
-          && std::strcmp (endp->host (), this->hosts_[i]) == 0)
-        return 1;  // Collocated
+          && ACE_OS::strcmp (endp->host (), this->hosts_[i]) == 0)
+        return true;  // Collocated
     }
 
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int
@@ -438,7 +436,7 @@ TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
 
   ACE_INET_Addr a(addr);
   bool found_a_port {};
-  for (ACE_UINT32 p = requested_port; p <= last_port; p++)
+  for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
     {
       ACE_NEW_RETURN (this->connection_handler_,
                       TAO_DIOP_Connection_Handler (this->orb_core_),
@@ -822,9 +820,7 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
-      {
-        lo_cnt++;
-      }
+      ++lo_cnt;
 
 #if defined (ACE_HAS_IPV6)
   size_t ipv4_cnt {};
@@ -1020,7 +1016,7 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
           return -1;
         }
 
-      host_cnt++;
+      ++host_cnt;
     }
 
   return 0;

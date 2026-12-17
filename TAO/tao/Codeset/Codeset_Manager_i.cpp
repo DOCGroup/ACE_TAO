@@ -484,8 +484,9 @@ TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
         continue;
       }
 
-      cs_comp.conversion_code_sets[index++] =
-        tlist->translator_factory_->tcs();
+      cs_comp.conversion_code_sets[index] =
+        tlist.translator_factory_->tcs();
+      ++index;
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,

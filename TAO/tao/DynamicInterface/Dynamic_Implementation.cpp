@@ -35,8 +35,8 @@ TAO_DynamicImplementation::_this ()
   // Create a object.
   CORBA::Object_ptr retval = CORBA::Object_ptr ();
   ACE_NEW_RETURN (retval,
-                  CORBA::Object (stub,
-                                 1,
+                  CORBA::Object (stub.get (),
+                                 true,
                                  this),
                   CORBA::Object::_nil ());
 

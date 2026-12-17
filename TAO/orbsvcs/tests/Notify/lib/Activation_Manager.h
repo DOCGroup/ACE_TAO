@@ -80,8 +80,8 @@ public:
   void done (TAO_Notify_Tests_Periodic_Supplier* supplier) override;
   void done (TAO_Notify_Tests_Periodic_Consumer* consumer) override;
 
-  // Dump stats gathered during exec..
-  void dump_stats (int dump_samples);
+  /// Dumps statistics gathered during execution.
+  void dump_stats (bool dump_samples);
 
   // Returns 0 if the file could be opened for write.
   int ior_output_file (ACE_TCHAR const *file_name);
