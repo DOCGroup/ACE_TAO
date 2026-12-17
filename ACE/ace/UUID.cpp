@@ -157,114 +157,27 @@ namespace ACE_Utils
         return;
       }
 
-    if (uuid_string.length () == NIL_UUID.to_string ()->length ())
-      {
-        // This might seem quite strange this being in ACE, but it
-        // seems to be a bit difficult to write a facade for ::sscanf
-        // because some compilers dont support vsscanf, including
-        // MSVC. It appears that most platforms support sscanf though
-        // so we need to use it directly.
-        int const nScanned =
+    int const nScanned =
 #if defined (ACE_HAS_TR24731_2005_CRT)
-          sscanf_s (
-                   uuid_string.c_str (),
-                   "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                   &time_low,
-                   &time_mid,
-                   &time_hi_and_version,
-                   &clock_seq_hi_and_reserved,
-                   &clock_seq_low,
-                   std::addressof (node[0]),
-                   std::addressof (node[1]),
-                   std::addressof (node[2]),
-                   std::addressof (node[3]),
-                   std::addressof (node[4]),
-                   std::addressof (node[5])
-                   );
+      ::sscanf_s
 #else
-          ::sscanf (
-                   uuid_string.c_str (),
-                   "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                   &time_low,
-                   &time_mid,
-                   &time_hi_and_version,
-                   &clock_seq_hi_and_reserved,
-                   &clock_seq_low,
-                   std::addressof (node[0]),
-                   std::addressof (node[1]),
-                   std::addressof (node[2]),
-                   std::addressof (node[3]),
-                   std::addressof (node[4]),
-                   std::addressof (node[5])
-                   );
-#endif /* ACE_HAS_TR24731_2005_CRT */
+      ::sscanf
+#endif
+        (uuid_string.c_str (), "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
+         &time_low, &time_mid, &time_hi_and_version, &clock_seq_hi_and_reserved, &clock_seq_low,
+         &node[0], &node[1], &node[2], &node[3], &node[4], &node[5]);
 
-        if (nScanned != 11)
-          {
-            ACELIB_DEBUG ((LM_DEBUG,
-                        "UUID::from_string_i - "
-                        "IllegalArgument (invalid string representation)\n"));
-            return;
-          }
-      }
-    else
+    if (nScanned != 11)
       {
-        int const nScanned =
-#if defined (ACE_HAS_TR24731_2005_CRT)
-          sscanf_s (uuid_string.c_str (),
-                    "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                    &time_low,
-                    &time_mid,
-                    &time_hi_and_version,
-                    &clock_seq_hi_and_reserved,
-                    &clock_seq_low,
-                    std::addressof (node[0]),
-                    std::addressof (node[1]),
-                    std::addressof (node[2]),
-                    std::addressof (node[3]),
-                    std::addressof (node[4]),
-                    std::addressof (node[5])
-                    );
-#else
-          ::sscanf (uuid_string.c_str (),
-                    "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                    &time_low,
-                    &time_mid,
-                    &time_hi_and_version,
-                    &clock_seq_hi_and_reserved,
-                    &clock_seq_low,
-                    std::addressof (node[0]),
-                    std::addressof (node[1]),
-                    std::addressof (node[2]),
-                    std::addressof (node[3]),
-                    std::addressof (node[4]),
-                    std::addressof (node[5])
-                    );
-#endif /* ACE_HAS_TR24731_2005_CRT */
-
-        if (nScanned != 11)
-          {
-            ACELIB_DEBUG ((LM_DEBUG,
-                        "ACE_UUID::from_string_i - "
-                        "IllegalArgument (invalid string representation)\n"));
-            return;
-          }
+        ACELIB_DEBUG ((LM_DEBUG,
+                       "ACE_UUID::from_string_i - "
+                       "IllegalArgument (invalid string representation)\n"));
+        return;
       }
 
-    this->uuid_.time_low_ = static_cast<ACE_UINT32> (time_low);
-    this->uuid_.time_mid_ = static_cast<ACE_UINT16> (time_mid);
-    this->uuid_.time_hi_and_version_ = static_cast<ACE_UINT16> (time_hi_and_version);
-    this->uuid_.clock_seq_hi_and_reserved_ = static_cast<u_char> (clock_seq_hi_and_reserved);
-    this->uuid_.clock_seq_low_ = static_cast<u_char> (clock_seq_low);
-
-    for (size_t i = 0; i < UUID_Node::NODE_ID_SIZE; ++ i)
-      {
-        this->uuid_.node_.node_ID ()[i] = static_cast <u_char> (node[i]);
-      }
-
-    // Support varient 10- only
-    if ((this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) != 0x80 &&
-        (this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) != 0xc0)
+    unsigned int const variant = clock_seq_hi_and_reserved & 0xc0;
+    if (variant != 0x80 &&
+        variant != 0xc0)
       {
         ACELIB_DEBUG ((LM_DEBUG,
                     "ACE_UUID::from_string_i - "
@@ -272,12 +185,11 @@ namespace ACE_Utils
         return;
       }
 
-    /// Support versions 1, 3, and 4 only
-    ACE_UINT16 const V1 = this->uuid_.time_hi_and_version_;
+    unsigned int const version = time_hi_and_version & 0xf000;
 
-    if ((V1 & 0xF000) != 0x1000 &&
-        (V1 & 0xF000) != 0x3000 &&
-        (V1 & 0xF000) != 0x4000)
+    if (version != 0x1000 &&
+        version != 0x3000 &&
+        version != 0x4000)
       {
         ACELIB_DEBUG ((LM_DEBUG,
                     "ACE_UUID::from_string_i - "
@@ -285,7 +197,7 @@ namespace ACE_Utils
         return;
       }
 
-    if ((this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) == 0xc0)
+    if (variant == 0xc0)
       {
         if (uuid_string.length () == uuid_length)
           {
@@ -307,6 +219,24 @@ namespace ACE_Utils
         this->thr_id_ = thr_pid_str.substr (0, pos);
         this->pid_ = thr_pid_str.substr (pos+1, thr_pid_str.length ()-pos-1);
       }
+    else
+      {
+        this->thr_id_.clear ();
+        this->pid_.clear ();
+      }
+
+    this->uuid_.time_low_ = static_cast<ACE_UINT32> (time_low);
+    this->uuid_.time_mid_ = static_cast<ACE_UINT16> (time_mid);
+    this->uuid_.time_hi_and_version_ = static_cast<ACE_UINT16> (time_hi_and_version);
+    this->uuid_.clock_seq_hi_and_reserved_ = static_cast<u_char> (clock_seq_hi_and_reserved);
+    this->uuid_.clock_seq_low_ = static_cast<u_char> (clock_seq_low);
+
+    for (size_t i = 0; i < UUID_Node::NODE_ID_SIZE; ++ i)
+      {
+        this->uuid_.node_.node_ID ()[i] = static_cast <u_char> (node[i]);
+      }
+
+    this->as_string_.reset ();
   }
 #endif // ACE_LACKS_SSCANF
 

@@ -133,6 +133,15 @@ Tester::test ()
     }
 
 #ifndef ACE_LACKS_SSCANF
+  ACE_Utils::UUID reparsed (*uuid_with_tp_id);
+  ACE_TEST_ASSERT (*reparsed.to_string () == *uuid_with_tp_id->to_string ());
+  reparsed.from_string (uuid_str);
+  ACE_TEST_ASSERT (reparsed == new_uuid && *reparsed.to_string () == uuid_str);
+  ACE_TEST_ASSERT (reparsed.thr_id ()->length () == 0 && reparsed.pid ()->length () == 0);
+
+  reparsed.from_string (ACE_CString ("00000000-0000-0000-8000-000000000001"));
+  ACE_TEST_ASSERT (reparsed == new_uuid && *reparsed.to_string () == uuid_str);
+
   // Construct UUID from string
   ACE_Utils::UUID const new_uuid_with_tp_id (uuid_with_tp_id->to_string ()->c_str ());
   ACE_DEBUG ((LM_DEBUG,
