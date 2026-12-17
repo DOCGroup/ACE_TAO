@@ -553,25 +553,27 @@ ACE_OS::realpath (char const *file_name,
 
               char link_buf[PATH_MAX];
 
-              ssize_t link_len = ACE_OS::readlink (rpath, link_buf, PATH_MAX);
-              int tail_len = ACE_OS::strlen (file_name) + 1;
+              ssize_t const link_len = ACE_OS::readlink (rpath, link_buf, sizeof (link_buf));
+              size_t const tail_len = std::strlen (file_name) + 1;
 
-              // Check if there is room to expand link?
-              if (link_len + tail_len > PATH_MAX)
+              if (link_len < 0 || tail_len > sizeof (expand_buf) - static_cast<size_t> (link_len))
                 {
-                  errno = ENAMETOOLONG;
+                  int const error = link_len < 0 ? errno : ENAMETOOLONG;
                   if (resolved_name == nullptr)
+                    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-                    ACE_Allocator::instance()->free (rpath);
+                      ACE_Allocator::instance()->free (rpath);
 #else
-                    ACE_OS::free (rpath);
+                      ACE_OS::free (rpath);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+                    }
+                  errno = error;
                   return nullptr;
                 }
 
               // Move tail and prefix it with expanded link
-              ACE_OS::memmove (expand_buf + link_len, file_name, tail_len);
-              ACE_OS::memcpy (expand_buf, link_buf, link_len);
+              std::memmove (expand_buf + link_len, file_name, tail_len);
+              std::memcpy (expand_buf, link_buf, static_cast<size_t> (link_len));
 
               if (*link_buf == '/') // Absolute link?
                 {
