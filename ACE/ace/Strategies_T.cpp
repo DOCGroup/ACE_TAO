@@ -313,9 +313,9 @@ ACE_Thread_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handler
       return -1;
     }
   else
-    // Turn the <svc_handler> into an active object (if it isn't
-    // already one as a result of the first activation...)
     {
+      // Turn the <svc_handler> into an active object (if it isn't
+      // already one as a result of the first activation...)
       return svc_handler->activate (this->thr_flags_,
                                     this->n_threads_);
     }

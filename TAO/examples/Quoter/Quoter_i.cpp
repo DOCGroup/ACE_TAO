@@ -200,8 +200,8 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
                 }
             }
           else
-            // if succeeded in creating a new Quoter over there, then stop trying
             {
+              // if succeeded in creating a new Quoter over there, then stop trying
               break;
             }
         }

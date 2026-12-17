@@ -529,8 +529,8 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reheap_down (
           child = ACE_HEAP_LCHILD (child);
         }
       else
-        // We've found our location in the heap.
         {
+          // We've found our location in the heap.
           break;
         }
     }
