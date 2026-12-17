@@ -90,9 +90,13 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::canonical_flush (ACE_Message_Block 
     }
 
   if (ACE_BIT_ENABLED (*cp, ACE_Task_Flags::ACE_FLUSHW))
-    return this->reply (mb);
+    {
+      return this->reply (mb);
+    }
   else
-    mb->release ();
+    {
+      mb->release ();
+    }
   return 0;
 }
 
@@ -105,10 +109,14 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::put (ACE_Message_Block *mb,
 
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL
       && (res = this->control (mb)) == -1)
-    return res;
+    {
+      return res;
+    }
 
   if (this->is_writer ())
-    return this->put_next (mb, tv);
+    {
+      return this->put_next (mb, tv);
+    }
   else // this->is_reader ()
     {
       switch (mb->msg_type ())
@@ -239,7 +247,9 @@ ACE_Stream_Tail<ACE_SYNCH_USE, TIME_POLICY>::canonical_flush (ACE_Message_Block 
       return this->reply (mb);
     }
   else
-    mb->release ();
+    {
+      mb->release ();
+    }
 
   return 0;
 }

@@ -10,7 +10,9 @@ template<class SERVANT> ACE_INLINE SERVANT *
 Servant_var<SERVANT>::duplicate (SERVANT *servant)
 {
   if (servant != nullptr)
-    servant->_add_ref ();
+    {
+      servant->_add_ref ();
+    }
   return servant;
 }
 

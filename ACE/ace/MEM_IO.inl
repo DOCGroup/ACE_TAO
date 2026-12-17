@@ -37,7 +37,9 @@ ACE_MT_MEM_IO::Simple_Queue::init (MQ_Struct *mq,
                                    ACE_MEM_SAP::MALLOC_TYPE *malloc)
 {
   if (this->mq_ != nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   this->mq_ = mq;
   this->malloc_ = malloc;
@@ -97,7 +99,9 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
 
   // We have done using the previous buffer, return it to malloc.
   if (this->recv_buffer_ != nullptr)
-    this->deliver_strategy_->release_buffer (this->recv_buffer_);
+    {
+      this->deliver_strategy_->release_buffer (this->recv_buffer_);
+    }
 
   this->cur_offset_ = 0;
   ssize_t retv = 0;

@@ -47,7 +47,9 @@ public:
                       ex._name(), group_names[g]));
         }
         if (group_names[++g] == 0)
+        {
           g = 0;
+        }
       }
 
     return 0;
@@ -94,7 +96,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) - Acquiring Name Service\n")));

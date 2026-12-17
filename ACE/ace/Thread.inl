@@ -182,12 +182,16 @@ ACE_Thread::enablecancel (struct cancel_state *old_state,
   result = ACE_OS::thr_setcancelstate (THR_CANCEL_ENABLE,
                                        &old_cstate);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   result = ACE_OS::thr_setcanceltype (flag,
                                       &old_ctype);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   if (old_state != nullptr)
     {
@@ -209,7 +213,9 @@ ACE_Thread::setcancelstate (struct cancel_state &new_state,
   if (new_state.cancelstate != 0
       && ACE_OS::thr_setcancelstate (new_state.cancelstate,
                                      &old_cstate) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   if (new_state.canceltype != 0
       && ACE_OS::thr_setcanceltype (new_state.canceltype,

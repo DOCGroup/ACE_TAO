@@ -45,7 +45,9 @@ been_signalled (const ACE_thread_t t_id,
           unused_slot == n_threads  &&
           ACE_OS::thr_equal (signalled[i],
                              ACE_OS::NULL_thread))
+      {
         unused_slot = i;
+      }
     }
 
   if (update  &&  unused_slot < n_threads)
@@ -233,7 +235,9 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
 
   mgr->wait ();
   if (ThrMgr_Task::errors > 0 && status == 0)
+  {
     status = 1;
+  }
 
   return status;
 }
@@ -259,7 +263,9 @@ run_main (int, ACE_TCHAR *[])
                   1);
   // Initialize each ACE_thread_t to avoid Purify UMR's.
   for (i = 0; i < n_threads; ++i)
-    signalled[i] = ACE_OS::NULL_thread;
+    {
+      signalled[i] = ACE_OS::NULL_thread;
+    }
 
   // And similarly, dynamically allocate the thread_start barrier.
   ACE_NEW_RETURN (thread_start,
@@ -440,7 +446,9 @@ run_main (int, ACE_TCHAR *[])
 
   // Now test task record keeping
   if (test_task_record_keeping (thr_mgr) != 0)
+  {
     status = -1;
+  }
 
 #else
   ACE_ERROR ((LM_INFO,

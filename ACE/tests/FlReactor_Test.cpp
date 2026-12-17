@@ -74,7 +74,9 @@ Test_Window::incr_sides ()
 {
   this->sides_++;
   if (this->sides_ > 10)
-    this->sides_ = 3;
+    {
+      this->sides_ = 3;
+    }
   this->redraw ();
 }
 
@@ -187,7 +189,9 @@ Connection_Handler::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
   if (this->peer ().recv (buf, BUFSIZ) <= 0)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 

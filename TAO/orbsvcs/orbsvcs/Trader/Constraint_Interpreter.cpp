@@ -24,7 +24,9 @@ TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
   else
     {
       if (this->build_tree (constraints) != 0)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
 
       if (type_checker.validate (this->root_) == -1)
         throw CosTrading::IllegalConstraint (constraints);
@@ -43,7 +45,9 @@ TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *con
   else
     {
       if (this->build_tree (constraints) != 0)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
 
       if (validator.validate (this->root_) == -1)
         throw CosTrading::IllegalConstraint (constraints);
@@ -81,7 +85,9 @@ TAO_Preference_Interpreter::TAO_Preference_Interpreter (
   else
     {
       if (this->build_tree (preference) != 0)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
 
       if (type_checker.validate (this->root_) == -1)
         throw CosTrading::Lookup::IllegalPreference (preference);
@@ -101,7 +107,9 @@ TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *pre
   else
     {
       if (this->build_tree (preference) != 0)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
 
       if (validator.validate (this->root_) == -1)
         throw CosTrading::Lookup::IllegalPreference (preference);

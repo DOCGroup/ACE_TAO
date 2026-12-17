@@ -54,7 +54,9 @@ TAO_IOR_Table_Impl::find (char const *object_key)
         return CORBA::string_dup (ior.c_str ());
       }
     if (CORBA::is_nil (this->locator_.in ()))
+    {
       throw IORTable::NotFound ();
+    }
   }
 
   return this->locator_->locate (object_key);

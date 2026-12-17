@@ -73,7 +73,9 @@ RtecEventChannelAdmin::ConsumerAdmin_ptr
 EC_Wrapper::for_consumers ()
 {
   if (this->ec_impl_)
+  {
     return this->ec_impl_->for_consumers ();
+  }
   else
     throw CORBA::OBJECT_NOT_EXIST ();
 }
@@ -82,7 +84,9 @@ RtecEventChannelAdmin::SupplierAdmin_ptr
 EC_Wrapper::for_suppliers ()
 {
   if (this->ec_impl_)
+  {
     return this->ec_impl_->for_suppliers ();
+  }
   else
     throw CORBA::OBJECT_NOT_EXIST ();
 }
@@ -122,7 +126,9 @@ RtecEventChannelAdmin::Observer_Handle
 EC_Wrapper::append_observer (RtecEventChannelAdmin::Observer_ptr observer)
 {
   if (this->ec_impl_)
+  {
     return this->ec_impl_->append_observer (observer);
+  }
   else
     throw CORBA::OBJECT_NOT_EXIST ();
 }

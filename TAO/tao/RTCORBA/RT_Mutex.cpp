@@ -14,14 +14,18 @@ void
 TAO_RT_Mutex::lock ()
 {
   if (this->mu_.acquire () != 0)
+  {
     throw ::CORBA::INTERNAL ();
+  }
 }
 
 void
 TAO_RT_Mutex::unlock ()
 {
   if (this->mu_.release () != 0)
+  {
     throw ::CORBA::INTERNAL ();
+  }
 }
 
 CORBA::Boolean
@@ -57,7 +61,9 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
     return 0;
   else
     // Some really bad error.
-    throw ::CORBA::INTERNAL ();
+    {
+      throw ::CORBA::INTERNAL ();
+    }
 }
 
 char const *

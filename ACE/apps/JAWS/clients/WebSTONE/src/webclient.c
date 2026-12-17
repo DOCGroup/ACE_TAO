@@ -153,7 +153,9 @@ struct protoent *ppe;
     if (host[0] >= '0' && host[0] <= '9') {
   *addr = inet_addr(host);
   if (*addr == INADDR_NONE)
+    {
       return(returnerr("Invalid IP address %s\n", host));
+    }
 
     } else {
   /* look up by name */
@@ -316,7 +318,9 @@ connecttomaster(char *str)
         sock = connectsock(ConnectStr,(NETPORT)atoi(tempch),"tcp");
 
   if (!BADSOCKET(sock))
+    {
       break;
+    }
 
   sleep(TRYDELAY_SEC);
     }
@@ -785,7 +789,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       strncpy(webmaster, connectstr, tempch-connectstr);
   }
   if(resolve_addrs(webmaster, "tcp", &webmast_phe, &webmast_ppe, &webmast_addr, &webmast_type))
+    {
       exit(1);
+    }
     }
 
     if (haveproxyserver)
@@ -973,7 +979,9 @@ void ClientThread(void *dummy)
   sprintf(file_name, "%s.%d", DEBUG_FILE, (int)getpid());
   debugfile = fopen(file_name, "w+");
   if (debugfile == 0)
+    {
       errexit("Can't open debug file\n");
+    }
   D_PRINTF( "Running in debug mode, %d\n",amclient );
     }
 
@@ -1127,7 +1135,9 @@ void ClientThread(void *dummy)
   } /* END if HAVE FILELIST */
 
   if (filecnt > 0)
+    {
       file_count += filecnt;
+    }
 
     } /* END while loopcnt */
 
@@ -1259,7 +1269,9 @@ void ClientThread(void *dummy)
   rqstat_print(&(timestat.rs));
 
   if (timestat.rs.totalconnects == 0)
+    {
       goto end;
+    }
   printf("Thruput = %5.2lf Kbytes/sec\n",
          thruputpersec(timestat.rs.totalbytes, &runningtime) / 1000);
 
@@ -1283,7 +1295,9 @@ void ClientThread(void *dummy)
 
 end:
     if(record_all_transactions)
-      fclose(logfile);
+      {
+        fclose(logfile);
+      }
     if(debug)
     {
   D_PRINTF( "Client exiting.\n" );

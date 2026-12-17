@@ -113,7 +113,9 @@ TAO_Notify_Proxy::qos_changed (TAO_Notify_QoSProperties const& qos_properties)
   TAO_Notify_Peer* peer = this->peer ();
 
   if (peer != nullptr)
+  {
     peer->qos_changed (qos_properties);
+  }
 }
 
 void

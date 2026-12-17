@@ -66,10 +66,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /* Create a new endpoint of communication */
       do
-        n_handle =
-          ACE_OS::accept (s_handle,
-                          reinterpret_cast<struct sockaddr *> (&cli_addr),
-                          &cli_addr_len);
+        {
+          n_handle =
+            ACE_OS::accept (s_handle,
+                            reinterpret_cast<struct sockaddr *> (&cli_addr),
+                            &cli_addr_len);
+        }
       while (n_handle == ACE_INVALID_HANDLE && errno == EINTR);
 
       if (n_handle == ACE_INVALID_HANDLE)

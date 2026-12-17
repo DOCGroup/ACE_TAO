@@ -29,7 +29,9 @@ Factory::create_object (
     {
       this->fcid_++;
       if (this->fcid_ == tmp_fcid)
+      {
         throw PortableGroup::ObjectNotCreated ();
+      }
     }
 
   tmp_fcid = this->fcid_;

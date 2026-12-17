@@ -151,7 +151,9 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
 
   // For the number of <intial_accepts>.
   if (number_of_initial_accepts == -1)
-    number_of_initial_accepts = backlog;
+    {
+      number_of_initial_accepts = backlog;
+    }
 
   for (int i = 0; i < number_of_initial_accepts; i++)
     {
@@ -208,7 +210,9 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
   size_t space_needed = sizeof (sockaddr_in) + 16;
 #if defined (ACE_HAS_IPV6)
   if (PF_INET6 == this->addr_family_)
-    space_needed = sizeof (sockaddr_in6) + 16;
+    {
+      space_needed = sizeof (sockaddr_in6) + 16;
+    }
 #endif /* ACE_HAS_IPV6 */
   space_needed = (2 * space_needed) + bytes_to_read;
 
@@ -299,16 +303,22 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
       // Update the Proactor unless make_handler() or constructed handler
       // set up its own.
       if (new_handler->proactor () == nullptr)
-        new_handler->proactor (this->proactor ());
+        {
+          new_handler->proactor (this->proactor ());
+        }
 
       // Pass the addresses
       if (this->pass_addresses_)
-        new_handler->addresses (remote_address,
-                                local_address);
+        {
+          new_handler->addresses (remote_address,
+                                  local_address);
+        }
 
       // Pass the ACT
       if (result.act () != nullptr)
-        new_handler->act (result.act ());
+        {
+          new_handler->act (result.act ());
+        }
 
       // Set up the handler's new handle value
       new_handler->handle (result.accept_handle ());
@@ -394,7 +404,9 @@ ACE_Asynch_Acceptor<HANDLER>::parse_address (const
   size_t addr_size = sizeof (sockaddr_in) + 16;
 #if defined (ACE_HAS_IPV6)
   if (this->addr_family_ == PF_INET6)
-    addr_size = sizeof (sockaddr_in6) + 16;
+    {
+      addr_size = sizeof (sockaddr_in6) + 16;
+    }
 #endif /* ACE_HAS_IPV6 */
 
   ::GetAcceptExSockaddrs (message_block.rd_ptr (),

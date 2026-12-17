@@ -305,7 +305,9 @@ int Vb::get_value (SnmpSyntax &val)
   if (iv_vb_value_) {
     val = *iv_vb_value_;
     if (val.valid())
+      {
         return SNMP_CLASS_SUCCESS;
+      }
     else
         return SNMP_CLASS_INVALID;
   }
@@ -321,7 +323,9 @@ int Vb::get_value (SnmpSyntax &val)
 SmiUINT32 Vb::get_syntax ()
 {
   if ( exception_status_ != SNMP_CLASS_SUCCESS)
-    return exception_status_;
+    {
+      return exception_status_;
+    }
   else
     return ( iv_vb_value_ ? iv_vb_value_->get_syntax() : sNMP_SYNTAX_NULL);
 }
@@ -371,5 +375,7 @@ bool operator== (Vb const &lhs, Vb const &rhs)
       return !val;
     }
   else
+  {
     return false;
+  }
 }

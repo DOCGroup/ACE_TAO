@@ -122,15 +122,21 @@ void record (double point, hist_t *hist)
   if (point < hist->first) {
     bin = 0;
     if (hist->max_num_outer > hist->num_outer)
+    {
       hist->outer[hist->num_outer++] = point;
+    }
   }
   else if (point >= hist->last) {
     bin = hist->num_bins+1;
     if (hist->max_num_outer > hist->num_outer)
+    {
       hist->outer[hist->num_outer++] = point;
+    }
   }
   else
+  {
     bin = (unsigned int)(((point - hist->first)*(hist->num_bins))/(hist->last - hist->first)+1);
+  }
 
   hist->hs[bin]++;
   hist->num_points++;

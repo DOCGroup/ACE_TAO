@@ -466,9 +466,13 @@ ACE_Name_Reply::status (ACE_INT32 s)
 {
   ACE_TRACE ("ACE_Name_Reply::status");
   if (s == -1)
-    this->transfer_.type_ = -1;
+    {
+      this->transfer_.type_ = -1;
+    }
   else
-    this->transfer_.type_ = 0;
+    {
+      this->transfer_.type_ = 0;
+    }
 }
 
 // = Set/get the errno of a failed reply.

@@ -29,7 +29,9 @@ TAO_EC_Gateway_Sched::init (RtecEventChannelAdmin::EventChannel_ptr supplier_ec,
       || CORBA::is_nil (consumer_sched)
       || consumer_name == nullptr
       || supplier_name == nullptr)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   this->supplier_info_ =
     supplier_sched->create (supplier_name);

@@ -24,7 +24,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
 
   if (argc > 1)
-    rendezvous = argv[1];
+    {
+      rendezvous = argv[1];
+    }
 
   ACE_OS::unlink (rendezvous);
   ACE_OS::fdetach (ACE_TEXT_ALWAYS_CHAR (rendezvous));

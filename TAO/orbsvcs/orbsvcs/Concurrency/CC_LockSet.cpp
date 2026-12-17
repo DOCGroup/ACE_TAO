@@ -49,7 +49,9 @@ CC_LockSet::Init ()
 
   // Acquire the semaphore in order to be able to put requests on hold
   if (semaphore_.acquire () == -1)
-    throw CORBA::INTERNAL ();
+    {
+      throw CORBA::INTERNAL ();
+    }
 }
 
 // Destructor
@@ -87,7 +89,9 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
   // the FIFO properties of ACE_Token!
   if (this->lock_i (lm) == 1)
     if (semaphore_.acquire () == -1)
-      throw CORBA::INTERNAL ();
+      {
+        throw CORBA::INTERNAL ();
+      }
 }
 
 // Tries to lock. If it is not possible false is returned.
@@ -142,7 +146,9 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mlock_);
 
   if (lock_[lm] == 0) // This lock is not held.
-    throw CosConcurrencyControl::LockNotHeld();
+    {
+      throw CosConcurrencyControl::LockNotHeld();
+    }
   else
     lock_[lm]--;
 
@@ -158,7 +164,9 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
       if (compatible (lock_on_queue) == 1)
         {
           if (semaphore_.release () == -1)
+          {
             throw CORBA::INTERNAL ();
+          }
           lock_[lock_on_queue]++;
         }
       else
@@ -188,7 +196,9 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
       this->unlock (held_mode);
 
       if (semaphore_.acquire () == -1)
+      {
         throw CORBA::INTERNAL ();
+      }
     }
   //  this->dump ();
 }

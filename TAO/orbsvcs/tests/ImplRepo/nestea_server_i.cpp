@@ -107,7 +107,9 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
       int retval = this->parse_args ();
 
       if (retval != 0)
+      {
         return retval;
+      }
 
       // Get the POA from the ORB.
       CORBA::Object_var obj =

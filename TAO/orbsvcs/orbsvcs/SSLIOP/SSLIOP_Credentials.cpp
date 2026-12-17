@@ -24,7 +24,9 @@ TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
       // credentials Id.
       BIGNUM * bn = ASN1_INTEGER_to_BN (::X509_get_serialNumber (x), nullptr);
       if (BN_is_zero (bn))
-        this->id_ = CORBA::string_dup ("X509: 00");
+        {
+          this->id_ = CORBA::string_dup ("X509: 00");
+        }
       else
         {
           char * id = BN_bn2hex (bn);
@@ -98,7 +100,9 @@ TAO::SSLIOP_Credentials::creds_state ()
   // The pointer to the underlying X509 structure should only be zero
   // if destroy() was called on this Credentials object.
   if (x == nullptr)
+  {
     throw CORBA::BAD_OPERATION ();
+  }
 
   if (this->creds_state_ == SecurityLevel3::CS_Valid)
     {
@@ -113,7 +117,9 @@ TAO::SSLIOP_Credentials::creds_state ()
           throw CORBA::BAD_PARAM ();
         }
       else if (after_status > 0)     // Certificate has expired.
-        this->creds_state_ = SecurityLevel3::CS_Expired;
+        {
+          this->creds_state_ = SecurityLevel3::CS_Expired;
+        }
     }
   else if (this->creds_state_ == SecurityLevel3::CS_Invalid)
     {
@@ -128,7 +134,9 @@ TAO::SSLIOP_Credentials::creds_state ()
           throw CORBA::BAD_PARAM ();
         }
       else if (before_status < 0)     // Certificate is now valid.
-        this->creds_state_ = SecurityLevel3::CS_Valid;
+        {
+          this->creds_state_ = SecurityLevel3::CS_Valid;
+        }
     }
 
   return this->creds_state_;
@@ -197,7 +205,9 @@ TAO::SSLIOP::Credentials_ptr
 TAO::SSLIOP_Credentials::_duplicate (TAO::SSLIOP::Credentials_ptr obj)
 {
   if (!CORBA::is_nil (obj))
+  {
     obj->_add_ref ();
+  }
 
   return obj;
 }

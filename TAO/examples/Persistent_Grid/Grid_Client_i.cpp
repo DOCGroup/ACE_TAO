@@ -63,7 +63,9 @@ Grid_Client_i::run (char const *name,
     return -1;
 
   if (this->parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
 
   try
