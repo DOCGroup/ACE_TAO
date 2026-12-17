@@ -85,7 +85,9 @@ void
 Connection_Handler::timeout (long to)
 {
   if (to > this->max_timeout_)
+  {
     to = this->max_timeout_;
+  }
 
   this->timeout_ = to;
 }
@@ -101,7 +103,9 @@ Connection_Handler::timeout ()
   this->timeout_ *= 2;
 
   if (this->timeout_ > this->max_timeout_)
+  {
     this->timeout_ = this->max_timeout_;
+  }
 
   return old_timeout;
 }
@@ -193,7 +197,9 @@ Connection_Handler::open (void *)
       (this, ACE_Event_Handler::READ_MASK) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "(%t) %p\n", "register_handler"), -1);
   else
+  {
     return 0;
+  }
 }
 
 ACE_INET_Addr const &

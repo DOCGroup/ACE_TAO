@@ -92,7 +92,9 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
   stream.get (c);
 
   if (!stream) // eat space up to the first char
-    return stream;
+    {
+      return stream;
+    }
 
   // if we don't have a quote, append until we see space
   if (c != '"')
@@ -106,7 +108,9 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
         {
           stream.get (c);
           if (c != '"')
-            *buf++ = '\\';
+            {
+              *buf++ = '\\';
+            }
         }
 
   *buf = '\0';
@@ -122,7 +126,9 @@ operator<< (ACE_SOCK_IOStream &stream, qchar *buf)
   while (*buf)
     {
       if (*buf == '"')
-        stream.put ('\\');
+        {
+          stream.put ('\\');
+        }
 
       stream.put ((char) *buf++);
     }
@@ -320,7 +326,9 @@ server (void *arg = 0)
  (buf.length () == 0 || buf[buf.length () - 1] != '"'))
     {
       if (! (client_handler >> buf))
-        break;
+        {
+          break;
+        }
 
       if (buf.length () > 0)
         ACE_DEBUG ((LM_DEBUG,

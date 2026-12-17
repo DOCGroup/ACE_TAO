@@ -226,32 +226,42 @@ Cubit_Client::parse_args ()
                              get_opts.opt_arg ()),
                             -1);
         else
-          this->bytes_in_octet_sequence_ = (u_int) result;
+          {
+            this->bytes_in_octet_sequence_ = (u_int) result;
+          }
         break;
       case 't':
         test_mask = this->opt_to_mask (get_opts.opt_arg ());
         if (test_mask == 0)
+        {
           return -1;
+        }
         this->enable_test (test_mask);
         break;
       case 'z':
         test_mask = this->opt_to_mask (get_opts.opt_arg ());
         if (test_mask == 0)
+        {
           return -1;
+        }
         this->disable_test (test_mask);
         break;
       case 'v':
         // For backward compatibility
         test_mask = this->opt_to_mask (ACE_TEXT("void"));
         if (test_mask == 0)
+        {
           return -1;
+        }
         this->enable_test (test_mask);
         break;
       case 'o':
         // For backward compatibility
         test_mask = this->opt_to_mask (ACE_TEXT("one_way"));
         if (test_mask == 0)
+        {
           return -1;
+        }
         this->enable_test (test_mask);
         break;
       case 'd':  // debug flag
@@ -266,7 +276,9 @@ Cubit_Client::parse_args ()
                              get_opts.opt_arg ()),
                             -1);
         else
-          this->loop_count_ = (u_int) result;
+          {
+            this->loop_count_ = (u_int) result;
+          }
         break;
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
@@ -314,39 +326,73 @@ u_int
 Cubit_Client::opt_to_mask (const ACE_TCHAR *test_type)
 {
   if (ACE_OS::strcasecmp (test_type, ACE_TEXT("void")) == 0)
-    return TAO_ENABLE_CUBIT_VOID;
+    {
+      return TAO_ENABLE_CUBIT_VOID;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("octet")) == 0)
-    return TAO_ENABLE_CUBIT_OCTET;
+    {
+      return TAO_ENABLE_CUBIT_OCTET;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("short")) == 0)
-    return TAO_ENABLE_CUBIT_SHORT;
+    {
+      return TAO_ENABLE_CUBIT_SHORT;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("long")) == 0)
-    return TAO_ENABLE_CUBIT_LONG;
+    {
+      return TAO_ENABLE_CUBIT_LONG;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("struct")) == 0)
-    return TAO_ENABLE_CUBIT_STRUCT;
+    {
+      return TAO_ENABLE_CUBIT_STRUCT;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("union")) == 0)
-    return TAO_ENABLE_CUBIT_UNION;
+    {
+      return TAO_ENABLE_CUBIT_UNION;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("small_octet_seq")) == 0)
-    return TAO_ENABLE_CUBIT_SMALL_OCTET_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_SMALL_OCTET_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("small_long_seq")) == 0)
-    return TAO_ENABLE_CUBIT_SMALL_LONG_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_SMALL_LONG_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("small_struct_seq")) == 0)
-    return TAO_ENABLE_CUBIT_SMALL_STRUCT_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_SMALL_STRUCT_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("large_octet_seq")) == 0)
-    return TAO_ENABLE_CUBIT_LARGE_OCTET_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_LARGE_OCTET_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("large_long_seq")) == 0)
-    return TAO_ENABLE_CUBIT_LARGE_LONG_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_LARGE_LONG_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("large_struct_seq")) == 0)
-    return TAO_ENABLE_CUBIT_LARGE_STRUCT_SEQ;
+    {
+      return TAO_ENABLE_CUBIT_LARGE_STRUCT_SEQ;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("mixin")) == 0)
-    return TAO_ENABLE_CUBIT_MIXIN;
+    {
+      return TAO_ENABLE_CUBIT_MIXIN;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("rti_data")) == 0)
-    return TAO_ENABLE_CUBIT_RTI_DATA;
+    {
+      return TAO_ENABLE_CUBIT_RTI_DATA;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("one_way")) == 0)
-    return TAO_ENABLE_CUBIT_ONE_WAY;
+    {
+      return TAO_ENABLE_CUBIT_ONE_WAY;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("any")) == 0)
-    return TAO_ENABLE_CUBIT_ANY;
+    {
+      return TAO_ENABLE_CUBIT_ANY;
+    }
   else if (ACE_OS::strcasecmp (test_type, ACE_TEXT("any_struct")) == 0)
-    return TAO_ENABLE_CUBIT_ANY_STRUCT;
+    {
+      return TAO_ENABLE_CUBIT_ANY_STRUCT;
+    }
 
   ACE_ERROR_RETURN ((LM_ERROR,
                      "Incorrect test: %s\n"
@@ -1596,11 +1642,15 @@ Cubit_Client::init (int argc, ACE_TCHAR **argv)
         {
           // Enable all tests if none were specified.
           if (this->test_enable_bitset_ == 0)
+          {
             this->enable_test (TAO_ENABLE_CUBIT_ALL);
+          }
 
           // Disable tests that were explicitly disabled.
           if (this->test_disable_bitset_ != 0)
+          {
             this->test_enable_bitset_ &= ~this->test_disable_bitset_;
+          }
         }
 
       if (this->cubit_factory_key_ == 0)

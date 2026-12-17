@@ -55,7 +55,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
   this->size_ = size;
 
   if (this->allocator_ == nullptr)
-    this->allocator_ = ACE_Allocator::instance ();
+    {
+      this->allocator_ = ACE_Allocator::instance ();
+    }
 
   size_t memsize = this->size_ * sizeof (CACHE_BUCKET_MANAGER *);
 
@@ -109,7 +111,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::find (EXT_ID const &ext_id) const
   unsigned long hash_idx = this->hash (ext_id);
 
   if (this->hashtable_[hash_idx] == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->hashtable_[hash_idx]->find (ext_id);
 }
@@ -121,7 +125,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::find (EXT_ID const &ext_id,
   unsigned long hash_idx = this->hash (ext_id);
 
   if (this->hashtable_[hash_idx] == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->hashtable_[hash_idx]->find (ext_id, int_id);
 }
@@ -138,12 +144,16 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::bind (EXT_ID const &ext_id,
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
       if (this->new_cachebucket (hash_idx) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       result = this->hashtable_[hash_idx]->bind (ext_id, int_id);
     }
   else
-    result = this->hashtable_[hash_idx]->bind (ext_id, int_id);
+    {
+      result = this->hashtable_[hash_idx]->bind (ext_id, int_id);
+    }
 
   return result;
 }
@@ -160,12 +170,16 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::trybind (EXT_ID const &ext_id,
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
       if (this->new_cachebucket (hash_idx) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       result = this->hashtable_[hash_idx]->trybind (ext_id, int_id);
     }
   else
-    result = this->hashtable_[hash_idx]->trybind (ext_id, int_id);
+    {
+      result = this->hashtable_[hash_idx]->trybind (ext_id, int_id);
+    }
 
   return result;
 }
@@ -184,7 +198,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::rebind (EXT_ID const &ext_id,
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, g, this->lock_, -1);
 
       if (this->new_cachebucket (hash_idx) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       result = this->hashtable_[hash_idx]->rebind (ext_id, int_id,
                                                    old_ext_id, old_int_id);
@@ -202,7 +218,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id)
   unsigned long hash_idx = this->hash (ext_id);
 
   if (this->hashtable_[hash_idx] == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->hashtable_[hash_idx]->unbind (ext_id);
 }
@@ -214,7 +232,9 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::unbind (EXT_ID const &ext_id,
   unsigned long hash_idx = this->hash (ext_id);
 
   if (this->hashtable_[hash_idx] == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->hashtable_[hash_idx]->unbind (ext_id, int_id);
 }

@@ -22,7 +22,9 @@ namespace ACE
         policy_ (policy)
       {
         if (this->policy_)
+        {
           this->policy_->set_stream_buffer (this);
+        }
       }
 
     StreamBuffer::~StreamBuffer ()
@@ -34,9 +36,13 @@ namespace ACE
     int StreamBuffer::read_from_stream (char* buffer, std::streamsize length)
       {
         if (this->policy_)
-          return this->policy_->read_from_stream (buffer, length);
+          {
+            return this->policy_->read_from_stream (buffer, length);
+          }
         else
+        {
           return this->read_from_stream_i (buffer, length);
+        }
       }
 
     int StreamBuffer::read_from_stream_i (char* buffer, std::streamsize length)
@@ -48,9 +54,13 @@ namespace ACE
     int StreamBuffer::write_to_stream (char const * buffer, std::streamsize length)
       {
         if (this->policy_)
-          return this->policy_->write_to_stream (buffer, length);
+          {
+            return this->policy_->write_to_stream (buffer, length);
+          }
         else
+        {
           return this->write_to_stream_i (buffer, length);
+        }
       }
 
     int StreamBuffer::write_to_stream_i (char const * buffer, std::streamsize length)
@@ -62,7 +72,9 @@ namespace ACE
     int StreamBuffer::sync ()
       {
         if (ACE::IOS::BufferedStreamBuffer::sync () == -1)
+        {
           return -1;
+        }
         return this->stream_.sync ();
       }
 

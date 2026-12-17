@@ -26,7 +26,9 @@ TAO_find (CORBA::Any const& sequence, OPERAND_TYPE const& element)
       for (CORBA::ULong i = 0 ; i < length && ! return_value; i++)
         {
           if (functor (dyn_seq, element))
-            return_value = true;
+            {
+              return_value = true;
+            }
 
           dyn_seq.next( );
         }

@@ -39,7 +39,9 @@ ACE_SOCK::get_remote_addr (ACE_Addr &sa) const
   if (ACE_OS::getpeername (this->get_handle (),
                            addr,
                            &len) == -1)
+  {
     return -1;
+  }
 
   sa.set_size (len);
   sa.set_type (addr->sa_family);
@@ -57,7 +59,9 @@ ACE_SOCK::get_local_addr (ACE_Addr &sa) const
   if (ACE_OS::getsockname (this->get_handle (),
                            addr,
                            &len) == -1)
+  {
     return -1;
+  }
 
   sa.set_type (addr->sa_family);
   sa.set_size (len);
@@ -94,7 +98,9 @@ ACE_SOCK::open (int type,
                                     protocol));
 
   if (this->get_handle () == ACE_INVALID_HANDLE)
-    return -1;
+    {
+      return -1;
+    }
   else if (protocol_family != PF_UNIX
            && reuse_addr
            && this->set_option (SOL_SOCKET,
@@ -146,7 +152,9 @@ ACE_SOCK::open (int type,
   int one = 1;
 
   if (this->get_handle () == ACE_INVALID_HANDLE)
-    return -1;
+    {
+      return -1;
+    }
   else if (reuse_addr
            && this->set_option (SOL_SOCKET,
                                 SO_REUSEADDR,
@@ -157,7 +165,9 @@ ACE_SOCK::open (int type,
       return -1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_SOCK::ACE_SOCK (int type,

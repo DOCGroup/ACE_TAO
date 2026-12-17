@@ -307,7 +307,9 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
                            remote_addr.get_size ()) == -1)
         {
           if (errno != EINTR)
+          {
             return -1;
+          }
        }
       this->connected_socket_ = true;
     }

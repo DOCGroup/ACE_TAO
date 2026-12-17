@@ -35,7 +35,9 @@ Consumer_Router::open (void *)
 
     // Nothing to do since this side is primarily used to transmit to
     // Consumers, rather than receive.
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -112,14 +114,18 @@ Consumer_Router::put (ACE_Message_Block *mb,
             ACE_TEXT ("(%t) send_peers failed in Consumer_Router\n")),
            -1);
       else
-        return 0;
+        {
+          return 0;
+        }
     }
   else // if (this->is_writer ())
     // Queue up the message to processed by <Consumer_Router::svc>
     // Since we don't expect to be getting many of these messages, we
     // queue them up and run them in a separate thread to avoid taxing
     // the main thread.
-    return this->putq (mb);
+    {
+      return this->putq (mb);
+    }
 }
 
 // Return information about the <Consumer_Router>.
@@ -132,7 +138,9 @@ Consumer_Router::info (ACE_TCHAR **strp, size_t length) const
   ACE_TCHAR const *module_name = this->name ();
 
   if (this->context ()->acceptor ().get_local_addr (addr) == -1)
+  {
     return -1;
+  }
 
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%") ACE_TEXT_PRIs

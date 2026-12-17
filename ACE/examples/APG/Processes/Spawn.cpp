@@ -77,7 +77,9 @@ private:
     options.command_line (ACE_TEXT ("%s 1"), this->programName_);
     if (this->setStdHandles (options) == -1 ||
         this->setEnvVariable (options) == -1)
-      return -1;
+      {
+        return -1;
+      }
 #if !defined (ACE_WIN32) && !defined (ACE_LACKS_PWD_FUNCTIONS)
     return this->setUserID (options);
 #else
@@ -111,7 +113,9 @@ private:
     ACE_TRACE ("Manager::setUserID");
     passwd* pw = ACE_OS::getpwnam ("nobody");
     if (pw == nullptr)
-      return -1;
+      {
+        return -1;
+      }
     options.seteuid (pw->pw_uid);
     return 0;
   }
@@ -184,7 +188,9 @@ public:
             i++;
           }
         else
-          return str;
+          {
+            return str;
+          }
       }
   }
 };

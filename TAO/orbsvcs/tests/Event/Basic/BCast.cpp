@@ -23,7 +23,9 @@ int
 EC_BCast::parse_args (int& argc, ACE_TCHAR* argv[])
 {
   if (this->EC_Driver::parse_args (argc, argv) != 0)
+  {
     return -1;
+  }
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
@@ -97,13 +99,17 @@ EC_BCast::execute_test ()
                     ACE_TEXT_ALWAYS_CHAR(address_server_arg),
                     lAttributes)
       == -1)
+  {
     return;
+  }
 
   gateway.run (this->orb_.in (),
                this->event_channel_.in ());
 
   if (this->allocate_tasks () == -1)
+  {
     return;
+  }
 
   this->activate_tasks ();
 

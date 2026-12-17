@@ -74,7 +74,9 @@ run_main (int, ACE_TCHAR *[])
         {
           try_ace_new (&blocks[i]);
           if (blocks[i] == nullptr)
+          {
             break;
+          }
         }
       if (i == MAX_ALLOCS_IN_TEST)
         {
@@ -101,14 +103,18 @@ run_main (int, ACE_TCHAR *[])
 
       // Free the memory to try ACE_NEW_RETURN
       while (i >= 0)
-        delete [] blocks[i--];
+        {
+          delete [] blocks[i--];
+        }
 
       // Second part: test ACE_NEW_RETURN
       for (i = 0; i < MAX_ALLOCS_IN_TEST; i++)
         {
           blocks[i] = try_ace_new_return ();
           if (blocks[i] == nullptr)
+          {
             break;
+          }
         }
 
       if (i == MAX_ALLOCS_IN_TEST)
@@ -134,14 +140,18 @@ run_main (int, ACE_TCHAR *[])
                         ACE_ERRNO_GET));
         }
       while (i >= 0)
-        delete [] blocks[i--];
+        {
+          delete [] blocks[i--];
+        }
 
       // Third part: test ACE_NEW_NORETURN
       for (i = 0; i < MAX_ALLOCS_IN_TEST; i++)
         {
           blocks[i] = try_ace_new_noreturn ();
           if (blocks[i] == nullptr)
+          {
             break;
+          }
         }
 
       if (i == MAX_ALLOCS_IN_TEST)
@@ -167,7 +177,9 @@ run_main (int, ACE_TCHAR *[])
                         ACE_ERRNO_GET));
         }
       while (i >= 0)
-        delete [] blocks[i--];
+        {
+          delete [] blocks[i--];
+        }
     }
   catch (...)
     {

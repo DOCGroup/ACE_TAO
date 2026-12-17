@@ -42,8 +42,10 @@ PMC_Flo::encode (char *packet, int &packet_length)
   // buffer.
 
   for (Protocol_Record *prp; (prp = this->get_next_friend ()) != nullptr; )
-    buf_ptr = ACE_OS::strecpy (buf_ptr,
-                               prp->get_login ());
+    {
+      buf_ptr = ACE_OS::strecpy (buf_ptr,
+                                 prp->get_login ());
+    }
 
   packet_length = buf_ptr - packet;
 
@@ -107,7 +109,9 @@ PMC_Flo::insert_protocol_info (Protocol_Record &protocol_record)
   int length = std::strlen (prp->get_real ());
 
   if (length > this->max_key_length)
+  {
     this->max_key_length = length;
+  }
 
   return prp;
 }

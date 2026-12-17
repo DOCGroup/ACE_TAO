@@ -33,7 +33,9 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           tagfound = (*acceptor)->tag () == endpoints_[epx]->protocol_tag();
         }
       if (!tagfound)
+      {
         continue;
+      }
 
       if ((*acceptor)->create_profile (object_key,
                                        mprofile,
@@ -71,8 +73,10 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           bool epmatch = false;
           for (ep_ndx = 0; !epmatch && ep_ndx < num_endpoints; ++ep_ndx)
             {
-              if (endpoints_[ep_ndx]->protocol_tag () != pfile->tag ())
+              if (endpoints_[ep_ndx]->protocol_tag() != pfile->tag())
+              {
                 continue;
+              }
 
               EndpointPolicy::EndpointValueBase_ptr const evb =
                 endpoints_[ep_ndx];

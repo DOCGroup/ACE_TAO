@@ -15,7 +15,9 @@ ACE_Token_Collection::ACE_Token_Collection (bool debug,
   ACE_TRACE ("ACE_Token_Collection::ACE_Token_Collection");
 
   if (name == nullptr)
-    name = ACE_TEXT ("no name");
+    {
+      name = ACE_TEXT ("no name");
+    }
 
   ACE_OS::strsncpy (this->name_,
                     const_cast<ACE_TCHAR *> (name),
@@ -112,7 +114,9 @@ ACE_Token_Collection::acquire (ACE_TCHAR const *token_name,
   int result = collection_.find (name, temp);
   // did we find it?
   if (result == -1)
-    return result;
+    {
+      return result;
+    }
   // perform the operation
   return temp->acquire (notify, sleep_hook, options);
 }
@@ -128,7 +132,9 @@ ACE_Token_Collection::tryacquire (ACE_TCHAR const *token_name,
   int result = collection_.find (name, temp);
   // did we find it?
   if (result == -1)
-    return result;
+    {
+      return result;
+    }
 
   // perform the operation
   return temp->tryacquire (sleep_hook);
@@ -150,7 +156,9 @@ ACE_Token_Collection::tryacquire (void (*sleep_hook)(void *))
                     temp->int_id_->name ()));
       // We will fail if _any_ token is not free.
       if (temp->int_id_->tryacquire (sleep_hook) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -172,7 +180,9 @@ ACE_Token_Collection::renew (int requeue_position,
         ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("collection renewing %s\n"),
                     temp->int_id_->name ()));
       if (temp->int_id_->renew (requeue_position, options) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -230,7 +240,9 @@ ACE_Token_Collection::release (ACE_TCHAR const *token_name,
   int result = collection_.find (name, temp);
   // did we find it?
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
   // perform the operation
   return temp->release (options);
 }

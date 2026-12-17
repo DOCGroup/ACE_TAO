@@ -23,7 +23,9 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
         {
           int r = this->parse_header_name (info, mb);
           if (r == 1)
+          {
             return info->end_of_headers ();
+          }
           continue;
         }
       else
@@ -32,7 +34,9 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
           if (r == 1)
             {
               if (info->end_of_headers ())
+              {
                 return 1;
+              }
               break;
             }
           continue;
@@ -135,7 +139,9 @@ JAWS_Parse_Headers::parse_header_name (JAWS_Header_Info *info,
           info->create_next_header_value (nullptr);
           info->end_of_headers (1);
           if (mb.rd_ptr () == mb.wr_ptr ())
+          {
             mb.crunch ();
+          }
           return 1;
         }
 
@@ -176,7 +182,9 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
           // Move the rd_ptr back one character if the last thing we
           // see is a carriage return.  Assert: wr_ptr > rd_ptr.
           if (q[-1] == '\r')
-            mb.rd_ptr (q-1);
+            {
+              mb.rd_ptr (q-1);
+            }
 
           return 1;
         }
@@ -215,14 +223,18 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
             }
 
           if (*q != '\n')
-            info->append_last_header_value (' ');
+            {
+              info->append_last_header_value (' ');
+            }
         }
 
       // Append to last header value character by character
       while (q < mb.wr_ptr ())
         {
           if (*q == '\n')
-            break;
+            {
+              break;
+            }
           info->append_last_header_value (*q);
           q++;
         }
@@ -240,7 +252,9 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
         {
           // Reduce by one character if line discipline is "\r\n"
           if (info->append_last_header_value () == '\r')
-            info->reduce_last_header_value ();
+            {
+              info->reduce_last_header_value ();
+            }
 
           // Move past newline, set end of line flag
           mb.rd_ptr (q+1);
@@ -272,7 +286,9 @@ JAWS_Header_Info::~JAWS_Header_Info ()
     {
       data_ptr = iter.next ();
       if (data_ptr)
+      {
         delete data_ptr;
+      }
     }
 }
 
@@ -306,10 +322,14 @@ void
 JAWS_Header_Info::append_last_header_value (char c)
 {
   if (this->last_header_data_ == nullptr)
+  {
     return;
+  }
 
   if (this->last_header_length_ == 0 && (c == ' ' || c == '\t'))
-    return;
+    {
+      return;
+    }
 
   if (this->last_header_length_ < MAX_HEADER_LENGTH-1)
     {
@@ -324,7 +344,9 @@ int
 JAWS_Header_Info::append_last_header_value ()
 {
   if (this->last_header_data_ == nullptr || this->last_header_length_ == 0)
+  {
     return -1;
+  }
 
   return this->header_buf_[this->last_header_length_-1];
 }
@@ -333,12 +355,16 @@ void
 JAWS_Header_Info::append_last_header_value (char const *begin, char const *end)
 {
   if (this->last_header_data_ == nullptr)
+  {
     return;
+  }
 
   while (this->last_header_length_ < MAX_HEADER_LENGTH-1)
     {
       if (begin == end)
+      {
         break;
+      }
 
       this->header_buf_[this->last_header_length_] = *begin;
       this->last_header_length_++;
@@ -404,9 +430,13 @@ JAWS_Header_Info::finish_last_header_value ()
       // The above performs a strdup.
 
       if (this->status () == JAWS_Header_Info::STATUS_CODE_OK)
-        this->table_.insert (this->last_header_data_);
+        {
+          this->table_.insert (this->last_header_data_);
+        }
       else
+      {
         delete this->last_header_data_;
+      }
       this->last_header_data_ = nullptr;
     }
 }

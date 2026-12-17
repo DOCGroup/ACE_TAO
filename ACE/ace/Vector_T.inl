@@ -92,7 +92,9 @@ ACE_Vector_Iterator<T, DEFAULT_SIZE>::advance ()
     }
   else
     // Already finished iterating.
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <class T, size_t DEFAULT_SIZE> ACE_INLINE int

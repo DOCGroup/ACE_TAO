@@ -33,7 +33,9 @@ Thread::add_time (const ACE_CString &time)
     {
       last_time_ = time;
       if (first_time_.length() == 0)
-        first_time_ = time;
+        {
+          first_time_ = time;
+        }
     }
 }
 
@@ -85,7 +87,9 @@ Thread::enter_wait (PeerProcess *pp)
   this->pending_.push (pp);
   this->client_encounters_++;
   if (this->pending_.size() > this->max_depth_)
+  {
     this->max_depth_ = this->pending_.size();
+  }
   if (this->pending_.size() > 1)
     this->nested_++;
 }
@@ -321,7 +325,9 @@ Thread::dump_invocations (ostream &strm)
             {
               level = nested.size();
               if (level > this->nested_)
+              {
                 this->nested_ = level;
+              }
               break;
             }
           nested.pop();
@@ -338,7 +344,9 @@ void
 Thread::dump_incidents (ostream &strm, const ACE_Time_Value& relstart)
 {
   if (this->nested_ == 0)
+  {
     return;
+  }
   strm << "\n" << this->alias_  << " handled " << this->invocations_.size()
        << " invocations with a max nesting level of " << this->nested_ << endl;
 
@@ -395,7 +403,9 @@ Thread::count_nesting ()
         {
           level = nested.size();
           if (level > this->nested_)
+          {
             this->nested_ = level;
+          }
           if (nested.top()->contains (inv->req_line ()))
             {
               break;

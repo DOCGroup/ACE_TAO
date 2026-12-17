@@ -37,7 +37,9 @@ TAO_Notify_Supplier::dispatch_updates_i (
   CosNotification::EventTypeSeq const &removed)
 {
   if (!CORBA::is_nil (this->subscribe_.in ()))
+  {
     this->subscribe_->subscription_change (added, removed);
+  }
 }
 
 bool
@@ -52,9 +54,13 @@ TAO_Notify_Supplier::is_alive (bool allow_nil_supplier)
     // check should return true so it will be validated in
     // next period.
     if (allow_nil_supplier)
-      return true;
+      {
+        return true;
+      }
     else
+    {
       return status;
+    }
   }
 
   CORBA::PolicyList policy_list;
@@ -95,18 +101,24 @@ TAO_Notify_Supplier::is_alive (bool allow_nil_supplier)
           : now - last_ping >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
       }
       else
-        do_liveliness_check =
-          now - last_ping >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+        {
+          do_liveliness_check =
+            now - last_ping >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+        }
 
       if (CORBA::is_nil (rtt_obj_.in ()))
-        status = false;
+        {
+          status = false;
+        }
       else if (do_liveliness_check || allow_nil_supplier)
       {
         this->proxy_->last_ping (now);
         status = !rtt_obj_->_non_existent ();
       }
       else
+      {
         status = true;
+      }
     }
   catch (CORBA::TIMEOUT const&)
     {

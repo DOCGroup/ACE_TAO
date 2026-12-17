@@ -99,13 +99,17 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                   if (connector->open (endpoint,
                                        av_core,
                                        flow_factory) == -1)
+                  {
                     return -1;
+                  }
 
                   TAO_AV_Transport *transport {};
                   if (connector->connect (entry,
                                           transport,
                                           TAO_AV_Core::TAO_AV_DATA) == -1)
+                  {
                     return -1;
+                  }
                   entry->transport (transport);
                 }
               else
@@ -132,13 +136,17 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                       if (control_connector->open (endpoint,
                                                    av_core,
                                                    control_flow_factory) == -1)
+                      {
                         return -1;
+                      }
 
                       TAO_AV_Transport *control_transport {};
                       if (control_connector->connect (entry,
                                                       control_transport,
                                                       TAO_AV_Core::TAO_AV_CONTROL) == -1)
+                      {
                         return -1;
+                      }
                       entry->control_transport (control_transport);
 
                       // Now set the control object on the data flow object.
@@ -265,7 +273,9 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                                           entry,
                                           flow_factory,
                                           TAO_AV_Core::TAO_AV_DATA) == -1)
+                      {
                         return -1;
+                      }
 
                       TAO_AV_Flow_Protocol_Factory *control_flow_factory =
                         av_core->get_flow_protocol_factory (flow_factory->control_flow_factory ());
@@ -280,7 +290,9 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                                                   entry,
                                                   control_flow_factory,
                                                   TAO_AV_Core::TAO_AV_CONTROL) == -1)
+                              {
                                 return -1;
+                              }
                               // add acceptor to list.
                               this->acceptors_.insert (acceptor);
 
@@ -440,7 +452,9 @@ TAO_AV_Acceptor_Registry::close_all ()
        ++i)
     {
       if (*i == nullptr)
+      {
         continue;
+      }
 
       (*i)->close ();
 
@@ -514,7 +528,9 @@ TAO_AV_Flow_Handler::schedule_timer ()
 
   this->callback_->get_timeout (tv, this->timeout_arg_);
   if (tv == nullptr)
+  {
     return 0;
+  }
 
   this->timer_id_ =
       TAO_AV_CORE::instance()->reactor ()->schedule_timer (event_handler,
@@ -522,7 +538,9 @@ TAO_AV_Flow_Handler::schedule_timer ()
                                                            *tv);
 
   if (this->timer_id_ < 0)
+  {
     return -1;
+  }
 
   return 0;
 }
@@ -531,9 +549,13 @@ int
 TAO_AV_Flow_Handler::cancel_timer ()
 {
   if (this->timer_id_ != -1)
-  return TAO_AV_CORE::instance ()->reactor ()->cancel_timer (this->timer_id_);
+  {
+    return TAO_AV_CORE::instance()->reactor ()->cancel_timer (this->timer_id_);
+  }
   else
+  {
     return 0;
+  }
 }
 
 int
@@ -561,20 +583,26 @@ TAO_AV_Flow_Handler::handle_timeout (ACE_Time_Value const & /*tv*/,
 {
   int result = this->callback_->handle_timeout (this->timeout_arg_);
   if (result < 0)
+  {
     return result;
+  }
   ACE_Event_Handler *event_handler = this->event_handler ();
   ACE_Time_Value *timeout {};
 
   this->callback_->get_timeout (timeout,  this->timeout_arg_);
   if (timeout == nullptr)
+  {
     return 0;
+  }
 
   this->timer_id_ =  event_handler->reactor ()->schedule_timer (event_handler,
                                                                 nullptr,
                                                                 *timeout);
 
   if (this->timer_id_ < 0)
+  {
     return -1;
+  }
 
   return 0;
 }

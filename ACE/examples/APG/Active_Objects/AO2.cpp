@@ -155,7 +155,9 @@ public:
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("(%t) New Status %d\n"), result));
     if (result == 10)
-      this->proxy_.exit ();
+      {
+        this->proxy_.exit ();
+      }
   }
 
 private:

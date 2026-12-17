@@ -69,7 +69,9 @@ namespace {
     if ((current == '9') ||
         (current == RESTART_CHAR) ||
         (current == FINISHED_CHAR))
+    {
       return '0';
+    }
 
     return current + 1;
   }
@@ -326,7 +328,9 @@ Svc_Handler::send_data ()
             this->send(all, ACE_TEXT ("identifying threshold"), true, true);
           if (thresholdActualSend <= static_cast<ssize_t>(tryThreshold)/2 + 1)
             if (shift <= 1)
-              break;
+              {
+                break;
+              }
             else
               {
                 // try and identify the threshold more closely
@@ -567,7 +571,9 @@ Svc_Handler::send_data ()
     }
   else // testType < 0
     // the determination of testType failed, ERROR is already reported
-    successful = false;
+    {
+      successful = false;
+    }
 
   // need to indicate that the message is restarting
   // this may fail if the server reads the char and closes before
@@ -612,7 +618,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
   if (expected_num_messages > 1)
     // need to indicate that the message is restarting
     if (this->send(RESTART_CHAR, send_desc) < 1)
-      return -1;
+      {
+        return -1;
+      }
 
   ssize_t actual_send_status;
 
@@ -673,7 +681,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
           return -1;
         }
       else
-        return sent_bytes;
+        {
+          return sent_bytes;
+        }
 #else
       ACE_UNUSED_ARG (test_message);
       return sent_bytes;
@@ -721,7 +731,9 @@ Svc_Handler::send (IovecGuard& iovec_array,
       if (send_status == -1)
         {
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
 
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p, %s remainder send returned ")
@@ -746,7 +758,9 @@ Svc_Handler::send (char send_char, ACE_TCHAR const * const send_desc)
       if (send_status == -1)
         {
           if (errno == EWOULDBLOCK)
+          {
             continue;
+          }
 
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p, %s sending character ")
@@ -834,10 +848,14 @@ Svc_Handler::recv_data ()
                                     messages));
                     }
                   else if (finished)
-                    --partOfBufferEnd;
+                    {
+                      --partOfBufferEnd;
+                    }
                   else
-                    total_bytes_since_last_message +=
-                      partOfBufferEnd - partOfBufferStart;
+                    {
+                      total_bytes_since_last_message +=
+                        partOfBufferEnd - partOfBufferStart;
+                    }
 
                   if (ACE_OS::memcmp(partOfBufferStart,
                                      &(expectedBuffer[expChar - START_CHAR]),
@@ -872,7 +890,9 @@ Svc_Handler::recv_data ()
                                 expected_num_messages,
                                 messages));
                   else
-                    server_complete = true;
+                    {
+                      server_complete = true;
+                    }
 
                   return;
                 }
@@ -1114,7 +1134,9 @@ run_main (int , ACE_TCHAR *[])
     }
 
   if (!client_complete || !server_complete)
+  {
     status = 1;
+  }
 
 #  ifdef CLEANUP_PROCESS_MUTEX
   ACE_Process_Mutex::unlink (acceptor.acceptor ().lock ().name ());

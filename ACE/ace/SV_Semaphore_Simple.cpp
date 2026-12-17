@@ -29,7 +29,9 @@ ACE_SV_Semaphore_Simple::control (int cmd,
 {
   ACE_TRACE ("ACE_SV_Semaphore_Simple::control");
   if (this->internal_id_ == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       semun semctl_arg;
@@ -66,7 +68,9 @@ ACE_SV_Semaphore_Simple::op (short val, u_short n, short flags) const
   op_op.sem_flg = flags;
 
   if (this->internal_id_ == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if ((op_op.sem_op = val) == 0)
     return -1;
   else
@@ -88,7 +92,9 @@ ACE_SV_Semaphore_Simple::open (key_t k,
 
 #ifdef ACE_HAS_SYSV_IPC
   if (k == IPC_PRIVATE || k == static_cast<key_t> (ACE_INVALID_SEM_KEY))
-    return -1;
+    {
+      return -1;
+    }
 #endif
 
   ivalue.val = initial_value;
@@ -98,12 +104,16 @@ ACE_SV_Semaphore_Simple::open (key_t k,
   this->internal_id_ = ACE_OS::semget (this->key_, n, perms | flags);
 
   if (this->internal_id_ == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (ACE_BIT_ENABLED (flags, IPC_CREAT))
     for (int i = 0; i < n; i++)
       if (ACE_OS::semctl (this->internal_id_, i, SETVAL, ivalue) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
   return 0;
 }
@@ -180,7 +190,9 @@ ACE_SV_Semaphore_Simple::open (char const *name,
 
 #ifdef ACE_HAS_SYSV_IPC
   if (name != nullptr)
+  {
     key = this->name_2_key (name);
+  }
 #else
   ACE_UNUSED_ARG (name);
 #endif

@@ -52,7 +52,9 @@ TAO_IMR_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       // Get the ImplRepo object
       CORBA::Object_var obj =
@@ -188,13 +190,21 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   // Figure out what the activation string is.
   char const *act = "UNKNOWN STARTUP";
   if (info.startup.activation == ImplementationRepository::NORMAL)
-    act = "NORMAL";
+    {
+      act = "NORMAL";
+    }
   else if (info.startup.activation == ImplementationRepository::MANUAL)
-    act = "MANUAL";
+    {
+      act = "MANUAL";
+    }
   else if (info.startup.activation == ImplementationRepository::PER_CLIENT)
-    act = "PER_CLIENT";
+    {
+      act = "PER_CLIENT";
+    }
   else if (info.startup.activation == ImplementationRepository::AUTO_START)
-    act = "AUTO_START";
+    {
+      act = "AUTO_START";
+    }
 
   // Print out information
   ORBSVCS_DEBUG ((LM_DEBUG, "Server <%C>\n", info.server.in ()));
@@ -526,7 +536,9 @@ TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
                 *c2 = 0;
               this->peers_[last++] = CORBA::string_dup (arg);
               if (c2 != 0)
+              {
                 arg = c2+1;
+              }
             }
           break;
         }
@@ -824,13 +836,21 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
       case 'a':  // Activation Mode
         this->set_activation_ = true;
         if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("NORMAL")) == 0)
-          this->activation_ = ImplementationRepository::NORMAL;
+          {
+            this->activation_ = ImplementationRepository::NORMAL;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("MANUAL")) == 0)
-          this->activation_ = ImplementationRepository::MANUAL;
+          {
+            this->activation_ = ImplementationRepository::MANUAL;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("PER_CLIENT")) == 0)
-          this->activation_ = ImplementationRepository::PER_CLIENT;
+          {
+            this->activation_ = ImplementationRepository::PER_CLIENT;
+          }
         else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("AUTO_START")) == 0)
-          this->activation_ = ImplementationRepository::AUTO_START;
+          {
+            this->activation_ = ImplementationRepository::AUTO_START;
+          }
         else
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
           "Unknown Activation Mode <%s>.\n",
@@ -843,7 +863,9 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
           this->set_retry_count_ = true;
           int rc = ACE_OS::atoi(get_opts.optarg);
           if (rc > 0)
+          {
             this->retry_count_ = rc;
+          }
         }
         break;
       case 'l': /// hostname of the activator
@@ -1376,22 +1398,34 @@ TAO_IMR_Op_Register::run ()
         }
 
       if (this->set_command_line_)
+      {
         options->command_line = CORBA::string_dup (this->command_line_.c_str ());
+      }
 
       if (this->set_environment_vars_)
+      {
         options->environment = this->environment_vars_;
+      }
 
       if (this->set_working_dir_)
+      {
         options->working_directory = CORBA::string_dup (this->working_dir_.c_str ());
+      }
 
       if (this->set_activation_ || is_add_)
+      {
         options->activation = this->activation_;
+      }
 
       if (this->set_retry_count_ || is_add_)
+      {
         options->start_limit = this->retry_count_ + 1;
+      }
 
       if (this->set_activator_)
-        options->activator = CORBA::string_dup(this->activator_.c_str ());
+        {
+          options->activator = CORBA::string_dup(this->activator_.c_str ());
+        }
       // If the command line is set, we must have an activator
       else if (this->set_command_line_ &&
               (options->activator.in () == 0 || *options->activator.in () == 0))
@@ -1450,7 +1484,9 @@ TAO_IMR_Op_List::display_server_information (const ImplementationRepository::Ser
     }
 
   if (this->verbose_server_information_)
-    TAO_IMR_Op::display_server_information (info);
+    {
+      TAO_IMR_Op::display_server_information (info);
+    }
   else
     {
       if (this->terse_)

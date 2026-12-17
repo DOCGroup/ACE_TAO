@@ -28,7 +28,9 @@ ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
     this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
                                            poa);
   if (servant != nullptr)
+  {
     return servant;
+  }
   else
     throw CORBA::OBJECT_NOT_EXIST ();
 }

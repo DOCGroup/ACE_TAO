@@ -58,9 +58,13 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
                           poa,
                           this->orb_.in ());
   if (servant != nullptr)
-    return servant;
+    {
+      return servant;
+    }
   else
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 }
 
 // This is the method invoked when the object is deactivated or the

@@ -16,7 +16,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN ((LM_ERROR, "usage: %s string [rendezvous]\n", argv[0]), 1);
 
   if (argc > 2)
-    rendezvous = argv[2];
+    {
+      rendezvous = argv[2];
+    }
 
   ACE_SPIPE_Stream cli_stream;
   ACE_SPIPE_Connector con;

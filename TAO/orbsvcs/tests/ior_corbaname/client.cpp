@@ -16,7 +16,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IOR_corbaname_Client_i client;
 
       if (client.init (argc, argv) == -1)
+      {
         return 1;
+      }
       else
         {
           return client.run ();

@@ -22,7 +22,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int flags = 0;
 
   if (argc > 1)
-    rendezvous = argv[1];
+    {
+      rendezvous = argv[1];
+    }
 
   ACE_OS::unlink (rendezvous);
   ACE_OS::fdetach (ACE_TEXT_ALWAYS_CHAR (rendezvous));
@@ -42,7 +44,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   while (new_stream.recv ((ACE_Str_Buf *) 0, &buffer, &flags) >= 0)
     if (buffer.len == 0)
-      break;
+      {
+        break;
+      }
     else
       ACE_OS::write (ACE_STDOUT, buffer.buf, buffer.len);
   return 0;

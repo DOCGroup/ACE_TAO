@@ -183,7 +183,9 @@ Logging_Handler::open (void *)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
+  {
     return -1;
+  }
   else
     {
       ACE_OS::strncpy (this->peer_name_,

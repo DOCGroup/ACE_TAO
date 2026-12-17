@@ -225,7 +225,9 @@ MT_Server::~MT_Server ()
   try
     {
       if (this->orb_manager_ptr_)
+      {
         this->orb_manager_ptr_->deactivate_under_child_poa (this->str_.in ());
+      }
     }
   catch (CORBA::Exception const &ex)
     {

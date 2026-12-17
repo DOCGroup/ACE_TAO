@@ -95,7 +95,9 @@ public:
 
     // Write to the pipe; this causes handle_input to get called.
     if (!write_to_pipe_in_main)
-      write_to_pipe (this->pipe_);
+      {
+        write_to_pipe (this->pipe_);
+      }
 
     // Remove for writing
     return -1;
@@ -186,7 +188,9 @@ public:
 
     // Write to the pipe; this causes handle_input to get called.
     if (!write_to_pipe_in_main)
-      write_to_pipe (this->pipe_);
+      {
+        write_to_pipe (this->pipe_);
+      }
 
     return 0;
   }
