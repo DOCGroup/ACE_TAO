@@ -16,8 +16,8 @@ public:
   Top_i (Top_i &&) = delete;
   Top_i &operator= (Top_i const &) = delete;
   Top_i &operator= (Top_i &&) = delete;
-  // Ctor and dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 };
@@ -31,11 +31,12 @@ public:
   Left_i (Left_i &&) = delete;
   Left_i &operator= (Left_i const &) = delete;
   Left_i &operator= (Left_i &&) = delete;
-  // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
+  /// Returns the color of this object.
   char * color () override;
   // Return the color of this object (interface.)
 };
@@ -49,14 +50,15 @@ public:
   Right_i (Right_i &&) = delete;
   Right_i &operator= (Right_i const &) = delete;
   Right_i &operator= (Right_i &&) = delete;
-  // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
   virtual char * color ();
   // Return the color of this object (interface.)
 
+  /// Returns the width of the object.
   CORBA::Long width () override;
   // Return the width of the stuff.
 };
@@ -70,17 +72,20 @@ public:
   Buttom_i (Buttom_i &&) = delete;
   Buttom_i &operator= (Buttom_i const &) = delete;
   Buttom_i &operator= (Buttom_i &&) = delete;
-  // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
+  /// Returns the color of this object.
   char * color () override;
   // Return the color of this object (interface.)
 
+  /// Returns the width of the object.
   CORBA::Long width () override;
   // Return the width of the stuff.
 
+  /// Returns the name of the object.
   char * name () override;
   // Return the name of the object.
 };

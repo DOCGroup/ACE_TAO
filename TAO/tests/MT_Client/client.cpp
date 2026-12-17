@@ -53,8 +53,8 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
-  // ctor
 
+  /// Entry point for the client thread.
   int svc () override;
   // The thread entry point.
 

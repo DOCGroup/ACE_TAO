@@ -68,7 +68,7 @@ namespace Kokyu
   {
     Priority_t preemption_priority_ {};
 
-    // OS priority of the dispatching thread associated with the queue
+    /// OS priority of the dispatching thread associated with the queue.
     Priority_t thread_priority_ {};
 
     // type of dispatching queue

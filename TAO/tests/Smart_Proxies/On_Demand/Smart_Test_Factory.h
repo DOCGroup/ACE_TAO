@@ -14,7 +14,7 @@ public:
   Smart_Test_Factory &operator= (Smart_Test_Factory const &) = delete;
   Smart_Test_Factory &operator= (Smart_Test_Factory &&) = delete;
 
-  // This method will create the smart_proxy.
+  /// This method will create the smart_proxy.
   Test_ptr create_proxy (Test_ptr proxy) override;
 };
 

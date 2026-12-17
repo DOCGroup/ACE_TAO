@@ -27,11 +27,7 @@ class Notify_Logging_Service
 
  public:
   Notify_Logging_Service ();
-  // Constructor.
-
   ~Notify_Logging_Service () override;
-  // Destructor.
-
   Notify_Logging_Service (Notify_Logging_Service const &) = delete;
   Notify_Logging_Service (Notify_Logging_Service &&) = delete;
   Notify_Logging_Service &operator= (Notify_Logging_Service const &) = delete;

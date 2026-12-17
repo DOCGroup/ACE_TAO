@@ -166,8 +166,8 @@ ACE_TPQ_Entry::call_sleep_hook ()
       this->sleep_hook () (static_cast<void *> (this->proxy ()));
     }
   else
-    // otherwise, call back the sleep_hook method
     {
+      // otherwise, call back the sleep_hook method
       this->proxy ()->sleep_hook ();
     }
 }

@@ -9,7 +9,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
 
-    //Get reference to Root POA
+    // Get reference to Root POA
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in() );
 

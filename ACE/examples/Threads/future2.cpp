@@ -188,7 +188,6 @@ private:
   Scheduler *scheduler_;
 };
 
-// constructor
 Scheduler::Scheduler (const char *newname, Scheduler *new_Scheduler)
 {
   ACE_NEW (this->name_, char[ACE_OS::strlen (newname) + 1]);

@@ -9,9 +9,6 @@ Airplane_i::Airplane_i ()
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0L)));
 }
 
-
-// Destructor
-
 Airplane_i::~Airplane_i ()
 {
   // Nothing

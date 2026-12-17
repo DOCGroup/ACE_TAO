@@ -37,10 +37,7 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class AccountManager_i : public POA_Bank::AccountManager
 {
 public:
-  /// Constructor.
   AccountManager_i ();
-
-  /// Destructor.
   ~AccountManager_i () override;
 
   /// Return the Account interface with the given name from the server.

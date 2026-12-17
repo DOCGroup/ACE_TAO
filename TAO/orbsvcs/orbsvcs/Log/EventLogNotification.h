@@ -46,7 +46,6 @@ public:
   TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
   ~TAO_EventLogNotification () override;
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
 
 protected:

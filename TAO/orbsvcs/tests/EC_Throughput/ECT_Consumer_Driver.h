@@ -34,6 +34,7 @@ public:
     // Maximum number of consumers.
   };
 
+  /// Connect to the named services, receive events, and print results.
   int run (int argc, ACE_TCHAR* argv[]);
 
   void shutdown_consumer (void* consumer_cookie) override;

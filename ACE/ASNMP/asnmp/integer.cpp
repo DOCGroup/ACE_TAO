@@ -33,7 +33,6 @@ SnmpUInt32::SnmpUInt32 (unsigned long const i)
   valid_flag = 1;
 }
 
-// copy constructor
 SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
   : SnmpSyntax (c)
 {
@@ -138,7 +137,6 @@ SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   valid_flag = 1;
 }
 
-// destructor
 SnmpInt32::~SnmpInt32()
 {
 }
