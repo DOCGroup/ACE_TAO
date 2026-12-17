@@ -25,6 +25,10 @@ public:
     {
       ACE_TRACE ("Server::Server");
     }
+  Server (Server const &) = delete;
+  Server (Server &&) = delete;
+  Server &operator= (Server const &) = delete;
+  Server &operator= (Server &&) = delete;
 
   int init (int argc, ACE_TCHAR *argv[]) override
     {
@@ -69,6 +73,10 @@ public:
     {
       ACE_TRACE ("Client::Client");
     }
+  Client (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client const &) = delete;
+  Client &operator= (Client &&) = delete;
 
   int init (int argc, ACE_TCHAR *argv[]) override
   {

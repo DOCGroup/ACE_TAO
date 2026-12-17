@@ -44,10 +44,13 @@ using TAO_SHMIOP_SVC_HANDLER = ACE_Svc_Handler<ACE_MEM_STREAM, ACE_NULL_SYNCH>;
 class TAO_Strategies_Export TAO_SHMIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_SHMIOP_Transport () = delete;
+  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport const &) = delete;
+  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport const &) = delete;
+  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport &&) = delete;
+  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport &&) = delete;
   TAO_SHMIOP_Transport (TAO_SHMIOP_Connection_Handler *handler,
                         TAO_ORB_Core *orb_core);
-
-  /// Default destructor.
   ~TAO_SHMIOP_Transport () override;
 
 protected:
@@ -90,11 +93,6 @@ public:
                     ACE_Time_Value *max_time_wait = nullptr) override;
 
 private:
-  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport const &) = delete;
-  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport const &) = delete;
-  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport &&) = delete;
-  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport &&) = delete;
-
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_SHMIOP_Connection_Handler *connection_handler_;

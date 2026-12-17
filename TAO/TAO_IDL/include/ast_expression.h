@@ -81,6 +81,7 @@ class AST_Enum;
 class TAO_IDL_FE_Export AST_Expression
 {
 public:
+  AST_Expression () = delete;
   // Enum to define all the different operators to combine expressions.
   enum ExprComb
     {
@@ -240,7 +241,6 @@ public:
   explicit AST_Expression (UTL_ScopedName *n);
 
   explicit AST_Expression (ACE_CDR::Fixed const& f);
-
   virtual ~AST_Expression ();
 
   // Data Accessors.

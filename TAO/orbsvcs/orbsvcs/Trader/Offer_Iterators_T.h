@@ -32,11 +32,14 @@ template <class MAP_LOCK_TYPE>
 class TAO_Register_Offer_Iterator : public TAO_Offer_Iterator
 {
 public:
+  TAO_Register_Offer_Iterator (TAO_Register_Offer_Iterator const&) = delete;
+  TAO_Register_Offer_Iterator& operator= (TAO_Register_Offer_Iterator const&) = delete;
+  TAO_Register_Offer_Iterator (TAO_Register_Offer_Iterator&&) = delete;
+  TAO_Register_Offer_Iterator& operator= (TAO_Register_Offer_Iterator&&) = delete;
   /// Takes service type and trader reference in order to
   /// later locate offers using their ids.
   TAO_Register_Offer_Iterator (TAO_Offer_Database<MAP_LOCK_TYPE>& db,
                                TAO_Property_Filter const& pfilter);
-
   ~TAO_Register_Offer_Iterator () override;
 
   /// Deposit at most n offers into the return sequence and return true,
@@ -57,11 +60,6 @@ public:
                   CosTrading::Offer const*) override;
 
 private:
-  TAO_Register_Offer_Iterator (TAO_Register_Offer_Iterator const&) = delete;
-  TAO_Register_Offer_Iterator& operator= (TAO_Register_Offer_Iterator const&) = delete;
-  TAO_Register_Offer_Iterator (TAO_Register_Offer_Iterator&&) = delete;
-  TAO_Register_Offer_Iterator& operator= (TAO_Register_Offer_Iterator&&) = delete;
-
   /// A reference to the trader is needed for access to the map of offers.
   TAO_Offer_Database<MAP_LOCK_TYPE> &db_;
 

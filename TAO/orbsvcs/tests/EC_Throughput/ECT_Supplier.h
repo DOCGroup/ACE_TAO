@@ -22,6 +22,10 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 {
 public:
   Test_Supplier (ECT_Driver *driver);
+  Test_Supplier (Test_Supplier const&) = delete;
+  Test_Supplier (Test_Supplier&&) = delete;
+  Test_Supplier& operator= (Test_Supplier const&) = delete;
+  Test_Supplier& operator= (Test_Supplier&&) = delete;
 
   int svc () override;
 

@@ -156,12 +156,9 @@ class TAO_AV_Export MMDevice_Map_Hash_Key
 public:
   MMDevice_Map_Hash_Key ();
 
-  /// constructor.
   MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
 
-  /// copy constructor.
-  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const &);
-
+  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.
@@ -883,6 +880,10 @@ class TAO_AV_Export TAO_FlowEndPoint :
   public virtual TAO_Base_StreamEndPoint
 {
 public:
+  TAO_FlowEndPoint (TAO_FlowEndPoint const &) = delete;
+  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint const &) = delete;
+  TAO_FlowEndPoint (TAO_FlowEndPoint &&) = delete;
+  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint &&) = delete;
   TAO_FlowEndPoint ();
 
   TAO_FlowEndPoint (char const *flowname,
@@ -1012,11 +1013,6 @@ protected:
   CosPropertyService::Properties dev_params_;
   TAO_AV_FlowSpecSet flow_spec_set_;
   CORBA::String_var reverse_channel_;
-
-  TAO_FlowEndPoint (TAO_FlowEndPoint const &) = delete;
-  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint const &) = delete;
-  TAO_FlowEndPoint (TAO_FlowEndPoint &&) = delete;
-  TAO_FlowEndPoint &operator= (TAO_FlowEndPoint &&) = delete;
 };
 
 class TAO_AV_Export TAO_FlowProducer:

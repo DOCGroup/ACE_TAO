@@ -26,8 +26,11 @@ class ClientRequest_Interceptor
 {
 public:
 ClientRequest_Interceptor ();
-
 ~ClientRequest_Interceptor () override;
+  ClientRequest_Interceptor (ClientRequest_Interceptor const &) = delete;
+  ClientRequest_Interceptor (ClientRequest_Interceptor &&) = delete;
+  ClientRequest_Interceptor &operator= (ClientRequest_Interceptor const &) = delete;
+  ClientRequest_Interceptor &operator= (ClientRequest_Interceptor &&) = delete;
 
 /// Canonical name of the interceptor.
 char * name () override;

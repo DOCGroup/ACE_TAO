@@ -24,7 +24,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Blocked_Connect_Strategy : public TAO_Connect_Strategy
 {
 public:
-  /// Constructor
+  TAO_Blocked_Connect_Strategy () = delete;
   TAO_Blocked_Connect_Strategy (TAO_ORB_Core *orb);
 
   /*

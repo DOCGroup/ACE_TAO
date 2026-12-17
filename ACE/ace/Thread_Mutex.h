@@ -41,10 +41,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Thread_Mutex
 {
 public:
-  /// Constructor.
+  void operator= (const ACE_Thread_Mutex &) = delete;
+  ACE_Thread_Mutex (const ACE_Thread_Mutex &) = delete;
   ACE_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                     ACE_mutexattr_t *attributes = nullptr);
-
   /// Implicitly destroy the mutex.
   ~ACE_Thread_Mutex ();
 
@@ -150,10 +150,6 @@ protected:
   /// that you don't have multiple threads simultaneously calling
   /// <remove> on the same object, which is a bad idea anyway...
   bool removed_;
-
-private:
-  void operator= (const ACE_Thread_Mutex &) = delete;
-  ACE_Thread_Mutex (const ACE_Thread_Mutex &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

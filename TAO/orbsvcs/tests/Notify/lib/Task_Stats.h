@@ -36,8 +36,11 @@ class TAO_NOTIFY_TEST_Export Task_Stats
 {
  public:
   Task_Stats ();
-
   ~Task_Stats ();
+  Task_Stats (Task_Stats const &) = delete;
+  Task_Stats &operator= (Task_Stats const &) = delete;
+  Task_Stats (Task_Stats &&) = delete;
+  Task_Stats &operator= (Task_Stats &&) = delete;
 
   /// Useful Global Scale Factor
   static ACE_High_Res_Timer::global_scale_factor_type gsf_;

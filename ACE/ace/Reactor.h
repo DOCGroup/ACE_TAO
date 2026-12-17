@@ -43,6 +43,9 @@ class ACE_Sig_Set;
 class ACE_Export ACE_Reactor : public ACE_Reactor_Timer_Interface
 {
 public:
+  /// Deny access since member-wise won't work...
+  ACE_Reactor (const ACE_Reactor &) = delete;
+  ACE_Reactor &operator = (const ACE_Reactor &) = delete;
   /// Operations on the "ready" mask and the "dispatch" mask.
   enum
   {
@@ -222,13 +225,14 @@ public:
 
   ACE_Reactor (ACE_Reactor_Impl *implementation = nullptr,
                bool delete_implementation = false);
-
   /// Close down and release all resources.
   /**
    * Any notifications that remain queued on this reactor instance are
    * lost.
    */
   ~ACE_Reactor () override;
+  ACE_Reactor (ACE_Reactor &&) = delete;
+  ACE_Reactor &operator= (ACE_Reactor &&) = delete;
 
   /**
    * Initialize the ACE_Reactor to manage @a max_number_of_handles.
@@ -888,10 +892,6 @@ protected:
 
   /// Must delete the reactor_ singleton if true.
   static bool delete_reactor_;
-
-  /// Deny access since member-wise won't work...
-  ACE_Reactor (const ACE_Reactor &) = delete;
-  ACE_Reactor &operator = (const ACE_Reactor &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

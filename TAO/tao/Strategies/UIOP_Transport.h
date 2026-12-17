@@ -40,10 +40,13 @@ using TAO_UIOP_SVC_HANDLER = ACE_Svc_Handler<ACE_LSOCK_STREAM, ACE_NULL_SYNCH>;
 class TAO_Strategies_Export TAO_UIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_UIOP_Transport () = delete;
+  TAO_UIOP_Transport (TAO_UIOP_Transport const &) = delete;
+  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport const &) = delete;
+  TAO_UIOP_Transport (TAO_UIOP_Transport &&) = delete;
+  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport &&) = delete;
   TAO_UIOP_Transport (TAO_UIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
-
-  /// Default destructor.
   ~TAO_UIOP_Transport () override;
 
 protected:
@@ -82,11 +85,6 @@ public:
   /// @}
 
 private:
-  TAO_UIOP_Transport (TAO_UIOP_Transport const &) = delete;
-  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport const &) = delete;
-  TAO_UIOP_Transport (TAO_UIOP_Transport &&) = delete;
-  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport &&) = delete;
-
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_UIOP_Connection_Handler *connection_handler_;

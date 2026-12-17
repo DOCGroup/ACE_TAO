@@ -26,8 +26,11 @@ class RND_Consumer
   : public POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor
   RND_Consumer (RND_Driver *driver);
+  RND_Consumer (RND_Consumer const &) = delete;
+  RND_Consumer (RND_Consumer &&) = delete;
+  RND_Consumer &operator= (RND_Consumer const &) = delete;
+  RND_Consumer &operator= (RND_Consumer &&) = delete;
 
   void push (CORBA::Any const & event) override;
   void disconnect_push_consumer () override;
@@ -58,8 +61,11 @@ class RND_Supplier
   , public ACE_Task_Base
 {
 public:
-  /// Constructor
   RND_Supplier ();
+  RND_Supplier (RND_Supplier const &) = delete;
+  RND_Supplier (RND_Supplier &&) = delete;
+  RND_Supplier &operator= (RND_Supplier const &) = delete;
+  RND_Supplier &operator= (RND_Supplier &&) = delete;
 
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr admin);
   void disconnect ();
@@ -90,6 +96,8 @@ class RND_Driver
 {
 public:
   RND_Driver ();
+  RND_Driver (RND_Driver &&) = delete;
+  RND_Driver &operator= (RND_Driver &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);

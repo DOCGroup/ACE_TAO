@@ -63,6 +63,10 @@ namespace TAO
     , public TAO_RequestInterceptor_Adapter_Impl
   {
   public:
+    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl const &) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl const &) = delete;
+    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl &&) = delete;
+    ServerRequestInterceptor_Adapter_Impl &operator= (ServerRequestInterceptor_Adapter_Impl &&) = delete;
     ServerRequestInterceptor_Adapter_Impl () = default;
 
     /**
@@ -171,13 +175,6 @@ namespace TAO
     }
 
   private:
-    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl const &) = delete;
-    ServerRequestInterceptor_Adapter_Impl &operator= (
-      ServerRequestInterceptor_Adapter_Impl const &) = delete;
-    ServerRequestInterceptor_Adapter_Impl (ServerRequestInterceptor_Adapter_Impl &&) = delete;
-    ServerRequestInterceptor_Adapter_Impl &operator= (
-      ServerRequestInterceptor_Adapter_Impl &&) = delete;
-
     /// List of registered interceptors.
     ServerRequestInterceptor_List interceptor_list_;
   };

@@ -15,11 +15,14 @@
 class TP_Task : public ACE_Task_Base
 {
 public:
+  TP_Task (TP_Task const &) = delete;
+  TP_Task &operator= (TP_Task const &) = delete;
+  TP_Task (TP_Task &&) = delete;
+  TP_Task &operator= (TP_Task &&) = delete;
   explicit TP_Task (CORBA::ORB_var &orb)
     : orb_ (orb)
   {
   }
-
   ~TP_Task () override = default;
 
   int svc () override
@@ -29,11 +32,6 @@ public:
   }
 
 private:
-  TP_Task (TP_Task const &) = delete;
-  TP_Task &operator= (TP_Task const &) = delete;
-  TP_Task (TP_Task &&) = delete;
-  TP_Task &operator= (TP_Task &&) = delete;
-
   CORBA::ORB_var &orb_;
 };
 

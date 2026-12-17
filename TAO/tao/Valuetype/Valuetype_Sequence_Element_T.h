@@ -23,6 +23,7 @@ template<typename obj_ref_traits>
 class valuetype_sequence_element
 {
 public:
+  valuetype_sequence_element () = delete;
   using valuetype_type = typename obj_ref_traits::object_type;
   using value_type = valuetype_type *;
   using const_value_type = valuetype_type const *;
@@ -54,7 +55,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~valuetype_sequence_element() = default;
 
   valuetype_sequence_element & operator=(
@@ -107,9 +107,6 @@ public:
   {
     return release_;
   }
-
-private:
-  valuetype_sequence_element () = delete;
 
 private:
   value_type * element_;

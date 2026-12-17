@@ -54,6 +54,8 @@ public:
                  bool restart = false,
                  ACE_Sig_Handler * = nullptr);
   ~ACE_XtReactor () override;
+  ACE_XtReactor (ACE_XtReactor &&) = delete;
+  ACE_XtReactor &operator = (ACE_XtReactor &&) = delete;
 
   XtAppContext context () const;
   void context (XtAppContext);

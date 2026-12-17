@@ -85,7 +85,6 @@ namespace ACE_TMCast
                               std::addressof (unused),
                               std::addressof (thread_)) != 0) ACE_OS::abort ();
     }
-
     virtual ~Scheduler ()
     {
       {
@@ -98,6 +97,10 @@ namespace ACE_TMCast
 
       // cerr << "Scheduler is down." << endl;
     }
+    Scheduler (Scheduler const&) = delete;
+    Scheduler (Scheduler&&) = delete;
+    Scheduler& operator= (Scheduler const&) = delete;
+    Scheduler& operator= (Scheduler&&) = delete;
 
   public:
     MessageQueue&
@@ -328,7 +331,6 @@ namespace ACE_TMCast
     virtual ~GroupImpl ()
     {
     }
-
     GroupImpl (ACE_INET_Addr const& addr, char const* id)
         : send_cond_ (mutex_),
           recv_cond_ (mutex_),

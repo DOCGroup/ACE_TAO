@@ -67,17 +67,20 @@ class TAO_PortableServer_Export TAO_Object_Adapter
   : public TAO_Adapter
 {
 public:
+  TAO_Object_Adapter () = delete;
   friend class TAO_Root_POA;
 
   using poa_name = PortableServer::ObjectId;
   using poa_name_var = PortableServer::ObjectId_var;
   using poa_name_out = PortableServer::ObjectId_out;
 
-  /// Constructor.
   TAO_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                       TAO_ORB_Core &orb_core);
-
   ~TAO_Object_Adapter ();
+  TAO_Object_Adapter (TAO_Object_Adapter const &) = delete;
+  TAO_Object_Adapter &operator= (TAO_Object_Adapter const &) = delete;
+  TAO_Object_Adapter (TAO_Object_Adapter &&) = delete;
+  TAO_Object_Adapter &operator= (TAO_Object_Adapter &&) = delete;
 
   int dispatch_servant (TAO::ObjectKey const &key,
                         TAO_ServerRequest &req,
@@ -234,7 +237,6 @@ public:
   {
   public:
     Active_Hint_Strategy (CORBA::ULong map_size);
-
     ~Active_Hint_Strategy () override = default;
 
     int find_persistent_poa (poa_name const &system_name, TAO_Root_POA *&poa) override;

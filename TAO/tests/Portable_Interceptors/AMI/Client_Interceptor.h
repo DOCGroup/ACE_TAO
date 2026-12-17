@@ -16,6 +16,10 @@ class Echo_Client_Request_Interceptor
 {
 public:
   Echo_Client_Request_Interceptor ();
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
 
   static unsigned long request_count;
   static unsigned long reply_count;

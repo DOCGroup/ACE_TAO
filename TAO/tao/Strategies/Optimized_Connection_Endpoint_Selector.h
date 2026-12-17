@@ -44,9 +44,12 @@ class TAO_Strategies_Export TAO_Optimized_Connection_Endpoint_Selector
  : public TAO_Default_Endpoint_Selector
 {
 public:
+  TAO_Optimized_Connection_Endpoint_Selector () = delete;
+  TAO_Optimized_Connection_Endpoint_Selector (TAO_Optimized_Connection_Endpoint_Selector const &) = delete;
+  TAO_Optimized_Connection_Endpoint_Selector &operator= (TAO_Optimized_Connection_Endpoint_Selector const &) = delete;
+  TAO_Optimized_Connection_Endpoint_Selector (TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
+  TAO_Optimized_Connection_Endpoint_Selector &operator= (TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
   explicit TAO_Optimized_Connection_Endpoint_Selector (ACE_Time_Value const &tv);
-
-  /// Destructor.
   ~TAO_Optimized_Connection_Endpoint_Selector () override;
 
   static void hook (TAO_ORB_Core *,
@@ -56,16 +59,8 @@ public:
 
   void select_endpoint (TAO::Profile_Transport_Resolver *,
                         ACE_Time_Value *max_wait_time) override;
-private:
-  TAO_Optimized_Connection_Endpoint_Selector (
-    TAO_Optimized_Connection_Endpoint_Selector const &) = delete;
-  TAO_Optimized_Connection_Endpoint_Selector &operator= (
-    TAO_Optimized_Connection_Endpoint_Selector const &) = delete;
-  TAO_Optimized_Connection_Endpoint_Selector (
-    TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
-  TAO_Optimized_Connection_Endpoint_Selector &operator= (
-    TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
 
+private:
   int check_profile (TAO_Profile *,
                      TAO::Profile_Transport_Resolver *);
 

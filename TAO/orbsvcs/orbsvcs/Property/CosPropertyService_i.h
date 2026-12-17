@@ -99,9 +99,12 @@ class TAO_PropertySet;
 class TAO_Property_Serv_Export TAO_PropertySetFactory :  public virtual POA_CosPropertyService::PropertySetFactory
 {
 public:
+  TAO_PropertySetFactory (TAO_PropertySetFactory const &) = delete;
+  TAO_PropertySetFactory (TAO_PropertySetFactory &&) = delete;
+  TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
+  TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory ();
   // Constructor.
-
   ~TAO_PropertySetFactory () override;
 
   CosPropertyService::PropertySet_ptr create_propertyset () override;
@@ -120,11 +123,6 @@ public:
   // modes".
 
 private:
-  TAO_PropertySetFactory (TAO_PropertySetFactory const &) = delete;
-  TAO_PropertySetFactory (TAO_PropertySetFactory &&) = delete;
-  TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
-  TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
-
   TAO::unbounded_value_sequence<TAO_PropertySet*> propertyset_products_;
   // The PropertySet objects new'ed and given to the client. Let us
   // keep track all of them so that we can delete them at the end.
@@ -137,9 +135,12 @@ class TAO_PropertySetDef;
 class TAO_Property_Serv_Export TAO_PropertySetDefFactory : public virtual POA_CosPropertyService::PropertySetDefFactory
 {
 public:
+  TAO_PropertySetDefFactory (TAO_PropertySetDefFactory const &) = delete;
+  TAO_PropertySetDefFactory (TAO_PropertySetDefFactory &&) = delete;
+  TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
+  TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory();
   // Constructor.
-
   ~TAO_PropertySetDefFactory () override;
 
   CosPropertyService::PropertySetDef_ptr create_propertysetdef () override;
@@ -156,11 +157,6 @@ public:
   // initial properties.
 
 private:
-  TAO_PropertySetDefFactory (TAO_PropertySetDefFactory const &) = delete;
-  TAO_PropertySetDefFactory (TAO_PropertySetDefFactory &&) = delete;
-  TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
-  TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
-
   TAO::unbounded_value_sequence<TAO_PropertySetDef*> propertysetdef_products_;
   // The PropertySet objects new'ed and given to the client. Let us
   // keep track all of them so that we can delete them at the end.
@@ -171,10 +167,13 @@ private:
 class TAO_Property_Serv_Export TAO_PropertySet :  public virtual POA_CosPropertyService::PropertySet
 {
 public:
+  TAO_PropertySet (TAO_PropertySet const &) = delete;
+  TAO_PropertySet (TAO_PropertySet &&) = delete;
+  TAO_PropertySet &operator= (TAO_PropertySet const &) = delete;
+  TAO_PropertySet &operator= (TAO_PropertySet &&) = delete;
   friend class TAO_PropertyNamesIterator;
   friend class TAO_PropertiesIterator;
 
-  /// Default constructor.
   TAO_PropertySet ();
 
   TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
@@ -187,7 +186,6 @@ public:
   TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
                    CORBA::ULong const number_of_allowed_propertydefs);
   // PropertySetDef's construction needs this.
-
   ~TAO_PropertySet () override;
   // Destructor function.
 
@@ -244,12 +242,6 @@ protected:
   // Tells  whether this property is allowed in this property set or
   // no.
 
-private:
-  TAO_PropertySet (TAO_PropertySet const &) = delete;
-  TAO_PropertySet (TAO_PropertySet &&) = delete;
-  TAO_PropertySet &operator= (TAO_PropertySet const &) = delete;
-  TAO_PropertySet &operator= (TAO_PropertySet &&) = delete;
-
 public: // @todo make private
   /// Hash table storing the properties.
   COSPROPERTY_HASH_MAP hash_table_;
@@ -272,6 +264,10 @@ class TAO_Property_Serv_Export TAO_PropertySetDef : public virtual POA_CosProper
                                               public virtual TAO_PropertySet
 {
 public:
+  TAO_PropertySetDef (TAO_PropertySetDef const &) = delete;
+  TAO_PropertySetDef (TAO_PropertySetDef &&) = delete;
+  TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
+  TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
   TAO_PropertySetDef ();
   // Constructor.
 
@@ -281,7 +277,6 @@ public:
 
   TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
   // This is also for the factory.
-
   ~TAO_PropertySetDef () override;
   // Destructor.
 
@@ -320,12 +315,6 @@ public:
 
   /// Sets multiple property modes. Raises `MultipleExceptions` for failures.
   void set_property_modes (CosPropertyService::PropertyModes const &property_modes) override;
-
-private:
-  TAO_PropertySetDef (TAO_PropertySetDef const &) = delete;
-  TAO_PropertySetDef (TAO_PropertySetDef &&) = delete;
-  TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
-  TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
 };
 
 /// Provides iteration over property names returned by `get_all_property_names`.
@@ -335,9 +324,12 @@ class TAO_Property_Serv_Export TAO_PropertyNamesIterator
   : public virtual POA_CosPropertyService::PropertyNamesIterator
 {
 public:
+  TAO_PropertyNamesIterator (TAO_PropertyNamesIterator const &) = delete;
+  TAO_PropertyNamesIterator (TAO_PropertyNamesIterator &&) = delete;
+  TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
+  TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
   // Constructor.
-
   ~TAO_PropertyNamesIterator () override;
   // Destructor.
 
@@ -355,11 +347,6 @@ public:
   void destroy () override;
 
 private:
-  TAO_PropertyNamesIterator (TAO_PropertyNamesIterator const &) = delete;
-  TAO_PropertyNamesIterator (TAO_PropertyNamesIterator &&) = delete;
-  TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
-  TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
-
   using COSPROPERTY_HASH_MAP =
     ACE_Hash_Map_Manager<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   using COSPROPERTY_HASH_ITERATOR =
@@ -377,9 +364,12 @@ class TAO_Property_Serv_Export TAO_PropertiesIterator
   : public virtual POA_CosPropertyService::PropertiesIterator
 {
 public:
+  TAO_PropertiesIterator (TAO_PropertiesIterator const &) = delete;
+  TAO_PropertiesIterator (TAO_PropertiesIterator &&) = delete;
+  TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
+  TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator (TAO_PropertySet &property_set);
   // Constructor.
-
   ~TAO_PropertiesIterator () override;
   // Destructor.
 
@@ -397,11 +387,6 @@ public:
   void destroy () override;
 
 private:
-  TAO_PropertiesIterator (TAO_PropertiesIterator const &) = delete;
-  TAO_PropertiesIterator (TAO_PropertiesIterator &&) = delete;
-  TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
-  TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
-
   using COSPROPERTY_HASH_MAP =
     ACE_Hash_Map_Manager<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   using COSPROPERTY_HASH_ITERATOR =

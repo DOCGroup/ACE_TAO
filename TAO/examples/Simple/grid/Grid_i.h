@@ -20,14 +20,15 @@
 class Grid_i: public POA_Grid
 {
 public:
-  /// Constructor
   Grid_i ();
 
   Grid_i (CORBA::Short,
           CORBA::Short);
-
-  /// Destructor
   ~Grid_i () override;
+  Grid_i (Grid_i const &) = delete;
+  Grid_i &operator= (Grid_i const &) = delete;
+  Grid_i (Grid_i &&) = delete;
+  Grid_i &operator= (Grid_i &&) = delete;
 
   /// Returns the width of the grid
   CORBA::Short width () override;
@@ -79,11 +80,11 @@ private:
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
-  /// Constructor.
   Grid_Factory_i ();
-
-  /// Destructor.
   ~Grid_Factory_i () override;
+  Grid_Factory_i (Grid_Factory_i const &) = delete;
+  Grid_Factory_i (Grid_Factory_i &&) = delete;
+  Grid_Factory_i &operator= (Grid_Factory_i &&) = delete;
 
   /// This function creates and returns a <Grid>.
   Grid_ptr make_grid (CORBA::Short,

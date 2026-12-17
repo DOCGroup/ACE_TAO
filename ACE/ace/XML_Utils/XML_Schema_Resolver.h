@@ -34,6 +34,10 @@ namespace XML
   class XML_Schema_Resolver : public virtual xercesc::EntityResolver
   {
   public:
+    XML_Schema_Resolver (XML_Schema_Resolver const &) = delete;
+    XML_Schema_Resolver &operator= (XML_Schema_Resolver const &) = delete;
+    XML_Schema_Resolver (XML_Schema_Resolver &&) = delete;
+    XML_Schema_Resolver &operator= (XML_Schema_Resolver &&) = delete;
     XML_Schema_Resolver () = default;
 
     explicit XML_Schema_Resolver (Resolver &resolver);
@@ -45,11 +49,6 @@ namespace XML
     Resolver &get_resolver ();
 
   private:
-    XML_Schema_Resolver (XML_Schema_Resolver const &) = delete;
-    XML_Schema_Resolver &operator= (XML_Schema_Resolver const &) = delete;
-    XML_Schema_Resolver (XML_Schema_Resolver &&) = delete;
-    XML_Schema_Resolver &operator= (XML_Schema_Resolver &&) = delete;
-
     Resolver resolver_{};
   };
 

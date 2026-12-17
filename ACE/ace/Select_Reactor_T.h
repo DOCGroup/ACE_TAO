@@ -42,6 +42,9 @@ template <class ACE_SELECT_REACTOR_TOKEN>
 class ACE_Select_Reactor_T : public ACE_Select_Reactor_Impl
 {
 public:
+  ACE_Select_Reactor_T (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
+  ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator= (
+    const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
   /// If @a disable_notify_pipe is non-0 then the reactor will
   /// not create a notification pipe, which will save two I/O handles
   /// but will elide the notify() feature.  If @a mask_signals is
@@ -122,6 +125,8 @@ public:
 
   /// Close down the select_reactor and release all of its resources.
   ~ACE_Select_Reactor_T () override;
+  ACE_Select_Reactor_T (ACE_Select_Reactor_T &&) = delete;
+  ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T &&) = delete;
 
   /// @name Event loop drivers
   /// @{
@@ -720,9 +725,6 @@ private:
   int move_handle (ACE_HANDLE handle,
                    ACE_Select_Reactor_Handle_Set &source,
                    ACE_Select_Reactor_Handle_Set &destination);
-
-  ACE_Select_Reactor_T (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
-  ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator=  (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

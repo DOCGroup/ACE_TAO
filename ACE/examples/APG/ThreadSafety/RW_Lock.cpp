@@ -95,6 +95,10 @@ class Runner : public ACE_Task_Base
 public:
   Runner(HA_DiscoveryAgent &agent) : agent_(agent)
   { }
+  Runner (Runner const &) = delete;
+  Runner (Runner &&) = delete;
+  Runner &operator= (Runner const &) = delete;
+  Runner &operator= (Runner &&) = delete;
 
   int svc () override
   {

@@ -39,6 +39,7 @@ class TAO_ConnectionTimeoutPolicy
     public ::CORBA::LocalObject
 {
 public:
+  TAO_ConnectionTimeoutPolicy () = delete;
   explicit TAO_ConnectionTimeoutPolicy (TimeBase::TimeT const &relative_expiry);
 
   TAO_ConnectionTimeoutPolicy (TAO_ConnectionTimeoutPolicy const &rhs);

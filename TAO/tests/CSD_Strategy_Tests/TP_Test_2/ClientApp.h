@@ -9,6 +9,10 @@
 class ClientApp : public TestAppBase
 {
   public:
+    ClientApp (ClientApp const &) = delete;
+    ClientApp (ClientApp &&) = delete;
+    ClientApp & operator= (ClientApp const &) = delete;
+    ClientApp & operator= (ClientApp &&) = delete;
     ClientApp();
     ~ClientApp() override;
 

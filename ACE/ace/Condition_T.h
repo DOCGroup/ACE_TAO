@@ -45,6 +45,9 @@ template <class MUTEX>
 class ACE_Condition
 {
 public:
+  ACE_Condition () = delete;
+  void operator= (const ACE_Condition<MUTEX> &) = delete;
+  ACE_Condition (const ACE_Condition<MUTEX> &) = delete;
   /// Initialize the condition variable.
   ACE_Condition (MUTEX &m, int type = USYNC_THREAD,
                  ACE_TCHAR const *name = nullptr, void *arg = nullptr);
@@ -54,9 +57,10 @@ public:
                  ACE_Condition_Attributes const &attributes,
                  ACE_TCHAR const *name = nullptr,
                  void *arg = nullptr);
-
   /// Implicitly destroy the condition variable.
   ~ACE_Condition ();
+  ACE_Condition (ACE_Condition &&) = delete;
+  ACE_Condition &operator= (ACE_Condition &&) = delete;
 
   /// @name Condition operations.
   /// @{
@@ -112,10 +116,6 @@ protected:
 
   /// Reference to mutex lock.
   MUTEX &mutex_;
-
-private:
-  void operator= (const ACE_Condition<MUTEX> &) = delete;
-  ACE_Condition (const ACE_Condition<MUTEX> &) = delete;
 };
 
 /**
@@ -139,7 +139,12 @@ template <class MUTEX>
 class ACE_Thread_Condition : public ACE_Condition<MUTEX>
 {
 public:
+  ACE_Thread_Condition () = delete;
   ACE_Thread_Condition (MUTEX &m, ACE_TCHAR const *name = nullptr, void *arg = nullptr);
+  ACE_Thread_Condition (ACE_Thread_Condition const &) = delete;
+  ACE_Thread_Condition (ACE_Thread_Condition &&) = delete;
+  ACE_Thread_Condition &operator= (ACE_Thread_Condition const &) = delete;
+  ACE_Thread_Condition &operator= (ACE_Thread_Condition &&) = delete;
 
   /// Dump the state of an object.
   void dump () const;

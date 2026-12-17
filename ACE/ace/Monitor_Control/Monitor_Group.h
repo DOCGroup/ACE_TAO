@@ -33,6 +33,10 @@ namespace ACE
     {
     public:
       Monitor_Group (char const* name);
+      Monitor_Group (Monitor_Group const &) = delete;
+      Monitor_Group (Monitor_Group &&) = delete;
+      Monitor_Group &operator= (Monitor_Group const &) = delete;
+      Monitor_Group &operator= (Monitor_Group &&) = delete;
 
       void add_member (Monitor_Base* member);
 

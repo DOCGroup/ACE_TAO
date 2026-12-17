@@ -18,6 +18,10 @@ public:
     , three_ (three)
   {
   }
+  MT_Task (MT_Task const &) = delete;
+  MT_Task (MT_Task &&) = delete;
+  MT_Task & operator= (MT_Task const &) = delete;
+  MT_Task & operator= (MT_Task &&) = delete;
 
   int svc () override;
 

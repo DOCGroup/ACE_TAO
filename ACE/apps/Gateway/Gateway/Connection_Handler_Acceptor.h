@@ -30,6 +30,10 @@ class Connection_Handler_Acceptor : public ACE_Acceptor<Connection_Handler, ACE_
 public:
   Connection_Handler_Acceptor (Event_Channel &,
                                char connection_role);
+  Connection_Handler_Acceptor (Connection_Handler_Acceptor const &) = delete;
+  Connection_Handler_Acceptor (Connection_Handler_Acceptor &&) = delete;
+  Connection_Handler_Acceptor &operator= (Connection_Handler_Acceptor const &) = delete;
+  Connection_Handler_Acceptor &operator= (Connection_Handler_Acceptor &&) = delete;
 
   /// Hook method for creating an appropriate <Connection_Handler>.
   int make_svc_handler (Connection_Handler *&ch) override;

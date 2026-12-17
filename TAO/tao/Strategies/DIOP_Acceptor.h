@@ -35,8 +35,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_DIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_DIOP_Acceptor (TAO_DIOP_Acceptor const &) = delete;
+  TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor const &) = delete;
+  TAO_DIOP_Acceptor (TAO_DIOP_Acceptor &&) = delete;
+  TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor &&) = delete;
   TAO_DIOP_Acceptor ();
-
   ~TAO_DIOP_Acceptor ();
 
   /// @@ Helper method for the implementation repository, should go
@@ -199,11 +202,6 @@ protected:
   ACE_INET_Addr default_address_;
 
 private:
-  TAO_DIOP_Acceptor (TAO_DIOP_Acceptor const &) = delete;
-  TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor const &) = delete;
-  TAO_DIOP_Acceptor (TAO_DIOP_Acceptor &&) = delete;
-  TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor &&) = delete;
-
   TAO_DIOP_Connection_Handler *connection_handler_ {};
 };
 

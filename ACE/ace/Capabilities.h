@@ -34,6 +34,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_CapEntry
 {
 public:
+   ACE_CapEntry () = delete;
    virtual ~ACE_CapEntry () = default;
 
 protected:
@@ -61,6 +62,7 @@ protected:
 class ACE_Export ACE_IntCapEntry : public ACE_CapEntry
 {
 public:
+  ACE_IntCapEntry () = delete;
   ACE_IntCapEntry (int val);
   int getval () const;
   ACE_ALLOC_HOOK_DECLARE;
@@ -80,6 +82,7 @@ protected:
 class ACE_Export ACE_StringCapEntry : public ACE_CapEntry
 {
 public:
+  ACE_StringCapEntry () = delete;
   ACE_StringCapEntry (ACE_TString const &val);
   ACE_TString getval () const;
   ACE_ALLOC_HOOK_DECLARE;
@@ -99,6 +102,7 @@ protected:
 class ACE_Export ACE_BoolCapEntry : public ACE_CapEntry
 {
 public:
+  ACE_BoolCapEntry () = delete;
   ACE_BoolCapEntry (int val);
   int getval () const;
   ACE_ALLOC_HOOK_DECLARE;
@@ -129,9 +133,11 @@ public:
   using CAPABILITIES_MAP = ACE_Hash_Map_Manager_Ex<ACE_TString, ACE_CapEntry *, ACE_Hash<ACE_TString>, ACE_Equal_To<ACE_TString>, ACE_Null_Mutex>;
 
   ACE_Capabilities ();
-
-  /// The Destructor
-  ~ACE_Capabilities ();
+  ~ACE_Capabilities();
+  ACE_Capabilities (ACE_Capabilities const &) = delete;
+  ACE_Capabilities (ACE_Capabilities &&) = delete;
+  ACE_Capabilities &operator= (ACE_Capabilities const &) = delete;
+  ACE_Capabilities &operator= (ACE_Capabilities &&) = delete;
 
 public:
   /// Get a string entry.

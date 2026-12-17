@@ -24,6 +24,7 @@ template<typename traits>
 class string_sequence_element
 {
 public:
+  string_sequence_element() = delete;
   using character_type = typename traits::char_type;
   using value_type = character_type *;
   using const_value_type = character_type const *;
@@ -56,7 +57,6 @@ public:
     , release_(rhs.release_)
   {
   }
-
   ~string_sequence_element() = default;
 
   string_sequence_element & operator=(const_value_type rhs)
@@ -127,10 +127,6 @@ public:
   {
     return this->release_;
   }
-
-private:
-  // This function is not implemented
-  string_sequence_element() = delete;
 
 private:
   value_type * element_;

@@ -39,9 +39,11 @@ public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_SupplierAdmin>;
 
   TAO_Notify_SupplierAdmin ();
-
-  /// Destructor
   ~TAO_Notify_SupplierAdmin () override;
+  TAO_Notify_SupplierAdmin (TAO_Notify_SupplierAdmin const &) = delete;
+  TAO_Notify_SupplierAdmin (TAO_Notify_SupplierAdmin &&) = delete;
+  TAO_Notify_SupplierAdmin &operator= (TAO_Notify_SupplierAdmin const &) = delete;
+  TAO_Notify_SupplierAdmin &operator= (TAO_Notify_SupplierAdmin &&) = delete;
 
   /// Init
   void init (TAO_Notify_EventChannel *ec);

@@ -35,8 +35,11 @@ class ClientRequestInterceptor2
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   ClientRequestInterceptor2 (PortableInterceptor::SlotId slot_id);
+  ClientRequestInterceptor2 (ClientRequestInterceptor2 const &) = delete;
+  ClientRequestInterceptor2 (ClientRequestInterceptor2 &&) = delete;
+  ClientRequestInterceptor2 &operator= (ClientRequestInterceptor2 const &) = delete;
+  ClientRequestInterceptor2 &operator= (ClientRequestInterceptor2 &&) = delete;
 
   /**
    * @name Methods Required by the Client Request Interceptor

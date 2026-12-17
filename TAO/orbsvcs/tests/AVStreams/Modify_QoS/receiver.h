@@ -14,7 +14,10 @@ class Receiver_Callback : public TAO_AV_Callback
 {
 public:
   Receiver_Callback ();
-  /// Constructor.
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
   /// Method that is called when there is data to be received from a
   /// sender.
@@ -55,10 +58,7 @@ class Receiver
 {
 public:
   Receiver ();
-  /// Constructor
-
   ~Receiver ();
-  /// Destructor.
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;

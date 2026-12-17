@@ -30,9 +30,9 @@ namespace TAO
       : public CORBA::PolicyList
     {
     public:
+      PolicyList_Destroyer () = delete;
       explicit PolicyList_Destroyer (CORBA::ULong length_hint);
       ~PolicyList_Destroyer () noexcept;
-
       PolicyList_Destroyer (PolicyList_Destroyer const &) = delete;
       PolicyList_Destroyer &operator= (PolicyList_Destroyer const &) = delete;
       PolicyList_Destroyer (PolicyList_Destroyer &&) = delete;

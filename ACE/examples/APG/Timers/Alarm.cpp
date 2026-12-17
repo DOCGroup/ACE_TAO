@@ -12,6 +12,10 @@ class CB : public ACE_Event_Handler
 {
 public:
   CB (int id) : id_(id) { }
+  CB (CB const &) = delete;
+  CB (CB &&) = delete;
+  CB &operator= (CB const &) = delete;
+  CB &operator= (CB &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {

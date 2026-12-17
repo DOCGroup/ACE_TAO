@@ -33,8 +33,11 @@ class TAO_FT_ServerORB_Export TAO_FT_ServerService_Activate
 {
 public:
   TAO_FT_ServerService_Activate ();
-
   ~TAO_FT_ServerService_Activate () override;
+  TAO_FT_ServerService_Activate (TAO_FT_ServerService_Activate const&) = delete;
+  TAO_FT_ServerService_Activate& operator= (TAO_FT_ServerService_Activate const&) = delete;
+  TAO_FT_ServerService_Activate (TAO_FT_ServerService_Activate&&) = delete;
+  TAO_FT_ServerService_Activate& operator= (TAO_FT_ServerService_Activate&&) = delete;
 
   /// Used to force the initialization.
   static int Initializer ();

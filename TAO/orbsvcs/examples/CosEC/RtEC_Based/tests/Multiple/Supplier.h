@@ -19,8 +19,11 @@ class Supplier : public POA_CosEventComm::PushSupplier,
 {
 public:
   // = Initializatiopn and termination methods.
-  /// Constructor.
   Supplier ();
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier &operator= (Supplier &&) = delete;
 
   /// This method connects the supplier to the EC.
   void open (CosEventChannelAdmin::EventChannel_ptr event_channel);

@@ -99,19 +99,11 @@ namespace TAO
        */
       ~Server_Invocation_Interceptor () override;
 
-    private:
-      /**
-       * @name Copying and Assignment
-       *
-       * Protected to prevent copying through the copy constructor and the
-       * assignment operator.
-       */
-      //@{
+    public:
       Server_Invocation_Interceptor (Server_Invocation_Interceptor const &) = delete;
       Server_Invocation_Interceptor (Server_Invocation_Interceptor &&) = delete;
       Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor const &) = delete;
       Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor &&) = delete;
-      //@}
 
     private:
       /// Reference to the current SSLIOP execution context.

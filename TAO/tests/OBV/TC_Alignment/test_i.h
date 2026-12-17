@@ -28,6 +28,10 @@ class test_i : public virtual POA_test
 {
 public:
   test_i (CORBA::ORB_ptr orb);
+  test_i (test_i const&) = delete;
+  test_i (test_i&&) = delete;
+  test_i& operator= (test_i const&) = delete;
+  test_i& operator= (test_i&&) = delete;
 
   CORBA::Any *get_value (CORBA::Long offset) override;
 

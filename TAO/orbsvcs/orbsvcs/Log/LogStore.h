@@ -25,6 +25,10 @@ class TAO_LogRecordStore;
 class TAO_Log_Serv_Export TAO_LogStore
 {
 public:
+  TAO_LogStore (TAO_LogStore const &) = delete;
+  TAO_LogStore (TAO_LogStore &&) = delete;
+  TAO_LogStore &operator= (TAO_LogStore const &) = delete;
+  TAO_LogStore &operator= (TAO_LogStore &&) = delete;
   virtual ~TAO_LogStore() = default;
 
   /// Lists all logs created by the log factory.
@@ -72,12 +76,6 @@ public:
 
 protected:
   TAO_LogStore() = default;
-
-private:
-  TAO_LogStore (TAO_LogStore const &) = delete;
-  TAO_LogStore (TAO_LogStore &&) = delete;
-  TAO_LogStore &operator= (TAO_LogStore const &) = delete;
-  TAO_LogStore &operator= (TAO_LogStore &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

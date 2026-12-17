@@ -28,6 +28,10 @@ class Echo_Server_ORBInitializer :
 public:
   Echo_Server_ORBInitializer
     (PortableInterceptor::ProcessingMode proc_mode);
+  Echo_Server_ORBInitializer (Echo_Server_ORBInitializer const &) = delete;
+  Echo_Server_ORBInitializer (Echo_Server_ORBInitializer &&) = delete;
+  Echo_Server_ORBInitializer &operator= (Echo_Server_ORBInitializer const &) = delete;
+  Echo_Server_ORBInitializer &operator= (Echo_Server_ORBInitializer &&) = delete;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 

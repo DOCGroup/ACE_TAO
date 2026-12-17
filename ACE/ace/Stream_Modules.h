@@ -45,7 +45,6 @@ class ACE_Stream_Head : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Stream_Head ();
-
   /// Destruction
   ~ACE_Stream_Head () override;
 
@@ -82,9 +81,12 @@ class ACE_Stream_Tail : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Stream_Tail ();
-
   /// Destruction
   ~ACE_Stream_Tail () override;
+  ACE_Stream_Tail (ACE_Stream_Tail const &) = delete;
+  ACE_Stream_Tail (ACE_Stream_Tail &&) = delete;
+  ACE_Stream_Tail &operator= (ACE_Stream_Tail const &) = delete;
+  ACE_Stream_Tail &operator= (ACE_Stream_Tail &&) = delete;
 
   // = ACE_Task hooks
   int open (void *a = nullptr) override;
@@ -120,9 +122,12 @@ class ACE_Thru_Task : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Thru_Task ();
-
   /// Destruction
   ~ACE_Thru_Task () override;
+  ACE_Thru_Task (ACE_Thru_Task const &) = delete;
+  ACE_Thru_Task (ACE_Thru_Task &&) = delete;
+  ACE_Thru_Task &operator= (ACE_Thru_Task const &) = delete;
+  ACE_Thru_Task &operator= (ACE_Thru_Task &&) = delete;
 
   // = ACE_Task hooks
   int open (void *a = nullptr) override;
