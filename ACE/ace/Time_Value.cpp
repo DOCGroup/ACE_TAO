@@ -290,20 +290,8 @@ ACE_Time_Value::operator *= (double d)
       else
         {
           time_sec = static_cast<time_t> (sec_total);
-          suseconds_t time_usec = static_cast<suseconds_t> (usec_total);
-
-          // round up the result to save the last usec
-          if (time_usec > 0 && (usec_total - time_usec) >= 0.5)
-            {
-              ++time_usec;
-            }
-          else if (time_usec < 0 && (usec_total - time_usec) <= -0.5)
-            {
-              --time_usec;
-            }
-
           this->tv_.tv_sec = time_sec;
-          this->tv_.tv_usec = time_usec;
+          this->tv_.tv_usec = static_cast<suseconds_t> (std::round (usec_total));
           this->normalize (true);
         }
     }

@@ -150,6 +150,15 @@ run_main (int, ACE_TCHAR *[])
   tv1 *= -2.0;
   ACE_TEST_ASSERT (tv1 == tv2);
 
+  for (suseconds_t const sign : {-1, 1})
+    {
+      tv1.set (0, sign);
+      tv1 *= 0.5;
+      ACE_TEST_ASSERT (tv1 == ACE_Time_Value (0, sign));
+      tv1 *= 0.25;
+      ACE_TEST_ASSERT (tv1 == ACE_Time_Value::zero);
+    }
+
   // test usec shift
   tv1.set (1, 999999);
   tv2.set (19, 999990);
