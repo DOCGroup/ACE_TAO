@@ -166,10 +166,7 @@ using GLOBALS = ACE_Singleton<Globals, ACE_Null_Mutex>;
 class MT_Priority
 {
 public:
-  /// constructor.
   MT_Priority ();
-
-  /// Destructor.
   virtual ~MT_Priority ();
 
   /// Sets the priority of the high priority thread.

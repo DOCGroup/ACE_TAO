@@ -13,8 +13,6 @@ class Manager
 {
 public:
   Manager ();
-  // Ctor
-
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;
@@ -43,6 +41,7 @@ public:
   CORBA::ORB_ptr orb ();
   // Return the pointer to the copy of our ORB
 private:
+  /// The manager's ORB.
   CORBA::ORB_var orb_ {};
   // Our ORB
 

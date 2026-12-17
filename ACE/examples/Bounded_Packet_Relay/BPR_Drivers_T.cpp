@@ -19,9 +19,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 
-
-// Constructor.
-
 template <class TQ>
 Bounded_Packet_Relay_Driver<TQ>::Bounded_Packet_Relay_Driver ()
   : packet_count_cmd_ (0),
@@ -40,8 +37,6 @@ Bounded_Packet_Relay_Driver<TQ>::Bounded_Packet_Relay_Driver ()
     logging_level_ (0)
 {
 }
-
-// Destructor.
 
 template <class TQ>
 Bounded_Packet_Relay_Driver<TQ>::~Bounded_Packet_Relay_Driver ()

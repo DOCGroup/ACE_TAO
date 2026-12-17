@@ -72,7 +72,7 @@ public:
   // Enabled if we're in verbose mode.
   int verbose ();
 
-  // Print the results to the STDERR.
+  /// Print the run results to standard error.
   void print_results ();
 
 private:
@@ -80,11 +80,13 @@ private:
   Options ();
   ~Options ();
 
+  /// Time the process.
   ACE_Profile_Timer itimer_;
 
   size_t thr_count_;
   // Number of threads to spawn.
 
+  /// Flags to @c thr_create.
   long t_flags_ {};
   // Flags to <thr_create>.
 

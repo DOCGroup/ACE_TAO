@@ -25,7 +25,10 @@ class POA_Holder
   POA_Holder &operator= (POA_Holder const &) = delete;
   POA_Holder &operator= (POA_Holder &&) = delete;
 
-  /// The arg_shifter options are read in the following manner: -POA <name> -PriorityModel <CLIENT|SERVER> <priority> -Lanes <count> (-Lane <priority> ,<static_threads> <dynamic_threads>)* -Bands <count> (-Band <low> <high>)*
+  /// Read -POA name first. The remaining options may appear in any order:
+  /// -PriorityModel CLIENT or SERVER priority, -Lanes count followed by that
+  /// many -Lane priority static_threads dynamic_threads entries, and
+  /// -Bands count followed by that many -Band low high entries.
   int init (ACE_Arg_Shifter& arg_shifter);
 
   /// Activate the new POA using the parameters initialized before.

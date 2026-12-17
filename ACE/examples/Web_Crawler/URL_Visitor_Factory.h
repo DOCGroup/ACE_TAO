@@ -42,10 +42,10 @@ public:
 class URL_Validation_Visitor_Factory : public URL_Visitor_Factory
 {
 public:
-  /// Factory Method that makes a <URL_Validation_Visitor>.
+  /// Factory Method that makes a @c URL_Validation_Visitor.
   URL_Visitor *make_visitor () override;
 
-  /// Factory Method that makes a <FIFO_Command_Processor>.
+  /// Factory Method that makes a @c FIFO_Command_Processor.
   Command_Processor *make_command_processor () override;
 };
 
@@ -57,10 +57,10 @@ public:
 class URL_Download_Visitor_Factory : public URL_Visitor_Factory
 {
 public:
-  /// Factory Method that makes a <URL_Download_Visitor>.
+  /// Factory Method that makes a @c URL_Download_Visitor.
   URL_Visitor *make_visitor () override;
 
-  /// Factory Method that makes a <FIFO_Command_Processor>.
+  /// Factory Method that makes a @c FIFO_Command_Processor.
   Command_Processor *make_command_processor () override;
 };
 

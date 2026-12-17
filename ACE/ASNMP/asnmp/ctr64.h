@@ -36,13 +36,10 @@
 class ASNMP_Export Counter64 : public  SnmpSyntax
 {
 public:
-  /// default constructor
   Counter64 (ACE_UINT64 llw = 0);
 
   /// constructor with values
   Counter64 (unsigned long hiparm, unsigned long loparm);
-
-  /// copy constructor
   Counter64 (Counter64 const &ctr64);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)

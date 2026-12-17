@@ -5,10 +5,8 @@ class PACKAGE TORBThread : public TThread
 {
   // Class for running the orb in a separate thread.
 public:
-  // Constructor.
   __fastcall TORBThread (CORBA::ORB_ptr orb);
 
-  // Destructor.
   __fastcall ~TORBThread () override;
 
 protected:

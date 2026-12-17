@@ -25,7 +25,6 @@ Demux_Test_Client::Demux_Test_Client ()
 {
 }
 
-// destructor
 Demux_Test_Client::~Demux_Test_Client ()
 {
 }

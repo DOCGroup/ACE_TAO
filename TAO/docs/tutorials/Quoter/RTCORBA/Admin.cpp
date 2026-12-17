@@ -94,8 +94,8 @@ get_distributor_reference (CORBA::ORB_ptr orb)
       return pns->resolve (name);
     }
   else
-    // Read and destringify the Stock_Distributor object's IOR.
     {
+      // Read and destringify the Stock_Distributor object's IOR.
       return orb->string_to_object (ior.c_str ());
     }
 }

@@ -32,8 +32,6 @@ public:
   ACEXML_URL_Addr (ACEXML_Char const *host_name,
                    ACEXML_Char const *path_name,
                    unsigned short port = ACE_DEFAULT_HTTP_PORT);
-
-  /// Copy constructor.
   ACEXML_URL_Addr (ACEXML_URL_Addr const &addr);
 
   /// Essentially the copy constructor.
@@ -80,10 +78,8 @@ public:
    */
   virtual ACEXML_Char const *addr_to_string (int ipaddr_format = 1);
 
-  /// Assignment operator.
   void operator= (ACEXML_URL_Addr const &addr);
 
-  /// Destructor.
   ~ACEXML_URL_Addr () override;
 
   /**
@@ -115,7 +111,7 @@ private:
   /// <addr_to_string> method.
   ACEXML_Char *addr_string_;
 
-  /// Current length of the <addr_string_>
+  /// Current length of @c addr_string_.
   size_t addr_string_len_ {};
 };
 

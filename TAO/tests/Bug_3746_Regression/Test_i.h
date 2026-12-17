@@ -9,7 +9,6 @@ class BoundSequences
   : public virtual POA_Test::BoundSequences
 {
 public:
-  /// Constructor
   BoundSequences (CORBA::ORB_ptr orb);
   BoundSequences (BoundSequences const &) = delete;
   BoundSequences (BoundSequences &&) = delete;

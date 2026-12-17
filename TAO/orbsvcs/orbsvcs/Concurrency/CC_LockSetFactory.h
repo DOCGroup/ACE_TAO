@@ -31,10 +31,7 @@ class TAO_Concurrency_Serv_Export CC_LockSetFactory
   : public POA_CosConcurrencyControl::LockSetFactory
 {
 public:
-  /// Default constructor.
   CC_LockSetFactory ();
-
-  /// Destructor.
   ~CC_LockSetFactory () override;
 
   CosConcurrencyControl::LockSet_ptr create () override;

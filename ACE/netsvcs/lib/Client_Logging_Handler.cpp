@@ -465,8 +465,8 @@ protected:
   int info (ACE_TCHAR **strp, size_t length) const override;
   // Called to determine info about the service.
 
+  /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
-  // Factory that always returns the <handler_>.
 
   // = Scheduling hooks.
   int suspend () override;

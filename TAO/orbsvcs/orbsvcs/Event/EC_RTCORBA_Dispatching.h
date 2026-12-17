@@ -32,12 +32,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTCORBAEvent_Export TAO_EC_RTCORBA_Dispatching : public TAO_EC_Dispatching
 {
 public:
-  /// Constructor
   TAO_EC_RTCORBA_Dispatching (RTCORBA::ThreadpoolLanes const &lanes,
                               RTCORBA::PriorityMapping *mapping,
                               RTCORBA::Current_ptr current);
-
-  /// Destructor
   ~TAO_EC_RTCORBA_Dispatching () override;
 
   // = The EC_Dispatching methods.

@@ -23,7 +23,6 @@ class Hello_Impl
   : public virtual POA_Test::Hello
 {
 public:
-  // Constructor
   Hello_Impl (CORBA::ORB_ptr orb, MessageLog * logger);
 
   Hello_Impl (Hello_Impl const &) = delete;

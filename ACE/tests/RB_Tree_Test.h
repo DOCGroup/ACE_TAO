@@ -33,8 +33,6 @@ public:
                     EXT_ID key_array [],
                     INT_ID item_array [],
                     int order_index []);
-
-  /// Destructor.
   ~ACE_RB_Tree_Test ();
 
   /// Run the individual interface and iteration tests in order.

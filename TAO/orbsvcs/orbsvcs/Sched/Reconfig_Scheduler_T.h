@@ -68,7 +68,6 @@ public:
   /// caller or called handle.
   using DEPENDENCY_SET_MAP_ITERATOR = typename DEPENDENCY_SET_MAP::ITERATOR;
 
-  /// Default constructor.
   TAO_Reconfig_Scheduler (int enforce_schedule_stability = 0,
                           CORBA::Double const & critical_utilization_threshold = 1.0,
                           CORBA::Double const & noncritical_utilization_threshold = 1.1);

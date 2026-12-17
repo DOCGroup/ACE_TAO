@@ -1,6 +1,5 @@
 #include "Account_i.h"
 
-// Constructor
 Account_i::Account_i ()
 {
 }
@@ -12,7 +11,6 @@ Account_i::Account_i (char const *name,
 {
 }
 
-// Destructor
 Account_i::~Account_i ()
 {
 }

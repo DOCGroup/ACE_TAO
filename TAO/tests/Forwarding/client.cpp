@@ -50,7 +50,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // Constructor
 
   virtual void run_test ();
   // The actual implementation of the test

@@ -70,7 +70,6 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr orb);
-  // Constructor
 
   // = The Task_Base methods
   int svc () override;
@@ -85,7 +84,7 @@ public:
   void done ();
 
 private:
-  // The ORB reference
+  /// The ORB reference.
   CORBA::ORB_var orb_ {};
   // The exceptions caught.
   int received_ex_kind_;

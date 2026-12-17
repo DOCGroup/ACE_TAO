@@ -256,7 +256,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   long flags = THR_BOUND | THR_SCHED_FIFO;
 
-  // Create and activate them.
+  // Create and activate the tasks inside the timed section.
   size_t i {};
   for (i = 0; i < number_of_threads; ++i)
     {

@@ -29,7 +29,7 @@ public:
   UDP_Client_i &operator= (UDP_Client_i &&) = delete;
 
 private:
-  // Runs in a separate thread.
+  /// Runs in a separate thread.
   int svc () override;
 
 private:

@@ -29,7 +29,6 @@ Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
   smival.syntax = sNMP_SYNTAX_CNTR32;
 }
 
-// copy constructor
 Counter32::Counter32 (Counter32 const &c)
   : SnmpUInt32 (c)
 {

@@ -48,7 +48,6 @@ protected:
 class HTML_Body_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
   HTML_Body_Iterator (URL &url);
 
   /**
@@ -71,7 +70,6 @@ private:
 class HTTP_Header_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
   HTTP_Header_Iterator (URL &url);
 
   /**
@@ -100,7 +98,6 @@ private:
 class URL_Download_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
   URL_Download_Iterator (URL &url);
 
   /**
