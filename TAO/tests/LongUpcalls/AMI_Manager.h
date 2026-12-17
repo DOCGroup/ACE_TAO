@@ -64,9 +64,9 @@ public:
   Controller_Handler &operator= (Controller_Handler &&) = delete;
 
   void worker_started () override;
-  virtual void worker_started_excep (::Messaging::ExceptionHolder*);
+  void worker_started_excep (::Messaging::ExceptionHolder*) override;
   void worker_finished () override;
-  virtual void worker_finished_excep (::Messaging::ExceptionHolder*);
+  void worker_finished_excep (::Messaging::ExceptionHolder*) override;
 
 private:
   TAO_SYNCH_MUTEX *mutex_;

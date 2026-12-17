@@ -43,13 +43,9 @@ public:
 
   void test_bounded_string_arg (char const *message) override;
 
-  virtual
-  void test_fixed_array_arg (
-      ::Test::Fixed_Array const message);
+  void test_fixed_array_arg (::Test::Fixed_Array const message) override;
 
-  virtual
-  void test_var_array_arg (
-      ::Test::Var_Array const messages);
+  void test_var_array_arg (::Test::Var_Array const messages) override;
 
   void test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message) override;
 
@@ -68,15 +64,13 @@ public:
       ::CORBA::Char arg2,
       ::Test::Simple_Test_ptr arg3) override;
 
-  virtual
-  void test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const & arg3);
+  void test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const & arg3) override;
 
-  virtual
   void test_args_3 (
       char const *arg1,
       ::Test::Bounded_Var_Size_Arg const &arg2,
       ::Test::Unbounded_Var_Size_Arg const &arg3,
-      ::Test::Var_Array const arg4);
+      ::Test::Var_Array const arg4) override;
 
   char *get_string () override;
 
