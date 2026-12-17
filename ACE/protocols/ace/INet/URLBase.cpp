@@ -267,11 +267,11 @@ namespace ACE
           {
             // parse host part
             for (ch = is.get ();
-#if defined (ACE_HAS_IPV6)
+                 #if defined (ACE_HAS_IPV6)
                  ch != '[' && ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
-#else
+                 #else
                  ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
-#endif
+                 #endif
                  ch = is.get ())
               sos.put (ch);
           }
@@ -378,11 +378,11 @@ namespace ACE
         int ch;
         // parse userinfo (if any)
         for (ch = is.get ();
-#if defined (ACE_HAS_IPV6)
+             #if defined (ACE_HAS_IPV6)
              ch != '[' && ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
-#else
+             #else
              ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
-#endif
+             #endif
              ch = is.get ())
           sos.put (ch);
 

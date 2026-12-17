@@ -290,7 +290,7 @@ TAO_UIPMC_Transport::send (
     }
 
   // Attempt to partition up the payload data sending each of the MIOP fragments
-  iovec this_fragment_iov[ACE_IOV_MAX] {};
+  iovec this_fragment_iov[ACE_IOV_MAX];
   UIPMC_Message_Block_Data_Iterator mb_iter (iov, iovcnt);
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
   for (*packet_number = 0u;

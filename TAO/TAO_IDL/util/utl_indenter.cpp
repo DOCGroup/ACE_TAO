@@ -100,7 +100,7 @@ void
 UTL_Indenter::skip_to (ACE_OSTREAM_TYPE &o)
 {
   for (long i {};
-i < this->pd_indent_level; ++i)
+       i < this->pd_indent_level; ++i)
     {
       o << "  ";
     }
@@ -111,7 +111,7 @@ void
 UTL_Indenter::skip_to (FILE *fp)
 {
   for (long i {};
-i < this->pd_indent_level; ++i)
+       i < this->pd_indent_level; ++i)
     {
       std::fprintf (fp,
                     "  ");

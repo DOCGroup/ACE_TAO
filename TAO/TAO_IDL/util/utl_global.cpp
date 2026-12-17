@@ -471,7 +471,7 @@ long
 IDL_GlobalData::seen_include_file_before (std::string const& filename)
 {
   for (size_t i {};
-i < this->pd_include_file_names_.size (); ++i)
+       i < this->pd_include_file_names_.size (); ++i)
     {
       if (filename == this->pd_include_file_names_[i])
         {

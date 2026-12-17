@@ -61,7 +61,7 @@ TAO_ExtValueDef_i::ext_initializers_i ()
   CORBA::ULong arg_count = 0;
 
   for (CORBA::ULong i {};
-i < count; ++i)
+       i < count; ++i)
     {
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (initializers_key,
@@ -91,7 +91,7 @@ i < count; ++i)
       CORBA::Object_var obj;
 
       for (CORBA::ULong j {};
-j < arg_count; ++j)
+           j < arg_count; ++j)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (j);
           this->repo_->config ()->open_section (params_key,
@@ -165,7 +165,7 @@ TAO_ExtValueDef_i::ext_initializers_i (CORBA::ExtInitializerSeq const &ext_initi
                                             initializers_key);
 
       for (CORBA::ULong i {};
-i < length; ++i)
+           i < length; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
@@ -802,7 +802,7 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
   ACE_Configuration_Section_Key except_key;
 
   for (CORBA::ULong i {};
-i < count; ++i)
+       i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (excepts_key,
@@ -860,7 +860,7 @@ TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
   ACE_TString path;
 
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
                                                 exceptions[i].id.in (),
@@ -895,7 +895,7 @@ TAO_ExtValueDef_i::exceptions (ACE_Configuration_Section_Key &key,
                                              length);
   char *stringified {};
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       char * const type_path =
         TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);

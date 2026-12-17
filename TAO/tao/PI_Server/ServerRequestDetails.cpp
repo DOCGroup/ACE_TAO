@@ -21,7 +21,7 @@ namespace TAO
     CORBA::ULong const plen = policies.length ();
 
     for (CORBA::ULong i {};
-i < plen; ++i)
+         i < plen; ++i)
       {
         CORBA::Policy_var const policy = CORBA::Policy::_duplicate (policies[i]);
 

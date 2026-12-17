@@ -134,7 +134,7 @@ AST_Interface::AST_Interface (UTL_ScopedName *n,
   // Also check for illegal reference to a template module
   // scope item.
   for (long i {};
-i < nih; ++i)
+       i < nih; ++i)
     {
       if (ih[i]->node_type () == AST_Decl::NT_param_holder)
         {
@@ -268,7 +268,7 @@ AST_Interface::dump (ACE_OSTREAM_TYPE &o)
       this->dump_i (o, ": ");
 
       for (long i {};
-i < this->pd_n_inherits; ++i)
+           i < this->pd_n_inherits; ++i)
         {
           this->pd_inherits[i]->local_name ()->dump (o);
 
@@ -398,7 +398,7 @@ AST_Interface::redef_clash_populate_r (AST_Type *t)
       size_t const n_parents = parents.size ();
 
       for (size_t j {};
-j < n_parents; ++j)
+           j < n_parents; ++j)
         {
           this->redef_clash_populate_r (parents[j]);
         }
@@ -411,7 +411,7 @@ j < n_parents; ++j)
       size_t const n_supports = supports.size ();
 
       for (size_t i {};
-i < n_supports; ++i)
+           i < n_supports; ++i)
         {
           this->redef_clash_populate_r (supports[i]);
         }
@@ -423,7 +423,7 @@ i < n_supports; ++i)
       size_t const n_supports = supports.size ();
 
       for (size_t j {};
-j < n_supports; ++j)
+           j < n_supports; ++j)
         {
           this->redef_clash_populate_r (supports[j]);
         }
@@ -467,7 +467,7 @@ AST_Interface::insert_non_dup (AST_Type *t,
   if (f != nullptr)
     {
       for (long i {};
-i < f->n_inherits (); ++i)
+           i < f->n_inherits (); ++i)
         {
           // Retrieve the next parent from which
           // the dequeued element inherits.
@@ -586,7 +586,7 @@ AST_Interface::redef_clash ()
 
   // Now compare all pairs.
   for (size_t i {};
-i < this->insert_queue.size (); ++i)
+       i < this->insert_queue.size (); ++i)
     {
       AST_Type *group1_member = this->insert_queue[i];
       UTL_Scope *s = DeclAsScope (group1_member);
@@ -703,7 +703,7 @@ AST_Interface::look_in_inherited (UTL_ScopedName *e,
   // Find all and report ambiguous results as error.
 
   for (size_t j {};
-j < inherited.size (); ++j)
+       j < inherited.size (); ++j)
     {
       AST_Interface *i = dynamic_cast<AST_Interface*> (inherited[j]);
 
@@ -770,7 +770,7 @@ AST_Interface::look_in_inherited_local (Identifier *e,
 
   /// OK, loop through inherited interfaces.
   for (size_t j {};
-j < inherited.size (); ++j)
+       j < inherited.size (); ++j)
     {
       AST_Interface *i = dynamic_cast<AST_Interface*> (inherited[j]);
 
@@ -821,7 +821,7 @@ AST_Interface::lookup_for_add (AST_Decl *d)
     }
 
   for (size_t j {};
-j < inherited.size (); ++j)
+       j < inherited.size (); ++j)
     {
       prev = inherited[j]->lookup_by_name_local (id, false);
 
@@ -881,7 +881,7 @@ AST_Interface::analyze_parentage ()
     }
 
   for (long i {};
-i < this->pd_n_inherits; ++i)
+       i < this->pd_n_inherits; ++i)
     {
       AST_Interface *parent = dynamic_cast<AST_Interface*> (this->pd_inherits[i]);
 

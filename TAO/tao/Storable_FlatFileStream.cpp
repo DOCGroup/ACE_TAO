@@ -763,7 +763,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
       dir = rpath;
     }
   size_t match {};
-size_t const dirlen = std::strlen(dir);
+  size_t const dirlen = std::strlen(dir);
   struct mntent *ent = nullptr;
   char const *fname = "/etc/mtab";
   FILE *mt = ::setmntent(fname,"r");

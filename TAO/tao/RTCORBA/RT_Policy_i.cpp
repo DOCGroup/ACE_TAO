@@ -1140,8 +1140,8 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
       int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
       CORBA::Boolean const keep_alive = true;
       CORBA::Boolean dont_route {};
-CORBA::Long preallocate_buffer_size {};
-char const *mmap_filename = "";
+      CORBA::Long preallocate_buffer_size {};
+      char const *mmap_filename = "";
       char const *mmap_lockname = "";
 
       ACE_NEW_RETURN (property,
@@ -1187,7 +1187,7 @@ char const *mmap_filename = "";
       int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
       CORBA::Boolean const keep_alive = true;
       CORBA::Boolean dont_route {};
-CORBA::Boolean enable_network_priority {};
+      CORBA::Boolean enable_network_priority {};
       ACE_NEW_RETURN (property,
                       TAO_StreamControl_Protocol_Properties (send_buffer_size,
                                                              recv_buffer_size,

@@ -95,7 +95,7 @@ bool
 FE_Utils::duplicate_param_id (T_PARAMLIST_INFO *params)
 {
   for (size_t cur_pos {};
-cur_pos < params->size (); ++cur_pos)
+       cur_pos < params->size (); ++cur_pos)
     {
       FE_Utils::T_Param_Info const& this_one = (*params)[cur_pos];
 
@@ -513,7 +513,7 @@ FE_Utils::check_for_seq_of_param (FE_Utils::T_PARAMLIST_INFO *list)
   std::string const pattern ("sequence<");
   size_t const len = pattern.length ();
   for (size_t index {};
-index < list->size (); ++index)
+       index < list->size (); ++index)
     {
       FE_Utils::T_Param_Info const& param = (*list)[index];
 
@@ -925,7 +925,7 @@ FE_Utils::check_one_seq_of_param (FE_Utils::T_PARAMLIST_INFO *list,
                                   size_t index)
 {
   for (size_t local_index {};
-local_index < index; ++local_index)
+       local_index < index; ++local_index)
     {
       if ((*list)[local_index].name_ == param_id)
         {

@@ -129,7 +129,7 @@ IFR_DII_Client::lookup_interface_def ()
   // The length is 1 in this case, but in general, it could
   // be any length.
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       CORBA::Container_var const candidate =
         CORBA::Container::_narrow (candidates[i]);
@@ -158,7 +158,7 @@ i < length; ++i)
   // The length is 1 in this case, but in general, it could
   // be any length.
   for (CORBA::ULong j {};
-j < n_interfaces; ++j)
+       j < n_interfaces; ++j)
     {
       CORBA::String_var const name = interfaces[j]->name ();
 
@@ -184,7 +184,7 @@ IFR_DII_Client::get_operation_def ()
   // The length is 1 in this case, but in general, it could
   // be any length.
   for (CORBA::ULong i {};
-i < n_operations; ++i)
+       i < n_operations; ++i)
     {
       CORBA::String_var const operation_name = operations[i]->name ();
 
@@ -217,7 +217,7 @@ IFR_DII_Client::create_dii_request ()
   // application would have more versatile code here, and much
   // more of it.
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       CORBA::TCKind const kind =
         params[i].type->kind ();

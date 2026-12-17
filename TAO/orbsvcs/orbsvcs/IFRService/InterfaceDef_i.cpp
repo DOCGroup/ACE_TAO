@@ -195,7 +195,7 @@ TAO_InterfaceDef_i::base_interfaces_i ()
   CORBA::InterfaceDefSeq_var retval = seq;
 
   for (CORBA::ULong i {};
-i < size; ++i)
+       i < size; ++i)
     {
       kind_queue.pop_front ();
 
@@ -235,7 +235,7 @@ TAO_InterfaceDef_i::base_interfaces_i (CORBA::InterfaceDefSeq const &base_interf
       CORBA::ULong length = base_interfaces.length ();
 
       for (CORBA::ULong i {};
-i < length; ++i)
+           i < length; ++i)
         {
           def_kind = base_interfaces[i]->def_kind ();
 
@@ -265,7 +265,7 @@ i < length; ++i)
   ACE_Configuration_Section_Key base_key;
 
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       char * const inherited_path =
         TAO_IFR_Service_Utils::reference_to_path (base_interfaces[i]);
@@ -334,7 +334,7 @@ TAO_InterfaceDef_i::is_a_i (char const *interface_id)
   ACE_Configuration_Section_Key base_key;
 
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
 
@@ -1042,7 +1042,7 @@ TAO_InterfaceDef_i::inherited_attributes (std::deque<ACE_Configuration_Section_K
   u_int count {};
 
   for (size_t i {};
-i < size; ++i)
+       i < size; ++i)
     {
       path_name = path_queue.front ();
       path_queue.pop_front ();
@@ -1065,7 +1065,7 @@ i < size; ++i)
                                                      count);
 
           for (u_int j {};
-j < count; ++j)
+               j < count; ++j)
             {
               char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
               this->repo_->config ()->open_section (attrs_key,
@@ -1095,7 +1095,7 @@ TAO_InterfaceDef_i::inherited_operations (std::deque<ACE_Configuration_Section_K
   u_int count {};
 
   for (size_t i {};
-i < size; ++i)
+       i < size; ++i)
     {
       path_name = path_queue.front ();
       path_queue.pop_front ();
@@ -1118,7 +1118,7 @@ i < size; ++i)
                                                      count);
 
           for (u_int j {};
-j < count; ++j)
+               j < count; ++j)
             {
               char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
               this->repo_->config ()->open_section (ops_key,
@@ -1155,7 +1155,7 @@ TAO_InterfaceDef_i::check_inherited (char const *name,
   ACE_TString inherited_name;
 
   for (u_int i {};
-i < size; ++i)
+       i < size; ++i)
     {
       inherited_key = key_queue.front ();
       key_queue.pop_front ();

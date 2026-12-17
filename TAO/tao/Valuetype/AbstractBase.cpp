@@ -184,7 +184,7 @@ operator<< (TAO_OutputCDR &strm, CORBA::AbstractBase_ptr const abs)
           // @@ The MProfile should be locked during this iteration, is there
           // anyway to achieve that?
           for (CORBA::ULong i {};
-i < profile_count; ++i)
+               i < profile_count; ++i)
             {
               TAO_Profile const *p = mprofile.get_profile (i);
 

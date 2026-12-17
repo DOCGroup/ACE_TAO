@@ -64,7 +64,7 @@ vt_graph_impl::_copy_value ()
   Supports_Test::Node_List nodes;
   nodes.length (source_nodes.length ());
   for (CORBA::ULong i {};
-i < nodes.length (); ++i)
+       i < nodes.length (); ++i)
     {
       node_impl const * const node =
         dynamic_cast<node_impl const *> (source_nodes[i]);
@@ -263,7 +263,7 @@ node_impl::copy_node (node_impl const *node, Node_Copy_Map& copies)
   Supports_Test::Node_List neighbors;
   neighbors.length (node->neighbors_ ().length ());
   for (CORBA::ULong i {};
-i < neighbors.length (); ++i)
+       i < neighbors.length (); ++i)
     {
       node_impl const * const neighbor =
         dynamic_cast<node_impl const *> (node->neighbors_ ()[i]);

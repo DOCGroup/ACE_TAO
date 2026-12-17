@@ -284,7 +284,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
       DynamicAny::DynAny_var member;
       CORBA::Boolean success {};
-CORBA::ULong const slot = static_cast<CORBA::ULong> (*pos->integer ());
+      CORBA::ULong const slot = static_cast<CORBA::ULong> (*pos->integer ());
 
       switch (kind)
       {
@@ -405,7 +405,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
       DynamicAny::DynAny_var member;
       CORBA::Boolean success {};
-CORBA::ULong const slot = static_cast<CORBA::ULong> (*array->integer ());
+      CORBA::ULong const slot = static_cast<CORBA::ULong> (*array->integer ());
 
       switch (kind)
       {
@@ -661,7 +661,7 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
     {
       TAO_ETCL_Literal_Constraint subexpr_result;
       CORBA::Boolean result {};
-int const op_type = unary_expr->type ();
+          int const op_type = unary_expr->type ();
 
       switch (op_type)
       {

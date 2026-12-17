@@ -163,7 +163,7 @@ ACE_Get_Opt::~ACE_Get_Opt ()
   ACE_TRACE ("ACE_Get_Opt::~ACE_Get_Opt");
 
   size_t i {};
-size_t const size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   ACE_Get_Opt_Long_Option *option {};
   for (i = 0; i < size; ++i)
     {

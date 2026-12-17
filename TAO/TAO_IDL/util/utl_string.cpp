@@ -89,7 +89,7 @@ UTL_String::strcmp_caseless (
     }
 
   for (size_t i {};
-i < lhs.size (); ++i)
+       i < lhs.size (); ++i)
     {
       if (lhs[i] != rhs[i])
         {

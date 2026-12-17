@@ -166,7 +166,7 @@ bool
 ETCL_Literal_Constraint::operator== (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-Literal_Type const widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -197,7 +197,7 @@ bool
 ETCL_Literal_Constraint::operator< (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-Literal_Type const widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -228,7 +228,7 @@ bool
 ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-Literal_Type const widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {

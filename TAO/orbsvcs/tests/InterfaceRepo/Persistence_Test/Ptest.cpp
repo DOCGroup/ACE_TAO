@@ -208,7 +208,7 @@ Ptest::query ()
     }
 
   for (CORBA::ULong i {};
-i < member_count; ++i)
+       i < member_count; ++i)
     {
       if (this->debug_)
         {

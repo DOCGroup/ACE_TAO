@@ -88,7 +88,7 @@ namespace TAO
       // exception in the exception list.
       // This is important to decode the exception.
       for (CORBA::ULong i {};
-i != this->count_; ++i)
+           i != this->count_; ++i)
         {
           if (this->data_[i].id.compare(type_id.in ()) != 0)
             {

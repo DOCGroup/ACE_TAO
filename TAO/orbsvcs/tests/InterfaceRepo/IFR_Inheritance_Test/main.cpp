@@ -10,7 +10,7 @@ printContents (CORBA::ContainedSeq const &cont)
   try
     {
       for (CORBA::ULong i {};
-i < cont.length (); ++i)
+           i < cont.length (); ++i)
         {
           CORBA::Contained::Description_var const description = cont[i]->describe ();
           if (description->kind == CORBA::dk_Interface)

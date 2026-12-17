@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ValueMemberSeq const& the_value_members =
         value_descr->members;
       for (CORBA::ULong ct {};
-ct < the_value_members.length (); ++ct)
+           ct < the_value_members.length (); ++ct)
         {
           CORBA::ValueMember const& current_member = the_value_members [ct];
           ACE_DEBUG ((LM_DEBUG,

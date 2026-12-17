@@ -363,7 +363,7 @@ AST_Union::compute_default_value ()
         {
           // If the label is a case label, increment by 1.
           for (size_t i {};
-i < ub->label_list_length (); ++i)
+               i < ub->label_list_length (); ++i)
             {
               if (ub->label (i)->label_kind () == AST_UnionLabel::UL_label)
                 {
@@ -720,7 +720,7 @@ AST_Union::compute_default_index ()
               ub = dynamic_cast<AST_UnionBranch*> (d);
 
               for (size_t j {};
-j < ub->label_list_length (); ++j)
+                   j < ub->label_list_length (); ++j)
                 {
                   // Check if we are printing the default case.
                   AST_UnionLabel::UnionLabel const ulk = ub->label (j)->label_kind ();
@@ -780,7 +780,7 @@ AST_Union::fe_add_union_branch (AST_UnionBranch *t)
             : other_branch->label_list_length ();
 
           for (size_t j {};
-j < other_label_count; ++j)
+               j < other_label_count; ++j)
             {
               AST_UnionLabel *other_label = other_branch->label (j);
               bool const both_default =

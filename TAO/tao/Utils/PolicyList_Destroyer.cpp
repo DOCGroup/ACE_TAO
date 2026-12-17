@@ -9,7 +9,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO::Utils::PolicyList_Destroyer::~PolicyList_Destroyer () noexcept
 {
   for (CORBA::ULong i {};
-i != length (); ++i)
+       i != length (); ++i)
     {
       CORBA::Policy_ptr const policy = (*this)[i];
       if (!CORBA::is_nil (policy))

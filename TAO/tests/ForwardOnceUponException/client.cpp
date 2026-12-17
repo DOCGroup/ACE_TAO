@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       constexpr int timeout = 30;
       int now {};
-while (now < timeout
+      while (now < timeout
         && ((expect_ex_kind != TAO::FOE_NON
              && worker.received_ex_kind () != expect_ex_kind
              && worker.num_received_ex () != expect_num_ex)

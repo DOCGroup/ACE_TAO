@@ -78,7 +78,7 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
   for (i = 0; i < this->num_POAs_; ++i)
     for (j = 0; j < this->num_objs_; ++j)
       {
-        char str [1024 * 10] {};
+        char str [1024 * 10];
         ACE_OS::memset (str, 0, sizeof (str));
 
         if (fscanf (this->ior_fp_, "%s", str) == EOF)

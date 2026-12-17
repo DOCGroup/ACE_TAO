@@ -76,7 +76,7 @@ ACE_SSL_SOCK_Stream::sendv (const iovec iov[],
   ACE_Countdown_Time countdown (timeout);
 
   for (size_t i {};
-i < n; ++i)
+       i < n; ++i)
     {
       ssize_t const result = this->send (iov[i].iov_base,
                                          iov[i].iov_len,
@@ -242,7 +242,7 @@ ACE_SSL_SOCK_Stream::send (size_t n, ...) const
   //       SSL.  As such, there is no point in attempting to use
   //       scatter writes over SSL.
   for (size_t i {};
-i < total_tuples; ++i)
+       i < total_tuples; ++i)
     {
       ssize_t const data_len = va_arg (argp, ssize_t);
       ssize_t const result = this->send (va_arg (argp, char *), data_len);
@@ -298,7 +298,7 @@ ACE_SSL_SOCK_Stream::recv (size_t n, ...) const
   ssize_t bytes_recv {};
 
   for (size_t i {};
-i < total_tuples; ++i)
+       i < total_tuples; ++i)
     {
       ssize_t const data_len = va_arg (argp, ssize_t);
       ssize_t const result = this->recv (va_arg (argp, char *), data_len);
@@ -519,7 +519,7 @@ ACE_SSL_SOCK_Stream::sendv_n (const iovec iov[], size_t iovcnt) const
   ssize_t bytes_sent {};
 
   for (size_t i {};
-i < iovcnt; ++i)
+       i < iovcnt; ++i)
     {
       ssize_t const result = this->send_n (iov[i].iov_base,
                                      iov[i].iov_len);
@@ -557,7 +557,7 @@ ACE_SSL_SOCK_Stream::recvv_n (iovec iov[], size_t iovcnt) const
   ssize_t bytes_read {};
 
   for (size_t i {};
-i < iovcnt; ++i)
+       i < iovcnt; ++i)
     {
       ssize_t const result = this->recv_n (iov[i].iov_base,
                                            iov[i].iov_len);

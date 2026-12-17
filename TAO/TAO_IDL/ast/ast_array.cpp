@@ -155,7 +155,7 @@ AST_Array::dump (ACE_OSTREAM_TYPE &o)
   this->local_name ()->dump (o);
 
   for (size_t i {};
-i < this->n_dims (); ++i)
+       i < this->n_dims (); ++i)
     {
       this->dump_i (o, "[");
 

@@ -338,7 +338,7 @@ TAO_ComponentDef_i::supported_interfaces_i ()
       CORBA::Object_var tmp;
 
       for (CORBA::ULong i {};
-i < count; ++i)
+           i < count; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->get_string_value (supported_key,
@@ -385,7 +385,7 @@ TAO_ComponentDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &suppor
   ACE_Configuration_Section_Key supported_key;
 
   for (CORBA::ULong i {};
-i < length; ++i)
+       i < length; ++i)
     {
       supported_path =
         TAO_IFR_Service_Utils::reference_to_path (

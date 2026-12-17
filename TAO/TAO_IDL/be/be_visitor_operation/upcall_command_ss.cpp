@@ -388,7 +388,7 @@ be_visitor_operation_upcall_command_ss::gen_upcall (
      << be_idt;
 
   for (unsigned int i {};
-i < count; ++i)
+       i < count; ++i)
     {
       os << be_nl
          << (i == 0 ? "" : ", ") << "arg_" << i + 1;

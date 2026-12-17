@@ -291,7 +291,7 @@ FE_OBVHeader::check_concrete_supported_inheritance (AST_Interface *d)
     }
 
   for (size_t i {};
-i < this->iseen_.size (); ++i)
+       i < this->iseen_.size (); ++i)
     {
       AST_ValueType * const vt = dynamic_cast<AST_ValueType*> (this->iseen_[i]);
       AST_Type * const concrete = vt->supports_concrete ();
@@ -307,7 +307,7 @@ i < this->iseen_.size (); ++i)
         }
 
       for (size_t j {};
-j < d->n_inherits_flat (); ++j)
+           j < d->n_inherits_flat (); ++j)
         {
           AST_Interface * const ancestor = d->inherits_flat ()[j];
 
