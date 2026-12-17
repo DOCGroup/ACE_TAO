@@ -40,11 +40,14 @@ public:
    * Construct an XML filter with the specified parent.
    */
   ACEXML_XMLFilterImpl (ACEXML_XMLReader *parent);
-
   /**
    * Destructor.
    */
   ~ACEXML_XMLFilterImpl () override;
+  ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl const &) = delete;
+  ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl &&) = delete;
+  ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl const &) = delete;
+  ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl &&) = delete;
 
   /*
    * Look up the value of a feature.

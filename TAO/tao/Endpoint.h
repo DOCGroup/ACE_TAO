@@ -39,10 +39,13 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Endpoint
 {
 public:
-  /// Constructor.
+  TAO_Endpoint () = delete;
+  TAO_Endpoint (TAO_Endpoint const &) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
+  TAO_Endpoint (TAO_Endpoint &&) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
   TAO_Endpoint (CORBA::ULong tag,
                 CORBA::Short priority = TAO_INVALID_PRIORITY);
-
   virtual ~TAO_Endpoint () = default;
 
   /// IOP protocol tag accessor.
@@ -129,13 +132,6 @@ protected:
    * currently used for RTCORBA only.
    */
   CORBA::Short priority_;
-
-private:
-  /// Endpoints should not be copied.
-  TAO_Endpoint (TAO_Endpoint const &) = delete;
-  TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
-  TAO_Endpoint (TAO_Endpoint &&) = delete;
-  TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

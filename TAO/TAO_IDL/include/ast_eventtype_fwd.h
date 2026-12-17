@@ -7,13 +7,13 @@
 class TAO_IDL_FE_Export AST_EventTypeFwd : public virtual AST_ValueTypeFwd
 {
 public:
+  AST_EventTypeFwd () = delete;
   AST_EventTypeFwd (AST_EventTypeFwd const &) = delete;
   AST_EventTypeFwd (AST_EventTypeFwd &&) = delete;
   AST_EventTypeFwd &operator= (AST_EventTypeFwd const &) = delete;
   AST_EventTypeFwd &operator= (AST_EventTypeFwd &&) = delete;
   AST_EventTypeFwd (AST_Interface *dummy,
                     UTL_ScopedName *n);
-
   ~AST_EventTypeFwd () override;
 
   void destroy () override;

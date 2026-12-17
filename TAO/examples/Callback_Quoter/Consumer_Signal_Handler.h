@@ -27,6 +27,10 @@ public:
   /// The consumer_handler reference will be used to access the servant
   /// methods.
   Consumer_Signal_Handler (Consumer_Handler *consumer_handler);
+  Consumer_Signal_Handler (Consumer_Signal_Handler const &) = delete;
+  Consumer_Signal_Handler &operator= (Consumer_Signal_Handler const &) = delete;
+  Consumer_Signal_Handler (Consumer_Signal_Handler &&) = delete;
+  Consumer_Signal_Handler &operator= (Consumer_Signal_Handler &&) = delete;
 
   /// This method takes action on an signal event.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;

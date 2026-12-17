@@ -26,8 +26,11 @@ class RPS_Monitor
   : public virtual POA_CosLoadBalancing::LoadMonitor
 {
 public:
-  /// Constructor
   RPS_Monitor (ServerRequestInterceptor * interceptor);
+  RPS_Monitor (RPS_Monitor const &) = delete;
+  RPS_Monitor (RPS_Monitor &&) = delete;
+  RPS_Monitor &operator= (RPS_Monitor const &) = delete;
+  RPS_Monitor &operator= (RPS_Monitor &&) = delete;
 
   /**
    * @name CosLoadBalancing::LoadMonitor Methods

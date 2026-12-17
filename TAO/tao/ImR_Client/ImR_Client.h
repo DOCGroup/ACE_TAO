@@ -39,6 +39,10 @@ namespace TAO
       : public ::TAO::Portable_Server::ImR_Client_Adapter
     {
     public:
+      ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl const &) = delete;
+      ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl const &) = delete;
+      ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl &&) = delete;
+      ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl &&) = delete;
       ImR_Client_Adapter_Impl ();
 
       /// Used to force the initialization of the PortableServer code.
@@ -55,12 +59,8 @@ namespace TAO
       CORBA::Object_ptr imr_key_to_object (TAO_Root_POA *poa,
                                             TAO::ObjectKey const &key,
                                             char const *type_id) const override;
-    private:
-      ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl const &) = delete;
-      ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl const &) = delete;
-      ImR_Client_Adapter_Impl (ImR_Client_Adapter_Impl &&) = delete;
-      ImR_Client_Adapter_Impl &operator= (ImR_Client_Adapter_Impl &&) = delete;
 
+    private:
       /// Implementation Repository Server Object
       ServerObject_i *server_object_ {};
     };

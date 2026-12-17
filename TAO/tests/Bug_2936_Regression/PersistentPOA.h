@@ -12,8 +12,11 @@ class bug2936_Export PersistentPoa : public ACE_Service_Object
 {
 public:
   PersistentPoa () = default;
-
   ~PersistentPoa () noexcept override;
+  PersistentPoa (PersistentPoa const &) = delete;
+  PersistentPoa &operator= (PersistentPoa const &) = delete;
+  PersistentPoa (PersistentPoa &&) = delete;
+  PersistentPoa &operator= (PersistentPoa &&) = delete;
 
 protected:
   int init (int argc, ACE_TCHAR *argv[]) override;

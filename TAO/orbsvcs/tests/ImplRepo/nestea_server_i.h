@@ -23,11 +23,12 @@
 class Nestea_Server_i
 {
 public:
-  /// Default constructor
   Nestea_Server_i (const char *filename = "nestea.dat");
-
-  /// Destructor
   ~Nestea_Server_i ();
+  Nestea_Server_i (Nestea_Server_i const &) = delete;
+  Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;
+  Nestea_Server_i (Nestea_Server_i &&) = delete;
+  Nestea_Server_i &operator= (Nestea_Server_i &&) = delete;
 
   /// Initialize the Server state - parsing arguments and waiting
   int init (int argc, ACE_TCHAR **argv);

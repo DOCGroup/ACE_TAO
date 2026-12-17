@@ -31,11 +31,14 @@ class AcceptHandler : public ACE_Event_Handler {
          * @param reactor The reactor which will use this accept handler.
          */
         AcceptHandler(ACE_Reactor *reactor = nullptr);
-
         /**
          * The destructor exists for tracing purposes.
          */
         ~AcceptHandler() override;
+        AcceptHandler(AcceptHandler const &) = delete;
+        AcceptHandler(AcceptHandler &&) = delete;
+        AcceptHandler &operator= (AcceptHandler const &) = delete;
+        AcceptHandler &operator= (AcceptHandler &&) = delete;
 
         /**
          * Open the listening socket and register the handler with the reactor.

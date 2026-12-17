@@ -39,6 +39,10 @@ class ACE_Blob
 public:
   ACE_Blob ();
   ~ACE_Blob ();
+  ACE_Blob (ACE_Blob const &) = delete;
+  ACE_Blob (ACE_Blob &&) = delete;
+  ACE_Blob &operator= (ACE_Blob const &) = delete;
+  ACE_Blob &operator= (ACE_Blob &&) = delete;
 
   /// initializes the class with the given filename, hostname and port.
   /// it should be called with the filename, before any read/write calls

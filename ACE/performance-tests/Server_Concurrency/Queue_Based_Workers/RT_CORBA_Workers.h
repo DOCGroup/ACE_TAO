@@ -42,6 +42,10 @@ class Worker_Task;
 class Synchronisers
 {
 public:
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   friend class IO_Task;
   friend class Worker_Task;
 
@@ -75,6 +79,10 @@ private:
 class Input_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Input_Task (Input_Task const &) = delete;
+  Input_Task &operator= (Input_Task const &) = delete;
+  Input_Task (Input_Task &&) = delete;
+  Input_Task &operator= (Input_Task &&) = delete;
   Input_Task (Message_Queue *mq,
               Synchronisers &synch);
 
@@ -96,6 +104,10 @@ private:
 class Output_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Output_Task (Output_Task const &) = delete;
+  Output_Task &operator= (Output_Task const &) = delete;
+  Output_Task (Output_Task &&) = delete;
+  Output_Task &operator= (Output_Task &&) = delete;
   Output_Task (Message_Queue *mq,
               Synchronisers &synch);
 
@@ -120,6 +132,10 @@ private:
 class Worker_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
   Worker_Task (Message_Queue *mq,
                Synchronisers &synch);
 

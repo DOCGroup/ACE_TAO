@@ -14,6 +14,10 @@ class Object_Factory_i
 public:
   Object_Factory_i (CORBA::ORB_ptr orb,
                     CORBA::ULong len);
+  Object_Factory_i (Object_Factory_i const &) = delete;
+  Object_Factory_i (Object_Factory_i &&) = delete;
+  Object_Factory_i & operator= (Object_Factory_i const &) = delete;
+  Object_Factory_i & operator= (Object_Factory_i &&) = delete;
 
   Two_Objects_Test::First_ptr create_first () override;
 

@@ -40,12 +40,15 @@ class TAO_PG_ObjectGroupManager;
 class TAO_PG_Group_Guard
 {
 public:
-  TAO_PG_Group_Guard (TAO_PG_GenericFactory &generic_factory,
-                      TAO_PG_Factory_Set &factory_set,
-                      TAO_PG_ObjectGroupManager &group_manager,
-                      PortableServer::ObjectId const &oid);
-
+  TAO_PG_Group_Guard (TAO_PG_GenericFactory & generic_factory,
+                      TAO_PG_Factory_Set & factory_set,
+                      TAO_PG_ObjectGroupManager & group_manager,
+                      PortableServer::ObjectId const & oid);
   ~TAO_PG_Group_Guard ();
+  TAO_PG_Group_Guard (TAO_PG_Group_Guard const &) = delete;
+  TAO_PG_Group_Guard (TAO_PG_Group_Guard &&) = delete;
+  TAO_PG_Group_Guard &operator= (TAO_PG_Group_Guard const &) = delete;
+  TAO_PG_Group_Guard &operator= (TAO_PG_Group_Guard &&) = delete;
 
   /// Relinquish cleanup responsibility.
   void release ();

@@ -30,6 +30,10 @@ class TAO_FT_Naming_Server;
 class FT_Update_Replicant_i : public virtual POA_FT_Naming::UpdatePushNotifier
 {
 public:
+  FT_Update_Replicant_i (FT_Update_Replicant_i const &) = delete;
+  FT_Update_Replicant_i (FT_Update_Replicant_i &&) = delete;
+  FT_Update_Replicant_i &operator= (FT_Update_Replicant_i const &) = delete;
+  FT_Update_Replicant_i &operator= (FT_Update_Replicant_i &&) = delete;
   FT_Update_Replicant_i (TAO_FT_Naming_Replication_Manager &owner);
 
   void register_peer (::FT_Naming::UpdatePushNotifier_ptr peer,
@@ -40,11 +44,6 @@ public:
                       FT_Naming::UpdateInfoSeq &info) override;
 
 private:
-  FT_Update_Replicant_i (FT_Update_Replicant_i const &) = delete;
-  FT_Update_Replicant_i (FT_Update_Replicant_i &&) = delete;
-  FT_Update_Replicant_i &operator= (FT_Update_Replicant_i const &) = delete;
-  FT_Update_Replicant_i &operator= (FT_Update_Replicant_i &&) = delete;
-
   TAO_FT_Naming_Replication_Manager &owner_;
 };
 
@@ -64,13 +63,16 @@ private:
 class TAO_FT_Naming_Replication_Manager : public ACE_Task_Base
 {
 public:
+  TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager const &) = delete;
+  TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager &&) = delete;
+  TAO_FT_Naming_Replication_Manager &operator= (TAO_FT_Naming_Replication_Manager const &) = delete;
+  TAO_FT_Naming_Replication_Manager &operator= (TAO_FT_Naming_Replication_Manager &&) = delete;
   friend class FT_Update_Replicant_i;
 
   using Replica_var = FT_Naming::UpdatePushNotifier_var;
   using Replica_ptr = FT_Naming::UpdatePushNotifier_ptr;
 
   TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner);
-
   ~TAO_FT_Naming_Replication_Manager () override;
 
   int svc () override;
@@ -93,13 +95,6 @@ public:
   char * ior ();
 
 private:
-  TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager const &) = delete;
-  TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Replication_Manager &&) = delete;
-  TAO_FT_Naming_Replication_Manager &operator= (
-    TAO_FT_Naming_Replication_Manager const &) = delete;
-  TAO_FT_Naming_Replication_Manager &operator= (
-    TAO_FT_Naming_Replication_Manager &&) = delete;
-
   Replica_var me_;
   Replica_var peer_;
   CORBA::ULongLong seq_num_;

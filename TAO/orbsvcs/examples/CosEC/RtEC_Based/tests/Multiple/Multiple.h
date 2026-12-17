@@ -25,11 +25,12 @@ class Multiple
   //   Base class for suppliers and consumers to send/receive events
   //   via the Cos Event Service.
  public:
-  /// Constructor.
   Multiple ();
-
-  /// Destructor.
   virtual ~Multiple ();
+  Multiple (Multiple const &) = delete;
+  Multiple (Multiple &&) = delete;
+  Multiple &operator= (Multiple const &) = delete;
+  Multiple &operator= (Multiple &&) = delete;
 
   /// Calls parse_args, Starts up an ORB, gets hold of the Event Service.
   /// Returns 0 on success, -1 on error.

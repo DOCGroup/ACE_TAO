@@ -51,6 +51,10 @@ namespace TAO
                                  TAO_ORB_Core* orb_core = nullptr,
                                  void *arg = nullptr,
                                  CORBA::Boolean flag = false);
+      Connect_Creation_Strategy (Connect_Creation_Strategy const&) = delete;
+      Connect_Creation_Strategy (Connect_Creation_Strategy&&) = delete;
+      Connect_Creation_Strategy& operator= (Connect_Creation_Strategy const&) = delete;
+      Connect_Creation_Strategy& operator= (Connect_Creation_Strategy&&) = delete;
 
       /// Makes HTIOP_Client_Connection_Handlers
       int make_svc_handler (SVC_HANDLER *&sh) override;
@@ -78,8 +82,11 @@ namespace TAO
       public ACE_Concurrency_Strategy<SVC_HANDLER>
     {
     public:
-      /// Constructor.
       Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
+      Connect_Concurrency_Strategy (Connect_Concurrency_Strategy const&) = delete;
+      Connect_Concurrency_Strategy (Connect_Concurrency_Strategy&&) = delete;
+      Connect_Concurrency_Strategy& operator= (Connect_Concurrency_Strategy const&) = delete;
+      Connect_Concurrency_Strategy& operator= (Connect_Concurrency_Strategy&&) = delete;
 
       /// Activates the Svc_Handler, and if the right wait strategy is in
       /// use, registers the handle with the reactor.

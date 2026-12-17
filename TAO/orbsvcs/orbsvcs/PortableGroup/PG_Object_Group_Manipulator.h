@@ -34,8 +34,11 @@ namespace TAO
   {
   public:
     PG_Object_Group_Manipulator ();
-
     ~PG_Object_Group_Manipulator () = default;
+    PG_Object_Group_Manipulator (PG_Object_Group_Manipulator const &) = delete;
+    PG_Object_Group_Manipulator (PG_Object_Group_Manipulator &&) = delete;
+    PG_Object_Group_Manipulator & operator= (PG_Object_Group_Manipulator const &) = delete;
+    PG_Object_Group_Manipulator & operator= (PG_Object_Group_Manipulator &&) = delete;
 
     /**
      * Initializes the group creator.

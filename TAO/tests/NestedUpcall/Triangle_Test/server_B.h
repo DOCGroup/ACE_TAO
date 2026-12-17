@@ -29,11 +29,12 @@
 class Object_B_Server
 {
 public:
-  /// Default constructor
   Object_B_Server ();
-
-  /// Destructor
   ~Object_B_Server ();
+  Object_B_Server (Object_B_Server const &) = delete;
+  Object_B_Server (Object_B_Server &&) = delete;
+  Object_B_Server &operator= (Object_B_Server const &) = delete;
+  Object_B_Server &operator= (Object_B_Server &&) = delete;
 
   /// Initialize the NestedUpCalls_Server state - parsing arguments and ...
   int init (int argc,

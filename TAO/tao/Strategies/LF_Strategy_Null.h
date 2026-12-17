@@ -25,8 +25,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_LF_Strategy_Null : public TAO_LF_Strategy
 {
 public:
+  TAO_LF_Strategy_Null (TAO_LF_Strategy_Null const &) = delete;
+  TAO_LF_Strategy_Null &operator= (TAO_LF_Strategy_Null const &) = delete;
+  TAO_LF_Strategy_Null (TAO_LF_Strategy_Null &&) = delete;
+  TAO_LF_Strategy_Null &operator= (TAO_LF_Strategy_Null &&) = delete;
   TAO_LF_Strategy_Null () = default;
-
   /// @{
   /** @name Virtual Methods
    *
@@ -40,12 +43,6 @@ public:
   void reset_event_loop_thread (int call_reset,
                                 TAO_Leader_Follower &) override;
   /// @}
-
-private:
-  TAO_LF_Strategy_Null (TAO_LF_Strategy_Null const &) = delete;
-  TAO_LF_Strategy_Null &operator= (TAO_LF_Strategy_Null const &) = delete;
-  TAO_LF_Strategy_Null (TAO_LF_Strategy_Null &&) = delete;
-  TAO_LF_Strategy_Null &operator= (TAO_LF_Strategy_Null &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

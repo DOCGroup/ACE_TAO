@@ -39,6 +39,9 @@
 class ASNMP_Export sagent : public ACE_Event_Handler, private Snmp
 {
 public:
+  sagent (sagent &&) = delete;
+  sagent &operator= (sagent const &) = delete;
+  sagent &operator= (sagent &&) = delete;
     // override the next three methods (callbacks) to implement your agent
     //
 

@@ -26,6 +26,10 @@ class ServantActivator :
 public:
   ServantActivator (CORBA::ORB_ptr orb,
                     CORBA::Object_ptr forward_to);
+  ServantActivator (ServantActivator const &) = delete;
+  ServantActivator &operator= (ServantActivator const &) = delete;
+  ServantActivator (ServantActivator &&) = delete;
+  ServantActivator &operator= (ServantActivator &&) = delete;
 
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid, PortableServer::POA_ptr adapter) override;
 

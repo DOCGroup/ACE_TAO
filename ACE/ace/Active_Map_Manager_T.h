@@ -31,6 +31,8 @@ template <class T>
 class ACE_Active_Map_Manager : public ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>
 {
 public:
+  void operator= (const ACE_Active_Map_Manager<T> &) = delete;
+  ACE_Active_Map_Manager (const ACE_Active_Map_Manager<T> &) = delete;
   /// @name Traits
   /// @{
   using key_type = ACE_Active_Map_Manager_Key;
@@ -51,7 +53,6 @@ public:
   /// Initialize a Active_Map_Manager with @a size entries.
   ACE_Active_Map_Manager (size_t size,
                           ACE_Allocator *alloc = nullptr);
-
   /// Close down a Active_Map_Manager and release dynamically
   /// allocated resources.
   ~ACE_Active_Map_Manager () = default;
@@ -178,11 +179,6 @@ public:
 protected:
   /// Private base class
   using ACE_AMM_BASE = ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>;
-
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Active_Map_Manager<T> &) = delete;
-  ACE_Active_Map_Manager (const ACE_Active_Map_Manager<T> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -33,7 +33,10 @@
 class walkapp
 {
 public:
-  walkapp (int argc, char **argv); // process command line args
+  walkapp (walkapp &&) = delete;
+  walkapp &operator= (walkapp const &) = delete;
+  walkapp &operator= (walkapp &&) = delete;
+  walkapp(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message
@@ -143,6 +146,10 @@ void walkapp::usage ()
 class MibIter
 {
 public:
+   MibIter (MibIter const &) = delete;
+   MibIter (MibIter &&) = delete;
+   MibIter &operator= (MibIter const &) = delete;
+   MibIter &operator= (MibIter &&) = delete;
    // Pdu must contain initial oid to begin with
    MibIter(Snmp *snmp, Pdu& pdu, UdpTarget* target);
    int next(Vb& vb, char *&err_reason);   // return next oid in mib

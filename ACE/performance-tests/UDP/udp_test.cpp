@@ -77,9 +77,13 @@ static ACE_TCHAR sampfile[30];
 class Client : public ACE_Event_Handler
 {
 public:
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
+  Client () = delete;
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
   Client (ACE_INET_Addr const &addr,
           ACE_INET_Addr const &remote_addr);
-
   ~Client () override;
 
   // = Override <ACE_Event_Handler> methods.
@@ -110,10 +114,6 @@ private:
 
   /// The address to send messages to.
   ACE_INET_Addr remote_addr_;
-
-  Client () = delete;
-  Client (Client const &) = delete;
-  Client &operator= (Client const &) = delete;
 };
 
 Client::Client (ACE_INET_Addr const &addr,
@@ -461,8 +461,12 @@ Client::shutdown ()
 class Server : public ACE_Event_Handler
 {
 public:
+  Server (Server &&) = delete;
+  Server &operator= (Server &&) = delete;
+  Server () = delete;
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
   Server (ACE_INET_Addr const &addr);
-
   ~Server () override;
 
   // = Override <ACE_Event_Handler> methods.
@@ -474,10 +478,6 @@ public:
 private:
   /// Receives datagrams.
   ACE_SOCK_Dgram endpoint_;
-
-  Server () = delete;
-  Server (Server const &) = delete;
-  Server &operator= (Server const &) = delete;
 };
 
 Server::Server (ACE_INET_Addr const &addr)

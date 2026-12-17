@@ -23,8 +23,11 @@ class Source_i
 {
 public:
   Source_i (ThreeTier_ptr target);
-
   ~Source_i () = default;
+  Source_i (Source_i const &) = delete;
+  Source_i &operator= (Source_i const &) = delete;
+  Source_i (Source_i &&) = delete;
+  Source_i &operator= (Source_i &&) = delete;
 
   bool parse_args (int argc, ACE_TCHAR *argv[]);
 

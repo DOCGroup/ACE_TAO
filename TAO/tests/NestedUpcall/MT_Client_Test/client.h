@@ -29,9 +29,12 @@
 class MT_Client
 {
 public:
-  /// = Constructor and destructor.
   MT_Client ();
   ~MT_Client ();
+  MT_Client (MT_Client const &) = delete;
+  MT_Client (MT_Client &&) = delete;
+  MT_Client &operator= (MT_Client const &) = delete;
+  MT_Client &operator= (MT_Client &&) = delete;
 
   /// Execute client example code.
   int run ();
@@ -84,6 +87,10 @@ class MT_Client_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   MT_Client_Task (int argc, ACE_TCHAR **argv, int client_number);
+  MT_Client_Task (MT_Client_Task const &) = delete;
+  MT_Client_Task (MT_Client_Task &&) = delete;
+  MT_Client_Task &operator= (MT_Client_Task const &) = delete;
+  MT_Client_Task &operator= (MT_Client_Task &&) = delete;
 
   int svc () override;
 

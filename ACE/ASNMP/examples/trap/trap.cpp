@@ -36,7 +36,10 @@
 class trapapp
 {
 public:
-  trapapp (int argc, char **argv); // process command line args
+  trapapp (trapapp &&) = delete;
+  trapapp &operator= (trapapp const &) = delete;
+  trapapp &operator= (trapapp &&) = delete;
+  trapapp(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message

@@ -51,11 +51,12 @@ public:
 public:
 using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Consumer>;
 
-  /// Constructor
   TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
-
-  /// Destructor
   ~TAO_Notify_Consumer () override;
+  TAO_Notify_Consumer (TAO_Notify_Consumer const &) = delete;
+  TAO_Notify_Consumer (TAO_Notify_Consumer &&) = delete;
+  TAO_Notify_Consumer &operator= (TAO_Notify_Consumer const &) = delete;
+  TAO_Notify_Consumer &operator= (TAO_Notify_Consumer &&) = delete;
 
   /// This method sigantures deliberately match the RefCounting methods required for ESF Proxy
   CORBA::ULong _incr_refcnt ();

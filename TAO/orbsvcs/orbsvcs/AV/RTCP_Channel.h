@@ -25,11 +25,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class RTCP_Channel_In
 {
 public:
+  RTCP_Channel_In (RTCP_Channel_In const &) = delete;
+  RTCP_Channel_In &operator= (RTCP_Channel_In const &) = delete;
+  RTCP_Channel_In (RTCP_Channel_In &&) = delete;
+  RTCP_Channel_In &operator= (RTCP_Channel_In &&) = delete;
+  RTCP_Channel_In () = delete;
   /// Constructor for an incoming channel.  Requires the synchronization source
   /// id and address of the sender.
   RTCP_Channel_In(ACE_UINT32 ssrc,
                   ACE_Addr const *addr);
-
   ~RTCP_Channel_In();
 
   /// This operation takes the incoming ACE_Message_Block, converts it to an
@@ -60,15 +64,6 @@ public:
   int active () { return this->active_; }
 
 private:
-  /// Don't want default constructor.
-  RTCP_Channel_In();
-
-  /// Don't want copy constructor.
-  RTCP_Channel_In (RTCP_Channel_In const &) = delete;
-  RTCP_Channel_In &operator= (RTCP_Channel_In const &) = delete;
-  RTCP_Channel_In (RTCP_Channel_In &&) = delete;
-  RTCP_Channel_In &operator= (RTCP_Channel_In &&) = delete;
-
   /// The synchronization source id of the source this channel represents.
   ACE_UINT32 remote_ssrc_;
 
@@ -168,7 +163,6 @@ class RTCP_Channel_Out
 {
 public:
   RTCP_Channel_Out();
-
   ~RTCP_Channel_Out();
 
   /// Update the channel statistics each time an RTP packet is sent.

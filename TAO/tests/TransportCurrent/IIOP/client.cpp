@@ -66,6 +66,10 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (Test::Transport::CurrentTest_ptr server, int niterations, int use_dii_too);
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
   int svc () override;
 
 private:

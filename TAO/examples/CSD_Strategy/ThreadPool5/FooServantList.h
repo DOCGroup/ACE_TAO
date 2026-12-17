@@ -19,6 +19,10 @@ class FooServantList
                    int      servant_to_deactivate,
                    CORBA::ORB_ptr orb);
     ~FooServantList();
+    FooServantList (FooServantList const &) = delete;
+    FooServantList (FooServantList &&) = delete;
+    FooServantList &operator= (FooServantList const &) = delete;
+    FooServantList &operator= (FooServantList &&) = delete;
 
     void create_and_activate(CORBA::ORB_ptr orb,
                              PortableServer::POA_ptr poa);

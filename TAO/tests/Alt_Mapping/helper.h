@@ -16,8 +16,11 @@ class Generator
 {
 public:
   Generator ();
-
   ~Generator ();
+  Generator (Generator const &) = delete;
+  Generator (Generator &&) = delete;
+  Generator &operator= (Generator const &) = delete;
+  Generator &operator= (Generator &&) = delete;
 
   CORBA::Short gen_short ();
   CORBA::Long gen_long ();

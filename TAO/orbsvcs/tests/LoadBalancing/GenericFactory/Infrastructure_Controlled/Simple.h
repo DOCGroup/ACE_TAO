@@ -13,7 +13,10 @@ class Simple
 {
 public:
   Simple ();
-  /// Constructor
+  Simple (Simple const &) = delete;
+  Simple &operator= (Simple const &) = delete;
+  Simple (Simple &&) = delete;
+  Simple &operator= (Simple &&) = delete;
 
   char *get_string () override;
 };

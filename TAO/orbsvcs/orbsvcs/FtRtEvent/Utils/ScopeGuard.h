@@ -17,14 +17,13 @@ class RefHolder
 {
   T &ref_;
 public:
+  RefHolder& operator=(RefHolder const&) = delete;
+  RefHolder& operator=(RefHolder&&) = delete;
   RefHolder(T& ref) : ref_(ref) {}
   operator T &() const
   {
     return ref_;
   }
-private:
-  RefHolder& operator=(RefHolder const&) = delete;
-  RefHolder& operator=(RefHolder&&) = delete;
 };
 
 template <class T>
@@ -35,6 +34,7 @@ inline RefHolder<T> ByRef (T &t)
 
 class ScopeGuardImplBase
 {
+public:
   ScopeGuardImplBase& operator= (ScopeGuardImplBase const&) = delete;
   ScopeGuardImplBase& operator= (ScopeGuardImplBase&&) = delete;
 protected:

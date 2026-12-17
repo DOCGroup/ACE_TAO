@@ -54,6 +54,10 @@ namespace TAO
   class TAO_Export ORB_Table
   {
   public:
+    ORB_Table (ORB_Table const &) = delete;
+    ORB_Table &operator= (ORB_Table const &) = delete;
+    ORB_Table (ORB_Table &&) = delete;
+    ORB_Table &operator= (ORB_Table &&) = delete;
     /**
      * @note See the note in the class description for an explanation
      *       of why this constructor is not protected.
@@ -110,12 +114,6 @@ namespace TAO
     TAO_SYNCH_MUTEX & lock ();
 
   private:
-    // Prevent copying
-    ORB_Table (ORB_Table const &) = delete;
-    ORB_Table &operator= (ORB_Table const &) = delete;
-    ORB_Table (ORB_Table &&) = delete;
-    ORB_Table &operator= (ORB_Table &&) = delete;
-
     /// Return @c TAO_ORB_Core corresponding to ORB with given @a
     /// orb_id.  (underlying unlocked implementation).
     ::TAO_ORB_Core * find_i (char const * orb_id);
@@ -145,14 +143,10 @@ namespace TAO
   class ORB_Core_Ref_Counter
   {
   public:
-    /// Constructor.
     ORB_Core_Ref_Counter ();
 
-    /// Constructor.
     ORB_Core_Ref_Counter (::TAO_ORB_Core * core);
-
     ~ORB_Core_Ref_Counter ();
-
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 
     /// Assignment operator.

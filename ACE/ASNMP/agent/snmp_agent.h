@@ -19,7 +19,10 @@ class snmp_agent
 {
 public:
   snmp_agent(); // uses port 161, public, private
-  ~snmp_agent ();
+  ~snmp_agent();
+  snmp_agent (snmp_agent &&) = delete;
+  snmp_agent &operator= (snmp_agent const &) = delete;
+  snmp_agent &operator= (snmp_agent &&) = delete;
 
   int valid() const;
   // did object construct ok

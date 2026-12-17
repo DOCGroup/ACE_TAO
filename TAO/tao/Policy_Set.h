@@ -33,15 +33,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Policy_Set
 {
 public:
+  TAO_Policy_Set () = delete;
   /** Creates a TAO_Policy_Set that has a given scope. The
    * scope is used to determinate whether or not a given policy can
    * be set for the given Policy Manager Implementation.
    */
   TAO_Policy_Set (TAO_Policy_Scope scope);
 
-  /// Copy constructor.
   TAO_Policy_Set (TAO_Policy_Set const &rhs);
-
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to

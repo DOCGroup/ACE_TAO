@@ -79,6 +79,10 @@ private:
 class ACE_Export ACE_Notification_Queue
 {
 public:
+  ACE_Notification_Queue (const ACE_Notification_Queue &) = delete;
+  ACE_Notification_Queue (ACE_Notification_Queue &&) = delete;
+  ACE_Notification_Queue &operator= (const ACE_Notification_Queue &) = delete;
+  ACE_Notification_Queue &operator= (ACE_Notification_Queue &&) = delete;
   ACE_Notification_Queue();
   ~ACE_Notification_Queue();
 
@@ -124,11 +128,6 @@ private:
    * @brief Allocate more memory for the queue
    */
   int allocate_more_buffers();
-
-  ACE_Notification_Queue (const ACE_Notification_Queue &) = delete;
-  ACE_Notification_Queue (ACE_Notification_Queue &&) = delete;
-  ACE_Notification_Queue &operator= (const ACE_Notification_Queue &) = delete;
-  ACE_Notification_Queue &operator= (ACE_Notification_Queue &&) = delete;
 
 private:
   /// Keeps track of allocated arrays of type

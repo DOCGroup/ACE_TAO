@@ -21,11 +21,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Naming_Serv_Export TAO_Naming_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_Naming_Loader (TAO_Naming_Loader const &) = delete;
+  TAO_Naming_Loader (TAO_Naming_Loader &&) = delete;
+  TAO_Naming_Loader &operator= (TAO_Naming_Loader const &) = delete;
+  TAO_Naming_Loader &operator= (TAO_Naming_Loader &&) = delete;
   /// By default will use the standard Naming_Server.  If a server is provided
   /// it will use that one instead. This object takes ownership of the provided
   /// Naming Server.
   TAO_Naming_Loader (TAO_Naming_Server *server = nullptr);
-
   ~TAO_Naming_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the
@@ -46,12 +49,6 @@ protected:
   /// @todo Set up the Service Configurator to initialize the Naming Service.
   /// Instance of the TAO_Naming_Server
   TAO_Naming_Server *naming_server_;
-
-private:
-  TAO_Naming_Loader (TAO_Naming_Loader const &) = delete;
-  TAO_Naming_Loader (TAO_Naming_Loader &&) = delete;
-  TAO_Naming_Loader &operator= (TAO_Naming_Loader const &) = delete;
-  TAO_Naming_Loader &operator= (TAO_Naming_Loader &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

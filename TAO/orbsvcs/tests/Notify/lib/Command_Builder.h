@@ -33,9 +33,11 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Command_Builder : public ACE_Servi
 {
 public:
   TAO_Notify_Tests_Command_Builder ();
-
-  /// Destructor
   ~TAO_Notify_Tests_Command_Builder ();
+  TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder const &) = delete;
+  TAO_Notify_Tests_Command_Builder &operator=(TAO_Notify_Tests_Command_Builder const &) = delete;
+  TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder &&) = delete;
+  TAO_Notify_Tests_Command_Builder &operator=(TAO_Notify_Tests_Command_Builder &&) = delete;
 
   /// = Service_Object virtual method overloads.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -9,6 +9,10 @@
 class TAO_Control_Action : public Control_Action
 {
 public:
+  TAO_Control_Action (TAO_Control_Action const &) = delete;
+  TAO_Control_Action &operator= (TAO_Control_Action const &) = delete;
+  TAO_Control_Action (TAO_Control_Action &&) = delete;
+  TAO_Control_Action &operator= (TAO_Control_Action &&) = delete;
   TAO_Control_Action (::Monitor::Subscriber_ptr sub)
     : sub_ (::Monitor::Subscriber::_duplicate (sub))
   {
@@ -28,11 +32,6 @@ public:
   }
 
 private:
-  TAO_Control_Action (TAO_Control_Action const &) = delete;
-  TAO_Control_Action &operator= (TAO_Control_Action const &) = delete;
-  TAO_Control_Action (TAO_Control_Action &&) = delete;
-  TAO_Control_Action &operator= (TAO_Control_Action &&) = delete;
-
   ::Monitor::Subscriber_var sub_;
 };
 

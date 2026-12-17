@@ -28,14 +28,16 @@ class TAO_Notify_ProxySupplier;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredPushConsumer : public TAO_Notify_Consumer
 {
 public:
-  /// Constructor
   TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy);
 
   /// Init the Consumer
   void init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer);
 
-  /// Destructor
   ~TAO_Notify_StructuredPushConsumer () override;
+  TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer const &) = delete;
+  TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer &&) = delete;
+  TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer const &) = delete;
+  TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer &&) = delete;
 
   /// Push <event> to this consumer.
 //  virtual void push_i (const TAO_Notify_Event* event);

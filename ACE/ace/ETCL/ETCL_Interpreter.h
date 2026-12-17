@@ -38,7 +38,6 @@ class ETCL_Parser_Export ETCL_Interpreter
 {
 protected:
   ETCL_Interpreter ();
-
   virtual ~ETCL_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
@@ -75,6 +74,7 @@ extern int yylex ();
 class Lex_String_Input
 {
 public:
+  Lex_String_Input () = delete;
   /// Reset the lex input.
   static void reset (char* input_string);
 

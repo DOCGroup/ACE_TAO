@@ -29,10 +29,12 @@
 class Initiator_Server
 {
 public:
-  /// Default constructor
   Initiator_Server ();
-
   ~Initiator_Server ();
+  Initiator_Server (Initiator_Server const &) = delete;
+  Initiator_Server (Initiator_Server &&) = delete;
+  Initiator_Server &operator= (Initiator_Server const &) = delete;
+  Initiator_Server &operator= (Initiator_Server &&) = delete;
 
   /// read in the IOR's for the two objects A and B
   int read_ior (ACE_TCHAR *filename, unsigned int A_B);

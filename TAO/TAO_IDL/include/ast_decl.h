@@ -95,7 +95,6 @@ class TAO_IDL_FE_Export COMMON_Base
 protected:
   COMMON_Base (bool local = false,
                bool abstract = false);
-
   virtual ~COMMON_Base ();
 
 public:
@@ -129,6 +128,7 @@ protected:
 class TAO_IDL_FE_Export AST_Decl : public virtual COMMON_Base
 {
 public:
+  AST_Decl () = delete;
   // Enum defining the different kinds of AST nodes.
   enum NodeType {
         NT_module                   // Denotes a module
@@ -202,7 +202,6 @@ public:
   AST_Decl (
     UTL_ScopedName *name,
     AST_Decl *other);
-
   ~AST_Decl () override;
 
   void destroy () override;

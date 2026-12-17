@@ -26,6 +26,10 @@ class Subscribe
 public:
   Subscribe ();
   ~Subscribe ();
+  Subscribe (Subscribe const &) = delete;
+  Subscribe &operator= (Subscribe const &) = delete;
+  Subscribe (Subscribe &&) = delete;
+  Subscribe &operator= (Subscribe &&) = delete;
 
   /// Init the Client.
   void init (int argc, ACE_TCHAR *argv []);
@@ -111,8 +115,11 @@ class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /// Constructor.
   Subscribe_StructuredPushConsumer (Subscribe* subscribe);
+  Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
+  Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
+  Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
+  Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer &&) = delete;
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -137,7 +144,6 @@ protected:
   Subscribe* subscribe_ {};
 
   // = Methods
-  /// Destructor
   ~Subscribe_StructuredPushConsumer () override;
 
   // = NotifyPublish method
@@ -159,8 +165,11 @@ class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  /// Constructor.
   Subscribe_StructuredPushSupplier ();
+  Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
+  Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
+  Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;
+  Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier &&) = delete;
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy consumer and connects to it.
@@ -180,7 +189,6 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
 
   // = Protected Methods
-  /// Destructor
   ~Subscribe_StructuredPushSupplier () override;
 
   // = NotifySubscribe

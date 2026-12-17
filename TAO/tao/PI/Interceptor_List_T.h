@@ -44,6 +44,10 @@ namespace TAO
   class Interceptor_List
   {
   public:
+    Interceptor_List (Interceptor_List const &) = delete;
+    Interceptor_List &operator= (Interceptor_List const &) = delete;
+    Interceptor_List (Interceptor_List &&) = delete;
+    Interceptor_List &operator= (Interceptor_List &&) = delete;
     /// Define the traits for the underlying portable interceptor array.
     using InterceptorType_var_type = typename InterceptorType::_var_type;
     using InterceptorType_ptr_type = typename InterceptorType::_ptr_type;
@@ -54,7 +58,6 @@ namespace TAO
       DetailsType              details_;
     };
 
-    /// Constructor.
     Interceptor_List ();
 
     void add_interceptor (InterceptorType_ptr_type i);

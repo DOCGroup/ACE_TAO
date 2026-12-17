@@ -74,13 +74,15 @@ namespace ACE
     public:
       friend class Notifier;
       // Initialization and termination methods.
-      /// Constructor.
       Channel (Session *s = nullptr);
 
       Channel (ACE_SOCK_Stream &s);
       Channel (ACE_HANDLE h);
-
       ~Channel ();
+      Channel (Channel const&) = delete;
+      Channel& operator= (Channel const&) = delete;
+      Channel (Channel&&) = delete;
+      Channel& operator= (Channel&&) = delete;
 
       enum State {
         Init,

@@ -26,7 +26,6 @@ public:
     this->shutdown_.register_handler (SIGINT, this);
 #endif
   }
-
   ~TestShutdown () override
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
@@ -36,6 +35,10 @@ public:
     this->shutdown_.remove_handler (SIGINT);
 #endif
   }
+  TestShutdown (TestShutdown const &) = delete;
+  TestShutdown (TestShutdown &&) = delete;
+  TestShutdown &operator= (TestShutdown const &) = delete;
+  TestShutdown &operator= (TestShutdown &&) = delete;
 
   int handle_signal (int, siginfo_t *, ucontext_t *) override
   {

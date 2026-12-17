@@ -50,6 +50,10 @@ public:
   /// The scheduler is used to find the range of priorities and similar
   /// info.
   TAO_EC_Priority_Dispatching (TAO_EC_Event_Channel_Base* ec);
+  TAO_EC_Priority_Dispatching (TAO_EC_Priority_Dispatching const &) = delete;
+  TAO_EC_Priority_Dispatching (TAO_EC_Priority_Dispatching &&) = delete;
+  TAO_EC_Priority_Dispatching &operator= (TAO_EC_Priority_Dispatching const &) = delete;
+  TAO_EC_Priority_Dispatching &operator= (TAO_EC_Priority_Dispatching &&) = delete;
 
   // = The EC_Dispatching methods.
   virtual void activate () override;

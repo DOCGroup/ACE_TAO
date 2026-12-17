@@ -38,8 +38,11 @@ class Callback_i :
   friend class Callback_i_Friend;
 
 public:
-  /// Constructor
   Callback_i (int *request_count);
+  Callback_i (Callback_i const&) = delete;
+  Callback_i (Callback_i&&) = delete;
+  Callback_i& operator= (Callback_i const&) = delete;
+  Callback_i& operator= (Callback_i&&) = delete;
 
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.

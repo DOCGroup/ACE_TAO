@@ -16,6 +16,10 @@ class FTP_Client_Callback
 {
 public:
   FTP_Client_Callback ();
+  FTP_Client_Callback (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
+  FTP_Client_Callback (FTP_Client_Callback &&) = delete;
+  FTP_Client_Callback &operator= (FTP_Client_Callback &&) = delete;
   int handle_end_stream ();
   void set_protocol_object (TAO_AV_Protocol_Object *protocol_object)
   {
@@ -35,6 +39,10 @@ class FTP_Client_StreamEndPoint
 {
 public:
   FTP_Client_StreamEndPoint ();
+  FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint const &) = delete;
+  FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint const &) = delete;
+  FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint &&) = delete;
+  FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint &&) = delete;
 
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

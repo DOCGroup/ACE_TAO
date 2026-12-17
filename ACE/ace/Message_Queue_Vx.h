@@ -55,6 +55,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Message_Queue_Vx: public ACE_Message_Queue<ACE_NULL_SYNCH>
 {
 public:
+  ACE_Message_Queue_Vx (ACE_Message_Queue_Vx const &) = delete;
+  void operator= (ACE_Message_Queue_Vx const &) = delete;
+  ACE_Message_Queue_Vx (ACE_Message_Queue_Vx &&) = delete;
+  void operator= (ACE_Message_Queue_Vx &&) = delete;
   ACE_Message_Queue_Vx (size_t max_messages,
                         size_t max_message_length,
                         ACE_Notification_Strategy * = nullptr);
@@ -187,11 +191,6 @@ protected:
   /// @}
 
 private:
-  ACE_Message_Queue_Vx (ACE_Message_Queue_Vx const &) = delete;
-  void operator= (ACE_Message_Queue_Vx const &) = delete;
-  ACE_Message_Queue_Vx (ACE_Message_Queue_Vx &&) = delete;
-  void operator= (ACE_Message_Queue_Vx &&) = delete;
-
   virtual int peek_dequeue_head (ACE_Message_Block *&first_item,
                                  ACE_Time_Value *tv = nullptr);
 

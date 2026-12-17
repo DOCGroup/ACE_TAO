@@ -33,17 +33,15 @@ class TAO_Strategies_ORBInitializer
   , public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_Strategies_ORBInitializer (TAO_Strategies_ORBInitializer const &) = delete;
+  TAO_Strategies_ORBInitializer &operator= (TAO_Strategies_ORBInitializer const &) = delete;
+  TAO_Strategies_ORBInitializer (TAO_Strategies_ORBInitializer &&) = delete;
+  TAO_Strategies_ORBInitializer &operator= (TAO_Strategies_ORBInitializer &&) = delete;
   TAO_Strategies_ORBInitializer () = default;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
-private:
-  TAO_Strategies_ORBInitializer (TAO_Strategies_ORBInitializer const &) = delete;
-  TAO_Strategies_ORBInitializer &operator= (TAO_Strategies_ORBInitializer const &) = delete;
-  TAO_Strategies_ORBInitializer (TAO_Strategies_ORBInitializer &&) = delete;
-  TAO_Strategies_ORBInitializer &operator= (TAO_Strategies_ORBInitializer &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

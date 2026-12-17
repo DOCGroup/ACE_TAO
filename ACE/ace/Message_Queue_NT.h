@@ -41,6 +41,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Message_Queue_NT : public ACE_Message_Queue_Base
 {
 public:
+  ACE_Message_Queue_NT (ACE_Message_Queue_NT const &) = delete;
+  void operator= (ACE_Message_Queue_NT const &) = delete;
+  ACE_Message_Queue_NT (ACE_Message_Queue_NT &&) = delete;
+  void operator= (ACE_Message_Queue_NT &&) = delete;
   ACE_Message_Queue_NT (DWORD max_threads = ACE_Message_Queue_Base::DEFAULT_HWM);
 
   /**
@@ -184,12 +188,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  ACE_Message_Queue_NT (ACE_Message_Queue_NT const &) = delete;
-  void operator= (ACE_Message_Queue_NT const &) = delete;
-  ACE_Message_Queue_NT (ACE_Message_Queue_NT &&) = delete;
-  void operator= (ACE_Message_Queue_NT &&) = delete;
 
 private:
   /// @name Internal state

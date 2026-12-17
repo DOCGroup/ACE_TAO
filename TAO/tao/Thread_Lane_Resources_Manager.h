@@ -34,9 +34,11 @@ class TAO_MProfile;
 class TAO_Export TAO_Thread_Lane_Resources_Manager
 {
 public:
-  /// Constructor.
+  TAO_Thread_Lane_Resources_Manager () = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Thread_Lane_Resources_Manager &operator= (TAO_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
   virtual ~TAO_Thread_Lane_Resources_Manager ();
 
   /// Finalize resources.
@@ -63,11 +65,6 @@ public:
   TAO_LF_Strategy &lf_strategy ();
   /// @}
 
-private:
-  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_Thread_Lane_Resources_Manager &operator= (
-    TAO_Thread_Lane_Resources_Manager const &) = delete;
-
 protected:
   /// The ORB Core.
   TAO_ORB_Core * const orb_core_;
@@ -88,7 +85,6 @@ class TAO_Export TAO_Thread_Lane_Resources_Manager_Factory
   : public ACE_Service_Object
 {
 public:
-  /// Virtual destructor.
   ~TAO_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

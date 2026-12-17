@@ -53,12 +53,15 @@ namespace TAO
         public ::CORBA::LocalObject
     {
     public:
+      Current (const Current &) = delete;
+      void operator= (const Current &) = delete;
       using _ptr_type = Current_ptr;
       using _var_type = Current_var;
       using _out_type = Current_out;
 
-      /// Constructor.
       Current (TAO_ORB_Core *orb_core);
+      Current (Current &&) = delete;
+      Current &operator= (Current &&) = delete;
 
       /// Return the peer certificate associated with the current
       /// request.
@@ -114,7 +117,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       ~Current () override;
 
       /// Set the TSS SSLIOP::Current implementation.
@@ -122,10 +124,6 @@ namespace TAO
 
       /// Return the TSS SSLIOP::Current implementation.
       Current_Impl *implementation ();
-
-    private:
-      Current (const Current &) = delete;
-      void operator= (const Current &) = delete;
 
     private:
       /// TSS slot assigned to this object.
