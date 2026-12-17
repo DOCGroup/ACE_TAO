@@ -1445,10 +1445,7 @@ TAO_IMR_Op_Register::run ()
               (options->activator.in () == 0 || *options->activator.in () == 0))
         {
           char host_name[MAXHOSTNAMELEN + 1] {};
-          if (ACE_OS::hostname (host_name, MAXHOSTNAMELEN) == -1)
-            {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("tao_imr: %p\n"), ACE_TEXT ("hostname")), UNKNOWN);
-            }
+          ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
           options->activator = CORBA::string_dup (host_name);
           if (!this->quiet_)
             {
