@@ -43,7 +43,7 @@ transaction::~transaction ()
   delete [] (char *) receive_iovec_.iov_base;
 }
 
-// implement state machine, send, wait (timeout/results) return
+/// Run the blocking request, wait, retry, and timeout state machine.
 int transaction::run ()
 {
   int rc, done = 0;
@@ -86,7 +86,7 @@ int transaction::run ()
   return SNMP_CLASS_INTERNAL_ERROR;
 }
 
-// implement state machine, send, wait (timeout/results) return
+/// Start an asynchronous request and arrange for its result callback.
 int transaction::run (transaction_result *r)
 {
     result_ = r;

@@ -34,6 +34,7 @@ public:
   Thread_Handler &operator= (Thread_Handler const &) = delete;
   Thread_Handler &operator= (Thread_Handler &&) = delete;
 
+  /// Handles signals.
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   /// Prints data from the main thread.
@@ -63,6 +64,7 @@ private:
   static void *svc_run (void *);
   // Glues C++ to C thread library functions.
 
+  /// ID passed to the Thread_Handler constructor.
   size_t id_ {};
   // ID passed in by Thread_Handler constructor.
 

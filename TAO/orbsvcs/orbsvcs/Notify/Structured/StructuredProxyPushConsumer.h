@@ -38,8 +38,6 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredProxyPushConsumer
 
 public:
   TAO_Notify_StructuredProxyPushConsumer ();
-
-  /// Destructor
   ~TAO_Notify_StructuredProxyPushConsumer () override;
 
 

@@ -16,7 +16,6 @@
 class Widget
 {
 public:
-  /// Destructor.
   virtual ~Widget ();
 
   /// Add a new part to the widget. The widget takes ownership of the part

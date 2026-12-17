@@ -5,7 +5,6 @@
 #include "ace/ACE.h"
 
 
-// Constructor.
 Airplane_Client_i::Airplane_Client_i ()
   : argc_ (0),
     argv_ (0),

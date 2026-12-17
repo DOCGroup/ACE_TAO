@@ -31,7 +31,6 @@ TAO_CEC_Event_Loader::TAO_CEC_Event_Loader () :
   , typed_ec_impl_ (nullptr)
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 {
-  // Constructor
 }
 
 int

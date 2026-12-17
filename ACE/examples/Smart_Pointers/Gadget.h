@@ -17,7 +17,6 @@
 class Gadget
 {
 public:
-  /// Destructor.
   virtual ~Gadget ();
 
   /// Add a new part to the gadget. The gadget automatically takes shared

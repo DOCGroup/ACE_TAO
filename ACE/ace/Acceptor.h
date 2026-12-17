@@ -294,7 +294,6 @@ public:
   using CONCURRENCY_STRATEGY = ACE_Concurrency_Strategy<SVC_HANDLER>;
   using SCHEDULING_STRATEGY = ACE_Scheduling_Strategy<SVC_HANDLER>;
 
-  /// Default constructor.
   ACE_Strategy_Acceptor (ACE_TCHAR const service_name[] = nullptr,
                          ACE_TCHAR const service_description[] = nullptr,
                          int use_select = ACE_DEFAULT_ACCEPTOR_USE_SELECT,

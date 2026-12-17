@@ -31,7 +31,6 @@ public:
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
-  // Constructor
 
   int run (int argc, ACE_TCHAR* argv[]);
   // Run the test
@@ -44,7 +43,7 @@ public:
   // The skeleton methods.
 
 private:
-  // = Data Members
+  /// Number of events received.
   CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 

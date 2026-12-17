@@ -18,8 +18,6 @@ class Generator
 {
 public:
   Generator ();
-
-  /// destructor
   ~Generator ();
 
   CORBA::Short gen_short ();

@@ -54,8 +54,7 @@ namespace CORBA
     ExceptionList &operator= (ExceptionList &&) = delete;
     ExceptionList () = default;
 
-    /// Constructor - initialize given a length and an array of
-    /// TypeCodes.
+    /// Initialize from an array of TypeCodes.
     ExceptionList (CORBA::ULong len, CORBA::TypeCode_ptr *tc_list);
     ~ExceptionList ();
 

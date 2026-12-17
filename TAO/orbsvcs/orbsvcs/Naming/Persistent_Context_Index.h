@@ -152,9 +152,10 @@ private:
 
   /// Hash map where we keep entries for all Persistent Naming
   /// Contexts.
+  /// Placement-constructed in mapped allocator memory; not separately deleted.
   CONTEXT_INDEX *index_ {};
 
-  /// Name of the memory-mapped file used by <allocator_>.
+  /// Name of the memory-mapped file used by @c allocator_.
   ACE_TCHAR const *index_file_ {};
 
   /// Base address for the memory-mapped file.

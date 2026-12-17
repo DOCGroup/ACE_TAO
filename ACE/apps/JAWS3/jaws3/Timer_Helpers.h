@@ -22,6 +22,7 @@ public:
   {
   }
 
+  /// Called when timer expires.
   int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
 
   /// Called directly when timer is canceled.

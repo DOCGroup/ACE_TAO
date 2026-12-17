@@ -50,7 +50,7 @@ private:
   /// reference to the Quoter naming context
   CosNaming::NamingContext_var quoterNamingContext_var_ {};
 
-  /// Number of commandline arguments.
+  /// Number of application arguments remaining after ORB_init.
   int argc_ {};
 
   /// commandline arguments.

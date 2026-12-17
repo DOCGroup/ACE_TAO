@@ -32,7 +32,7 @@ class IOR_corbaloc_Client_i
   /// corbaloc url to test
   ACE_TString corbaloc_url_;
 
-  /// Naming context
+  /// Naming context used to resolve the test object.
   CosNaming::NamingContextExt_var naming_context_ {};
 };
 

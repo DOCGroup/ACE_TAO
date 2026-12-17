@@ -59,12 +59,15 @@ public:
   CLI_Stream &operator= (CLI_Stream const &) = delete;
   CLI_Stream &operator= (CLI_Stream &&) = delete;
 
+  /// Opens the service.
   int open (void *) override;
   // Open the service.
 
+  /// Closes the service.
   int close (u_long) override;
   // Close down the service.
 
+  /// Executes the service.
   int svc () override;
   // Execute the service.
 

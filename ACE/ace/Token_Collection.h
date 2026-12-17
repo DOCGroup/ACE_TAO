@@ -129,7 +129,7 @@ public:
                ACE_Synch_Options::defaults) override;
 
   /// Acquire the token corresponding to @a token_name.  The other
-  /// parameters are passed to <token>::acquire.
+  /// parameters are passed to @c token::acquire.
   virtual int acquire (ACE_TCHAR const *token_name,
                        int notify = 0,
                        void (*sleep_hook)(void *) = nullptr,
@@ -155,7 +155,7 @@ public:
              ACE_Synch_Options::defaults) override;
 
   /// Renew the token corresponding to @a token_name.  The other
-  /// parameters are passed to <token>::renew.
+  /// parameters are passed to @c token::renew.
   virtual int renew (ACE_TCHAR const *token_name,
                      int requeue_position = 0,
                      ACE_Synch_Options &options =
@@ -202,8 +202,8 @@ protected:
   /// Name of the collection.
   ACE_TCHAR name_[ACE_MAXTOKENNAMELEN];
 
-  // = I'm not sure what these mean, but they have to be defined since they're
-  //   pure virtual in ACE_Token_Proxy.
+  // Required implementations for pure virtual methods inherited from
+  // ACE_Token_Proxy.
   ACE_Token_Proxy *clone () const override;
   ACE_Tokens *create_token (ACE_TCHAR const *name) override;
 };

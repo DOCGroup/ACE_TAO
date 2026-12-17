@@ -149,7 +149,6 @@ namespace TAO
     ~ORB_Core_Ref_Counter ();
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 
-    /// Assignment operator.
     void operator= (ORB_Core_Ref_Counter const & rhs);
 
     /// ORB_Core pointer accessor.

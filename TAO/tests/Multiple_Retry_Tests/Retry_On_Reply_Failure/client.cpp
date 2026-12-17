@@ -56,12 +56,11 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // Constructor
 
-  // = The Task_Base methods
+  // Task_Base methods.
   int svc () override;
 
-  // Caught any exception ?
+  /// Returns a bitmask of the exception kinds received by the worker.
   int received_ex_kind () const;
 
   /// Returns the number of exceptions received by the worker.

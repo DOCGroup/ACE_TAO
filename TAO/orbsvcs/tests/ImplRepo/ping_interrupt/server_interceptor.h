@@ -32,7 +32,7 @@ public:
   Ping_Death_Request_Interceptor &operator= (Ping_Death_Request_Interceptor &&) = delete;
   void set_poa (PortableServer::POA_ptr poa);
 
-  // Canonical name of the interceptor.
+  /// Canonical name of the interceptor.
   char * name () override;
 
   void destroy () override;

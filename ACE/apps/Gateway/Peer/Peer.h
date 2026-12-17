@@ -76,7 +76,7 @@ public:
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
   /// Initialize the handler when called by
-  /// <ACE_Acceptor::handle_input>.
+  /// @c ACE_Acceptor::handle_input.
   int open (void * = nullptr) override;
 
   /// Receive and process peer events.
@@ -89,7 +89,7 @@ public:
   /// Finish sending a event when flow control conditions abate.
   int handle_output (ACE_HANDLE) override;
 
-  /// Periodically send events via <ACE_Reactor> timer mechanism.
+  /// Periodically send events via @c ACE_Reactor timer mechanism.
   int handle_timeout (ACE_Time_Value const &,
                       void const *arg) override;
 
@@ -171,17 +171,17 @@ public:
   /// Start the acceptor on the specified port.
   int start (u_short);
 
-  /// Terminate the <Peer_Acceptor>.
+  /// Terminate the @c Peer_Acceptor.
   int close () override;
 
-  /// Factory method that creates a <Peer_Handler> just once.
+  /// Factory method that creates a @c Peer_Handler just once.
   int make_svc_handler (Peer_Handler *&) override;
 
 private:
   /// Factor out common code for initializing the @c Peer_Acceptor.
   int open_acceptor (u_short port);
 
-  /// Pointer to <Peer_Handler> allocated just once.
+  /// Handler allocated once by the acceptor. close() calls its destroy() method.
   Peer_Handler *peer_handler_ {};
 
   /// Our acceptor addr.
@@ -217,10 +217,10 @@ private:
   /// Factor out common code for initializing the @c Peer_Connector.
   int open_connector (Peer_Handler *&ph, u_short port);
 
-  /// Consumer <Peer_Handler> that is connected to a gatewayd.
+  /// Consumer handler connected to a gatewayd.
   Peer_Handler *consumer_peer_handler_ {};
 
-  /// Supplier <Peer_Handler> that is connected to a gatewayd.
+  /// Supplier handler connected to a gatewayd.
   Peer_Handler *supplier_peer_handler_ {};
 };
 

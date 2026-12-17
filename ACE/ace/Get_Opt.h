@@ -462,7 +462,7 @@ private:
   /// (only valid when permuting).
   int nonopt_end_;
 
-  /// Points to the long_option found on last call to <operator()>.
+  /// Points to the long option found on the last call to @c operator().
   ACE_Get_Opt_Long_Option *long_option_ {};
 
   /// Array of long options.

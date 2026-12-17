@@ -92,6 +92,7 @@ int StackExample::runFixedStack ()
     {
       DataElement* elem {};
       ACE_NEW_RETURN (elem, DataElement (k), -1);
+      // ACE_Fixed_Stack stores raw pointers; this example deletes each pointee.
       fstack.push (elem);    // Push the element on the stack.
     }
 

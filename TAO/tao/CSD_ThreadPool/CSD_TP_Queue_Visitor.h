@@ -38,7 +38,6 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Queue_Visitor
     {
     public:
-      /// Virtual Destructor.
       virtual ~TP_Queue_Visitor();
 
       /// Returns true to continue visitation.  Return false to stop

@@ -35,7 +35,6 @@ class TAO_Trading_Serv_Export TAO_Trader_Constraint_Validator
 class TAO_Trading_Serv_Export TAO_Trader_Constraint_Evaluator : public TAO_Constraint_Evaluator
 {
  public:
-  /// Constructor.
   TAO_Trader_Constraint_Evaluator (CosTrading::Offer* offer,
                                    CORBA::Boolean supports_dynamic_properties = true);
 
