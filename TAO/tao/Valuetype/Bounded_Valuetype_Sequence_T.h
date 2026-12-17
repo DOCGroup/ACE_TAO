@@ -111,8 +111,7 @@ private:
     if (length > source.maximum () || !(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i {};
-i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (!(strm << source[i])) {
         return false;
       }
@@ -135,8 +134,7 @@ i < length; ++i) {
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    for(CORBA::ULong i {};
-i < new_length; ++i) {
+    for(CORBA::ULong i {}; i < new_length; ++i) {
       if (!(strm >> buffer[i]))
         {
           return false;

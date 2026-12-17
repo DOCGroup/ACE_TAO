@@ -369,8 +369,7 @@ ast_visitor_reifying::visit_array (AST_Array *node)
   std::unique_ptr<AST_Expression> v;
   std::unique_ptr<UTL_ExprList, UTL_ExprList_Deleter> v_list;
 
-  for (size_t i {};
-       i < node->n_dims (); ++i)
+    for (size_t i {}; i < node->n_dims (); ++i)
     {
       // ACE_NEW_RETURN requires a raw output pointer; adopt it into v immediately.
       AST_Param_Holder *ph = node->dims ()[i]->param_holder ();
@@ -635,8 +634,7 @@ ast_visitor_reifying::visit_param_holder (AST_Param_Holder *node)
 
   FE_Utils::T_PARAMLIST_INFO const& t_params =
     *this->ctx_->template_params ();
-  for (size_t i {};
-       i < t_params.size (); ++i)
+    for (size_t i {}; i < t_params.size (); ++i)
     {
       FE_Utils::T_Param_Info const& item = t_params[i];
 

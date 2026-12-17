@@ -153,8 +153,7 @@ TAO_ValueDef_i::supported_interfaces_i ()
   ACE_TString holder;
   CORBA::Object_var obj;
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       char * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (supported_key,
@@ -202,8 +201,7 @@ TAO_ValueDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_
   bool concrete_seen = false;
   CORBA::DefinitionKind def_kind;
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       char const * const supported_path =
         TAO_IFR_Service_Utils::reference_to_path (
@@ -295,8 +293,7 @@ TAO_ValueDef_i::initializers_i ()
   ACE_TString holder;
   CORBA::ULong arg_count = 0;
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (initializers_key,
@@ -325,8 +322,7 @@ TAO_ValueDef_i::initializers_i ()
       retval[i].members.length (arg_count);
       CORBA::Object_var obj;
 
-      for (CORBA::ULong j {};
-           j < arg_count; ++j)
+            for (CORBA::ULong j {}; j < arg_count; ++j)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (j);
           this->repo_->config ()->open_section (params_key,
@@ -497,8 +493,7 @@ TAO_ValueDef_i::abstract_base_values_i ()
   ACE_TString holder;
   CORBA::Object_var obj;
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (bases_key,
@@ -549,8 +544,7 @@ TAO_ValueDef_i::abstract_base_values_i (CORBA::ValueDefSeq const &abstract_base_
                                              count);
   char *stringified {};
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       char const * const base_path =
         TAO_IFR_Service_Utils::reference_to_path (
@@ -769,8 +763,7 @@ TAO_ValueDef_i::is_a_i (char const *id)
   ACE_Configuration_Section_Key base_key;
   bool success = false;
 
-  for (CORBA::ULong i {};
-       i < count; ++i)
+    for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (bases_key,

@@ -46,7 +46,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  int success {};//semaphore_.tryacquire ();
+  int success {}; // semaphore_.tryacquire ();
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "success: %i\n", success));

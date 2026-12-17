@@ -59,14 +59,12 @@ Admin_Client::run ()
     {
       if (this->all_tests_)
         {
-          for (size_t i {};
-               i < NUMBER_OF_TESTS; ++i)
+                    for (size_t i {}; i < NUMBER_OF_TESTS; ++i)
             {
               // Each test is run twice to make sure everything
               // gets destroyed properly. If not, we get a
               // CORBA::BAD_PARAM exception the second time.
-              for (CORBA::ULong j {};
-                   j < this->iterations_; ++j)
+                            for (CORBA::ULong j {}; j < this->iterations_; ++j)
                 {
                   (this->*test_array_[i])();
                 }
@@ -74,8 +72,7 @@ Admin_Client::run ()
         }
       else
         {
-          for (CORBA::ULong j {};
-               j < this->iterations_; ++j)
+                    for (CORBA::ULong j {}; j < this->iterations_; ++j)
             {
               (this->*test_array_[this->which_test_])();
             }
@@ -116,8 +113,7 @@ Admin_Client::parse_args (int argc, ACE_TCHAR *argv[])
           this->all_tests_ = false;
           ACE_TCHAR const * const name = opts.opt_arg ();
 
-          for (size_t i {};
-               i < NUMBER_OF_TESTS; ++i)
+                    for (size_t i {}; i < NUMBER_OF_TESTS; ++i)
             {
               if (std::strcmp (ACE_TEXT_ALWAYS_CHAR (name), this->test_names_[i]) == 0)
                 {
@@ -1397,8 +1393,7 @@ Admin_Client::union_test ()
   CORBA::String_var str;
   char const *tmp {};
 
-  for (CORBA::ULong i {};
-       i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
     {
       str = tc->member_name (i);
 

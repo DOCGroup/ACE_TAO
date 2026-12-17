@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i {};
-           i < 5; ++i)
+            for (int i {}; i < 5; ++i)
         {
           CORBA::String_var const the_string = hello->get_string ();
 

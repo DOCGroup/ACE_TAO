@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::ULong encountered_failures {};
-      for (CORBA::ULong i {};
-           i < Test::expected_failure_number; ++i)
+            for (CORBA::ULong i {}; i < Test::expected_failure_number; ++i)
         {
           try
             {
