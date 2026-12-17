@@ -33,10 +33,9 @@ public:
   public:
     Remote_Output () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Printer :
@@ -45,10 +44,9 @@ public:
   public:
     Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Plotter :
@@ -57,10 +55,9 @@ public:
   public:
     Plotter () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export File_System :
@@ -69,10 +66,9 @@ public:
   public:
     File_System () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export PostScript_Printer :
@@ -81,10 +77,9 @@ public:
   public:
     PostScript_Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
   ///@}
 

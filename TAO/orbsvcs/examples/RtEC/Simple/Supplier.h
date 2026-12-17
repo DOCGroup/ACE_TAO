@@ -34,7 +34,6 @@ public:
 
   // = The RtecEventComm::PushSupplier methods
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
 
 private:

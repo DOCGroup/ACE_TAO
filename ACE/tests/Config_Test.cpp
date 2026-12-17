@@ -1273,8 +1273,8 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                             }// end successful binary read
                         }// end if originalType was binary
                       else
-                        // if the type is invalid, then go ahead and fail it.
                       {
+                        // if the type is invalid, then go ahead and fail it.
                         rc = false;
                       }
                     }// end if the original type was not a string.

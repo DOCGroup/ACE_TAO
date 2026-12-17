@@ -44,10 +44,7 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_EC_ConsumerControl
 {
 public:
-  /// Constructor.
   TAO_EC_ConsumerControl ();
-
-  /// Destructor.
   virtual ~TAO_EC_ConsumerControl ();
 
   /// Activate any internal threads or timers used to poll the state of

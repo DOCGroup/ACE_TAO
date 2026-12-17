@@ -50,8 +50,8 @@ public:
     // a POA_ptr as input parameters and returns a valid RepositoryId
     // representing the most-derived interface for that oid.
 
+    /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
-    // Returns the default POA for this servant.
 
     virtual void is_a (CORBA::ServerRequest_ptr request);
     // Handles the _is_a call
@@ -90,8 +90,8 @@ public:
 
     void shutdown () override;
 
+    /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
-    // Returns the default POA for this servant.
 
   protected:
     /// ORB (auto) pointer

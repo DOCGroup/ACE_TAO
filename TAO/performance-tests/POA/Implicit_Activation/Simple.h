@@ -14,10 +14,7 @@ class Simple
   : public virtual POA_Test::Simple
 {
 public:
-  /// Constructor
   Simple ();
-
-  /// The skeleton methods
 
   void destroy () override;
 };

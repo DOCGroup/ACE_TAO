@@ -21,7 +21,6 @@
 class TAO_RTEC_Perf_Export SyncScope_Setup
 {
 public:
-  /// Constructor
   SyncScope_Setup (CORBA::ORB_ptr orb);
 
   SyncScope_Setup (CORBA::ORB_ptr orb,

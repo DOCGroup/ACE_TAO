@@ -26,7 +26,6 @@ public:
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item &&) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item &&) = delete;
-  // Destructor.
 
   EXT_ID ext_id_;
 
@@ -64,6 +63,7 @@ public:
   int is_empty () const;
   // Returns 1 if the container is empty, otherwise returns 0.
 
+  /// Add an item at the head of the list and return the inserted item.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *push (EXT_ID const &ext_id,
                                               INT_ID const &int_id);
   // Adds <new_item> to the head of the list.
@@ -144,6 +144,7 @@ public:
   int close ();
 
   int find (EXT_ID const &ext_id) const;
+  /// Find ext_id and write its value to int_id; return 0 if found, -1 if not.
   int find (EXT_ID const &ext_id, INT_ID &int_id) const;
 
   /// Bind ext_id only when absent; return 0 when inserted, 1 when already

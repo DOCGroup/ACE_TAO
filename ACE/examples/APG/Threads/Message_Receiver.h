@@ -93,6 +93,7 @@ private:
   int copy_payload (ACE_Message_Block *mb, int payload_length);
 
 private:
+  // The command handler outlives the acceptor and its service handlers.
   HA_CommandHandler *handler_ {};
 };
 

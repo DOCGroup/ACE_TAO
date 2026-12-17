@@ -119,7 +119,6 @@ class TAO_AV_Export TAO_AV_Endpoint_Process_Strategy_A
   : public TAO_AV_Endpoint_Process_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Process_Strategy_A (ACE_Process_Options *process_options);
 
   ~TAO_AV_Endpoint_Process_Strategy_A () override;
@@ -145,7 +144,6 @@ class TAO_AV_Export TAO_AV_Endpoint_Process_Strategy_B
   : public TAO_AV_Endpoint_Process_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Process_Strategy_B (ACE_Process_Options *process_options);
 
   ~TAO_AV_Endpoint_Process_Strategy_B () override;

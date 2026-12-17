@@ -60,14 +60,12 @@ Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
 }
 
 //---------------[ Vb::Vb( const Vb &vb) ]-----------------------------
-// copy constructor
 Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
 {
    *this = vb;
 }
 
 //---------------[ Vb::~Vb() ]------------------------------------------
-// destructor
 // if the vb has a oid or an octect string then
 // the associated memory needs to be freed
 Vb::~Vb()
@@ -77,9 +75,7 @@ Vb::~Vb()
 }
 
 
-//--------------[ Vb::valid() ]-----------------------------------------
-// returns validity of a Vb object
-// must have a valid oid and value
+// Return whether this variable binding has a valid OID and value.
 int Vb::valid () const
 {
    if ( iv_vb_oid_.valid() && (iv_vb_value_ && iv_vb_value_->valid()) )
@@ -348,7 +344,7 @@ SmiUINT32 Vb::get_syntax ()
   }
 }
 
-// return the printabel value
+// Return the printable value.
 char const *Vb::to_string_value ()
 {
   if (iv_vb_value_)

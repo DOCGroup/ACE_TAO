@@ -134,8 +134,6 @@ public:
   TAO_Offer_Iterator_Collection& operator= (TAO_Offer_Iterator_Collection const&) = delete;
   TAO_Offer_Iterator_Collection (TAO_Offer_Iterator_Collection&&) = delete;
   TAO_Offer_Iterator_Collection& operator= (TAO_Offer_Iterator_Collection&&) = delete;
-  // = Constructors.
-
   TAO_Offer_Iterator_Collection ();
   ~TAO_Offer_Iterator_Collection () override;
 

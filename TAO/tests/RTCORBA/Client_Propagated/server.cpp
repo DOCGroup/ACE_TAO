@@ -7,7 +7,7 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -16,7 +16,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
   Test_i (CORBA::ORB_ptr orb);
-  // ctor
 
   // = The Test methods.
   void test_method (CORBA::Short priority) override;
@@ -26,6 +25,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
+  /// ORB used to inspect RTCurrent and shut down the server.
   CORBA::ORB_var orb_;
 };
 

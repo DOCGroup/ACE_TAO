@@ -1,14 +1,12 @@
 #include "UDP_i.h"
 
 
-// Constructor
 UDP_i::UDP_i ()
   : messages_count_ (0)
   , wrong_messages_count_ (0)
 {
 }
 
-// Destructor
 UDP_i::~UDP_i ()
 {
 }

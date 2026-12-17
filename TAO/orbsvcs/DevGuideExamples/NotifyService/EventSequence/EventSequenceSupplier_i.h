@@ -6,7 +6,6 @@
 class EventSequenceSupplier_i : public POA_CosNotifyComm::SequencePushSupplier
 {
 public:
-    // Constructor
     EventSequenceSupplier_i(CORBA::ORB_ptr orb);
     EventSequenceSupplier_i (EventSequenceSupplier_i const &) = delete;
     EventSequenceSupplier_i (EventSequenceSupplier_i &&) = delete;

@@ -117,7 +117,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
 int
 Peer_Handler::transmit_stdin ()
 {
-  // If return value is -1, then first_time_ must be reset to 1.
+  // If return value is -1, then first_time_ must be reset to true.
   int result {};
   if (this->connection_id_ != -1)
     {

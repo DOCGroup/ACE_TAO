@@ -31,7 +31,6 @@ private:
   class ReactorTask : public ACE_Task_Base
   {
   public:
-    // ctor
     ReactorTask(ACE_Event_Handler* handler) : reactor_(0), handler_(handler){}
     ReactorTask (ReactorTask const &) = delete;
     ReactorTask (ReactorTask &&) = delete;

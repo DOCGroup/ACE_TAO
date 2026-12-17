@@ -25,9 +25,11 @@ public:
     TEST_WRITELOCK
   };
 
+  /// Initializes the baseline test.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Standard initializing method for Baseline Test.
 
+  /// Parses arguments from the service configuration.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Acquires the lock type selected for the test.
@@ -80,7 +82,6 @@ public:
   Baseline_Test_Options (Baseline_Test_Options &&) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
-  // ctor.
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse and set the Baseline_Test options and flags.
@@ -115,6 +116,7 @@ private:
   int current_yield_method_;
   // yield or sleep.
 
+  /// Number of iterations completed in the current round.
   size_t current_iteration_ {};
   // Number of iteration.
 

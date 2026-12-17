@@ -34,7 +34,6 @@ class TAO_PortableGroup_Export TAO_PortableGroup_Loader
   : public ACE_Service_Object
 {
 public:
-  /// Constructor.
   TAO_PortableGroup_Loader ();
 
   /// Initialize the PortableGroup loader hooks.

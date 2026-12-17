@@ -42,8 +42,6 @@ public:
 
   /// constructor using another octet object
   OctetStr (OctetStr const &octet);
-
-  /// destructor
   ~OctetStr ();
 
   /// syntax type

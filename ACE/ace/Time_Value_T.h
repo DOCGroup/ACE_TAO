@@ -62,7 +62,6 @@ public:
       time_policy_ (tp)
   {}
 
-  /// Destructor
   ~ACE_Time_Value_T () override {}
 
   /// Add @a tv to this.

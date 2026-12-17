@@ -24,7 +24,6 @@ Param_Test_Client<T>::Param_Test_Client (CORBA::ORB_ptr orb,
 {
 }
 
-// destructor
 template <class T>
 Param_Test_Client<T>::~Param_Test_Client ()
 {

@@ -31,10 +31,10 @@ public:
   // Receive data from STDIN or socket.
   int handle_input (ACE_HANDLE) override;
 
-  // Close down via SIGINT.
+  /// Close down via SIGINT.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
-  // Close down the event loop.
+  /// Close down the event loop.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 
 private:

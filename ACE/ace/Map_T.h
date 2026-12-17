@@ -516,11 +516,11 @@ public:
   ACE_Map_Impl (ACE_Map_Impl &&) = delete;
   ACE_Map_Impl &operator= (ACE_Map_Impl &&) = delete;
 
-  /// Initialize a <Map> with size @a length.
+  /// Initialize a @c Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
             ACE_Allocator *alloc = nullptr) override;
 
-  /// Close down a <Map> and release dynamically allocated resources.
+  /// Close down a @c Map and release dynamically allocated resources.
   int close () override;
 
   /**
@@ -575,7 +575,7 @@ public:
   int bind_create_key (VALUE const &value) override;
 
   /// Recovers the original key potentially modified by the map during
-  /// <bind_modify_key>.
+  /// @c bind_modify_key.
   int recover_key (KEY const &modified_key,
                    KEY &original_key) override;
 
@@ -1320,11 +1320,11 @@ public:
   ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter &&) = delete;
   ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter &&) = delete;
 
-  /// Initialize a <Map> with size @a length.
+  /// Initialize a @c Map with size @a length.
   int open (size_t length = ACE_DEFAULT_MAP_SIZE,
             ACE_Allocator *alloc = nullptr) override;
 
-  /// Close down a <Map> and release dynamically allocated resources.
+  /// Close down a @c Map and release dynamically allocated resources.
   int close () override;
 
   /**
@@ -1379,7 +1379,7 @@ public:
   int bind_create_key (VALUE const &value) override;
 
   /// Recovers the original key potentially modified by the map during
-  /// <bind_modify_key>.
+  /// @c bind_modify_key.
   int recover_key (KEY const &modified_key,
                    KEY &original_key) override;
 

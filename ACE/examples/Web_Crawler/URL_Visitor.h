@@ -154,11 +154,10 @@ class URL_Download_Visitation_Strategy_Factory : public URL_Visitation_Strategy_
 public:
   URL_Download_Visitation_Strategy_Factory (URL *);
 
-  // = Factory Methods.
-  /// Factory Method that makes an <HTTP_Header_Iterator>.
+  /// Factory Method that makes an @c HTTP_Header_Iterator.
   URL_Iterator *make_header_iterator () override;
 
-  /// Factory Method that makes an <HTML_Body_Iterator>.
+  /// Factory Method that makes an @c HTML_Body_Iterator.
   URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
@@ -183,10 +182,10 @@ public:
                                               URL_Validation_Visitor &);
 
   // = Factory Methods.
-  /// Factory Method that makes an <HTTP_Header_Iterator>.
+  /// Factory Method that makes an @c HTTP_Header_Iterator.
   URL_Iterator *make_header_iterator () override;
 
-  /// Factory Method that makes an <HTML_Body_Iterator>.
+  /// Factory Method that makes an @c HTML_Body_Iterator.
   URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
@@ -298,7 +297,7 @@ public:
 
 protected:
   /// Factory Method that makes a
-  /// <URL_Validation_Visitation_Strategy_Factory>.
+  /// @c URL_Validation_Visitation_Strategy_Factory.
   ~URL_Validation_Visitor () override;
   URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 
@@ -346,7 +345,7 @@ public:
   int destroy () override;
 
 protected:
-  /// Factory Method that makes a <URL_Download_Visitation_Strategy_Factory>.
+  /// Factory Method that makes a @c URL_Download_Visitation_Strategy_Factory.
   URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 };
 

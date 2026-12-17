@@ -34,7 +34,6 @@
 class TAO_Scheduling_Service
 {
 public:
-  /// Default Constructor.
   TAO_Scheduling_Service ();
 
   /// Constructor taking the command-line arguments.
@@ -51,7 +50,6 @@ public:
   /// Run the TAO_Scheduling_Service.
   int run ();
 
-  /// Destructor.
   ~TAO_Scheduling_Service ();
 
 private:

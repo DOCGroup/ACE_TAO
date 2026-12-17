@@ -5,11 +5,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_QOS_DECORATOR)
 
-// Constructor.
 ACE_QoS_Decorator_Base::ACE_QoS_Decorator_Base ()
 {}
 
-// Constructor.
 ACE_QoS_Decorator_Base::ACE_QoS_Decorator_Base (ACE_Event_Handler
                                                 *event_handler)
   : event_handler_ (event_handler)
@@ -39,11 +37,9 @@ ACE_QoS_Decorator_Base::handle_qos (ACE_HANDLE fd)
   return this->event_handler_->handle_qos (fd);
 }
 
-// Constructor.
 ACE_QoS_Decorator::ACE_QoS_Decorator ()
 {}
 
-// Constructor.
 ACE_QoS_Decorator::ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                                       ACE_QoS_Session *qos_session,
                                       ACE_Reactor *reactor)
@@ -57,7 +53,6 @@ ACE_QoS_Decorator::ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
            ACE_QoS_Event_Handler (this->decorator_base_));
 }
 
-// Destructor.
 ACE_QoS_Decorator::~ACE_QoS_Decorator ()
 {
   delete this->decorator_base_;
@@ -109,12 +104,10 @@ ACE_QoS_Decorator::init ()
   return 0;
 }
 
-// Constructor.
 ACE_QoS_Event_Handler::ACE_QoS_Event_Handler ()
 {
 }
 
-// Constructor.
 ACE_QoS_Event_Handler::ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base
                                               *decorator_base)
   : decorator_base_ (decorator_base)

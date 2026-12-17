@@ -34,8 +34,6 @@ class TAO_PortableGroup_Export TAO_UIPMC_Endpoint : public TAO_Endpoint
 {
 public:
   TAO_UIPMC_Endpoint ();
-
-  /// Constructor.
   TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
 
   ~TAO_UIPMC_Endpoint () override;

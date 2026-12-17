@@ -30,7 +30,6 @@ class TAO_Notify_Serv_Export TAO_Notify_EventTypeSeq
   using inherited = ACE_Unbounded_Set <TAO_Notify_EventType>;
 
 public:
-  /// Constructor
   TAO_Notify_EventTypeSeq ();
   TAO_Notify_EventTypeSeq (CosNotification::EventTypeSeq const& event_type_seq);
   TAO_Notify_EventTypeSeq (TAO_Notify_EventTypeSeq const & rhs);
