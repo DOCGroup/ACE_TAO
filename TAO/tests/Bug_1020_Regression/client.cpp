@@ -16,6 +16,10 @@ class Crasher : public ACE_Event_Handler
 {
 public:
   Crasher();
+  Crasher (Crasher const &) = delete;
+  Crasher &operator= (Crasher const &) = delete;
+  Crasher (Crasher &&) = delete;
+  Crasher &operator= (Crasher &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };

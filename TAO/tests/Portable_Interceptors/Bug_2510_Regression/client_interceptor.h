@@ -24,8 +24,11 @@ class Echo_Client_Request_Interceptor
 public:
   Echo_Client_Request_Interceptor ();
   // ctor.
-
   ~Echo_Client_Request_Interceptor () override;
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
+  Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
   // dtor.
 
   char * name () override;

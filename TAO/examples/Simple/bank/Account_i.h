@@ -21,14 +21,14 @@
 class Account_i : public POA_Bank::Account
 {
 public:
-  /// Constructor.
   Account_i ();
 
-  /// Constructor.
   Account_i (const char *, CORBA::Float);
-
-  /// Destructor.
   ~Account_i () override;
+  Account_i (Account_i const &) = delete;
+  Account_i &operator= (Account_i const &) = delete;
+  Account_i (Account_i &&) = delete;
+  Account_i &operator= (Account_i &&) = delete;
 
   /// Get the current balance in the account.
   CORBA::Float balance () override;

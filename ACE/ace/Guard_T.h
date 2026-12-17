@@ -58,6 +58,9 @@ template <class ACE_LOCK>
 class ACE_Guard
 {
 public:
+  ACE_Guard () = delete;
+  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
+  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
   ACE_Guard (ACE_LOCK &l);
 
   /// Implicitly and automatically acquire (or try to acquire) the
@@ -70,7 +73,6 @@ public:
   /// the lock implicitly on destruction. The @a block parameter is
   /// ignored and is used here to disambiguate with the preceding
   ACE_Guard (ACE_LOCK &l, bool block, int become_owner);
-
   /// Implicitly release the lock.
   ~ACE_Guard ();
 
@@ -112,10 +114,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
-private:
-  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
-  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
 };
 
 /**
@@ -132,6 +130,7 @@ template <class ACE_LOCK>
 class ACE_Write_Guard : public ACE_Guard<ACE_LOCK>
 {
 public:
+  ACE_Write_Guard () = delete;
   /// Implicitly and automatically acquire a write lock.
   ACE_Write_Guard (ACE_LOCK &m);
 
@@ -176,6 +175,7 @@ template <class ACE_LOCK>
 class ACE_Read_Guard : public ACE_Guard<ACE_LOCK>
 {
 public:
+  ACE_Read_Guard () = delete;
   /// Implicitly and automatically acquire a read lock.
   ACE_Read_Guard (ACE_LOCK& m);
 
@@ -228,9 +228,12 @@ template <class ACE_LOCK>
 class ACE_TSS_Guard
 {
 public:
+  ACE_TSS_Guard (ACE_TSS_Guard &&) = delete;
+  ACE_TSS_Guard &operator= (ACE_TSS_Guard &&) = delete;
+  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
+  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
   /// Implicitly and automatically acquire the thread-specific lock.
   ACE_TSS_Guard (ACE_LOCK &lock, bool block = true);
-
   /// Implicitly release the thread-specific lock.
   ~ACE_TSS_Guard ();
 
@@ -273,9 +276,6 @@ private:
   // FUZZ: disable check_for_ACE_Guard
   using Guard_Type = ACE_Guard<ACE_LOCK>;
   // FUZZ: enable check_for_ACE_Guard
-
-  void operator= (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
-  ACE_TSS_Guard (const ACE_TSS_Guard<ACE_LOCK> &) = delete;
 };
 
 /**
@@ -290,6 +290,7 @@ template <class ACE_LOCK>
 class ACE_TSS_Write_Guard : public ACE_TSS_Guard<ACE_LOCK>
 {
 public:
+  ACE_TSS_Write_Guard () = delete;
   /// Implicitly and automatically acquire the thread-specific write lock.
   ACE_TSS_Write_Guard (ACE_LOCK &lock, bool block = true);
 
@@ -333,6 +334,7 @@ template <class ACE_LOCK>
 class ACE_TSS_Read_Guard : public ACE_TSS_Guard<ACE_LOCK>
 {
 public:
+  ACE_TSS_Read_Guard () = delete;
   /// Implicitly and automatically acquire the thread-specific read lock.
   ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block = true);
 

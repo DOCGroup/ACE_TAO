@@ -7,6 +7,10 @@ class PCB
 public:
   PCB ();
   virtual ~PCB ();
+  PCB (PCB const &) = delete;
+  PCB (PCB &&) = delete;
+  PCB &operator= (PCB const &) = delete;
+  PCB &operator= (PCB &&) = delete;
 
   /// Set/get the timer id that is being handled by this instance.
   void setID (long timerID);

@@ -31,6 +31,7 @@ class TAO_CSD_FW_Export TAO_CSD_POA
     public virtual TAO_Regular_POA
 {
 public:
+  TAO_CSD_POA () = delete;
   TAO_CSD_POA (String const &name,
                PortableServer::POAManager_ptr poa_manager,
                TAO_POA_Policy_Set const &policies,
@@ -39,7 +40,6 @@ public:
                TAO_SYNCH_MUTEX &thread_lock,
                TAO_ORB_Core &orb_core,
                TAO_Object_Adapter *object_adapter);
-
   ~TAO_CSD_POA () override;
 
   /// Pass the Strategy object reference to the CSD poa.

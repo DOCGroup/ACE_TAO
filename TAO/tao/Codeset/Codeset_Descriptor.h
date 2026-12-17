@@ -25,6 +25,10 @@ class TAO_Codeset_Export TAO_Codeset_Descriptor
   : public TAO_Codeset_Descriptor_Base
 {
 public:
+  TAO_Codeset_Descriptor (TAO_Codeset_Descriptor const &) = delete;
+  TAO_Codeset_Descriptor &operator= (TAO_Codeset_Descriptor const &) = delete;
+  TAO_Codeset_Descriptor (TAO_Codeset_Descriptor &&) = delete;
+  TAO_Codeset_Descriptor &operator= (TAO_Codeset_Descriptor &&) = delete;
   TAO_Codeset_Descriptor () = default;
   ~TAO_Codeset_Descriptor () override;
 
@@ -45,11 +49,6 @@ public:
   Translator_Node *translators ();
 
 private:
-  TAO_Codeset_Descriptor (TAO_Codeset_Descriptor const &) = delete;
-  TAO_Codeset_Descriptor &operator= (TAO_Codeset_Descriptor const &) = delete;
-  TAO_Codeset_Descriptor (TAO_Codeset_Descriptor &&) = delete;
-  TAO_Codeset_Descriptor &operator= (TAO_Codeset_Descriptor &&) = delete;
-
   ACE_CDR::ULong ncs_ {};
   int max_bytes_ {1};
   int num_translators_ {};

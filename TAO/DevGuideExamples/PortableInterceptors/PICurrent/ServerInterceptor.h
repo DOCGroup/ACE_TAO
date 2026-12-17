@@ -9,8 +9,11 @@ class ServerInterceptor
 {
 public:
   ServerInterceptor ();
-
   ~ServerInterceptor () override;
+  ServerInterceptor (ServerInterceptor const &) = delete;
+  ServerInterceptor (ServerInterceptor &&) = delete;
+  ServerInterceptor &operator= (ServerInterceptor const &) = delete;
+  ServerInterceptor &operator= (ServerInterceptor &&) = delete;
 
   char *name () override;
 

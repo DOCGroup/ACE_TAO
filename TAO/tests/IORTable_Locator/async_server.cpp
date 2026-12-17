@@ -19,6 +19,10 @@ class AsyncLocatorTask
 {
 public:
   AsyncLocatorTask (CORBA::ORB_ptr orb);
+  AsyncLocatorTask (AsyncLocatorTask const &) = delete;
+  AsyncLocatorTask (AsyncLocatorTask &&) = delete;
+  AsyncLocatorTask &operator= (AsyncLocatorTask const &) = delete;
+  AsyncLocatorTask &operator= (AsyncLocatorTask &&) = delete;
 
   void async_locate (IORTable::Locate_ResponseHandler rh, char const *) override;
   char *locate (char const *) override;
@@ -62,6 +66,10 @@ class SyncLocatorTask
 {
 public:
   SyncLocatorTask (CORBA::ORB_ptr orb);
+  SyncLocatorTask (SyncLocatorTask const &) = delete;
+  SyncLocatorTask (SyncLocatorTask &&) = delete;
+  SyncLocatorTask &operator= (SyncLocatorTask const &) = delete;
+  SyncLocatorTask &operator= (SyncLocatorTask &&) = delete;
 
   char *locate (char const *) override;
 

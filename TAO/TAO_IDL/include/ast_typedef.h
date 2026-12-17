@@ -73,6 +73,7 @@ class TAO_IDL_FE_Export AST_Typedef : public virtual AST_Type,
                                       public virtual AST_Field
 {
 public:
+  AST_Typedef () = delete;
   AST_Typedef (AST_Typedef const &) = delete;
   AST_Typedef (AST_Typedef &&) = delete;
   AST_Typedef &operator= (AST_Typedef const &) = delete;
@@ -81,7 +82,6 @@ public:
                UTL_ScopedName *n,
                bool local,
                bool abstract);
-
   ~AST_Typedef () override;
 
   /// Traverse the typedef chain to return the most primitive base type.

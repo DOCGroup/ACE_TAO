@@ -22,6 +22,10 @@ class ACE_Svc_Export Baseline_Lock_Test : public Baseline_Test_Base
 public:
   Baseline_Lock_Test ();
   virtual ~Baseline_Lock_Test ();
+  Baseline_Lock_Test (Baseline_Lock_Test const &) = delete;
+  Baseline_Lock_Test (Baseline_Lock_Test &&) = delete;
+  Baseline_Lock_Test &operator= (Baseline_Lock_Test const &) = delete;
+  Baseline_Lock_Test &operator= (Baseline_Lock_Test &&) = delete;
 
   int acquire () override;
   int release () override;

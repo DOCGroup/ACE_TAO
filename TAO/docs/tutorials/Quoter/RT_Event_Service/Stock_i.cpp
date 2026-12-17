@@ -14,6 +14,10 @@ protected:
       ref_count_(0) {}
 
 public:
+  MyTieStock (MyTieStock const &) = delete;
+  MyTieStock (MyTieStock &&) = delete;
+  MyTieStock &operator= (MyTieStock const &) = delete;
+  MyTieStock &operator= (MyTieStock &&) = delete;
   void _add_ref () override
   {
     ++this->ref_count_;

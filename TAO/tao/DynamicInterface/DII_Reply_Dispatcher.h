@@ -37,6 +37,11 @@ class TAO_DynamicInterface_Export TAO_DII_Deferred_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_DII_Deferred_Reply_Dispatcher () = delete;
+  TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
+  TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
+  TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
+  TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
   /// @a attempt is the attempt of @a req this dispatcher reports to,
   /// see CORBA::Request::start_deferred_attempt().
   TAO_DII_Deferred_Reply_Dispatcher (CORBA::Request_ptr req,
@@ -71,11 +76,6 @@ protected:
   ~TAO_DII_Deferred_Reply_Dispatcher () override;
 
 private:
-  TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
-  TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
-  TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
-  TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
-
   /// Take the reply timeout handler, when @a completed is true no
   /// timer is armed anymore afterwards.
   TAO_Asynch_Timeout_Handler *take_timer (bool completed);
@@ -113,6 +113,11 @@ class TAO_DynamicInterface_Export TAO_DII_Asynch_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_DII_Asynch_Reply_Dispatcher () = delete;
+  TAO_DII_Asynch_Reply_Dispatcher (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;
+  TAO_DII_Asynch_Reply_Dispatcher &operator= (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;
+  TAO_DII_Asynch_Reply_Dispatcher (TAO_DII_Asynch_Reply_Dispatcher &&) = delete;
+  TAO_DII_Asynch_Reply_Dispatcher &operator= (TAO_DII_Asynch_Reply_Dispatcher &&) = delete;
   TAO_DII_Asynch_Reply_Dispatcher (Messaging::ReplyHandler_ptr const callback,
                                      TAO_ORB_Core *orb_core);
   ~TAO_DII_Asynch_Reply_Dispatcher () override;
@@ -123,11 +128,6 @@ public:
   void connection_closed () override;
 
 private:
-  TAO_DII_Asynch_Reply_Dispatcher (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;
-  TAO_DII_Asynch_Reply_Dispatcher &operator= (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;
-  TAO_DII_Asynch_Reply_Dispatcher (TAO_DII_Asynch_Reply_Dispatcher &&) = delete;
-  TAO_DII_Asynch_Reply_Dispatcher &operator= (TAO_DII_Asynch_Reply_Dispatcher &&) = delete;
-
   /// The buffer that is used to initialise the data block
   char buf_[ACE_CDR::DEFAULT_BUFSIZE];
 

@@ -76,6 +76,7 @@ class TAO_IDL_FE_Export AST_Operation : public virtual AST_Decl,
                                         public virtual UTL_Scope
 {
 public:
+  AST_Operation () = delete;
   // Define enum with flags for operation attributes.
   enum Flags
   {

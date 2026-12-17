@@ -25,8 +25,11 @@ class Consumer : public POA_CosEventComm::PushConsumer, public Multiple
 {
 public:
   // = Initializatiopn and termination methods.
-  /// Constructor.
   Consumer ();
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   /// Initialize the Consumer.
   int init_Consumer ();

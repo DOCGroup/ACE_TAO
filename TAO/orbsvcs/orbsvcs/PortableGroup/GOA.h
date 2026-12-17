@@ -158,8 +158,11 @@ public:
            TAO_SYNCH_MUTEX &thread_lock,
            TAO_ORB_Core &orb_core,
            TAO_Object_Adapter *object_adapter);
-
   ~TAO_GOA () override;
+  TAO_GOA (TAO_GOA const &) = delete;
+  TAO_GOA (TAO_GOA &&) = delete;
+  TAO_GOA & operator= (TAO_GOA const &) = delete;
+  TAO_GOA & operator= (TAO_GOA &&) = delete;
 
     // Used to force the initialization of the code.
     static int Initializer ();

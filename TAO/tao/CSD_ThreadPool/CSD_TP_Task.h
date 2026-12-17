@@ -69,9 +69,11 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Task : public ACE_Task_Base
     {
     public:
+      TP_Task (TP_Task const &) = delete;
+      TP_Task &operator= (TP_Task const &) = delete;
+      TP_Task (TP_Task &&) = delete;
+      TP_Task &operator= (TP_Task &&) = delete;
       TP_Task();
-
-      /// Virtual Destructor.
       ~TP_Task() override;
 
       /// Put a request object on to the request queue.
@@ -95,11 +97,6 @@ namespace TAO
       void cancel_servant (PortableServer::Servant servant);
 
     private:
-      TP_Task (TP_Task const &) = delete;
-      TP_Task &operator= (TP_Task const &) = delete;
-      TP_Task (TP_Task &&) = delete;
-      TP_Task &operator= (TP_Task &&) = delete;
-
       using LockType = TAO_SYNCH_MUTEX;
       using ConditionType = TAO_Condition<LockType>;
 

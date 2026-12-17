@@ -20,6 +20,10 @@ class JAWS_HTTP_Service_Handler
 {
 public:
   JAWS_HTTP_Service_Handler ();
+  JAWS_HTTP_Service_Handler (JAWS_HTTP_Service_Handler const &) = delete;
+  JAWS_HTTP_Service_Handler (JAWS_HTTP_Service_Handler &&) = delete;
+  JAWS_HTTP_Service_Handler &operator= (JAWS_HTTP_Service_Handler const &) = delete;
+  JAWS_HTTP_Service_Handler &operator= (JAWS_HTTP_Service_Handler &&) = delete;
 
   int open (void *) override;
 

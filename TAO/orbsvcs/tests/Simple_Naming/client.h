@@ -27,6 +27,10 @@ public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
   virtual ~Naming_Test ();
+  Naming_Test (Naming_Test const &) = delete;
+  Naming_Test &operator= (Naming_Test const &) = delete;
+  Naming_Test (Naming_Test &&) = delete;
+  Naming_Test &operator= (Naming_Test &&) = delete;
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 
 protected:
@@ -231,8 +235,6 @@ public:
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa,
                          FILE* ior_output_file);
-
-  /// Destructor.
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -263,9 +265,9 @@ class Persistent_Test_End : public Naming_Test
 public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
-  Persistent_Test_End (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa, ACE_TCHAR const *ior);
-
-  /// Destructor.
+  Persistent_Test_End (CORBA::ORB_ptr orb,
+                       PortableServer::POA_ptr poa,
+                       ACE_TCHAR const* ior);
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -295,8 +297,6 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_List_Test (CORBA::ORB_ptr orb,
                         PortableServer::POA_ptr poa);
-
-  /// Destructor.
   ~Persistent_List_Test () override;
 
   /// Execute the persistent test (part 3).
@@ -322,11 +322,12 @@ private:
 class CosNaming_Client
 {
 public:
-  /// Constructor.
   CosNaming_Client ();
-
-  /// Destructor.
   ~CosNaming_Client ();
+  CosNaming_Client (CosNaming_Client const &) = delete;
+  CosNaming_Client &operator= (CosNaming_Client const &) = delete;
+  CosNaming_Client (CosNaming_Client &&) = delete;
+  CosNaming_Client &operator= (CosNaming_Client &&) = delete;
 
   /// Execute client example code.
   int run ();

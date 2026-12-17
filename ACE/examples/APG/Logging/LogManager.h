@@ -13,6 +13,10 @@ class LogManager
 public:
   LogManager ();
   ~LogManager ();
+  LogManager (LogManager const &) = delete;
+  LogManager (LogManager &&) = delete;
+  LogManager &operator= (LogManager const &) = delete;
+  LogManager &operator= (LogManager &&) = delete;
 
   void redirectToDaemon
     (ACE_TCHAR const *prog_name = ACE_TEXT (""));

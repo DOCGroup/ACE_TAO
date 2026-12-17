@@ -307,7 +307,6 @@ namespace XMLSchema
       : id_ (id)
     {
     }
-
     ~IdentityProvider () override = default;
 
     bool before (XSCRT::IdentityProvider const &y) const override
@@ -319,10 +318,9 @@ namespace XMLSchema
     /// IdentityProvider compares through this borrowed string reference.
     NCName<C> const &id_;
 
-  private:
+  public:
     IdentityProvider (IdentityProvider const &) = delete;
     IdentityProvider (IdentityProvider &&) = delete;
-
     IdentityProvider &operator= (IdentityProvider const &) = delete;
     IdentityProvider &operator= (IdentityProvider &&) = delete;
   };
@@ -338,7 +336,6 @@ namespace XMLSchema
     {
       unregister_id ();
     }
-
     ID ()
       : id_provider_ (*this)
     {

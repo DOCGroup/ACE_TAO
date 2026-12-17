@@ -39,6 +39,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Errno_Guard
 {
 public:
+  ACE_Errno_Guard (const ACE_Errno_Guard &) = delete;
+  ACE_Errno_Guard &operator= (const ACE_Errno_Guard &) = delete;
   ///  Stash the value of @a error into @c error_ and initialize the
   ///  @c errno_ptr_ to the address of @a errno_ref.
   ACE_Errno_Guard (ACE_ERRNO_TYPE &errno_ref,
@@ -46,7 +48,6 @@ public:
 
   ///  Initialize the @c errno_ptr_ to the address of @a errno_ref.
   ACE_Errno_Guard (ACE_ERRNO_TYPE &errno_ref);
-
   /// Reset the value of @c errno to @c error.
   ~ACE_Errno_Guard ();
 
@@ -60,9 +61,6 @@ public:
   bool operator!= (int error);
 
 private:
-  ACE_Errno_Guard (const ACE_Errno_Guard &) = delete;
-  ACE_Errno_Guard &operator= (const ACE_Errno_Guard &) = delete;
-
 #if defined (ACE_MT_SAFE)
   ACE_ERRNO_TYPE *errno_ptr_;
 #endif /* ACE_MT_SAFE */

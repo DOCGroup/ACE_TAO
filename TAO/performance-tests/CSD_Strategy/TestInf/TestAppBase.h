@@ -9,7 +9,11 @@
 class CSD_PT_TestInf_Export TestAppBase
 {
   public:
-    virtual ~TestAppBase ();
+    virtual ~TestAppBase();
+    TestAppBase (TestAppBase const &) = delete;
+    TestAppBase (TestAppBase &&) = delete;
+    TestAppBase &operator= (TestAppBase const &) = delete;
+    TestAppBase &operator= (TestAppBase &&) = delete;
 
     // Returns 0 for success, and -1 for failure.
     int run (int argc, ACE_TCHAR *argv[]);

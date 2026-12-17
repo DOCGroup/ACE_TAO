@@ -43,10 +43,12 @@ extern FILE *ace_cc_yyin;
 class CC_Client
 {
 public:
-  /// Default constructor.
   CC_Client ();
-
   ~CC_Client ();
+  CC_Client (CC_Client const &) = delete;
+  CC_Client (CC_Client &&) = delete;
+  CC_Client &operator= (CC_Client const &) = delete;
+  CC_Client &operator= (CC_Client &&) = delete;
 
   /// Run the test.
   int run ();

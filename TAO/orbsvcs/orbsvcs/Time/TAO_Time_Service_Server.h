@@ -28,10 +28,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_Time_Service_Server : public POA_CosTime::TimeService
 {
 public:
-  /// Constructor.
+  TAO_Time_Service_Server (TAO_Time_Service_Server const &) = delete;
+  TAO_Time_Service_Server (TAO_Time_Service_Server &&) = delete;
+  TAO_Time_Service_Server &operator= (TAO_Time_Service_Server const &) = delete;
+  TAO_Time_Service_Server &operator= (TAO_Time_Service_Server &&) = delete;
   TAO_Time_Service_Server ();
-
-  /// Destructor.
   ~TAO_Time_Service_Server () override;
 
   /// This operation returns the current system time and an estimate of
@@ -56,12 +57,6 @@ public:
   /// This creates a new TIO with the given parameters.
   CosTime::TIO_ptr new_interval (TimeBase::TimeT lower,
                                  TimeBase::TimeT upper) override;
-
-private:
-  TAO_Time_Service_Server (TAO_Time_Service_Server const &) = delete;
-  TAO_Time_Service_Server (TAO_Time_Service_Server &&) = delete;
-  TAO_Time_Service_Server &operator= (TAO_Time_Service_Server const &) = delete;
-  TAO_Time_Service_Server &operator= (TAO_Time_Service_Server &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

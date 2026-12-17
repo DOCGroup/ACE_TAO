@@ -12,6 +12,10 @@ class  Asynch_Middle_i : public virtual POA_AMH_Middle
 {
 public:
   Asynch_Middle_i (PortableServer::POA_ptr poa, Inner_ptr inner);
+  Asynch_Middle_i (Asynch_Middle_i const &) = delete;
+  Asynch_Middle_i (Asynch_Middle_i &&) = delete;
+  Asynch_Middle_i &operator= (Asynch_Middle_i const &) = delete;
+  Asynch_Middle_i &operator= (Asynch_Middle_i &&) = delete;
 
   void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh, char const *question) override;
 
@@ -28,6 +32,10 @@ class  Middle_i : public virtual POA_Middle
 public:
   //Constructor
   Middle_i (Inner_ptr inner);
+  Middle_i (Middle_i const &) = delete;
+  Middle_i (Middle_i &&) = delete;
+  Middle_i &operator= (Middle_i const &) = delete;
+  Middle_i &operator= (Middle_i &&) = delete;
 
   char * get_the_answer (const char * question) override;
 

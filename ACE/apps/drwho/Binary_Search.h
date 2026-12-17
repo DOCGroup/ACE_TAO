@@ -19,9 +19,11 @@ class Binary_Search : public Search_Struct
 public:
   /// Initialize the values for the iterators...
   Binary_Search ();
-
-  /// Destructor.
   ~Binary_Search () override;
+  Binary_Search (Binary_Search const &) = delete;
+  Binary_Search &operator= (Binary_Search const &) = delete;
+  Binary_Search (Binary_Search &&) = delete;
+  Binary_Search &operator= (Binary_Search &&) = delete;
 
   /**
    * Returns the next friend in the sequence of sorted friends.  Note

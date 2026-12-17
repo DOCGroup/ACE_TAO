@@ -22,6 +22,10 @@ class TAO_FTEC_Fault_Listener;
 class Fault_Detector
 {
 public:
+  Fault_Detector(Fault_Detector const&) = delete;
+  Fault_Detector(Fault_Detector&&) = delete;
+  Fault_Detector& operator=(Fault_Detector const&) = delete;
+  Fault_Detector& operator=(Fault_Detector&&) = delete;
   Fault_Detector() = default;
   virtual ~Fault_Detector();
 
@@ -34,11 +38,6 @@ public:
   virtual int connect(FTRT::Location const& location) = 0;
 
 private:
-  Fault_Detector(Fault_Detector const&) = delete;
-  Fault_Detector(Fault_Detector&&) = delete;
-  Fault_Detector& operator=(Fault_Detector const&) = delete;
-  Fault_Detector& operator=(Fault_Detector&&) = delete;
-
   virtual int init_acceptor()=0;
   virtual int parse_conf(int argc, ACE_TCHAR** argv);
 
@@ -47,6 +46,10 @@ protected:
   {
   public:
     ReactorTask();
+    ReactorTask(ReactorTask const&) = delete;
+    ReactorTask(ReactorTask&&) = delete;
+    ReactorTask& operator=(ReactorTask const&) = delete;
+    ReactorTask& operator=(ReactorTask&&) = delete;
     int svc () override;
     ACE_Reactor reactor_;
   };

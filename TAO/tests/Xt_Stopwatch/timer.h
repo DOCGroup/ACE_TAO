@@ -12,13 +12,14 @@
 class Timer_imp
 {
  public:
-  /// Constructor
   Timer_imp (XtAppContext &,
              CORBA::Long,
              Stopwatch_display *);
-
-  /// Destructor
   virtual ~Timer_imp ();
+  Timer_imp (Timer_imp const &) = delete;
+  Timer_imp &operator= (Timer_imp const &) = delete;
+  Timer_imp (Timer_imp &&) = delete;
+  Timer_imp &operator= (Timer_imp &&) = delete;
 
   /// Resets, and starts the clock ticking
   void start ();

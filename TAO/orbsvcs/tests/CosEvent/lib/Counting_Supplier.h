@@ -26,8 +26,11 @@
 class CEC_Test_Export CEC_Counting_Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  /// Constructor
   CEC_Counting_Supplier ();
+  CEC_Counting_Supplier (CEC_Counting_Supplier const &) = delete;
+  CEC_Counting_Supplier (CEC_Counting_Supplier &&) = delete;
+  CEC_Counting_Supplier &operator= (CEC_Counting_Supplier const &) = delete;
+  CEC_Counting_Supplier &operator= (CEC_Counting_Supplier &&) = delete;
 
   /// @name CosEventComm::PushSupplier operations
   /// @{
@@ -60,6 +63,10 @@ public:
   /// Create the task...
   CEC_Counting_Supplier_Task (CEC_Counting_Supplier *supplier,
                               int milliseconds = 0);
+  CEC_Counting_Supplier_Task (CEC_Counting_Supplier_Task const &) = delete;
+  CEC_Counting_Supplier_Task (CEC_Counting_Supplier_Task &&) = delete;
+  CEC_Counting_Supplier_Task &operator= (CEC_Counting_Supplier_Task const &) = delete;
+  CEC_Counting_Supplier_Task &operator= (CEC_Counting_Supplier_Task &&) = delete;
 
   int svc () override;
 
@@ -96,8 +103,11 @@ private:
 class CEC_Test_Export CEC_Pull_Counting_Supplier : public POA_CosEventComm::PullSupplier
 {
 public:
-  /// Constructor
   CEC_Pull_Counting_Supplier ();
+  CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier const &) = delete;
+  CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier &&) = delete;
+  CEC_Pull_Counting_Supplier &operator= (CEC_Pull_Counting_Supplier const &) = delete;
+  CEC_Pull_Counting_Supplier &operator= (CEC_Pull_Counting_Supplier &&) = delete;
 
   /// @name CosEventComm::PullSupplier operations
   /// @{

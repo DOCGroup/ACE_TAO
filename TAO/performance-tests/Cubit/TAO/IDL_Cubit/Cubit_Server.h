@@ -34,11 +34,12 @@
 class Cubit_Server
 {
 public:
-  /// Default constructor
   Cubit_Server ();
-
-  /// Destructor
   ~Cubit_Server ();
+  Cubit_Server (Cubit_Server const &) = delete;
+  Cubit_Server (Cubit_Server &&) = delete;
+  Cubit_Server &operator= (Cubit_Server const &) = delete;
+  Cubit_Server &operator= (Cubit_Server &&) = delete;
 
   /// Initialize the Cubit_Server state - parsing arguments and ...
   int init (int argc,

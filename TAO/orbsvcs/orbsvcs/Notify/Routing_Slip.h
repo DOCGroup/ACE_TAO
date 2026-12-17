@@ -77,6 +77,10 @@ public:
 
   /// Destructor (should be private but that inspires compiler wars)
   ~Routing_Slip () override;
+  Routing_Slip (Routing_Slip const &) = delete;
+  Routing_Slip (Routing_Slip &&) = delete;
+  Routing_Slip &operator= (Routing_Slip const &) = delete;
+  Routing_Slip &operator= (Routing_Slip &&) = delete;
 
   //////////////////
   // Action requests

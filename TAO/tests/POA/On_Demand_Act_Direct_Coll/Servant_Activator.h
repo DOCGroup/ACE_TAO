@@ -16,6 +16,10 @@ class ServantActivator :
 {
 public:
   ServantActivator (CORBA::ORB_ptr orb, ACE_thread_t thrid);
+  ServantActivator (ServantActivator const &) = delete;
+  ServantActivator (ServantActivator &&) = delete;
+  ServantActivator &operator= (ServantActivator const &) = delete;
+  ServantActivator &operator= (ServantActivator &&) = delete;
 
   /**
    * This method is invoked by a POA with USE_SERVANT_MANAGER and

@@ -33,10 +33,12 @@ class TAO_DynamicAny_Export TAO_DynUnion_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation = true);
-
-  /// Destructor.
+  /// Use copy() or assign() instead of these.
+  TAO_DynUnion_i (TAO_DynUnion_i const &src) = delete;
+  TAO_DynUnion_i &operator= (TAO_DynUnion_i const &src) = delete;
+  TAO_DynUnion_i (TAO_DynUnion_i &&) = delete;
+  TAO_DynUnion_i &operator= (TAO_DynUnion_i &&) = delete;
+  explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation=true);
   ~TAO_DynUnion_i () override = default;
 
   /// Constructor taking an Any argument.
@@ -101,12 +103,6 @@ private:
   /// Iterative check for label value match.
   CORBA::Boolean label_match (CORBA::Any const& my_any,
                               CORBA::Any const& other_any);
-
-  /// Use copy() or assign() instead of these.
-  TAO_DynUnion_i (TAO_DynUnion_i const &src) = delete;
-  TAO_DynUnion_i &operator= (TAO_DynUnion_i const &src) = delete;
-  TAO_DynUnion_i (TAO_DynUnion_i &&) = delete;
-  TAO_DynUnion_i &operator= (TAO_DynUnion_i &&) = delete;
 
 private:
   /// Just two components.

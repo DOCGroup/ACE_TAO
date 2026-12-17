@@ -38,15 +38,12 @@ namespace TAO
   class TAO_TkResource_Export TkResource_Loader
   {
   public:
-    TkResource_Loader ();
-
-    virtual ~TkResource_Loader ();
-
-  private:
     TkResource_Loader (TkResource_Loader const &) = delete;
     TkResource_Loader &operator= (TkResource_Loader const &) = delete;
     TkResource_Loader (TkResource_Loader &&) = delete;
     TkResource_Loader &operator= (TkResource_Loader &&) = delete;
+    TkResource_Loader ();
+    virtual ~TkResource_Loader ();
   };
 }
 

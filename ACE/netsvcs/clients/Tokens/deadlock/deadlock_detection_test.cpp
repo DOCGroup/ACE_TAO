@@ -20,6 +20,10 @@ struct Two_Tokens
 {
 public:
   Two_Tokens (ACE_Thread_Manager *tm): thr_mgr_ (tm) {}
+  Two_Tokens (Two_Tokens const &) = delete;
+  Two_Tokens (Two_Tokens &&) = delete;
+  Two_Tokens &operator= (Two_Tokens const &) = delete;
+  Two_Tokens &operator= (Two_Tokens &&) = delete;
   ACE_Token_Proxy *first_ {};
   ACE_Token_Proxy *second_ {};
   ACE_Thread_Manager *thr_mgr_;
@@ -29,6 +33,10 @@ struct Four_Tokens
 {
 public:
   Four_Tokens (ACE_Thread_Manager *tm): thr_mgr_ (tm) {}
+  Four_Tokens (Four_Tokens const &) = delete;
+  Four_Tokens (Four_Tokens &&) = delete;
+  Four_Tokens &operator= (Four_Tokens const &) = delete;
+  Four_Tokens &operator= (Four_Tokens &&) = delete;
   ACE_Token_Proxy *first1_;
   ACE_Token_Proxy *first2_;
   ACE_Token_Proxy *first3_;

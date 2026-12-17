@@ -31,11 +31,14 @@ public:
    * Default constructor.
    */
   StubFaultAnalyzer ();
-
   /**
    * destructor.
    */
   ~StubFaultAnalyzer ();
+  StubFaultAnalyzer (StubFaultAnalyzer const &) = delete;
+  StubFaultAnalyzer &operator= (StubFaultAnalyzer const &) = delete;
+  StubFaultAnalyzer (StubFaultAnalyzer &&) = delete;
+  StubFaultAnalyzer &operator= (StubFaultAnalyzer &&) = delete;
 
   /**
    * Parse command line arguments.

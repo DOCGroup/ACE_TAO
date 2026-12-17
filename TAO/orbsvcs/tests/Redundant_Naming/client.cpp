@@ -25,8 +25,11 @@ class My_Test_Object :
 public:
   My_Test_Object (CORBA::Short id = 0);
   // Constructor.
-
   ~My_Test_Object ();
+  My_Test_Object (My_Test_Object const &) = delete;
+  My_Test_Object (My_Test_Object &&) = delete;
+  My_Test_Object &operator= (My_Test_Object const &) = delete;
+  My_Test_Object &operator= (My_Test_Object &&) = delete;
   // Destructor.
 
   // = Interface implementation accessor methods.

@@ -36,6 +36,10 @@
 class TAO_LB_Signal_Handler : public ACE_Task_Base
 {
 public:
+  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler const &) = delete;
+  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler &&) = delete;
+  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler const &) = delete;
+  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler &&) = delete;
   TAO_LB_Signal_Handler (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa);
 
@@ -68,11 +72,6 @@ protected:
   virtual int perform_cleanup (int signum);
 
 private:
-  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler const &) = delete;
-  TAO_LB_Signal_Handler (TAO_LB_Signal_Handler &&) = delete;
-  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler const &) = delete;
-  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler &&) = delete;
-
 #ifdef ACE_HAS_THREADS
   /// Block all signals before spawning the threads.  Then, unblock
   /// these signals when this handler is destroyed.

@@ -24,6 +24,10 @@ public:
   void tab (int t);
 
   ~DynAnyAnalyzer ();
+  DynAnyAnalyzer (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer (DynAnyAnalyzer&&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer const&) = delete;
+  DynAnyAnalyzer& operator= (DynAnyAnalyzer&&) = delete;
 
   void resetTab ();
 

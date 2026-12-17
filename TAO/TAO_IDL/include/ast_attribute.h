@@ -74,12 +74,12 @@ class UTL_NameList;
 class TAO_IDL_FE_Export AST_Attribute : public virtual AST_Field
 {
 public:
+  AST_Attribute () = delete;
   AST_Attribute (bool readonly,
                  AST_Type *ft,
                  UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
   ~AST_Attribute () override;
   AST_Attribute (AST_Attribute const &) = delete;
   AST_Attribute (AST_Attribute &&) = delete;

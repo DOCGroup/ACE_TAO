@@ -18,12 +18,15 @@ public:
     for (int i = 0; i < N_DEVICES; i++)
       tokens_[i] = new ACE_Local_Mutex (0, 0, 1);
   }
-
   ~HA_Device_Repository ()
   {
     for (int i = 0; i < N_DEVICES; i++)
       delete tokens_[i];
   }
+  HA_Device_Repository (HA_Device_Repository const &) = delete;
+  HA_Device_Repository (HA_Device_Repository &&) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
   int update_device (int device_id, char *commands)
   {
@@ -63,6 +66,10 @@ public:
 
   HA_CommandHandler (HA_Device_Repository &rep) : rep_(rep)
   { }
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
   int svc () override
   {

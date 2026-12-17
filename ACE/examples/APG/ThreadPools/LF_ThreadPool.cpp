@@ -18,6 +18,10 @@ public:
   {
     owner_ = ACE_Thread::self ();
   }
+  Follower (Follower const &) = delete;
+  Follower (Follower &&) = delete;
+  Follower &operator= (Follower const &) = delete;
+  Follower &operator= (Follower &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   int wait ()
@@ -49,6 +53,10 @@ public:
   {
     ACE_TRACE ("LF_ThreadPool::TP");
   }
+  LF_ThreadPool (LF_ThreadPool const &) = delete;
+  LF_ThreadPool (LF_ThreadPool &&) = delete;
+  LF_ThreadPool &operator= (LF_ThreadPool const &) = delete;
+  LF_ThreadPool &operator= (LF_ThreadPool &&) = delete;
 
   int svc () override;
 

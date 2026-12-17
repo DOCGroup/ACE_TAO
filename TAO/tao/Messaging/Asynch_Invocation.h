@@ -40,6 +40,7 @@ namespace TAO
     : public Synch_Twoway_Invocation
   {
   public:
+    Asynch_Remote_Invocation () = delete;
     Asynch_Remote_Invocation (CORBA::Object_ptr otarget,
                               Profile_Transport_Resolver &resolver,
                               TAO_Operation_Details &detail,

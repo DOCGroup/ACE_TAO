@@ -239,6 +239,8 @@ public:
    * chain; the destructor is not. See release() for details.
    */
   virtual ~ACE_Message_Block ();
+  ACE_Message_Block (ACE_Message_Block &&) = delete;
+  ACE_Message_Block &operator= (ACE_Message_Block &&) = delete;
 
   // = Message Type accessors and mutators.
 
@@ -700,9 +702,10 @@ public:
                   ACE_Lock *locking_strategy,
                   ACE_Message_Block::Message_Flags flags,
                   ACE_Allocator *data_block_allocator);
-
   /// Delete all the resources held in the message.
   virtual ~ACE_Data_Block ();
+  ACE_Data_Block (ACE_Data_Block &&) = delete;
+  ACE_Data_Block &operator= (ACE_Data_Block &&) = delete;
 
   /// Get type of the message.
   ACE_Message_Block::ACE_Message_Type msg_type () const;
@@ -864,7 +867,6 @@ protected:
   ACE_Allocator *data_block_allocator_;
 
 private:
-  // = Disallow these operations.
   ACE_Data_Block &operator= (const ACE_Data_Block &);
   ACE_Data_Block (const ACE_Data_Block &);
 };

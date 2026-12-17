@@ -47,6 +47,10 @@ class SCTP_Connector : public ACE_SOCK_SEQPACK_Connector
 {
 public:
   SCTP_Connector();
+  SCTP_Connector(SCTP_Connector const&) = delete;
+  SCTP_Connector(SCTP_Connector&&) = delete;
+  SCTP_Connector& operator=(SCTP_Connector const&) = delete;
+  SCTP_Connector& operator=(SCTP_Connector&&) = delete;
   int connect (ACE_SOCK_SEQPACK_Association &new_association,
                ACE_Addr const &remote_sap,
                ACE_Time_Value const *timeout = nullptr,

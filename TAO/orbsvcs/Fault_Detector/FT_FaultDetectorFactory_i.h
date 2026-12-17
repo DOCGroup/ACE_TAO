@@ -88,7 +88,6 @@ namespace TAO
     // non-CORBA interface
   public:
     FT_FaultDetectorFactory_i ();
-
     ~FT_FaultDetectorFactory_i () override;
 
     /**
@@ -160,7 +159,6 @@ namespace TAO
 
     CORBA::Boolean is_alive () override;
 
-  private:
     /// @name Implementation methods
     /// @{
     FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i const &) = delete;
@@ -168,6 +166,7 @@ namespace TAO
     FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i const &) = delete;
     FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i &&) = delete;
 
+  private:
     /**
      * Find or allocate an ID for a new detector
      */

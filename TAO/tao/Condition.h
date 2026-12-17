@@ -36,6 +36,8 @@ template <class MUTEX>
 class TAO_Condition
 {
 public:
+  TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
+  TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
   using LOCK = MUTEX;
 
   /// @name Initialization and termination
@@ -47,7 +49,6 @@ public:
   /// A default constructor. Since no lock is provided by the user,
   /// one will be created internally.
   TAO_Condition ();
-
   /// Implicitly destroy the condition variable.
   ~TAO_Condition ();
 
@@ -97,9 +98,6 @@ public:
   /// @}
 
 private:
-  TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
-  TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
-
   /// Reference to mutex lock.
   MUTEX *mutex_ {};
 

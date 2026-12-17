@@ -34,6 +34,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SCIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_SCIOP_Profile () = delete;
+  TAO_SCIOP_Profile (TAO_SCIOP_Profile const &) = delete;
+  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile const &) = delete;
+  TAO_SCIOP_Profile (TAO_SCIOP_Profile &&) = delete;
+  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile &&) = delete;
   /// The object key delimiter that SCIOP uses or expects.
   static constexpr char object_key_delimiter_ {'/'};
   char object_key_delimiter () const override;
@@ -58,7 +63,6 @@ public:
                     TAO_ORB_Core *orb_core);
 
   explicit TAO_SCIOP_Profile (TAO_ORB_Core *orb_core);
-
   /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_SCIOP_Profile ();
 
@@ -84,11 +88,6 @@ protected:
   CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
 
 protected:
-  TAO_SCIOP_Profile (TAO_SCIOP_Profile const &) = delete;
-  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile const &) = delete;
-  TAO_SCIOP_Profile (TAO_SCIOP_Profile &&) = delete;
-  TAO_SCIOP_Profile &operator= (TAO_SCIOP_Profile &&) = delete;
-
   /**
    * Head of this profile's list of endpoints.  This endpoint is not
    * dynamically allocated because a profile always contains at least
