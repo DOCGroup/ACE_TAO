@@ -211,7 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                     char const* [length],
                                     CORBA::NO_MEMORY ());
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                  for (CORBA::ULong i = 0; i < length; ++i)
                     {
                       narray[i] = names[i].in ();
                     }
@@ -221,7 +221,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                  sizeof (char const*),
                                  sorter);
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                  for (CORBA::ULong i = 0; i < length; ++i)
                     {
                       ACE_DEBUG ((LM_DEBUG, "  %s\n", narray[i]));
                     }

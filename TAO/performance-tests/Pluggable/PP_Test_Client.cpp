@@ -226,7 +226,7 @@ PP_Test_Client::run ()
   this->call_count_ = 0;
   this->error_count_ = 0;
 
-      for (i = 0; i < this->loop_count_; i++)
+  for (i = 0; i < this->loop_count_; i++)
     {
       this->send_void ();
     }
@@ -235,7 +235,7 @@ PP_Test_Client::run ()
   this->call_count_ = 0;
   this->error_count_ = 0;
 
-      for (i = 0; i < this->loop_count_; i++)
+  for (i = 0; i < this->loop_count_; i++)
     {
       this->send_oneway ();
     }

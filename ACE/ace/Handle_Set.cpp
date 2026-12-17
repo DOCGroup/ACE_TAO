@@ -52,7 +52,7 @@ ACE_Handle_Set::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n[ ")));
 
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count); ++i)
+    for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count); ++i)
     {
 #if defined (ACE_WIN32)
       ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
@@ -62,7 +62,7 @@ ACE_Handle_Set::dump () const
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" %H "), handle));
     }
 #else /* !ACE_HANDLE_SET_USES_FD_ARRAY */
-  for (ACE_HANDLE i {}; i < this->max_handle_ + 1; ++i)
+    for (ACE_HANDLE i {}; i < this->max_handle_ + 1; ++i)
     {
       if (this->is_set (i))
         {

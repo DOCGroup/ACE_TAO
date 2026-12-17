@@ -394,7 +394,7 @@ TAO_DIOP_Profile::to_string () const
        1 /* colon separator */);
 
  TAO_DIOP_Endpoint const *endp {};
-  for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
+ for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
    {
       buflen += (
           pfx_len +

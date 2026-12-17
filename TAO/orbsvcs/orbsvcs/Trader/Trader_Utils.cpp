@@ -198,7 +198,7 @@ TAO_Property_Evaluator(CosTrading::PropertySeq const& props,
 {
   if (this->dp_cache_ != nullptr)
     {
-  for (CORBA::ULong i = 0; i < this->props_.length (); i++)
+      for (CORBA::ULong i = 0; i < this->props_.length (); i++)
         this->dp_cache_[i] = nullptr;
     }
 }
@@ -211,7 +211,7 @@ TAO_Property_Evaluator(CosTrading::Offer& offer,
     dp_cache_ (new CORBA::Any*[offer.properties.length ()])
 {
   if (this->dp_cache_ != nullptr)
-  for (CORBA::ULong i = 0; i < this->props_.length (); i++)
+    for (CORBA::ULong i = 0; i < this->props_.length (); i++)
       this->dp_cache_[i] = nullptr;
 }
 
@@ -344,7 +344,7 @@ TAO_Property_Evaluator_By_Name (CosTrading::PropertySeq const& properties
 {
   int length = this->props_.length();
 
-      for (int i = 0; i < length; i++)
+  for (int i = 0; i < length; i++)
     {
       CosTrading::Property const& prop = this->props_[i];
 
@@ -368,7 +368,7 @@ TAO_Property_Evaluator_By_Name(CosTrading::Offer& offer,
 {
   int length = this->props_.length();
 
-      for (int i = 0; i < length; i++)
+  for (int i = 0; i < length; i++)
     {
       CORBA::String_var prop_name = static_cast<char const*> (this->props_[i].name);
       this->table_.bind (prop_name, i);

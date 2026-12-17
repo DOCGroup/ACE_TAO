@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - making repeated calls to client\n"));
-      for (int i {}; i < 10; ++i)
+            for (int i {}; i < 10; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - calling client attempt %d\n", i));
           test_impl->make_callback ();

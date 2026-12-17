@@ -611,7 +611,7 @@ void
 Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
 {
   int i;
-      for (i = 0; i < this->hp_suppliers_; ++i)
+  for (i = 0; i < this->hp_suppliers_; ++i)
     {
       // Limit the number of messages sent by each supplier
       int mc = this->hp_message_count_ / this->hp_suppliers_;
@@ -634,7 +634,7 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
                                  local_ec);
     }
 
-      for (; i < this->hp_suppliers_ + this->lp_suppliers_; ++i)
+  for (; i < this->hp_suppliers_ + this->lp_suppliers_; ++i)
     {
       // Limit the number of messages sent by each supplier
       int mc = this->lp_message_count_ / this->lp_suppliers_;
@@ -736,7 +736,7 @@ Test_ECG::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       this->stats_[i].rmt_count_ = 0;
     }
 
-      for (; i < this->hp_consumers_ + this->lp_consumers_; ++i)
+  for (; i < this->hp_consumers_ + this->lp_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "lp_consumer_%02d@%s",

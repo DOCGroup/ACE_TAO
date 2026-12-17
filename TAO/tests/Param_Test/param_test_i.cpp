@@ -744,7 +744,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Fixed_Array:"));
-      for (CORBA::ULong i = 0; i < Param_Test::DIM1; i++)
+          for (CORBA::ULong i = 0; i < Param_Test::DIM1; i++)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", array[i]));
           }
@@ -762,7 +762,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Unbounded Short_Seq:"));
-      for (size_t i = 0; i < ub_short_sequence->length (); i++)
+          for (size_t i = 0; i < ub_short_sequence->length (); i++)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*ub_short_sequence)[i]));
           }
@@ -781,7 +781,7 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Bounded_Short_Seq:"));
-      for (size_t i = 0; i < bd_short_sequence->length (); i++)
+          for (size_t i = 0; i < bd_short_sequence->length (); i++)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*bd_short_sequence)[i]));
           }

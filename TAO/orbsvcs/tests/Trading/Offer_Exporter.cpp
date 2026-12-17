@@ -31,7 +31,7 @@ TAO_Offer_Exporter::export_offers ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Exporting offers.\n"));
 
   // Set the PROPERTY_NAMES - TRADER_NAME.
-      for (int i = 0; i < NUM_OFFERS; i++)
+  for (int i = 0; i < NUM_OFFERS; i++)
     {
       this->props_plotters_[i][4].value <<= "Default";
       this->props_printers_[i][4].value <<= "Default";

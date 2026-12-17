@@ -266,7 +266,7 @@ namespace TAO
           sc.context_data.length (length);
           CORBA::Octet *buf = sc.context_data.get_buffer ();
 
-      for (ACE_Message_Block const* i = ocdr.begin ();
+          for (ACE_Message_Block const* i = ocdr.begin ();
             i != nullptr;
             i = i->cont ())
           {

@@ -651,7 +651,7 @@ ACE_DLL_Manager::unload_policy (u_long unload_policy)
           ACE_BIT_ENABLED (old_policy, ACE_DLL_UNLOAD_POLICY_PER_DLL) &&
           ACE_BIT_DISABLED (this->unload_policy_, ACE_DLL_UNLOAD_POLICY_PER_DLL) ))
       {
-      for (int i = this->current_size_ - 1; i >= 0; i--)
+        for (int i = this->current_size_ - 1; i >= 0; i--)
           {
             if (this->handle_vector_[i] &&
                 this->handle_vector_[i]->refcount () == 0)

@@ -335,7 +335,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
       TAO_ProtocolFactorySetItor const end = pfs->end ();
 
       // Loop through all the loaded protocols...
-  for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
+      for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
         {
           if (!(*i)->factory ()->requires_explicit_endpoint ())
             {
@@ -354,7 +354,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                       -1);
 
       // Loop through all the loaded protocols...
-  for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
+      for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
         {
           // If the protocol requires an explicit -ORBEndpoint option then
           // don't use it, otherwise open a default endpoint for that

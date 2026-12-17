@@ -968,7 +968,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                         this->fatal_error (ACE_TEXT ("Invalid CharRef"));
                       }
                   } while (buf[0] == '&' && this->peek() == '#');
-                    for (size_t j = 0; j < len; ++j)
+                  for (size_t j = 0; j < len; ++j)
                     {
                       this->obstack_.grow (buf[j]);
                     }
@@ -2029,7 +2029,7 @@ ACEXML_Parser::parse_attvalue (ACEXML_Char *&str)
                     // [WFC: Legal Character]
                     this->fatal_error (ACE_TEXT ("Invalid CharacterRef"));
                   }
-                    for (size_t j = 0; j < len; ++j)
+                for (size_t j = 0; j < len; ++j)
                   {
                     this->obstack_.grow (buf[j]);
                   }

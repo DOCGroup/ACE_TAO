@@ -304,7 +304,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
       // Then unmarshal each "in" and "inout" parameter.
       ACE_Unbounded_Queue_Iterator<CORBA::NamedValue_ptr> i (this->values_);
 
-  for (i.first (); !i.done (); i.advance ())
+      for (i.first (); !i.done (); i.advance ())
         {
           CORBA::NamedValue_ptr *item {};
           (void) i.next (item);

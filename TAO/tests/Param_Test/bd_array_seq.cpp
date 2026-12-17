@@ -71,7 +71,7 @@ Test_Bounded_Array_Sequence::init_parameters (Param_Test_ptr)
   // now set each individual element
   Param_Test::Fixed_Array tmp;
 
-      for (CORBA::ULong j = 0; j < Param_Test::DIM1; j++)
+  for (CORBA::ULong j = 0; j < Param_Test::DIM1; j++)
     {
       tmp[j] = gen->gen_long ();
     }

@@ -36,7 +36,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("Test failed. CORBA::ORB_init returned NIL ORB\n"),
                       1));
 
-      for (ACE_TCHAR *arg : extra)
+          for (ACE_TCHAR *arg : extra)
             ACE::strdelete (arg);
 
           return -1;
@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("Test failed. CORBA::ORB_init returned NIL ORB\n"),
                       1));
 
-      for (ACE_TCHAR *arg : second_extra)
+          for (ACE_TCHAR *arg : second_extra)
             ACE::strdelete (arg);
 
           return -1;

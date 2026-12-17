@@ -264,7 +264,7 @@ TAO_DynArray_i::get_elements_as_dyn_any ()
   retval->length (this->component_count_);
   DynamicAny::DynAnySeq_var safe_retval (retval);
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
     {
       // A deep copy is made only by copy() (CORBA 2.4.2 section 9.2.3.6).
       // Set the flag so the caller can't destroy.
@@ -477,7 +477,7 @@ TAO_DynArray_i::equal (DynamicAny::DynAny_ptr rhs)
   DynamicAny::DynAny_var tmp;
   CORBA::Boolean member_equal;
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
     {
       rhs->seek (static_cast<CORBA::Long> (i));
 

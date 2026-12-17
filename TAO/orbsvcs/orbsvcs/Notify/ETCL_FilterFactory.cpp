@@ -200,7 +200,7 @@ TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver &save
     int index {};
     FILTERMAP::ITERATOR iterator (this->filters_);
 
-  for (FILTERMAP::ENTRY *entry = nullptr;
+    for (FILTERMAP::ENTRY *entry = nullptr;
       iterator.next (entry) != 0;
       iterator.advance (), ++index)
     {

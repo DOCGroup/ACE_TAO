@@ -760,7 +760,7 @@ TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::visit (TAO_Reconfig
           result = 1;
 
           // Iterate back through and adjust the subpriority levels.
-  for (int i = 0; i <= subpriority_; ++i, ++first_subpriority_entry_)
+          for (int i = 0; i <= subpriority_; ++i, ++first_subpriority_entry_)
             {
               (*first_subpriority_entry_)->actual_rt_info ()->
                   preemption_subpriority += subpriority_;

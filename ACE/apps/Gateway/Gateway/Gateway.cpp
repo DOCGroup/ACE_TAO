@@ -313,7 +313,7 @@ Gateway::parse_consumer_config_file ()
                       cci_entry.type_,
                       cci_entry.total_consumers_));
 
-      for (int i = 0; i < cci_entry.total_consumers_; i++)
+          for (int i = 0; i < cci_entry.total_consumers_; i++)
           {
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%t) destination[%d] = %d\n"),

@@ -115,7 +115,7 @@ void
 TAO_Service_Type_Exporter::
 add_all_types_to (CosTradingRepos::ServiceTypeRepository_ptr repos)
 {
-      for (int i = 0; i < NUM_TYPES; i++)
+  for (int i = 0; i < NUM_TYPES; i++)
     {
       try
         {

@@ -224,7 +224,7 @@ TAO_DynSequence_i::set_length (CORBA::ULong length)
   else if (length < this->component_count_)
     {
       // Destroy any dangling members first, then shrink array.
-  for (CORBA::ULong j = length; j < this->component_count_; ++j)
+      for (CORBA::ULong j = length; j < this->component_count_; ++j)
         {
           this->da_members_[j]->destroy ();
         }
@@ -364,7 +364,7 @@ TAO_DynSequence_i::get_elements_as_dyn_any ()
   retval->length (this->component_count_);
   DynamicAny::DynAnySeq_var safe_retval (retval);
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
     {
       // A deep copy is made only by copy() (CORBA 2.4.2 section 9.2.3.6).
       // Set the flag so the caller can't destroy.
@@ -561,7 +561,7 @@ TAO_DynSequence_i::to_any ()
   CORBA::TypeCode_var field_tc =
     this->get_element_type ();
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
     {
       // Recursive step
       CORBA::Any_var field_any =
@@ -637,7 +637,7 @@ TAO_DynSequence_i::equal (DynamicAny::DynAny_ptr rhs)
   DynamicAny::DynAny_var tmp;
   CORBA::Boolean member_equal;
 
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
     {
       rhs->seek (static_cast<CORBA::Long> (i));
 

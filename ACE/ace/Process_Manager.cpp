@@ -190,7 +190,7 @@ ACE_Process_Manager::resize (size_t size)
                   Process_Descriptor[size],
                   -1);
 
-      for (size_t i = 0;
+  for (size_t i = 0;
        i < this->current_count_;
        i++)
     // Structure assignment.
@@ -475,14 +475,14 @@ ACE_Process_Manager::spawn_n (size_t n,
   ACE_TRACE ("ACE_Process_Manager::spawn_n");
 
   if (child_pids != nullptr)
-      for (size_t i = 0;
+    for (size_t i = 0;
          i < n;
          ++i)
       {
         child_pids[i] = ACE_INVALID_PID;
       }
 
-      for (size_t i = 0;
+  for (size_t i = 0;
        i < n;
        i++)
     {

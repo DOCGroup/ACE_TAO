@@ -67,7 +67,7 @@ TAO_Basic_StreamCtrl::stop (AVStreams::flowSpec const &flow_spec)
       if (this->flow_connection_map_.current_size () > 0)
         {
           if (flow_spec.length () > 0)
-          for (u_int i=0;i<flow_spec.length ();i++)
+            for (u_int i=0;i<flow_spec.length ();i++)
               {
                 char *flowname = TAO_AV_Core::get_flowname (flow_spec[i]);
                 ACE_CString flow_name_key (flowname);
@@ -170,7 +170,7 @@ TAO_Basic_StreamCtrl::destroy (AVStreams::flowSpec const &flow_spec)
         {
           if (flow_spec.length () > 0)
           {
-          for (u_int i=0;i<flow_spec.length ();i++)
+            for (u_int i=0;i<flow_spec.length ();i++)
               {
                 char *flowname = TAO_AV_Core::get_flowname (flow_spec[i]);
                 ACE_CString flow_name_key (flowname);
@@ -1813,10 +1813,10 @@ TAO_StreamEndPoint::stop (AVStreams::flowSpec const &flow_spec)
 
   if (flow_spec.length () > 0)
     {
-          for (u_int i=0;i<flow_spec.length ();i++)
+      for (u_int i=0;i<flow_spec.length ();i++)
         {
           TAO_AV_FlowSpecSetItor end = this->forward_flow_spec_set.end ();
-        for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
+          for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
                begin != end; ++begin)
             {
               TAO_Forward_FlowSpec_Entry entry;
@@ -1841,7 +1841,7 @@ TAO_StreamEndPoint::stop (AVStreams::flowSpec const &flow_spec)
   else
     {
       TAO_AV_FlowSpecSetItor end = this->forward_flow_spec_set.end ();
-        for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
+      for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
            begin != end; ++begin)
         {
           TAO_FlowSpec_Entry *entry = *begin;
@@ -1873,7 +1873,7 @@ TAO_StreamEndPoint::start (AVStreams::flowSpec const &flow_spec)
   if (flow_spec.length () > 0)
     {
       // Now call start on all the flow handlers.
-          for (u_int i=0;i<flow_spec.length ();i++)
+      for (u_int i=0;i<flow_spec.length ();i++)
         {
           TAO_AV_FlowSpecSetItor end = this->forward_flow_spec_set.end ();
           for (TAO_AV_FlowSpecSetItor forward_begin = this->forward_flow_spec_set.begin ();
@@ -1990,11 +1990,11 @@ TAO_StreamEndPoint::destroy (AVStreams::flowSpec const &flow_spec)
 
   if (flow_spec.length () > 0)
     {
-          for (u_int i=0;i<flow_spec.length ();i++)
+      for (u_int i=0;i<flow_spec.length ();i++)
         {
           {
             TAO_AV_FlowSpecSetItor end = this->forward_flow_spec_set.end ();
-        for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
+            for (TAO_AV_FlowSpecSetItor begin = this->forward_flow_spec_set.begin ();
                  begin != end; ++begin)
               {
                 TAO_FlowSpec_Entry *entry = *begin;
@@ -2011,7 +2011,7 @@ TAO_StreamEndPoint::destroy (AVStreams::flowSpec const &flow_spec)
           }
           {
             TAO_AV_FlowSpecSetItor end = this->reverse_flow_spec_set.end ();
-        for (TAO_AV_FlowSpecSetItor begin = this->reverse_flow_spec_set.begin ();
+            for (TAO_AV_FlowSpecSetItor begin = this->reverse_flow_spec_set.begin ();
                  begin != end; ++begin)
               {
                 TAO_FlowSpec_Entry *entry = *begin;
@@ -2487,7 +2487,7 @@ TAO_StreamEndPoint::~TAO_StreamEndPoint ()
   begin = this->reverse_flow_spec_set.begin ();
   end = this->reverse_flow_spec_set.end ();
   i = 0;
-      for (; begin != end; ++begin)
+  for (; begin != end; ++begin)
     {
 //       if (i >= FLOWSPEC_MAX)
 //         {
@@ -3498,7 +3498,7 @@ TAO_FlowConnection::stop ()
     {
       FlowProducer_SetItor producer_begin = this->flow_producer_set_.begin
         ();
-  for (FlowProducer_SetItor producer_end =
+      for (FlowProducer_SetItor producer_end =
              this->flow_producer_set_.end ();
            producer_begin != producer_end; ++producer_begin)
         {
@@ -3506,7 +3506,7 @@ TAO_FlowConnection::stop ()
         }
       FlowConsumer_SetItor consumer_begin = this->flow_consumer_set_.begin
         ();
-  for (FlowConsumer_SetItor consumer_end =
+      for (FlowConsumer_SetItor consumer_end =
              this->flow_consumer_set_.end ();
            consumer_begin != consumer_end; ++consumer_begin)
         {
@@ -3536,7 +3536,7 @@ TAO_FlowConnection::start ()
     {
       FlowConsumer_SetItor consumer_begin = this->flow_consumer_set_.begin
         ();
-  for (FlowConsumer_SetItor consumer_end =
+      for (FlowConsumer_SetItor consumer_end =
              this->flow_consumer_set_.end ();
            consumer_begin != consumer_end; ++consumer_begin)
         {
@@ -3544,7 +3544,7 @@ TAO_FlowConnection::start ()
         }
       FlowProducer_SetItor producer_begin = this->flow_producer_set_.begin
         ();
-  for (FlowProducer_SetItor producer_end =
+      for (FlowProducer_SetItor producer_end =
              this->flow_producer_set_.end ();
            producer_begin != producer_end; ++producer_begin)
         {
@@ -3574,7 +3574,7 @@ TAO_FlowConnection::destroy ()
     {
       FlowProducer_SetItor producer_begin = this->flow_producer_set_.begin
         ();
-  for (FlowProducer_SetItor producer_end =
+      for (FlowProducer_SetItor producer_end =
              this->flow_producer_set_.end ();
            producer_begin != producer_end; ++producer_begin)
         {
@@ -3582,7 +3582,7 @@ TAO_FlowConnection::destroy ()
         }
       FlowConsumer_SetItor consumer_begin = this->flow_consumer_set_.begin
         ();
-  for (FlowConsumer_SetItor consumer_end =
+      for (FlowConsumer_SetItor consumer_end =
              this->flow_consumer_set_.end ();
            consumer_begin != consumer_end; ++consumer_begin)
         {
@@ -3759,7 +3759,7 @@ TAO_FlowConnection::add_producer (AVStreams::FlowProducer_ptr producer,
           // used for resolving ties.
           FlowProducer_SetItor begin = this->flow_producer_set_.begin ();
           FlowProducer_SetItor end = this->flow_producer_set_.end ();
-      for (; begin != end; ++begin)
+          for (; begin != end; ++begin)
             {
               if ((*begin)->_is_equivalent (producer))
               // producer exists in the set, a duplicate.
@@ -4209,7 +4209,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       for (u_int i=0;i<my_protocol_spec.length ();i++)
         {
           CORBA::String_var my_protocol_string;
-      for (u_int j=0;j<peer_protocol_spec.length ();j++)
+          for (u_int j=0;j<peer_protocol_spec.length ();j++)
             {
               CORBA::String_var peer_protocol_string;
               my_protocol_string = CORBA::string_dup (my_protocol_spec[i]);

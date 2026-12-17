@@ -553,7 +553,7 @@ int
 ACEXML_Svcconf_Handler::get_stream_id (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
-      for (size_t i = 0; i < alist->getLength (); ++i)
+    for (size_t i = 0; i < alist->getLength (); ++i)
       {
         if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
           {
@@ -578,7 +578,7 @@ int
 ACEXML_Svcconf_Handler::get_id (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
-      for (size_t i = 0; i < alist->getLength (); ++i)
+    for (size_t i = 0; i < alist->getLength (); ++i)
       {
         if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
           {

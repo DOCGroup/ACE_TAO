@@ -52,7 +52,7 @@ TAO_PG_Default_Property_Validator::validate_property (
                     property.val);
                 }
 
-                  for (CORBA::ULong j = 0; j < flen; ++j)
+              for (CORBA::ULong j = 0; j < flen; ++j)
                 {
                   PortableGroup::FactoryInfo const & factory_info =
                     (*factories)[j];

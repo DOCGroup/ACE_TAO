@@ -38,7 +38,7 @@ TAO_SCIOP_Acceptor::~TAO_SCIOP_Acceptor ()
 
   delete [] this->addrs_;
 
-      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     CORBA::string_free (this->hosts_[i]);
 
   delete [] this->hosts_;
@@ -85,7 +85,7 @@ TAO_SCIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
     }
 
   // Create a profile for each acceptor endpoint.
-      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
       TAO_SCIOP_Profile *pfile {};
       ACE_NEW_RETURN (pfile,
@@ -187,7 +187,7 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       return 0;
     }
 
-      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
       // compare the port and host name.  Please do *NOT* optimize
       // this code by comparing the IP address instead.  That would

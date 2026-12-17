@@ -67,7 +67,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree (ACE_RB_Tree<EX
   // Make a deep copy of the passed tree.
   ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> iter(rbt);
 
-      for (iter.first ();
+  for (iter.first ();
 
        iter.is_done () == 0; iter.next ())
     insert_i (*(iter.key ()),

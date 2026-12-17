@@ -280,7 +280,7 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   // user calls argv () or buf ().
   if (this->argv_ != nullptr)
     {
-    for (int i = 0; this->argv_[i] != nullptr; i++)
+      for (int i = 0; this->argv_[i] != nullptr; i++)
         ACE_OS::free ((void *) this->argv_[i]);
 
 #if defined (ACE_HAS_ALLOC_HOOKS)

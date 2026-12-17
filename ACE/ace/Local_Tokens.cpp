@@ -1002,7 +1002,7 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
       // writer, so notify all waiting readers up to the first writer.
       // call back all reader owners.
       ACE_TPQ_Iterator iterator (waiters_);
-  for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp = nullptr;
            iterator.next (temp) != 0;
            iterator.advance ())
         {
@@ -1047,7 +1047,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   else
     {
       ACE_TPQ_Iterator iterator (waiters_);
-  for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp = nullptr;
            iterator.next (temp) != 0;
            iterator.advance ())
         {

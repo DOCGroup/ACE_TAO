@@ -85,14 +85,14 @@ Baseline_Lock_Test<LOCK>::test_acquire_release ()
   switch (this->what_)
     {
     case TEST_READLOCK:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         {
           this->lock_.acquire_read ();
           this->lock_.release ();
         }
       break;
     case TEST_WRITELOCK:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         {
           this->lock_.acquire_write ();
           this->lock_.release ();
@@ -100,7 +100,7 @@ Baseline_Lock_Test<LOCK>::test_acquire_release ()
       break;
     case TEST_LOCK:
     default:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         {
           this->lock_.acquire ();
           this->lock_.release ();
@@ -120,16 +120,16 @@ Baseline_Lock_Test<LOCK>::test_try_lock ()
   switch (this->what_)
     {
     case TEST_READLOCK:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         this->lock_.tryacquire_read (); // This should always fail.
       break;
     case TEST_WRITELOCK:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         this->lock_.tryacquire_write (); // This should always fail.
       break;
     case TEST_LOCK:
     default:
-  for (; baseline_options.inc_loop_counter () ; )
+      for (; baseline_options.inc_loop_counter () ; )
         this->lock_.tryacquire (); // This should always fail.
       break;
     }

@@ -273,7 +273,7 @@ TAO_Policy_Set::get_policy_overrides (CORBA::PolicyTypeSeq const &types)
       CORBA::ULong const slot = types[j];
       CORBA::ULong const length = this->policy_list_.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i = 0; i < length; ++i)
         {
           CORBA::ULong const current =
             this->policy_list_[i]->policy_type ();

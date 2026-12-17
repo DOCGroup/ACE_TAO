@@ -32,7 +32,7 @@ print_poa (PortableServer::POA_ptr poa)
   ACE_DEBUG ((LM_DEBUG,
               "POA id = "));
 
-      for (CORBA::ULong i = 0;
+  for (CORBA::ULong i = 0;
        i != poa_id->length ();
        ++i)
     {

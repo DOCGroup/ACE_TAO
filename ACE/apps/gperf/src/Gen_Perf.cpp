@@ -240,7 +240,7 @@ Gen_Perf::change (List_Node *prior, List_Node *curr)
         }
     }
 
-      for (List_Node *ptr = this->key_list.head;
+  for (List_Node *ptr = this->key_list.head;
        ptr != curr;
        ptr = ptr->next)
     {

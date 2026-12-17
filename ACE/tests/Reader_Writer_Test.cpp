@@ -139,7 +139,7 @@ reader (void *)
           shared_data = self;
           data = self;
 
-      for (size_t loop = 1; loop <= n_loops; loop++)
+          for (size_t loop = 1; loop <= n_loops; loop++)
             {
               if (ACE_OS::thr_equal (shared_data, data) == 0)
                 {

@@ -172,7 +172,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::close
       this->unbind_all_i ();
 
       // Iterate through the buckets cleaning up the sentinels.
-  for (size_t i = 0; i < this->total_size_; i++)
+      for (size_t i = 0; i < this->total_size_; i++)
         {
           // Destroy the dummy entry.
           ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry = &this->table_[i];

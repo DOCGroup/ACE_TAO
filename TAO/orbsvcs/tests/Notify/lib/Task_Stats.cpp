@@ -91,7 +91,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   // Calc the mean.
   size_t i = 0;
 
-      for (i = 0; i != this->samples_count_; ++i)
+  for (i = 0; i != this->samples_count_; ++i)
     {
       ACE_UINT32 const val_2 = Task_Stats::diff_usec (time_inv_[i], time_exec_[i]);
 
@@ -107,7 +107,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
 
   // Calculate the var^2
 
-      for (i = 0; i != this->samples_count_; ++i)
+  for (i = 0; i != this->samples_count_; ++i)
     {
       ACE_UINT64 const diff = this->time_exec_[i] - this->mean_;
       ACE_UINT64 const diff_sq = diff * diff;

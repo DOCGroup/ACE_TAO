@@ -110,7 +110,7 @@ Worker_Thread::validate_connection ()
   CORBA::PolicyList_var inconsistent_policies;
   int const max_attempts = 10;
   int current_attempt {};
-  for (;;)
+for (;;)
     {
       try
         {

@@ -374,7 +374,7 @@ Worker::print_stats ()
         {
           ACE_DEBUG ((LM_DEBUG, "\nMissed start invocations are:\n"));
 
-              for (CORBA::ULong j = 0;
+          for (CORBA::ULong j = 0;
                j < this->missed_start_deadlines_;
                ++j)
             {

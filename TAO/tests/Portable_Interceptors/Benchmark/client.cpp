@@ -85,7 +85,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       marker.accumulate_into (throughput, 2);
       throughput_base = ACE_OS::gethrtime ();
 
-  for (i = 0; i < niterations ; ++i)
+      for (i = 0; i < niterations ; ++i)
         {
           // Record current time.
           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();

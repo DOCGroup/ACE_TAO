@@ -87,7 +87,7 @@ namespace TAO
       // Match the exception interface repository id with the
       // exception in the exception list.
       // This is important to decode the exception.
-      for (CORBA::ULong i {}; i != this->count_; ++i)
+            for (CORBA::ULong i {}; i != this->count_; ++i)
         {
           if (this->data_[i].id.compare(type_id.in ()) != 0)
             {

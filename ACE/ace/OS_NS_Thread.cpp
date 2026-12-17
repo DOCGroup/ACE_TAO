@@ -5064,7 +5064,7 @@ spa (FUNCPTR entry, ...)
     {
       // fill unused argv slots with 0 to get rid of leftovers
       // from previous invocations
-  for (ACE_VX_USR_ARG_T i = argc; i < ACE_MAX_ARGS; ++i)
+      for (ACE_VX_USR_ARG_T i = argc; i < ACE_MAX_ARGS; ++i)
         argv[i] = 0;
     }
 

@@ -1251,7 +1251,7 @@ Key_List::output_binary_search_function ()
 
   if (additional_code)
     {
-          for (;;)
+      for (;;)
         {
           int c = getchar ();
 
@@ -1356,7 +1356,7 @@ Key_List::output_linear_search_function ()
 
   if (additional_code)
     {
-          for (;;)
+      for (;;)
         {
           int c = getchar ();
 
@@ -1706,7 +1706,7 @@ Key_List::output_lookup_array ()
               // Count the number of "dynamic" duplicates, i.e.,
               // keywords that ended up with the same hash value as a
               // result of the <asso_values> contents.
-          for (;
+              for (;
                    temp->next && hash_value == temp->next->hash_value;
                    temp = temp->next)
                 dup_ptr->count += this->count_duplicates (temp->next,

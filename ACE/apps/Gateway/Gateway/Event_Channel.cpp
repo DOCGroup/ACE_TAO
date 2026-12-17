@@ -49,7 +49,7 @@ Event_Channel::compute_performance_statistics ()
   // Iterate through the connection map summing up the number of bytes
   // sent/received.
 
-      for (CONNECTION_MAP_ENTRY *me = 0;
+  for (CONNECTION_MAP_ENTRY *me = 0;
        cmi.next (me) != 0;
        cmi.advance ())
     {

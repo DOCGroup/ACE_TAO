@@ -475,7 +475,7 @@ FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
 
   u_int index = 0;
 
-    for (index = 0; index < infos->length (); ++ index)
+  for (index = 0; index < infos->length (); ++ index)
   {
     CosNotifyFilter::ConstraintID id = infos[index].constraint_id;
     ACE_UNUSED_ARG (id);

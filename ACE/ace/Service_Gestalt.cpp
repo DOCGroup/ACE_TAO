@@ -342,7 +342,7 @@ ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const * name)
     }
 
   Processed_Static_Svc **pss {};
-      for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
+  for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
        iter.next (pss) != 0;
        iter.advance ())
     {
@@ -386,7 +386,7 @@ ACE_Service_Gestalt::add_processed_static_svc
   }
 
   Processed_Static_Svc **pss {};
-      for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
+  for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
        iter.next (pss) != 0;
        iter.advance ())
     {
@@ -1131,7 +1131,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
           ACE_TString *sptr {};
           ACE_TString const default_svc_conf (ACE_DEFAULT_SVC_CONF);
 
-  for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);
+          for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);
                iter.next (sptr) != 0 && add_default;
                iter.advance ())
             {

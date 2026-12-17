@@ -798,12 +798,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-  for (i = 0; i < senders; ++i)
+      for (i = 0; i < senders; ++i)
         {
           send_list[i] = new Sender;
         }
 
-  for (i = 0; i < senders; ++i)
+      for (i = 0; i < senders; ++i)
         if (send_list[i]->open (host, port) == 0)
         {
           rc++;
@@ -821,7 +821,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (host != 0) // we are sender
     {
-  for (i = 0; i < senders; ++i)
+      for (i = 0; i < senders; ++i)
         {
           send_list[i]->close ();
         }

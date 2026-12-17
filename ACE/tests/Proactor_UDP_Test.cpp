@@ -506,11 +506,11 @@ private:
 TestData::TestData ()
 {
   int i;
-    for (i = 0; i < MAX_SERVERS; ++i)
+  for (i = 0; i < MAX_SERVERS; ++i)
   {
     this->server_list_[i] = nullptr;
   }
-    for (i = 0; i < MAX_CLIENTS; ++i)
+  for (i = 0; i < MAX_CLIENTS; ++i)
   {
     this->client_list_[i] = nullptr;
   }
@@ -590,7 +590,7 @@ TestData::server_done (Server *s)
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
-    for (i = 0; i < MAX_SERVERS; ++i)
+  for (i = 0; i < MAX_SERVERS; ++i)
     {
       if (this->server_list_[i] == s)
         {
@@ -629,7 +629,7 @@ TestData::client_done (Client *c)
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
-    for (i = 0; i < MAX_CLIENTS; ++i)
+  for (i = 0; i < MAX_CLIENTS; ++i)
     {
       if (this->client_list_[i] == c)
         {

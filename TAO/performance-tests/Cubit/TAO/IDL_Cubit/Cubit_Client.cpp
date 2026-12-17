@@ -1385,7 +1385,7 @@ Cubit_Client::run ()
               ACE_DEBUG ((LM_DEBUG,
                           "Running sequence<octet> test with %u bytes "
                           "in the sequence.\n", bytes_in_octet_sequence_));
-          for (i = 0; i < this->loop_count_; ++i)
+              for (i = 0; i < this->loop_count_; ++i)
                 {
                   this->cube_octet_sequence (this->loop_count_,
                                              bytes_in_octet_sequence_);
@@ -1393,7 +1393,7 @@ Cubit_Client::run ()
             }
           else
             {
-          for (i = 0; i < this->loop_count_; ++i)
+              for (i = 0; i < this->loop_count_; ++i)
                 {
                   this->cube_octet_sequence (this->loop_count_,
                                              16);

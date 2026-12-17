@@ -289,7 +289,7 @@ ReplicaController::send_reply (
 
   // @@ What if this throws an exception??  We don't have any way to
   // check whether this succeeded
-      for (ACE_Message_Block const* mb = cdr.begin ();
+  for (ACE_Message_Block const* mb = cdr.begin ();
        mb != nullptr;
        mb = mb->cont ())
   {

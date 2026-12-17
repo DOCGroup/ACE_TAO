@@ -161,7 +161,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   double real_time;
   double actual_rate;
 
-    for ( ;; ) {
+  for ( ;; ) {
     total = 0;
 
     timer.start_incr();

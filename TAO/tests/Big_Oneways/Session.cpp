@@ -56,7 +56,7 @@ Session::svc ()
                           i));
             }
 #endif /* 0 */
-      for (CORBA::ULong j = 0; j != session_count; ++j)
+          for (CORBA::ULong j = 0; j != session_count; ++j)
             {
               this->other_sessions_[j]->receive_payload (payload);
             }

@@ -180,7 +180,7 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
       char buf[BUFSIZ];
       u_int i;
 
-  for (i = 0;
+      for (i = 0;
            ACE_OS::fgets (buf, BUFSIZ, ior_file) != 0
              && i < thread_count_;
            i++)
@@ -439,7 +439,7 @@ Client::get_low_priority_jitter ()
 
       u_int i = 0;
 
-  for (iterator.first ();
+      for (iterator.first ();
            i < number_of_calls && iterator.next (latency) == 1;
            iterator.advance ())
         {

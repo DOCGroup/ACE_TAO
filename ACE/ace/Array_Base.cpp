@@ -86,7 +86,7 @@ ACE_Array_Base<T>::ACE_Array_Base (ACE_Array_Base<T> const &s)
 
   ACE_ALLOCATOR (this->array_,
                  static_cast<T *> (this->allocator_->malloc (s.size () * sizeof (T))));
-          for (size_type i = 0; i < this->size (); ++i)
+  for (size_type i = 0; i < this->size (); ++i)
     {
       new (std::addressof (this->array_[i])) T (s.array_[i]);
     }

@@ -263,7 +263,7 @@ AST_Union::in_recursion (std::vector<AST_Type *> &list)
     {
       // Initialize an iterator to iterate thru our scope.
       // Continue until each element is visited.
-  for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
+      for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
            !si.is_done ();
            si.next ())
         {
@@ -362,7 +362,7 @@ AST_Union::compute_default_value ()
       if (ub != nullptr)
         {
           // If the label is a case label, increment by 1.
-          for (size_t i {}; i < ub->label_list_length (); ++i)
+                    for (size_t i {}; i < ub->label_list_length (); ++i)
             {
               if (ub->label (i)->label_kind () == AST_UnionLabel::UL_label)
                 {
@@ -530,7 +530,7 @@ AST_Union::compute_default_value ()
       int break_loop {};
 
       // Instantiate a scope iterator.
-  for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
+      for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
            !si.is_done () && break_loop == 0;
            si.next ())
         {
@@ -539,7 +539,7 @@ AST_Union::compute_default_value ()
 
           if (ub != nullptr)
             {
-  for (size_t i {};
+              for (size_t i {};
                    i < ub->label_list_length () && !break_loop;
                    ++i)
                 {
@@ -700,7 +700,7 @@ AST_Union::compute_default_index ()
   if (this->nmembers () > 0)
     {
       // Instantiate a scope iterator.
-  for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
+      for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
            !si.is_done ();
            si.next ())
         {
@@ -718,7 +718,7 @@ AST_Union::compute_default_index ()
             {
               ub = dynamic_cast<AST_UnionBranch*> (d);
 
-              for (size_t j {}; j < ub->label_list_length (); ++j)
+                            for (size_t j {}; j < ub->label_list_length (); ++j)
                 {
                   // Check if we are printing the default case.
                   AST_UnionLabel::UnionLabel const ulk = ub->label (j)->label_kind ();
@@ -777,7 +777,7 @@ AST_Union::fe_add_union_branch (AST_UnionBranch *t)
             ? i
             : other_branch->label_list_length ();
 
-          for (size_t j {}; j < other_label_count; ++j)
+                    for (size_t j {}; j < other_label_count; ++j)
             {
               AST_UnionLabel *other_label = other_branch->label (j);
               bool const both_default =

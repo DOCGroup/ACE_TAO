@@ -1213,7 +1213,7 @@ TAO_IMR_Op_List::run ()
             return TAO_IMR_Op::NORMAL;
           }
 
-                  for (CORBA::ULong i = 0; i < server_list->length (); i++)
+          for (CORBA::ULong i = 0; i < server_list->length (); i++)
             {
               this->display_server_information (server_list[i]);
             }

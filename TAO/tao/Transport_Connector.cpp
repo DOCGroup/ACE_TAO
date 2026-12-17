@@ -908,7 +908,7 @@ TAO_Connector::cleanup_pending (TAO_Transport *&the_winner,
   // It is possible that we have more than one connection that happened
   // to complete, or that none completed. Therefore we need to traverse
   // the list and ensure that all of the losers are closed.
-      for (unsigned int i = 0; i < count; i++)
+  for (unsigned int i = 0; i < count; i++)
     {
       if (transport[i] != the_winner)
       {

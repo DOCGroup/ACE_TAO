@@ -53,7 +53,7 @@ Session::svc ()
                           i));
             }
 #endif /* 0 */
-  for (CORBA::ULong j = 0; j != session_count; ++j)
+          for (CORBA::ULong j = 0; j != session_count; ++j)
             {
               Test::Payload_var received =
                 this->other_sessions_[j]->echo_payload (payload);

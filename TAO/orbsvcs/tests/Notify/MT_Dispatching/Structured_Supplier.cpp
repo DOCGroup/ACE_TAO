@@ -137,7 +137,7 @@ SendEvent (int id)
 
   try
   {
-  for (unsigned int i = 0; i < supplier_count; i++)
+    for (unsigned int i = 0; i < supplier_count; i++)
     {
       suppliers[i]->send_event (event);
     }

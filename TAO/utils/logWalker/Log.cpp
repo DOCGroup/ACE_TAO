@@ -603,7 +603,7 @@ Log::parse_complete_connection_i ()
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: complete_connection: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
-          for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
+      for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
            !c_iter.done();
            c_iter.advance())
         {
@@ -656,7 +656,7 @@ Log::parse_handler_open_i (bool is_ssl)
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: handler_open: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
-          for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
+      for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
            !c_iter.done();
            c_iter.advance())
         {

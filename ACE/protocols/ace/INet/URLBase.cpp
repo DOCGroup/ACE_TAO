@@ -266,7 +266,7 @@ namespace ACE
         if (ch == 0)
           {
             // parse host part
-        for (ch = is.get ();
+            for (ch = is.get ();
                  #if defined (ACE_HAS_IPV6)
                  ch != '[' && ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
                  #else

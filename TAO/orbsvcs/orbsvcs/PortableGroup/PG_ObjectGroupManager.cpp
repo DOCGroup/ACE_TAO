@@ -32,7 +32,7 @@ TAO_PG_ObjectGroupManager::~TAO_PG_ObjectGroupManager ()
     }
   (void) this->location_map_.close ();
 
-    for (TAO_PG_ObjectGroup_Map::iterator j = this->object_group_map_.begin ();
+  for (TAO_PG_ObjectGroup_Map::iterator j = this->object_group_map_.begin ();
        j != this->object_group_map_.end ();
        ++j)
     {
@@ -314,7 +314,7 @@ TAO_PG_ObjectGroupManager::locations_of_members (
   CORBA::ULong loc {};
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
 
-      for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
+  for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
        i != end;
        ++i)
   {
@@ -351,7 +351,7 @@ TAO_PG_ObjectGroupManager::groups_at_location (
 
       ogs->length (len);
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i = 0; i < len; ++i)
         {
           object_groups[i] =
             PortableGroup::ObjectGroup::_duplicate (
@@ -897,7 +897,7 @@ TAO_PG_ObjectGroupManager::member_count (
 
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
 
-      for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
+  for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
        i != end;
        ++i)
   {
@@ -927,7 +927,7 @@ TAO_PG_ObjectGroupManager::is_alive (
 
   TAO_PG_MemberInfo_Set::iterator end = member_infos.end ();
 
-      for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
+  for (TAO_PG_MemberInfo_Set::iterator i = member_infos.begin ();
        i != end;
        ++i)
   {
@@ -951,7 +951,7 @@ void TAO_PG_ObjectGroupManager::remove_inactive_members ()
   }
 
   TAO_PG_MemberInfo_Set::iterator end = inactive_members.end ();
-    for (TAO_PG_MemberInfo_Set::iterator i = inactive_members.begin ();
+  for (TAO_PG_MemberInfo_Set::iterator i = inactive_members.begin ();
     i != end;
     ++i)
   {

@@ -347,7 +347,7 @@ TAO::Storable_FlatFileStream::last_changed ()
     {
       bool retry {};
       result = -1;
-  for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
+      for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
            attempts > 0 && result != 0;
            attempts--)
         {

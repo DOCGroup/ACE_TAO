@@ -201,7 +201,7 @@ namespace TAO
     {
       ACE_GUARD (ACE_Lock, guard, *this->cache_lock_);
       purged.transports.reserve (this->cache_map_.current_size ());
-    for (HASH_MAP_ITER iter = this->cache_map_.begin ();
+      for (HASH_MAP_ITER iter = this->cache_map_.begin ();
            iter != this->cache_map_.end ();)
         {
           HASH_MAP_ENTRY * const entry = std::addressof (*iter);

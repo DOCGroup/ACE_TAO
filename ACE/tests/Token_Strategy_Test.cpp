@@ -75,7 +75,7 @@ Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy,
   this->errors_ = 0;
 
   // Initialize the per thread counters used for generating stats.
-              for (int i = 0; i < this->threads_; ++i)
+  for (int i = 0; i < this->threads_; ++i)
     {
       const ACE_UINT32 sample = 0;
       this->vec_token_count_.push_back (sample);

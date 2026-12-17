@@ -87,7 +87,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
           TAO_Thread_Lane **lanes =
             this->thread_pool_->lanes ();
 
-      for (CORBA::ULong i = 0;
+          for (CORBA::ULong i = 0;
                i != this->thread_pool_->number_of_lanes ();
                ++i)
             {
@@ -97,7 +97,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
               TAO_Acceptor_Registry &acceptor_registry =
                 resources.acceptor_registry ();
 
-          for (TAO_AcceptorSetIterator a = acceptor_registry.begin ();
+              for (TAO_AcceptorSetIterator a = acceptor_registry.begin ();
                    a != acceptor_registry.end ();
                    ++a)
                 {
@@ -222,7 +222,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
         }
 
       // Checks 2.
-          for (CORBA::ULong i = 0; i < bands.length (); ++i)
+      for (CORBA::ULong i = 0; i < bands.length (); ++i)
         {
           //  2a. low is not < RTCORBA::minPriority
           //  2b. low is not > high
@@ -283,7 +283,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
            ++band)
         {
           int match = 0;
-      for (CORBA::ULong lane = 0;
+          for (CORBA::ULong lane = 0;
                lane != this->thread_pool_->number_of_lanes () && !match;
                ++lane)
             {
