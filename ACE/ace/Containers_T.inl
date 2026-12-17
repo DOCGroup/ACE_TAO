@@ -25,7 +25,9 @@ ACE_Bounded_Stack<T>::push (T const &new_item)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T> ACE_INLINE int
@@ -38,7 +40,9 @@ ACE_Bounded_Stack<T>::pop (T &item)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T> ACE_INLINE int
@@ -51,7 +55,9 @@ ACE_Bounded_Stack<T>::top (T &item) const
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T> ACE_INLINE size_t
@@ -84,7 +90,9 @@ ACE_Fixed_Stack<T, ACE_SIZE>::push (T const &new_item)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T, size_t ACE_SIZE> ACE_INLINE int
@@ -97,7 +105,9 @@ ACE_Fixed_Stack<T, ACE_SIZE>::pop (T &item)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T, size_t ACE_SIZE> ACE_INLINE int
@@ -110,7 +120,9 @@ ACE_Fixed_Stack<T, ACE_SIZE>::top (T &item) const
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T, size_t ACE_SIZE> ACE_INLINE size_t
@@ -136,7 +148,9 @@ ACE_Unbounded_Stack<T>::top (T &item) const
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 template <class T> ACE_INLINE int
@@ -310,7 +324,9 @@ ACE_DLList<T>::get (T *&item, size_t index)
   ACE_DLList_Node *node;
   int result = ACE_DLList_Base::get (node, index);
   if (result != -1)
-    item = static_cast<T *> (node->item_);
+    {
+      item = static_cast<T *> (node->item_);
+    }
   return result;
 }
 
@@ -378,7 +394,9 @@ ACE_DLList_Iterator<T>::next (T *&ptr)
   ACE_DLList_Node *temp =
     ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::next ();
   if (temp)
-    ptr = static_cast<T *> (temp->item_);
+    {
+      ptr = static_cast<T *> (temp->item_);
+    }
   return temp ? 1 : 0;
 }
 

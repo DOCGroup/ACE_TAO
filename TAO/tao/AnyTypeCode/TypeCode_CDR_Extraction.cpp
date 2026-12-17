@@ -367,12 +367,16 @@ TAO::TypeCodeFactory::tc_objref_factory (CORBA::TCKind kind,
   // encapsulation.
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID and name.
   CORBA::String_var id;
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)))
-    return false;
+    {
+      return false;
+    }
 
   static char const Object_id[]    = "IDL:omg.org/CORBA/Object:1.0";
   static char const CCMObject_id[] = "IDL:omg.org/CORBA/CCMObject:1.0";
@@ -427,7 +431,9 @@ TAO::TypeCodeFactory::tc_objref_factory (CORBA::TCKind kind,
       CORBA::String_var name;
 
       if (!(cdr >> TAO_InputCDR::to_string (name.out (), 0)))
-        return false;
+        {
+          return false;
+        }
 
       using typecode_type = TAO::TypeCode::Objref<CORBA::String_var,
                                                    TAO::True_RefCount_Policy>;
@@ -455,7 +461,9 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
   // a CDR encapsulation.
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name and number of fields.
   CORBA::String_var id, name;
@@ -464,7 +472,9 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
         && cdr >> nfields))
+  {
     return false;
+  }
 
   using member_array_type = ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
                                                                         CORBA::TypeCode_var> >;
@@ -478,7 +488,9 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
                              fields[i].type.out (),
                              indirect_infos,
                              direct_infos)))
+      {
         return false;
+      }
     }
 
   using typecode_type = TAO::TypeCode::Struct<
@@ -560,7 +572,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
 
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name, discriminant type, default index
   // and case count.
@@ -587,12 +601,16 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
         || discriminant_kind == CORBA::tk_boolean
         || discriminant_kind == CORBA::tk_longlong
         || discriminant_kind == CORBA::tk_ulonglong))
+  {
     return false;
+  }
 
   if (!(cdr >> default_index
         && default_index >= -1
         && cdr >> ncases))
+  {
     return false;
+  }
 
   using elem_type = union_elem_type;
   using case_array_type = union_case_array_type;
@@ -613,7 +631,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::ULong label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_Enum_T<CORBA::String_var,
                                                      CORBA::TypeCode_var>;
@@ -627,7 +647,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::ULong label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::ULong,
                                                 CORBA::String_var,
@@ -642,7 +664,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::Long label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::Long,
                                                 CORBA::String_var,
@@ -657,7 +681,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::UShort label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::UShort,
                                                 CORBA::String_var,
@@ -672,7 +698,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::Short label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::Short,
                                                 CORBA::String_var,
@@ -687,7 +715,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::Char label;
             if (!(cdr >> CORBA::Any::to_char (label)))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::Char,
                                                 CORBA::String_var,
@@ -702,7 +732,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::Boolean label;
              if (!(cdr >> CORBA::Any::to_boolean (label)))
-              return false;
+               {
+                 return false;
+               }
 
             using case_type = TypeCode::Case_T<CORBA::Boolean,
                                                 CORBA::String_var,
@@ -717,7 +749,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::LongLong label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::LongLong,
                                                 CORBA::String_var,
@@ -732,7 +766,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
           {
             CORBA::ULongLong label;
             if (!(cdr >> label))
-              return false;
+              {
+                return false;
+              }
 
             using case_type = TypeCode::Case_T<CORBA::ULongLong,
                                                 CORBA::String_var,
@@ -757,7 +793,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
             && tc_demarshal (cdr, the_type.out (),
                              indirect_infos,
                              direct_infos)))
+      {
         return false;
+      }
 
       member->name (the_name.in ());
       member->type (the_type.in ());
@@ -841,7 +879,9 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
   // encapsulation.
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name and number of fields.
   CORBA::String_var id, name;
@@ -850,14 +890,18 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
         && cdr >> nenumerators))
+  {
     return false;
+  }
 
   ACE_Array_Base<CORBA::String_var> enumerators (nenumerators);
 
   for (CORBA::ULong i = 0; i < nenumerators; ++i)
     {
       if (!(cdr >> TAO_InputCDR::to_string (enumerators[i].out (), 0)))
-        return false;
+        {
+          return false;
+        }
     }
 
   using typecode_type = TAO::TypeCode::Enum<
@@ -887,17 +931,25 @@ TAO::TypeCodeFactory::tc_string_factory (CORBA::TCKind kind,
 
   CORBA::ULong bound;
   if (!(cdr >> bound))
-    return false;
+    {
+      return false;
+    }
 
   if (bound == 0)
     {
       // Just use the TypeCode constant.
       if (kind == CORBA::tk_string)
-        tc = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
+        {
+          tc = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
+        }
       else if (kind == CORBA::tk_wstring)
-        tc = CORBA::TypeCode::_duplicate (CORBA::_tc_wstring);
+        {
+          tc = CORBA::TypeCode::_duplicate (CORBA::_tc_wstring);
+        }
       else
+      {
         return false;
+      }
 
       return true;
     }
@@ -924,7 +976,9 @@ TAO::TypeCodeFactory::tc_sequence_factory (CORBA::TCKind kind,
   // encapsulation.
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name and content type.
   CORBA::TypeCode_var content_type;
@@ -932,7 +986,9 @@ TAO::TypeCodeFactory::tc_sequence_factory (CORBA::TCKind kind,
 
   if (!(tc_demarshal (cdr, content_type.out (), indirect_infos, direct_infos)
         && cdr >> length))
+  {
     return false;
+  }
 
   using typecode_type = TAO::TypeCode::Sequence<
     CORBA::TypeCode_var,
@@ -966,7 +1022,9 @@ TAO::TypeCodeFactory::tc_alias_factory (CORBA::TCKind kind,
   // in a CDR encapsulation.
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name and content type.
   CORBA::String_var id, name;
@@ -1080,7 +1138,9 @@ TAO::TypeCodeFactory::tc_fixed_factory (CORBA::TCKind,
 
   CORBA::UShort digits, scale;
   if (!(cdr >> digits && cdr >> scale))
-    return false;
+    {
+      return false;
+    }
 
   using typecode_type = TAO::TypeCode::Fixed<TAO::True_RefCount_Policy>;
 
@@ -1102,12 +1162,16 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
   // CDR encapsulation
   TAO_InputCDRByteOrderGuard const boguard (cdr);
   if (!start_cdr_encap_extraction (cdr))
-    return false;
+    {
+      return false;
+    }
 
   // Extract the repository ID, name and number of fields.
   CORBA::String_var id;
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)))
-    return false;
+    {
+      return false;
+    }
 
   CORBA::String_var name;
   CORBA::ValueModifier type_modifier;
@@ -1118,7 +1182,9 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
         && cdr >> type_modifier
         && cdr >> concrete_base.out ()
         && cdr >> nfields))
+  {
     return false;
+  }
 
   using member_array_type = ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
                                                                        CORBA::TypeCode_var> >;
@@ -1133,7 +1199,9 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
       if (!(cdr >> TAO_InputCDR::to_string (field.name.out (), 0)
             && tc_demarshal (cdr, field.type.out (), indirect_infos, direct_infos)
             && cdr >> field.visibility))
+      {
         return false;
+      }
     }
 
   using typecode_type = TAO::TypeCode::Value<
@@ -1293,7 +1361,9 @@ namespace
     if (!(cdr >> kind)
         || (kind >= static_cast<CORBA::ULong> (CORBA::TAO_TC_KIND_COUNT)
             && kind != TYPECODE_INDIRECTION))
+    {
       return false;
+    }
 
     if (kind == TYPECODE_INDIRECTION) {
       return tc_demarshal_indirection (cdr, tc, indirect_infos, direct_infos);
@@ -1411,7 +1481,9 @@ namespace
 
     CORBA::String_var id;
     if (!(indir_stream >> TAO_InputCDR::to_string (id.out (), 0)))
-      return false;
+      {
+        return false;
+      }
 
     if (CORBA::tk_alias == kind)
     {

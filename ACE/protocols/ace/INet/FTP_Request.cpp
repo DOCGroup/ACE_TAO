@@ -76,7 +76,9 @@ namespace ACE
       {
         str << this->command_.c_str ();
         if (!this->args_.empty ())
+        {
           str << ' ' << this->args_.c_str ();
+        }
         str << "\r\n";
 
         INET_DEBUG (6, (LM_DEBUG, DLINFO

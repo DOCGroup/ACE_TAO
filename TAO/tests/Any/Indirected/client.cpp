@@ -52,19 +52,25 @@ recursive_union_test ()
     TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracting any\n"));
+      }
 
     in >> the_out_any;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracted any\n"));
+      }
   }
   // Any's typecode out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> Any destructed\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> Any destructed\n"));
+    }
 
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling with external reference\n"));
@@ -103,8 +109,10 @@ recursive_union_test ()
       TAO_InputCDR in (out);
 
       if (TAO_debug_level >= 1)
-        ACE_DEBUG ((LM_INFO,
-                    "> Extracting any\n"));
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "> Extracting any\n"));
+        }
 
       in >> the_out_any;
 
@@ -117,19 +125,25 @@ recursive_union_test ()
       tc = tc->content_type (); // sequence content type -> indirected struct
 
       if (TAO_debug_level >= 1)
-        ACE_DEBUG ((LM_INFO,
-                    "> Extracted any and stored external reference to Indirected_Type typecode\n"));
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "> Extracted any and stored external reference to Indirected_Type typecode\n"));
+        }
     }
     // Any's typecode out of scope
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Any destructed\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Any destructed\n"));
+      }
   }
   // referenced recursive typecode out of scope
   // Any's typecode out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> External Indirected_Type typecode reference destructed\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> External Indirected_Type typecode reference destructed\n"));
+    }
 
 
   ACE_DEBUG ((LM_INFO,
@@ -166,14 +180,18 @@ recursive_union_test ()
     TAO_InputCDR in (out);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracting any\n"));
+      }
 
     in >> the_out_any;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Extracted any\n"));
+      }
 
     TAO_OutputCDR out2;
 
@@ -210,14 +228,18 @@ recursive_union_test ()
     TAO_InputCDR in2 (out2);
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Re-extracting any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Re-extracting any\n"));
+      }
 
     in2 >> the_out_any2;
 
     if (TAO_debug_level >= 1)
-      ACE_DEBUG ((LM_INFO,
-                  "> Re-extracted any\n"));
+      {
+        ACE_DEBUG ((LM_INFO,
+                    "> Re-extracted any\n"));
+      }
 
     if (!the_out_any._tao_get_typecode ()->equal (the_out_any2._tao_get_typecode ()))
     {
@@ -228,8 +250,10 @@ recursive_union_test ()
   }
   // Any's typecodes out of scope
   if (TAO_debug_level >= 1)
-    ACE_DEBUG ((LM_INFO,
-                "> Anys destructed\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "> Anys destructed\n"));
+    }
 
   return rc;
 }

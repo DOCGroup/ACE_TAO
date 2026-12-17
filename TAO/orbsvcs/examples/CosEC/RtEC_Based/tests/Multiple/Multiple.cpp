@@ -18,19 +18,25 @@ int
 Multiple::init (int argc, ACE_TCHAR *argv[])
 {
   if (init_ORB (argc, argv) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "init_ORB returned error.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "init_ORB returned error.\n"),
+                        -1);
+    }
 
   if (this->parse_args (argc, argv) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "parse error returned error.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "parse error returned error.\n"),
+                        -1);
+    }
 
   if (init_CosEC () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "init_CosEC returned error.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "init_CosEC returned error.\n"),
+                        -1);
+    }
   return 0;
 }
 
@@ -45,9 +51,11 @@ Multiple::init_ORB (int argc, ACE_TCHAR *argv[])
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            -1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -73,10 +81,12 @@ Multiple::init_CosEC ()
     {
       // Initialization of the naming service.
       if (this->naming_client_.init (this->orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       CosNaming::Name ec_ref_name (1);
       ec_ref_name.length (1);
@@ -120,5 +130,7 @@ void
 Multiple::shutdown ()
 {
   if (!this->orb_->_nil ())
+  {
     this->orb_->shutdown ();
+  }
 }

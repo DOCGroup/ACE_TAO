@@ -261,7 +261,9 @@ TAO_Transient_Naming_Context::list (CORBA::ULong how_many,
       hash_iter->advance ();
 
       if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
+      {
           throw CORBA::NO_MEMORY();
+      }
     }
 
   // Now we are done with the BindingsList, and we can follow up on

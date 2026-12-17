@@ -83,16 +83,20 @@ Peer_Handler<PEER_STREAM>::connected ()
   if (n > 0
       && this->peer ().send_n (buf,
                                n) != n)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("write failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("write failed")),
+                        -1);
+    }
   else if (n == 0)
     {
       // Explicitly close the connection.
       if (this->peer ().close () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("close")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("close")),
+                            1);
+        }
       return -1;
     }
   else
@@ -117,10 +121,12 @@ Peer_Handler<PEER_STREAM>::stdio ()
       if (ACE_OS::write (ACE_STDOUT,
                          buf,
                          n) != n)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("write")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("write")),
+                            -1);
+        }
       return 0;
     }
   else
@@ -244,10 +250,12 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   if (ACE_Reactor::instance ()->register_handler
       (SIGINT,
        std::addressof (this->done_handler_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("register_handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("register_handler")),
+                        -1);
+    }
   typename PEER_CONNECTOR::PEER_ADDR remote_addr (r_addr);
   this->options_.set (ACE_Synch_Options::USE_REACTOR,
                       timeout);
@@ -262,10 +270,12 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
                      remote_addr,
                      this->options_) == -1
       && errno != EWOULDBLOCK)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")),
+                        -1);
+    }
   else
     {
       return 0;

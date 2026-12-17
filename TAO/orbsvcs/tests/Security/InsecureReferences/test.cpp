@@ -96,9 +96,11 @@ gen_objref (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -159,7 +161,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
   if (as_server)
     return gen_objref(argc, argv);
   return parse_objref(argc, argv);

@@ -67,7 +67,9 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
               for (int i = 0;
                    i < 3 && *buf && ACE_OS::ace_isdigit (*buf);
                    i++)
-                oc = oc * 8 + (*buf++ - ACE_TEXT ('0'));
+                {
+                  oc = oc * 8 + (*buf++ - ACE_TEXT ('0'));
+                }
 
               cap += static_cast<ACE_TCHAR> (oc);
               continue;
@@ -132,9 +134,13 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       if (*buf == ACE_TEXT ('#'))
         {
           while (*buf && *buf != ACE_TEXT ('\n'))
-            buf++;
+            {
+              buf++;
+            }
           if (*buf == ACE_TEXT ('\n'))
-            buf++;
+            {
+              buf++;
+            }
           continue;
         }
       while(*buf && *buf != ACE_TEXT ('=')
@@ -221,7 +227,9 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
 
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
-        return 1;
+        {
+          return 1;
+        }
 
       // Skip puntuaction char if neccesary.
       if (*line == ACE_TEXT ('|') || *line == ACE_TEXT (','))
@@ -246,7 +254,9 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
   line.set (nullptr, 0);
 
   while ((ch = ACE_OS::fgetc (fp)) != EOF && ch != ACE_TEXT ('\n'))
-    line += static_cast<ACE_TCHAR> (ch);
+    {
+      line += static_cast<ACE_TCHAR> (ch);
+    }
 
   if (ch == EOF && line.length () == 0)
     {
@@ -332,17 +342,21 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
   FILE *fp = ACE_OS::fopen (fname, ACE_TEXT ("r"));
 
   if (fp == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Can't open %s file\n"),
-                       fname),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Can't open %s file\n"),
+                         fname),
+                        -1);
+    }
 
   int done;
   ACE_TString line;
 
   while (0 == (done = (this->getline (fp, line) == -1))
          && is_empty (line.c_str ()))
-    continue;
+    {
+      continue;
+    }
 
   while (!done)
     {
@@ -367,7 +381,9 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 
       line = newline;
       while (!done && is_empty (line.c_str ()))
-        done = this->getline (fp, line) == -1;
+        {
+          done = this->getline (fp, line) == -1;
+        }
     }
 
   ACE_OS::fclose (fp);

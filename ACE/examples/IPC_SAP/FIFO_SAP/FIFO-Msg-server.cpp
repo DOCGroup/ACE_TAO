@@ -26,8 +26,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
           break;
         }
       else
-        ACE_DEBUG ((LM_DEBUG, "%4d (%4d): %*s",
-                    msg.len, band, msg.len, msg.buf));
+        {
+          ACE_DEBUG ((LM_DEBUG, "%4d (%4d): %*s",
+                      msg.len, band, msg.len, msg.buf));
+        }
       flags = MSG_ANY;
       band = 0;
     }

@@ -43,7 +43,9 @@ int
 ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 {
   if (file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: No filename specified\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: No filename specified\n"), -1);
+    }
 
   ACEXML_FileCharStream *fstm = 0;
   ACE_NEW_RETURN (fstm,
@@ -51,10 +53,12 @@ ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
                   1);
 
   if (fstm->open (file) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("ACEXML_Svcconf_Parser: Fail to open XML file: %s\n"),
-                       file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("ACEXML_Svcconf_Parser: Fail to open XML file: %s\n"),
+                         file),
+                        -1);
+    }
 
   this->input_stream_.setCharStream (fstm);
 
@@ -74,13 +78,17 @@ int
 ACEXML_Svcconf_Parser::parse_string (ACE_TCHAR const str[])
 {
   if (str == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Can't parse a null string\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Can't parse a null string\n"), -1);
+    }
 
   ACEXML_StrCharStream *stm = 0;
   ACE_NEW_RETURN (stm, ACEXML_StrCharStream, -1);
   if (stm->open (str, ACE_TEXT ("Svcconf")) < 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Unable to create "
-                       "input stream.\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Unable to create "
+                         "input stream.\n"), -1);
+    }
 
   this->input_stream_.setCharStream (stm);
   try

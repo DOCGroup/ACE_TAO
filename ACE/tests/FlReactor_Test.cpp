@@ -241,10 +241,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr address;
 
   if (acceptor.open (address, std::addressof (r)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open acceptor"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open acceptor"),
+                        -1);
+    }
 
   acceptor.acceptor ().get_local_addr (address);
 

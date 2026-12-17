@@ -134,9 +134,13 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
   //callptr->addr.buf = (char *) remote_sap.get_addr ();
 
   if (udata != 0)
-    ACE_OS::memcpy ((void *) &callptr->udata, (void *) udata, sizeof *udata);
+    {
+      ACE_OS::memcpy ((void *) &callptr->udata, (void *) udata, sizeof *udata);
+    }
   if (opt != 0)
-    ACE_OS::memcpy ((void *) &callptr->opt, (void *) opt, sizeof *opt);
+    {
+      ACE_OS::memcpy ((void *) &callptr->opt, (void *) opt, sizeof *opt);
+    }
 
   // Connect to remote endpoint.
 #if defined (ACE_HAS_FORE_ATM_XTI)
@@ -202,7 +206,9 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
     }
 
   if (ACE_OS::t_free (reinterpret_cast<char *> (callptr), T_CALL) == -1)
-    return -1;
+    {
+      return -1;
+    }
   return result;
 }
 

@@ -57,7 +57,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Argv_Type_Converter wide (narrow.get_argc (), narrow.get_ASCII_argv ());
       if (::parse_args (wide.get_argc (), wide.get_TCHAR_argv ()) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ior));

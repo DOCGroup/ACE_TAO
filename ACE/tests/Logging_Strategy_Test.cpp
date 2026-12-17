@@ -97,20 +97,28 @@ void print_till_death ()
   for (int i = 0; i < 1000; i++)
     {
       if (i % 50 == 0)
+      {
         ACE_OS::sleep (1);
+      }
 
       if (i == 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t) (%D) message\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t) (%D) message\n"));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t) %d message\n",
-                    i));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t) %d message\n",
+                      i));
+        }
     }
 
   if (ACE_Reactor::instance ()->end_reactor_event_loop () == -1)
-    ACE_ERROR ((LM_ERROR,
-                "Error ending reactor.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Error ending reactor.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "-< generating messages finished \n\n"));
@@ -131,14 +139,18 @@ count_files ()
   do
     {
       if (i == 0)
-        ACE_OS::snprintf (backup_ct, MAXPATHLEN + 1,
-                         ACE_TEXT ("%s"),
-                         file_name);
+        {
+          ACE_OS::snprintf (backup_ct, MAXPATHLEN + 1,
+                           ACE_TEXT ("%s"),
+                           file_name);
+        }
       else
-        ACE_OS::snprintf (backup_ct, MAXPATHLEN + 1,
-                         ACE_TEXT ("%s.%d"),
-                         file_name,
-                         i);
+        {
+          ACE_OS::snprintf (backup_ct, MAXPATHLEN + 1,
+                           ACE_TEXT ("%s.%d"),
+                           file_name,
+                           i);
+        }
 
       stream = ACE_OS::fopen (backup_ct, ACE_TEXT ("r"));
       if (stream == nullptr)
@@ -159,22 +171,28 @@ count_files ()
   if (max_num_files !=0)
     {
       if (max_num_files != num_files)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Creating files...Failed!")
-                    ACE_TEXT (" Input value=%d, Checked value=%d"),
-                    max_num_files,
-                    num_files));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Creating files...Failed!")
+                      ACE_TEXT (" Input value=%d, Checked value=%d"),
+                      max_num_files,
+                      num_files));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("      Creating files...OK!")
-                    ACE_TEXT (" Input value=%d, Checked value=%d"),
-                    max_num_files,
-                    num_files));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("      Creating files...OK!")
+                      ACE_TEXT (" Input value=%d, Checked value=%d"),
+                      max_num_files,
+                      num_files));
+        }
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("      The number of files generated is: %d"),
-                num_files));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("      The number of files generated is: %d"),
+                  num_files));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "\n-< counting finished...\n"));
@@ -192,7 +210,9 @@ get_statistics (ACE_TCHAR *f_name)
 
   // Check if statistics are valid:
   if (result != 0)
-    ACE_OS::perror (ACE_TEXT ("\nProblem getting information"));
+    {
+      ACE_OS::perror (ACE_TEXT ("\nProblem getting information"));
+    }
   else
     {
       // Output some of the statistics:
@@ -268,9 +288,11 @@ order ()
                           ACE_TEXT ("      Ordering...OK!")));
             }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("      Ordering...FAILED!")
-                        ACE_TEXT ("- The files are disorderly")));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("      Ordering...FAILED!")
+                          ACE_TEXT ("- The files are disorderly")));
+            }
         }
     }
 
@@ -395,9 +417,11 @@ int run_main (int argc, ACE_TCHAR *argv [])
   if (argc > 1)
     {
       if (parse_args (argc, argv) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Invalid command-line parameters.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Invalid command-line parameters.\n"),
+                            1);
+        }
     }
   else
     {
@@ -411,9 +435,11 @@ int run_main (int argc, ACE_TCHAR *argv [])
       l_argv[3] = nullptr;
 
       if (parse_args (3, l_argv) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Invalid command-line parameters.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Invalid command-line parameters.\n"),
+                            1);
+        }
       argv = l_argv;
       argc = 3;
     }
@@ -449,9 +475,11 @@ int run_main (int argc, ACE_TCHAR *argv [])
   ACE_OS::strcat (arg_str, ACE_TEXT ("\""));
 
   if (ACE_Service_Config::process_directive (arg_str) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error opening _make_ACE_Log_Strategy.\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error opening _make_ACE_Log_Strategy.\n"),
+                        1);
+    }
 #else // Platform doesn't support DLLs, or configured to link
       // statically
   ACE_Logging_Strategy logging_strategy;
@@ -462,18 +490,22 @@ int run_main (int argc, ACE_TCHAR *argv [])
     (ls_argv.get ())[c] = argv[c+1];
 
   if (logging_strategy.init (ls_argc, ls_argv.get ()) == -1)
-     ACE_ERROR_RETURN
-       ((LM_ERROR,
-         "Error initializing the ACE_Logging_Strategy.\n"),
-                       1);
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR,
+          "Error initializing the ACE_Logging_Strategy.\n"),
+                        1);
+    }
 #endif /* !ACE_AS_STATIC_LIBS && (ACE_WIN32 ACE_HAS_SVR4_DYNAMIC_LINKING) */
 
   // launch a new Thread
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (run_reactor)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Spawning Reactor.\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Spawning Reactor.\n"),
+                        1);
+    }
 
   // Function to print the message
   print_till_death ();

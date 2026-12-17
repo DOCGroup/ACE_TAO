@@ -28,7 +28,9 @@ JAWS_HTTP_10_Parse_Task::handle_put (JAWS_Data_Block *data, ACE_Time_Value *)
   JAWS_HTTP_10_Request *info;
 
   if (data->payload ())
-    info = reinterpret_cast<JAWS_HTTP_10_Request *> (data->payload ());
+    {
+      info = reinterpret_cast<JAWS_HTTP_10_Request *> (data->payload ());
+    }
   else
     {
       info = new JAWS_HTTP_10_Request;

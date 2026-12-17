@@ -68,6 +68,8 @@ Sender::shutdown ()
                  this->mutex_);
 
       if (this->is_done_ == false)
+      {
         this->is_done_ = true;
+      }
     }
 }

@@ -82,9 +82,11 @@ acquire_release ()
           event_ping.signal ();
 
           if (event_pong.wait ())
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P) %p\n"),
-                        ACE_TEXT ("Failed acquiring pong")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P) %p\n"),
+                          ACE_TEXT ("Failed acquiring pong")));
+            }
           else
             {
               event_pong.reset ();
@@ -101,13 +103,17 @@ acquire_release ()
       if (event_pong.wait (&wait))
         {
           if (errno != ETIME)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P) %p, but expected ETIME\n"),
-                        ACE_TEXT ("event_pong.wait()")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P) %p, but expected ETIME\n"),
+                          ACE_TEXT ("event_pong.wait()")));
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P) Acquired pong without release()\n")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P) Acquired pong without release()\n")));
+        }
 
       event_ping.signal ();   // release waiting parent before timeout
     }
@@ -116,9 +122,11 @@ acquire_release ()
       for (i = 0; i < iterations; ++i)
         {
           if (event_ping.wait ())
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P) %p\n"),
-                        ACE_TEXT ("Failed acquiring ping")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P) %p\n"),
+                          ACE_TEXT ("Failed acquiring ping")));
+            }
           else
             {
               event_ping.reset ();
@@ -138,9 +146,11 @@ acquire_release ()
       if (event_ping.wait (&wait))
         {
           if (errno != ETIME)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P) %p but should be ETIME\n"),
-                        ACE_TEXT ("Acquire pong")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P) %p but should be ETIME\n"),
+                          ACE_TEXT ("Acquire pong")));
+            }
 
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) Acquire pong timed out\n")));
         }
@@ -207,12 +217,16 @@ ACE_TCHAR const *cmdline_format = argc > 0 ? ACE_TEXT ("%s -c -i %d") : (ACE_TEX
       // Spawn the child process.
       pid_t const result = child.spawn (options);
       if (result != ACE_INVALID_PID)
-        ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
-                  child.getpid ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
+                    child.getpid ()));
+        }
       else
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                                     ACE_TEXT ("spawn failed")), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                                       ACE_TEXT ("spawn failed")), 1);
+        }
 
       // start test
       acquire_release ();
@@ -222,13 +236,17 @@ ACE_TCHAR const *cmdline_format = argc > 0 ? ACE_TEXT ("%s -c -i %d") : (ACE_TEX
       int const wait_result = child.wait (&child_status);
       ACE_TEST_ASSERT (wait_result != -1);
       if (child_status == 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Child %d finished ok\n"),
-                    child.getpid ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Child %d finished ok\n"),
+                      child.getpid ()));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Child %d finished with status %d\n"),
-                    child.getpid (), child_status));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Child %d finished with status %d\n"),
+                      child.getpid (), child_status));
+        }
       ACE_END_TEST;
     }
 #else /* !ACE_LACKS_FORK */

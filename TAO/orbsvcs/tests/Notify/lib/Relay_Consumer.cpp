@@ -26,7 +26,9 @@ TAO_Notify_Tests_Relay_Consumer::push_structured_event (CosNotification::Structu
 
   // Forward the event.
   if (CORBA::is_nil (this->destination_object_.in ()))
-    ACE_DEBUG ((LM_DEBUG, "(%P,%t) Cannot Relay - Destination object %s is nil", this->destination_.c_str ()));
+    {
+      ACE_DEBUG ((LM_DEBUG, "(%P,%t) Cannot Relay - Destination object %s is nil", this->destination_.c_str ()));
+    }
   else
   {
     this->destination_object_->push_structured_event (notification);

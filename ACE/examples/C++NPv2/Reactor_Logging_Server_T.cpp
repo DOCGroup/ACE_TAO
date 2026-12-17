@@ -26,5 +26,8 @@ Reactor_Logging_Server<ACCEPTOR>::Reactor_Logging_Server
     {
       result = ACCEPTOR::open (server_addr);
     }
-  if (result == -1) reactor->end_reactor_event_loop ();
+  if (result == -1)
+    {
+      reactor->end_reactor_event_loop ();
+    }
 }

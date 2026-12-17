@@ -47,49 +47,93 @@ ACE_Logging_Strategy::priorities (ACE_TCHAR *priority_string, ACE_Log_Msg::MASK_
                                     &strtokp))
     {
       if (ACE_OS::strcmp (priority, ACE_TEXT ("SHUTDOWN")) == 0)
-        ACE_SET_BITS (priority_mask, LM_SHUTDOWN);
+        {
+          ACE_SET_BITS (priority_mask, LM_SHUTDOWN);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~SHUTDOWN")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_SHUTDOWN);
+        {
+          ACE_CLR_BITS (priority_mask, LM_SHUTDOWN);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("TRACE")) == 0)
-        ACE_SET_BITS (priority_mask, LM_TRACE);
+        {
+          ACE_SET_BITS (priority_mask, LM_TRACE);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~TRACE")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_TRACE);
+        {
+          ACE_CLR_BITS (priority_mask, LM_TRACE);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("DEBUG")) == 0)
-        ACE_SET_BITS (priority_mask, LM_DEBUG);
+        {
+          ACE_SET_BITS (priority_mask, LM_DEBUG);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~DEBUG")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_DEBUG);
+        {
+          ACE_CLR_BITS (priority_mask, LM_DEBUG);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("INFO")) == 0)
-        ACE_SET_BITS (priority_mask, LM_INFO);
+        {
+          ACE_SET_BITS (priority_mask, LM_INFO);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~INFO")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_INFO);
+        {
+          ACE_CLR_BITS (priority_mask, LM_INFO);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("NOTICE")) == 0)
-        ACE_SET_BITS (priority_mask, LM_NOTICE);
+        {
+          ACE_SET_BITS (priority_mask, LM_NOTICE);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~NOTICE")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_NOTICE);
+        {
+          ACE_CLR_BITS (priority_mask, LM_NOTICE);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("WARNING")) == 0)
-        ACE_SET_BITS (priority_mask, LM_WARNING);
+        {
+          ACE_SET_BITS (priority_mask, LM_WARNING);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~WARNING")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_WARNING);
+        {
+          ACE_CLR_BITS (priority_mask, LM_WARNING);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("STARTUP")) == 0)
-        ACE_SET_BITS (priority_mask, LM_STARTUP);
+        {
+          ACE_SET_BITS (priority_mask, LM_STARTUP);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~STARTUP")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_STARTUP);
+        {
+          ACE_CLR_BITS (priority_mask, LM_STARTUP);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("ERROR")) == 0)
-        ACE_SET_BITS (priority_mask, LM_ERROR);
+        {
+          ACE_SET_BITS (priority_mask, LM_ERROR);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~ERROR")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_ERROR);
+        {
+          ACE_CLR_BITS (priority_mask, LM_ERROR);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("CRITICAL")) == 0)
-        ACE_SET_BITS (priority_mask, LM_CRITICAL);
+        {
+          ACE_SET_BITS (priority_mask, LM_CRITICAL);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~CRITICAL")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_CRITICAL);
+        {
+          ACE_CLR_BITS (priority_mask, LM_CRITICAL);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("ALERT")) == 0)
-        ACE_SET_BITS (priority_mask, LM_ALERT);
+        {
+          ACE_SET_BITS (priority_mask, LM_ALERT);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~ALERT")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_ALERT);
+        {
+          ACE_CLR_BITS (priority_mask, LM_ALERT);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("EMERGENCY")) == 0)
-        ACE_SET_BITS (priority_mask, LM_EMERGENCY);
+        {
+          ACE_SET_BITS (priority_mask, LM_EMERGENCY);
+        }
       else if (ACE_OS::strcmp (priority, ACE_TEXT ("~EMERGENCY")) == 0)
-        ACE_CLR_BITS (priority_mask, LM_EMERGENCY);
+        {
+          ACE_CLR_BITS (priority_mask, LM_EMERGENCY);
+        }
     }
 
   // Affect right priority mask.
@@ -118,19 +162,33 @@ ACE_Logging_Strategy::tokenize (ACE_TCHAR *flag_string)
        flag = ACE_OS::strtok_r (nullptr, ACE_TEXT ("|"), &strtokp))
     {
       if (ACE_OS::strcmp (flag, ACE_TEXT ("STDERR")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::STDERR);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::STDERR);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("LOGGER")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::LOGGER);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::LOGGER);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("OSTREAM")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::OSTREAM);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::OSTREAM);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("VERBOSE")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::VERBOSE);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::VERBOSE);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("VERBOSE_LITE")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::VERBOSE_LITE);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::VERBOSE_LITE);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("SILENT")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::SILENT);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::SILENT);
+        }
       else if (ACE_OS::strcmp (flag, ACE_TEXT ("SYSLOG")) == 0)
-        ACE_SET_BITS (this->flags_, ACE_Log_Msg::SYSLOG);
+        {
+          ACE_SET_BITS (this->flags_, ACE_Log_Msg::SYSLOG);
+        }
     }
 }
 
@@ -457,7 +515,9 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
               output_file = ACE_OS::fopen (this->filename_, ACE_TEXT ("wt"));
 
               if (output_file == nullptr)
-                return -1;
+                {
+                  return -1;
+                }
 
               this->log_msg_->msg_ostream (output_file);
 #else
@@ -471,7 +531,9 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
       // Set the number of digits of the log_files labels.
       int digits = 1, res = count_;
       while((res = (res / 10))>0)
-        ++digits;
+        {
+          ++digits;
+        }
 
       if (ACE_OS::strlen (this->filename_) + digits <= MAXPATHLEN)
         {
@@ -492,7 +554,9 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
                 // max_file_number_.
                 max_num = max_file_number_;
               else
+              {
                 max_num = count_;
+              }
 
               for (int i = max_num ; i > 1 ;i--)
                 {
@@ -528,16 +592,20 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
           ACE_OS::rename (this->filename_, backup);
         }
       else
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
-                    ACE_TEXT ("backup logfile not saved.\n")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
+                      ACE_TEXT ("backup logfile not saved.\n")));
+        }
 
       // Open a new log file by the same name
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
       output_file = ACE_OS::fopen (this->filename_, ACE_TEXT ("wt"));
 
       if (output_file == nullptr)
-        return -1;
+        {
+          return -1;
+        }
 
       this->log_msg_->msg_ostream (output_file);
 #else

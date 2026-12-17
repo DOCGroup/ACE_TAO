@@ -120,8 +120,10 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
           ACE_DEBUG ((LM_DEBUG, "parse Task unknown option %s\n",
                       arg_shifter.get_current ()));
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG, "event type %s, priority %d, period %duS, exec_time %duS, phase %duS, iter %d, load %d\n",
-                        event_.type(), priority_, period_, exec_time_, phase_, iter_, load_));
+            {
+              ACE_DEBUG ((LM_DEBUG, "event type %s, priority %d, period %duS, exec_time %duS, phase %duS, iter %d, load %d\n",
+                          event_.type(), priority_, period_, exec_time_, phase_, iter_, load_));
+            }
           break;
         }
     }
@@ -156,15 +158,19 @@ TAO_Notify_Tests_Periodic_Supplier::activate_task (ACE_Barrier* barrier)
                                             native_prio) == -1)
        {
          if (ACE_OS::last_error () == EPERM)
-           ACE_ERROR_RETURN ((LM_ERROR,
-                              ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                             -1);
+           {
+             ACE_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                               -1);
+           }
          else
-           ACE_DEBUG ((LM_ERROR,
-                       ACE_TEXT ("(%t) Task activation at priority %d failed, ")
-                        ACE_TEXT ("exiting!\n%a"),
-                       this->priority_,
-                       -1));
+           {
+             ACE_DEBUG ((LM_ERROR,
+                         ACE_TEXT ("(%t) Task activation at priority %d failed, ")
+                          ACE_TEXT ("exiting!\n%a"),
+                         this->priority_,
+                         -1));
+           }
        }
 
   ACE_DEBUG ((LM_ERROR, "Activated Periodic Supplier Thread at priority %d\n", this->priority_));
@@ -203,7 +209,9 @@ TAO_Notify_Tests_Periodic_Supplier::send_prologue ()
   zeroth_event.opt_header ("Load", buffer);
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%P, %t) Supplier (%s) sending event 0th event\n"));
+  }
 
   this->send_event (zeroth_event.event ());
 }
@@ -242,8 +250,10 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
         }
 
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG, "(%P, %t) Supplier (%s) sending event #%d\n",
-                    this->name_.c_str (), i));
+        {
+          ACE_DEBUG ((LM_DEBUG, "(%P, %t) Supplier (%s) sending event #%d\n",
+                      this->name_.c_str (), i));
+        }
 
       this->send_event (this->event_.event ());
 
@@ -279,7 +289,9 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
           */
 
           if (TAO_debug_level > 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %d uSec, missed %d deadlines\n", sleep_time, missed));
+          }
 
           ACE_Time_Value t_sleep (0, sleep_time);
           ACE_OS::sleep (t_sleep);
@@ -299,7 +311,9 @@ int
 TAO_Notify_Tests_Periodic_Supplier::svc ()
 {
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "Thread_Task (%t) - wait\n"));
+  }
 
   try
     {

@@ -87,7 +87,9 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
 
       if (::parse_args (new_argc, converter.get_TCHAR_argv ()) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var obj =
         this->orb_->string_to_object (ior);
@@ -132,10 +134,12 @@ Test_Client_Module::fini ()
   // Explicitly clean up singletons and other objects created by TAO
   // before unloading this module.
   if (TAO_Singleton_Manager::instance ()->fini () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Test_Client_Module::fini -- ORB pre-termination "
-                       "failed."),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Test_Client_Module::fini -- ORB pre-termination "
+                         "failed."),
+                        -1);
+    }
 
   return 0;
 }

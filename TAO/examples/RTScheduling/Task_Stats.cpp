@@ -58,7 +58,9 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
 {
   // There's nothing to dump if this object was never initialized
   if (this->thr_run_time_ == 0 || this->thr_count_ == 0)
+  {
     return;
+  }
 
   FILE* output_file = ACE_OS::fopen (file_name, "w");
 

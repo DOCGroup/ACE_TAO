@@ -87,11 +87,15 @@ Logging_Supplier::start_generating_events ()
     dOVE_Supplier_.notify (any);
 
     if (total_sent < 5)
-      ACE_DEBUG ((LM_DEBUG,
-                  "Pushing event data.\n"));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Pushing event data.\n"));
+      }
     else if (total_sent == 5)
-      ACE_DEBUG ((LM_DEBUG,
-                  "Everything is running. Going to be mute.\n"));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Everything is running. Going to be mute.\n"));
+      }
   }
   while (++total_sent < this->total_messages_);
 
@@ -128,7 +132,9 @@ Logging_Supplier::load_schedule_data
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
+              {
                 ++temp;
+              }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data
@@ -362,9 +368,11 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
       }
     }
     else
-      ACE_ERROR ((LM_ERROR,
-                  "Logging_Supplier::insert_event_data:"
-                  "Could Not access scheduling data"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "Logging_Supplier::insert_event_data:"
+                    "Could Not access scheduling data"));
+      }
 
     schedule_iter.advance ();
 
@@ -400,16 +408,20 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
                            this->total_messages_));
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: count must be > 0",
-                               argv[0]),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: count must be > 0",
+                                 argv[0]),
+                                 1);
+            }
           break;
         case 'f':
           this->input_file_name_ = get_opt.opt_arg ();
 
           if (!this->input_file_name_ || ACE_OS::strlen (this->input_file_name_) > 0)
-            ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
+            }
           else
             {
               this->input_file_name_ = nullptr;
@@ -423,7 +435,9 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
           this->schedule_file_name_ = get_opt.opt_arg ();
 
           if (!this->schedule_file_name_ || ACE_OS::strlen (this->schedule_file_name_) > 0)
-            ACE_DEBUG ((LM_DEBUG,"Dumping file!\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,"Dumping file!\n"));
+            }
           else
             {
               this->input_file_name_ = nullptr;
@@ -447,13 +461,15 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
     }
 
   if (argc != get_opt.opt_ind ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%s: too many arguments\n"
-                       "Usage: %s %s\n",
-                       argv[0],
-                       argv[0],
-                       usage),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%s: too many arguments\n"
+                         "Usage: %s %s\n",
+                         argv[0],
+                         argv[0],
+                         usage),
+                        1);
+    }
 
   return 0;
 }
@@ -480,7 +496,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Initialize everthing
       if (event_Supplier_ptr->init () == -1)
+      {
         ACE_OS::exit (1);
+      }
 
       // now we can go ahead
       event_Supplier_ptr->start_generating_events ();

@@ -203,16 +203,20 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
 #endif /* ACE_DEFAULT_BACKING_STORE */
     }
   else
-    ACE_OS::strsncpy (this->backing_store_name_,
-                      backing_store_name,
-                      (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+    {
+      ACE_OS::strsncpy (this->backing_store_name_,
+                        backing_store_name,
+                        (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+    }
 
 #if !defined (ACE_WIN32)
   if (this->install_signal_handler_)
     {
       if (this->signal_handler_.register_handler (SIGSEGV, this) == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("%p\n"), this->backing_store_name_));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT("%p\n"), this->backing_store_name_));
+        }
     }
 #endif /* ACE_WIN32 */
 }
@@ -258,10 +262,12 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
           || ACE_OS::write (this->mmap_.handle (),
                             "",
                             1) == -1)
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           this->backing_store_name_),
-                          -1);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             this->backing_store_name_),
+                            -1);
+        }
     }
 
   // Increment by one to put us at the beginning of the next chunk...
@@ -407,10 +413,12 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
                            this->base_addr_,
                            0,
                            this->sa_) == -1)
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
-                          0);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
+                            0);
+        }
       // After the first time, reset the flag so that subsequent calls
       // will use MAP_FIXED
       if (use_fixed_addr_ == ACE_MMAP_Memory_Pool_Options::FIRSTCALL_FIXED)
@@ -426,10 +434,12 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
       return this->mmap_.addr ();
     }
   else
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
+                        0);
+    }
 }
 
 #if defined (ACE_WIN32)
@@ -464,7 +474,9 @@ ACE_MMAP_Memory_Pool::remap (void *addr)
 
   if (!(addr < static_cast<void *> (static_cast<char *> (this->mmap_.addr ()) + current_map_size)
         && addr >= this->mmap_.addr ()))
+  {
     return -1;
+  }
 
   // Extend the mapping to cover the size of the backing store.
   return this->map_file (current_map_size);
@@ -522,7 +534,9 @@ ACE_MMAP_Memory_Pool::handle_signal (int signum, siginfo_t *siginfo, ucontext_t 
     {
       // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) si_signo = %d, si_code = %d, addr = %@\n"), siginfo->si_signo, siginfo->si_code, siginfo->si_addr));
       if (this->remap ((void *) siginfo->si_addr) == -1)
+      {
         return -1;
+      }
       // ACELIB_ERROR_RETURN ((LM_ERROR, "(%P|%t) address %@ out of range\n",
       // siginfo->si_addr), -1);
       return 0;

@@ -158,15 +158,19 @@ run_reverse_iterator_cache (MAP_CACHE &cache)
 
       // Debugging info.
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%d|%d)"),
-                    (*iter).first (),
-                    (*iter).second ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%d|%d)"),
+                      (*iter).first (),
+                      (*iter).second ()));
+        }
       --counter;
     }
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+    }
 
   ACE_TEST_ASSERT (counter == 0);
 }
@@ -185,15 +189,19 @@ run_reverse_iterator_hash_cache (HASH_MAP_CACHE &cache)
 
       // Debugging info.
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%d|%d)"),
-                    (*iter).first (),
-                    (*iter).second ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%d|%d)"),
+                      (*iter).first (),
+                      (*iter).second ()));
+        }
       --counter;
     }
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+    }
 
   ACE_TEST_ASSERT (counter == 0);
 }
@@ -210,7 +218,9 @@ find_test_cache (MAP_CACHE &cache)
       ACE_TEST_ASSERT (j == lookup_array[i]);
 
       if (debug)
+      {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d  "), j));
+      }
 
       // Once more, with only the key. Test Bugzilla #4029.
       result = cache.find (lookup_array[i]);
@@ -220,7 +230,9 @@ find_test_cache (MAP_CACHE &cache)
     }
 
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+  }
 }
 
 static void
@@ -235,13 +247,17 @@ find_test_hash_cache (HASH_MAP_CACHE &cache)
       ACE_TEST_ASSERT (j == lookup_array[i]);
 
       if (debug)
+      {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d  "), j));
+      }
 
       ACE_UNUSED_ARG (result);
     }
 
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+  }
 }
 
 static void
@@ -325,8 +341,10 @@ functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
       ACE_UNUSED_ARG (result);
 
       if (debug)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
-                    i, i, j, j));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
+                      i, i, j, j));
+        }
       ++counter;
       ACE_TEST_ASSERT (cache.current_size () == counter);
     }
@@ -367,9 +385,11 @@ functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
       ACE_UNUSED_ARG (result);
 
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
-                    i, i, j, j));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
+                      i, i, j, j));
+        }
       ++counter;
       ACE_TEST_ASSERT (cache.current_size () == counter);
     }

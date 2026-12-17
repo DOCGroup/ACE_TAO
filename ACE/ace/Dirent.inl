@@ -29,9 +29,11 @@ ACE_INLINE
 ACE_Dirent::ACE_Dirent (ACE_TCHAR const *dirname)
 {
   if (this->open (dirname) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Dirent::ACE_Dirent")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Dirent::ACE_Dirent")));
+    }
 }
 
 ACE_INLINE
@@ -63,14 +65,18 @@ ACE_INLINE void
 ACE_Dirent::rewind ()
 {
   if (this->dirp_)
-    ACE_OS::rewinddir (this->dirp_);
+    {
+      ACE_OS::rewinddir (this->dirp_);
+    }
 }
 
 ACE_INLINE void
 ACE_Dirent::seek (long loc)
 {
   if (this->dirp_)
-    ACE_OS::seekdir (this->dirp_, loc);
+    {
+      ACE_OS::seekdir (this->dirp_, loc);
+    }
 }
 
 ACE_INLINE long

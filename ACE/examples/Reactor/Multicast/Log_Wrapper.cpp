@@ -35,7 +35,9 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
   }
 
   if ((host_info = ACE_OS::gethostbyname (host_data.nodename)) == 0)
+  {
     return -1;
+  }
   else
     ACE_OS::memcpy ((char *) std::addressof (this->log_msg_.host),
                     (char *) host_info->h_addr,
@@ -45,7 +47,9 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
   server_ = ACE_INET_Addr (port, mcast_addr);
 
   if (logger_.join (server_) == -1)
+  {
     ACE_OS::perror("can't join to multicast group"), ACE_OS::exit(1);
+  }
 
   // success.
   return 0;

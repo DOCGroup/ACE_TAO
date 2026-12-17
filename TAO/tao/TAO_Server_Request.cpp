@@ -197,7 +197,9 @@ TAO_ServerRequest::~TAO_ServerRequest ()
     }
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
   if (this->release_operation_)
+  {
     CORBA::string_free (const_cast<char*> (this->operation_));
+  }
 }
 
 CORBA::ORB_ptr
@@ -408,7 +410,9 @@ TAO_ServerRequest::tao_send_reply_exception (CORBA::Exception const &ex)
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
       TAO_GIOP_Message_Version gv;
       if (this->outgoing_)
+      {
         this->outgoing_->get_version (gv);
+      }
 
       TAO_OutputCDR output (repbuf,
                             sizeof repbuf,
@@ -564,9 +568,13 @@ void
 TAO_ServerRequest::caught_exception (CORBA::Exception *exception)
 {
   if (CORBA::SystemException::_downcast (exception) != nullptr)
-    this->pi_reply_status_ = PortableInterceptor::SYSTEM_EXCEPTION;
+    {
+      this->pi_reply_status_ = PortableInterceptor::SYSTEM_EXCEPTION;
+    }
   else if (CORBA::UserException::_downcast (exception) != nullptr)
-    this->pi_reply_status_ = PortableInterceptor::USER_EXCEPTION;
+    {
+      this->pi_reply_status_ = PortableInterceptor::USER_EXCEPTION;
+    }
 
   this->caught_exception_ = exception;
 }

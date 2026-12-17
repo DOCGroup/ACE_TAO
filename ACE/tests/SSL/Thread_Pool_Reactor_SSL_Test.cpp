@@ -152,9 +152,11 @@ Request_Handler::handle_input (ACE_HANDLE fd)
       return 0;
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Request_Handler: %@ peer closed (%H)\n"),
                 static_cast<void *> (this), fd));
+  }
   return -1;
 }
 
@@ -166,11 +168,13 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
               fd,
               this->nr_msgs_rcvd_));
   if (this->nr_msgs_rcvd_ != cli_req_no)
+  {
     ACE_ERROR((LM_ERROR,
                ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
                static_cast<void *> (this),
                cli_req_no,
                this->nr_msgs_rcvd_));
+  }
   this->destroy ();
   return 0;
 }
@@ -192,10 +196,12 @@ svr_worker (void *)
     ACE_Reactor::instance ()->run_reactor_event_loop (std::addressof (reactor_event_hook));
 
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "(%t) %p\n",
                        "Error handling events"),
                       0);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) I am done handling events. Bye, bye\n"));
@@ -283,9 +289,11 @@ worker (void *)
   ACE_SSL_SOCK_Connector connect;
 
   if (connect.connect (stream, addr) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "(%t) %p Error while connecting\n",
                 "connect"));
+  }
 
   char const sbuf[] = "\011shutdown";
 
@@ -341,10 +349,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr accept_addr (rendezvous);
 
   if (acceptor.open (accept_addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("open")),
                       1);
+  }
 
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%t) Spawning %d server threads...\n"),

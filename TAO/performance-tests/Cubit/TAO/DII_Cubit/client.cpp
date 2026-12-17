@@ -199,10 +199,12 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "DII_Cubit_Client::parse_args failed"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "DII_Cubit_Client::parse_args failed"),
+                            -1);
+        }
 
       // Get a factory object reference from the factory IOR.
       this->factory_var_ =
@@ -227,9 +229,11 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
       mc_req->return_value () >>= CORBA::Any::to_object (this->obj_var_.out ());
 
       if (CORBA::is_nil (this->obj_var_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not obtain Cubit object from Cubit factory <%s>\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not obtain Cubit object from Cubit factory <%s>\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -264,10 +268,12 @@ DII_Cubit_Client::parse_args ()
       case 'f':   // Read the IOR from the file.
         result = this->read_ior (opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               opts.opt_arg ()),
+                              -1);
+          }
         break;
       case 'x':   // Shut down server after test run.
         this->shutdown_ = 1;
@@ -345,9 +351,11 @@ DII_Cubit_Client::print_stats (char const *call_name,
                   calls_per_sec < 0.0 ? 0.0 : calls_per_sec));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  "
-                "Call count zero or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  "
+                  "Call count zero or error occurred.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "\t%d calls, %d errors\n",
@@ -739,7 +747,9 @@ DII_Cubit_Client::run ()
       dii_timer.start ();
 
       for (i = 0; i < this->loop_count_; i++)
-        (this->*op_array_[j]) ();
+        {
+          (this->*op_array_[j]) ();
+        }
 
       dii_timer.stop ();
 

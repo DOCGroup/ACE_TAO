@@ -53,7 +53,9 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::info
   if (*bufferp == nullptr)
     *bufferp = ACE::strnew (buf);
   else
-    ACE_OS::strncpy (*bufferp, buf, length);
+    {
+      ACE_OS::strncpy (*bufferp, buf, length);
+    }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (*bufferp));
 }

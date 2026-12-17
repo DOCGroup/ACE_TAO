@@ -41,10 +41,12 @@ Client_Test::open ()
   if (ACE_Event_Handler::register_stdin_handler (this,
                                                  ACE_Reactor::instance (),
                                                  ACE_Thread_Manager::instance ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "register_stdin_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "register_stdin_handler"),
+                        -1);
+    }
   return 0;
 }
 
@@ -157,8 +159,10 @@ Client_Test::handle_input (ACE_HANDLE)
                 result = this->rebind (buf1, buf2);
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        "Rebind Failed! Value not entered.\n"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "Rebind Failed! Value not entered.\n"));
+            }
         }
       else
         ACE_ERROR ((LM_ERROR,
@@ -183,7 +187,9 @@ Client_Test::handle_input (ACE_HANDLE)
       break;
     case 'l' :
       if (::scanf ("%s", buf1) <= 0)
+      {
         break;
+      }
       else
         result = this->list_types (buf1);
       break;
@@ -201,7 +207,9 @@ Client_Test::handle_input (ACE_HANDLE)
       break;
     case 'e':
       if (::scanf ("%s", buf1) <= 0)
+      {
         break;
+      }
       else
         result = this->list_type_entries (buf1);
       break;
@@ -353,10 +361,12 @@ Client_Test::list_names (const char *pattern)
   ACE_PWSTRING_SET set;
 
   if (NAMING_CONTEXT ()->list_names (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_names"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_names"),
+                        0);
+    }
   else
     {
       ACE_PWSTRING_ITERATOR set_iterator (set);
@@ -377,10 +387,12 @@ Client_Test::list_values (const char *pattern)
   ACE_PWSTRING_SET set;
 
   if (NAMING_CONTEXT ()->list_values (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_values"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_values"),
+                        0);
+    }
   else
     {
       ACE_PWSTRING_ITERATOR set_iterator (set);
@@ -401,10 +413,12 @@ Client_Test::list_types (const char *pattern)
   ACE_PWSTRING_SET set;
 
   if (NAMING_CONTEXT ()->list_types (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_types"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_types"),
+                        0);
+    }
   else
     {
       ACE_PWSTRING_ITERATOR set_iterator (set);
@@ -425,10 +439,12 @@ Client_Test::list_name_entries (const char *pattern)
   ACE_BINDING_SET set;
 
   if (NAMING_CONTEXT ()->list_name_entries (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_names"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_names"),
+                        0);
+    }
   else
     {
       ACE_BINDING_ITERATOR set_iterator (set);
@@ -458,10 +474,12 @@ Client_Test::list_value_entries (const char *pattern)
   ACE_BINDING_SET set;
 
   if (NAMING_CONTEXT ()->list_value_entries (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_values"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_values"),
+                        0);
+    }
   else
     {
       ACE_BINDING_ITERATOR set_iterator (set);
@@ -490,10 +508,12 @@ Client_Test::list_type_entries (const char *pattern)
   ACE_BINDING_SET set;
 
   if (NAMING_CONTEXT ()->list_type_entries (set, pattern) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p Pattern matching failed!\n",
-                       "Client_Test::list_types"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p Pattern matching failed!\n",
+                         "Client_Test::list_types"),
+                        0);
+    }
   else
     {
       ACE_BINDING_ITERATOR set_iterator (set);

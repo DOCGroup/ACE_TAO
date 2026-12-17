@@ -87,7 +87,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "ORB_Test_Client");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -171,7 +173,9 @@ Client::svc ()
 
       time_t dur = measured.sec () * 1000000 + measured.usec ();
       if (dur == 0 || this->niterations_ == 0)
-        ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
+        }
       else
       {
         ACE_DEBUG ((LM_DEBUG,

@@ -180,7 +180,9 @@ TAO_IIOP_Connection_Handler::open (void*)
                                 TCP_NODELAY,
                                 (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
+  {
     return -1;
+  }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
   if (protocol_properties.keep_alive_)
@@ -289,11 +291,13 @@ TAO_IIOP_Connection_Handler::open (void*)
   }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
-                ACE_TEXT("The local addr is <%C:%d>\n"),
-                local_addr.get_host_addr (),
-                local_addr.get_port_number()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
+                  ACE_TEXT("The local addr is <%C:%d>\n"),
+                  local_addr.get_host_addr (),
+                  local_addr.get_port_number()));
+    }
 
   if (local_addr == remote_addr)
     {

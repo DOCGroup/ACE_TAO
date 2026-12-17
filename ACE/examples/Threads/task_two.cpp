@@ -76,9 +76,13 @@ Task_Test::svc ()
 
   for (;;)
     if (max_count >= n_threads)
+    {
       break;
+    }
     else
+    {
       ACE_Thread::yield ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) svc: finished waiting\n"));
   return 0;
@@ -111,13 +115,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Wait for initialization to kick in.
       while (max_count == 0)
+      {
         ACE_Thread::yield ();
+      }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) waiting for threads to finish\n"));
 
       // Wait for the threads to finish this iteration.
       while (max_count != n_threads && wait_count != 0)
+      {
         ACE_Thread::yield ();
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) iteration %d finished, max_count %d, wait_count %d, waiting for tasks to exit\n",

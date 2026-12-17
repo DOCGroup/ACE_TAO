@@ -53,7 +53,9 @@ ACE_OS::exit (int status)
   // With ACE_HAS_NONSTATIC_OBJECT_MANAGER, the ACE_Object_Manager is
   // instantiated on the main's stack.  ::exit () doesn't destroy it.
   if (exit_hook_)
-    (*exit_hook_) ();
+    {
+      (*exit_hook_) ();
+    }
 #endif /* ACE_HAS_NONSTATIC_OBJECT_MANAGER && !ACE_DOESNT_INSTANTIATE_NONSTATIC_OBJECT_MANAGER */
 
 #if defined (ACE_WIN32)
@@ -157,7 +159,9 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
       return buf_p;
     }
   else
+  {
     return ACE_OS::strdup (str);
+  }
 }
 
 #if !defined (ACE_HAS_ITOA)
@@ -293,7 +297,9 @@ ACE_OS::mktemp (wchar_t *s)
   // string for mktemp (), then convert the name back for the caller.
   ACE_Wide_To_Ascii narrow_s (s);
   if (::mktemp (narrow_s.char_rep ()) == nullptr)
+  {
     return nullptr;
+  }
   ACE_Ascii_To_Wide wide_s (narrow_s.char_rep ());
   ACE_OS::strcpy (s, wide_s.wchar_rep ());
   return s;
@@ -585,7 +591,9 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
       base = 16;
     }
   if (base == 0)
-    base = c == '0' ? 8 : 10;
+    {
+      base = c == '0' ? 8 : 10;
+    }
 
   /*
    * Compute the cutoff value between legal numbers and illegal
@@ -609,15 +617,25 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
   cutoff /= (unsigned long)base;
   for (acc = 0, any = 0;; c = *s++) {
     if (ACE_OS::ace_isdigit(c))
-      c -= '0';
+      {
+        c -= '0';
+      }
     else if (ACE_OS::ace_isalpha(c))
-      c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+      {
+        c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+      }
     else
-      break;
+      {
+        break;
+      }
     if (c >= base)
-      break;
+      {
+        break;
+      }
     if (any < 0 || acc > cutoff || acc == cutoff && c > cutlim)
-      any = -1;
+      {
+        any = -1;
+      }
     else {
       any = 1;
       acc *= base;
@@ -668,7 +686,9 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == L'0' ? 8 : 10;
+    {
+      base = c == L'0' ? 8 : 10;
+    }
 
   /*
    * See strtol for comments as to the logic used.
@@ -678,15 +698,25 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
   cutoff /= (unsigned long)base;
   for (acc = 0, any = 0;; c = *s++) {
     if (ACE_OS::ace_isdigit(c))
-      c -= L'0';
+      {
+        c -= L'0';
+      }
     else if (ACE_OS::ace_isalpha(c))
-      c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+      {
+        c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+      }
     else
-      break;
+      {
+        break;
+      }
     if (c >= base)
-      break;
+      {
+        break;
+      }
     if (any < 0 || acc > cutoff || acc == cutoff && c > cutlim)
-      any = -1;
+      {
+        any = -1;
+      }
     else {
       any = 1;
       acc *= base;
@@ -728,7 +758,9 @@ ACE_OS::strtoul_emulation (char const *nptr,
       c = *s++;
     }
   else if (c == '+')
-    c = *s++;
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
       c == '0' && (*s == 'x' || *s == 'X'))
     {
@@ -737,22 +769,34 @@ ACE_OS::strtoul_emulation (char const *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == '0' ? 8 : 10;
+    {
+      base = c == '0' ? 8 : 10;
+    }
   cutoff = (unsigned long) ULONG_MAX / (unsigned long) base;
   cutlim = (unsigned long) ULONG_MAX % (unsigned long) base;
 
   for (acc = 0, any = 0;; c = *s++)
     {
       if (ACE_OS::ace_isdigit(c))
-        c -= '0';
+        {
+          c -= '0';
+        }
       else if (ACE_OS::ace_isalpha(c))
-        c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+        {
+          c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+        }
       else
-        break;
+        {
+          break;
+        }
       if (c >= base)
-        break;
+        {
+          break;
+        }
       if (any < 0 || acc > cutoff || acc == cutoff && c > cutlim)
-        any = -1;
+        {
+          any = -1;
+        }
       else
         {
           any = 1;
@@ -766,7 +810,9 @@ ACE_OS::strtoul_emulation (char const *nptr,
       errno = ERANGE;
     }
   else if (neg)
-    acc = -acc;
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
     *endptr = any ? (char *) s - 1 : (char *) nptr;
   return (acc);
@@ -797,7 +843,9 @@ ACE_OS::wcstoul_emulation (const wchar_t *nptr,
       c = *s++;
     }
   else if (c == L'+')
-    c = *s++;
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
       c == L'0' && (*s == L'x' || *s == L'X'))
     {
@@ -806,22 +854,34 @@ ACE_OS::wcstoul_emulation (const wchar_t *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == L'0' ? 8 : 10;
+    {
+      base = c == L'0' ? 8 : 10;
+    }
   cutoff = (unsigned long) ULONG_MAX / (unsigned long) base;
   cutlim = (unsigned long) ULONG_MAX % (unsigned long) base;
 
   for (acc = 0, any = 0;; c = *s++)
     {
       if (ACE_OS::ace_isdigit(c))
-        c -= L'0';
+        {
+          c -= L'0';
+        }
       else if (ACE_OS::ace_isalpha(c))
-        c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+        {
+          c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+        }
       else
-        break;
+        {
+          break;
+        }
       if (c >= base)
-        break;
+        {
+          break;
+        }
       if (any < 0 || acc > cutoff || acc == cutoff && c > cutlim)
-        any = -1;
+        {
+          any = -1;
+        }
       else
         {
           any = 1;
@@ -835,7 +895,9 @@ ACE_OS::wcstoul_emulation (const wchar_t *nptr,
       errno = ERANGE;
     }
   else if (neg)
-    acc = -acc;
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
     *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
   return (acc);
@@ -875,7 +937,9 @@ ACE_OS::strtoll_emulation (char const *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == '0' ? 8 : 10;
+    {
+      base = c == '0' ? 8 : 10;
+    }
 
   /*
    * See strtol for comments as to the logic used.
@@ -885,15 +949,25 @@ ACE_OS::strtoll_emulation (char const *nptr,
   cutoff /= (ACE_UINT64)base;
   for (acc = 0, any = 0;; c = *s++) {
     if (ACE_OS::ace_isdigit(c))
-      c -= '0';
+      {
+        c -= '0';
+      }
     else if (ACE_OS::ace_isalpha(c))
-      c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+      {
+        c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+      }
     else
-      break;
+      {
+        break;
+      }
     if (c >= base)
-      break;
+      {
+        break;
+      }
     if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
-      any = -1;
+      {
+        any = -1;
+      }
     else {
       any = 1;
       acc *= base;
@@ -944,7 +1018,9 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == L'0' ? 8 : 10;
+    {
+      base = c == L'0' ? 8 : 10;
+    }
 
   /*
    * See strtol for comments as to the logic used.
@@ -954,15 +1030,25 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
   cutoff /= (ACE_UINT64)base;
   for (acc = 0, any = 0;; c = *s++) {
     if (ACE_OS::ace_isdigit(c))
-      c -= L'0';
+      {
+        c -= L'0';
+      }
     else if (ACE_OS::ace_isalpha(c))
-      c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+      {
+        c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+      }
     else
-      break;
+      {
+        break;
+      }
     if (c >= base)
-      break;
+      {
+        break;
+      }
     if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
-      any = -1;
+      {
+        any = -1;
+      }
     else {
       any = 1;
       acc *= base;
@@ -1004,7 +1090,9 @@ ACE_OS::strtoull_emulation (char const *nptr,
       c = *s++;
     }
   else if (c == '+')
-    c = *s++;
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
       c == '0' && (*s == 'x' || *s == 'X'))
     {
@@ -1013,7 +1101,9 @@ ACE_OS::strtoull_emulation (char const *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == '0' ? 8 : 10;
+    {
+      base = c == '0' ? 8 : 10;
+    }
 
   cutoff = (ACE_UINT64) ACE_UINT64_MAX / (ACE_UINT64) base;
   cutlim = (ACE_UINT64) ACE_UINT64_MAX % (ACE_UINT64) base;
@@ -1021,15 +1111,25 @@ ACE_OS::strtoull_emulation (char const *nptr,
   for (acc = 0, any = 0;; c = *s++)
     {
       if (ACE_OS::ace_isdigit(c))
-        c -= '0';
+        {
+          c -= '0';
+        }
       else if (ACE_OS::ace_isalpha(c))
-        c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+        {
+          c -= ACE_OS::ace_isupper(c) ? 'A' - 10 : 'a' - 10;
+        }
       else
-        break;
+        {
+          break;
+        }
       if (c >= base)
-        break;
+        {
+          break;
+        }
       if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
-        any = -1;
+        {
+          any = -1;
+        }
       else
         {
           any = 1;
@@ -1043,7 +1143,9 @@ ACE_OS::strtoull_emulation (char const *nptr,
       errno = ERANGE;
     }
   else if (neg)
-    acc = -acc;
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
     *endptr = any ? (char *) s - 1 : (char *) nptr;
   return (acc);
@@ -1074,7 +1176,9 @@ ACE_OS::wcstoull_emulation (const wchar_t *nptr,
       c = *s++;
     }
   else if (c == L'+')
-    c = *s++;
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
       c == L'0' && (*s == L'x' || *s == L'X'))
     {
@@ -1083,7 +1187,9 @@ ACE_OS::wcstoull_emulation (const wchar_t *nptr,
       base = 16;
     }
   if (base == 0)
-    base = c == L'0' ? 8 : 10;
+    {
+      base = c == L'0' ? 8 : 10;
+    }
 
   cutoff = (ACE_UINT64) ACE_UINT64_MAX / (ACE_UINT64) base;
   cutlim = (ACE_UINT64) ACE_UINT64_MAX % (ACE_UINT64) base;
@@ -1091,15 +1197,25 @@ ACE_OS::wcstoull_emulation (const wchar_t *nptr,
   for (acc = 0, any = 0;; c = *s++)
     {
       if (ACE_OS::ace_isdigit(c))
-        c -= L'0';
+        {
+          c -= L'0';
+        }
       else if (ACE_OS::ace_isalpha(c))
-        c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+        {
+          c -= ACE_OS::ace_isupper(c) ? L'A' - 10 : L'a' - 10;
+        }
       else
-        break;
+        {
+          break;
+        }
       if (c >= base)
-        break;
+        {
+          break;
+        }
       if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim))
-        any = -1;
+        {
+          any = -1;
+        }
       else
         {
           any = 1;
@@ -1113,7 +1229,9 @@ ACE_OS::wcstoull_emulation (const wchar_t *nptr,
       errno = ERANGE;
     }
   else if (neg)
-    acc = -acc;
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
     *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
   return (acc);
@@ -1224,7 +1342,9 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
                                               perms);
 
       if (handle != ACE_INVALID_HANDLE)
-        return handle;
+        {
+          return handle;
+        }
     }
 
   errno = EEXIST;  // Couldn't create a unique temporary file.

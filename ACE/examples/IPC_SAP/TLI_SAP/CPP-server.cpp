@@ -23,10 +23,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Not sure why but reuse_addr set to true/1 causes problems for
   // FORE/XTI/ATM - this is now handled in ACE_TLI_Acceptor::open()
   if (peer_acceptor.open (addr, 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open"),
+                        -1);
+    }
 
   ACE_TLI_Stream new_stream;
 
@@ -62,15 +64,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         if (ACE_OS::write (ACE_STDOUT,
                            buf,
                            r_bytes) != r_bytes)
-          ACE_ERROR ((LM_ERROR,
-                      "%p\n",
-                      "ACE::send_n"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "%p\n",
+                        "ACE::send_n"));
+          }
 
       // Close new endpoint (listening endpoint stays open).
       if (new_stream.close () == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "close"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "close"));
+        }
     }
   /* NOTREACHED */
   return 0;

@@ -23,7 +23,9 @@ ACE_Argv_Type_Converter::ACE_Argv_Type_Converter (int &argc, wchar_t** argv)
   this->initialize ();
 
   for (int i = 0; i < argc; ++i)
-    this->char_argv_[i] = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (argv[i]));
+    {
+      this->char_argv_[i] = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (argv[i]));
+    }
 }
 #endif  // ACE_USES_WCHAR
 
@@ -40,7 +42,9 @@ ACE_Argv_Type_Converter::ACE_Argv_Type_Converter (int &argc, char **argv)
   this->initialize();
 
   for (int i = 0; i < argc; ++i)
-    this->wchar_argv_[i] = ACE_OS::strdup (ACE_TEXT_ANTI_TO_TCHAR (argv[i]));
+    {
+      this->wchar_argv_[i] = ACE_OS::strdup (ACE_TEXT_ANTI_TO_TCHAR (argv[i]));
+    }
 }
 #else
 {
@@ -60,7 +64,9 @@ ACE_Argv_Type_Converter::~ACE_Argv_Type_Converter ()
         }
 
       for (int i = 0; i < this->before_pass_argc_; ++i)
-        ACE_OS::free (this->char_argv_[i]);
+        {
+          ACE_OS::free (this->char_argv_[i]);
+        }
 
       delete [] this->char_argv_;
     }
@@ -73,7 +79,9 @@ ACE_Argv_Type_Converter::~ACE_Argv_Type_Converter ()
         }
 
       for (int i = 0; i < this->before_pass_argc_; ++i)
-        ACE_OS::free (this->wchar_argv_[i]);
+        {
+          ACE_OS::free (this->wchar_argv_[i]);
+        }
 
       delete [] this->wchar_argv_;
     }

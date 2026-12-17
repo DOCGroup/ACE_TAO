@@ -85,7 +85,9 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
   ACE_TCHAR cmd[16];
 
   if (debug_test)
-    ACE_OS::strcpy (cmd, ACE_TEXT ("-d"));
+    {
+      ACE_OS::strcpy (cmd, ACE_TEXT ("-d"));
+    }
   else
   {
     cmd[0] = ACE_TEXT ('\0');
@@ -147,11 +149,15 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
   pid_t const result = mgr.spawn (opts);
 
   if (result != ACE_INVALID_PID)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) spawned child: pid %d time %d %s\n"),
-                int (result), sleep_time, prio));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) spawned child: pid %d time %d %s\n"),
+                  int (result), sleep_time, prio));
+    }
   else
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn failed")));
+  }
 
   return result;
 }
@@ -198,14 +204,18 @@ public:
                     my_child,
                     result));
         if (result == ACE_INVALID_PID)
+        {
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+        }
         //test_status = 1;
       }
     else
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P) reaped child, pid %d: %d\n"),
-                  my_child,
-                  exitcode));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("(%P) reaped child, pid %d: %d\n"),
+                    my_child,
+                    exitcode));
+      }
     char tmp[10];
     order += ACE_OS::itoa (sleep_time_, tmp, 10);
     return 0;
@@ -316,25 +326,39 @@ run_main (int argc, ACE_TCHAR *argv[])
       check_process_priority(priority);
 
       if (priority == ABOVE_NORMAL_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'above normal'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'above normal'"));
+        }
       else if (priority == BELOW_NORMAL_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'below normal'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'below normal'"));
+        }
       else if (priority == HIGH_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'high'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'high'"));
+        }
       else if (priority == IDLE_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'idle'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'idle'"));
+        }
       else if (priority == NORMAL_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'normal'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'normal'"));
+        }
       else if (priority == REALTIME_PRIORITY_CLASS)
-        ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'realtime'"));
+        {
+          ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'realtime'"));
+        }
 #else
       prio[0] = ACE_TEXT ('\0');
 #endif
       if (debug_test)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%T: pid %P about to exit with code %d %s\n"),
-                    secs,
-                    prio));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("%T: pid %P about to exit with code %d %s\n"),
+                      secs,
+                      prio));
+        }
       ACE_END_LOG;
 
       return secs;
@@ -379,14 +403,18 @@ run_main (int argc, ACE_TCHAR *argv[])
                   child1,
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) reaped child1, pid %d: %d\n"),
-                child1,
-                exitcode));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) reaped child1, pid %d: %d\n"),
+                  child1,
+                  exitcode));
+    }
 
   // wait for a specific PID; another should finish first
   pid_t child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
@@ -407,14 +435,18 @@ run_main (int argc, ACE_TCHAR *argv[])
                   child3,
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) reaped child 3, pid %d: %d\n"),
-                child3,
-                exitcode));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) reaped child 3, pid %d: %d\n"),
+                  child3,
+                  exitcode));
+    }
 
   // Now wait for any...should get the one that finished earlier.
 
@@ -427,14 +459,18 @@ run_main (int argc, ACE_TCHAR *argv[])
                   child2,
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) reaped child 2, pid %d: %d\n"),
-                result,
-                exitcode));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) reaped child 2, pid %d: %d\n"),
+                  result,
+                  exitcode));
+    }
 
   // Try the timed wait functions
 
@@ -452,14 +488,18 @@ run_main (int argc, ACE_TCHAR *argv[])
                   child4,
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) reaped child 4 pid %d: %d\n"),
-                result,
-                exitcode));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) reaped child 4 pid %d: %d\n"),
+                  result,
+                  exitcode));
+    }
 
   // This one should timeout:
   pid_t child5 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
@@ -473,12 +513,16 @@ run_main (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("(%P) Error: expected wait to time out; got %d\n"),
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) Correctly timed out wait at child 5\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) Correctly timed out wait at child 5\n")));
+    }
 
   // Now wait indefinitely to clean up...
   result = mgr.wait (0, &exitcode);
@@ -490,14 +534,18 @@ run_main (int argc, ACE_TCHAR *argv[])
                   child5,
                   result));
       if (result == ACE_INVALID_PID)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) %p\n"), ACE_TEXT ("error")));
+      }
       test_status = 1;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P) reaped child 5, pid %d: %d\n"),
-                result,
-                exitcode));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P) reaped child 5, pid %d: %d\n"),
+                  result,
+                  exitcode));
+    }
 
   // Terminate a child process and make sure we can wait for it.
   pid_t child6 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
@@ -524,14 +572,18 @@ run_main (int argc, ACE_TCHAR *argv[])
           // Get the results of the termination.
 #if !defined(ACE_WIN32)
           if (WIFSIGNALED (status6) != 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P) child6 died on signal %d - correct\n"),
-                        WTERMSIG (status6)));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%P) child6 died on signal %d - correct\n"),
+                          WTERMSIG (status6)));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P) child6 should have died on signal, ")
-                        ACE_TEXT ("but didn't; exit status %d\n"),
-                        WEXITSTATUS (status6)));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P) child6 should have died on signal, ")
+                          ACE_TEXT ("but didn't; exit status %d\n"),
+                          WEXITSTATUS (status6)));
+            }
 #else
           ACE_DEBUG
             ((LM_DEBUG,
@@ -594,9 +646,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   size_t const nr_procs = mgr.managed ();
   if (nr_procs != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P) %d processes left in manager\n"),
-                nr_procs));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P) %d processes left in manager\n"),
+                  nr_procs));
+    }
 #endif /* defined (ACE_WIN32) */
 #endif // ACE_HAS_PROCESS_SPAWN
   ACE_END_TEST;

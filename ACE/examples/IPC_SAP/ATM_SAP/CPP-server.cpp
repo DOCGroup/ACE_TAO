@@ -18,10 +18,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   //int selector_specified = 0;
 
   if (argc > 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Usage: %s [selector]\n",
-                       argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Usage: %s [selector]\n",
+                         argv[0]),
+                        1);
+    }
 
   // Create a server address.
   ACE_ATM_Addr addr;
@@ -39,10 +41,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_HANDLE ret = peer_acceptor.open (addr, 5, params);
   if ( ret == ACE_INVALID_HANDLE )
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open"),
+                        -1);
+    }
 
   ACE_ATM_Stream new_stream;
   ACE_ATM_Addr local_addr;
@@ -140,9 +144,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Close new endpoint (listening endpoint stays open).
     if (new_stream.close () == -1)
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "close"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "%p\n",
+                    "close"));
+      }
   }
 
   /* NOTREACHED */

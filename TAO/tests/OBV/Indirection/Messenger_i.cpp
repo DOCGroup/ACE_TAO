@@ -78,7 +78,9 @@ char * Messenger_i::receive_list (::demo::value::idl::Node *node)
     for (i = 0; i < len; ++i)
     {
       if (l[i] == x)
+      {
         break;
+      }
       }
 
     if (l[i] == x)
@@ -96,7 +98,9 @@ char * Messenger_i::receive_list (::demo::value::idl::Node *node)
   {
     os << l[i]->id ();
     if (l[i]->next () != 0)
+    {
       os << " ";
+    }
   }
   return CORBA::string_dup (os.str ().c_str ());
 }

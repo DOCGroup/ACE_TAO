@@ -77,7 +77,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               task_list_[task_count++] = task;
             }
           else
+          {
             return -1;
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Job")) == 0)
         {
@@ -97,7 +99,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               this->job_list_[job_count++] = job;
             }
           else
+          {
             return -1;
+          }
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-POA")) == 0)
         {
@@ -118,7 +122,9 @@ Builder::init (int argc, ACE_TCHAR *argv[])
               this->poa_list_[poa_count++] = poa_holder;
             }
           else
+          {
             return -1;
+          }
         }
       else
         {

@@ -103,9 +103,11 @@ Sender::parse_args (int argc,
                                 -1);
 #else
             if (this->protocol_ == ACE_CString ("QoS_UDP"))
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "When rapi=0 protocol must not be QoS_UDP\n"),
-                                -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
+                                   "When rapi=0 protocol must not be QoS_UDP\n"),
+                                  -1);
+              }
 #endif //ACE_HAS_RAPI
             break;
         case 'r':
@@ -198,9 +200,11 @@ Sender::bind_to_receiver ()
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Receiver_MMdevice in Naming service\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Receiver_MMdevice in Naming service\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -346,11 +350,13 @@ Sender::pace_data ()
   inter_frame_time.set (1.0 / this->frame_rate_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %f / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %f / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {

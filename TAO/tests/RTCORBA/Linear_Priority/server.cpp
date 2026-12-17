@@ -191,7 +191,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         get_priority_lanes ("server",
@@ -207,7 +209,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       CORBA::Policy_var priority_model_policy =
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,

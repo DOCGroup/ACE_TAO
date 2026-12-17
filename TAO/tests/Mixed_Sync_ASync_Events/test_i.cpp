@@ -104,8 +104,10 @@ Test_Reply_i::request (
   ::A::FollowUp follow_up)
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "%N:%l:(%P:%t):Test_Reply_i::request\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%N:%l:(%P:%t):Test_Reply_i::request\n"));
+    }
 
   this->evh_.handle_followup (follow_up, counter);
 }
@@ -121,7 +123,9 @@ void Test_Reply_i::request_excep (
     this->evh_.opponent ()->shutdown ();
   }
   if (this->evh_.mode () == A::RM_SLAVE)
+  {
     this->evh_.orb ()->shutdown (0);
+  }
 }
 
 void
@@ -129,8 +133,10 @@ Test_Reply_i::report (
   void)
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "%N:%l:(%P:%t):Test_Reply_i::report\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%N:%l:(%P:%t):Test_Reply_i::report\n"));
+    }
 }
 
 void
@@ -145,7 +151,9 @@ Test_Reply_i::report_excep (
     this->evh_.opponent ()->shutdown ();
   }
   if (this->evh_.mode () == A::RM_SLAVE)
+  {
     this->evh_.orb ()->shutdown (0);
+  }
 }
 
 TestHandler::TestHandler (CORBA::ORB_ptr orb,

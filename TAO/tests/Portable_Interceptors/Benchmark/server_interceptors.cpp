@@ -52,7 +52,9 @@ Vault_Server_Request_Interceptor::receive_request (
         reinterpret_cast<const char *> (sc->context_data.get_buffer ());
 
       if (ACE_OS::strcmp (buf, "root123") != 0)
+      {
         throw CORBA::NO_PERMISSION ();
+      }
     }
 
   if (std::strcmp (op.in (), "update_records") == 0)
@@ -138,7 +140,9 @@ Vault_Server_Request_Context_Interceptor::receive_request (
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf, "root123") !=0)
+  {
     throw CORBA::NO_PERMISSION ();
+  }
 }
 
 void
