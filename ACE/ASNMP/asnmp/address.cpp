@@ -64,9 +64,13 @@ void Address::trim_white_space( char * ptr)
 unsigned char& Address::operator[]( const int position)
 {
   if ( position < MAX_ADDR_SZ)
-    return  address_buffer[ position];
+    {
+      return  address_buffer[ position];
+    }
   else
-    return address_buffer[0];
+    {
+      return address_buffer[0];
+    }
 }
 
 
@@ -102,18 +106,26 @@ bool operator>( Address const &lhs, Address const &rhs)
 bool operator>=( Address const &lhs,Address const &rhs)
 {
   if (( lhs > rhs) || ( lhs == rhs))
-    return true;
+    {
+      return true;
+    }
   else
-    return false;
+    {
+      return false;
+    }
 }
 
 // overloaded < operator, is a1 <= a2
 bool operator<=( Address const &lhs,Address const &rhs)
 {
   if (( lhs < rhs) || ( lhs == rhs))
-    return true;
+    {
+      return true;
+    }
   else
-    return false;
+    {
+      return false;
+    }
 }
 
 
@@ -132,9 +144,13 @@ bool operator<( Address const &lhs, Address const &rhs)
 bool operator==( Address const &lhs,char const *rhs)
 {
   if (!rhs && !lhs.valid())
+  {
     return true;
+  }
   if (std::strcmp( static_cast<char const *> (lhs), rhs)== 0)
+  {
     return true;
+  }
   else
     return false;
 }
@@ -304,12 +320,18 @@ int IpAddress::is_private() const
 {
  if (valid()) {
    if (address_buffer[0] == 10)
+   {
      return 1;
+   }
    if (address_buffer[0] == 172 && address_buffer[1] == 16)
+   {
      return 1;
+   }
    if (address_buffer[0] == 192 && address_buffer[1] == 168  &&
       address_buffer[2] == 0)
+   {
      return 1;
+   }
  }
   return 0;
 }
@@ -334,7 +356,9 @@ SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
     return *this;
+  }
 
   valid_flag = 0;       // will get set 1 if really valid
   iv_friendly_name_[0]=0;
@@ -363,7 +387,9 @@ IpAddress& IpAddress::operator=( IpAddress const &ipaddress)
 {
   // protect against assignment from itself
   if (this == std::addressof (ipaddress))
+  {
     return *this;
+  }
 
   valid_flag = ipaddress.valid_flag;
   iv_friendly_name_[0]=0;
@@ -387,7 +413,9 @@ SnmpSyntax *IpAddress::clone() const
 char const *IpAddress::resolve_hostname(int &status)
 {
   if ((iv_friendly_name_[0] == 0) && valid_flag)
+  {
     addr_to_friendly();
+  }
   status = iv_friendly_name_status_;
   return iv_friendly_name_;
 }
@@ -406,11 +434,15 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
   // 123456789012345
   // XXX.XXX.XXX.XXX
   if (!inaddr || (std::strlen (inaddr) > 30))
+  {
     return 0;
+  }
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
   if (std::strlen (temp) > 15)
+  {
     return 0;
+  }
 
   // must only have three dots
   // strtok will not catch this !
@@ -431,10 +463,14 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
     // verify that the token is all numerics
     w = ACE_OS::strlen( ip_token);
     if (w>3)
+    {
       return 0;
+    }
     for (z=0;z<w;z++)
       if (( ip_token[z] < '0') || ( ip_token[z] > '9'))
+      {
         return 0;
+      }
 
     value = ( unsigned int) ACE_OS::strtod(ip_token,0);
     if (( value > 0)&& ( value <=255))
@@ -454,7 +490,9 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
 
   // any parsing errors?
   if ( error_status)
-    return 0;
+    {
+      return 0;
+    }
 
   return 1;
 }
@@ -487,7 +525,9 @@ int IpAddress::parse_address( char const *inaddr)
         ACE_OS::strncpy( ds, ACE_OS::inet_ntoa(ipAddr), MAXHOSTNAMELEN);
 
         if ( !parse_dotted_ipstring( ds))
+        {
           return 0;
+        }
 
         // save the friendly name
         ACE_OS::strcpy( iv_friendly_name_, inaddr);
@@ -505,7 +545,7 @@ int IpAddress::parse_address( char const *inaddr)
 int IpAddress::addr_to_friendly()
 {
   in_addr ipAddr;
-  long result = ACE_OS::inet_addr(to_string());
+  long const result = ACE_OS::inet_addr(to_string());
   if (result == -1)
     return -1;    // expected a dotted quad!
 
@@ -590,10 +630,14 @@ void IpAddress::format_output()
 {
   // if valid format else null it
   if ( valid_flag)
-    ACE_OS::sprintf( (char *) output_buffer,"%d.%d.%d.%d",address_buffer[0],
-             address_buffer[1], address_buffer[2], address_buffer[3]);
+    {
+      ACE_OS::sprintf( (char *) output_buffer,"%d.%d.%d.%d",address_buffer[0],
+               address_buffer[1], address_buffer[2], address_buffer[3]);
+    }
   else
-    output_buffer[0] = 0;
+    {
+      output_buffer[0] = 0;
+    }
 }
 
 addr_type IpAddress::get_type() const
@@ -662,12 +706,16 @@ int Address_Iter::how_many_addresses()
 int Address_Iter::next (IpAddress &addr)
 {
   if (!entry_ || *entry_ == 0)
+  {
     return 1;
+  }
 
   IpAddress tmp(*entry_++); // return data
   addr = tmp;
   if (*entry_ == 0)
+  {
     return 1;
+  }
   return 0;
 }
 
@@ -790,14 +838,16 @@ SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag=0;         // will get set 1 if really valid
   if (val.valid()){
     switch (val.get_syntax()){
     case sNMP_SYNTAX_IPADDR:
     {
-      UdpAddress temp_udp(val.to_string());
+      UdpAddress const temp_udp(val.to_string());
       *this = temp_udp; // valid_flag is set by the udp assignment
     }
     break;
@@ -824,7 +874,9 @@ UdpAddress& UdpAddress::operator=( UdpAddress const &udpaddr)
 {
   // protect against assignment from itself
   if (this == std::addressof (udpaddr))
+  {
       return *this;
+  }
 
   (IpAddress &)*this = udpaddr; // use ancestor assignment for ipaddr value
   set_port(udpaddr.get_port()); // copy to port value
@@ -838,7 +890,9 @@ int UdpAddress::parse_address( char const *inaddr)
 
   unsigned short port = 0;
   if (inaddr && (std::strlen (inaddr) < MAXHOSTNAMELEN + 1))
-    ACE_OS::strcpy( buffer, inaddr);
+    {
+      ACE_OS::strcpy( buffer, inaddr);
+    }
   else {
     valid_flag = 0;
     return 0;
@@ -850,7 +904,9 @@ int UdpAddress::parse_address( char const *inaddr)
   char *tmp;
   tmp = ACE_OS::strstr( buffer,":");
   if (tmp==nullptr)
+  {
     tmp = ACE_OS::strstr(buffer,"/");
+  }
 
   if ( tmp != nullptr) {
     *tmp=0;   // null terminator
@@ -913,15 +969,21 @@ void UdpAddress::format_output()
                     IpAddress::to_string(),
                     get_port() );
   else
+  {
     output_buffer[0] = 0;
+  }
 }
 
 void NetbiosAddress::format_output()
 {
   if ( valid_flag)
-    std::memcpy(output_buffer, address_buffer, NETBIOSLEN);
+    {
+      std::memcpy(output_buffer, address_buffer, NETBIOSLEN);
+    }
   else
-    output_buffer[0] = 0;
+    {
+      output_buffer[0] = 0;
+    }
 }
 
 void NetbiosAddress::InitNBAddr(char const *inaddr)
@@ -991,7 +1053,9 @@ NetbiosAddress::NetbiosAddress( NetbiosAddress const& nbaddr)
 
   valid_flag = nbaddr.valid_flag;
   if (valid_flag)
+  {
      std::memcpy(address_buffer, nbaddr.address_buffer, NETBIOSLEN);
+  }
   NetbiosAddress::format_output();
 }
 
@@ -1031,7 +1095,9 @@ NetbiosAddress& NetbiosAddress::operator=( NetbiosAddress const &val)
 {
  // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag = 0;         // will set to 1 if really valid
   if (val.valid()) {
@@ -1067,7 +1133,9 @@ SnmpSyntax& NetbiosAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag = 0;         // will set to 1 if really valid
   if (val.valid()) {
@@ -1141,7 +1209,9 @@ IpxAddress::IpxAddress(IpxAddress const &ipxaddr)
   separator = '\0';
   valid_flag = ipxaddr.valid_flag;
   if (valid_flag)
+  {
      std::memcpy(address_buffer, ipxaddr.address_buffer, IPXLEN);
+  }
   IpxAddress::format_output();
 }
 
@@ -1186,7 +1256,9 @@ SnmpSyntax& IpxAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag=0;         // will set to 1 if really valid
   if (val.valid()){
@@ -1208,11 +1280,15 @@ IpxAddress& IpxAddress::operator=( IpxAddress const &ipxaddress)
 {
   // protect against assignment from itself
   if (this == std::addressof (ipxaddress))
+  {
       return *this;
+  }
 
   valid_flag = ipxaddress.valid_flag;
   if (valid_flag)
+  {
     std::memcpy(address_buffer, ipxaddress.address_buffer, IPXLEN);
+  }
   IpxAddress::format_output();
   return *this;
 }
@@ -1257,7 +1333,10 @@ int IpxAddress::parse_address( char const *inaddr)
   size_t z, tmplen;
 
   // save the orginal source
-  if (!inaddr || (std::strlen( inaddr) >(sizeof(temp)-1))) return 0;
+  if (!inaddr || (std::strlen( inaddr) >(sizeof(temp)-1)))
+  {
+    return 0;
+  }
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
   tmplen = std::strlen (temp);
@@ -1269,19 +1348,25 @@ int IpxAddress::parse_address( char const *inaddr)
   // XXXXXXXX-XXXXXX-XXXXXX 22 len
   // need at least 21 chars and no more than 22
   if ( (tmplen <21) || (tmplen >22))
+  {
     return 0;
+  }
 
   // convert the string to all lower case
   // this allows hex values to be in upper or lower
   for (z=0;z< tmplen;z++)
-    temp[z] = ACE_OS::ace_tolower(temp[z]);
+    {
+      temp[z] = ACE_OS::ace_tolower(temp[z]);
+    }
 
   // check for separated nodeid
   // if found remove it
   if (temp[15] == '-')
   {
      for(z=16;z<tmplen;z++)
-        temp[z-1] = temp[z];
+       {
+         temp[z-1] = temp[z];
+       }
      temp[tmplen-1] = 0;
   }
 
@@ -1291,7 +1376,9 @@ int IpxAddress::parse_address( char const *inaddr)
       ( separator != '.') &&
       ( separator != '-') &&
       ( separator != ' '))
+  {
     return 0;
+  }
 
   // separate the strings
   str1 = ( unsigned char *) temp;
@@ -1302,11 +1389,15 @@ int IpxAddress::parse_address( char const *inaddr)
 
   // check len of the network portion
   if ( std::strlen((char *) str1) != 8)
+  {
      return 0;
+  }
 
   // check len of mac portion
   if ( std::strlen( (char *) str2) != 12)
+  {
     return 0;
+  }
 
   // ok we like then lens, make sure that all chars are 0-f
   // check out the net id
@@ -1316,7 +1407,9 @@ int IpxAddress::parse_address( char const *inaddr)
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
       tmp++;
     else
-      return 0;
+      {
+        return 0;
+      }
 
   // check out the MAC address
   tmp = str2;
@@ -1325,7 +1418,9 @@ int IpxAddress::parse_address( char const *inaddr)
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
       tmp++;
     else
-      return 0;
+      {
+        return 0;
+      }
 
   // convert to target string
   tmp = str1;
@@ -1377,15 +1472,19 @@ char const * IpxAddress::to_string()
 void IpxAddress::format_output()
 {
   if ( valid_flag)
-    ACE_OS::sprintf((char *) output_buffer,
-            "%02x%02x%02x%02x%c%02x%02x%02x%02x%02x%02x",
-            address_buffer[0],address_buffer[1],
-            address_buffer[2],address_buffer[3],'-',
-            address_buffer[4],address_buffer[5],
-            address_buffer[6],address_buffer[7],
-            address_buffer[8],address_buffer[9]);
+    {
+      ACE_OS::sprintf((char *) output_buffer,
+              "%02x%02x%02x%02x%c%02x%02x%02x%02x%02x%02x",
+              address_buffer[0],address_buffer[1],
+              address_buffer[2],address_buffer[3],'-',
+              address_buffer[4],address_buffer[5],
+              address_buffer[6],address_buffer[7],
+              address_buffer[8],address_buffer[9]);
+    }
   else
-    output_buffer[0] = 0;
+    {
+      output_buffer[0] = 0;
+    }
 }
 
 // get the host id portion of an ipx address
@@ -1398,16 +1497,22 @@ int IpxAddress::get_hostid( MacAddress& mac)
                 address_buffer[4],
                 address_buffer[5], address_buffer[6], address_buffer[7],
                 address_buffer[8], address_buffer[9]);
-       MacAddress temp( buffer);
+       MacAddress const temp( buffer);
        // mac = (SnmpSyntax&) temp;
        mac = temp;
        if ( mac.valid())
-          return 1;
+         {
+           return 1;
+         }
        else
-          return 0;
+         {
+           return 0;
+         }
    }
    else
+   {
       return 0;
+   }
 }
 
 addr_type IpxAddress::get_type() const
@@ -1517,7 +1622,9 @@ SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag=0;         // will set to 1 if really valid
   if (val.valid()){
@@ -1526,7 +1633,7 @@ SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
       {
         // See if it is of the Ipx address family
         // This handles IpxSockAddress == IpxAddress
-        IpxSockAddress temp_ipx(val.to_string());
+        IpxSockAddress const temp_ipx(val.to_string());
         if (temp_ipx.valid()){
           *this = temp_ipx;             // ipxsock = ipxsock
         }
@@ -1550,7 +1657,9 @@ IpxSockAddress& IpxSockAddress::operator=( IpxSockAddress const &ipxaddr)
 {
   // protect against assignment from itself
   if (this == std::addressof (ipxaddr))
+  {
       return *this;
+  }
 
   (IpxAddress&)*this = ipxaddr;         // use ancestor assignment for ipx addr
   set_socket(ipxaddr.get_socket());     // copy socket value
@@ -1584,7 +1693,9 @@ void IpxSockAddress::format_output()
     ACE_OS::sprintf((char *) output_buffer,"%s/%d",
             IpxAddress::to_string(), get_socket());
   else
+  {
     output_buffer[0] = 0;
+  }
 }
 
 //-----[ IP Address parse Address ]---------------------------------
@@ -1594,7 +1705,9 @@ int IpxSockAddress::parse_address( char const *inaddr)
    unsigned short socketid=0;
 
    if (inaddr && (std::strlen (inaddr) < MAXHOSTNAMELEN))
-     ACE_OS::strcpy( buffer, inaddr);
+     {
+       ACE_OS::strcpy( buffer, inaddr);
+     }
    else
    {
      valid_flag = 0;
@@ -1655,7 +1768,9 @@ MacAddress::MacAddress(MacAddress const &macaddr)
 
   valid_flag = macaddr.valid_flag;
   if (valid_flag)
+  {
     std::memcpy(address_buffer, macaddr.address_buffer, MACLEN);
+  }
   format_output();
 }
 
@@ -1717,11 +1832,15 @@ MacAddress& MacAddress::operator=( MacAddress const &macaddress)
 {
   // protect against assignment from itself
   if (this == std::addressof (macaddress))
+  {
       return *this;
+  }
 
   valid_flag = macaddress.valid_flag;
   if (valid_flag)
+  {
     std::memcpy(address_buffer, macaddress.address_buffer, MACLEN);
+  }
   format_output();
   return *this;
 }
@@ -1730,7 +1849,9 @@ SnmpSyntax& MacAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag=0;         // will set to 1 if really valid
   if (val.valid()){
@@ -1769,18 +1890,25 @@ int MacAddress::parse_address( char const *inaddr)
   size_t z;
 
   // save the orginal source
-  if ( !inaddr || (std::strlen( inaddr) > 30)) return 0;
+  if ( !inaddr || (std::strlen( inaddr) > 30))
+  {
+    return 0;
+  }
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
 
   // bad total length check
   if (std::strlen (temp) != 17)
+  {
      return 0;
+  }
 
   // check for colons
   if ((temp[2] != ':')||(temp[5] != ':')||(temp[8]!=':')||(temp[11]!=':')
          ||(temp[14] !=':'))
+  {
      return 0;
+  }
 
   // strip off the colons
   tmp = ( unsigned char *) temp;
@@ -1798,7 +1926,9 @@ int MacAddress::parse_address( char const *inaddr)
 
   // convert to lower
   for(z=0;z<std::strlen(temp);z++)
-    temp[z] = ACE_OS::ace_tolower( temp[z]);
+    {
+      temp[z] = ACE_OS::ace_tolower( temp[z]);
+    }
 
 
   // check out the MAC address
@@ -1808,7 +1938,9 @@ int MacAddress::parse_address( char const *inaddr)
         ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
       tmp++;
     else
-      return 0;
+      {
+        return 0;
+      }
 
   // convert to target string
   tmp = (unsigned char *) temp;
@@ -1843,11 +1975,15 @@ char const * MacAddress::to_string()
 void MacAddress::format_output()
 {
   if ( valid_flag)
-    ACE_OS::sprintf(output_buffer,"%02x:%02x:%02x:%02x:%02x:%02x",address_buffer[0],
-                    address_buffer[1],address_buffer[2],address_buffer[3],
-                    address_buffer[4],address_buffer[5]);
+    {
+      ACE_OS::sprintf(output_buffer,"%02x:%02x:%02x:%02x:%02x:%02x",address_buffer[0],
+                      address_buffer[1],address_buffer[2],address_buffer[3],
+                      address_buffer[4],address_buffer[5]);
+    }
   else
+  {
     output_buffer[0] = 0;
+  }
 }
 
 addr_type MacAddress::get_type() const
@@ -1873,7 +2009,9 @@ void MacAddress::to_octet(OctetStr& octet) const
 SmiUINT32 GenAddress::get_syntax()
 {
    if (address != 0)
+   {
        return address->get_syntax ();
+   }
 
   return sNMP_SYNTAX_NULL;
 }
@@ -1936,7 +2074,9 @@ GenAddress::GenAddress( Address const &addr): address(0)
 
   address = static_cast<Address *> (addr.clone());
   if (address)
+  {
     valid_flag = address->valid();
+  }
 
   // Copy real address smival info into GenAddr smival
   // BOK: smival is generally not used for GenAddress, but
@@ -1976,7 +2116,9 @@ GenAddress::GenAddress (GenAddress const &addr)
 
   address = static_cast<Address *> (addr.address->clone());
   if (address)
+  {
     valid_flag = address->valid();
+  }
 
   // Copy real address smival info into GenAddr smival
   // BOK: smival is generally not used for GenAddress, but
@@ -2013,7 +2155,9 @@ GenAddress& GenAddress::operator= (GenAddress const &addr)
 {
   // protect against assignment from itself
   if (this == std::addressof (addr))
+  {
       return *this;
+  }
 
   valid_flag = 0;
   if (address) {
@@ -2022,10 +2166,14 @@ GenAddress& GenAddress::operator= (GenAddress const &addr)
   }
 
   if (addr.address)
+  {
     address = static_cast<Address *> ((addr.address)->clone());
+  }
 
   if (address)
+  {
     valid_flag = address->valid();
+  }
 
   // Copy real address smival info into GenAddr smival
   // BOK: smival is generally not used for GenAddress, but
@@ -2051,7 +2199,9 @@ SnmpSyntax& GenAddress::operator= (SnmpSyntax& val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
       return *this;
+  }
 
   valid_flag = 0;               // will get set to 1 if really valid
   if ( address != 0) {
@@ -2252,7 +2402,9 @@ GenAddress::operator char const *() const
   if ( address != 0)
     return static_cast<char const *> (*address);      // pass thru
   else
+  {
     return (char *)output_buffer;
+  }
 }
 
 // to_string form of the contained address
@@ -2261,7 +2413,9 @@ char const * GenAddress::to_string()
   if ( address != 0)
     return address->to_string();        // pass thru
   else
+  {
     return (char *)output_buffer;
+  }
 }
 
 // format output
@@ -2273,16 +2427,22 @@ void GenAddress::format_output()
 addr_type GenAddress::get_type() const
 {
   if (!valid())
-    return type_invalid;
+    {
+      return type_invalid;
+    }
   else
+  {
     return address->get_type();
+  }
 }
 
 // call the particular type class here
 void GenAddress::to_octet(OctetStr& octet) const
 {
   if (!valid())
+  {
     return;
+  }
 
   address->to_octet(octet);
 }
@@ -2344,10 +2504,14 @@ DecNetAddress& DecNetAddress::operator=( DecNetAddress const &decaddr)
 {
   // protect against assignment from itself
   if (this == std::addressof (decaddr))
+  {
       return *this;
+  }
   valid_flag = decaddr.valid_flag;
   if (valid_flag)
+  {
     std::memcpy(address_buffer, decaddr.address_buffer, DECNETLEN);
+  }
   format_output();
   return *this;
 }
@@ -2371,7 +2535,9 @@ SnmpSyntax& DecNetAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
     return *this;
+  }
 
   valid_flag = 0;       // will get set 1 if really valid
 
@@ -2400,10 +2566,14 @@ void DecNetAddress::format_output()
 {
   // if valid format else null it
   if ( valid_flag)
-    ACE_OS::sprintf( (char *) output_buffer,"%d.%d",address_buffer[0],
-             address_buffer[1]);
+    {
+      ACE_OS::sprintf( (char *) output_buffer,"%d.%d",address_buffer[0],
+               address_buffer[1]);
+    }
   else
+  {
     output_buffer[0] = 0;
+  }
 }
 
 int DecNetAddress::parse_address( char const *address)
@@ -2478,10 +2648,14 @@ AppleTalkAddress& AppleTalkAddress::operator=( AppleTalkAddress const &ataddr)
 {
   // protect against assignment from itself
   if (this == std::addressof (ataddr))
+  {
       return *this;
+  }
   valid_flag = ataddr.valid_flag;
   if (valid_flag)
+  {
     std::memcpy(address_buffer, ataddr.address_buffer, APPLETKLEN);
+  }
   format_output();
   return *this;
 }
@@ -2505,7 +2679,9 @@ SnmpSyntax& AppleTalkAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
   if (this == std::addressof (val))
+  {
     return *this;
+  }
 
   valid_flag = 0;       // will get set 1 if really valid
 
@@ -2534,10 +2710,14 @@ void AppleTalkAddress::format_output()
 {
   // if valid format else null it
   if ( valid_flag)
-    ACE_OS::sprintf( (char *) output_buffer,"%d.%d.%d", address_buffer[0],
-             address_buffer[1], address_buffer[3]);
+    {
+      ACE_OS::sprintf( (char *) output_buffer,"%d.%d.%d", address_buffer[0],
+               address_buffer[1], address_buffer[3]);
+    }
   else
+  {
     output_buffer[0] = 0;
+  }
 }
 
 int AppleTalkAddress::parse_address( char const *address)

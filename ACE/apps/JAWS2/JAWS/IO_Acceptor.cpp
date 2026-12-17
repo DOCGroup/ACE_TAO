@@ -55,14 +55,16 @@ JAWS_IO_Synch_Acceptor::open (ACE_INET_Addr const &local_sap, int backlog)
 int
 JAWS_IO_Synch_Acceptor::open (ACE_HANDLE const &socket)
 {
-  ACE_HANDLE handle = this->acceptor_.get_handle ();
+  ACE_HANDLE const handle = this->acceptor_.get_handle ();
   if (handle == socket)
   {
     return 0;
   }
 
   if (handle != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->acceptor_.get_handle ());
+  }
   this->acceptor_.set_handle (socket);
 
   return 0;
@@ -135,14 +137,16 @@ int
 JAWS_IO_Asynch_Acceptor::open (ACE_HANDLE const &socket)
 {
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
-  ACE_HANDLE handle = this->handle_;
+  ACE_HANDLE const handle = this->handle_;
   if (handle == socket)
   {
     return 0;
   }
 
   if (handle != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (handle);
+  }
   this->handle_ = socket;
 
   return 0;

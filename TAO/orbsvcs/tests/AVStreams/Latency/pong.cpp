@@ -41,7 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'r':
         {
-          CORBA::ULong l = ping_protocols.length ();
+          CORBA::ULong const l = ping_protocols.length ();
           ping_protocols.length (l + 1);
           ping_protocols[l] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         }
@@ -49,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 's':
         {
-          CORBA::ULong l = pong_protocols.length ();
+          CORBA::ULong const l = pong_protocols.length ();
           pong_protocols.length (l + 1);
           pong_protocols[l] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         }
@@ -230,7 +230,7 @@ Pong_Recv_Callback::receive_frame (ACE_Message_Block *frame,
 {
   // ACE_DEBUG ((LM_DEBUG,"Pong_Recv_Callback::receive_frame\n"));
 
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   for (ACE_Message_Block const *i = frame;
        i != nullptr;
        i = frame->cont ())
@@ -310,18 +310,20 @@ Ping_Send_Callback::handle_timeout (void *)
   ACE_hrtime_t stamp = ACE_OS::gethrtime ();
   std::memcpy (this->frame_.rd_ptr (), std::addressof (stamp), sizeof(stamp));
 
-  int result = this->protocol_object_->send_frame (std::addressof (this->frame_));
+  int const result = this->protocol_object_->send_frame (std::addressof (this->frame_));
   if (result < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Ping_Send_Callback::handle_timeout - send_frame - %p\n",
-                       ""),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Ping_Send_Callback::handle_timeout - send_frame - %p\n",
+                         ""),
+                        -1);
+    }
 
   if (send_throughput_base == 0)
     {
       send_throughput_base = stamp;
     }
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   send_latency.sample (now - send_throughput_base,
                        now - stamp);
 

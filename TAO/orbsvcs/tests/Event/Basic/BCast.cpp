@@ -114,7 +114,9 @@ EC_BCast::execute_test ()
   this->activate_tasks ();
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "BCast (%P|%t) suppliers are active\n"));
+  }
 
   ACE_Time_Value tv (30, 0);
   this->orb_->run (tv);

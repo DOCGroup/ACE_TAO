@@ -139,7 +139,9 @@ class My_HTTP_RequestHandler
             std::cout << this->in_length_ << "] " << ((this->read_length_ * 100) / this->in_length_) << "%";
           }
         else
+        {
           std::cout << "???]";
+        }
         std::cout.flush ();
       }
 
@@ -194,7 +196,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"), ACE::HTTPS::Context::instance ().has_trusted_ca ()));
     }
   if (ignore_verify)
+  {
     ACE::INet::SSL_CallbackManager::instance ()->set_certificate_callback (new ACE::INet::SSL_CertificateAcceptor);
+  }
 #endif
 
   std::cout << "Starting..." << std::endl;
@@ -269,7 +273,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           if (!outfile.empty ())
             std::cout << '\'' << outfile.c_str () << '\'' << std::endl;
           else
+          {
             std::cout << "(stdout)" << std::endl;
+          }
 
           (*sout) << urlin->rdbuf ();
           sout->flush ();

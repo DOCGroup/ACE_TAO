@@ -19,7 +19,7 @@ ServerIORInterceptor::establish_components (
   char const * permission = "ServerRequiresAuth";
 
   // arbitrary tag.
-  CORBA::ULong tagID = 9654;
+  constexpr CORBA::ULong tagID = 9654;
 
   IOP::TaggedComponent myTag;
 

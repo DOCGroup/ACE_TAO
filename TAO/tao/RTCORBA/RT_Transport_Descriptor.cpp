@@ -88,7 +88,9 @@ TAO_RT_Transport_Descriptor::is_equivalent (TAO_Transport_Descriptor_Interface c
 
   // Check if endpoint is equivalent.
   if (this->endpoint_->is_equivalent (rhs->endpoint_) == 0)
+  {
     return false;
+  }
 
   // Check the property_list_.
   TAO_RT_Transport_Descriptor_Property *current =
@@ -105,7 +107,9 @@ TAO_RT_Transport_Descriptor::is_equivalent (TAO_Transport_Descriptor_Interface c
       }
 
       if (current->is_equivalent (rhs_current) == 0)
+      {
         return false;
+      }
 
       current = current->next_;
       rhs_current = rhs_current->next_;

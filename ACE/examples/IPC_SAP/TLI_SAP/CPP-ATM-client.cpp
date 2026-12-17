@@ -12,10 +12,12 @@
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc < 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Usage: %s [-s selector] hostname [QoS in KB/sec]\n",
-                       argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Usage: %s [-s selector] hostname [QoS in KB/sec]\n",
+                         argv[0]),
+                        1);
+    }
 
   unsigned char selector = ACE_ATM_Addr::DEFAULT_SELECTOR;
   int selector_specified = 0;
@@ -63,10 +65,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // needed.  Therefore, we need to open the TLI_Stream before we
   // construct the options.
   if (cli_stream.open (ACE_XTI_ATM_DEVICE, O_RDWR, 0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open failed"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open failed"),
+                        1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "starting non-blocking connect\n"));
@@ -106,10 +110,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                    &optbuf) == -1)
     {
       if (errno != EWOULDBLOCK)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "connection failed"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "connection failed"),
+                            1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "starting timed connect\n"));
@@ -121,14 +127,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (con.complete (cli_stream,
                         &remote_addr,
                         std::addressof (tv)) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "connection failed"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "connection failed"),
+                            1);
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "connected to %s\n",
-                    remote_addr.addr_to_string ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "connected to %s\n",
+                      remote_addr.addr_to_string ()));
+        }
     }
 
   // Send data to server (correctly handles "incomplete writes").
@@ -139,17 +149,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (cli_stream.send_n (buf,
                            r_bytes,
                            0) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "send_n"),
-                        1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n",
+                           "send_n"),
+                          1);
+      }
 
   // Explicitly close the connection.
   if (cli_stream.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "close"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "close"),
+                        -1);
+    }
   return 0;
 }
 #else

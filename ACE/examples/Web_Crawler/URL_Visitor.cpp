@@ -35,9 +35,11 @@ URL_Download_Strategy::execute ()
   // Extract all the contents of the Stream and print them to the
   // file.
   while (this->iterator_.next (buffer) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "%s",
-                buffer.c_str ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%s",
+                  buffer.c_str ()));
+    }
 
   return 0;
 }
@@ -53,9 +55,11 @@ HTTP_Header_Processing_Strategy::execute ()
 {
   // Set the get() position.Necessary since later a peek is done.
   if (this->url_.stream ().get_char () == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n","Header Not Found"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n","Header Not Found"),
+                        -1);
+    }
   char line_buf[BUFSIZ + 1];
   ACE_CString line (line_buf);
   // Get the lines in the header iteratively and check for status info.
@@ -89,7 +93,7 @@ HTTP_Header_Processing_Strategy::execute ()
         {
           if (line.find ("text/html") != ACE_CString::npos)
             {
-              ACE_CString url_content_type("text/html");
+              ACE_CString const url_content_type("text/html");
               this->url_.content_type (url_content_type);
             }
         }
@@ -151,12 +155,16 @@ HTML_Body_Validation_Strategy::execute ()
              prev_location = prev_location.substring (0, i+1);
            }
           if (url[0] == '.' && url[1] == '/')
+          {
             url.set (&url[2], 1);
+          }
 
           url = prev_location + url;
         }
       else
+      {
         url.set (&url[7], 1);
+      }
       // Double slash at the end works!e.g www.cs.wustl.edu/~kirthika//
       if (url.find (".html") == url.npos)
         {
@@ -303,11 +311,13 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
 
   if (url.stream ().open (this->strat_connector_,
                           url.url_addr ()) == -1)
+  {
     return nullptr;
+  }
 
   // See if we can get connected and send the GET request via the
   // <HTTP_URL>.
-  int result = url.send_request ();
+  int const result = url.send_request ();
   if (result == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -315,9 +325,11 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
                   "send_request"));
       if (this->url_cache_.bind (url.url_addr (),
                                  URL_Status (URL_Status::STATUS_SERVICE_UNAVAILABLE)) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "bind"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "bind"));
+        }
       return nullptr;
     }
   // @@ Here's where we could check to see if the <url> was HTTP or
@@ -346,33 +358,41 @@ URL_Validation_Visitor::destroy ()
 int
 URL_Validation_Visitor::visit (HTTP_URL &http_url)
 {
-  int result = this->in_cache (http_url.url_addr ());
+  int const result = this->in_cache (http_url.url_addr ());
   if (result == 0)
     {
       Auto_Destroyer <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
 
       if (*vs == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_visitation_strategy_factory"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_visitation_strategy_factory"),
+                            -1);
+        }
 
       Auto_Destroyer <URL_Iterator> ihs (vs->make_header_iterator ());
       if (*ihs == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_header_iterator"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_header_iterator"),
+                            -1);
+        }
       Auto_Destroyer <URL_Processing_Strategy> phs (vs->make_header_strategy (**ihs));
       if (*phs == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_header_strategy"),
-                          -1);
-      int phs_result = phs->execute ();
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_header_strategy"),
+                            -1);
+        }
+      int const phs_result = phs->execute ();
       if (phs_result == -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Invalid "));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Invalid "));
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "URL with status %d %s\n",
@@ -382,9 +402,11 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
       // Store the http url in the cache.
       if (this->url_cache ().bind (http_url.url_addr (),
                                    http_url.reply_status ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n","url_cache.bind"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n","url_cache.bind"),
+                            -1);
+        }
 
       // Since it is invalid dont go further.
       if (phs_result == -1)
@@ -394,27 +416,35 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
 
       // Get back if the recurse option isnt set.
       if (OPTIONS::instance ()->recurse () != 1)
+      {
         return 0;
+      }
 
       Auto_Destroyer <URL_Iterator> is (vs->make_body_iterator ());
       if (*is == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_body_iterator"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_body_iterator"),
+                            -1);
+        }
 
       Auto_Destroyer <URL_Processing_Strategy> ps (vs->make_body_strategy (**is));
       if (*ps == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_body_strategy"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_body_strategy"),
+                            -1);
+        }
 
       if (ps->execute () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "body execute"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "body execute"),
+                            -1);
+        }
     }
   return 0;
 }
@@ -489,7 +519,7 @@ URL_Download_Visitor::make_visitation_strategy_factory (URL &url)
   // <HTTP_URL>.
   while (1)
     {
-      int retval = url.send_request ();
+      int const retval = url.send_request ();
       if (retval != -1)
       {
         break;
@@ -519,29 +549,37 @@ URL_Download_Visitor::visit (HTTP_URL &http_url)
   Auto_Destroyer <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
 
   if (*vs == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "make_visitation_strategy_factory"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "make_visitation_strategy_factory"),
+                        -1);
+    }
 
   Auto_Destroyer <URL_Iterator> is (vs->make_body_iterator ());
   if (*is == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "make_body_iterator"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "make_body_iterator"),
+                        -1);
+    }
 
   Auto_Destroyer <URL_Processing_Strategy> ps (vs->make_body_strategy (**is));
   if (*ps == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "make_body_strategy"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "make_body_strategy"),
+                        -1);
+    }
 
   if (ps->execute () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "body execute"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "body execute"),
+                        -1);
+    }
   return 0;
 }

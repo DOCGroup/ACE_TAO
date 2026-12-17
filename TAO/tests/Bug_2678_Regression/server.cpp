@@ -49,7 +49,9 @@ Test_impl::RunTest (AnySeq const &params)
         ACE_ERROR ((LM_ERROR, "ERROR, failed extract\n"));
       }
       else
-        ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n", inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
+        {
+          ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n", inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
+        }
     }
   }
 
@@ -67,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get reference to Root POA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
-      PortableServer::POAManager_var mgr = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = root_poa->the_POAManager ();
 
       PortableServer::LifespanPolicy_var lifespan =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -97,10 +99,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s\n",
+                             ior_output_file),
+                             1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 

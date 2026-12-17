@@ -174,7 +174,7 @@ ACE_Time_Value::set_msec (ACE_UINT64 const &ms)
 {
   // ACE_OS_TRACE ("ACE_Time_Value::set_msec");
   // Convert millisecond units to seconds;
-  ACE_UINT64 secs = ms / 1000;
+  ACE_UINT64 const secs = ms / 1000;
   this->tv_.tv_sec = static_cast<long> (secs);
   // Convert remainder to microseconds;
   this->tv_.tv_usec = static_cast<long>((ms - (secs * 1000)) * 1000);
@@ -243,12 +243,18 @@ operator > (ACE_Time_Value const &tv1,
 {
   // ACE_OS_TRACE ("operator >");
   if (tv1.sec () > tv2.sec ())
-    return 1;
+    {
+      return 1;
+    }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () > tv2.usec ())
-    return 1;
+    {
+      return 1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 /// True if tv1 >= tv2.
@@ -258,12 +264,18 @@ operator >= (ACE_Time_Value const &tv1,
 {
   // ACE_OS_TRACE ("operator >=");
   if (tv1.sec () > tv2.sec ())
-    return 1;
+    {
+      return 1;
+    }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () >= tv2.usec ())
-    return 1;
+    {
+      return 1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 /// Returns the value of the object as a timespec_t.

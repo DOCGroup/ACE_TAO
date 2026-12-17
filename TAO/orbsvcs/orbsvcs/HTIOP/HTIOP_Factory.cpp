@@ -8,7 +8,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "tao/IOPC.h"
 
-static const char the_prefix[] = "htiop";
+static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -80,13 +80,17 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-inside")) == 0)
         {
           if (++i < argc)
-            this->inside_ = ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i]));
+            {
+              this->inside_ = ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i]));
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_port")) == 0)
         {
           if (++i < argc)
-            proxy_port = static_cast<unsigned>
-              (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i])));
+            {
+              proxy_port = static_cast<unsigned>
+                (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i])));
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_host")) == 0)
         {

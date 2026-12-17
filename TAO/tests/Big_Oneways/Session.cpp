@@ -149,7 +149,9 @@ Session::start (Test::Session_List const &other_sessions)
   this->barrier_.wait ();
 
   if (this->running_ != 0)
+  {
     return;
+  }
 
   /// None of the threads are running, this session is useless at
   /// this point, report the problem and destroy the local objects

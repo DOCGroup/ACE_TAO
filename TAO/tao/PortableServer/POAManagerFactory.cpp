@@ -135,7 +135,7 @@ int
 TAO_POAManager_Factory::remove_poamanager (
   ::PortableServer::POAManager_ptr poamanager)
 {
-  int retval = this->poamanager_set_.remove (poamanager);
+  int const retval = this->poamanager_set_.remove (poamanager);
 
   if (retval == 0)
     {

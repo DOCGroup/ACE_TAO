@@ -1,7 +1,6 @@
 #include "ace/CDR_Stream.h"
 #include "ace/SString.h"
 #include "ace/Truncate.h"
-#include <cstring>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -1363,8 +1362,8 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs)
   char *buf = rhs.start_.base ();
 #endif /* ACE_LACKS_CDR_ALIGNMENT */
 
-  size_t rd_offset = rhs.start_.rd_ptr () - buf;
-  size_t wr_offset = rhs.start_.wr_ptr () - buf;
+  size_t const rd_offset = rhs.start_.rd_ptr () - buf;
+  size_t const wr_offset = rhs.start_.wr_ptr () - buf;
   this->start_.rd_ptr (rd_offset);
   this->start_.wr_ptr (wr_offset);
 
@@ -1934,7 +1933,9 @@ ACE_InputCDR::read_array (void* x,
       std::memcpy (x, buf, size*length);
 #else
       if (!this->do_byte_swap_ || size == 1)
-        std::memcpy (x, buf, size*length);
+        {
+          std::memcpy (x, buf, size*length);
+        }
       else
         {
           char *target = reinterpret_cast<char*> (x);
@@ -2065,7 +2066,9 @@ ACE_InputCDR::read_2 (ACE_CDR::UShort *x)
           *x = *reinterpret_cast<ACE_CDR::UShort*> (buf);
         }
       else
+      {
         ACE_CDR::swap_2 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::UShort*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2087,7 +2090,9 @@ ACE_InputCDR::read_4 (ACE_CDR::ULong *x)
           *x = *reinterpret_cast<ACE_CDR::ULong*> (buf);
         }
       else
+      {
         ACE_CDR::swap_4 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::ULong*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2110,7 +2115,9 @@ ACE_InputCDR::read_8 (ACE_CDR::ULongLong *x)
           *x = *reinterpret_cast<ACE_CDR::ULongLong *> (buf);
         }
       else
+      {
         ACE_CDR::swap_8 (buf, reinterpret_cast<char *> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::ULongLong *> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2135,7 +2142,9 @@ ACE_InputCDR::read_16 (ACE_CDR::LongDouble *x)
           *x = *reinterpret_cast<ACE_CDR::LongDouble *> (buf);
         }
       else
+      {
         ACE_CDR::swap_16 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::LongDouble*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2284,8 +2293,8 @@ ACE_InputCDR::exchange_data_blocks (ACE_InputCDR &cdr)
   cdr.start_.replace_data_block (dnb);
 
   // Exchange the flags information..
-  ACE_Message_Block::Message_Flags df = cdr.start_.self_flags ();
-  ACE_Message_Block::Message_Flags sf = this->start_.self_flags ();
+  ACE_Message_Block::Message_Flags const df = cdr.start_.self_flags ();
+  ACE_Message_Block::Message_Flags const sf = this->start_.self_flags ();
 
   cdr.start_.clr_self_flags (df);
   this->start_.clr_self_flags (sf);
@@ -2372,7 +2381,7 @@ ACE_InputCDR::clone_from (ACE_InputCDR &cdr)
   // the stream.
 
   // Actual bytes traversed
-  size_t rd_bytes = rd_ptr - nrd_ptr;
+  size_t const rd_bytes = rd_ptr - nrd_ptr;
   size_t wr_bytes = wr_ptr - nwr_ptr;
 
   ACE_CDR::mb_align (std::addressof (this->start_));

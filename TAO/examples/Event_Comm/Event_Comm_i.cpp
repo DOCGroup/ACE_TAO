@@ -95,8 +95,10 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
 
   // Check for wildcard case first.
   if (ACE_OS::strcmp (filtering_criteria, "") == 0)
-    ACE_ALLOCATOR (compile_buffer,
-                   ACE_OS::strdup (""));
+    {
+      ACE_ALLOCATOR (compile_buffer,
+                     ACE_OS::strdup (""));
+    }
   else
   {
 #if defined (ACE_HAS_REGEX)
@@ -255,8 +257,10 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
     }
 
   if (found == 0)
-    throw Event_Comm::Notifier::CannotUnsubscribe (
-      "The Consumer and filtering criteria were not found.");
+    {
+      throw Event_Comm::Notifier::CannotUnsubscribe (
+        "The Consumer and filtering criteria were not found.");
+    }
 }
 
 /// Disconnects all consumers, giving them the @a reason.
@@ -301,12 +305,16 @@ Notifier_i::disconnect (char const *reason)
   this->map_.close ();
 
   if (count == 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "there was 1 consumer\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "there was 1 consumer\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "there were %d consumers\n",
-                count));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "there were %d consumers\n",
+                  count));
+    }
 }
 
 /// Notifies all consumers whose filtering criteria match the @a event.
@@ -324,7 +332,7 @@ Notifier_i::push (Event_Comm::Event const &event)
 
   for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
     {
-      Event_Comm::Consumer_ptr consumer_ref = me->int_id_->consumer ();
+      Event_Comm::Consumer_ptr const consumer_ref = me->int_id_->consumer ();
       ACE_ASSERT (consumer_ref != nullptr);
 
 #if defined (ACE_HAS_REGEX)
@@ -360,12 +368,16 @@ Notifier_i::push (Event_Comm::Event const &event)
     }
 
   if (count == 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "there was 1 consumer\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "there was 1 consumer\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "there were %d consumers\n",
-                count));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "there were %d consumers\n",
+                  count));
+    }
 }
 
 // -------------

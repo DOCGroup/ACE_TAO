@@ -40,8 +40,10 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (IOR == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Please specify the IOR\n")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Please specify the IOR\n")), -1);
+    }
 
   return 0;
 }

@@ -57,16 +57,20 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
   // of objects with each POA and other info
 
   if (this->parse_args () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%N:%l) Demux_Test_Client::init - "
-                       "parse_args failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%N:%l) Demux_Test_Client::init - "
+                         "parse_args failed\n"),
+                        -1);
+    }
 
   if (this->init_operation_db () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%N:%l) Demux_Test_Client::init - "
-                       "init_operation_db failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%N:%l) Demux_Test_Client::init - "
+                         "init_operation_db failed\n"),
+                        -1);
+    }
 
   // now read all the IORS
   CORBA::ULong i, j;
@@ -193,9 +197,11 @@ Demux_Test_Client::parse_args ()
       case 's':
         this->step_ = ACE_OS::atoi (get_opts.opt_arg ());
         if (this->step_ > this->num_objs_)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "%d exceeds the no. of Objs specified"),
-                            this->step_);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "%d exceeds the no. of Objs specified"),
+                              this->step_);
+          }
         break;
       case '?':
       default:
@@ -220,8 +226,10 @@ Demux_Test_Client::parse_args ()
       // open default IOR file
       this->ior_fp_ = ACE_OS::fopen ("ior.dat", "r");
       if (this->ior_fp_ == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to open file ior.dat for reading\n"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to open file ior.dat for reading\n"), -1);
+        }
     }
   return 0;
 }

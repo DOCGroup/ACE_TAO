@@ -508,10 +508,12 @@ TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TA
   else if (type == "consumer_admin")
   {
     if (DEBUG_LEVEL)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) EventChannel reload consumer_admin %d\n")
-                  , static_cast<int> (id)
-                  ));
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("(%P|%t) EventChannel reload consumer_admin %d\n")
+                    , static_cast<int> (id)
+                    ));
+      }
 
     // call special builder method to reload
     TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();
@@ -531,10 +533,12 @@ TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TA
   else if (type == "supplier_admin")
   {
     if (DEBUG_LEVEL)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) EventChannel reload supplier_admin %d\n")
-                  , static_cast<int> (id)
-                  ));
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("(%P|%t) EventChannel reload supplier_admin %d\n")
+                    , static_cast<int> (id)
+                    ));
+      }
     TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();
 
     TAO_Notify_SupplierAdmin * sa = bld->build_supplier_admin (
@@ -556,7 +560,7 @@ TAO_Notify_ProxyConsumer *
 TAO_Notify_EventChannel::find_proxy_consumer (TAO_Notify::IdVec & id_path, size_t position)
 {
   TAO_Notify_ProxyConsumer * result {};
-  size_t path_size = id_path.size ();
+  size_t const path_size = id_path.size ();
   if (position < path_size)
   {
     TAO_Notify_SupplierAdmin_Find_Worker find_worker;
@@ -574,7 +578,7 @@ TAO_Notify_ProxySupplier *
 TAO_Notify_EventChannel::find_proxy_supplier (TAO_Notify::IdVec & id_path, size_t position)
 {
   TAO_Notify_ProxySupplier * result {};
-  size_t path_size = id_path.size ();
+  size_t const path_size = id_path.size ();
   if (position < path_size)
   {
     TAO_Notify_ConsumerAdmin_Find_Worker find_worker;

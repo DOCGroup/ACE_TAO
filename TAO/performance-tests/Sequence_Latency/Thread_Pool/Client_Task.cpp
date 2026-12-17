@@ -123,7 +123,7 @@ Client_Task::test_short_seq ()
 
       (void) this->roundtrip_->test_short_method (sl, start);
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       this->latency_.sample (now - start);
     }
 }

@@ -36,7 +36,9 @@ TAO_UIOP_Connector::open (TAO_ORB_Core *orb_core)
 
   // Create our connect strategy
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   // Our connect creation strategy
   TAO_UIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
@@ -74,16 +76,20 @@ TAO_Profile *
 TAO_UIOP_Connector::corbaloc_scan (char const *str, size_t &len)
 {
   if (this->check_prefix (str) != 0)
+  {
     return nullptr;
+  }
 
   char const *separator = std::strchr (str,'|');
   if (separator == nullptr)
     {
       if (TAO_debug_level)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "TAO (%P|%t) - TAO_UIOP_CONNECTOR::corbaloc_scan error: "
-                    "explicit terminating charactor '|' is missing from <%C>",
-                    str));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "TAO (%P|%t) - TAO_UIOP_CONNECTOR::corbaloc_scan error: "
+                      "explicit terminating charactor '|' is missing from <%C>",
+                      str));
+        }
       return nullptr;
     }
   len = separator - str;
@@ -96,7 +102,9 @@ TAO_UIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   TAO_UIOP_Endpoint *uiop_endpoint = this->remote_endpoint (endpoint);
 
   if (uiop_endpoint == nullptr)
+  {
     return -1;
+  }
 
    ACE_UNIX_Addr const &remote_address = uiop_endpoint->object_addr ();
 
@@ -127,23 +135,29 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                                      ACE_Time_Value *max_wait_time)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
-                ACE_TEXT ("looking for UIOP connection.\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
+                  ACE_TEXT ("looking for UIOP connection.\n")));
+    }
 
   TAO_UIOP_Endpoint *uiop_endpoint =
     this->remote_endpoint (desc.endpoint ());
 
   if (uiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   ACE_UNIX_Addr const &remote_address =
     uiop_endpoint->object_addr ();
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
-                ACE_TEXT ("making a new connection\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
+                  ACE_TEXT ("making a new connection\n")));
+    }
 
   // Get the right synch options
   ACE_Synch_Options synch_options;
@@ -183,9 +197,11 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
                                                      max_wait_time))
             {
               if (TAO_debug_level > 2)
-                TAOLIB_ERROR ((LM_ERROR, "TAO (%P|%t) - UIOP_Connector::"
-                                      "make_connection, "
-                                      "wait for completion failed\n"));
+                {
+                  TAOLIB_ERROR ((LM_ERROR, "TAO (%P|%t) - UIOP_Connector::"
+                                        "make_connection, "
+                                        "wait for completion failed\n"));
+                }
             }
         }
       else
@@ -200,11 +216,13 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
     {
       // Give users a clue to the problem.
       if (TAO_debug_level > 3)
+        {
           TAOLIB_ERROR ((LM_ERROR,
                       "TAO (%P|%t) - UIOP_Connector::make_connection, "
                       "connection to <%C> failed (%p)\n",
                       uiop_endpoint->rendezvous_point (),
                       ACE_TEXT("errno")));
+        }
 
       return nullptr;
     }
@@ -224,12 +242,14 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   // At this point, the connection has be successfully created
   // connected or not connected, but we have a connection.
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO (%P|%t) - UIOP_Connector::make_connection, "
-                "new %C connection to <%C> on Transport[%H]\n",
-                transport->is_connected() ? "connected" : "not connected",
-                uiop_endpoint->rendezvous_point (),
-                svc_handler->peer ().get_handle ()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO (%P|%t) - UIOP_Connector::make_connection, "
+                  "new %C connection to <%C> on Transport[%H]\n",
+                  transport->is_connected() ? "connected" : "not connected",
+                  uiop_endpoint->rendezvous_point (),
+                  svc_handler->peer ().get_handle ()));
+    }
 
   // Add the handler to Cache
   int retval =
@@ -271,11 +291,13 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
       (void) transport->close_connection ();
 
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "TAO (%P|%t) - UIOP_Connector [%B]::make_connection, "
-                    "could not register the transport "
-                    "in the reactor.\n",
-                    transport->id ()));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      "TAO (%P|%t) - UIOP_Connector [%B]::make_connection, "
+                      "could not register the transport "
+                      "in the reactor.\n",
+                      transport->id ()));
+        }
 
       return nullptr;
     }
@@ -337,12 +359,16 @@ TAO_UIOP_Connector::check_prefix (char const *endpoint)
       && ACE_OS::strncasecmp (endpoint,
                               protocol[0],
                               len0) == 0)
-    return 0;
+    {
+      return 0;
+    }
   else if (slot == len1
            && ACE_OS::strncasecmp (endpoint,
                                    protocol[1],
                                    len1) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   return -1;
   // Failure: not an UIOP IOR DO NOT throw an exception here.
@@ -358,13 +384,17 @@ TAO_UIOP_Endpoint *
 TAO_UIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_UIOP_PROFILE)
+  {
     return nullptr;
+  }
 
   TAO_UIOP_Endpoint *uiop_endpoint =
     dynamic_cast<TAO_UIOP_Endpoint *> (endpoint);
 
   if (uiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   return uiop_endpoint;
 }

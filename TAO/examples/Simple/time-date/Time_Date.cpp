@@ -55,7 +55,7 @@ DLL_ORB::init (int argc, ACE_TCHAR *argv[])
   // Prevent TAO from registering with the ACE_Object_Manager so
   // that it can be dynamically unloaded successfully.
 
-  int register_with_object_manager = 0;
+  constexpr int register_with_object_manager = 0;
   if (TAO_Singleton_Manager::instance ()->init (register_with_object_manager) == -1)
     {
 //       ACE_ERROR_RETURN ((LM_ERROR,
@@ -83,9 +83,11 @@ DLL_ORB::init (int argc, ACE_TCHAR *argv[])
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                            1);
+        }
 
       this->poa_ =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -177,10 +179,12 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
         ACE_Dynamic_Service<DLL_ORB>::instance (this->orb_.c_str ());
 
       if (orb == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("can't find %C in the Service Repository\n"),
-                           this->orb_.c_str ()),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("can't find %C in the Service Repository\n"),
+                             this->orb_.c_str ()),
+                            -1);
+        }
 
       Time_Date_i * servant {};
       ACE_NEW_THROW_EX (servant,
@@ -210,11 +214,13 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
         {
           FILE *output_file = ACE_OS::fopen (this->ior_output_file_, "w");
           if (output_file == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Unable to open %s for writing (%p)\n"),
-                               this->ior_output_file_,
-                               ACE_TEXT ("fopen")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Unable to open %s for writing (%p)\n"),
+                                 this->ior_output_file_,
+                                 ACE_TEXT ("fopen")),
+                                -1);
+            }
           ACE_OS::fprintf (output_file,
                            "%s",
                            str.in ());

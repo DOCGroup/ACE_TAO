@@ -6,7 +6,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get a reference to the RootPOA
       CORBA::Object_var poa_object =
@@ -17,7 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager
-      PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       // Activate the POA Manager
       poa_manager->activate ();
@@ -26,7 +26,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       corbaname_Status_i status_i;
 
       // Activate it to obtain the reference
-      corbaname::Status_var status = status_i._this ();
+      corbaname::Status_var const status = status_i._this ();
 
       // Get a reference to Naming Context
       CORBA::Object_var naming_context_object =

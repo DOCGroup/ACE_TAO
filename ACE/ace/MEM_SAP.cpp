@@ -18,9 +18,13 @@ ACE_MEM_SAP::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   if (this->shm_malloc_ != nullptr)
-    this->shm_malloc_->dump ();
+    {
+      this->shm_malloc_->dump ();
+    }
   else
-    ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_MEM_SAP uninitialized.\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_MEM_SAP uninitialized.\n")));
+    }
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -77,12 +81,14 @@ ACE_MEM_SAP::close_shm_malloc ()
 {
   ACE_TRACE ("ACE_MEM_SAP::close_shm_malloc");
 
-  int retv = -1;
+  int const retv = -1;
 
   if (this->shm_malloc_ != nullptr)
     if (this->shm_malloc_->release (1) == 0)
-      ACE_Process_Mutex::unlink (this->shm_malloc_->memory_pool ().
-                                 mmap ().filename ());
+      {
+        ACE_Process_Mutex::unlink (this->shm_malloc_->memory_pool ().
+                                   mmap ().filename ());
+      }
 
   delete this->shm_malloc_;
   this->shm_malloc_ = nullptr;

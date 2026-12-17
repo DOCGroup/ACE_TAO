@@ -46,9 +46,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (IOR == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Please specify the IOR for the servant\n"),
+                        -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -62,7 +64,7 @@ do_calls (test_ptr test)
       for (int i = 1; i <= iterations; i++)
         {
           // Invoke the doit() method of the test reference.
-          CORBA::Long result = test->doit ();
+          CORBA::Long const result = test->doit ();
 
           // Print the result of doit () method of the test reference.
           ACE_DEBUG ((LM_DEBUG,

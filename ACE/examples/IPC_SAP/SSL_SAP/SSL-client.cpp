@@ -206,15 +206,19 @@ Options::shared_client_test (u_short port,
 
   if (con.connect (cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("connection failed")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("connection failed")),
+                        0);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
-                remote_addr.get_host_name (),
-                remote_addr.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
+                  remote_addr.get_host_name (),
+                  remote_addr.get_port_number ()));
+    }
 
   // Allocate the transmit buffer.
   char *buf;
@@ -267,7 +271,9 @@ Options::oneway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         std::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -326,7 +332,9 @@ Options::twoway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         std::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
 
     // Transmit <request> to the server.
       else
@@ -362,7 +370,7 @@ Options::twoway_client_test (void *)
   ACE_Time_Value tv;
 
   timer.elapsed_time_incr (tv);
-  double real_time = static_cast<double> (tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ());
+  double const real_time = static_cast<double> (tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ());
   double messages_per_sec =
     iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
@@ -404,10 +412,12 @@ run_client ()
   if (ACE_Thread_Manager::instance ()->spawn_n (
            OPTIONS::instance ()->threads (),
            OPTIONS::instance ()->thr_func ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("spawn_n")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("spawn_n")),
+                        1);
+    }
   else
     {
       ACE_Thread_Manager::instance ()->wait ();

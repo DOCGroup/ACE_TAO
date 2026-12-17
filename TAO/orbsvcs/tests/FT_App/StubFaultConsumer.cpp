@@ -161,9 +161,11 @@ int StubFaultConsumer::init (CORBA::ORB_ptr orb,
     this->orb_->resolve_initial_references (TAO_OBJID_ROOTPOA);
 
   if (CORBA::is_nil (poa_object.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                        -1);
+    }
 
   // Get the POA object.
   this->poa_ =
@@ -241,7 +243,7 @@ void StubFaultConsumer::push_structured_event(CosNotification::StructuredEvent c
     ));
   CosNotification::FilterableEventBody const & filterable = notification.filterable_data;
 
-  size_t propertyCount = filterable.length ();
+  size_t const propertyCount = filterable.length ();
   for (size_t nProp = 0; nProp < propertyCount; ++nProp)
   {
     CosNotification::Property const & property = filterable[nProp];

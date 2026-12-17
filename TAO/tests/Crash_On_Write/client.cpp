@@ -61,7 +61,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -81,14 +83,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int exception_count = 0;
       for (int i = 0; i != iterations; ++i)
         {
-          int result = single_iteration (oneway_receiver.in ());
+          int const result = single_iteration (oneway_receiver.in ());
           if (result)
-            exception_count++;
+            {
+              exception_count++;
+            }
           else
+          {
             normal_count++;
+          }
 
           if (i % 100 == 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "Finished iteration %d\n", i));
+          }
 
           // Let's not waste any more time than we have to.
           if (exception_count > 10 && normal_count > 0)

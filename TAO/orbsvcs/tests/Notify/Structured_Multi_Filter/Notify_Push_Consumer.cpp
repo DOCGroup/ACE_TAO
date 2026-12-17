@@ -144,12 +144,18 @@ Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent co
   event.filterable_data[2].value >>= type;
 
   if (consumerFilter_ == OrOp)
-    validate(type != 1 || group != 1);
+    {
+      validate(type != 1 || group != 1);
+    }
   else if (consumerFilter_ == AndOp)
-    validate(type != 1 && group != 1);
+    {
+      validate(type != 1 && group != 1);
+    }
 
   if (supplierFilter_ == OrOp)
-    validate(type != 0 || group != 0);
+    {
+      validate(type != 0 || group != 0);
+    }
   else if (supplierFilter_ == AndOp)
     validate(type != 0 && group != 0);
 

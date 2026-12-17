@@ -62,7 +62,7 @@ Test_Long_Sequence::init_parameters (Param_Test_ptr)
   Generator *gen = GENERATOR::instance (); // value generator
 
   // get some sequence length (not more than 10)
-  CORBA::ULong len = (CORBA::ULong) (gen->gen_long () % 10) + 1;
+  CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % 10) + 1;
 
   // set the length of the sequence
   this->in_->length (len);
@@ -90,7 +90,7 @@ Test_Long_Sequence::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::LongSeq_out out (this->out_.out ());
+      CORBA::LongSeq_out const out (this->out_.out ());
 
       this->ret_ = objref->test_long_sequence (this->in_.in (),
                                                this->inout_.inout (),
@@ -147,7 +147,9 @@ Test_Long_Sequence::print_values ()
                   this->in_[i]));
     }
   if (!this->in_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); i++)
     {
@@ -158,7 +160,9 @@ Test_Long_Sequence::print_values ()
                   this->inout_[i]));
     }
   if (!this->inout_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->out_.ptr () && (i < this->out_->length ()); i++)
     {
@@ -169,7 +173,9 @@ Test_Long_Sequence::print_values ()
                   this->out_[i]));
     }
   if (!this->out_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nout sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); i++)
     {
@@ -180,6 +186,8 @@ Test_Long_Sequence::print_values ()
                   this->ret_[i]));
     }
   if (!this->ret_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
 }

@@ -168,7 +168,9 @@ ACE_UPIPE_Stream::recv (char *buffer,
               // Return the number of bytes read before we timed out.
               return static_cast<ssize_t> (bytes_read);
             else
-              return -1;
+              {
+                return -1;
+              }
           }
       }
 

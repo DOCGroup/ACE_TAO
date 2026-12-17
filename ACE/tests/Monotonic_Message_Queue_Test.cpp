@@ -129,10 +129,12 @@ int
 MyTask::start (int num_threads)
 {
   if (this->activate (THR_NEW_LWP, num_threads) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p.\n"),
-                       ACE_TEXT ("unable to activate thread pool")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p.\n"),
+                         ACE_TEXT ("unable to activate thread pool")),
+                        -1);
+    }
 
   return 0;
 }
@@ -149,14 +151,18 @@ MyTask::stop ()
     }
 
   if (this->wait () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p.\n"),
-                ACE_TEXT ("unable to stop thread pool")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p.\n"),
+                  ACE_TEXT ("unable to stop thread pool")));
+    }
 
   if (this->delete_reactor () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p.\n"),
-                ACE_TEXT ("unable to delete reactor")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p.\n"),
+                  ACE_TEXT ("unable to delete reactor")));
+    }
 
   return 0;
 }
@@ -266,9 +272,11 @@ timeout_test ()
   // the test should succeed.
 
   if (!test_handler.trigger_in (ACE_Time_Value (5, 0)))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                        "(%P|%t) Unable to schedule trigger.\n"),
-                      false);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                          "(%P|%t) Unable to schedule trigger.\n"),
+                        false);
+    }
 
   if (!mq.is_empty ())
     {

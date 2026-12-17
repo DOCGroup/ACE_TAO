@@ -12,7 +12,9 @@ Peer_Handler_i::request (CORBA::Long retval)
   static int i = 0;
   i++;
   if (i % 100 == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%P|%t) %d replies received\n", i));
+  }
   this->peer_->reply (retval);
 }
 
@@ -64,7 +66,7 @@ Peer_i::reply (CORBA::Long result)
 CORBA::Long
 Peer_i::request (CORBA::Long id)
 {
-  ACE_Time_Value tv  = this->delay_;
+  ACE_Time_Value const tv = this->delay_;
   ACE_OS::sleep (tv);
 
   return id;
@@ -110,7 +112,7 @@ Peer_Task::svc ()
 {
   for (int i = 0; i != this->iterations_; ++i)
     {
-      CORBA::ULong l = this->the_peers_.length ();
+      CORBA::ULong const l = this->the_peers_.length ();
       for (CORBA::ULong j = 0; j != l; ++j)
         {
           try
@@ -126,7 +128,9 @@ Peer_Task::svc ()
             }
         }
       if (i % 100 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) %d requests sent\n", i));
+      }
     }
   return 0;
 }

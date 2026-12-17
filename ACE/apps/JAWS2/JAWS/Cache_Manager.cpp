@@ -55,7 +55,9 @@ JAWS_Strdup_String::~JAWS_Strdup_String ()
   if (this->c_ && --*(this->c_) == 0)
     {
       if (this->s_)
+      {
         ACE_OS::free (this->s_);
+      }
       delete this->c_;
     }
   this->s_ = nullptr;
@@ -73,7 +75,9 @@ JAWS_Strdup_String::operator = (char const *s)
   if (this->c_ && --*(this->c_) == 0)
     {
       if (this->s_)
+      {
         ACE_OS::free (this->s_);
+      }
       delete this->c_;
     }
   this->c_ = new int (1);
@@ -91,7 +95,9 @@ JAWS_Strdup_String::operator = (JAWS_Strdup_String const &s)
   if (this->c_ && --*(this->c_) == 0)
     {
       if (this->s_)
+      {
         ACE_OS::free (this->s_);
+      }
       delete this->c_;
     }
   this->c_ = s.c_;

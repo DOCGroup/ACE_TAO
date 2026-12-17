@@ -22,7 +22,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       ACE_CDR::mb_align (std::addressof (mb));
       mb.wr_ptr (i);
 
-      CORBA::Double dbl = i;
+      CORBA::Double const dbl = i;
 
       TAO_OutputCDR cdr;
       cdr.write_ulong (i); // length
@@ -51,7 +51,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
       CORBA::Double read_dbl;
       if (input.read_double (read_dbl) == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Failure reading double...\n"));
+      }
 
       if (!ACE::is_equal (read_dbl, dbl))
         {

@@ -78,7 +78,7 @@ struct My_Task : public ACE_Task_Base
      TEST_TRACE ("My_Task::svc");
      ACE_Reactor *r = ACE_Reactor::instance ();
      r->owner (ACE_OS::thr_self ());
-     int rv = r->run_reactor_event_loop ();
+     int const rv = r->run_reactor_event_loop ();
      if (rv < 0)
        {
          ACE_ERROR ((LM_ERROR,
@@ -114,10 +114,12 @@ run_main (int, ACE_TCHAR *[])
 
   My_Acceptor acceptor;
   if (-1 == acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &)))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("acceptor open")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("acceptor open")),
+                        1);
+    }
   ACE_INET_Addr listen_addr;
   acceptor.acceptor ().get_local_addr (listen_addr);
 #if defined (ACE_HAS_IPV6)
@@ -136,7 +138,7 @@ run_main (int, ACE_TCHAR *[])
                                            ACE_Time_Value(0));
 
   My_Task task;
-  int activated = task.activate ();
+  int const activated = task.activate ();
   if (activated < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

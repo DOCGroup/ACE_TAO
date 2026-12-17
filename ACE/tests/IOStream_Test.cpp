@@ -101,7 +101,9 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
     for (*buf++ = c;
          (void *) stream.get (c) && !ACE_OS::ace_isspace (c);
          *buf++ = c)
-      continue;
+      {
+        continue;
+      }
   else
     for (; (void *) stream.get (c) && c != '"'; *buf++ = c)
       if (c == '\\')
@@ -331,9 +333,11 @@ server (void *arg = 0)
         }
 
       if (buf.length () > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s ",
-                    buf.c_str ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s ",
+                      buf.c_str ()));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -393,18 +397,22 @@ spawn ()
   ACE_SOCK_Acceptor acceptor;
 
   if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) %p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT (" (%P|%t) %p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 #if defined (ACE_HAS_THREADS)
   else if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (server),
                                                   &acceptor,
                                                   THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning server thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning server thread")),
+                        -1);
+    }
 
   // Wait for the client and server thread to exit.
   ACE_Thread_Manager::instance ()->wait ();
@@ -424,11 +432,15 @@ spawn ()
         ACE_INET_Addr server_addr;
 
         if (acceptor.get_local_addr (server_addr) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("get_local_addr")));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("%p\n"),
+                        ACE_TEXT ("get_local_addr")));
+          }
         else
-          client ((void *) std::addressof (server_addr));
+          {
+            client ((void *) std::addressof (server_addr));
+          }
         ACE_END_LOG;
         break;
       }

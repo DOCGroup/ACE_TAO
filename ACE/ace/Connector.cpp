@@ -248,9 +248,11 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::make_svc_handler (SVC_HANDLER *&sh)
   ACE_TRACE ("ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::make_svc_handler");
 
   if (sh == nullptr)
-    ACE_NEW_RETURN (sh,
-                    SVC_HANDLER,
-                    -1);
+    {
+      ACE_NEW_RETURN (sh,
+                      SVC_HANDLER,
+                      -1);
+    }
 
   // Set the reactor of the newly created <SVC_HANDLER> to the same
   // reactor that this <Connector> is using.
@@ -291,7 +293,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::activate_svc_handler (SVC_HANDLER *s
       return -1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_CONNECTOR> PEER_CONNECTOR &
@@ -500,7 +504,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_i
       if (sh_copy == nullptr)
         {
           if (sh)
-            sh->close (CLOSE_DURING_NEW_CONNECTION);
+            {
+              sh->close (CLOSE_DURING_NEW_CONNECTION);
+            }
         }
       else if (*sh_copy)
         (*sh_copy)->close (CLOSE_DURING_NEW_CONNECTION);
@@ -553,7 +559,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::cancel (SVC_HANDLER *sh)
     }
 
   // find_handler() increments handler's refcount; ensure we decrement it.
-  ACE_Event_Handler_var safe_handler (handler);
+  ACE_Event_Handler_var const safe_handler (handler);
 
   NBCH *nbch =
     dynamic_cast<NBCH *> (handler);
@@ -566,7 +572,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::cancel (SVC_HANDLER *sh)
   SVC_HANDLER *tmp_sh {};
 
   if (nbch->close (tmp_sh) == false)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -762,7 +770,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::close ()
         }
 
       // find_handler() incremented handler's refcount; ensure it's decremented
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
       NBCH *nbch = dynamic_cast<NBCH *> (handler);
       if (nbch == nullptr)
         {
@@ -830,7 +838,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::info (ACE_TCHAR **strp, size_t lengt
                     ACE_TEXT ("# connector factory\n"));
 
   if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
@@ -951,7 +961,9 @@ ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::ACE_Strategy_Connector
   ACE_TRACE ("ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::ACE_Strategy_Connector");
 
   if (this->open (reactor, cre_s, conn_s, con_s, flags) == -1)
-    ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_Strategy_Connector::ACE_Strategy_Connector")));
+    {
+      ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_Strategy_Connector::ACE_Strategy_Connector")));
+    }
 }
 
 template <typename SVC_HANDLER, typename PEER_CONNECTOR>

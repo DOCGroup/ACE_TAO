@@ -118,13 +118,15 @@ High_Priority_Task::open (void *)
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "setprio failed"), -1);
+      }
 
       return svc ();
     }
   else
     {
-      long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+      long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
       if (this->activate (flags, 1, 0, this->priority_) == -1)
@@ -145,7 +147,9 @@ High_Priority_Task::svc ()
   int prio;
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) High: prio = %d, priority_ = %d\n",
               prio, this->priority_));
@@ -220,19 +224,23 @@ Low_Priority_Task::open (void *)
       ACE_Thread::self (thr_handle);
 
       if (ACE_Thread::setprio (thr_handle, priority_) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "setprio failed"), -1);
+      }
 
       return svc ();
     }
   else
     {
-  long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+  long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
   if (this->activate (flags, 1, 0, this->priority_) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "(%P|%t) task activation failed, exiting!\n%a",
                 -1));
+  }
   return 0;
     }
 }
@@ -245,7 +253,9 @@ Low_Priority_Task::svc ()
   int prio;
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "getprio failed"), -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Low: prio = %d, priority_ = %d\n",
               prio, this->priority_));
@@ -265,7 +275,9 @@ Low_Priority_Task::svc ()
                      n/2 /* max_factor */);
 
       if (low_yield)
+      {
         ACE_OS::thr_yield ();
+      }
     }
 
   ACE_DEBUG ((LM_INFO, "Low completed %u iterations\n", iterations));
@@ -293,14 +305,18 @@ get_options (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 2)
         high_iterations = ACE_OS::atoi (get_opt.opt_arg ());
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: high iterations must be >= 2\n"),
                           -1);
+      }
       break;
     case 'l':
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 2)
         low_iterations = ACE_OS::atoi (get_opt.opt_arg ());
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: low iterations must be >= 2\n"), -1);
+      }
       break;
     case 'n':
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 1)
@@ -359,7 +375,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   u_int i;
 
   if (get_options (argc, argv))
+  {
     ACE_OS::exit (-1);
+  }
 
   // Enable FIFO scheduling
   if (ACE_OS::sched_params (
@@ -369,11 +387,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_SCOPE_PROCESS)) != 0)
     {
       if (ACE_OS::last_error () == EPERM)
+      {
         ACE_DEBUG ((LM_MAX, "preempt: user is not superuser, "
                     "so remain in time-sharing class\n"));
+      }
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%n: ACE_OS::sched_params failed\n%a"),
                           -1);
+      }
     }
 
   High_Priority_Task *high_priority_task;

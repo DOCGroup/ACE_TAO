@@ -55,7 +55,7 @@ TAO_Query_Only_Offer_Iterator::next_n (CORBA::ULong n,
 {
   offers = new CosTrading::OfferSeq;
 
-  CORBA::ULong sequence_size = static_cast<CORBA::ULong> (this->offers_.size ());
+  CORBA::ULong const sequence_size = static_cast<CORBA::ULong> (this->offers_.size ());
   CORBA::ULong offers_in_sequence = (n < sequence_size) ? n : sequence_size;
   offers->length (offers_in_sequence);
 
@@ -99,7 +99,9 @@ TAO_Offer_Iterator_Collection::
 add_offer_iterator (CosTrading::OfferIterator_ptr offer_iter)
 {
   if (! CORBA::is_nil (offer_iter))
+  {
     this->iters_.enqueue_tail (offer_iter);
+  }
 }
 
 CORBA::Boolean
@@ -136,7 +138,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
           CORBA::release (iter);
         }
       else
+      {
         this->iters_.enqueue_head (iter);
+      }
 
       // Merge it with the passed set.
       offset = offers->length ();
@@ -149,7 +153,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   // Determine if we have anything left to offer.
   if (this->iters_.is_empty ())
+  {
     return_value = false;
+  }
 
   return return_value;
 }

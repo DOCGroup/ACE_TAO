@@ -62,7 +62,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
   poa_manager->activate ();
 
   // Resolve the Notification Factory.
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Find the EventChannel created by the supplier.
   CosNotifyChannelAdmin::ChannelIDSeq_var channel_seq = ecf->get_all_channels ();
@@ -214,12 +214,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                                -1);
+            }
           else
-            ACE_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            {
+              ACE_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            }
         }
 
       orb_run_task.thr_mgr ()->wait ();

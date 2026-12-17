@@ -127,7 +127,10 @@ TAO_RTScheduler_Current::lookup(RTScheduling::Current::IdType const & id)
     {
       return DT._retn ();
     }
-  else return RTScheduling::DistributableThread::_nil ();
+  else
+  {
+    return RTScheduling::DistributableThread::_nil ();
+  }
 }
 
 /// Returns a null reference if the distributable thread is not known to the
@@ -513,7 +516,7 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
                        CORBA::ULong stack_size)
 {
   // Activate thread.
-  long default_flags = THR_NEW_LWP | THR_JOINABLE;
+  long const default_flags = THR_NEW_LWP | THR_JOINABLE;
   long flags =
     default_flags |
     this->orb_->orb_params ()->scope_policy () |
@@ -547,9 +550,11 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
                       ) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                          -1);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                            -1);
+        }
     }
   return 0;
 }

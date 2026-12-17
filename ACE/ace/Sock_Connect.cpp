@@ -151,10 +151,12 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
     }
 
   if (s == ACE_INVALID_HANDLE)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_OS::socket")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_OS::socket")),
+                        -1);
+    }
 
   struct ifconf ifc;
   char buf[BUFSIZ];
@@ -165,11 +167,13 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
   // Get interface structure and initialize the addresses using UNIX
   // techniques
   if (ACE_OS::ioctl (s, SIOCGIFCONF_CMD, (char *) &ifc) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE::get_bcast_addr:")
-                       ACE_TEXT ("ioctl (get interface configuration)")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE::get_bcast_addr:")
+                         ACE_TEXT ("ioctl (get interface configuration)")),
+                        -1);
+    }
 
   struct ifreq *ifr = ifc.ifc_req;
 
@@ -268,10 +272,12 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
           if (ACE_OS::ioctl (s,
                              SIOCGIFBRDADDR,
                              (char *) &if_req) == -1)
-            ACELIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("ACE::get_bcast_addr:")
-                        ACE_TEXT ("ioctl (get broadaddr)")));
+            {
+              ACELIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("ACE::get_bcast_addr:")
+                          ACE_TEXT ("ioctl (get broadaddr)")));
+            }
           else
             {
               std::memcpy (&ip_addr,
@@ -283,20 +289,26 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
                               sizeof host_addr);
 
               if (handle == ACE_INVALID_HANDLE)
-                ACE_OS::close (s);
+                {
+                  ACE_OS::close (s);
+                }
 
               bcast_addr = host_addr;
               return 0;
             }
         }
       else
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("ACE::get_bcast_addr:")
-                    ACE_TEXT ("Broadcast is not enabled for this interface.")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("ACE::get_bcast_addr:")
+                      ACE_TEXT ("Broadcast is not enabled for this interface.")));
+        }
 
       if (handle == ACE_INVALID_HANDLE)
-        ACE_OS::close (s);
+        {
+          ACE_OS::close (s);
+        }
 
       bcast_addr = host_addr;
       return 0;
@@ -334,10 +346,12 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
     }
 
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                   ACE_TEXT ("canonical host name is %C\n"),
-                   hostname));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                     ACE_TEXT ("canonical host name is %C\n"),
+                     hostname));
+    }
 
   return 0;
 #else // below, ACE_LACKS_GETNAMEINFO
@@ -381,10 +395,12 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
      }
 
    if (ACE::debug())
-     ACELIB_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                 ACE_TEXT ("canonical host name is %C\n"),
-                 hp->h_name));
+     {
+       ACELIB_DEBUG ((LM_DEBUG,
+                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                   ACE_TEXT ("canonical host name is %C\n"),
+                   hp->h_name));
+     }
 
    // check if the canonical name is the FQDN
    if (!ACE_OS::strchr(hp->h_name, '.'))
@@ -458,7 +474,9 @@ get_ip_interfaces_win32 (size_t &count,
   // Get an (overlapped) DGRAM socket to test with
   sock = socket (AF_INET, SOCK_DGRAM, 0);
   if (sock == INVALID_SOCKET)
-    return -1;
+    {
+      return -1;
+    }
 
   DWORD bytes;
   status = WSAIoctl(sock,
@@ -689,10 +707,12 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   ACE_HANDLE handle = ACE::get_handle();
 
   if (handle == ACE_INVALID_HANDLE)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE::get_ip_interfaces:open")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE::get_ip_interfaces:open")),
+                        -1);
+    }
 
   size_t num_ifs = 0;
 
@@ -884,11 +904,13 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
   int if_num = 0;
 # endif /* SIOCGLIFNUM */
   if (ACE_OS::ioctl (handle, cmd, (caddr_t)&if_num) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE::count_interfaces:")
-                       ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE::count_interfaces:")
+                         ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
+                        -1);
+    }
 # if defined (SIOCGLIFNUM)
   how_many = if_num.lifn_count;
 # else
@@ -1033,7 +1055,10 @@ ip_check (int &ipvn_enabled, int pf)
     {
 #if defined (ACE_WIN32)
       static bool recursing = false;
-      if (recursing) return 1;
+      if (recursing)
+        {
+          return 1;
+        }
 
       // as of the release of Windows 2008, even hosts that have IPv6 interfaces disabled
       // will still permit the creation of a PF_INET6 socket, thus rendering the socket
@@ -1055,7 +1080,10 @@ ip_check (int &ipvn_enabled, int pf)
       delete [] if_addrs;
 
       // If the list of interfaces is empty, we've tried too quickly. Assume enabled, but don't cache the result
-      if (!if_cnt) return 1;
+      if (!if_cnt)
+        {
+          return 1;
+        }
 
       ipvn_enabled = found ? 1 : 0;
 #else

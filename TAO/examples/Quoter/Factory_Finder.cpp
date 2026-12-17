@@ -49,17 +49,21 @@ Quoter_Factory_Finder_Server::init (int argc,
                                                argv);
 
       if (initvalue == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "init"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "init"),
+                            -1);
+        }
 
       // Activate the POA manager
       exception_message = "While activating the POA manager";
-      int result = this->orb_manager_.activate_poa_manager ();
+      int const result = this->orb_manager_.activate_poa_manager ();
 
       if (result == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "activate_poa_manager"), -1);
+      }
 
       // Copy them, because parse_args expects them there.
       this->argc_ = argc;
@@ -79,11 +83,15 @@ Quoter_Factory_Finder_Server::init (int argc,
 
       // Print the IOR.
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Factory Finder: IOR is: <%C>\n", str.in ()));
+      }
 
       // Register the Quoter Factory Finder with the Naming Service
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG,"Factory Finder: Trying to get a reference to the Naming Service.\n"));
+      }
 
       // Get the Naming Service object reference.
       exception_message = "While resolving the Name Service";
@@ -91,8 +99,10 @@ Quoter_Factory_Finder_Server::init (int argc,
         orb_manager_.orb()->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (namingObj_var.in ()))
-        ACE_ERROR ((LM_ERROR,
-                    " (%P|%t) Unable get the Naming Service.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      " (%P|%t) Unable get the Naming Service.\n"));
+        }
 
       // Narrow the object reference to a Naming Context.
       exception_message = "While narrowing the Naming Context";
@@ -113,8 +123,10 @@ Quoter_Factory_Finder_Server::init (int argc,
         CosNaming::NamingContext::_narrow (quoterNamingObj_var.in ());
 
       if (this->debug_level_ >= 2)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Factory Finder: Have a proper reference to the Quoter Naming Context.\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Factory Finder: Have a proper reference to the Quoter Naming Context.\n"));
+        }
 
       // Bind the QuoterFactory Finder to the IDL_Quoter naming
       // context.
@@ -130,8 +142,10 @@ Quoter_Factory_Finder_Server::init (int argc,
                                       ff_obj.in ());
 
       if (this->debug_level_ >= 2)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Factory_Finder: Bound the Quoter Factory Finder to the Quoter Naming Context.\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Factory_Finder: Bound the Quoter Factory Finder to the Quoter Naming Context.\n"));
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -147,8 +161,10 @@ int
 Quoter_Factory_Finder_Server::run ()
 {
   if (this->debug_level_ >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "\nQuoter Example: Quoter_Factory_Finder_Server is running\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nQuoter Example: Quoter_Factory_Finder_Server is running\n"));
+    }
 
   orb_manager_.orb()->run ();
 
@@ -198,10 +214,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int result = quoter_Factory_Finder_Server.init (argc, argv);
+      int const result = quoter_Factory_Finder_Server.init (argc, argv);
 
       if (result == -1)
-        return 1;
+        {
+          return 1;
+        }
       else
         {
           quoter_Factory_Finder_Server.run ();

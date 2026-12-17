@@ -21,7 +21,9 @@ HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
 HTTP_Parse_URL::~HTTP_Parse_URL ()
 {
   if (this->url_)
+  {
     ACE_OS::free (this->url_);
+  }
   this->url_ = 0;
   this->scheme_ = 0;
   this->user_ = 0;
@@ -37,10 +39,14 @@ HTTP_Parse_URL::init( char const *url )
    // Should really reset completely and cleanly here before
    // doing anything else!
    if ( url == nullptr )
+   {
       return;
+   }
 
    if ( url_ )
+   {
       ACE_OS::free( url_ );
+   }
 
    url_ = ACE_OS::strdup( url );
    if ( url_ == nullptr )
@@ -89,7 +95,9 @@ HTTP_Parse_URL::parse_url ()
   this->parse_host (p);
 
   while (*p == '/')
-    p++;
+    {
+      p++;
+    }
 
   if (*p == '\0')
     {
@@ -331,9 +339,13 @@ HTTP_Parse_URL::is_cgi (char const *path)
 
   yes = (ACE_OS::strchr (path, '?') != nullptr);
   if (!yes && (std::strlen (path) >= 3))
+  {
     yes = (ACE_OS::strstr (path, "cgi") != nullptr);
+  }
   if (!yes)
+  {
     yes = (ACE_OS::strstr (path, "asp") != nullptr);
+  }
 
   this->is_cgi_ = yes;
 }

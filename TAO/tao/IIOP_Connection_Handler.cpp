@@ -180,7 +180,9 @@ TAO_IIOP_Connection_Handler::open (void*)
                                 TCP_NODELAY,
                                 (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
+  {
     return -1;
+  }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
   if (protocol_properties.keep_alive_)
@@ -289,11 +291,13 @@ TAO_IIOP_Connection_Handler::open (void*)
   }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
-                ACE_TEXT("The local addr is <%C:%d>\n"),
-                local_addr.get_host_addr (),
-                local_addr.get_port_number()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
+                  ACE_TEXT("The local addr is <%C:%d>\n"),
+                  local_addr.get_host_addr (),
+                  local_addr.get_port_number()));
+    }
 
   if (local_addr == remote_addr)
     {
@@ -534,7 +538,7 @@ TAO_IIOP_Connection_Handler::process_listen_point_list (
   len = 1;
   for (CORBA::ULong i = 0; i < len; ++i)
     {
-      IIOP::ListenPoint listen_point = listen_list[i];
+      IIOP::ListenPoint const listen_point = listen_list[i];
 
       // since the supplied host/port could be unresolvable, the assigning
       // constructor of the INET addr should not be as it will emit an error

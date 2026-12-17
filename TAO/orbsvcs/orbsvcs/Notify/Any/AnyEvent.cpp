@@ -39,8 +39,10 @@ CORBA::Boolean
 TAO_Notify_AnyEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter) const
 {
   if (DEBUG_LEVEL > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                "TAO_Notify_AnyEvent::do_match ()\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
+                  "TAO_Notify_AnyEvent::do_match ()\n"));
+    }
 
   return filter->match (*this->event_);
 }
@@ -49,8 +51,10 @@ void
 TAO_Notify_AnyEvent_No_Copy::push (TAO_Notify_Consumer *consumer) const
 {
   if (DEBUG_LEVEL > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                "TAO_Notify_AnyEvent::push\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
+                  "TAO_Notify_AnyEvent::push\n"));
+    }
 
   consumer->push (*this->event_);
 }
@@ -90,7 +94,7 @@ TAO_Notify_AnyEvent_No_Copy::push_no_filtering (Event_Forwarder::ProxyPushSuppli
 void
 TAO_Notify_AnyEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
 {
-  const ACE_CDR::Octet ANY_CODE = MARSHAL_ANY;
+  constexpr ACE_CDR::Octet ANY_CODE = MARSHAL_ANY;
   cdr.write_octet (ANY_CODE);
   cdr << (*this->event_);
 }

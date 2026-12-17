@@ -200,10 +200,14 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
 
 #ifdef KOKYU_DSRT_LOGGING
   if (found == 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d found in ready queue\n", thr_handle));
+    }
   else
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d not found in ready queue\n",
                   thr_handle));
+    }
 #endif
 
   if (found == 0 && flag == BLOCK)
@@ -223,7 +227,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
                       ACE_TEXT ("thr_setprio failed")));
         }
 
-      int rc = this->cancel_schedule (guid);
+      int const rc = this->cancel_schedule (guid);
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t): update schedule for block done\n"));

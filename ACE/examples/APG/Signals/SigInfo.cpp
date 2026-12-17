@@ -141,7 +141,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   MySignalHandler h1;
   ACE_Reactor::instance ()->register_handler (signalSet, std::addressof (h1));
-  pid_t childPid = ACE_OS::fork ();
+  pid_t const childPid = ACE_OS::fork ();
   if (childPid == 0)      // This is the parent process.
     {
       // Exclude B

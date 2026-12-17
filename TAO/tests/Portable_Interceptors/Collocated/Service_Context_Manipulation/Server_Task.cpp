@@ -26,9 +26,11 @@ Server_Task::svc ()
        PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Panic: nil RootPOA\n"),
-                         1);
+       {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            " (%P|%t) Panic: nil RootPOA\n"),
+                           1);
+       }
 
      PortableServer::POAManager_var poa_manager =
        root_poa->the_POAManager ();
@@ -37,7 +39,7 @@ Server_Task::svc ()
 
      Visual_i *vi {};
      ACE_NEW_RETURN (vi, Visual_i (sorb_.in ()), 1);
-     PortableServer::ServantBase_var server_impl = vi;
+     PortableServer::ServantBase_var const server_impl = vi;
 
      PortableServer::ObjectId_var id =
        root_poa->activate_object (server_impl.in ());

@@ -73,7 +73,9 @@ Default_Dispatcher_Impl::activate_i ()
   int i;
 
   if (this->activated_)
-    return 0;
+    {
+      return 0;
+    }
 
   for(i=0; i<ntasks_; ++i)
     {
@@ -126,7 +128,9 @@ Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd, QoSDescriptor 
   //@@VS - We should insert this into the lowest prio queue.
   //How do we know that the last queue is the lowest prio queue.
   if (task == nullptr)
-    task = tasks_[ntasks_-1].get ();
+    {
+      task = tasks_[ntasks_-1].get ();
+    }
 
   return task->enqueue (cmd, qos_info);
 }

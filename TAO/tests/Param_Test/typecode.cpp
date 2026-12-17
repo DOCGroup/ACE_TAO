@@ -102,7 +102,7 @@ Test_TypeCode::run_sii_test (Param_Test_ptr objref)
     {
       this->init_parameters (objref);
 
-      CORBA::TypeCode_out out (this->out_);
+      CORBA::TypeCode_out const out (this->out_);
 
       this->ret_ = objref->test_typecode (this->in_.in (),
                                           this->inout_.inout (),
@@ -131,9 +131,13 @@ Test_TypeCode::check_validity ()
       three = this->in_.in ()->equal (this->ret_.in ());
 
       if (one && two && three)
-        return 1;
+        {
+          return 1;
+        }
       else
+      {
         return 0;
+      }
     }
   catch (CORBA::Exception const& ex)
     {

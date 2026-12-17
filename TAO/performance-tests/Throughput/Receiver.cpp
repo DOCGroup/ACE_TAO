@@ -13,7 +13,7 @@ Receiver::Receiver ()
 void
 Receiver::receive_data (Test::Message const &the_message)
 {
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   if (this->message_count_ == 0)
     {
       this->start_time_ = now;

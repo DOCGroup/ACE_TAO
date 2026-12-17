@@ -62,7 +62,7 @@ do_primary_test (CORBA::Object_var &server,
         }
 
       ACE_DEBUG ((LM_DEBUG,"Client sending test string\n"));
-      CORBA::String_var test_string = CORBA::string_dup ("123 look at me");
+      CORBA::String_var const test_string = CORBA::string_dup ("123 look at me");
       req->add_in_arg ("text") <<=
         CORBA::Any::from_string (test_string.in (), 30);
       req->sendc (callback.in ());
@@ -100,12 +100,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,"Client using ior source %s\n", ior));
       CORBA::Object_var server = orb->string_to_object (ior);
 
-      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root =
         PortableServer::POA::_narrow (obj.in ());
 
@@ -123,7 +125,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (do_shutdown)
+      {
         result = do_shutdown_test (server);
+      }
 
       ACE_DEBUG ((LM_DEBUG,"Shutting down and destrying ORB.\n"));
       orb->destroy ();

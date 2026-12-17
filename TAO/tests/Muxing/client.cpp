@@ -42,7 +42,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -75,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               }
           ACE_Thread_Manager::instance ()->wait ();
 
-          CORBA::Long count = receiver->get_event_count ();
+          CORBA::Long const count = receiver->get_event_count ();
 
           ACE_DEBUG ((LM_DEBUG, "(%P) - Receiver got %d messages\n",
                       count));

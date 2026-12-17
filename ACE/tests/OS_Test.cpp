@@ -40,13 +40,15 @@ access_test ()
 
   int test_status = 0;
 
-  int status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
+  int const status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
   if (status == -1)
     {
       if (errno == ENOTSUP)
-        ACE_ERROR_RETURN ((LM_INFO,
-                           ACE_TEXT ("ACE_OS::access() not supported\n")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_INFO,
+                             ACE_TEXT ("ACE_OS::access() not supported\n")),
+                            0);
+        }
     }
   else
     {
@@ -80,11 +82,13 @@ rename_test ()
   // is verified.
   FILE *f = ACE_OS::fopen (old_file, ACE_TEXT ("w+"));
   if (f == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%s: %p\n"),
-                       old_file,
-                       ACE_TEXT ("fopen")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%s: %p\n"),
+                         old_file,
+                         ACE_TEXT ("fopen")),
+                        -1);
+    }
   // Write something in the old_file so it has non-zero length
   ACE_OS::fwrite (ACE_TEXT ("this is a test\n"), sizeof (ACE_TCHAR), 15, f);
   ACE_OS::fclose (f);
@@ -128,7 +132,9 @@ rename_test ()
                   ACE_TEXT ("Rename test 1: old_file still there\n")));
     }
   if (result == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename when dest. exists: success\n")));
+  }
 
   // Now test 2 - rename when the new file does not exist. If test 1 worked,
   // the old_file is now new_file and there is no old_file.
@@ -152,14 +158,18 @@ rename_test ()
                   ACE_TEXT ("Rename test 2: old_file still there\n")));
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename when dest. gone: success\n")));
+  }
 
   ACE_OS::unlink (new_file);
   ACE_OS::unlink (old_file);
 
   // Test 3: It should fail... there are no files.
   if (ACE_OS::rename (old_file, new_file) == -1)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename test 3 should bomb, and did.\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Rename test 3 should bomb, and did.\n")));
+    }
   else
     {
       result = -1;
@@ -1019,11 +1029,13 @@ cpu_info_test ()
 
   if ((number_processors_online != -1 && number_processors != -1) &&
       number_processors_online > number_processors)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%d online processors; should be <= %d\n"),
-                       number_processors_online,
-                       number_processors),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%d online processors; should be <= %d\n"),
+                         number_processors_online,
+                         number_processors),
+                        -1);
+    }
 
   return 0;
 }
@@ -1648,55 +1660,89 @@ run_main (int, ACE_TCHAR *[])
   }
 
   if ((result = string_strsncpy_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = strsignal_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = cpu_info_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = pagesize_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = ceilf_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = floorf_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = ceil_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = floor_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = ceill_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = floorl_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = log2_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = last_error_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = ace_ctype_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = swab_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = compiler_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = version_test ()) != 0)
+  {
       status = result;
+  }
 
   if ((result = gai_strerror_test   ()) != 0)
+  {
       status = result;
+  }
 
   ACE_END_TEST;
   return status;

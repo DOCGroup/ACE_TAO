@@ -40,7 +40,7 @@ void
 Vault_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
@@ -79,12 +79,12 @@ void
 Vault_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
       CORBA::Long result;
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }
@@ -111,10 +111,12 @@ Vault_Client_Request_Interceptor::receive_exception (
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Mismatched exception IDs: %s != %s\n",
-                id,
-                exception_id.in ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Mismatched exception IDs: %s != %s\n",
+                  id,
+                  exception_id.in ()));
+    }
 }
 
 //////////////////////////////////  Context /////////////////////////
@@ -196,10 +198,12 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Mismatched exception IDs %s != %s\n",
-                id,
-                exception_id.in ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Mismatched exception IDs %s != %s\n",
+                  id,
+                  exception_id.in ()));
+    }
 }
 
 ///////////////////////////////////Dynamic ////////////////////////////////////
@@ -235,7 +239,7 @@ void
 Vault_Client_Request_Dynamic_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
@@ -266,13 +270,13 @@ void
 Vault_Client_Request_Dynamic_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "ready") == 0)
     {
       CORBA::Short result;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }
@@ -281,7 +285,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_reply (
     {
       CORBA::Long result;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }
@@ -308,10 +312,12 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Mismatched exception IDs %s != %s\n",
-                id,
-                exception_id.in ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Mismatched exception IDs %s != %s\n",
+                  id,
+                  exception_id.in ()));
+    }
 }
 
 //////////////////////////////NOOP///////////////////////////////////////
@@ -376,9 +382,11 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Mismatched exception IDs %s != %s\n",
-                id,
-                exception_id.in ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Mismatched exception IDs %s != %s\n",
+                  id,
+                  exception_id.in ()));
+    }
 }
 

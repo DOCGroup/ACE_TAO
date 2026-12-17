@@ -136,7 +136,9 @@ JAWS_Synch_IO::transmit_file (char const *filename,
           && (stream.send_n (trailer, trailer_size) == trailer_size))
         this->handler_->transmit_file_complete ();
       else
-        result = -1;
+        {
+          result = -1;
+        }
 #else
       // Attempting to use writev
       // Is this faster?
@@ -443,9 +445,13 @@ JAWS_Asynch_IO::handle_write_stream (ACE_Asynch_Write_Stream::Result const &resu
   result.message_block ().release ();
 
   if (result.act () == reinterpret_cast<void *> (static_cast<intptr_t> (CONFORMATION)))
-    this->handler_->confirmation_message_complete ();
+    {
+      this->handler_->confirmation_message_complete ();
+    }
   else
-    this->handler_->error_message_complete ();
+    {
+      this->handler_->error_message_complete ();
+    }
 }
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */

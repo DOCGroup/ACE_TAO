@@ -76,7 +76,7 @@ NContextExt_Client_i::get_name ()
 
   for (int i = 0; i < len; ++i)
     {
-      int rand_value = ACE_OS::rand () % 10;
+      int const rand_value = ACE_OS::rand () % 10;
 
       switch (rand_value)
         {
@@ -245,25 +245,31 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
       // There must be at least one argument, the file that has to be
       // retrieved
       if (this->parse_args () == -1)
+      {
         return 1;
+      }
 
       // Get a reference to the Naming Service
       CORBA::Object_var naming_context_object =
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_context_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot resolve Naming Service\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot resolve Naming Service\n"),
+                            1);
+        }
 
       // Narrow to get the correct reference
       this->naming_context_ =
         CosNaming::NamingContextExt::_narrow (naming_context_object.in ());
 
       if (CORBA::is_nil (this->naming_context_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot narrow Naming Service\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot narrow Naming Service\n"),
+                            1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {

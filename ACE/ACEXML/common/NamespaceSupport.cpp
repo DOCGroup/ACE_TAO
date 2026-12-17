@@ -51,7 +51,9 @@ ACEXML_NamespaceSupport::popContext ()
   delete this->effective_context_;
 
   if ((this->effective_context_ = this->ns_stack_.pop ()) == 0)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 
@@ -86,8 +88,8 @@ ACEXML_NamespaceSupport::init ()
   // @@ No way to tell if the new fails.
   ACE_NEW_RETURN (effective_context_, ACEXML_NS_CONTEXT(), -1);
 
-  ACEXML_String prefix (ACEXML_TABOO_NS_PREFIX, nullptr, false);
-  ACEXML_String uri (ACEXML_XMLNS_URI_name, nullptr, false);
+  ACEXML_String const prefix (ACEXML_TABOO_NS_PREFIX, nullptr, false);
+  ACEXML_String const uri (ACEXML_XMLNS_URI_name, nullptr, false);
   return this->effective_context_->bind (prefix, uri);
 }
 
@@ -104,7 +106,9 @@ ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
                                         ACEXML_Char const *uri)
 {
   if (!prefix || !uri)
-    return -1;
+    {
+      return -1;
+    }
 
   // Unless predefined by w3.org(?) NS prefix can never start with
   // "xml".
@@ -113,8 +117,8 @@ ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
       return -1;
     }
 
-  ACEXML_String ns_prefix (prefix, nullptr, false);
-  ACEXML_String ns_uri (uri, nullptr, false);
+  ACEXML_String const ns_prefix (prefix, nullptr, false);
+  ACEXML_String const ns_uri (uri, nullptr, false);
 
   return this->effective_context_->rebind (ns_prefix, ns_uri);
 }
@@ -176,7 +180,9 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
                                       ACEXML_STR_LIST &prefixes) const
 {
   if (!uri)
-    return -1;
+    {
+      return -1;
+    }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 

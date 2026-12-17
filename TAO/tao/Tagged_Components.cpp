@@ -219,7 +219,7 @@ TAO_Tagged_Components::add_component_i (IOP::TaggedComponent const & component)
 {
   // @@ TODO Some components can show up multiple times, others
   //    can't find out and take appropriate action.
-  CORBA::ULong l = this->components_.length ();
+  CORBA::ULong const l = this->components_.length ();
   this->components_.length (l + 1);
   this->components_[l] = component;
 }
@@ -261,7 +261,7 @@ int
 TAO_Tagged_Components::remove_component_i (IOP::ComponentId tag)
 {
   CORBA::ULong src = 0, dest = 0;
-  CORBA::ULong len = this->components_.length ();
+  CORBA::ULong const len = this->components_.length ();
 
   for (;src != len;++src)
     {

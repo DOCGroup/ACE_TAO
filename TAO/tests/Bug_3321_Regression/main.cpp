@@ -16,7 +16,7 @@ main_orb (void *)
     {
       int argc = 0;
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       TimeBase::TimeT const connection_timeout = 1000000;
       TimeBase::TimeT const round_trip_timeout = 1000000;

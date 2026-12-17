@@ -90,7 +90,10 @@ public:
       for (;;) {
         size_t name_len = ACE_OS::strnlen
                              (mblk.rd_ptr (), mblk.length ());
-        if (name_len == mblk.length ()) break;
+        if (name_len == mblk.length ())
+        {
+          break;
+        }
 
         char *name_p = mblk.rd_ptr ();
         ACE_Message_Block *rec, *head, *temp;
@@ -99,7 +102,7 @@ public:
         head->copy (name_p, name_len);
         mblk.rd_ptr (name_len + 1);   // Skip nul also
 
-        size_t need = mblk.length () + ACE_CDR::MAX_ALIGNMENT;
+        size_t const need = mblk.length () + ACE_CDR::MAX_ALIGNMENT;
         ACE_NEW_RETURN (rec, ACE_Message_Block (need), 0);
         ACE_CDR::mb_align (rec);
         rec->copy (mblk.rd_ptr (), mblk.length ());
@@ -228,9 +231,13 @@ public:
     int stop = 0;
     for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
-        stop = 1;
+        {
+          stop = 1;
+        }
       else
+      {
         ACE::write_n (ACE_STDOUT, mb);
+      }
       put_next (mb);
     }
     return 0;
@@ -264,23 +271,23 @@ public:
   }
 
   static void format_type (ACE_Message_Block *mblk) {
-    ACE_CDR::Long type = * (ACE_CDR::Long *)mblk->rd_ptr ();
+    ACE_CDR::Long const type = * (ACE_CDR::Long *)mblk->rd_ptr ();
     mblk->size (11); // Max size in ASCII of 32-bit word.
     mblk->reset ();
     mblk->wr_ptr ((size_t) ACE_OS::sprintf (mblk->wr_ptr (), "%d", type));
   }
 
   static void format_pid (ACE_Message_Block *mblk) {
-    ACE_CDR::Long pid = * (ACE_CDR::Long *)mblk->rd_ptr ();
+    ACE_CDR::Long const pid = * (ACE_CDR::Long *)mblk->rd_ptr ();
     mblk->size (11); // Max size in ASCII of 32-bit word.
     mblk->reset ();
     mblk->wr_ptr ((size_t) ACE_OS::sprintf (mblk->wr_ptr (), "%d", pid));
   }
 
   static void format_time (ACE_Message_Block *mblk) {
-    ACE_CDR::Long secs = *(ACE_CDR::Long *) mblk->rd_ptr ();
+    ACE_CDR::Long const secs = *(ACE_CDR::Long *) mblk->rd_ptr ();
     mblk->rd_ptr (sizeof (ACE_CDR::Long));
-    ACE_CDR::Long usecs = *(ACE_CDR::Long *) mblk->rd_ptr ();
+    ACE_CDR::Long const usecs = *(ACE_CDR::Long *) mblk->rd_ptr ();
     ACE_TCHAR timestamp_t[26];
     char timestamp[26]; // Max size of ctime_r() string.
     time_t time_secs (secs);
@@ -351,9 +358,11 @@ LOGREC_MODULE (Logrec_Separator);
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "usage: %s logfile\n", argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "usage: %s logfile\n", argv[0]),
+                        1);
+    }
   ACE_TString logfile (argv[1]);
   ACE_Stream<ACE_SYNCH> stream;
 

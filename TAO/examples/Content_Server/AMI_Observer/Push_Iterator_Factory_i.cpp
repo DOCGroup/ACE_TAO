@@ -76,7 +76,7 @@ Push_Iterator_Factory_i::modification_date
   struct tm *t_gmt = ACE_OS::gmtime (&(file_status->st_mtime));
 
   // A time string is probably never going to exceed 256 bytes.
-  const size_t buflen = 256;
+  constexpr size_t buflen = 256;
   char buf[buflen];
 
   // Format the time to conform to RFC 1123.
@@ -84,7 +84,9 @@ Push_Iterator_Factory_i::modification_date
                         buflen,
                         "%a, %d %b %Y %H:%M:%S GMT",
                         t_gmt) == 0)
+  {
     return -1;
+  }
   else
     metadata.modification_date = CORBA::string_dup (buf);
 
@@ -126,28 +128,42 @@ Push_Iterator_Factory_i::content_type (const char *filename,
     metadata.content_type = CORBA::string_dup ("text/html");
   else if (ACE_OS::strcasecmp (extension,
                                "txt") == 0)
-    metadata.content_type = CORBA::string_dup ("text/plain");
+    {
+      metadata.content_type = CORBA::string_dup ("text/plain");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "ps") == 0)
-    metadata.content_type =
-      CORBA::string_dup ("application/postscript");
+    {
+      metadata.content_type =
+        CORBA::string_dup ("application/postscript");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "pdf") == 0)
-    metadata.content_type = CORBA::string_dup ("application/pdf");
+    {
+      metadata.content_type = CORBA::string_dup ("application/pdf");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "jpeg") == 0
            || ACE_OS::strcasecmp (extension,
                                   "jpg") == 0)
-    metadata.content_type = CORBA::string_dup ("image/jpeg");
+    {
+      metadata.content_type = CORBA::string_dup ("image/jpeg");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "tiff") == 0)
-    metadata.content_type = CORBA::string_dup ("image/tiff");
+    {
+      metadata.content_type = CORBA::string_dup ("image/tiff");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "gif") == 0)
-    metadata.content_type = CORBA::string_dup ("image/gif");
+    {
+      metadata.content_type = CORBA::string_dup ("image/gif");
+    }
   else if (ACE_OS::strcasecmp (extension,
                                "png") == 0)
-    metadata.content_type = CORBA::string_dup ("image/png");
+    {
+      metadata.content_type = CORBA::string_dup ("image/png");
+    }
   else
     {
       metadata.content_type = CORBA::string_dup ("text/html");

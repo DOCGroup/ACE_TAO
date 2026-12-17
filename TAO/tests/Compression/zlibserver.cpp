@@ -101,7 +101,7 @@ test_compression (CORBA::ULong nelements,
       mytest[j] = 'a';
     }
 
-  Compression::Compressor_var compressor = cm->get_compressor (::Compression::COMPRESSORID_ZLIB, 6);
+  Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_ZLIB, 6);
 
   CORBA::OctetSeq myout;
   myout.length (static_cast<CORBA::ULong> (mytest.length() * 1.1));
@@ -143,9 +143,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Compression::CompressionManager::_narrow (compression_manager.in ());
 
       if (CORBA::is_nil (manager.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil compression manager\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil compression manager\n"),
+                            1);
+        }
 
       Compression::CompressorFactory_ptr compressor_factory;
 

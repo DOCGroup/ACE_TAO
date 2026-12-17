@@ -191,7 +191,9 @@ namespace ACE_RMCast
       Message_ptr m;
 
       if (queue_.dequeue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
 
       if (queue_.is_empty ())
@@ -264,10 +266,14 @@ namespace ACE_RMCast
       Message_ptr m;
 
       if (queue_.dequeue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
       if (queue_.enqueue_head (m) == -1)
+      {
         ACE_OS::abort ();
+      }
 
       if (m->find (NoData::id) != nullptr)
         {

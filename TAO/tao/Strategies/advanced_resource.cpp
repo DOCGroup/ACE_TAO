@@ -79,7 +79,7 @@ TAO_Advanced_Resource_Factory::TAO_Advanced_Resource_Factory ()
 
 TAO_Advanced_Resource_Factory::~TAO_Advanced_Resource_Factory ()
 {
-  TAO_ProtocolFactorySetItor end = this->protocol_factories_.end ();
+  TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =
          this->protocol_factories_.begin ();
@@ -174,7 +174,9 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
 #endif /* ACE_WIN32 && !ACE_LACKS_MSG_WFMO */
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("tp")) == 0)
-            this->reactor_type_ = TAO_REACTOR_TP;
+            {
+              this->reactor_type_ = TAO_REACTOR_TP;
+            }
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("dev_poll")) == 0)
             {
@@ -186,15 +188,23 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("fl")) == 0)
-            this->report_option_value_error (ACE_TEXT ("FlReactor not supported by Advanced_Resources_Factory. Please use TAO_FlResource_Loader instead."),
-                                             current_arg);
+            {
+              this->report_option_value_error (ACE_TEXT ("FlReactor not supported by Advanced_Resources_Factory. Please use TAO_FlResource_Loader instead."),
+                                               current_arg);
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("tk")) == 0)
-            this->report_option_value_error (ACE_TEXT ("TkReactor not supported by Advanced_Resources_Factory. Please use TAO_TkResource_Loader instead."),
-                                             current_arg);
+            {
+              this->report_option_value_error (ACE_TEXT ("TkReactor not supported by Advanced_Resources_Factory. Please use TAO_TkResource_Loader instead."),
+                                               current_arg);
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("single_input")) == 0)
-            this->reactor_type_ = TAO_REACTOR_SINGLE_INPUT;
+            {
+              this->reactor_type_ = TAO_REACTOR_SINGLE_INPUT;
+            }
           else
+          {
             this->report_option_value_error (ACE_TEXT ("-ORBReactorType"), current_arg);
+          }
 
           arg_shifter.consume_arg ();
         }
@@ -279,10 +289,12 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
   // advantage of the LIFO strategy, select_mt hangs.
   if (this->threadqueue_type_ != TAO_THREAD_QUEUE_NOT_SET &&
       this->reactor_type_ != TAO_REACTOR_TP)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                   ACE_TEXT ("TAO_Advanced_Resource_Factory: -ORBReactorThreadQueue ")
-                   ACE_TEXT ("option can only be used with -ORBReactorType ")
-                   ACE_TEXT ("tp.\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT ("TAO_Advanced_Resource_Factory: -ORBReactorThreadQueue ")
+                     ACE_TEXT ("option can only be used with -ORBReactorType ")
+                     ACE_TEXT ("tp.\n")));
+    }
   // Explicitely set the default only if not set.
   else if (this->threadqueue_type_ == TAO_THREAD_QUEUE_NOT_SET)
     {

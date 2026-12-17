@@ -32,9 +32,9 @@ TAO_DynArray_i::init_common ()
 void
 TAO_DynArray_i::init (CORBA::Any const &any)
 {
-  CORBA::TypeCode_var tc = any.type ();
+  CORBA::TypeCode_var const tc = any.type ();
 
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
   if (kind != CORBA::tk_array)
     {
@@ -69,7 +69,7 @@ TAO_DynArray_i::init (CORBA::Any const &any)
   else
     {
       impl->marshal_value (out);
-      TAO_InputCDR tmp_in (out);
+      TAO_InputCDR const tmp_in (out);
       cdr = tmp_in;
     }
 
@@ -101,7 +101,7 @@ TAO_DynArray_i::init (CORBA::Any const &any)
 void
 TAO_DynArray_i::init (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc);
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc);
 
   if (kind != CORBA::tk_array)
     {
@@ -117,7 +117,7 @@ TAO_DynArray_i::init (CORBA::TypeCode_ptr tc)
 
   this->init_common ();
 
-  CORBA::TypeCode_var elemtype = this->get_element_type ();
+  CORBA::TypeCode_var const elemtype = this->get_element_type ();
 
   for (CORBA::ULong i = 0; i < numfields; ++i)
     {
@@ -222,7 +222,7 @@ TAO_DynArray_i::set_elements (DynamicAny::AnySeq const &value)
     }
 
   CORBA::TypeCode_var value_tc;
-  CORBA::TypeCode_var element_type = this->get_element_type ();
+  CORBA::TypeCode_var const element_type = this->get_element_type ();
 
   for (CORBA::ULong i = 0; i < length; i++)
     {
@@ -325,8 +325,8 @@ TAO_DynArray_i::from_any (CORBA::Any const &any)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = any.type ();
-  CORBA::Boolean equivalent = this->type_.in ()->equivalent (tc.in ());
+  CORBA::TypeCode_var const tc = any.type ();
+  CORBA::Boolean const equivalent = this->type_.in ()->equivalent (tc.in ());
 
   if (equivalent)
     {
@@ -350,11 +350,11 @@ TAO_DynArray_i::from_any (CORBA::Any const &any)
       else
         {
           impl->marshal_value (out);
-          TAO_InputCDR tmp_in (out);
+          TAO_InputCDR const tmp_in (out);
           cdr = tmp_in;
         }
 
-      CORBA::ULong length = static_cast<CORBA::ULong> (this->da_members_.size ());
+      CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
       CORBA::ULong arg_length = this->get_tc_length (tc.in ());
 
       if (length != arg_length)
@@ -362,7 +362,7 @@ TAO_DynArray_i::from_any (CORBA::Any const &any)
           throw DynamicAny::DynAny::TypeMismatch ();
         }
 
-      CORBA::TypeCode_var field_tc = this->get_element_type ();
+      CORBA::TypeCode_var const field_tc = this->get_element_type ();
 
       for (CORBA::ULong i = 0; i < arg_length; ++i)
         {
@@ -401,7 +401,7 @@ TAO_DynArray_i::to_any ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var field_tc = this->get_element_type ();
+  CORBA::TypeCode_var const field_tc = this->get_element_type ();
 
   TAO_OutputCDR out_cdr;
   CORBA::Any_var field_any;
@@ -431,7 +431,7 @@ TAO_DynArray_i::to_any ()
       else
         {
           field_impl->marshal_value (field_out);
-          TAO_InputCDR tmp_in (field_out);
+          TAO_InputCDR const tmp_in (field_out);
           field_cdr = tmp_in;
         }
 
@@ -465,9 +465,9 @@ TAO_DynArray_i::equal (DynamicAny::DynAny_ptr rhs)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = rhs->type ();
+  CORBA::TypeCode_var const tc = rhs->type ();
 
-  CORBA::Boolean equivalent = tc->equivalent (this->type_.in ());
+  CORBA::Boolean const equivalent = tc->equivalent (this->type_.in ());
 
   if (!equivalent)
     {

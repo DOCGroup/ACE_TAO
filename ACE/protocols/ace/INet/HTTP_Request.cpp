@@ -81,11 +81,15 @@ namespace ACE
           this->get (AUTHORIZATION, auth);
           ACE_CString::ITERATOR it (auth);
           while (!it.done () && ACE_OS::ace_isspace (*it))
+          {
             ++it;
+          }
           while (!it.done () && !ACE_OS::ace_isspace (*it))
             scheme += *it++;
           while (!it.done () && ACE_OS::ace_isspace (*it))
+          {
             ++it;
+          }
           while (!it.done ())
             auth_info += *it++;
         }
@@ -154,14 +158,20 @@ namespace ACE
           return false; // invalid HTTP version string
         // skip to eol
         while (ch != '\n' && ch != eof_)
+        {
           ch = str.get ();
+        }
         // get header lines
         if (!Header::read (str))
+        {
           return false;
+        }
         // skip empty line
         ch = str.get ();
         while (ch != '\n' && ch != eof_)
+        {
           ch = str.get ();
+        }
         this->set_method (method);
         this->set_URI (uri);
         this->set_version(version);

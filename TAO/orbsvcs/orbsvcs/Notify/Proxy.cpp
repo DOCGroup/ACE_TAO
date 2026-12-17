@@ -62,7 +62,9 @@ TAO_Notify_Proxy::types_changed (TAO_Notify_EventTypeSeq const& added, TAO_Notif
   // return if the updates for this proxy are turned off or
   // if all the updates in the channel are switched off.
   if (this->updates_off_ == 1 || TAO_Notify_PROPERTIES::instance()->updates () == 0)
+  {
     return;
+  }
 
   TAO_Notify_Method_Request_Updates_No_Copy request (added, removed, this);
 

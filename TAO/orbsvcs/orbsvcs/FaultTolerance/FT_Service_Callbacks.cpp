@@ -59,7 +59,7 @@ CORBA::Boolean
 TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
 {
   // Get the count
-  CORBA::ULong count = obj->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = obj->_stubobj ()->base_profiles ().profile_count ();
 
   // If the profile count is zero then return true
   if (count == 0)
@@ -77,7 +77,9 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
             obj->_stubobj ()->base_profiles ().get_profile (cnt);
 
           if (pfile != nullptr)
+          {
             return false;
+          }
         }
     }
 
@@ -236,7 +238,9 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
       TAO_MProfile const& mprofile = stub->base_profiles ();
 
       if (mprofile.profile_count () == 0)
+      {
         return false;
+      }
 
       // assuming group-attributes are set for all profiles, check only the first profile
       TAO_Tagged_Components const& tagged_components =

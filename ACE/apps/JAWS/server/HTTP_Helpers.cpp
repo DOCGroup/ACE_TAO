@@ -334,7 +334,9 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
           char_count = 0;
         }
       else
+      {
           bits <<= 8;
+      }
     }
 
   if (!error)

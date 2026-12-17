@@ -13,8 +13,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   RTScheduling::Current_var current;
 
   char const * name {};
-  CORBA::Policy_ptr sched_param {};
-  CORBA::Policy_ptr implicit_sched_param {};
+  CORBA::Policy_ptr const sched_param {};
+  CORBA::Policy_ptr const implicit_sched_param {};
 
   Test_Thread_Action thread_action;
 

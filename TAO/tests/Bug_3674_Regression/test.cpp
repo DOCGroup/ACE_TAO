@@ -26,9 +26,11 @@ namespace
       CORBA::Long actual {};
       if (data >>= actual)
         if (correct == actual)
-          ACE_DEBUG ((LM_DEBUG,
-                      ". %s retrieved CORRECT long (%d) from the TSC.\n",
-                      ID, actual));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ". %s retrieved CORRECT long (%d) from the TSC.\n",
+                        ID, actual));
+          }
         else
           {
             ACE_DEBUG ((LM_DEBUG,

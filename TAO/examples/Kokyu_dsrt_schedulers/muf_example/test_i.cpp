@@ -79,7 +79,7 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
 #endif
       if (j % 1000 == 0)
         {
-          ACE_Time_Value run_time = ACE_OS::gettimeofday ();
+          ACE_Time_Value const run_time = ACE_OS::gettimeofday ();
           task_stats_.sample (run_time.msec (), guid);
         }
 

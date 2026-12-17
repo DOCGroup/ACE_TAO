@@ -44,7 +44,9 @@ TAO_Asynch_Reply_Dispatcher::dispatch_reply (TAO_Pluggable_Reply_Params &params)
     }
 
   if (!params.input_cdr_)
-    return -1;
+    {
+      return -1;
+    }
 
   if (!this->try_dispatch_reply ())
     {

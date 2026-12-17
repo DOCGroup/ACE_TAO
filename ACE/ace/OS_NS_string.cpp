@@ -110,7 +110,9 @@ ACE_OS::strerror (int errnum)
   ACE_SECURECRTCALL (strerror_s (ret_errortext, sizeof(ret_errortext), errnum),
                      char *, 0, errmsg);
   if (errnum < 0 || errnum >= _sys_nerr)
-    g = EINVAL;
+    {
+      g = EINVAL;
+    }
 
   return errmsg;
 # else

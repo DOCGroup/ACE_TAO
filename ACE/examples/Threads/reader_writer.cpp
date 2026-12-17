@@ -91,7 +91,9 @@ reader (void *)
       ++current_readers;
 
       if (current_writers > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) writers found!!!\n"));
+      }
 
       ACE_thread_t thr_id = shared_thr_id;
 
@@ -100,9 +102,11 @@ reader (void *)
           ACE_Thread::yield();
 
           if (ACE_OS::thr_equal (shared_thr_id, thr_id) == 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "(%t) somebody changed %d to %d\n",
-                        thr_id, shared_thr_id));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%t) somebody changed %d to %d\n",
+                          thr_id, shared_thr_id));
+            }
         }
 
       --current_readers;
@@ -129,12 +133,16 @@ writer (void *)
       ++current_writers;
 
       if (current_writers > 1)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) other writers found!!!\n"));
+      }
 
       if (current_readers > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) readers found!!!\n"));
+      }
 
-      ACE_thread_t self = ACE_Thread::self ();
+      ACE_thread_t const self = ACE_Thread::self ();
       shared_thr_id = self;
 
       for (int loop = 1; loop <= n_loops; loop++)
@@ -142,8 +150,10 @@ writer (void *)
           ACE_Thread::yield();
 
           if (ACE_OS::thr_equal (shared_thr_id, self) == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%t) somebody wrote on my data %d\n",
-                        shared_thr_id));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%t) somebody wrote on my data %d\n",
+                          shared_thr_id));
+            }
         }
 
       --current_writers;
@@ -167,7 +177,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (thr_mgr.spawn_n (n_readers, (ACE_THR_FUNC) reader, nullptr, THR_NEW_LWP) == -1 ||
       thr_mgr.spawn_n (n_writers, (ACE_THR_FUNC) writer, nullptr, THR_NEW_LWP) == -1)
+  {
      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
+  }
 
   thr_mgr.wait ();
 

@@ -60,12 +60,12 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
   for (i = 0; i < niterations ; ++i)
     {
       // Record current time.
-      ACE_hrtime_t latency_base = ACE_OS::gethrtime ();
+      ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
 
       server->ready ();
 
       // Grab timestamp again.
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
       // Record statistics.
       marker.sample (now - throughput_base,
@@ -73,7 +73,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                      1);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+      }
     }
 
   marker.dump_stats (ACE_TEXT ("Ready method  "), gsf, 1);
@@ -86,12 +88,12 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       for (i = 0; i < niterations ; ++i)
         {
           // Record current time.
-          ACE_hrtime_t latency_base = ACE_OS::gethrtime ();
+          ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
 
           server->authenticate (user);
 
           // Grab timestamp again.
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
           // Record statistics.
           marker.sample (now - throughput_base,
@@ -99,7 +101,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                          2);
 
           if (TAO_debug_level > 0 && i % 100 == 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+          }
         }
       marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, 2);
     }
@@ -111,7 +115,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
   Test_Interceptors::Secure_Vault::Record record;
   record.check_num = 1;
   record.amount = 1000;
-  CORBA::Long id = 1;
+  CORBA::Long const id = 1;
 
   marker.accumulate_into (throughput, 3);
   throughput_base = ACE_OS::gethrtime ();
@@ -119,13 +123,13 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
   for (i = 0; i < niterations ; ++i)
     {
       // Record current time.
-      ACE_hrtime_t latency_base = ACE_OS::gethrtime ();
+      ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
 
       server->update_records (id,
                               record);
 
       // Grab timestamp again.
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
       // Record statistics.
       marker.sample (now - throughput_base,
@@ -133,7 +137,9 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
                      3);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+      }
     }
 
   marker.dump_stats (ACE_TEXT ("update records  method  "), gsf, 3);
@@ -158,8 +164,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   int interceptor_type;
@@ -181,7 +189,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

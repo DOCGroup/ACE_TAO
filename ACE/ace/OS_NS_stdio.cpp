@@ -151,7 +151,9 @@ ACE_OS::fopen (char const *filename,
   // crash.
   ACE_TCHAR const empty_mode[] = ACE_TEXT ("");
   if (!mode)
-    mode = empty_mode;
+    {
+      mode = empty_mode;
+    }
 
   for (ACE_TCHAR const* mode_ptr = mode; *mode_ptr != 0; ++mode_ptr)
     fopen_mode_to_open_mode_converter (*mode_ptr, hmode);
@@ -291,11 +293,13 @@ ACE_OS::tempnam (const wchar_t *dir, const wchar_t *pfx)
   wchar_t *wname {};
   if (name != nullptr)
     {
-      size_t namelen = ACE_OS::strlen (name) + 1;
+      size_t const namelen = ACE_OS::strlen (name) + 1;
       wname = reinterpret_cast<wchar_t *>
         (ACE_OS::malloc (namelen * sizeof (wchar_t)));
       if (wname != nullptr)
+      {
         ACE_OS::strcpy (wname, ACE_Ascii_To_Wide (name).wchar_rep ());
+      }
       ACE_OS::free (name);
     }
   return wname;
@@ -518,7 +522,9 @@ ACE_OS::vasprintf_emulation(char **bufp, char const *format, va_list argptr)
     {
       char *buf = reinterpret_cast<char*>(ACE_OS::malloc(size + 1));
       if (!buf)
-        return -1;
+        {
+          return -1;
+        }
 
       va_list aq;
       va_copy (aq, argptr);
@@ -548,7 +554,9 @@ ACE_OS::vaswprintf_emulation(wchar_t **bufp, const wchar_t *format, va_list argp
       wchar_t *buf = reinterpret_cast<wchar_t*>
         (ACE_OS::malloc((size + 1) * sizeof(wchar_t)));
       if (!buf)
+      {
         return -1;
+      }
 
       va_list aq;
       va_copy (aq, argptr);
@@ -600,9 +608,13 @@ namespace { // helpers for vsnprintf_emulation
     {
       this->parse_flags (fmt);
       if (this->has (SNPRINTF_LEFT))
-        this->remove (SNPRINTF_ZERO);
+        {
+          this->remove (SNPRINTF_ZERO);
+        }
       if (this->has (SNPRINTF_SIGN))
-        this->remove (SNPRINTF_SPACE);
+        {
+          this->remove (SNPRINTF_SPACE);
+        }
     }
 
     void parse_flags (char const *&fmt)
@@ -626,21 +638,37 @@ namespace { // helpers for vsnprintf_emulation
     void parse_length (char const *&fmt)
     {
       if (fmt[0] == 'h' && fmt[1] == 'h')
-        this->add (SNPRINTF_CHAR), fmt += 2;
+        {
+          this->add (SNPRINTF_CHAR), fmt += 2;
+        }
       else if (fmt[0] == 'h')
-        this->add (SNPRINTF_SHORT), ++fmt;
+        {
+          this->add (SNPRINTF_SHORT), ++fmt;
+        }
       else if (fmt[0] == 'l' && fmt[1] == 'l')
-        this->add (SNPRINTF_LONGLONG), fmt += 2;
+        {
+          this->add (SNPRINTF_LONGLONG), fmt += 2;
+        }
       else if (fmt[0] == 'l')
-        this->add (SNPRINTF_LONG), ++fmt;
+        {
+          this->add (SNPRINTF_LONG), ++fmt;
+        }
       else if (fmt[0] == 'j')
-        this->add (SNPRINTF_INTMAX), ++fmt;
+        {
+          this->add (SNPRINTF_INTMAX), ++fmt;
+        }
       else if (fmt[0] == 'z')
-        this->add (SNPRINTF_SIZET), ++fmt;
+        {
+          this->add (SNPRINTF_SIZET), ++fmt;
+        }
       else if (fmt[0] == 't')
-        this->add (SNPRINTF_PTRDIFF), ++fmt;
+        {
+          this->add (SNPRINTF_PTRDIFF), ++fmt;
+        }
       else if (fmt[0] == 'L')
-        this->add (SNPRINTF_LONGDOUBLE), ++fmt;
+        {
+          this->add (SNPRINTF_LONGDOUBLE), ++fmt;
+        }
     }
 
     void width (int &w)
@@ -669,7 +697,9 @@ namespace { // helpers for vsnprintf_emulation
           if (c == 'C' || c == 'S') // C,S specs are POSIX extensions
             this->add (SNPRINTF_LONG);
           else
-            this->add (SNPRINTF_UCASE);
+            {
+              this->add (SNPRINTF_UCASE);
+            }
           c = std::tolower (c);
         }
 
@@ -710,7 +740,9 @@ namespace { // helpers for vsnprintf_emulation
     int separators_needed (int digits) const
     {
       if (!this->grouping_)
-        return 0;
+        {
+          return 0;
+        }
       char const *grouping = this->grouping_;
       int group = *grouping;
       int separators = 0;
@@ -719,7 +751,9 @@ namespace { // helpers for vsnprintf_emulation
           digits -= group;
           ++separators;
           if (grouping[1])
-            group = *++grouping;
+            {
+              group = *++grouping;
+            }
         }
       return separators;
     }
@@ -731,11 +765,15 @@ namespace { // helpers for vsnprintf_emulation
         {
           *--buf = this->thousands_;
           if (this->grouping_[1])
-            this->separator_ = *++this->grouping_;
+            {
+              this->separator_ = *++this->grouping_;
+            }
           this->next_sep_ = this->separator_;
         }
       if (this->next_sep_ > 0 && this->next_sep_ < CHAR_MAX)
-        --this->next_sep_;
+        {
+          --this->next_sep_;
+        }
       return separate;
     }
 
@@ -755,7 +793,9 @@ namespace { // helpers for vsnprintf_emulation
     void out (char const *s, size_t n)
     {
       if (n == 0)
-        return;
+        {
+          return;
+        }
       size_t const m = n > this->avail_ ? this->avail_ : n;
       std::memcpy (this->buf_, s, m);
       this->buf_ += m;
@@ -766,7 +806,9 @@ namespace { // helpers for vsnprintf_emulation
     void fill (char c, size_t n)
     {
       if (n == 0)
-        return;
+        {
+          return;
+        }
       size_t const m = n > this->avail_ ? this->avail_ : n;
       ACE_OS::memset (this->buf_, c, m);
       this->buf_ += m;
@@ -778,10 +820,14 @@ namespace { // helpers for vsnprintf_emulation
     {
       const int used = static_cast<int> (n);
       if (!flags.has (SNPRINTF_LEFT) && width > used)
-        this->fill (' ', width - used);
+        {
+          this->fill (' ', width - used);
+        }
       this->out (s, n);
       if (flags.has (SNPRINTF_LEFT) && width > used)
-        this->fill (' ', width - used);
+        {
+          this->fill (' ', width - used);
+        }
     }
 
     void conv_int (ACE_UINT64 val, Snprintf_Flags flags,
@@ -790,16 +836,24 @@ namespace { // helpers for vsnprintf_emulation
       if (val == 0 && precision == 0)
         {
           if (flags.has (SNPRINTF_SPACE) && !flags.has (SNPRINTF_UNSIGNED))
-            this->fill (' ', 1);
+            {
+              this->fill (' ', 1);
+            }
           if (flags.has (SNPRINTF_ALT) && base == 8)
-            this->fill ('0', 1);
+            {
+              this->fill ('0', 1);
+            }
           return;
         }
 
       if (precision >= 0)
-        flags.remove (SNPRINTF_ZERO);
+        {
+          flags.remove (SNPRINTF_ZERO);
+        }
       if (precision == -1)
-        precision = 1;
+        {
+          precision = 1;
+        }
 
 #ifdef ACE_LACKS_LOCALECONV
       static constexpr char thousands_sep = 0;
@@ -815,7 +869,9 @@ namespace { // helpers for vsnprintf_emulation
 #endif
 
       if (base != 10)
-        flags.remove (SNPRINTF_GROUP);
+        {
+          flags.remove (SNPRINTF_GROUP);
+        }
       Snprintf_Digit_Grouping dg (flags, grouping, thousands_sep);
 
       char buf[100];
@@ -826,7 +882,9 @@ namespace { // helpers for vsnprintf_emulation
       for (ACE_UINT64 v = val; v; v /= base)
         {
           if (dg.next (it))
-            ++sep_chars;
+            {
+              ++sep_chars;
+            }
           *--it = static_cast<char> (v % base < 10 ?
                                      '0' + v % base : a + v % base - 10);
         }
@@ -834,7 +892,9 @@ namespace { // helpers for vsnprintf_emulation
       const int digits = static_cast<int> (buf + sizeof buf - it - sep_chars);
 
       if (base == 8 && flags.has (SNPRINTF_ALT) && precision <= digits)
-        precision = digits + 1;
+        {
+          precision = digits + 1;
+        }
 
       if (flags.has (SNPRINTF_NEGATIVE))
         *--it = '-';
@@ -856,11 +916,15 @@ namespace { // helpers for vsnprintf_emulation
       if (flags.has (SNPRINTF_ZERO) || precision > digits)
         {
           if (precision > digits)
-            padding = precision - digits;
+            {
+              padding = precision - digits;
+            }
 
           const int prefix = has_sign ? 1 : (has_0x ? 2 : 0);
           if (flags.has (SNPRINTF_ZERO) && width > digits + sep_chars + prefix)
-            padding = width - digits - prefix - sep_chars;
+            {
+              padding = width - digits - prefix - sep_chars;
+            }
 
           if (!flags.has (SNPRINTF_LEFT) && digits + padding + prefix < width)
             {
@@ -896,7 +960,9 @@ namespace { // helpers for vsnprintf_emulation
 # define SIGN_OFFSET 0
 #endif
       if (pval[SIGN_OFFSET] & 0x80)
-        val = -val, *it++ = '-';
+        {
+          val = -val, *it++ = '-';
+        }
       else if (flags.has (SNPRINTF_SIGN))
         *it++ = '+';
       else if (flags.has (SNPRINTF_SPACE))
@@ -907,9 +973,13 @@ namespace { // helpers for vsnprintf_emulation
             && val <= (std::numeric_limits<long double>::max)()))
         {
           if (val != val)
-            ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "NAN" : "nan");
+            {
+              ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "NAN" : "nan");
+            }
           else
-            ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "INF" : "inf");
+            {
+              ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "INF" : "inf");
+            }
           this->conv_str (buf, flags, width, -1);
           return;
         }
@@ -934,9 +1004,13 @@ namespace { // helpers for vsnprintf_emulation
           const int p = precision > 0 ? precision : (precision < 0 ? 6 : 1);
           precision = p - 1;
           if (exp < p && exp >= -4)
-            precision -= exp;
+            {
+              precision -= exp;
+            }
           else
-            flags.add (SNPRINTF_EXPONENT);
+            {
+              flags.add (SNPRINTF_EXPONENT);
+            }
         }
 
       if (flags.has (SNPRINTF_EXPONENT))
@@ -951,7 +1025,9 @@ namespace { // helpers for vsnprintf_emulation
           *it++ = flags.has (SNPRINTF_UCASE) ? 'X' : 'x';
           long double mant = std::frexp (val, &exp);
           if (mant != 0)
-            exp -= 4;
+            {
+              exp -= 4;
+            }
           char const a = flags.has (SNPRINTF_UCASE) ? 'A' : 'a';
           *it++ = hex_digit (mant, a);
           if (precision >= 0 || flags.has (SNPRINTF_ALT) || mant > 0)
@@ -959,7 +1035,9 @@ namespace { // helpers for vsnprintf_emulation
           for (int i = 0; i < precision || precision == -1; ++i)
             {
               if ((precision == -1 && mant == 0) || it == buf + sizeof buf - 8)
-                break;
+                {
+                  break;
+                }
               *it++ = hex_digit (mant, a);
             }
           flags.add (SNPRINTF_EXPONENT);
@@ -991,7 +1069,9 @@ namespace { // helpers for vsnprintf_emulation
           char const *const frac_start = it;
 
           if (precision == -1)
-            precision = 6;
+            {
+              precision = 6;
+            }
           if (precision > 0 || flags.has (SNPRINTF_ALT))
             *it++ = radix;
 
@@ -1038,11 +1118,17 @@ namespace { // helpers for vsnprintf_emulation
       if (flags.has (SNPRINTF_ZERO) && used < width)
         {
           if (has_sign)
-            this->fill (*it++, 1);
+            {
+              this->fill (*it++, 1);
+            }
           if (flags.has (SNPRINTF_HEXPONENT))
-            this->out (it, 2), it += 2;
+            {
+              this->out (it, 2), it += 2;
+            }
           if (width > used)
-            this->fill ('0', width - used);
+            {
+              this->fill ('0', width - used);
+            }
           width = -1;
         }
 
@@ -1135,7 +1221,9 @@ namespace { // helpers for vsnprintf_emulation
     ~Snprintf_Positional_Args ()
     {
       if (this->pos_arg_ != this->pos_storage_)
-        ACE_Allocator::instance ()->free (this->pos_arg_);
+        {
+          ACE_Allocator::instance ()->free (this->pos_arg_);
+        }
     }
 
     struct Positional_Arg
@@ -1169,10 +1257,14 @@ namespace { // helpers for vsnprintf_emulation
       while (const char *f = ACE_OS::strpbrk (fmt, "*%"))
         {
           if (!*f || *f == '%')
-            break;
+            {
+              break;
+            }
           const int p = snprintf_positional (++f);
           if (p > storage_needed)
-            storage_needed = p;
+            {
+              storage_needed = p;
+            }
           fmt = f;
         }
     }
@@ -1184,20 +1276,26 @@ namespace { // helpers for vsnprintf_emulation
       conv_storage_needed (f, storage_needed);
       while (char const *const pct = ACE_OS::strchr (f, '%'))
         if (pct[1] == '%')
-          f = pct + 2;
+          {
+            f = pct + 2;
+          }
         else
           {
             const int p = snprintf_positional (++f);
             if (p > storage_needed)
-              storage_needed = p;
+              {
+                storage_needed = p;
+              }
             conv_storage_needed (f, storage_needed);
           }
 
       if (size_t (storage_needed) >
           sizeof this->pos_storage_ / sizeof (Positional_Arg))
-        this->pos_arg_ = static_cast<Positional_Arg *> (
-          ACE_Allocator::instance ()->calloc (
-            sizeof (Positional_Arg) * storage_needed));
+        {
+          this->pos_arg_ = static_cast<Positional_Arg *> (
+            ACE_Allocator::instance ()->calloc (
+              sizeof (Positional_Arg) * storage_needed));
+        }
 
       f = fmt;
       while (true)
@@ -1205,9 +1303,13 @@ namespace { // helpers for vsnprintf_emulation
           static char const digits[] = "0123456789";
           f += ACE_OS::strspn (f, "-+ #0'");
           if (*f == '*')
-            (*this)[snprintf_positional (++f)].type_ = Positional_Arg::PA_INT;
+            {
+              (*this)[snprintf_positional (++f)].type_ = Positional_Arg::PA_INT;
+            }
           else
-            f += ACE_OS::strspn (f, digits);
+            {
+              f += ACE_OS::strspn (f, digits);
+            }
 
           if (f[0] == '.' && f[1] == '*')
             {
@@ -1227,31 +1329,55 @@ namespace { // helpers for vsnprintf_emulation
             {
             case 'd': case 'i':
               if (flags.has (SNPRINTF_LONG))
-                (*this)[n].type_ = Positional_Arg::PA_LONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_LONG;
+                }
               else if (flags.has (SNPRINTF_LONGLONG))
-                (*this)[n].type_ = Positional_Arg::PA_LONGLONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_LONGLONG;
+                }
               else if (flags.has (SNPRINTF_INTMAX))
-                (*this)[n].type_ = Positional_Arg::PA_INTMAX;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_INTMAX;
+                }
               else if (flags.has (SNPRINTF_SIZET))
-                (*this)[n].type_ = Positional_Arg::PA_SSIZE;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_SSIZE;
+                }
               else if (flags.has (SNPRINTF_PTRDIFF))
-                (*this)[n].type_ = Positional_Arg::PA_PTRDIFF;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PTRDIFF;
+                }
               else
-                (*this)[n].type_ = Positional_Arg::PA_INT;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_INT;
+                }
               break;
             case 'o': case 'u': case 'x': case 'X':
               if (flags.has (SNPRINTF_LONG))
-                (*this)[n].type_ = Positional_Arg::PA_ULONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_ULONG;
+                }
               else if (flags.has (SNPRINTF_LONGLONG))
-                (*this)[n].type_ = Positional_Arg::PA_ULONGLONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_ULONGLONG;
+                }
               else if (flags.has (SNPRINTF_INTMAX))
-                (*this)[n].type_ = Positional_Arg::PA_UINTMAX;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_UINTMAX;
+                }
               else if (flags.has (SNPRINTF_SIZET))
-                (*this)[n].type_ = Positional_Arg::PA_SIZE;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_SIZE;
+                }
               else if (flags.has (SNPRINTF_PTRDIFF))
-                (*this)[n].type_ = Positional_Arg::PA_UPTRDIFF;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_UPTRDIFF;
+                }
               else
-                (*this)[n].type_ = Positional_Arg::PA_UINT;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_UINT;
+                }
               break;
             case 'f': case 'F': case 'e': case 'E': case 'g': case 'G':
             case 'a': case 'A':
@@ -1277,21 +1403,37 @@ namespace { // helpers for vsnprintf_emulation
               break;
             case 'n':
               if (flags.has (SNPRINTF_LONG))
-                (*this)[n].type_ = Positional_Arg::PA_PLONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PLONG;
+                }
               else if (flags.has (SNPRINTF_LONGLONG))
-                (*this)[n].type_ = Positional_Arg::PA_PLONGLONG;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PLONGLONG;
+                }
               else if (flags.has (SNPRINTF_INTMAX))
-                (*this)[n].type_ = Positional_Arg::PA_PINTMAX;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PINTMAX;
+                }
               else if (flags.has (SNPRINTF_SIZET))
-                (*this)[n].type_ = Positional_Arg::PA_PSSIZE;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PSSIZE;
+                }
               else if (flags.has (SNPRINTF_PTRDIFF))
-                (*this)[n].type_ = Positional_Arg::PA_PPTRDIFF;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PPTRDIFF;
+                }
               else if (flags.has (SNPRINTF_SHORT))
-                (*this)[n].type_ = Positional_Arg::PA_PSHORT;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PSHORT;
+                }
               else if (flags.has (SNPRINTF_CHAR))
-                (*this)[n].type_ = Positional_Arg::PA_PSCHAR;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PSCHAR;
+                }
               else
-                (*this)[n].type_ = Positional_Arg::PA_PINT;
+                {
+                  (*this)[n].type_ = Positional_Arg::PA_PINT;
+                }
               break;
             default:
               break;
@@ -1303,7 +1445,9 @@ namespace { // helpers for vsnprintf_emulation
           while (f && f[1] == '%' && ++f);
 
           if (!f)
-            break;
+            {
+              break;
+            }
           n = snprintf_positional (++f);
         }
 
@@ -1439,7 +1583,9 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
       sb.out (fmt, non_conv);
       fmt += 1 + non_conv;
       if (escaped)
-        continue;
+        {
+          continue;
+        }
 
       // Check if positional args are used (%1$d)
       const int posn = snprintf_positional (fmt);
@@ -1463,7 +1609,9 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
         {
           width = snprintf_read_int (fmt);
           if (width == -1)
-            return -1;
+            {
+              return -1;
+            }
         }
 
       // Parse precision (.integer, .*, or .*n$)
@@ -1474,13 +1622,17 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
           const int prec_p = snprintf_positional (fmt);
           precision = prec_p ? pos_arg[prec_p].i : va_arg (ap, int);
           if (precision < 0)
-            precision = WIDTH_PREC_UNSPEC;
+            {
+              precision = WIDTH_PREC_UNSPEC;
+            }
         }
       else if (*fmt == '.')
         {
           precision = snprintf_read_int (++fmt);
           if (precision == -1)
-            return -1;
+            {
+              return -1;
+            }
         }
 
       flags.parse_length (fmt);
@@ -1528,27 +1680,45 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
         {
         case 'd': case 'i':
           if (posn)
-            sval = flags.has_some (SNPRINTF_LARGE_INT)
-              ? pos_arg[posn].i64 : pos_arg[posn].i;
+            {
+              sval = flags.has_some (SNPRINTF_LARGE_INT)
+                ? pos_arg[posn].i64 : pos_arg[posn].i;
+            }
           else if (flags.has (SNPRINTF_LONGLONG))
-            sval = va_arg (ap, long long);
+            {
+              sval = va_arg (ap, long long);
+            }
           else if (flags.has (SNPRINTF_LONG))
-            sval = va_arg (ap, long);
+            {
+              sval = va_arg (ap, long);
+            }
 #ifndef ACE_LACKS_STDINT_H
           else if (flags.has (SNPRINTF_INTMAX))
-            sval = va_arg (ap, intmax_t);
+            {
+              sval = va_arg (ap, intmax_t);
+            }
 #endif
           else if (flags.has (SNPRINTF_SIZET))
-            sval = va_arg (ap, ssize_t);
+            {
+              sval = va_arg (ap, ssize_t);
+            }
           else if (flags.has (SNPRINTF_PTRDIFF))
-            sval = va_arg (ap, ptrdiff_t);
+            {
+              sval = va_arg (ap, ptrdiff_t);
+            }
           else
-            sval = va_arg (ap, int);
+            {
+              sval = va_arg (ap, int);
+            }
 
           if (flags.has (SNPRINTF_SHORT))
-            sval = static_cast<short> (sval);
+            {
+              sval = static_cast<short> (sval);
+            }
           else if (flags.has (SNPRINTF_CHAR))
-            sval = static_cast<signed char> (sval);
+            {
+              sval = static_cast<signed char> (sval);
+            }
 
           flags.value (sval);
           sb.conv_int (sval, flags, width, precision);
@@ -1605,15 +1775,21 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
               sb.conv_str (tmp_wstr, flags, width, precision);
             }
           else
-            sb.conv_char (static_cast<unsigned char> (GET_ARG (i, int)),
-                          flags, width);
+            {
+              sb.conv_char (static_cast<unsigned char> (GET_ARG (i, int)),
+                            flags, width);
+            }
           break;
 
         case 's':
           if (flags.has (SNPRINTF_LONG))
-            sb.conv_str (GET_ARG (p, const wchar_t *), flags, width, precision);
+            {
+              sb.conv_str (GET_ARG (p, const wchar_t *), flags, width, precision);
+            }
           else
-            sb.conv_str (GET_ARG (p, char const *), flags, width, precision);
+            {
+              sb.conv_str (GET_ARG (p, char const *), flags, width, precision);
+            }
           break;
 
         case 'p':

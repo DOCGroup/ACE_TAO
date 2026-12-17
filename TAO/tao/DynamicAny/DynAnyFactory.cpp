@@ -122,7 +122,7 @@ TAO_DynAnyFactory::unalias (CORBA::TypeCode_ptr tc)
 
   while (tck == CORBA::tk_alias)
     {
-      CORBA::TypeCode_var temp = tc->content_type ();
+      CORBA::TypeCode_var const temp = tc->content_type ();
 
       tck = TAO_DynAnyFactory::unalias (temp.in ());
     }

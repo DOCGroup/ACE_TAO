@@ -40,9 +40,13 @@ Handle_R_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcat (buf, ACE_TEXT ("udp # tests remote dgram\n"));
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, buf, length);
+    {
+      ACE_OS::strncpy (*strp, buf, length);
+    }
   return ACE_OS::strlen (buf);
 }
 
@@ -63,10 +67,14 @@ Handle_R_Dgram::init (int argc, ACE_TCHAR *argv[])
       }
 
   if (this->open (sidg) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
   else if (ACE_Reactor::instance ()->register_handler (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("registering service with ACE_Reactor")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("registering service with ACE_Reactor")), -1);
+    }
   return 0;
 }
 
@@ -95,15 +103,19 @@ Handle_R_Dgram::handle_input (ACE_HANDLE)
       return -1;
     }
   else
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("received datagram from host %C on port %d\n"),
-                sa.get_host_name (), sa.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("received datagram from host %C on port %d\n"),
+                  sa.get_host_name (), sa.get_port_number ()));
+    }
 
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::write (ACE_STDOUT, buf, n);
 
   if (buf[n - 1] != '\n')
-    putchar ('\n');
+    {
+      putchar ('\n');
+    }
 
   ACE_OS::puts ("----------------------------------------");
 

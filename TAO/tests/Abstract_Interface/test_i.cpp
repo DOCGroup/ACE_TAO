@@ -58,7 +58,7 @@ passer_i::pass_ops (base_out outarg)
   PortableServer::ObjectId_var id =
     this->poa_->activate_object (servant);
 
-  CORBA::Object_var object = this->poa_->id_to_reference (id.in ());
+  CORBA::Object_var const object = this->poa_->id_to_reference (id.in ());
 
   PortableServer::ServantBase_var safety (servant);
   outarg = foo::_narrow (object.in ());

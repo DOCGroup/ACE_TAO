@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = name1;
       iors [1] = name2;
 
-      CORBA::Object_var merged = iorm->merge_iors (iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
 
       // Check for set and get primaries
       // Make a dummy property set
@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get the primary
-      CORBA::Object_var prim = iorm->get_primary (&prop, merged.in ());
+      CORBA::Object_var const prim = iorm->get_primary (&prop, merged.in ());
 
       // Check whether we got back the right primary
       if (prim->_is_equivalent (name2.in ()))
@@ -126,12 +126,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if ((ftc.object_group_ref_version != 5) &&
           (ftc.object_group_id != 10))
-        ACE_ERROR ((LM_ERROR,
-                    "%P|%t) Not working right\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%P|%t) Not working right\n"));
+        }
 
       if (retval)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("\tWe have set the property\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("\tWe have set the property\n")));
+        }
 
       orb_->destroy ();
     }

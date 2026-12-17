@@ -100,17 +100,23 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   struct ifaddrs *p_if {};
 
   if (::getifaddrs (&ifap) != 0)
+  {
     return -1;
+  }
 
   for (p_if = ifap; p_if != nullptr; p_if = p_if->ifa_next)
     {
       if (p_if->ifa_addr == nullptr)
+      {
         continue;
+      }
 
       // Check to see if it's up and is not either PPP or loopback
       if ((p_if->ifa_flags & IFF_UP) == IFF_UP &&
           (p_if->ifa_flags & (IFF_LOOPBACK | IFF_POINTOPOINT)) == 0)
+      {
         break;
+      }
     }
   if (p_if == nullptr)
     {
@@ -127,7 +133,9 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
     ACE_OS::socket (PF_INET, SOCK_DGRAM, 0);
 
   if (handle == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
 # ifdef ACE_LACKS_IOCTL
   int info = 0;
@@ -265,9 +273,13 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
       ptr += sizeof(ifr->ifr_name);
 
       if(sizeof(ifr->ifr_addr) > ifr->ifr_addr.sa_len)
-        ptr += sizeof(ifr->ifr_addr);
+        {
+          ptr += sizeof(ifr->ifr_addr);
+        }
       else
-        ptr += ifr->ifr_addr.sa_len;
+        {
+          ptr += ifr->ifr_addr.sa_len;
+        }
     }
 
   ACE_OS::close (handle);
@@ -281,7 +293,9 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   size_t result_sz = 0u;
   if (sysctl (name, name_elts, 0, &result_sz, 0, 0u) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
 # ifdef ACE_HAS_ALLOC_HOOKS
   char *const result =
@@ -317,7 +331,9 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
           ifa_msghdr *const ifa =
             reinterpret_cast<ifa_msghdr *> (result + pos + n);
           if (ifa->ifam_type != RTM_NEWADDR)
-            break;
+            {
+              break;
+            }
           n += ifa->ifam_msglen;
         }
     }
@@ -402,7 +418,9 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
       std::memcpy (std::addressof (addr_storage[i].sin_addr), host->h_addr_list[i],
                       (std::min) (size_t (host->h_length), sizeof (in_addr)));
       if (i < n - 1)
-        (*result)[i].ai_next = (*result) + i + 1;
+        {
+          (*result)[i].ai_next = (*result) + i + 1;
+        }
     }
 
   return 0;
@@ -444,7 +462,9 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
                              AF_INET, &hentry, buf, &h_error);
 
   if (hp == 0 || hp->h_name == 0)
-    return EAI_NONAME;
+    {
+      return EAI_NONAME;
+    }
 
   if (std::strlen (hp->h_name) >= size_t (host_len))
     {

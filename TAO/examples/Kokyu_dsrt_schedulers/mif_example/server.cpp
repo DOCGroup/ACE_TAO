@@ -84,8 +84,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   MIF_Scheduler* scheduler {};
   RTScheduling::Current_var current;
   long flags;
-  int sched_policy = ACE_SCHED_RR;
-  int sched_scope = ACE_SCOPE_THREAD;
+  int const sched_policy = ACE_SCHED_RR;
+  int const sched_scope = ACE_SCOPE_THREAD;
 
   if (sched_policy == ACE_SCHED_RR)
     {
@@ -109,9 +109,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());

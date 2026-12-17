@@ -83,9 +83,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ERROR: wrong arguments\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ERROR: wrong arguments\n")),
+                            -1);
+        }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -94,11 +96,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_goa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ERROR: nil RootPOA\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ERROR: nil RootPOA\n")),
+                            -1);
+        }
 
-      PortableServer::POAManager_var poa_manager = root_goa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_goa->the_POAManager ();
 
       // Create UIPMC reference.
       CORBA::Object_var obj = orb->string_to_object (uipmc_url);
@@ -119,9 +123,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::UIPMC_Object::_unchecked_narrow (obj.in ());
 
       if (CORBA::is_nil (uipmc_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ERROR: nil Hello object\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ERROR: nil Hello object\n")),
+                            -1);
+        }
       CORBA::String_var ior = orb->object_to_string (obj.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("MIOP object is <%C>\n"), ior.in ()));

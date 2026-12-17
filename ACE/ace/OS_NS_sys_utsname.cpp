@@ -88,26 +88,42 @@ ACE_OS::uname (ACE_utsname *name)
         case PROCESSOR_ARCHITECTURE_INTEL:
           ACE_OS::strcpy (processor, "Intel");
           if (sinfo.wProcessorLevel == 3)
-            ACE_OS::strcpy (subtype, "80386");
+            {
+              ACE_OS::strcpy (subtype, "80386");
+            }
           else if (sinfo.wProcessorLevel == 4)
-            ACE_OS::strcpy (subtype, "80486");
+            {
+              ACE_OS::strcpy (subtype, "80486");
+            }
           else if (sinfo.wProcessorLevel == 5)
-            ACE_OS::strcpy (subtype, "Pentium");
+            {
+              ACE_OS::strcpy (subtype, "Pentium");
+            }
           else if (sinfo.wProcessorLevel == 6)
-            ACE_OS::strcpy (subtype, "Pentium Pro");
+            {
+              ACE_OS::strcpy (subtype, "Pentium Pro");
+            }
           else if (sinfo.wProcessorLevel == 7)  // I'm guessing here
             ACE_OS::strcpy (subtype, "Pentium II");
           else
-            ACE_OS::snprintf (subtype, bufsize, "%d", sinfo.wProcessorLevel);
+            {
+              ACE_OS::snprintf (subtype, bufsize, "%d", sinfo.wProcessorLevel);
+            }
           break;
         case PROCESSOR_ARCHITECTURE_MIPS:
           ACE_OS::strcpy (processor, "MIPS");
           if (sinfo.wProcessorLevel == 3)
-            ACE_OS::strcpy (subtype, "R3000");
+            {
+              ACE_OS::strcpy (subtype, "R3000");
+            }
           else if (sinfo.wProcessorLevel == 4)
-            ACE_OS::strcpy (subtype, "R4000");
+            {
+              ACE_OS::strcpy (subtype, "R4000");
+            }
           else
-            ACE_OS::snprintf (subtype, bufsize, "%d", sinfo.wProcessorLevel);
+            {
+              ACE_OS::snprintf (subtype, bufsize, "%d", sinfo.wProcessorLevel);
+            }
           break;
         case PROCESSOR_ARCHITECTURE_ALPHA:
           ACE_OS::strcpy (processor, "Alpha");
@@ -116,17 +132,29 @@ ACE_OS::uname (ACE_utsname *name)
         case PROCESSOR_ARCHITECTURE_PPC:
           ACE_OS::strcpy (processor, "PPC");
           if (sinfo.wProcessorLevel == 1)
-            ACE_OS::strcpy (subtype, "601");
+            {
+              ACE_OS::strcpy (subtype, "601");
+            }
           else if (sinfo.wProcessorLevel == 3)
-            ACE_OS::strcpy (subtype, "603");
+            {
+              ACE_OS::strcpy (subtype, "603");
+            }
           else if (sinfo.wProcessorLevel == 4)
-            ACE_OS::strcpy (subtype, "604");
+            {
+              ACE_OS::strcpy (subtype, "604");
+            }
           else if (sinfo.wProcessorLevel == 6)
-            ACE_OS::strcpy (subtype, "603+");
+            {
+              ACE_OS::strcpy (subtype, "603+");
+            }
           else if (sinfo.wProcessorLevel == 9)
-            ACE_OS::strcpy (subtype, "804+");
+            {
+              ACE_OS::strcpy (subtype, "804+");
+            }
           else if (sinfo.wProcessorLevel == 20)
-            ACE_OS::strcpy (subtype, "620");
+            {
+              ACE_OS::strcpy (subtype, "620");
+            }
           break;
 #     if defined PROCESSOR_ARCHITECTURE_IA64
         case PROCESSOR_ARCHITECTURE_IA64:
@@ -165,13 +193,17 @@ ACE_OS::uname (ACE_utsname *name)
         {
           ACE_OS::strcpy (name->release, "Windows 95");
           if (vinfo.szCSDVersion[1] == ACE_TEXT('C'))
-            ACE_OS::strcat (name->release, " OSR2");
+            {
+              ACE_OS::strcat (name->release, " OSR2");
+            }
         }
       else if (vinfo.dwMajorVersion == 4 && vinfo.dwMinorVersion == 10)
         {
           ACE_OS::strcpy (name->release, "Windows 98");
           if (vinfo.szCSDVersion[1] == ACE_TEXT('A'))
-            ACE_OS::strcat (name->release, " SE");
+            {
+              ACE_OS::strcat (name->release, " SE");
+            }
         }
       else if (vinfo.dwMajorVersion == 4 && vinfo.dwMinorVersion == 90)
         {
@@ -185,13 +217,21 @@ ACE_OS::uname (ACE_utsname *name)
       ACE_OS::snprintf (name->version, maxnamelen, "%d",
                         LOWORD (vinfo.dwBuildNumber));
       if (sinfo.dwProcessorType == PROCESSOR_INTEL_386)
-        ACE_OS::strcpy (name->machine, "Intel 80386");
+        {
+          ACE_OS::strcpy (name->machine, "Intel 80386");
+        }
       else if (sinfo.dwProcessorType == PROCESSOR_INTEL_486)
-        ACE_OS::strcpy (name->machine, "Intel 80486");
+        {
+          ACE_OS::strcpy (name->machine, "Intel 80486");
+        }
       else if (sinfo.dwProcessorType == PROCESSOR_INTEL_PENTIUM)
-        ACE_OS::strcpy (name->machine, "Intel Pentium");
+        {
+          ACE_OS::strcpy (name->machine, "Intel Pentium");
+        }
       else
-        ACE_OS::strcpy (name->machine, unknown);
+        {
+          ACE_OS::strcpy (name->machine, unknown);
+        }
     }
   else
 # endif /* !ACE_HAS_WIN32_GETVERSION */

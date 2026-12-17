@@ -87,9 +87,11 @@ Logger::log (ACE_Log_Record &log_record)
   if (!this->verbose_logging_)
     {
       if (use_log_msg)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Logger::log->%s\n"),
-                    log_record.msg_data ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Logger::log->%s\n"),
+                      log_record.msg_data ()));
+        }
       else
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
         ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
@@ -112,9 +114,11 @@ Logger::log (ACE_Log_Record &log_record)
       if (result == 0)
         {
           if (use_log_msg)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Logger::log->%s\n"),
-                        verbose_msg));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Logger::log->%s\n"),
+                          verbose_msg));
+            }
           else
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
             ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
@@ -206,19 +210,25 @@ test_log_msg_features (ACE_TCHAR const *program)
   int counter = 1 ;
 
   if (ACE_LOG_MSG->open (program) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("cannot open logger!!!\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("cannot open logger!!!\n")));
+    }
 
   cause_error ();
 
   // Check to see what happened.
   if (ACE_LOG_MSG->op_status () == -1
       && ACE_LOG_MSG->errnum () == EWOULDBLOCK)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("op_status and errnum work!\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("op_status and errnum work!\n")));
+    }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("op_status and errnum failed!\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("op_status and errnum failed!\n")));
+    }
 
   char const *badname = "badname";
 
@@ -227,18 +237,20 @@ test_log_msg_features (ACE_TCHAR const *program)
   // start catching them as errors.
   if (ACE_OS::open (badname,
                     O_RDONLY) == ACE_INVALID_HANDLE)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%n: (%x), can't open %C%r\n"),
-                10000,
-                badname,
-                cleanup));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("%n: (%x), can't open %C%r\n"),
+                  10000,
+                  badname,
+                  cleanup));
+    }
 
   // Try a log operation that would overflow the logging buffer if not
   // properly guarded.
   ACE_TCHAR big[ACE_Log_Record::MAXLOGMSGLEN + 1];
   size_t i = 0;
   static ACE_TCHAR const alphabet[] = ACE_TEXT ("abcdefghijklmnopqrstuvwxyz");
-  size_t j = ACE_OS::strlen (alphabet);
+  size_t const j = ACE_OS::strlen (alphabet);
   while (i < ACE_Log_Record::MAXLOGMSGLEN)
     {
       size_t const index = i++;
@@ -496,7 +508,7 @@ test_ostream ()
 
   ACE_FILE_Connector connector;
   ACE_FILE_IO file;
-  ACE_FILE_Addr file_addr (filename);
+  ACE_FILE_Addr const file_addr (filename);
 
   // Open up the file.
   if (connector.connect (file, file_addr) == -1)
@@ -556,10 +568,12 @@ test_ostream ()
 #if !defined (TEST_CAN_UNLINK_IN_ADVANCE)
   file.close ();
   if (file.unlink () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("unlink failed for %p\n"),
-                       file_addr.get_path_name ()),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("unlink failed for %p\n"),
+                         file_addr.get_path_name ()),
+                         1);
+    }
 #endif
 
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
@@ -727,10 +741,14 @@ int
 Log_Spec_Verify::result ()
 {
   if (this->fail_ == 0)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("All logging specifier tests passed.\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("All logging specifier tests passed.\n")));
+    }
   else
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%d logging specifier tests failed!\n"),
-                this->fail_));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%d logging specifier tests failed!\n"),
+                  this->fail_));
+    }
 
   if (this->tests_ != 21)
     {

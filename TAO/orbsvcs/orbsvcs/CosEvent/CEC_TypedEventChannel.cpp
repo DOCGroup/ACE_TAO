@@ -229,7 +229,7 @@ TAO_CEC_TypedEventChannel::clear_ifr_cache ()
       delete ((*i).int_id_);
     }
 
-  int result = this->interface_description_.unbind_all ();
+  int const result = this->interface_description_.unbind_all ();
 
   return result;
 }
@@ -331,7 +331,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
                               oper_params->num_params_ ));
                 }
 
-              int result = insert_into_ifr_cache (fid->operations[oper].name.in(), oper_params);
+              int const result = insert_into_ifr_cache (fid->operations[oper].name.in(), oper_params);
               if (result != 0)
                 {
                   if (TAO_debug_level >= 10)
@@ -416,7 +416,7 @@ TAO_CEC_TypedEventChannel::consumer_register_uses_interace (char const *uses_int
   else
     {
       // Neither a consumer nor a supplier has connected yet
-      int result = cache_interface_description (uses_interface);
+      int const result = cache_interface_description (uses_interface);
 
       if (result == 0)
         {
@@ -478,7 +478,7 @@ TAO_CEC_TypedEventChannel::supplier_register_supported_interface (char const *su
   else
     {
       // Neither a consumer nor a supplier has connected yet
-      int result = cache_interface_description (supported_interface);
+      int const result = cache_interface_description (supported_interface);
 
       if (result == 0)
         {

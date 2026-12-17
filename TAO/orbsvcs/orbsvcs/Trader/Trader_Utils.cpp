@@ -137,7 +137,7 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
     {
       // Expand the policy sequence, and copy in the policy name into
       // the new element.
-      CORBA::ULong length = this->policies_.length ();
+      CORBA::ULong const length = this->policies_.length ();
       this->num_policies_++;
 
       if (length < this->num_policies_)
@@ -242,7 +242,9 @@ TAO_Property_Evaluator::is_dynamic_property (int index)
       CORBA::Boolean equal = type->equal (CosTradingDynamic::_tc_DynamicProp);
 
       if (equal)
+      {
         return_value = 1;
+      }
     }
 
   return return_value;
@@ -258,9 +260,13 @@ TAO_Property_Evaluator::property_value (int index)
   int dynamic = this->is_dynamic_property (index);
 
   if (!dynamic)
-    prop_val = (CORBA::Any *) &(this->props_[index].value);
+    {
+      prop_val = (CORBA::Any *) &(this->props_[index].value);
+    }
   else if (this->supports_dp_ && in_cache)
-    prop_val = this->dp_cache_[index];
+    {
+      prop_val = this->dp_cache_[index];
+    }
   else if (this->supports_dp_)
     {
       // Property is defined at this point.
@@ -430,7 +436,9 @@ TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
   CORBA::String_var prop_name (property_name);
 
   if (this->table_.find (prop_name, index) == 0)
+  {
     property = (CosTrading::Property *) std::addressof (this->props_[index]);
+  }
 
   return property;
 }
@@ -576,7 +584,9 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
           throw CosTrading::DuplicatePolicyName (pol_name);
         }
       else
-        this->policies_[index] = (CosTrading::Policy *) &(policies[j]);
+        {
+          this->policies_[index] = (CosTrading::Policy *) &(policies[j]);
+        }
     }
 }
 
@@ -618,9 +628,9 @@ TAO_Policies::ulong_prop (POLICY_TYPE pol) const
       // Extract the desired policy value.
       CosTrading::Policy const* policy = this->policies_[pol];
       CosTrading::PolicyValue const& value = policy->value;
-      CORBA::TypeCode_var type = value.type ();
+      CORBA::TypeCode_var const type = value.type ();
 
-      CORBA::Boolean equal_ulong = type->equal (CORBA::_tc_ulong);
+      CORBA::Boolean const equal_ulong = type->equal (CORBA::_tc_ulong);
 
       if (!equal_ulong)
         {
@@ -945,14 +955,16 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
       // We always require a hop count.
       if (i == HOP_COUNT)
         {
-          CORBA::ULong count = this->hop_count ();
+          CORBA::ULong const count = this->hop_count ();
 
           new_policy.name = POLICY_NAMES[HOP_COUNT];
           new_policy.value <<= count - 1;
 
           // Don't count hop count twice.
           if (this->policies_[i] == nullptr)
+          {
             counter++;
+          }
         }
     }
 
@@ -1110,9 +1122,13 @@ delete_properties (CosTrading::PropertyNameSeq const& deletes)
         {
           CORBA::String_var prop_name (dname);
           if (this->mandatory_.find (prop_name) == 0)
-            throw CosTrading::Register::MandatoryProperty (this->type_, dname);
+            {
+              throw CosTrading::Register::MandatoryProperty (this->type_, dname);
+            }
           else if (delete_me.insert (prop_name) == 1)
-            throw CosTrading::DuplicatePropertyName (dname);
+            {
+              throw CosTrading::DuplicatePropertyName (dname);
+            }
           else if (this->props_.find (prop_name) == -1)
             {
               throw CosTrading::Register::UnknownPropertyName (dname);
@@ -1187,7 +1203,9 @@ merge_properties (CosTrading::PropertySeq const& modifies)
             }
 
           if (modify_me.insert (prop_name) == 1)
+          {
             throw CosTrading::DuplicatePropertyName (mname);
+          }
         }
       else
       {
@@ -1447,7 +1465,9 @@ TAO_Property_Filter (SPECIFIED_PROPS const& desired_props)
             {
               CORBA::String_var prop_name (pname);
               if (this->props_.insert (prop_name) == 1)
+              {
                 throw CosTrading::DuplicatePropertyName (pname);
+              }
             }
           else
           {
@@ -1473,7 +1493,9 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
       for (CORBA::ULong i = 0; i < length; i++)
         {
           if (this->policy_ == CosTrading::Lookup::all)
-            prop_queue.enqueue_tail (std::addressof (s_props[i]));
+            {
+              prop_queue.enqueue_tail (std::addressof (s_props[i]));
+            }
           else
             {
               char const *p_name = s_props[i].name;

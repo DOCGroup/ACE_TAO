@@ -131,11 +131,13 @@ Content_Iterator_i::init ()
                          ACE_Addr::sap_any,
                          0,
                          O_RDONLY) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%s %p\n"),
-                       ACE_TEXT ("Could not open file"),
-                       this->file_.get_path_name ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%s %p\n"),
+                         ACE_TEXT ("Could not open file"),
+                         this->file_.get_path_name ()),
+                        -1);
+    }
 
   return 0;
 }

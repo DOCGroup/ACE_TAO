@@ -58,7 +58,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::strncmp (ior,
                        corbaloc_prefix,
                        ACE_OS::strlen (corbaloc_prefix)) != 0)
+  {
     return 1;
+  }
 
   // Indicates successful parsing of the command line
   return 0;
@@ -103,7 +105,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Worker worker (orb.in ());
 
@@ -113,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int timeout = 30;
+      constexpr int timeout = 30;
       int now = 0;
       while (now < timeout
         && ((expect_ex_kind != TAO::FOE_NON

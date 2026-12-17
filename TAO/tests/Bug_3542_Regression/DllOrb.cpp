@@ -33,7 +33,9 @@ DllOrb::init (int argc, ACE_TCHAR * argv[])
             as.consume_arg ();
           }
         else
+        {
           as.ignore_arg ();
+        }
       }
 
     // Initialize the ORB

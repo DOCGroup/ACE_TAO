@@ -92,7 +92,9 @@ class My_Authenticator
                 buf[n++] = char(ch);
               }
             if (n>0)
+            {
               auth.password (buf);
+            }
           }
         return true;
       }
@@ -190,7 +192,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           if (!outfile.empty ())
             std::cout << '\'' << outfile.c_str () << '\'' << std::endl;
           else
+          {
             std::cout << "(stdout)" << std::endl;
+          }
 
           (*sout) << urlin->rdbuf ();
           sout->flush ();

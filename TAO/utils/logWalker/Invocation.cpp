@@ -50,9 +50,13 @@ Invocation::init (const char * text, size_t offset, Thread *thread)
   }
 
   if( ACE_OS::strstr(text,"Request") == nullptr)
-    this->repl_octets_ = new GIOP_Buffer(text, offset, thread, this);
+    {
+      this->repl_octets_ = new GIOP_Buffer(text, offset, thread, this);
+    }
   else
+  {
     this->req_octets_  = new GIOP_Buffer(text, offset, thread, this);
+  }
   return true;
 }
 
@@ -227,7 +231,7 @@ Invocation::new_line (ostream &strm, size_t indent, int offset, bool add_nl, boo
       strm << "\n";
     }
 
-  size_t steps = indent / 20;
+  size_t const steps = indent / 20;
   size_t extra = indent % 20;
 
   if (steps > 1)

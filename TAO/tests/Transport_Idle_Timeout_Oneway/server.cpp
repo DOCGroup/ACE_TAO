@@ -46,7 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -101,9 +103,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (impl->test_failed () || size != 0)
         {
           if (size != 0)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) ERROR: expected server transport cache size 0, got %B\n"),
-                        size));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) ERROR: expected server transport cache size 0, got %B\n"),
+                          size));
+            }
           return 1;
         }
 

@@ -119,7 +119,9 @@ run_main (int, ACE_TCHAR *[])
 
   // ACE assumes sizeof (ptrdiff_t) == sizeof (void*)
   if (sizeof (ptrdiff_t) == sizeof (void *))
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sizeof (ptrdiff_t) == sizeof (void*)\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sizeof (ptrdiff_t) == sizeof (void*)\n")));
+    }
   else
     {
       ACE_ERROR ((LM_ERROR,
@@ -129,8 +131,10 @@ run_main (int, ACE_TCHAR *[])
 
   // ACE assumes sizeof (ptrdiff_t) >= sizeof (a_function_pointer)
   if (sizeof (ptrdiff_t) >= sizeof (a_function_pointer))
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("sizeof (ptrdiff_t) >= sizeof (a_function_pointer)\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("sizeof (ptrdiff_t) >= sizeof (a_function_pointer)\n")));
+    }
   else
     {
       ACE_ERROR ((LM_ERROR,
@@ -142,15 +146,19 @@ run_main (int, ACE_TCHAR *[])
 #if defined (ACE_LITTLE_ENDIAN)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("little endian\n")));
   if (ACE_HTONS (test_val) == test_val)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Endian test: %d == %d but should be different\n"),
-                ACE_HTONS (test_val), test_val));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Endian test: %d == %d but should be different\n"),
+                  ACE_HTONS (test_val), test_val));
+    }
 #elif defined (ACE_BIG_ENDIAN)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("big endian\n")));
   if (ACE_HTONS (test_val) != test_val)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Endian test: %d != %d but should be equal\n"),
-                ACE_HTONS (test_val), test_val));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Endian test: %d != %d but should be equal\n"),
+                  ACE_HTONS (test_val), test_val));
+    }
 #else
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("assertion failed: no ACE_*_ENDIAN definition!\n")));
@@ -158,8 +166,8 @@ run_main (int, ACE_TCHAR *[])
 #endif /* ACE_LITTLE_ENDIAN */
 
   test_val = 0x0123;
-  ACE_UINT32 test_val_2 = 0x01234567;
-  ACE_UINT64 test_val_3 = 0x0123456789abcdef;
+  ACE_UINT32 const test_val_2 = 0x01234567;
+  ACE_UINT64 const test_val_3 = 0x0123456789abcdef;
   errors +=
     check (ACE_TEXT ("ACE_SWAP_WORD(0x0123) is %u%s"), ACE_SWAP_WORD (test_val), 0x2301);
   errors +=

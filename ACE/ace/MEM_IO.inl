@@ -93,7 +93,9 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   ACE_TRACE ("ACE_MEM_IO::fetch_recv_buf");
 
   if (this->deliver_strategy_ == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // This method can only be called when <buf_size_> == <cur_offset_>.
   ACE_ASSERT (this->buf_size_ == this->cur_offset_);
@@ -110,9 +112,13 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   if ((retv = this->deliver_strategy_->recv_buf (this->recv_buffer_,
                                                  flag,
                                                  timeout)) > 0)
-    this->buf_size_ = retv;
+    {
+      this->buf_size_ = retv;
+    }
   else
-    this->buf_size_ = 0;
+    {
+      this->buf_size_ = 0;
+    }
 
   return retv;
 }
@@ -181,7 +187,7 @@ ACE_MEM_IO::recv (void *buf,
       buf_len = this->buf_size_;
     }
 
-  size_t length = (len > buf_len ? buf_len : len);
+  size_t const length = (len > buf_len ? buf_len : len);
 
   std::memcpy (static_cast<char *> (buf) + count,
                   static_cast<char *> (this->recv_buffer_->data ()) + this->cur_offset_,

@@ -38,7 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (std::addressof (status_i));
 
-      CORBA::Object_var object = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
       corbaloc::Status_var status =
         corbaloc::Status::_narrow (object.in ());

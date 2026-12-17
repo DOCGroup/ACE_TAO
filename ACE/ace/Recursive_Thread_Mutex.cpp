@@ -28,9 +28,11 @@ ACE_Recursive_Thread_Mutex::ACE_Recursive_Thread_Mutex (ACE_TCHAR const *name,
    if (ACE_OS::recursive_mutex_init (&this->lock_,
                                      name,
                                      arg) == -1)
-     ACELIB_ERROR ((LM_ERROR,
-                 ACE_TEXT ("%p\n"),
-                 ACE_TEXT ("recursive_mutex_init")));
+     {
+       ACELIB_ERROR ((LM_ERROR,
+                   ACE_TEXT ("%p\n"),
+                   ACE_TEXT ("recursive_mutex_init")));
+     }
 }
 
 ACE_Recursive_Thread_Mutex::~ACE_Recursive_Thread_Mutex ()

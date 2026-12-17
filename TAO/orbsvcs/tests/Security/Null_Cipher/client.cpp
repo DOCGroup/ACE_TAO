@@ -11,7 +11,7 @@ void
 null_cipher_test (CORBA::ORB_ptr orb,
                   CORBA::Object_ptr obj)
 {
-  Security::QOP qop = Security::SecQOPIntegrity;
+  Security::QOP const qop = Security::SecQOPIntegrity;
   //  Security::EstablishTrust establish_trust = {0,1};
 
   CORBA::Any protection;
@@ -90,7 +90,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

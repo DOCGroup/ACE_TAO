@@ -267,7 +267,7 @@ int
 Heartbeat_Application::register_for_timeouts ()
 {
   // Schedule timeout every 0.5 seconds, for sending heartbeat events.
-  ACE_Time_Value timeout_interval (0, 500000);
+  ACE_Time_Value const timeout_interval (0, 500000);
   ACE_Reactor *reactor = this->orb_->orb_core ()->reactor ();
   if (!reactor
       || reactor->schedule_timer (std::addressof (this->timeout_handler_), 0,
@@ -526,10 +526,12 @@ int
 check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%s> is nil\n",
-                       message),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%s> is nil\n",
+                         message),
+                        -1);
+    }
   else
   {
     return 0;

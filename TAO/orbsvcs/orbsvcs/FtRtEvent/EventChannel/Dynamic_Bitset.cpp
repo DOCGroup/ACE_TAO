@@ -66,7 +66,9 @@ void Dynamic_Bitset::set(Dynamic_Bitset::size_type bit, bool val)
   size_type bit_pos = bit%BITS_PER_BLOCK;
   block mask = 1 << bit_pos;
   if (val == false)
+  {
     mask ^= static_cast<block> (-1);
+  }
   buffer_[block_pos] |= mask;
 }
 

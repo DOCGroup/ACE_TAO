@@ -46,9 +46,11 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                            ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
+                            1);
+        }
 
       // Doing this dance to allow the server some time to come up.
       CORBA::Object_ptr co = 0;
@@ -99,7 +101,9 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
           catch (CORBA::TRANSIENT const& ex)
             {
               if (!attempts_left)
+              {
                 throw;
+              }
 
               ex._tao_print_exception ("Temporary problem encountered");
 
@@ -113,7 +117,9 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               ex._tao_print_exception ("Unexpected CORBA exception caught");
 
               if (!attempts_left)
+              {
                 throw;
+              }
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) Pausing for a while.\n")));

@@ -64,11 +64,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (con.connect (sc,
                    ACE_INET_Addr (port_number,
                                   host_name)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n%a",
-                       "connect",
-                       1),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n%a",
+                         "connect",
+                         1),
+                        -1);
+    }
 
   if (remote_reconfigure)
     // Remotely instruct the server to reconfigure itself.
@@ -78,10 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (sc.send_n (buf,
                  ACE_OS::strlen (buf) + 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n%a",
-                       "send",
-                       1), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n%a",
+                         "send",
+                         1), -1);
+    }
 
   // Next, read the response.
 
@@ -90,18 +94,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (ACE_OS::write (ACE_STDOUT,
                        buf,
                        n) != n)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n%a",
-                         "write",
-                         1),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n%a",
+                           "write",
+                           1),
+                          -1);
+      }
 
   if (sc.close () == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n%a",
                          "close",
                          1),
                         -1);
+    }
 
   return 0;
 }

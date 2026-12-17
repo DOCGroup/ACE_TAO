@@ -8,7 +8,7 @@ Event_impl::Event_impl ()
   // since we should only access the state through modifier functions
 {
   // Put a timestamp on event's birth.
-  ACE_Time_Value now (ACE_OS::gettimeofday ());
+  ACE_Time_Value const now (ACE_OS::gettimeofday ());
   this->time_ (static_cast<CORBA::Long> (now.sec ()));
 }
 
@@ -635,7 +635,9 @@ Criterion_List_impl::is_critical (Event *e)
           e_c->origin_id_ () == 0)
         {
           if (c->is_critical (e))
+          {
             return 1;
+          }
         }
     }
   return 0;

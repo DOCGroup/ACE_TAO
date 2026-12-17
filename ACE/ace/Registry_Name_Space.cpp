@@ -8,8 +8,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_Registry_Name_Space::ACE_Registry_Name_Space (ACE_Name_Options *name_options)
 {
   if (this->open (name_options) != 0)
-    ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Registry_Name_Space::open")));
+    {
+      ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Registry_Name_Space::open")));
+    }
 }
 
 int
@@ -22,9 +24,11 @@ ACE_Registry_Name_Space::open (ACE_Name_Options *name_options)
                                                         HKEY_LOCAL_MACHINE,
                                                         host);
   if (result != 0)
-    ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_Predefined_Naming_Context::connect")),
-                      result);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Predefined_Naming_Context::connect")),
+                        result);
+    }
   else
     {
       // Directory
@@ -38,7 +42,9 @@ ACE_Registry_Name_Space::open (ACE_Name_Options *name_options)
       result = predefined.bind_context (name,
                                         this->context_);
       if (result != 0)
-        ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_Registry::Naming_Context::bind_context")), result);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_Registry::Naming_Context::bind_context")), result);
+        }
     }
   return 0;
 }
@@ -54,7 +60,7 @@ ACE_Registry_Name_Space::bind (ACE_NS_WString const &name,
   ACE_WSTRING_TYPE const *data = value.fast_rep ();
 
   // Size
-  size_t size = value.length () * sizeof (ACE_WSTRING_TYPE);
+  size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
   ACE_Registry::Object object ((void *) data,
@@ -81,7 +87,7 @@ ACE_Registry_Name_Space::rebind (ACE_NS_WString const &name,
   ACE_WSTRING_TYPE const *data = value.fast_rep ();
 
   // Size
-  size_t size = value.length () * sizeof (ACE_WSTRING_TYPE);
+  size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
   ACE_Registry::Object object ((void *) data,
@@ -244,10 +250,12 @@ ACE_Registry_Name_Space::list_name_entries (ACE_BINDING_SET &set,
                                   value,
                                   type);
           if (result != 0)
-            ACELIB_ERROR_RETURN ((LM_ERROR,
-                              ACE_TEXT ("%p\n"),
-                              ACE_TEXT ("ACE_Registry::Naming_Context::resolve")),
-                              result);
+            {
+              ACELIB_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("%p\n"),
+                                ACE_TEXT ("ACE_Registry::Naming_Context::resolve")),
+                                result);
+            }
 
           // Complete binding
           ACE_Name_Binding binding (key, value, type);

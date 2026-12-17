@@ -38,7 +38,9 @@ Options *
 Options::instance ()
 {
   if (Options::instance_ == nullptr)
+  {
     ACE_NEW_RETURN (Options::instance_, Options, nullptr);
+  }
 
   return Options::instance_;
 }
@@ -257,11 +259,15 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               if (ACE_OS::strcmp (flag, ACE_TEXT("OUTPUT_MT")) == 0)
-                ACE_SET_BITS (this->threading_strategy_,
-                              Options::OUTPUT_MT);
+                {
+                  ACE_SET_BITS (this->threading_strategy_,
+                                Options::OUTPUT_MT);
+                }
               else if (ACE_OS::strcmp (flag, ACE_TEXT("INPUT_MT")) == 0)
-                ACE_SET_BITS (this->threading_strategy_,
-                              Options::INPUT_MT);
+                {
+                  ACE_SET_BITS (this->threading_strategy_,
+                                Options::INPUT_MT);
+                }
             break;
           }
         case 'v': // Verbose mode.

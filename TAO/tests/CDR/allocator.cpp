@@ -150,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int* argument_sizes;
       ACE_NEW_RETURN (argument_sizes, int[max_arguments], 1);
 
-      int n = ACE_OS::rand_r (&seed) % max_arguments + 1;
+      int const n = ACE_OS::rand_r (&seed) % max_arguments + 1;
       for (int k = 0; k < n; ++k)
         argument_sizes[k] = ACE_OS::rand_r (&seed) % max_argument_size + 1;
 
@@ -188,8 +188,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             static_cast<double> (ACE_HRTIME_CONVERSION(usecs)) / repeat;
 
           if (!quiet)
-            ACE_OS::printf ("AVE: %d %f\n",
-                            i, average);
+            {
+              ACE_OS::printf ("AVE: %d %f\n",
+                              i, average);
+            }
         }
     }
   catch (CORBA::Exception const &ex)

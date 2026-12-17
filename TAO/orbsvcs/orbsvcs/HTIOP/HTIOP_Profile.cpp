@@ -13,7 +13,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 
-static const char the_prefix[] = "htiop";
+static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -93,9 +93,11 @@ TAO::HTIOP::Profile::decode_profile (TAO_InputCDR& cdr)
       || cdr.read_string (this->endpoint_.htid_.out()) == 0)
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) TAO::HTIOP::Profile::decode - ")
-                    ACE_TEXT ("error while decoding host/port")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) TAO::HTIOP::Profile::decode - ")
+                      ACE_TEXT ("error while decoding host/port")));
+        }
       return -1;
     }
 
@@ -184,11 +186,13 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
           // initialized.  Just throw an exception.
 
           if (TAO_debug_level > 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("TAO::HTIOP::Profile::parse_string ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("TAO::HTIOP::Profile::parse_string ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
 
           // @@ What's the right exception to throw here?
           throw CORBA::INV_OBJREF(
@@ -217,7 +221,9 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast<TAO::HTIOP::Profile const *> (other_profile);
 
   if (op == nullptr)
+  {
     return 0;
+  }
 
   // Check endpoints equivalence.
   TAO::HTIOP::Endpoint const *other_endp = std::addressof (op->endpoint_);
@@ -230,7 +236,9 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
           other_endp = other_endp->next_;
         }
       else
+      {
         return 0;
+      }
     }
 
   return 1;
@@ -307,7 +315,7 @@ TAO::HTIOP::Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  static const char digits [] = "0123456789";
+  static constexpr char digits [] = "0123456789";
 
   ACE_OS::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
@@ -397,7 +405,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   {
     return -1;
   }
-  size_t length = out_cdr.total_length ();
+  size_t const length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = TAO_TAG_ENDPOINTS;
@@ -439,16 +447,20 @@ TAO::HTIOP::Profile::decode_endpoints ()
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,"boolean byte_order extraction failed\n"),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,"boolean byte_order extraction failed\n"),
+                            -1);
+        }
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       HTIOPEndpointSequence endpoints;
 
       if ((in_cdr >> endpoints) == 0)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,"endpoint sequence extraction failed\n"),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,"endpoint sequence extraction failed\n"),
+                            -1);
+        }
 
       // Use information extracted from the tagged component to
       // populate the profile.  Skip the first endpoint, since it is

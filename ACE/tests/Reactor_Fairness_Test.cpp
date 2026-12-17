@@ -81,11 +81,13 @@ namespace {
             min_chunks = (*iter).second;
         }
       if ((max_chunks - min_chunks) > max_chunks / 10)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
-                           max_chunks,
-                           min_chunks),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
+                             max_chunks,
+                             min_chunks),
+                            1);
+        }
       return 0;
     }
   };
@@ -97,11 +99,13 @@ int
 Read_Handler::handle_input (ACE_HANDLE h)
 {
   char buf[BUFSIZ];
-  ssize_t result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
+  ssize_t const result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
   if (opt_debug)
-    ACE_DEBUG((LM_DEBUG,
-               ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
-               h, result));
+    {
+      ACE_DEBUG((LM_DEBUG,
+                 ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
+                 h, result));
+    }
   if (result > 0)
     {
       if (opt_debug)
@@ -133,7 +137,9 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else // result == 0
     {
       if (opt_debug)
+      {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
+      }
       // This will cause handle_close to get called.
       return -1;
     }
@@ -209,21 +215,23 @@ sender (void *arg)
   // Keep blasting data on all possible connections until this thread
   // is canceled. If we manage to overrun the receiver on all sockets,
   // sleep a bit for the receivers to catch up.
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   ACE_Thread_Manager *tm = ACE_Thread_Manager::instance ();
-  size_t send_cnt = ACE_OS::strlen (ACE_ALPHABET);
+  size_t const send_cnt = ACE_OS::strlen (ACE_ALPHABET);
   bool fail = false;
   while (!tm->testcancel (me) && !fail)
     {
       bool sent_something = false;
       for (i = 0; i < opt_nconnections; i++)
         {
-          ssize_t cnt = socks[i].send (ACE_ALPHABET, send_cnt);
+          ssize_t const cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) h %H sent %b\n"),
-                        socks[i].get_handle(),
-                        cnt));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) h %H sent %b\n"),
+                          socks[i].get_handle(),
+                          cnt));
+            }
           if (cnt > 0)
             {
               sent_something = true;
@@ -250,7 +258,9 @@ sender (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Done sending.\n")));
   for (i = 0; i < opt_nconnections; i++)
-    socks[i].close ();
+    {
+      socks[i].close ();
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -258,16 +268,20 @@ ACE_THR_FUNC_RETURN
 reactor_loop (void *p)
 {
   ACE_Reactor *r = reinterpret_cast<ACE_Reactor *> (p);
-  int me = reactor_thread_nr++;
+  int const me = reactor_thread_nr++;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor loop %d starting...\n"), me));
   if (me == 0)
   {
     r->owner (ACE_Thread::self ());
   }
   if (r->run_reactor_event_loop () == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) reactor thread %d ending\n"), me));
+  }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -309,7 +323,7 @@ run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
   ACE_INET_Addr connection_addr (server_addr.get_port_number (),
                                  ACE_DEFAULT_SERVER_HOST);
 
-  int sender_grp = tm->spawn (sender, &connection_addr);
+  int const sender_grp = tm->spawn (sender, &connection_addr);
   if (-1 == sender_grp)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("sender spawn")));

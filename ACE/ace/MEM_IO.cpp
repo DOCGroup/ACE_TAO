@@ -413,7 +413,7 @@ ACE_MEM_IO::send (ACE_Message_Block const *message_block,
       return -1;                  // Something went seriously wrong.
     }
 
-  size_t len = message_block->total_length ();
+  size_t const len = message_block->total_length ();
 
   if (len != 0)
     {

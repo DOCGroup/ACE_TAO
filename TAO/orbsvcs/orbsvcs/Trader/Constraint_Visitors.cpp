@@ -172,7 +172,9 @@ visit_and (TAO_Binary_Constraint* boolean_and)
     }
 
   if (return_value != -1)
+  {
     this->queue_.enqueue_head (TAO_Literal_Constraint (result));
+  }
 
   return return_value;
 }
@@ -203,11 +205,15 @@ visit_or (TAO_Binary_Constraint* boolean_or)
             }
         }
       else
+      {
         return_value = 0;
+      }
     }
 
   if (return_value != -1)
+  {
     this->queue_.enqueue_head (TAO_Literal_Constraint (result));
+  }
 
   return return_value;
 }
@@ -746,7 +752,7 @@ operator () (TAO_DynSequence_i& dyn_any,
   int return_value = 0;
   try
     {
-    CORBA::Boolean value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
+    CORBA::Boolean const value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
       return_value = (value == element);
     }
   catch (CORBA::Exception const&){}

@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
 
-      const int milliseconds = 50;
+      constexpr int milliseconds = 50;
 
       EC_Counting_Supplier first_supplier;
 

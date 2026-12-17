@@ -162,7 +162,7 @@ void
 setup_buffering_constraints (CORBA::ORB_ptr orb)
 {
   // Obtain PolicyCurrent.
-  CORBA::Object_var object = orb->resolve_initial_references ("PolicyCurrent");
+  CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
   // Narrow down to correct type.
   CORBA::PolicyCurrent_var policy_current =
@@ -197,7 +197,7 @@ setup_buffering_constraints (CORBA::ORB_ptr orb)
 
   // Setup the none sync scope policy, i.e., the ORB will buffer AMI
   // calls.
-  Messaging::SyncScope sync_none = Messaging::SYNC_NONE;
+  Messaging::SyncScope const sync_none = Messaging::SYNC_NONE;
 
   // Setup the none sync scope any.
   CORBA::Any sync_none_any;
@@ -251,10 +251,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Try to narrow the object reference to a <test> reference.
-      test_var test_object = test::_narrow (base.in ());
+      test_var const test_object = test::_narrow (base.in ());
 
       Reply_Handler reply_handler_servant;
-      AMI_testHandler_var reply_handler_object = reply_handler_servant._this ();
+      AMI_testHandler_var const reply_handler_object = reply_handler_servant._this ();
 
       if (setup_buffering)
         {

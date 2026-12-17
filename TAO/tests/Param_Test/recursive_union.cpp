@@ -101,7 +101,7 @@ Test_Recursive_Union::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      Param_Test::Recursive_Union_out out (this->out_.out ());
+      Param_Test::Recursive_Union_out const out (this->out_.out ());
 
       this->ret_ = objref->test_recursive_union (this->in_,
                                                  this->inout_.inout (),
@@ -181,7 +181,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
 
       ru.nested_member (nru);
 
-      Param_Test::RecUnionSeq tmp (MAX_SEQ_LENGTH);
+      Param_Test::RecUnionSeq const tmp (MAX_SEQ_LENGTH);
 
       ru.rec_member (tmp);
 

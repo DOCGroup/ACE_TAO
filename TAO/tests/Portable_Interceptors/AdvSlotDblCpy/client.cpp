@@ -25,7 +25,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (argc != 2)
         {
@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      CORBA::Object_var obj = orb->string_to_object (argv[1]);
+      CORBA::Object_var const obj = orb->string_to_object (argv[1]);
       InvokeMe_var server = InvokeMe::_narrow (obj.in ());
 
       always Shutdown( server.in ()); // When goes out of scope!

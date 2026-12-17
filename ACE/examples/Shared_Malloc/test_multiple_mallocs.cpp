@@ -31,7 +31,7 @@ static char const *response_string = "hello from response repository";
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_MMAP_Memory_Pool_Options request_options (REQUEST_BASE_ADDR);
+  ACE_MMAP_Memory_Pool_Options const request_options (REQUEST_BASE_ADDR);
 
   // Create an adapter version of an allocator.
   ACE_Allocator_Adapter<TEST_MALLOC> *adapter_ptr = nullptr;
@@ -42,7 +42,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                   1);
 
   std::unique_ptr <ACE_Allocator_Adapter<TEST_MALLOC> > shmem_request (adapter_ptr);
-  ACE_MMAP_Memory_Pool_Options response_options (RESPONSE_BASE_ADDR);
+  ACE_MMAP_Memory_Pool_Options const response_options (RESPONSE_BASE_ADDR);
 
   TEST_MALLOC *ptr = nullptr;
   // Create a non-adapter version of an allocator.
@@ -77,10 +77,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
       if (shmem_request->bind ("foo",
                                data) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "%p\n",
                            "bind"),
                           1);
+      }
     }
   data = nullptr;
 
@@ -109,12 +111,16 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
       if (shmem_response->bind ("foo",
                                 data) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     "%p\n",
                     "bind"));
+      }
       else
+      {
         ACE_DEBUG ((LM_DEBUG,
                     "Run again to see results and release resources.\n"));
+      }
     }
 
   return 0;

@@ -100,9 +100,13 @@ ACE_Token_Request::options (ACE_Synch_Options const &opt)
     {
       transfer_.usec_ = options->timeout ().usec ();
       if (options->timeout ().sec () > static_cast<time_t> (ACE_UINT32_MAX))
-        transfer_.sec_ = ACE_UINT32_MAX;
+        {
+          transfer_.sec_ = ACE_UINT32_MAX;
+        }
       else
-        transfer_.sec_ = static_cast<ACE_UINT32> (options->timeout ().sec ());
+        {
+          transfer_.sec_ = static_cast<ACE_UINT32> (options->timeout ().sec ());
+        }
     }
   else
     {

@@ -440,7 +440,7 @@ ACE_String_Base<ACE_CHAR_T>::operator== (ACE_String_Base<ACE_CHAR_T> const &s) c
 template <class ACE_CHAR_T> bool
 ACE_String_Base<ACE_CHAR_T>::operator== (ACE_CHAR_T const *s) const
 {
-  size_t len = ACE_OS::strlen (s);
+  size_t const len = ACE_OS::strlen (s);
   return this->len_ == len &&
          ACE_OS::memcmp (this->rep_,
                          s,
@@ -453,14 +453,16 @@ ACE_String_Base<ACE_CHAR_T>::find (
   typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
-  size_t len = ACE_OS::strlen (s);
+  size_t const len = ACE_OS::strlen (s);
   ACE_CHAR_T *pointer = ACE_OS::strnstr (substr, s, len);
   if (pointer == nullptr)
     {
       return ACE_String_Base<ACE_CHAR_T>::npos;
     }
   else
-    return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    {
+      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
@@ -475,7 +477,9 @@ ACE_String_Base<ACE_CHAR_T>::find (
       return ACE_String_Base<ACE_CHAR_T>::npos;
     }
   else
-    return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    {
+      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type

@@ -170,9 +170,13 @@ LONG WINAPI ACE_UnhandledExceptionFilter (PEXCEPTION_POINTERS pExceptionInfo)
   DWORD const dwExceptionCode = pExceptionInfo->ExceptionRecord->ExceptionCode;
 
   if (dwExceptionCode == EXCEPTION_ACCESS_VIOLATION)
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("\n(%P|%t) ERROR: ACCESS VIOLATION\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("\n(%P|%t) ERROR: ACCESS VIOLATION\n")));
+    }
   else
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("\n(%P|%t) ERROR: UNHANDLED EXCEPTION\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("\n(%P|%t) ERROR: UNHANDLED EXCEPTION\n")));
+    }
 
   return EXCEPTION_EXECUTE_HANDLER;
 }
@@ -630,10 +634,12 @@ ACE_Object_Manager::get_singleton_lock (ACE_Recursive_Thread_Mutex *&lock)
       // for interface compatibility, though there should be no
       // contention on it.
       if (ACE_Object_Manager::instance ()->singleton_recursive_lock_ == nullptr)
-        ACE_NEW_RETURN (ACE_Object_Manager::instance ()->
-                          singleton_recursive_lock_,
-                        ACE_Cleanup_Adapter<ACE_Recursive_Thread_Mutex>,
-                        -1);
+        {
+          ACE_NEW_RETURN (ACE_Object_Manager::instance ()->
+                            singleton_recursive_lock_,
+                          ACE_Cleanup_Adapter<ACE_Recursive_Thread_Mutex>,
+                          -1);
+        }
 
       // Can't register with the ACE_Object_Manager here!  The lock's
       // declaration is visible to the ACE_Object_Manager destructor,

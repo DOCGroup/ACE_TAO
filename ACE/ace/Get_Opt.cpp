@@ -125,7 +125,9 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
   char const *env_check = "POSIXLY_CORRECT";
 #endif
   if (ACE_OS::getenv (env_check) != nullptr)
+  {
     this->ordering_ = REQUIRE_ORDER;
+  }
 
   // Now, check to see if any or the following were passed at
   // the beginning of optstring: '+' same as POSIXLY_CORRECT;
@@ -161,7 +163,7 @@ ACE_Get_Opt::~ACE_Get_Opt ()
   ACE_TRACE ("ACE_Get_Opt::~ACE_Get_Opt");
 
   size_t i = 0;
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   ACE_Get_Opt_Long_Option *option {};
   for (i = 0; i < size; ++i)
     {
@@ -189,7 +191,9 @@ ACE_Get_Opt::nextchar_i ()
 
   if (this->ordering_ == PERMUTE_ARGS)
     if (this->permute () == EOF)
-      return EOF;
+      {
+        return EOF;
+      }
 
   // Update scanning pointer.
   if (this->optind >= this->argc_)
@@ -225,7 +229,9 @@ ACE_Get_Opt::nextchar_i ()
 
   // If it's a long option, and we allow long options advance nextchar_.
   if (*this->nextchar_ == '-' && this->long_opts_.size () != 0)
+  {
     this->nextchar_++;
+  }
 
   return 0;
 }
@@ -245,9 +251,11 @@ ACE_Get_Opt::long_option_i ()
   // Advance to the end of the long option name so we can use
   // it to get the length for a string compare.
   while (*s && *s != '=')
-    s++;
+    {
+      s++;
+    }
 
-  size_t len = s - this->nextchar_;
+  size_t const len = s - this->nextchar_;
   // set last_option_ to nextchar_, up to the '='.
   this->last_option (ACE_TString (this->nextchar_, len));
 
@@ -278,9 +286,11 @@ ACE_Get_Opt::long_option_i ()
       // Great, we found a match, but unfortunately we found more than
       // one and it wasn't exact.
       if (this->opterr)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%s: option `%s' is ambiguous\n"),
-                    this->argv_[0], this->argv_[this->optind]));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%s: option `%s' is ambiguous\n"),
+                      this->argv_[0], this->argv_[this->optind]));
+        }
       this->nextchar_ = nullptr;
       this->optind++;
       return '?';
@@ -303,11 +313,13 @@ ACE_Get_Opt::long_option_i ()
               // Whoops, we've got what looks like an argument, but we
               // don't want one.
               if (this->opterr)
+                {
                   ACELIB_ERROR
                     ((LM_ERROR,
                       ACE_TEXT ("%s: long option `--%s' doesn't allow ")
                       ACE_TEXT ("an argument\n"),
                       this->argv_[0], pfound->name_));
+                }
               // The spec doesn't cover this, so we keep going and the program
               // doesn't know we ignored an argument if opt_err is off!!!
             }
@@ -324,10 +336,12 @@ ACE_Get_Opt::long_option_i ()
             {
               // All out of elements, so we have to punt...
               if (this->opterr)
-                ACELIB_ERROR ((LM_ERROR,
-                            ACE_TEXT ("%s: long option '--%s' requires ")
-                            ACE_TEXT ("an argument\n"),
-                            this->argv_[0], pfound->name_));
+                {
+                  ACELIB_ERROR ((LM_ERROR,
+                              ACE_TEXT ("%s: long option '--%s' requires ")
+                              ACE_TEXT ("an argument\n"),
+                              this->argv_[0], pfound->name_));
+                }
               this->nextchar_ = nullptr;
               this->optopt_ = pfound->val_;   // Remember matching short equiv
               return this->has_colon_ ? ':' : '?';
@@ -348,9 +362,11 @@ ACE_Get_Opt::long_option_i ()
       // signature was passed, e.g. "--", or it's not a short (not sure when
       // this could happen) it's an error.
       if (this->opterr)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%s: illegal long option '--%s'\n"),
-                    this->argv_[0], this->nextchar_));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%s: illegal long option '--%s'\n"),
+                      this->argv_[0], this->nextchar_));
+        }
       this->nextchar_ = nullptr;
       this->optind++;
       return '?';
@@ -374,20 +390,26 @@ ACE_Get_Opt::short_option_i ()
 
   /* Increment `optind' when we start to process its last character.  */
   if (*this->nextchar_ == '\0')
-    ++this->optind;
+    {
+      ++this->optind;
+    }
 
   if (oli == nullptr || opt == ':')
     {
       if (this->opterr)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%s: illegal short option -- %c\n"),
-                    this->argv_[0], opt));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%s: illegal short option -- %c\n"),
+                      this->argv_[0], opt));
+        }
       return '?';
     }
   if (opt == 'W' && oli[1] == ';')
     {
       if (this->nextchar_[0] == 0)
-        this->nextchar_ = this->argv_[this->optind];
+        {
+          this->nextchar_ = this->argv_[this->optind];
+        }
       return long_option_i ();
     }
   this->optopt_ = oli[0];      // Remember the option that matched
@@ -404,7 +426,9 @@ ACE_Get_Opt::short_option_i ()
               this->optind++;
             }
           else
-            this->optarg = nullptr;
+            {
+              this->optarg = nullptr;
+            }
           this->nextchar_ = nullptr;
         }
       else
@@ -420,10 +444,12 @@ ACE_Get_Opt::short_option_i ()
             {
               // Ran out of arguments before finding required argument.
               if (this->opterr)
-                ACELIB_ERROR ((LM_ERROR,
-                            ACE_TEXT ("%s: short option requires ")
-                            ACE_TEXT ("an argument -- %c\n"),
-                            this->argv_[0], opt));
+                {
+                  ACELIB_ERROR ((LM_ERROR,
+                              ACE_TEXT ("%s: short option requires ")
+                              ACE_TEXT ("an argument -- %c\n"),
+                              this->argv_[0], opt));
+                }
               opt = this->has_colon_ ? ':' : '?';
             }
           else
@@ -455,14 +481,18 @@ ACE_Get_Opt::operator () ()
   // preceding one doesn't take an argument.
   if (this->nextchar_ == nullptr || *this->nextchar_ == '\0')
     {
-      int retval = this->nextchar_i ();
+      int const retval = this->nextchar_i ();
       if (retval != 0)
+      {
         return retval;
+      }
     }
 
   if (((this->argv_[this->optind][0] == '-')
        && (this->argv_[this->optind][1] == '-')) || this->long_only_)
+  {
     return this->long_option_i ();
+  }
 
   return this->short_option_i ();
 }
@@ -504,12 +534,14 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
                   if (has_arg != ARG_OPTIONAL)
                     {
                       if (this->opterr)
-                        ACELIB_ERROR
-                          ((LM_ERROR,
-                            ACE_TEXT ("Existing short option '%c' takes ")
-                            ACE_TEXT ("optional argument; adding %s ")
-                            ACE_TEXT ("requires ARG_OPTIONAL\n"),
-                            short_option, name));
+                        {
+                          ACELIB_ERROR
+                            ((LM_ERROR,
+                              ACE_TEXT ("Existing short option '%c' takes ")
+                              ACE_TEXT ("optional argument; adding %s ")
+                              ACE_TEXT ("requires ARG_OPTIONAL\n"),
+                              short_option, name));
+                        }
                       return -1;
                     }
                 }
@@ -517,24 +549,28 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
                 if (has_arg != ARG_REQUIRED)
                   {
                     if (this->opterr)
-                      ACELIB_ERROR
-                        ((LM_ERROR,
-                          ACE_TEXT ("Existing short option '%c' requires ")
-                          ACE_TEXT ("an argument; adding %s ")
-                          ACE_TEXT ("requires ARG_REQUIRED\n"),
-                          short_option, name));
+                      {
+                        ACELIB_ERROR
+                          ((LM_ERROR,
+                            ACE_TEXT ("Existing short option '%c' requires ")
+                            ACE_TEXT ("an argument; adding %s ")
+                            ACE_TEXT ("requires ARG_REQUIRED\n"),
+                            short_option, name));
+                      }
                     return -1;
                   }
             }
           else if (has_arg != NO_ARG)
             {
               if (this->opterr)
-                ACELIB_ERROR
-                  ((LM_ERROR,
-                    ACE_TEXT ("Existing short option '%c' does not ")
-                    ACE_TEXT ("accept an argument; adding %s ")
-                    ACE_TEXT ("requires NO_ARG\n"),
-                    short_option, name));
+                {
+                  ACELIB_ERROR
+                    ((LM_ERROR,
+                      ACE_TEXT ("Existing short option '%c' does not ")
+                      ACE_TEXT ("accept an argument; adding %s ")
+                      ACE_TEXT ("requires NO_ARG\n"),
+                      short_option, name));
+                }
               return -1;
             }
         }
@@ -573,7 +609,9 @@ ACE_Get_Opt::long_option () const
 {
   ACE_TRACE ("ACE_Get_Opt::long_option ()");
   if (this->long_option_)
+  {
     return this->long_option_->name_;
+  }
   return nullptr;
 }
 
@@ -613,7 +651,7 @@ ACE_Get_Opt::dump () const
               this->ordering_));
 
   // now loop through the
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   for (u_int i = 0; i < size ; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")
@@ -634,7 +672,7 @@ ACE_Get_Opt::permute_args ()
   ACE_TRACE ("ACE_Get_Opt::permute_args");
 
   u_long cyclelen, i, j, ncycle, nnonopts, nopts;
-  u_long opt_end = this->optind;
+  u_long const opt_end = this->optind;
   int cstart, pos = 0;
   ACE_TCHAR *swap {};
 
@@ -652,9 +690,13 @@ ACE_Get_Opt::permute_args ()
       for (j = 0; j < cyclelen; j++)
         {
           if (pos >= this->nonopt_end_)
-            pos -= nnonopts;
+            {
+              pos -= nnonopts;
+            }
           else
-            pos += nopts;
+            {
+              pos += nopts;
+            }
           swap = this->argv_[pos];
 
           ((ACE_TCHAR **)this->argv_)[pos] = argv_[cstart];
@@ -671,7 +713,9 @@ ACE_Get_Opt::permute ()
 
   if (this->nonopt_start_ != this->nonopt_end_
       && this->nonopt_start_ != this->optind)
+  {
     this->permute_args ();
+  }
 
   this->nonopt_start_ = this->optind;
 
@@ -679,7 +723,9 @@ ACE_Get_Opt::permute ()
   while (this->optind < this->argc_
          && (this->argv_[this->optind][0] != '-'
              || this->argv_[this->optind][1] == '\0'))
-    this->optind++;
+    {
+      this->optind++;
+    }
 
   // Got an option, so mark this as the end of the non options.
   this->nonopt_end_ = this->optind;
@@ -693,13 +739,17 @@ ACE_Get_Opt::permute ()
 
       if (this->nonopt_start_ != this->nonopt_end_
           && this->nonopt_end_ != this->optind)
+      {
         this->permute_args ();
+      }
     }
 
   if (this->optind == this->argc_)
     {
       if (this->nonopt_start_ != this->nonopt_end_)
+      {
         this->optind = this->nonopt_start_;
+      }
       return EOF;
     }
   return 0;

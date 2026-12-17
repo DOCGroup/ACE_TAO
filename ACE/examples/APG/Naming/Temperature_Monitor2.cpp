@@ -123,7 +123,7 @@ void Temperature_Monitor2::monitor ()
 
   for (;;)
     {
-      float temp = this->thermometer_->temperature ();
+      float const temp = this->thermometer_->temperature ();
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("Read temperature %.2f\n"), temp));
 

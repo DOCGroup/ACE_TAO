@@ -92,9 +92,11 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->poa_ =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -105,12 +107,14 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
       if (::parse_args (new_argc, converter.get_TCHAR_argv ()) != 0)
+      {
         return -1;
+      }
 
       PortableServer::ObjectId_var id =
         this->poa_->activate_object (std::addressof (servant_));
 
-      CORBA::Object_var obj = this->poa_->id_to_reference (id.in ());
+      CORBA::Object_var const obj = this->poa_->id_to_reference (id.in ());
 
       CORBA::String_var ior =
         this->orb_->object_to_string (obj.in ());
@@ -161,10 +165,12 @@ Test_Server_Module::fini ()
   // Explicitly clean up singletons created by TAO before
   // unloading this module.
   if (TAO_Singleton_Manager::instance ()->fini () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Test_Server_Module::fini -- ORB pre-termination "
-                       "failed."),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Test_Server_Module::fini -- ORB pre-termination "
+                         "failed."),
+                        -1);
+    }
 
   return 0;
 }

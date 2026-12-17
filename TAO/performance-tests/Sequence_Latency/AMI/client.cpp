@@ -35,7 +35,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_OS::strcmp (data_type, ACE_TEXT("short")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("double")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("longlong")) != 0)
+        {
           return -1;
+        }
         break;
 
           case 's':
@@ -305,7 +307,7 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
   Test::AMI_RoundtripHandler_var rth =
           Test::AMI_RoundtripHandler::_duplicate (roundtrip_handler);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   for (int i = 0; i != niterations; ++i)
          {
@@ -314,7 +316,9 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
                                                   ll,
                                                   ACE_OS::gethrtime ());
            if (orb->work_pending ())
+           {
                   orb->perform_work ();
+           }
          }
 
   ACE_Time_Value tv (0, 2000);
@@ -356,8 +360,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
+      {
         ACE_ERROR ((LM_ERROR,
                     "client (%P|%t): sched_params failed\n"));
+      }
     }
 
   try
@@ -380,7 +386,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -389,10 +397,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Nil Test::Roundtrip reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil Test::Roundtrip reference <%s>\n",
+                             ior),
+                            1);
+        }
 
           Test::octet_load oc;
 

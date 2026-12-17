@@ -116,12 +116,16 @@ int
 ACE_UNIX_Addr::set (ACE_UNIX_Addr const &sa)
 {
   if (sa.get_type () == AF_ANY)
-    (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_),
-                           0,
-                           sizeof this->unix_addr_);
+    {
+      (void) ACE_OS::memset ((void *) std::addressof (this->unix_addr_),
+                             0,
+                             sizeof this->unix_addr_);
+    }
   else
-    ACE_OS::strcpy (this->unix_addr_.sun_path,
-                    sa.unix_addr_.sun_path);
+    {
+      ACE_OS::strcpy (this->unix_addr_.sun_path,
+                      sa.unix_addr_.sun_path);
+    }
 
   this->unix_addr_.sun_family = AF_UNIX;
   this->base_set (sa.get_type (), sa.get_size ());

@@ -157,7 +157,7 @@ get_load_monitor (CORBA::ORB_ptr orb,
                             CORBA::NO_MEMORY ());
 
           // Transfer ownership to the POA.
-          PortableServer::ServantBase_var s = monitor;
+          PortableServer::ServantBase_var const s = monitor;
 
           return monitor->_this ();
         }
@@ -235,7 +235,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // The usual server side boilerplate code.
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Check the non-ORB arguments.
       ::parse_args (argc,
@@ -267,7 +267,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                         location.in (),
                                         load_manager.in ());
 
-      ACE_Reactor * reactor = orb->orb_core ()->reactor ();
+      ACE_Reactor * const reactor = orb->orb_core ()->reactor ();
 
       long timer_id = -1;
 
@@ -329,7 +329,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          location.in ());
 
       if (signal_handler.activate () != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // @@ There is a subtle race condition here.  If the signal
       //    handler thread shuts down the ORB before it is run, the

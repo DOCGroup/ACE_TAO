@@ -83,7 +83,7 @@ Server<Servant>::init (char const *servant_name,
   this->argc_ = argc;
   this->argv_ = argv;
 
-  int retval = this->parse_args ();
+  int const retval = this->parse_args ();
 
   if (retval != 0)
     {
@@ -134,7 +134,7 @@ template <class Servant> int
 Server<Servant>::run ()
 {
     // Run the main event loop for the ORB.
-  int ret = this->orb_manager_.run ();
+  int const ret = this->orb_manager_.run ();
 
   if (ret == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

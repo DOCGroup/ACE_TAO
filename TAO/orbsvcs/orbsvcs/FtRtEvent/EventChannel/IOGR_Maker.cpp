@@ -176,7 +176,9 @@ IOGR_Maker::copy_ft_group_component(CORBA::Object_ptr ior)
           CORBA::Boolean byte_order;
 
           if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+          {
             return false;
+          }
 
           cdr.reset_byte_order (static_cast<int> (byte_order));
 

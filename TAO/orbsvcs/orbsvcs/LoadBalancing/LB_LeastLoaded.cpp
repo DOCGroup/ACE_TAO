@@ -74,7 +74,9 @@ TAO_LB_LeastLoaded::push_loads (
 {
   // Only the first load is used by this load balancing strategy.
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::Load load;  // Unused
 
@@ -90,7 +92,9 @@ TAO_LB_LeastLoaded::push_loads (
     CosLoadBalancing::Load & load)
 {
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   // Only the first load is used by this load balancing strategy.
   CosLoadBalancing::Load const & new_load = loads[0];
@@ -124,9 +128,11 @@ TAO_LB_LeastLoaded::push_loads (
           if (this->load_map_->bind (the_location, eff_load) != 0)
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_ERROR ((LM_ERROR,
-                            "ERROR: TAO_LB_LeastLoaded - "
-                            "Unable to push loads\n"));
+                {
+                  ORBSVCS_ERROR ((LM_ERROR,
+                              "ERROR: TAO_LB_LeastLoaded - "
+                              "Unable to push loads\n"));
+                }
 
               throw CORBA::INTERNAL ();
             }
@@ -146,7 +152,9 @@ TAO_LB_LeastLoaded::get_loads (CosLoadBalancing::LoadManager_ptr load_manager,
                                PortableGroup::Location const & the_location)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   CosLoadBalancing::LoadList_var loads =
     load_manager->get_loads (the_location);
@@ -164,13 +172,17 @@ TAO_LB_LeastLoaded::next_member (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   // @@ RACE CONDITION.  OBJECT GROUP MEMBERSHIP MAY CHANGE AFTER
   //    RETRIEVING LOCATIONS!  HOW DO WE HANDLE THAT?
@@ -214,13 +226,17 @@ TAO_LB_LeastLoaded::analyze_loads (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
   if (CORBA::is_nil (load_manager))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);
 
   if (locations->length () == 0)
+  {
     throw CORBA::TRANSIENT ();
+  }
 
   CORBA::ULong const len = locations->length ();
 
@@ -465,7 +481,9 @@ TAO_LB_LeastLoaded::get_location (
         location = locations[location_index];
       }
       else if (!ACE::is_equal (this->reject_threshold_, 0.0f))
-        throw CORBA::TRANSIENT ();
+        {
+          throw CORBA::TRANSIENT ();
+        }
 
 //       ORBSVCS_DEBUG ((LM_DEBUG, "LOCATION ID == %s\n", location[0].id.in ()));
     }
@@ -512,7 +530,9 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
 
           // Valid tolerance values are greater than or equal to one.
           if (tolerance < 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening") == 0)
@@ -522,7 +542,9 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
 
           // Dampening range is [0,1).
           if (dampening < 0 || dampening >= 1)
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
@@ -536,7 +558,9 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
   if (!ACE::is_equal (critical_threshold, 0.0f)
       && !ACE::is_equal (reject_threshold, 0.0f)
       && critical_threshold <= reject_threshold)
+  {
     throw PortableGroup::InvalidProperty (ct->nam, ct->val);
+  }
 
   this->properties_ = props;
 
@@ -568,7 +592,9 @@ TAO_LB_LeastLoaded::extract_float_property (
   CORBA::Float & value)
 {
   if (!(property.val >>= value))
+  {
     throw PortableGroup::InvalidProperty (property.nam, property.val);
+  }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

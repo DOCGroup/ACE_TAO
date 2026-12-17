@@ -16,7 +16,9 @@ ACEXML_AttributesImpl::ACEXML_AttributesImpl (const
     attrs_ (attrs.attrs_.size ())
 {
   for (size_t i = 0; i < attrs.attrs_.size (); i++)
-    this->attrs_[i] = attrs.attrs_[i];
+    {
+      this->attrs_[i] = attrs.attrs_[i];
+    }
 }
 
 ACEXML_AttributesImpl::~ACEXML_AttributesImpl () = default;

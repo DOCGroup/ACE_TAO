@@ -72,8 +72,10 @@ ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor (ACE_Addr const &remote_sap,
                   protocol_family,
                   backlog,
                   protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
+    }
 }
 
 // General purpose routine for accepting new connections.
@@ -137,7 +139,7 @@ int
 ACE_LSOCK_Acceptor::remove ()
 {
   ACE_TRACE ("ACE_LSOCK_Acceptor::remove");
-  int result = this->close ();
+  int const result = this->close ();
   return ACE_OS::unlink (this->local_addr_.get_path_name ()) == -1
     || result == -1 ? -1 : 0;
 }

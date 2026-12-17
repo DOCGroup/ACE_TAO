@@ -24,13 +24,13 @@ ServerApp::~ServerApp()
 int
 ServerApp::run (int argc, ACE_TCHAR* argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int result = this->parse_args (argc, argv);
+  int const result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
@@ -102,7 +102,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   POA_Foo_tie<Foo_i> foo_tie_i (foo_i, child_poa.in ());
 
   // Get Object Reference for the foo_tie_i object.
-  Foo_var foo = foo_tie_i._this ();
+  Foo_var const foo = foo_tie_i._this ();
 
   if (CORBA::is_nil (foo.in ()))
     {

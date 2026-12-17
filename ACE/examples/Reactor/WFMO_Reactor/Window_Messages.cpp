@@ -69,7 +69,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
                                                 event_handler.handle_.handle ());
   ACE_TEST_ASSERT (result == 0);
 
-  ACE_Time_Value timeout (1);
+  ACE_Time_Value const timeout (1);
   result =
     ACE_Utils::truncate_cast<int> (
       ::SetTimer (nullptr,                         // handle of window for timer messages

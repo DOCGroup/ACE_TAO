@@ -233,14 +233,18 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   if (this->heap_)
-    (ACE_Allocator::instance ()->free (this->heap_));
+    {
+      (ACE_Allocator::instance ()->free (this->heap_));
+    }
 #else
   delete [] this->heap_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   if (this->timer_ids_)
+    {
       (ACE_Allocator::instance ()->free (this->timer_ids_));
+    }
 #else
   delete [] this->timer_ids_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -254,7 +258,9 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
       for (ACE_Timer_Node_T<TYPE> **entry = nullptr;
            set_iterator.next (entry) !=0;
            set_iterator.advance ())
-        delete [] *entry;
+        {
+          delete [] *entry;
+        }
     }
 }
 
@@ -273,7 +279,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
       // back to the handler. Prevents a handler from trying to cancel_timer()
       // inside handle_close(), ripping the current timer node out from
       // under us.
-      TYPE eh = this->heap_[i]->get_type ();
+      TYPE const eh = this->heap_[i]->get_type ();
       void const *act = this->heap_[i]->get_act ();
       this->free_node (this->heap_[i]);
       this->upcall_functor ().deletion (*this, eh, act);
@@ -509,7 +515,9 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reheap_down (
       if (child + 1 < this->cur_size_
           && this->heap_[child + 1]->get_timer_value ()
           < this->heap_[child]->get_timer_value ())
-        child++;
+        {
+          child++;
+        }
 
       // Perform a <copy> if the child has a larger timeout value than
       // the <moved_node>.
@@ -584,7 +592,7 @@ void
 ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
 {
   // All the containers will double in size from max_size_.
-  size_t new_size = this->max_size_ * 2;
+  size_t const new_size = this->max_size_ * 2;
 
   // First grow the heap itself.
   ACE_Timer_Node_T<TYPE> **new_heap {};
@@ -627,7 +635,9 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   if (this->timer_ids_)
+    {
       (ACE_Allocator::instance ()->free (this->timer_ids_));
+    }
 #else
   delete [] this->timer_ids_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -661,8 +671,10 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
 
       // Link new array to the end of the existling list.
       if (this->preallocated_nodes_freelist_ == nullptr)
-        this->preallocated_nodes_freelist_ =
-          &preallocated_nodes_[0];
+        {
+          this->preallocated_nodes_freelist_ =
+            &preallocated_nodes_[0];
+        }
       else
         {
           ACE_Timer_Node_T<TYPE> *previous =
@@ -715,9 +727,11 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::alloc_node ()
 
   // Only allocate a node if we are *not* using the preallocated heap.
   if (this->preallocated_nodes_ == nullptr)
-    ACE_NEW_RETURN (temp,
-                    ACE_Timer_Node_T<TYPE>,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (temp,
+                      ACE_Timer_Node_T<TYPE>,
+                      nullptr);
+    }
   else
     {
       // check to see if the heap needs to grow
@@ -819,7 +833,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
       return 0;
     }
 
-  ssize_t timer_node_slot = this->timer_ids_[timer_id];
+  ssize_t const timer_node_slot = this->timer_ids_[timer_id];
 
   // Check to see if timer_id is still valid.
   if (timer_node_slot < 0)
@@ -881,7 +895,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long tim
       return -1;
     }
 
-  ssize_t timer_node_slot = this->timer_ids_[timer_id];
+  ssize_t const timer_node_slot = this->timer_ids_[timer_id];
 
   // Check to see if timer_id is still valid.
   if (timer_node_slot < 0)

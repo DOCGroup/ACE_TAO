@@ -15,23 +15,23 @@ int run_timeout_test = 0;
 int run_timeout_reactive_test = 0;
 int run_buffer_size_test = 0;
 
-const int PAYLOAD_LENGTH = 1024;
-const int BUFFERED_MESSAGES_COUNT = 10;
-const unsigned int TIMEOUT_MILLISECONDS = 50;
-const int BUFFER_SIZE = 10 * PAYLOAD_LENGTH;
+constexpr int PAYLOAD_LENGTH = 1024;
+constexpr int BUFFERED_MESSAGES_COUNT = 10;
+constexpr unsigned int TIMEOUT_MILLISECONDS = 50;
+constexpr int BUFFER_SIZE = 10 * PAYLOAD_LENGTH;
 
 /// Allow a larger timeout to occur due to scheduler differences
-const unsigned int TIMEOUT_TOLERANCE = 4 * TIMEOUT_MILLISECONDS;
+constexpr unsigned int TIMEOUT_TOLERANCE = 4 * TIMEOUT_MILLISECONDS;
 
 /// Check that no more than 10% of the messages are not sent.
-const double LIVENESS_TOLERANCE = 0.9;
+constexpr double LIVENESS_TOLERANCE = 0.9;
 
 /// Limit the depth of the liveness test, avoid blowing up the stack
 /// on the server
-const int LIVENESS_MAX_DEPTH = 256;
+constexpr int LIVENESS_MAX_DEPTH = 256;
 
 /// Factor in GIOP overhead in the buffer size test
-const double GIOP_OVERHEAD = 0.9;
+constexpr double GIOP_OVERHEAD = 0.9;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -125,9 +125,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -135,7 +137,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(server_ior);
@@ -410,7 +414,7 @@ run_message_count (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id =
     root_poa->activate_object (reply_handler_impl);
 
-  CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
@@ -523,7 +527,7 @@ run_timeout (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id =
     root_poa->activate_object (reply_handler_impl);
 
-  CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
@@ -545,7 +549,7 @@ run_timeout (CORBA::ORB_ptr orb,
                       i, initial_receive_count, send_count));
         }
 
-      ACE_Time_Value start = ACE_OS::gettimeofday ();
+      ACE_Time_Value const start = ACE_OS::gettimeofday ();
       while (1)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
@@ -558,7 +562,7 @@ run_timeout (CORBA::ORB_ptr orb,
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          ACE_Time_Value elapsed = ACE_OS::gettimeofday () - start;
+          ACE_Time_Value const elapsed = ACE_OS::gettimeofday () - start;
           if (receive_count != initial_receive_count)
             {
               if (elapsed.msec () < TIMEOUT_MILLISECONDS)
@@ -645,7 +649,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id =
     root_poa->activate_object (reply_handler_impl);
 
-  CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
@@ -666,7 +670,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                       "DEBUG: Iteration %d message lost (%u != %u)\n",
                       i, initial_receive_count, send_count));
         }
-      ACE_Time_Value start = ACE_OS::gettimeofday ();
+      ACE_Time_Value const start = ACE_OS::gettimeofday ();
       for (int j = 0; j != 20; ++j)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
@@ -681,7 +685,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          ACE_Time_Value elapsed = ACE_OS::gettimeofday () - start;
+          ACE_Time_Value const elapsed = ACE_OS::gettimeofday () - start;
           if (receive_count != initial_receive_count)
             {
               if (elapsed.msec () < TIMEOUT_MILLISECONDS)
@@ -766,7 +770,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id =
     root_poa->activate_object (reply_handler_impl);
 
-  CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());

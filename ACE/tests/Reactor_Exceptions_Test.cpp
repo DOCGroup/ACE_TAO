@@ -60,13 +60,17 @@ My_Handler::handle_input (ACE_HANDLE)
                                     sizeof buf,
                                     from_addr);
   if (n == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("handle_input")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("handle_input")));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("got buf = %s\n"),
-                buf));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("got buf = %s\n"),
+                  buf));
+    }
 
   throw_exception ();
   return 0;
@@ -124,10 +128,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Starting tracing\n")));
 
-  u_short port = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_SERVER_PORT;
+  u_short const port = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_SERVER_PORT;
 
-  ACE_INET_Addr local_addr (port);
-  ACE_INET_Addr remote_addr (port, ACE_LOCALHOST, PF_INET);
+  ACE_INET_Addr const local_addr (port);
+  ACE_INET_Addr const remote_addr (port, ACE_LOCALHOST, PF_INET);
   ACE_Reactor reactor (new My_Reactor, true);
 
     ACE_Reactor::instance (std::addressof (reactor));
@@ -141,10 +145,12 @@ run_main (int argc, ACE_TCHAR *argv[])
     if (ACE_Reactor::instance ()->register_handler
         (std::addressof (handler),
          ACE_Event_Handler::READ_MASK) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("register_handler")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("register_handler")),
+                          -1);
+      }
 
 #if defined (ACE_HAS_THREADS)
     thr_mgr->spawn (ACE_THR_FUNC (worker));
@@ -157,9 +163,11 @@ run_main (int argc, ACE_TCHAR *argv[])
     ACE_SOCK_Dgram dgram (ACE_sap_any_cast (ACE_INET_Addr &), PF_INET);
 
     for (size_t i = 0; i < ACE_MAX_ITERATIONS; i++)
-      dgram.send (ACE_TEXT ("Hello"),
-                  sizeof (ACE_TEXT ("Hello")),
-                  remote_addr);
+      {
+        dgram.send (ACE_TEXT ("Hello"),
+                    sizeof (ACE_TEXT ("Hello")),
+                    remote_addr);
+      }
     // Barrier to wait for the other thread to return.
     thr_mgr->wait ();
 
