@@ -23,11 +23,12 @@
 class Current_Test_Impl : public virtual POA_Test::Transport::CurrentTest
 {
 public:
-  /// Constructor.
   Current_Test_Impl (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa, int do_collocated_calls = 1);
-
-  /// Destructor.
   ~Current_Test_Impl () override;
+  Current_Test_Impl (Current_Test_Impl const &) = delete;
+  Current_Test_Impl (Current_Test_Impl &&) = delete;
+  Current_Test_Impl &operator= (Current_Test_Impl const &) = delete;
+  Current_Test_Impl &operator= (Current_Test_Impl &&) = delete;
 
   /// Main servant test method.
   void invoked_by_client () override;

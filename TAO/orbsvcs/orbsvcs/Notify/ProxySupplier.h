@@ -36,9 +36,11 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxySupplier : public virtual TAO_Notif
 public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_ProxySupplier>;
   TAO_Notify_ProxySupplier ();
-
-  /// Destructor
   ~TAO_Notify_ProxySupplier () override;
+  TAO_Notify_ProxySupplier (TAO_Notify_ProxySupplier const &) = delete;
+  TAO_Notify_ProxySupplier (TAO_Notify_ProxySupplier &&) = delete;
+  TAO_Notify_ProxySupplier &operator= (TAO_Notify_ProxySupplier const &) = delete;
+  TAO_Notify_ProxySupplier &operator= (TAO_Notify_ProxySupplier &&) = delete;
 
   /// Init
   virtual void init (TAO_Notify_ConsumerAdmin* consumer_admin);

@@ -38,6 +38,10 @@ public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Worker_Task>;
 
   TAO_Notify_Worker_Task ();
+  TAO_Notify_Worker_Task (TAO_Notify_Worker_Task const &) = delete;
+  TAO_Notify_Worker_Task (TAO_Notify_Worker_Task &&) = delete;
+  TAO_Notify_Worker_Task &operator= (TAO_Notify_Worker_Task const &) = delete;
+  TAO_Notify_Worker_Task &operator= (TAO_Notify_Worker_Task &&) = delete;
 
   /// Update QoS Properties.
   virtual void update_qos_properties (TAO_Notify_QoSProperties const& qos_properties);
@@ -53,7 +57,6 @@ public:
   virtual TAO_Notify_Timer* timer () = 0;
 
 protected:
-  /// Destructor
   ~TAO_Notify_Worker_Task () override;
 };
 

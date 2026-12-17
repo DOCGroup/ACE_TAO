@@ -16,8 +16,12 @@
 class agent_impl : public sagent
 {
 public:
-  agent_impl (unsigned short port, char const *rd, char const *wr);
-  ~agent_impl () override;
+  agent_impl(unsigned short port, char const *rd, char const *wr);
+  ~agent_impl() override;
+  agent_impl (agent_impl const &) = delete;
+  agent_impl (agent_impl &&) = delete;
+  agent_impl &operator= (agent_impl const &) = delete;
+  agent_impl &operator= (agent_impl &&) = delete;
 
   /// retrieve data from a peer agent for a given list of oid values
   int handle_get (Pdu &pdu, UdpTarget &target) override;

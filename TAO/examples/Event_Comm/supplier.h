@@ -15,11 +15,12 @@ class Supplier : public ACE_Event_Handler, public ShutdownCallback
 {
 public:
   // Initialization and Termination methods.
-  /// Constructor.
   Supplier () = default;
-
-  /// Destructor.
   ~Supplier () override = default;
+  Supplier (Supplier const &) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier &&) = delete;
 
   /// Initialization method. returns 0 on success, -1 on error.
   int init (int argc, ACE_TCHAR *argv[]);

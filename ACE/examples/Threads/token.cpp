@@ -13,6 +13,10 @@ class My_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   My_Task (int n);
+  My_Task (My_Task const &) = delete;
+  My_Task (My_Task &&) = delete;
+  My_Task &operator= (My_Task const &) = delete;
+  My_Task &operator= (My_Task &&) = delete;
   int svc () override;
 
   static void sleep_hook (void *);

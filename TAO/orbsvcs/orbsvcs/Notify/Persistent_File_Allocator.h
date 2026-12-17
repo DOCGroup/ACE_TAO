@@ -55,7 +55,6 @@ public:
     size_t const block_size);
   /// The copy constructor.  Makes a deep copy of the passed in PSB.
   Persistent_Storage_Block(Persistent_Storage_Block const& psb);
-  /// The destructor.
   ~Persistent_Storage_Block();
 
   /// Set our block to not have any data at all - a no-op.  This can be
@@ -122,6 +121,10 @@ class TAO_Notify_Serv_Export Persistent_File_Allocator
 public:
   Persistent_File_Allocator();
   ~Persistent_File_Allocator();
+  Persistent_File_Allocator (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator (Persistent_File_Allocator&&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator const&) = delete;
+  Persistent_File_Allocator& operator= (Persistent_File_Allocator&&) = delete;
 
   bool open (ACE_TCHAR const *filename, size_t const block_size = 512);
 

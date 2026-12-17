@@ -29,12 +29,14 @@ namespace ACE
     class HTBP_Export Environment
     {
     public:
-      /// Constructor
       Environment (ACE_Configuration *config = nullptr,
                    int using_registry = 0,
                    ACE_TCHAR const *persistent_file = nullptr);
-
       ~Environment ();
+      Environment (Environment const&) = delete;
+      Environment& operator= (Environment const&) = delete;
+      Environment (Environment&&) = delete;
+      Environment& operator= (Environment&&) = delete;
 
       /// removes all htbp related values from the configuration
       void clear ();

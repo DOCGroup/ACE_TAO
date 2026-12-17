@@ -18,15 +18,15 @@
 class Sender_QoS_Event_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
-  Sender_QoS_Event_Handler ();
+  Sender_QoS_Event_Handler () = delete;
 
-  /// Constructor.
   Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                             ACE_QoS_Session *qos_session);
-
-  /// Destructor.
   ~Sender_QoS_Event_Handler () override;
+  Sender_QoS_Event_Handler (Sender_QoS_Event_Handler const &) = delete;
+  Sender_QoS_Event_Handler (Sender_QoS_Event_Handler &&) = delete;
+  Sender_QoS_Event_Handler &operator= (Sender_QoS_Event_Handler const &) = delete;
+  Sender_QoS_Event_Handler &operator= (Sender_QoS_Event_Handler &&) = delete;
 
   /// Override this to return the handle of the Dgram_Mcast
   /// that we are using.

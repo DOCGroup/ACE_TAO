@@ -32,11 +32,12 @@ enum
 class CC_Test
 {
 public:
-  /// Default constructor
   CC_Test (CC_naming_service *ns);
-
-  /// Destructor
   virtual ~CC_Test ();
+  CC_Test (CC_Test const &) = delete;
+  CC_Test (CC_Test &&) = delete;
+  CC_Test &operator= (CC_Test const &) = delete;
+  CC_Test &operator= (CC_Test &&) = delete;
 
   /// Run the test times_to_run number of times. Returns CC_SUCCESS on
   /// success CC_FAIL otherwise.
@@ -73,9 +74,11 @@ public:
    */
   Test_Single_Lock_With_Mode (CC_naming_service *naming_service,
                               CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
   ~Test_Single_Lock_With_Mode () override;
+  Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode const &) = delete;
+  Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode &&) = delete;
+  Test_Single_Lock_With_Mode &operator= (Test_Single_Lock_With_Mode const &) = delete;
+  Test_Single_Lock_With_Mode &operator= (Test_Single_Lock_With_Mode &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
@@ -101,9 +104,11 @@ public:
    */
   Test_Setup_LockSet (CC_naming_service *naming_service_,
                       char *name);
-
-  /// Destructor
   ~Test_Setup_LockSet () override;
+  Test_Setup_LockSet (Test_Setup_LockSet const &) = delete;
+  Test_Setup_LockSet (Test_Setup_LockSet &&) = delete;
+  Test_Setup_LockSet &operator= (Test_Setup_LockSet const &) = delete;
+  Test_Setup_LockSet &operator= (Test_Setup_LockSet &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
@@ -129,9 +134,11 @@ public:
    */
   Test_Use_Already_Created_LockSet (CC_naming_service *naming_service_,
                                    char *name);
-
-  /// Destructor
   ~Test_Use_Already_Created_LockSet () override;
+  Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet const &) = delete;
+  Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet &&) = delete;
+  Test_Use_Already_Created_LockSet &operator= (Test_Use_Already_Created_LockSet const &) = delete;
+  Test_Use_Already_Created_LockSet &operator= (Test_Use_Already_Created_LockSet &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
@@ -157,9 +164,11 @@ public:
    */
   Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service_,
                                        char *name);
-
-  /// Destructor
   ~Test_Unlock_Already_Created_LockSet () override;
+  Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet const &) = delete;
+  Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet &&) = delete;
+  Test_Unlock_Already_Created_LockSet &operator= (Test_Unlock_Already_Created_LockSet const &) = delete;
+  Test_Unlock_Already_Created_LockSet &operator= (Test_Unlock_Already_Created_LockSet &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;
@@ -182,9 +191,11 @@ public:
   /// before calling this method. The mode is the mode of the lock
   Test_Release_Not_Held_Lock (CC_naming_service *naming_service_,
                                 CosConcurrencyControl::lock_mode mode_);
-
-  /// Destructor
   ~Test_Release_Not_Held_Lock () override;
+  Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock const &) = delete;
+  Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock &&) = delete;
+  Test_Release_Not_Held_Lock &operator= (Test_Release_Not_Held_Lock const &) = delete;
+  Test_Release_Not_Held_Lock &operator= (Test_Release_Not_Held_Lock &&) = delete;
 
   /// Runs the test the specified number of times.
   int run (int times_to_run = 1) override;

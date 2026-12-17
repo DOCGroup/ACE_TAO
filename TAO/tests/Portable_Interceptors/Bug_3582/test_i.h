@@ -14,12 +14,13 @@
 class test_i : public virtual POA_RTTest::test
 {
 public:
-  /// Constructor.
   test_i (CORBA::Short num,
           CORBA::ORB_ptr orb);
-
-  /// Destructor.
   ~test_i () override;
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   /// Return the number assigned to this object.
   CORBA::Short number () override;

@@ -32,8 +32,11 @@
 class Sender_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Sender_Callback ();
+  Sender_Callback (Sender_Callback const &) = delete;
+  Sender_Callback &operator= (Sender_Callback const &) = delete;
+  Sender_Callback (Sender_Callback &&) = delete;
+  Sender_Callback &operator= (Sender_Callback &&) = delete;
 
   /// Receive a frame sent back by the receiver.
   int receive_frame (ACE_Message_Block *frame,
@@ -87,7 +90,6 @@ using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
 class Sender
 {
 public:
-  /// Constructor
   Sender ();
   Sender (Sender const &) = delete;
   Sender &operator= (Sender const &) = delete;

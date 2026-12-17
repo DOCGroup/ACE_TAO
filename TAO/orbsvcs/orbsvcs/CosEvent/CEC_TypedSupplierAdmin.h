@@ -29,9 +29,11 @@ class  TAO_Event_Serv_Export TAO_CEC_TypedSupplierAdmin
   : public POA_CosTypedEventChannelAdmin::TypedSupplierAdmin
 {
 public:
-  /// Constructor
+  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin const &) = delete;
+  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin &&) = delete;
+  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin const &) = delete;
+  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin &&) = delete;
    TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedEventChannel* event_channel);
-
   ~TAO_CEC_TypedSupplierAdmin () override = default;
 
   /// For each elements call <worker->work()>.
@@ -67,12 +69,8 @@ public:
   PortableServer::POA_ptr _default_POA () override;
 
   /// @}
-private:
-  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin const &) = delete;
-  TAO_CEC_TypedSupplierAdmin (TAO_CEC_TypedSupplierAdmin &&) = delete;
-  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin const &) = delete;
-  TAO_CEC_TypedSupplierAdmin &operator= (TAO_CEC_TypedSupplierAdmin &&) = delete;
 
+private:
   /// The Event Channel we belong to
   TAO_CEC_TypedEventChannel *typed_event_channel_;
 

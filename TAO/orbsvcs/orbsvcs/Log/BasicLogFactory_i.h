@@ -40,10 +40,13 @@ class TAO_Log_Serv_Export TAO_BasicLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
+  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i const &) = delete;
+  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i &&) = delete;
+  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i const &) = delete;
+  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i &&) = delete;
   /// @name Initialization and termination
   /// @{
   TAO_BasicLogFactory_i ();
-
   ~TAO_BasicLogFactory_i () override;
   /// @}
 
@@ -67,12 +70,6 @@ protected:
   CORBA::RepositoryId create_repositoryid () override;
 
   PortableServer::ServantBase *create_log_servant (DsLogAdmin::LogId id) override;
-
-private:
-  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i const &) = delete;
-  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i &&) = delete;
-  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i const &) = delete;
-  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i &&) = delete;
 
 protected:
   /// Our object reference after activation.

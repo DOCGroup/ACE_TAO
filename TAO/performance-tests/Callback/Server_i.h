@@ -7,8 +7,11 @@
 class Server_i : public POA_Test::Server
 {
 public:
-  /// Constructor.
   Server_i ();
+  Server_i (Server_i const &) = delete;
+  Server_i (Server_i &&) = delete;
+  Server_i &operator= (Server_i const &) = delete;
+  Server_i &operator= (Server_i &&) = delete;
 
   /// Return 1 when the shutdown method has been invoked.
   int done ();

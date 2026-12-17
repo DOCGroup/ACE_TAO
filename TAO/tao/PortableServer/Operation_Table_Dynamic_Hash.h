@@ -29,6 +29,7 @@ class TAO_PortableServer_Export TAO_Dynamic_Hash_OpTable
   : public TAO_Operation_Table
 {
 public:
+  TAO_Dynamic_Hash_OpTable () = delete;
   /**
    * Initialize the dynamic hash operation table with a database of
    * operation names. The hash table size may be different from the
@@ -41,9 +42,7 @@ public:
                             CORBA::ULong dbsize,
                             CORBA::ULong hashtblsize,
                             ACE_Allocator *alloc);
-
   ~TAO_Dynamic_Hash_OpTable () override;
-
   TAO_Dynamic_Hash_OpTable (TAO_Dynamic_Hash_OpTable const &) = delete;
   TAO_Dynamic_Hash_OpTable &operator= (TAO_Dynamic_Hash_OpTable const &) = delete;
   TAO_Dynamic_Hash_OpTable (TAO_Dynamic_Hash_OpTable &&) = delete;

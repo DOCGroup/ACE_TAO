@@ -22,9 +22,11 @@ public:
                          UDP_ptr udp,
                          UDP_i *udpHandler,
                          ACE_UINT32 burst_messages);
-
-  /// Destructor
   ~UDP_PerformanceClient () override;
+  UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
+  UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;
+  UDP_PerformanceClient &operator= (UDP_PerformanceClient &&) = delete;
 
 private:
   // Runs in a separate thread.

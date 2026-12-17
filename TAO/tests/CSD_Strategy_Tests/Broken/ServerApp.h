@@ -12,6 +12,10 @@
 class ServerApp : public TestAppBase
 {
   public:
+    ServerApp (ServerApp const &) = delete;
+    ServerApp (ServerApp &&) = delete;
+    ServerApp & operator= (ServerApp const &) = delete;
+    ServerApp & operator= (ServerApp &&) = delete;
     ServerApp();
     ~ServerApp() override = default;
 

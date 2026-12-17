@@ -15,6 +15,10 @@ class SM_Client : public Select_Manager, public CM_Client
 public:
   SM_Client ();
   ~SM_Client () override;
+  SM_Client (SM_Client const &) = delete;
+  SM_Client (SM_Client &&) = delete;
+  SM_Client &operator= (SM_Client const &) = delete;
+  SM_Client &operator= (SM_Client &&) = delete;
 
   int mux (char *packet, int &packet_length) override;
   int demux (char *packet, int &packet_length) override;

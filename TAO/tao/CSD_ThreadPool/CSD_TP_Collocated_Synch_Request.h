@@ -42,6 +42,7 @@ namespace TAO
                                                   : public TP_Corba_Request
     {
     public:
+      TP_Collocated_Synch_Request () = delete;
       TP_Collocated_Synch_Request
                            (TAO_ServerRequest&              server_request,
                             PortableServer::ObjectId const &object_id,
@@ -49,9 +50,11 @@ namespace TAO
                             char const *                    operation,
                             PortableServer::Servant         servant,
                             TP_Servant_State*               servant_state);
-
-      /// Virtual Destructor.
       ~TP_Collocated_Synch_Request() override;
+      TP_Collocated_Synch_Request (TP_Collocated_Synch_Request const &) = delete;
+      TP_Collocated_Synch_Request &operator= (TP_Collocated_Synch_Request const &) = delete;
+      TP_Collocated_Synch_Request (TP_Collocated_Synch_Request &&) = delete;
+      TP_Collocated_Synch_Request &operator= (TP_Collocated_Synch_Request &&) = delete;
 
       /// Wait until the request has been dispatched (and completed), or
       /// until it has been cancelled.

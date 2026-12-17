@@ -67,9 +67,11 @@ public:
   Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                         Input_Device_Wrapper_Base *input_wrapper,
                         Output_Device_Wrapper_Base *output_wrapper);
-
-  /// Destructor.
   virtual ~Bounded_Packet_Relay ();
+  Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay const &) = delete;
+  Bounded_Packet_Relay &operator= (Bounded_Packet_Relay &&) = delete;
 
   /// Requests output be sent to output device.
   int send_input ();
@@ -177,11 +179,12 @@ private:
 class Input_Device_Wrapper_Base : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
-
-  /// Destructor.
   ~Input_Device_Wrapper_Base () override;
+  Input_Device_Wrapper_Base (Input_Device_Wrapper_Base const &) = delete;
+  Input_Device_Wrapper_Base (Input_Device_Wrapper_Base &&) = delete;
+  Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base const &) = delete;
+  Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base &&) = delete;
 
   /// Sets send input message command in the input device driver
   /// object.

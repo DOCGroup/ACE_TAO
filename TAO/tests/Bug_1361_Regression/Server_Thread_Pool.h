@@ -12,8 +12,11 @@ public:
                ACE_Thread_Manager *thr_mgr,
                int n_threads);
   // Constructor activates <n_threads> in the thread pool.
-
   ~Thread_Pool () override;
+  Thread_Pool (Thread_Pool const &) = delete;
+  Thread_Pool &operator= (Thread_Pool const &) = delete;
+  Thread_Pool (Thread_Pool &&) = delete;
+  Thread_Pool &operator= (Thread_Pool &&) = delete;
   // Destructor...
   int shutdown ();
 

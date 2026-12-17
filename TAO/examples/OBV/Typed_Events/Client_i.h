@@ -27,11 +27,12 @@ CORBA::Float random_number (double min, double max);
 class Checkpoint_Client_i
 {
 public:
-  /// Constructor
   Checkpoint_Client_i ();
-
-  /// Destructor
   virtual  ~Checkpoint_Client_i ();
+  Checkpoint_Client_i (Checkpoint_Client_i const&) = delete;
+  Checkpoint_Client_i (Checkpoint_Client_i&&) = delete;
+  Checkpoint_Client_i& operator= (Checkpoint_Client_i const&) = delete;
+  Checkpoint_Client_i& operator= (Checkpoint_Client_i&&) = delete;
 
   /// Execute the methods
   virtual int run (char const *, int, ACE_TCHAR **);

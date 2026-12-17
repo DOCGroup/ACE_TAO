@@ -8,6 +8,10 @@ class Controller
 {
 public:
   Controller ();
+  Controller (Controller const &) = delete;
+  Controller (Controller &&) = delete;
+  Controller & operator= (Controller const &) = delete;
+  Controller & operator= (Controller &&) = delete;
   // Constructor
 
   /// Print the results and any errors.

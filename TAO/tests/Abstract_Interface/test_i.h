@@ -14,6 +14,10 @@ class passer_i : public virtual POA_passer
 {
 public:
   passer_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
+  passer_i (passer_i const &) = delete;
+  passer_i (passer_i &&) = delete;
+  passer_i &operator= (passer_i const &) = delete;
+  passer_i &operator= (passer_i &&) = delete;
 
   void pass_ops (base_out outarg) override;
 

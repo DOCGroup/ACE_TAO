@@ -11,7 +11,11 @@ class Event_impl : public virtual OBV_Event,
   Event_impl ();
   Event_impl (CORBA::Long value);
   ~Event_impl () override;
-  CORBA::ValueBase *_copy_value () override;
+  Event_impl (Event_impl const&) = delete;
+  Event_impl (Event_impl&&) = delete;
+  Event_impl& operator= (Event_impl const&) = delete;
+  Event_impl& operator= (Event_impl&&) = delete;
+  CORBA::ValueBase* _copy_value () override;
   void do_print () override;
 };
 

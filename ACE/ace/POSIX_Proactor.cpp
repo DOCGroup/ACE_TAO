@@ -33,7 +33,6 @@ public:
                                ACE_HANDLE event = ACE_INVALID_HANDLE,
                                int priority = 0,
                                int signal_number = ACE_SIGRTMIN);
-
   ~ACE_POSIX_Wakeup_Completion () override;
 
   /// This method calls the @c handler's @c handle_wakeup method.
@@ -545,10 +544,10 @@ ACE_POSIX_Proactor::get_impl_type ()
 class ACE_AIOCB_Notify_Pipe_Manager : public ACE_Handler
 {
 public:
+  ACE_AIOCB_Notify_Pipe_Manager () = delete;
   /// Constructor. You need the posix proactor because you need to call
   /// @c application_specific_code
   ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Proactor *posix_aiocb_proactor);
-
   ~ACE_AIOCB_Notify_Pipe_Manager () override;
 
   /// Send the result pointer through the notification pipe.
@@ -571,9 +570,6 @@ private:
 
   /// To do asynch_read on the pipe.
   ACE_POSIX_Asynch_Read_Stream read_stream_;
-
-  /// Default constructor. Shouldnt be called.
-  ACE_AIOCB_Notify_Pipe_Manager () = delete;
 };
 
 ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Proactor *posix_aiocb_proactor)

@@ -11,8 +11,11 @@ class TestServer
 {
 public:
   TestServer (CORBA::ORB_ptr, int argc, ACE_TCHAR *argv[]);
-
   ~TestServer();
+  TestServer (TestServer const &) = delete;
+  TestServer (TestServer &&) = delete;
+  TestServer &operator= (TestServer const &) = delete;
+  TestServer &operator= (TestServer &&) = delete;
 
   void run();
 

@@ -19,6 +19,10 @@ class Sleeper : public ACE_Event_Handler
 {
 public:
   Sleeper(CORBA::ORB_ptr orb);
+  Sleeper (Sleeper const &) = delete;
+  Sleeper (Sleeper &&) = delete;
+  Sleeper &operator= (Sleeper const &) = delete;
+  Sleeper &operator= (Sleeper &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 

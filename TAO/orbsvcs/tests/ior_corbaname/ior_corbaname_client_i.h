@@ -22,9 +22,12 @@
 class IOR_corbaname_Client_i
 {
  public:
-  // = Constructor and destructor.
   IOR_corbaname_Client_i ();
   ~IOR_corbaname_Client_i ();
+  IOR_corbaname_Client_i (IOR_corbaname_Client_i const &) = delete;
+  IOR_corbaname_Client_i (IOR_corbaname_Client_i &&) = delete;
+  IOR_corbaname_Client_i &operator= (IOR_corbaname_Client_i const &) = delete;
+  IOR_corbaname_Client_i &operator= (IOR_corbaname_Client_i &&) = delete;
 
   /// Execute the client example code.
   int run ();

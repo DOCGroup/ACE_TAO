@@ -40,6 +40,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_ZIOP_Export TAO_ZIOP_Stub_Factory : public TAO_Stub_Factory
 {
 public:
+  TAO_ZIOP_Stub_Factory (TAO_ZIOP_Stub_Factory const &) = delete;
+  TAO_ZIOP_Stub_Factory &operator= (TAO_ZIOP_Stub_Factory const &) = delete;
+  TAO_ZIOP_Stub_Factory (TAO_ZIOP_Stub_Factory &&) = delete;
+  TAO_ZIOP_Stub_Factory &operator= (TAO_ZIOP_Stub_Factory &&) = delete;
   TAO_ZIOP_Stub_Factory () = default;
   ~TAO_ZIOP_Stub_Factory () override;
 
@@ -47,14 +51,7 @@ public:
   TAO_Stub *create_stub (const char *repository_id,
                          const TAO_MProfile &profiles,
                          TAO_ORB_Core *orb_core) override;
-
-private:
-  TAO_ZIOP_Stub_Factory (TAO_ZIOP_Stub_Factory const &) = delete;
-  TAO_ZIOP_Stub_Factory &operator= (TAO_ZIOP_Stub_Factory const &) = delete;
-  TAO_ZIOP_Stub_Factory (TAO_ZIOP_Stub_Factory &&) = delete;
-  TAO_ZIOP_Stub_Factory &operator= (TAO_ZIOP_Stub_Factory &&) = delete;
 };
-
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_ZIOP, TAO_ZIOP_Stub_Factory)
 ACE_FACTORY_DECLARE (TAO_ZIOP, TAO_ZIOP_Stub_Factory)

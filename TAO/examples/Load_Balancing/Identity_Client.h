@@ -35,11 +35,12 @@
 class Identity_Client
 {
 public:
-  /// Default constructor.
   Identity_Client ();
-
-  /// Destructor.
   ~Identity_Client ();
+  Identity_Client (Identity_Client const &) = delete;
+  Identity_Client (Identity_Client &&) = delete;
+  Identity_Client &operator= (Identity_Client const &) = delete;
+  Identity_Client &operator= (Identity_Client &&) = delete;
 
   /// Initializes @c orb_manager_, and parses commandline arguments.
   int init (int argc, ACE_TCHAR *argv[]);

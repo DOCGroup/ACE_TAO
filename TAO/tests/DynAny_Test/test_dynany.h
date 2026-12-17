@@ -15,6 +15,10 @@ class Test_DynAny
 public:
   Test_DynAny (CORBA::ORB_var orb, int debug);
   ~Test_DynAny ();
+  Test_DynAny (Test_DynAny const&) = delete;
+  Test_DynAny (Test_DynAny&&) = delete;
+  Test_DynAny& operator= (Test_DynAny const&) = delete;
+  Test_DynAny& operator= (Test_DynAny&&) = delete;
 
   char const* test_name () const;
 

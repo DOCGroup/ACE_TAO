@@ -37,6 +37,9 @@ class TAO_SCIOP_Connection_Handler;
 class TAO_Strategies_Export TAO_SCIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint const &) = delete;
+  TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint &&) = delete;
+  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint &&) = delete;
   /// @todo Lose these friends!
   friend class TAO_SCIOP_Profile;
   friend class TAO_SSLIOP_Profile;
@@ -57,7 +60,6 @@ public:
   TAO_SCIOP_Endpoint (char const *host,
                      CORBA::UShort port,
                      CORBA::Short priority);
-
   ~TAO_SCIOP_Endpoint () override = default;
 
   /// @name TAO_Endpoint methods
@@ -121,9 +123,6 @@ private:
    * copy
    */
   TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint const &);
-  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint const &) = delete;
-  TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint &&) = delete;
-  TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint &&) = delete;
 
   /// String representing the host name.
   CORBA::String_var host_;

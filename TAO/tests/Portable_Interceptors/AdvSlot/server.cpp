@@ -54,6 +54,10 @@ public:
       : orb_ (ORB::_duplicate (orb))
   {
   }
+  StateTransferImpl (StateTransferImpl const &) = delete;
+  StateTransferImpl (StateTransferImpl &&) = delete;
+  StateTransferImpl & operator = (StateTransferImpl const &) = delete;
+  StateTransferImpl & operator = (StateTransferImpl &&) = delete;
 
   Short number () override
   {

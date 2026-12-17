@@ -29,11 +29,12 @@
 class Identity_Server
 {
 public:
-  /// Default constructor.
   Identity_Server ();
-
-  /// Destructor.
   ~Identity_Server ();
+  Identity_Server (Identity_Server const &) = delete;
+  Identity_Server (Identity_Server &&) = delete;
+  Identity_Server &operator= (Identity_Server const &) = delete;
+  Identity_Server &operator= (Identity_Server &&) = delete;
 
   /// Performs all the initializations necessary before going into the
   /// ORB event loop.

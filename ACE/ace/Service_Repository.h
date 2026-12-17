@@ -57,6 +57,10 @@ public:
   /// Close down the repository and free up dynamically allocated
   /// resources.
   ~ACE_Service_Repository ();
+  ACE_Service_Repository (ACE_Service_Repository const &) = delete;
+  ACE_Service_Repository &operator= (ACE_Service_Repository const &) = delete;
+  ACE_Service_Repository (ACE_Service_Repository &&) = delete;
+  ACE_Service_Repository &operator= (ACE_Service_Repository &&) = delete;
 
   /// Close down the repository and free up dynamically allocated
   /// resources.
@@ -220,10 +224,10 @@ public:
   /// Constructor initializes the iterator.
   ACE_Service_Repository_Iterator (ACE_Service_Repository &sr,
                                    bool ignored_suspended = true);
-
-  /// Destructor.
   ~ACE_Service_Repository_Iterator ();
-
+  ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
+  ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;
+  ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator &&) = delete;
 
 public:
   /// @name Iteration methods

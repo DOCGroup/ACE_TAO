@@ -24,7 +24,10 @@ class Monitor_Impl
   : public virtual POA_Monitor::MC
 {
 public:
-  /// Constructor
+  Monitor_Impl (Monitor_Impl const &) = delete;
+  Monitor_Impl &operator= (Monitor_Impl const &) = delete;
+  Monitor_Impl (Monitor_Impl &&) = delete;
+  Monitor_Impl &operator= (Monitor_Impl &&) = delete;
   Monitor_Impl (CORBA::ORB_ptr orb);
 
   ::Monitor::NameList * get_statistic_names (char const *filter) override;
@@ -43,11 +46,6 @@ public:
   void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
 
 private:
-  Monitor_Impl (Monitor_Impl const &) = delete;
-  Monitor_Impl &operator= (Monitor_Impl const &) = delete;
-  Monitor_Impl (Monitor_Impl &&) = delete;
-  Monitor_Impl &operator= (Monitor_Impl &&) = delete;
-
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
   CORBA::ORB_var orb_;

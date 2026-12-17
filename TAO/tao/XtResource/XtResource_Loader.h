@@ -37,15 +37,13 @@ namespace TAO
   class TAO_XtResource_Export XtResource_Loader
   {
   public:
-    XtResource_Loader  (XtAppContext context);
-
-    virtual ~XtResource_Loader ();
-
-  private:
+    XtResource_Loader () = delete;
     XtResource_Loader (XtResource_Loader const &) = delete;
     XtResource_Loader &operator= (XtResource_Loader const &) = delete;
     XtResource_Loader (XtResource_Loader &&) = delete;
     XtResource_Loader &operator= (XtResource_Loader &&) = delete;
+    XtResource_Loader  (XtAppContext context);
+    virtual ~XtResource_Loader ();
   };
 }
 

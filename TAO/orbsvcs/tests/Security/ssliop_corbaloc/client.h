@@ -61,6 +61,10 @@ public:
   /// Constructor.  Takes in an orb pointer and number of threads to spawn.
   MT_Test (CORBA::ORB_ptr orb,
            int size = 10);
+  MT_Test (MT_Test const &) = delete;
+  MT_Test (MT_Test &&) = delete;
+  MT_Test &operator= (MT_Test const &) = delete;
+  MT_Test &operator= (MT_Test &&) = delete;
 
   /// Execute the MT test code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -219,8 +223,6 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
-
-  /// Destructor.
   ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
@@ -251,9 +253,8 @@ class Persistent_Test_End : public Naming_Test
 public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
-  Persistent_Test_End (CORBA::ORB_ptr orb, ACE_TCHAR const *ior);
-
-  /// Destructor.
+  Persistent_Test_End (CORBA::ORB_ptr orb,
+                       ACE_TCHAR const * ior);
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -283,11 +284,12 @@ private:
 class CosNaming_Client : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   CosNaming_Client ();
-
-  /// Destructor.
   ~CosNaming_Client ();
+  CosNaming_Client (CosNaming_Client const &) = delete;
+  CosNaming_Client (CosNaming_Client &&) = delete;
+  CosNaming_Client &operator= (CosNaming_Client const &) = delete;
+  CosNaming_Client &operator= (CosNaming_Client &&) = delete;
 
   /// Execute client example code.
   int run ();
