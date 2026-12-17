@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           CORBA::TypeCode_ptr tc = *i;
 
-          CORBA::TCKind k = tc->kind ();
+          CORBA::TCKind const k = tc->kind ();
 
           switch (k)
             {
@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 char const *name = tc->name ();
 
-                CORBA::ULong length = 0;
+                CORBA::ULong length {};
 
                 if (TAO_debug_level > 0)
                   {

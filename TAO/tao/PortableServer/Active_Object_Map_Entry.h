@@ -41,7 +41,7 @@ struct TAO_Active_Object_Map_Entry
   CORBA::UShort reference_count_ {1};
 
   /// Has this servant been deactivated already?
-  CORBA::Boolean deactivated_ {false};
+  CORBA::Boolean deactivated_ {};
 
   /// Priority of this servant.
   CORBA::Short priority_ {-1};

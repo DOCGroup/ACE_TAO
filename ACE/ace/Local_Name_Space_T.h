@@ -238,7 +238,7 @@ private:
 
   /// Scope of this naming context (e.g., PROC_LOCAL, NODE_LOCAL, or
   /// NET_LOCAL).
-  ACE_Naming_Context::Context_Scope_Type ns_scope_;
+  ACE_Naming_Context::Context_Scope_Type ns_scope_ {};
 
   /// Keep track of the options such as database name etc
   ACE_Name_Options *name_options_ {};

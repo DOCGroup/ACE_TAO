@@ -76,7 +76,7 @@ Worker_Task::svc ()
   for (;;)
     {
       ACE_Message_Block *mb {};
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -160,14 +160,14 @@ IO_Task::IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq)
 int
 IO_Task::svc ()
 {
-  size_t i = 0;
+  size_t i {};
   size_t messages_queued = 1;
   size_t burst = 1;
 
   // Data messages.
   while (number_of_messages > 0)
     {
-      ACE_hrtime_t start_of_burst = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start_of_burst = ACE_OS::gethrtime ();
 
       for (i = 1;
            i <= burst_size && number_of_messages > 0;
@@ -282,7 +282,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   move_to_rt_class ();
   ACE_High_Res_Timer::calibrate ();
 
-  size_t i = 0;
+  size_t i {};
 
   ACE_NEW_RETURN (data_block,
                   ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> >,

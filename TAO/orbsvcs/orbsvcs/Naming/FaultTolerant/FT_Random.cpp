@@ -25,11 +25,11 @@ TAO_FT_Random::next_location (
     return false;
   }
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   if (len > 1)
     {
       // Prevent integer arithmetic overflow.
-      double flen = static_cast<double> (len);
+      double const flen = static_cast<double> (len);
       do
         {
           i = static_cast<CORBA::ULong> (flen * ACE_OS::rand () / (RAND_MAX + 1.0));

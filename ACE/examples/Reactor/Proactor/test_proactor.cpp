@@ -132,7 +132,7 @@ Receiver::open (ACE_HANDLE handle,
                                                                      0,
                                                                      0);
 
-      size_t bytes_transferred = message_block.length ();
+      size_t const bytes_transferred = message_block.length ();
 
       // <complete> for Accept would have already moved the <wr_ptr>
       // forward. Update it to the beginning position.
@@ -169,10 +169,12 @@ Receiver::initiate_read_stream ()
   // Inititiate read
   if (this->rs_.read (*mb,
                       mb->size () - 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_Stream::read"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_Stream::read"),
+                        -1);
+    }
   return 0;
 }
 
@@ -378,37 +380,45 @@ Sender::open (ACE_TCHAR const *host,
   this->input_file_ =
     ACE_OS::open (file, GENERIC_READ | FILE_FLAG_OVERLAPPED);
   if (this->input_file_ == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_OS::open"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_OS::open"), -1);
+    }
 
   // Find file size
   this->file_size_ =
     ACE_OS::filesize (this->input_file_);
 
   // Connect to remote host
-  ACE_INET_Addr address (port, host);
+  ACE_INET_Addr const address (port, host);
   ACE_SOCK_Connector connector;
   if (connector.connect (this->stream_,
                          address) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_SOCK_Connector::connect"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_SOCK_Connector::connect"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Write_Stream
   if (this->ws_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Write_Stream::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Write_Stream::open"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Read_File
   if (this->rf_.open (*this, this->input_file_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_File::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_File::open"),
+                        -1);
+    }
 
   // Start an asynchronous transmit file
   if (this->transmit_file () == -1)
@@ -432,17 +442,21 @@ Sender::transmit_file ()
   ACE_HANDLE file_handle =
     ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
   if (file_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_OS::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_OS::open"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Transmit_File
   if (this->tf_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Transmit_File::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Transmit_File::open"),
+                        -1);
+    }
 
   // Header and trailer data for the file.
   // @@ What happens if header and trailer are the same?
@@ -454,10 +468,12 @@ Sender::transmit_file ()
   // Send the entire file in one fell swoop!
   if (this->tf_.transmit_file (file_handle,
                                std::addressof (this->header_and_trailer_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Transmit_File::transmit_file"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Transmit_File::transmit_file"),
+                        -1);
+    }
 
   return 0;
 }
@@ -506,10 +522,12 @@ Sender::initiate_read_file ()
   if (this->rf_.read (*mb,
                       mb->size () - 1,
                       this->file_offset_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_File::read"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_File::read"),
+                        -1);
+    }
   return 0;
 }
 
@@ -672,7 +690,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
      if (acceptor.open (ACE_INET_Addr (port),
                         initial_read_size,
                         1) == -1)
+     {
        return -1;
+     }
    }
   // If active side
   else if (sender.open (host, port) == -1)

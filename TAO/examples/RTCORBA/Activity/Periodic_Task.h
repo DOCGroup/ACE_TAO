@@ -60,22 +60,22 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
   /// see http://www.cis.ksu.edu/~neilsen/classes/cis721/lectures/lecture2/sld009.htm
 
   /// The priority of this task.
-  RTCORBA::Priority task_priority_;
+  RTCORBA::Priority task_priority_ {};
 
   /// Period
-  unsigned long period_;
+  unsigned long period_ {};
 
   /// Worst case exec. time.
-  unsigned long exec_time_;
+  unsigned long exec_time_ {};
 
   /// Phase
-  long phase_;
+  long phase_ {};
 
   /// Number of times to exec. Job
-  int iter_;
+  int iter_ {};
 
   /// A load factor supplied to each Job.
-  int load_;
+  int load_ {};
 
   /// = Stats house keeping
   Task_Stats* task_stats_;

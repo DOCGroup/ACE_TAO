@@ -25,10 +25,10 @@ RT_Properties::read_from (const ACE_TCHAR *file_name)
                                       CORBA::COMPLETED_NO));
 
   // @@ Angelo: what if the length is more than 255?
-  char string_field[256];
-  int int_field;
+  char string_field[256] {};
+  int int_field {};
   unsigned int i = 0;
-  int n_matched;
+  int n_matched {};
 
   while (fscanf (fp, "%s", string_field) != EOF )
     {

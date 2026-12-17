@@ -26,7 +26,7 @@ Results::print_stats ()
     avg_system_time = 0,
     cps; // calls per sec
 
-  CORBA::ULong i;
+  CORBA::ULong i {};
 
   if (TAO_debug_level > 0 && this->error_count_ == 0)
     {

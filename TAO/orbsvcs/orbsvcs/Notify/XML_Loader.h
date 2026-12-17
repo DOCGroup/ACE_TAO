@@ -63,7 +63,7 @@ private:
   using TopoStack = ACE_Unbounded_Stack<Topology_Object *>;
   TopoStack object_stack_;
   /// If false, then we're just checking syntax of topology file.
-  bool live_;
+  bool live_ {};
 };
 } // namespace TAO_Notify
 

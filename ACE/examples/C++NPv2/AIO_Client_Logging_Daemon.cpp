@@ -136,9 +136,15 @@ void AIO_Output_Handler::handle_write_stream
     can_write_ = handle () == result.handle ();
     if (mblk.length () == 0) {
       mblk.release ();
-      if (can_write_) start_write ();
+      if (can_write_)
+      {
+        start_write ();
+      }
     }
-    else if (can_write_) start_write (std::addressof (mblk));
+    else if (can_write_)
+      {
+        start_write (std::addressof (mblk));
+      }
     else { mblk.rd_ptr (mblk.base ()); ungetq (std::addressof (mblk)); }
   }
 }
@@ -175,11 +181,11 @@ void AIO_Input_Handler::handle_read_stream
   else if (mblk_->length () == LOG_HEADER_SIZE) {
     ACE_InputCDR cdr (mblk_);
 
-    ACE_CDR::Boolean byte_order;
+    ACE_CDR::Boolean byte_order {};
     cdr >> ACE_InputCDR::to_boolean (byte_order);
     cdr.reset_byte_order (byte_order);
 
-    ACE_CDR::ULong length;
+    ACE_CDR::ULong length {};
     cdr >> length;
 
     mblk_->size (length + LOG_HEADER_SIZE);
@@ -240,7 +246,10 @@ int AIO_CLD_Connector::validate_connection
   if (ssl_ctx_ == nullptr) {
     OpenSSL_add_ssl_algorithms ();
     ssl_ctx_ = SSL_CTX_new (SSLv23_client_method ());
-    if (ssl_ctx_ == nullptr) return -1;
+    if (ssl_ctx_ == nullptr)
+    {
+      return -1;
+    }
 
     if (SSL_CTX_use_certificate_file (ssl_ctx_,
                                       CLD_CERTIFICATE_FILENAME,
@@ -324,7 +333,10 @@ int AIO_Client_Logging_Daemon::fini () {
 }
 
 int AIO_Client_Logging_Daemon::svc () {
-  if (acceptor_.open (cld_addr_) == -1) return -1;
+  if (acceptor_.open (cld_addr_) == -1)
+  {
+    return -1;
+  }
   if (CLD_CONNECTOR::instance ()->connect (sld_addr_) == 0)
   {
     ACE_Proactor::instance ()->proactor_run_event_loop ();

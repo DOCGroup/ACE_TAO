@@ -58,16 +58,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var merged_ior =
         orb_->object_to_string (merged.in ());
 
-      CORBA::ULong count1 = iorm->get_profile_count (iors [0]);
+      CORBA::ULong const count1 = iorm->get_profile_count (iors [0]);
 
-      CORBA::ULong count2 = iorm->get_profile_count (iors [1]);
+      CORBA::ULong const count2 = iorm->get_profile_count (iors [1]);
 
       CORBA::ULong count = iorm->get_profile_count (merged.in ());
 
       if (count != (count1 + count2))
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (merge_profiles): "
-                    "Merged profile count incorrect!\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (merge_profiles): "
+                      "Merged profile count incorrect!\n"));
+        }
 
       ACE_DEBUG ((LM_DEBUG, "\tMerged IOR(%d) = %C\n",
                   count,
@@ -78,19 +80,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ULong in_count = iorm->is_in_ior (merged.in (), name1.in ());
 
       if (count1 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (merge_iors): name1 is_in_ior returned profile "
-                    "count bad (%d)!\n",
-                    in_count));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (merge_iors): name1 is_in_ior returned profile "
+                      "count bad (%d)!\n",
+                      in_count));
+        }
 
       in_count = iorm->is_in_ior (merged.in (),
                                   name2.in ());
 
       if (count2 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (merge_iors): name2 is_in_ior returned profile "
-                    "count bad (%d)!\n",
-                    in_count));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (merge_iors): name2 is_in_ior returned profile "
+                      "count bad (%d)!\n",
+                      in_count));
+        }
 
       // Verify ability to remove profiles from an IOR
       // First remove the second IOR from the merged IOR
@@ -103,9 +109,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       count = iorm->get_profile_count (just1.in ());
 
       if (count1 != count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (merge_profiles): "
-                    "removing last IOR after a merge_iors ()\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (merge_profiles): "
+                      "removing last IOR after a merge_iors ()\n"));
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "\tJust 1 IOR(%d) = %C\n",
@@ -115,11 +123,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       in_count = iorm->is_in_ior (just1.in (), name1.in ());
 
       if (count1 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (merge_profiles): incorrect count returned for "
-                    "is_in_ior"
-                    "\nafter removal (%d)\n",
-                    in_count));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (merge_profiles): incorrect count returned for "
+                      "is_in_ior"
+                      "\nafter removal (%d)\n",
+                      in_count));
+        }
 
       // Now try the add_profiles interface.
       CORBA::Object_var merged2 =
@@ -128,8 +138,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       count = iorm->get_profile_count (merged2.in ());
 
       if (count != (count1 + count2))
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR: add_profile failed profile count test!\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR: add_profile failed profile count test!\n"));
+        }
 
       CORBA::String_var merged2_ior =
         orb_->object_to_string (merged2.in ());
@@ -144,17 +156,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       in_count = iorm->is_in_ior (merged2.in (), name1.in ());
 
       if (count1 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (add_profiles): is_in_ior returned profile "
-                    "count bad (%d)!\n",
-                    in_count));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (add_profiles): is_in_ior returned profile "
+                      "count bad (%d)!\n",
+                      in_count));
+        }
 
       in_count = iorm->is_in_ior (merged2.in (), name2.in ());
 
       if (count2 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (add_profiles): is_in_ior returned "
-                    "profile count bad!\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (add_profiles): is_in_ior returned "
+                      "profile count bad!\n"));
+        }
 
       CORBA::Object_var just2 =
         iorm->remove_profiles (merged2.in (), name1.in ());
@@ -165,8 +181,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       count = iorm->get_profile_count (just2.in ());
 
       if (count2 != count)
-        ACE_DEBUG ((LM_ERROR,
-                    "ERROR removing last IOR after a merge_iors ()\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "ERROR removing last IOR after a merge_iors ()\n"));
+        }
 
       ACE_DEBUG ((LM_DEBUG, "\tJust 2 IOR(%d) = %C\n",
                   count,
@@ -175,10 +193,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       in_count = iorm->is_in_ior (just2.in (), name2.in ());
 
       if (count2 != in_count)
-        ACE_DEBUG ((LM_ERROR,
-                    "**ERROR (add_profiles): incorrect count (%d) "
-                    "returned for is_in_ior after removal\n",
-                    in_count));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "**ERROR (add_profiles): incorrect count (%d) "
+                      "returned for is_in_ior after removal\n",
+                      in_count));
+        }
 
       // all the primary tests worked, set status to 1
       Status = 1;
@@ -247,7 +267,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, "IORManipulation Tests Successfully Completed!\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
 
   return 0;

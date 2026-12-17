@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Narrow.
-      Time_var tm = Time::_narrow (obj.in ());
+      Time_var const tm = Time::_narrow (obj.in ());
 
       if  (CORBA::is_nil (tm.in ()))
         {
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get time.
-      TimeOfDay tod = tm->get_gmt ();
+      TimeOfDay const tod = tm->get_gmt ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s%s%d:%s%d:%d\n",

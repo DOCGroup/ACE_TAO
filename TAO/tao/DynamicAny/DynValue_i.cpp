@@ -295,7 +295,7 @@ TAO_DynValue_i::get_members ()
       safe_retval[i].id = CORBA::string_dup (
         this->get_member_name (this->da_base_types_, i));
       CORBA::Any_var
-        temp (this->da_members_[i]->to_any ());
+        const temp (this->da_members_[i]->to_any ());
       safe_retval[i].value = temp.in ();
     }
 
@@ -434,7 +434,7 @@ TAO_DynValue_i::from_any (CORBA::Any const& any)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc (any.type ());
+  CORBA::TypeCode_var const tc (any.type ());
   if (!this->type_->equivalent (tc.in ()))
     {
       throw DynamicAny::DynAny::TypeMismatch ();
@@ -451,7 +451,7 @@ TAO_DynValue_i::equal (DynamicAny::DynAny_ptr rhs)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc (rhs->type ());
+  CORBA::TypeCode_var const tc (rhs->type ());
   if (!tc->equivalent (this->type_.in ()) ||
       this->component_count_ !=
         rhs->component_count ()  )
@@ -675,7 +675,7 @@ TAO_DynValue_i::from_any_helper (CORBA::Any const& any)
   else
     {
       impl->marshal_value (out);
-      TAO_InputCDR tmp_in (out);
+      TAO_InputCDR const tmp_in (out);
       in = tmp_in;
     }
 
@@ -716,7 +716,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
       CORBA::ULong const num_ids =
           ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
-      CORBA::ULong trunc_ids;
+      CORBA::ULong trunc_ids {};
       for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
           if (CORBA::VM_TRUNCATABLE !=
@@ -886,7 +886,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
                   // Ok append this member's value to the output stream.
                   CORBA::TypeCode_var
-                    tc (this->da_members_[currentMember]->type ());
+                    const tc (this->da_members_[currentMember]->type ());
 
                   (void) TAO_Marshal_Object::perform_append (
                     tc.in (),
@@ -1008,7 +1008,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
       // Read the offset from the stream (should be negative to point
       // back to original)
-      CORBA::Long offset = 0;
+      CORBA::Long offset {};
       if (!strm.read_long (offset) ||  0 <= offset)
         {
           if (TAO_debug_level)
@@ -1075,9 +1075,9 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
   // Work out if the encoded valuetype inside the any is
   // required to be truncated into our DynValue.
-  CORBA::Boolean requires_truncation = false;
+  CORBA::Boolean requires_truncation {};
   char const* const our_id = this->da_base_types_[0]->id ();
-  CORBA::ULong i;
+  CORBA::ULong i {};
   for (i= 0u; i < num_ids; ++i)
     {
       // Does the current id match our DynValue id?

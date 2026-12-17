@@ -19,7 +19,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_ASSERT (connector.connect (peer, srvr) != -1);
 
-  ssize_t bc;
+  ssize_t bc {};
 
   // Listing 1 code/ch06
   iovec send[4];
@@ -73,7 +73,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 5 code/ch06
   peer.send_n ("uptime\n", 7);
-  iovec response;
+  iovec response {};
   peer.recvv (&response);
   ACE_OS::write (ACE_STDOUT, response.iov_base, response.iov_len);
   delete [] reinterpret_cast<char *> (response.iov_base);

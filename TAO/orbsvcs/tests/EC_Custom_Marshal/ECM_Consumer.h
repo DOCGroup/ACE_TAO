@@ -101,7 +101,7 @@ private:
   // The name of a file where the process stores its pid
 
   TAO_SYNCH_MUTEX recv_count_mutex_;
-  int recv_count_;
+  int recv_count_ {};
   // How many events we have received.
 };
 

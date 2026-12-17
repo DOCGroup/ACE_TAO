@@ -53,7 +53,7 @@ bool parse_args (int &argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   ACE_DEBUG ((LM_DEBUG,
               "Source (%P|%t) started\n"));
   try
@@ -84,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (input_ior);
 
       // narrow the object reference to a ThreeTier reference
-      ThreeTier_var server = ThreeTier::_narrow (object.in ());
+      ThreeTier_var const server = ThreeTier::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

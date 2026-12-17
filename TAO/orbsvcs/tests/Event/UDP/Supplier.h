@@ -52,9 +52,9 @@ private:
   /// The proxy
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy_;
 
-  bool valuetype_;
+  bool valuetype_ {};
 
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
 };
 
 #endif /* SUPPLIER_H */

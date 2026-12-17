@@ -41,7 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -60,16 +62,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       request = tmp->_request ("get_helloworld");
       request->set_return_type (Test::_tc_HelloWorld);
 
-      CORBA::Any any;
+      CORBA::Any any {};
       any <<= "Hi From DOC Group";
       request->arguments ()->add_value ("msg", any, CORBA::ARG_IN);
 
       request->invoke ();
 
-      CORBA::NamedValue_ptr results = request->result ();
-      CORBA::Any * obj_any = results->value ();
+      CORBA::NamedValue_ptr const results = request->result ();
+      CORBA::Any * const obj_any = results->value ();
 
-      CORBA::Object_var obj2;
+      CORBA::Object_var obj2 {};
       *obj_any >>= CORBA::Any::to_object (obj2);
       if (CORBA::is_nil (obj2.in ()))
         {

@@ -45,13 +45,17 @@ int
 TAO_UIPMC_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != IOP::TAG_UIPMC)
+  {
     return -1;
+  }
 
   TAO_UIPMC_Endpoint *uipmc_endpoint =
     dynamic_cast<TAO_UIPMC_Endpoint *> (endpoint);
 
   if (uipmc_endpoint == nullptr)
+  {
     return -1;
+  }
 
   ACE_INET_Addr const &remote_address =
     uipmc_endpoint->object_addr ();
@@ -90,7 +94,9 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     dynamic_cast<TAO_UIPMC_Endpoint *> (desc.endpoint ());
 
   if (uipmc_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   ACE_INET_Addr const &remote_address =
     uipmc_endpoint->object_addr ();
@@ -127,7 +133,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   // Make sure that we always do a remove_reference
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);
 
-  u_short port = 0;
+  u_short const port = 0;
   ACE_UINT32 const ia_any = INADDR_ANY;
   ACE_INET_Addr any_addr (port, ia_any);
 
@@ -162,12 +168,14 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
               if (svc_handler->peer ().set_nic(prefer_if, AF_INET6))
                 {
                   if (TAO_debug_level > 0)
+                    {
                         ORBSVCS_ERROR ((LM_ERROR,
                             "TAO (%P|%t) - UIPMC_Connector::make_connection, "
                             "connection to <%C:%u> - failed to set requested local network interface <%s>\n",
                              uipmc_endpoint->host (),
                              uipmc_endpoint->port (),
                              prefer_if));
+                    }
                   retval = -1;
                 }
             }
@@ -177,6 +185,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       else
        {
            if (TAO_debug_level > 3)
+             {
                 ORBSVCS_ERROR ((LM_ERROR,
                             "TAO (%P|%t) - UIPMC_Connector::make_connection, "
                             "connection to <%C:%u> from interface <%s> failed (%p)\n",
@@ -184,6 +193,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                              uipmc_endpoint->port (),
                              uipmc_endpoint->is_preferred_network () ? uipmc_endpoint->preferred_network () : "ANY",
                              ACE_TEXT ("errno")));
+             }
        }
       uipmc_endpoint = dynamic_cast<TAO_UIPMC_Endpoint *> (uipmc_endpoint->next());
     }
@@ -236,6 +246,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
       // Give users a clue to the problem.
       if (TAO_debug_level)
+        {
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("TAO (%P|%t) - UIPMC_Connector:")
                       ACE_TEXT (":make_connection, connection to ")
@@ -243,6 +254,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                       uipmc_endpoint->host (),
                       uipmc_endpoint->port (),
                       ACE_TEXT ("errno")));
+        }
 
       return nullptr;
     }
@@ -326,7 +338,9 @@ TAO_UIPMC_Connector::check_prefix (char const *endpoint)
   // isn't in the IOR then it is not an IOR we can use.
   if (slot == len
       && ACE_OS::strncasecmp (endpoint, protocol, len) == 0)
+  {
     return 0;
+  }
 
   return -1;
   // Failure: not a MIOP IOR

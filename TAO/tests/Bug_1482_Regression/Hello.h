@@ -30,7 +30,7 @@ private:
   TAO_SYNCH_MUTEX mutex_;
 
   /// Latest prime
-  CORBA::ULong latest_prime_;
+  CORBA::ULong latest_prime_ {};
 };
 
 #include /**/ "ace/post.h"

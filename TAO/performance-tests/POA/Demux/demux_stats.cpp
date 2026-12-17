@@ -27,7 +27,7 @@ private :
   /// temporary results file.
   FILE *result_fp_;
 
-  int iterations;
+  int iterations {};
 };
 
 // parse command line arguments (if any).

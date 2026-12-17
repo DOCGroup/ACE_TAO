@@ -19,8 +19,10 @@ void
 Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "Client_Interceptor::send_request\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "Client_Interceptor::send_request\n"));
+    }
 
   // Temporary current.
   TAO_RTScheduler_Current_i *new_current {};
@@ -50,17 +52,19 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
                           guid.length ());
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        "The Guid is %d %d\n",
-                        id,
-                        TAO_RTScheduler_Current::guid_counter.load ()));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          "The Guid is %d %d\n",
+                          id,
+                          TAO_RTScheduler_Current::guid_counter.load ()));
+            }
 
           // Create new DT.
           RTScheduling::DistributableThread_var dt =
             TAO_DistributableThread_Factory::create_DT ();
 
           // Add new DT to map.
-          int result = current->dt_hash ()->bind (guid, dt);
+          int const result = current->dt_hash ()->bind (guid, dt);
           if (result != 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
@@ -93,7 +97,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 
       // Scheduler populates the service context with
       // scheduling parameters.
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->send_request (ri);
 
       // If this is a one way request
@@ -124,7 +128,7 @@ Client_Interceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
   current = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   if (current != nullptr)
     {
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->send_poll (ri);
     }
 }
@@ -145,7 +149,7 @@ Client_Interceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri
   current = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   if (current != nullptr)
     {
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->receive_reply (ri);
     }
 }
@@ -174,7 +178,7 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
         }
 
       CORBA::Any_var ex = ri->received_exception ();
-      CORBA::TypeCode_var type = ex->type ();
+      CORBA::TypeCode_var const type = ex->type ();
 
       if (CORBA::is_nil (type.in ()))
         {
@@ -185,9 +189,11 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
       char const *id = type->id ();
 
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "Received Exception %C\n",
-                    id));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "Received Exception %C\n",
+                      id));
+        }
 
       // If the remote host threw a THREAD_CANCELLED
       // exception, make sure to take the appropriate
@@ -202,7 +208,7 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
         {
           // Inform scheduler that exception was
           // received.
-          RTScheduling::Scheduler_var scheduler = current->scheduler ();
+          RTScheduling::Scheduler_var const scheduler = current->scheduler ();
           scheduler->receive_exception (ri);
         }
     }
@@ -224,7 +230,7 @@ Client_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri
   current = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   if (current != nullptr)
     {
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->receive_other (ri);
     }
 }
@@ -278,14 +284,18 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   catch (const ::CORBA::Exception&)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "Invalid Service Request\n"));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "Invalid Service Request\n"));
+        }
       return;
     }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "Request from Distributable Thread\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "Request from Distributable Thread\n"));
+    }
 
   RTScheduling::Current::IdType_var guid_var;
   char *name = nullptr;
@@ -331,15 +341,17 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
                   guid.length ());
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "The Guid is %d\n",
-                id));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "The Guid is %d\n",
+                  id));
+    }
 
   // Create new DT.
-  RTScheduling::DistributableThread_var dt = TAO_DistributableThread_Factory::create_DT ();
+  RTScheduling::DistributableThread_var const dt = TAO_DistributableThread_Factory::create_DT ();
 
   // Add new DT to map.
-  int result = new_current->dt_hash ()->bind (guid, dt);
+  int const result = new_current->dt_hash ()->bind (guid, dt);
 
   if (result != 0)
     {
@@ -379,7 +391,7 @@ Server_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
   current = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   if (current != nullptr)
     {
-      RTScheduling::DistributableThread_var dt = current->DT ();
+      RTScheduling::DistributableThread_var const dt = current->DT ();
       if (dt->state () == RTScheduling::DistributableThread::CANCELLED)
         {
           current->cancel_thread ();
@@ -391,7 +403,7 @@ Server_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 
 
       // Inform scheduler that upcall is complete.
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->send_reply (ri);
 
       current->cleanup_DT ();
@@ -427,7 +439,7 @@ Server_Interceptor::send_exception (PortableInterceptor::ServerRequestInfo_ptr r
   if (current != nullptr)
     {
       // Inform scheduler that upcall is complete.
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->send_exception (ri);
 
       current->cleanup_DT ();
@@ -452,7 +464,7 @@ Server_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr ri)
   if (current != nullptr)
     {
       // Inform scheduler that upcall is complete.
-      RTScheduling::Scheduler_var scheduler = current->scheduler ();
+      RTScheduling::Scheduler_var const scheduler = current->scheduler ();
       scheduler->send_other (ri);
 
       current->cleanup_DT ();

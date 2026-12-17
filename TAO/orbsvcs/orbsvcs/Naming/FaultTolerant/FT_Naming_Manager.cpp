@@ -192,7 +192,7 @@ TAO_FT_Naming_Manager::groups (::FT_Naming::LoadBalancingStrategyValue target_st
     ::FT_Naming::GroupNames (num_groups),
     CORBA::NO_MEMORY());
 
-  int matching_groups = 0;
+  int matching_groups {};
   for (int i = 0; i < num_groups; ++i)
   {
     PortableGroup::ObjectGroup_var obj_group = (all_groups.in ())[i].in ();
@@ -818,9 +818,13 @@ TAO_FT_Naming_Manager::next_member (PortableGroup::ObjectGroup_ptr object_group)
   }
 
   if (result == true)
-    return this->get_member_ref (object_group, next_location);
+    {
+      return this->get_member_ref (object_group, next_location);
+    }
   else
-    return CORBA::Object::_nil();
+    {
+      return CORBA::Object::_nil();
+    }
 }
 
 void

@@ -120,7 +120,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_Token_Proxy *A;  // Mutex *A*.
   ACE_Token_Proxy *B;  // Mutex *B*.
@@ -167,19 +169,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
                   (void *) &collectionAR, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 1 failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 1 failed"), -1);
+    }
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
                   (void *) &collectionAW, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 2 failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 2 failed"), -1);
+    }
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
                   (void *) &collectionBR, THR_BOUND | THR_SUSPENDED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 3 failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 3 failed"), -1);
+    }
 
 #if ! defined (ACE_HAS_PTHREADS)
   if (mgr->resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 #endif
 
   // Wait for all threads to exit.

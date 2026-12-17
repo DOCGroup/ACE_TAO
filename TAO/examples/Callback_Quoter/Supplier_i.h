@@ -56,7 +56,7 @@ private:
   Supplier_Timer_Handler *supplier_timer_handler_ {};
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to read the Notifier IOR from a file.
   int read_ior (ACE_TCHAR *filename);
@@ -75,7 +75,7 @@ private:
   int read_file (ACE_TCHAR *filename);
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -92,7 +92,7 @@ private:
   int use_naming_service_;
 
   /// Notifier object reference.
-  Notifier_var notifier_;
+  Notifier_var notifier_ {};
 
   /// The pointer for accessing the input stream.
   FILE  *f_ptr_;

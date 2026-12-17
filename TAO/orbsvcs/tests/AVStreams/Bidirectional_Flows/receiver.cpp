@@ -29,7 +29,9 @@ Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Proto
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
   if (std::strcmp (flowname, "Data_Receiver1") == 0)
+  {
     RECEIVER::instance ()->protocol_object (object);
+  }
   return 0;
 }
 
@@ -62,9 +64,11 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                         output_file);
 
       if (result == frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
       frame = frame->cont ();
     }
@@ -93,8 +97,10 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
         RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
 
       if (result < 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Send Frame Failed\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Send Frame Failed\n"));
+        }
 
       // Reset the message block.
       this->mb_.reset ();
@@ -109,7 +115,7 @@ Receiver_Callback::handle_destroy ()
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::handle_destroy\n"));
 
-  static int count = 0;
+  static int count {};
   ++count;
 
   if (count < 2)
@@ -212,8 +218,10 @@ Receiver::init (int argc,
                        this->filename_.c_str ()),
                       -1);
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Input File opened successfully\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Input File opened successfully\n"));
+    }
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
@@ -235,10 +243,12 @@ Receiver::init (int argc,
 
   // Initialize the naming services
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to initialize "
-                       "the TAO_Naming_Client\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to initialize "
+                         "the TAO_Naming_Client\n"),
+                        -1);
+    }
 
   // Register the receiver object with the naming server.
   this->naming_client_->rebind (name,
@@ -287,14 +297,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       output_file = ACE_OS::fopen (output_file_name,
                                    "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
-                           output_file_name),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "Cannot open output file %s\n",
+                             output_file_name),
+                            -1);
+        }
 
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "Output File Opened Successfully\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Output File Opened Successfully\n"));
+        }
 
       int result =
         RECEIVER::instance ()->init (argc,

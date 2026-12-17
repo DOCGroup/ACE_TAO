@@ -78,12 +78,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var obj = orb->string_to_object(ior);
     Transaction_var trans = Transaction::_narrow(obj.in());
     if (CORBA::is_nil(trans.in()))
+    {
       throw std::runtime_error("failed to find a valid Transaction IOR");
+    }
 
     Person_var p = new Person_i("TAOUser", 1000);
 

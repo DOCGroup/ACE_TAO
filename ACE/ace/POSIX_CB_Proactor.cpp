@@ -53,7 +53,7 @@ int
 ACE_POSIX_CB_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (std::addressof (wait_time));
+  ACE_Countdown_Time const countdown (std::addressof (wait_time));
   return this->handle_events_i (wait_time.msec ());
 }
 
@@ -149,7 +149,9 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
                                     count);
 
       if (asynch_result == nullptr)
+      {
           break;
+      }
 
       // Call the application code.
       this->application_specific_code (asynch_result,

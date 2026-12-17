@@ -12,7 +12,9 @@ ACEXML_CharStream*
 ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
 {
   if (uri == nullptr)
+  {
     return 0;
+  }
   ACEXML_FileCharStream* fstream = 0;
   ACEXML_HttpCharStream* hstream = 0;
 
@@ -24,7 +26,9 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
     {
       ACE_NEW_RETURN (hstream, ACEXML_HttpCharStream, 0);
       if (hstream->open (uri) != -1)
+      {
         return hstream;
+      }
     }
   else
     {
@@ -32,14 +36,18 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
         uri += 7; // Skip over file://
       ACE_NEW_RETURN (fstream, ACEXML_FileCharStream, 0);
       if (fstream->open (uri) != -1)
+      {
         return fstream;
+      }
 #ifdef USE_ZZIP
       else
         {
           ACEXML_ZipCharStream* zstream = 0;
           ACE_NEW_RETURN (zstream, ACEXML_ZipCharStream, 0);
           if (zstream->open (uri) != -1)
-            return zstream;
+            {
+              return zstream;
+            }
         }
 #endif /* USE_ZZIP */
     }

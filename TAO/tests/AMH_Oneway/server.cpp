@@ -152,9 +152,11 @@ ST_AMH_Server::start_orb_and_poa ()
         this->orb_->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -214,7 +216,9 @@ ST_AMH_Server::run_event_loop ()
 
           // when all calls from client have been received, exit
           if (calls_received == num_calls)
+          {
             return;
+          }
         }
     }
   catch (CORBA::Exception const &)
@@ -249,7 +253,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   amh_server.start_orb_and_poa ();
 
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   ST_AMH_Servant servant (amh_server.orb ());
 

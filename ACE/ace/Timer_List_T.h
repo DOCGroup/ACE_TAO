@@ -198,7 +198,7 @@ private:
    * This id can be used to cancel a timer via the <cancel(long)>
    * method.
    */
-  long id_counter_;
+  long id_counter_ {};
 };
 
 #include "ace/Timer_List_T.cpp"

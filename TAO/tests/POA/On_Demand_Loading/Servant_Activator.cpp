@@ -50,7 +50,9 @@ ServantActivator_i::etherealize (PortableServer::ObjectId const &oid,
   // POA::destroy() and/or Object::deactivate().
 
   if (remaining_activations == 0)
+  {
     this->servant_manager_.destroy_servant (servant, oid);
+  }
 }
 
 // This method returns an ObjectId when given an dll name and the

@@ -74,7 +74,7 @@ private:
   size_t        high_water_mark_;       // ACE_Task high water mark.
   size_t        low_water_mark_;        // ACE_Task low water mark.
   size_t        message_size_;          // Size of a message.
-  size_t        initial_queue_length_;  // Initial number of items in the queue.
+  size_t        initial_queue_length_ {};  // Initial number of items in the queue.
   size_t        iterations_;            // Number of iterations to run the test program.
   int           debugging_;             // Extra debugging info.
   int           verbosity_;             // Extra verbose messages.

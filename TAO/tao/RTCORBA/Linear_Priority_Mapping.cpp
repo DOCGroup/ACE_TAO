@@ -82,7 +82,7 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
   // of native priority values for the current platform.
 
   int total;
-  int native_priority_index = 0;
+  int native_priority_index {};
   int current_priority = this->min_;
   for (total = 1; ; ++total)
     {
@@ -102,7 +102,9 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
     }
 
   if (native_priority_index == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   int delta = total - 1;
   if (delta != 0)
@@ -112,7 +114,7 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
 
       div_t corba_offset = div (numerator, delta);
 
-      int rounding = 0;
+      int rounding {};
 
       if (corba_offset.rem)
         {
@@ -147,15 +149,15 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
       return 0;
     }
 
-  int delta = this->max_ - this->min_;
+  int const delta = this->max_ - this->min_;
   if (delta != 0)
     {
       int numerator = (RTCORBA::maxPriority - RTCORBA::minPriority)
                             * (native_priority - this->min_);
 
-      div_t corba_offset = div (numerator, delta);
+      div_t const corba_offset = div (numerator, delta);
 
-      int rounding = 0;
+      int rounding {};
 
       if (corba_offset.rem)
         {
@@ -170,7 +172,9 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
     {
       // There is only one native priority.
       if (native_priority != this->min_)
+      {
         return 0;
+      }
       corba_priority = RTCORBA::minPriority;
     }
 

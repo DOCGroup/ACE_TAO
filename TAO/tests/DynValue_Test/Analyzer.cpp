@@ -147,7 +147,7 @@ DynAnyAnalyzer::analyze (
   DynamicAny::DynAny_ptr da,
   CORBA::Boolean newline)
 {
-  CORBA::TypeCode_var tc (da->type ());
+  CORBA::TypeCode_var const tc (da->type ());
   CORBA::TCKind kind (tc->kind ());
   CORBA::TypeCode_var dup (CORBA::TypeCode::_duplicate (tc.in ()));
 
@@ -338,7 +338,7 @@ DynAnyAnalyzer::analyze (
         else
           {
             ACE_DEBUG ((LM_DEBUG, "\n"));
-            DynamicAny::DynAny_var disc (value->member ());
+            DynamicAny::DynAny_var const disc (value->member ());
             if (!CORBA::is_nil (disc.in ()))
               {
                 ++level_;
@@ -361,7 +361,7 @@ DynAnyAnalyzer::analyze (
         tab ("Enum: ");
         ACE_DEBUG ((LM_DEBUG, "%C \"%C\"",
                     tc->name (), tc->id () ));
-        CORBA::String_var s (value->get_as_string ());
+        CORBA::String_var const s (value->get_as_string ());
         ACE_DEBUG ((LM_DEBUG, " value %C\n", s.in()));
       }
       break; // end tk_enum
@@ -370,7 +370,10 @@ DynAnyAnalyzer::analyze (
       {
         if (TAO_DynCommon::is_basic_type_seq (tc.in ()))
           {
-            if (newline) ACE_DEBUG ((LM_DEBUG, "\n"));
+            if (newline)
+            {
+              ACE_DEBUG ((LM_DEBUG, "\n"));
+            }
             this->analyze_basic_seq (dup.in (), da);
           }
         else
@@ -434,7 +437,7 @@ DynAnyAnalyzer::analyze (
     case CORBA::tk_any:
       {
         tab ("Any\n");
-        CORBA::Any_var any (da->get_any ());
+        CORBA::Any_var const any (da->get_any ());
         DynamicAny::DynAny_var
           dynany (DynAny (any.in ()));
         if (!CORBA::is_nil (dynany.in ()))
@@ -460,7 +463,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_string:
       {
-        CORBA::String_var b (da->get_string ());
+        CORBA::String_var const b (da->get_string ());
         if (!newline)
           {
             tab("");
@@ -513,8 +516,8 @@ DynAnyAnalyzer::analyze_basic_seq (
   CORBA::TypeCode_ptr tc,
   DynamicAny::DynAny_ptr da)
 {
-  CORBA::TypeCode_var ct (tc->content_type ());
-  CORBA::TCKind tk = ct->kind ();
+  CORBA::TypeCode_var const ct (tc->content_type ());
+  CORBA::TCKind const tk = ct->kind ();
 
   tab ("BASIC Type Sequence - ");
   switch (tk)

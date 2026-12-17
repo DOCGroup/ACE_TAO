@@ -31,7 +31,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 class Descriptors
@@ -97,9 +97,9 @@ public:
 
 private:
   ACE_HANDLE openfds_[0xffff];
-  size_t min_close_;
-  size_t max_close_;
-  bool ok_;
+  size_t min_close_ {};
+  size_t max_close_ {};
+  bool ok_ {};
 };
 
 int
@@ -149,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // ORB.  Otherwise, the reactor will be created with a maximum size of
     // the current rlimit for file desriptors (which will later on be
     // increased).
-    rlimit rlim;
+    rlimit rlim {};
     if (ACE_OS::getrlimit (RLIMIT_NOFILE, &rlim) == 0)
       {
         cout << "server evaluating rlimit, cur = "
@@ -180,12 +180,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Test_i* test_i {};
       ACE_NEW_RETURN (test_i,
@@ -193,11 +197,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer(test_i);
 
-      PortableServer::ObjectId_var id = root_poa->activate_object (test_i);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_i);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test_var test = Test::_narrow (object.in ());
+      Test_var const test = Test::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (test.in ());
 

@@ -8,7 +8,7 @@
 struct _Subscriber
 {
   Subscriber_var subscriber;
-  bool unsubscribed;
+  bool unsubscribed {};
   unsigned int count;
 };
 
@@ -55,9 +55,9 @@ void Publisher_impl::Worker::addSubscriber (Subscriber_ptr subscriber)
 
 int Publisher_impl::Worker::svc ()
 {
-  double data = 0.0;
+  double data {};
   bool doShutdown = false;
-  unsigned long iteration = 0;
+  unsigned long iteration {};
   ACE_Time_Value tv;
   tv.set (0.01);
   while (!terminated)
@@ -78,7 +78,9 @@ int Publisher_impl::Worker::svc ()
                     if (!CORBA::is_nil(iter->subscriber.in ()))
                       iter->subscriber->onData (data);
                     else
+                    {
                       iter->unsubscribed = true;
+                    }
                     ++iter->count;
                   }
                 catch (...)
@@ -110,7 +112,9 @@ int Publisher_impl::Worker::svc ()
       if (doShutdown)
         owner->shutdown ();
       else
+      {
         ACE_OS::sleep (tv);
+      }
     }
   return 0;
 }

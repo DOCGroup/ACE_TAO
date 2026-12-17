@@ -55,17 +55,17 @@ TAO_DTP_Config::TAO_DTP_Config () = default;
 int
 TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
 {
-  TAO_DTP_Definition entry;
+  TAO_DTP_Definition entry {};
 
   ACE_TCHAR *name {};
-  bool overwrite = false;
+  bool overwrite {};
 
   int curarg = 0;
   int r = 0;
 
   for (curarg = 0; curarg < argc; ++curarg)
     {
-      long val = 0;
+      long val {};
       if ((r = this->parse_string (curarg,
                                    argc,
                                    argv,
@@ -227,7 +227,7 @@ int
 TAO_DTP_Config::parse_long (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, long &value)
 {
   ACE_TCHAR *str {};
-  int result = this->parse_string (curarg, argc, argv, match, str);
+  int const result = this->parse_string (curarg, argc, argv, match, str);
   if (result < 1)
   {
     return result;
@@ -246,8 +246,8 @@ TAO_DTP_Config::parse_long (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR 
 int
 TAO_DTP_Config::parse_bool (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, bool &value)
 {
-  long num;
-  int result = this->parse_long (curarg, argc, argv, match, num);
+  long num {};
+  int const result = this->parse_long (curarg, argc, argv, match, num);
   if (result < 1)
   {
     return result;

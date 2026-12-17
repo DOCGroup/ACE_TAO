@@ -22,8 +22,8 @@ public:
   virtual int handleClose ();
 
 private:
-  long timerID_;
-  int count_;
+  long timerID_ {};
+  int count_ {};
 };
 // Listing 1
 

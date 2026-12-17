@@ -43,14 +43,18 @@ test_i::method (CORBA::ULong work,
                 CORBA::ULong prime_number)
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "test_i::method: %hd units of work\n",
-                work));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "test_i::method: %hd units of work\n",
+                  work));
+    }
 
   for (; work != 0; work--)
-    ACE::is_prime (prime_number,
-                   2,
-                   prime_number / 2);
+    {
+      ACE::is_prime (prime_number,
+                     2,
+                     prime_number / 2);
+    }
 }
 
 PortableServer::POA_ptr
@@ -170,10 +174,12 @@ write_ior_to_file (const ACE_TCHAR *ior_file,
                    "w");
 
   if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       ior_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file for writing IOR: %s",
+                         ior_file),
+                        -1);
+    }
 
   ACE_OS::fprintf (output_file,
                    "%s",

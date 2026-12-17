@@ -52,7 +52,7 @@ TAO_UTF8_Latin1_Translator::read_char_i (ACE_InputCDR &cdr, ACE_CDR::Char &x)
       ACE_CDR::Octet lower;
       if (this->read_1 (cdr, &lower))
         {
-          ACE_CDR::Octet final = ((upper & 0xBF) << 6) + (lower & 0xC0);
+          ACE_CDR::Octet const final = ((upper & 0xBF) << 6) + (lower & 0xC0);
           x = static_cast<ACE_CDR::Char>(final);
           return 2;
         };
@@ -66,7 +66,9 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!cdr.read_ulong (len))
+  {
     return 0;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -78,7 +80,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
                       0);
       // pos keeps track of the character position, it will never be
       // greater than len
-      size_t pos = 0;
+      size_t pos {};
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
@@ -108,7 +110,9 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!cdr.read_ulong (len))
+  {
     return false;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -128,7 +132,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 
       // pos keeps track of the character position, it will never be
       // greater than len
-      size_t pos = 0;
+      size_t pos {};
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
@@ -153,11 +157,15 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
                                         ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
 
   for (size_t i = 0; i < length; ++i)
     if (!this->read_char(cdr,x[i]))
-      return 0;
+      {
+        return 0;
+      }
 
   return 1;
 }
@@ -166,7 +174,7 @@ ACE_CDR::Boolean
 TAO_UTF8_Latin1_Translator::write_char (ACE_OutputCDR &cdr,
                                    ACE_CDR::Char x)
 {
-  ACE_CDR::Octet ox = x;
+  ACE_CDR::Octet const ox = x;
   if (ox < 0xC0)
     {
       return this->write_1 (cdr,&ox);
@@ -186,7 +194,7 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
   // something else in that case, but for now we will just let it
   // pass.
 
-  ACE_CDR::Octet ox = x;
+  ACE_CDR::Octet const ox = x;
   if (ox < 0xC0)
     {
       return this->write_1 (cdr,&ox);
@@ -195,8 +203,8 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
     { // character cannot be represented in a single octet
       // Since the source will never be > 0xFF, we don't have to worry about
       // using a third octet.
-      ACE_CDR::Octet upper = 0xC0 + (ox >> 6);
-      ACE_CDR::Octet lower = 0x80 + (ox & 0x3F);
+      ACE_CDR::Octet const upper = 0xC0 + (ox >> 6);
+      ACE_CDR::Octet const lower = 0x80 + (ox & 0x3F);
       if (this->write_1(cdr, &upper))
       {
         return this->write_1(cdr, &lower);
@@ -212,7 +220,9 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
 {
   // we'll accept a null pointer but only for an empty string
   if (x == nullptr && len != 0)
+  {
     return 0;
+  }
 
   ACE_CDR::ULong l = len;
   // Compute the real buffer size by adding in multi-byte codepoints.
@@ -228,7 +238,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
           if (this->write_char_i (cdr,x[i]) == 0)
             return 0;
         }
-      ACE_CDR::Octet s = 0;
+      ACE_CDR::Octet s {};
       return this->write_1 (cdr, &s);
     }
   return 0;
@@ -240,13 +250,17 @@ TAO_UTF8_Latin1_Translator::write_char_array (ACE_OutputCDR & cdr,
                                          ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return true;
+  }
 
   for (size_t i = 0; i < length; ++i)
     // We still have to write each char individually, as any translated
     // value may fail to fit in a single octet.
     if (this->write_char (cdr, x[i]) == 0)
-      return false;
+      {
+        return false;
+      }
 
   return true;
 }

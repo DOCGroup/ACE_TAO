@@ -27,9 +27,11 @@ Server_Task::svc ()
        PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Panic: nil RootPOA\n"),
-                         1);
+       {
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            " (%P|%t) Panic: nil RootPOA\n"),
+                           1);
+       }
 
      PortableServer::POAManager_var poa_manager =
        root_poa->the_POAManager ();
@@ -40,13 +42,13 @@ Server_Task::svc ()
                             ACE_Thread::self ()),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer (hello_impl);
+     PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
      Test::Hello_var hello =
        hello_impl->_this ();
 
      CosNaming::NamingContext_var example_nc;
-     CosNaming::Name name;
+     CosNaming::Name name {};
      name.length (1);
      name[0].id = CORBA::string_dup ("Hello");
      root_context_->rebind (name, hello.in ());

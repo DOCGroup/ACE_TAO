@@ -19,7 +19,7 @@ public:
 
 private:
   SML_Server sml_server;
-  int packet_length;
+  int packet_length {};
 };
 
 #endif /* _SML_CLIENT_H */

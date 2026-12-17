@@ -8,12 +8,14 @@ TAO_Notify_FilterAdmin::match (TAO_Notify_Event const* event)
 
   // If no filter is active, match is successfull.
   if (this->filter_list_.current_size () == 0)
-    return 1;
+    {
+      return 1;
+    }
 
   // We want to return true if atleast one constraint matches.
   FILTER_LIST::ITERATOR iter (this->filter_list_);
   FILTER_LIST::ENTRY *entry {};
-  CORBA::Boolean ret_val = 0;
+  CORBA::Boolean ret_val {};
 
   for (; iter.next (entry); iter.advance ())
     {

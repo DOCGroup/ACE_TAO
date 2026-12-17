@@ -9,7 +9,7 @@
 
 ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
 ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
-CORBA::ULong protocol_type = 0;
+CORBA::ULong protocol_type {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -31,9 +31,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "%u",
                            &protocol_type);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-p> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-p> option"),
+                              -1);
+          }
         break;
       case '?':
       default:
@@ -54,10 +56,12 @@ int
 check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%C> is nil\n",
-                       msg),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%C> is nil\n",
+                         msg),
+                        -1);
+    }
   else
   {
     return 0;
@@ -97,12 +101,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // RTORB.
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
-      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
       {
         return -1;
@@ -130,7 +136,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Test object 1 (ClientProtocolPolicy set on server).
       object = orb->string_to_object (ior1);
-      Test_var server1 = Test::_narrow (object.in ());
+      Test_var const server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
       {
         return -1;
@@ -138,7 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Test object 2 (no client-exposed ClientProtocolPolicy).
       object = orb->string_to_object (ior2);
-      Test_var server2 = Test::_narrow (object.in ());
+      Test_var const server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
       {
         return -1;

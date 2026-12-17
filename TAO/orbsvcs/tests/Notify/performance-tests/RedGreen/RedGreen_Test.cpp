@@ -210,7 +210,7 @@ RedGreen_Test::resolve_Notify_factory ()
 void
 RedGreen_Test::create_EC ()
 {
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   this->ec_ = notify_factory_->create_channel (this->initial_qos_,
                                                this->initial_admin_,
@@ -222,7 +222,7 @@ RedGreen_Test::create_EC ()
 void
 RedGreen_Test::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_,
@@ -234,7 +234,7 @@ RedGreen_Test::create_supplieradmin ()
 void
 RedGreen_Test::create_consumeradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   consumer_admin_ =
     ec_->new_for_consumers (this->ifgop_,
@@ -292,7 +292,7 @@ RedGreen_Test::send_events ()
   // Create the events - one of each type
 
   // Event 2
-  CosNotification::StructuredEvent green_event;
+  CosNotification::StructuredEvent green_event {};
   green_event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup (DOMAIN_GREEN);
   green_event.header.fixed_header.event_type.type_name =
@@ -303,7 +303,7 @@ RedGreen_Test::send_events ()
   green_event.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // event 3
-  CosNotification::StructuredEvent red_event;
+  CosNotification::StructuredEvent red_event {};
   red_event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup (DOMAIN_RED);
   red_event.header.fixed_header.event_type.type_name =
@@ -445,14 +445,16 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
     notification.header.fixed_header.event_type.type_name;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Consumer %d event, domain = %s, type =  %s\n",
-                this->proxy_supplier_id_,
-                domain_name,
-                type_name));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Consumer %d event, domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_,
+                  domain_name,
+                  type_name));
+    }
 
-  TimeBase::TimeT latency_base_recorded;
-  ACE_hrtime_t latency_base;
+  TimeBase::TimeT latency_base_recorded {};
+  ACE_hrtime_t latency_base {};
 
   notification.filterable_data[0].value >>= latency_base_recorded;
 
@@ -570,9 +572,9 @@ RedGreen_Test_StructuredPushSupplier::send_event (
   event.filterable_data[0].name = CORBA::string_dup("latency_base");
 
   // Record current time.
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
-  TimeBase::TimeT latency_base;
+  TimeBase::TimeT latency_base {};
   ORBSVCS_Time::hrtime_to_TimeT (latency_base,
                                  start);
   // any

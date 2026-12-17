@@ -79,7 +79,7 @@ TestListener::~TestListener ()
 
 void TestListener::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
-  CORBA::Long data;
+  CORBA::Long data {};
   notification.remainder_of_body >>= data;
 
   m_receivedData.push_back(data);

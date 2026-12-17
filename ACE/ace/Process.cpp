@@ -77,16 +77,22 @@ pid_t
 ACE_Process::spawn (ACE_Process_Options &options)
 {
   if (this->prepare (options) < 0)
+  {
     return ACE_INVALID_PID;
+  }
 
   // Stash the passed/duped handle sets away in this object for later
   // closing if needed or requested. At the same time, figure out which
   // ones to include in command line options if that's needed below.
   ACE_Handle_Set *set_p {};
   if (options.dup_handles (this->dup_handles_))
-    set_p = &this->dup_handles_;
+    {
+      set_p = &this->dup_handles_;
+    }
   else if (options.passed_handles (this->handles_passed_))
-    set_p = &this->handles_passed_;
+    {
+      set_p = &this->handles_passed_;
+    }
 
   // If we are going to end up running a new program (i.e. Win32, or
   // NO_EXEC option is set) then get any handles passed in the options,
@@ -197,7 +203,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
     ACE_NOTSUP_RETURN (ACE_INVALID_PID);
 
   if (options.working_directory () != nullptr)
-    ACE_NOTSUP_RETURN (ACE_INVALID_PID);
+    {
+      ACE_NOTSUP_RETURN (ACE_INVALID_PID);
+    }
 
   int saved_stdin = ACE_STDIN;
   int saved_stdout = ACE_STDOUT;
@@ -205,21 +213,31 @@ ACE_Process::spawn (ACE_Process_Options &options)
   // Save STD file descriptors and redirect
   if (options.get_stdin () != ACE_INVALID_HANDLE) {
     if ((saved_stdin = ACE_OS::dup (ACE_STDIN)) == -1 && errno != EBADF)
-      ACE_OS::exit (errno);
+      {
+        ACE_OS::exit (errno);
+      }
     if (ACE_OS::dup2 (options.get_stdin (), ACE_STDIN) == -1)
-      ACE_OS::exit (errno);
+      {
+        ACE_OS::exit (errno);
+      }
   }
   if (options.get_stdout () != ACE_INVALID_HANDLE) {
     if ((saved_stdout = ACE_OS::dup (ACE_STDOUT)) == -1 && errno != EBADF)
       ACE_OS::exit (errno);
     if (ACE_OS::dup2 (options.get_stdout (), ACE_STDOUT) == -1)
-      ACE_OS::exit (errno);
+      {
+        ACE_OS::exit (errno);
+      }
   }
   if (options.get_stderr () != ACE_INVALID_HANDLE) {
     if ((saved_stderr = ACE_OS::dup (ACE_STDERR)) == -1 && errno != EBADF)
-      ACE_OS::exit (errno);
+      {
+        ACE_OS::exit (errno);
+      }
     if (ACE_OS::dup2 (options.get_stderr (), ACE_STDERR) == -1)
-      ACE_OS::exit (errno);
+      {
+        ACE_OS::exit (errno);
+      }
   }
 
   // Wide-char builds need narrow-char strings for commandline and
@@ -271,21 +289,33 @@ ACE_Process::spawn (ACE_Process_Options &options)
   // restore STD file descriptors (if necessary)
   if (options.get_stdin () != ACE_INVALID_HANDLE) {
     if (saved_stdin == -1)
-      ACE_OS::close (ACE_STDIN);
+      {
+        ACE_OS::close (ACE_STDIN);
+      }
     else
-      ACE_OS::dup2 (saved_stdin, ACE_STDIN);
+      {
+        ACE_OS::dup2 (saved_stdin, ACE_STDIN);
+      }
   }
   if (options.get_stdout () != ACE_INVALID_HANDLE) {
     if (saved_stdout == -1)
-      ACE_OS::close (ACE_STDOUT);
+      {
+        ACE_OS::close (ACE_STDOUT);
+      }
     else
-      ACE_OS::dup2 (saved_stdout, ACE_STDOUT);
+      {
+        ACE_OS::dup2 (saved_stdout, ACE_STDOUT);
+      }
   }
   if (options.get_stderr () != ACE_INVALID_HANDLE) {
     if (saved_stderr == -1)
-      ACE_OS::close (ACE_STDERR);
+      {
+        ACE_OS::close (ACE_STDERR);
+      }
     else
-      ACE_OS::dup2 (saved_stderr, ACE_STDERR);
+      {
+        ACE_OS::dup2 (saved_stderr, ACE_STDERR);
+      }
   }
 
   if (this->child_id_ == ACE_INVALID_PID)
@@ -359,12 +389,16 @@ ACE_Process::spawn (ACE_Process_Options &options)
       this->child (ACE_OS::getppid ());
     }
   else if (this->child_id_ != -1)
-    this->parent (this->child_id_);
+    {
+      this->parent (this->child_id_);
+    }
 
   // If we're not supposed to exec, return the process id.
   if (ACE_BIT_ENABLED (options.creation_flags (),
                        ACE_Process_Options::NO_EXEC))
+  {
     return this->child_id_;
+  }
 
   switch (this->child_id_)
     {
@@ -377,15 +411,21 @@ ACE_Process::spawn (ACE_Process_Options &options)
         if (options.get_stdin () != ACE_INVALID_HANDLE
             && ACE_OS::dup2 (options.get_stdin (),
                              ACE_STDIN) == -1)
-          ACE_OS::exit (errno);
+          {
+            ACE_OS::exit (errno);
+          }
         else if (options.get_stdout () != ACE_INVALID_HANDLE
                  && ACE_OS::dup2 (options.get_stdout (),
                                   ACE_STDOUT) == -1)
-          ACE_OS::exit (errno);
+          {
+            ACE_OS::exit (errno);
+          }
         else if (options.get_stderr () != ACE_INVALID_HANDLE
                  && ACE_OS::dup2 (options.get_stderr (),
                                   ACE_STDERR) == -1)
-          ACE_OS::exit (errno);
+          {
+            ACE_OS::exit (errno);
+          }
 
         // close down unneeded descriptors
         ACE_OS::close (options.get_stdin ());
@@ -397,7 +437,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
             for (int i = ACE::max_handles () - 1; i >= 0; i--)
               {
                 if (i == ACE_STDIN || i == ACE_STDOUT || i == ACE_STDERR)
+                {
                   continue;
+                }
                 ACE_OS::fcntl (i, F_SETFD, FD_CLOEXEC);
               }
           }
@@ -405,7 +447,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
         // If we must, set the working directory for the child
         // process.
         if (options.working_directory () != nullptr)
+        {
           ACE_OS::chdir (options.working_directory ());
+        }
         // Should check for error here!
 
         // Child process executes the command.
@@ -447,7 +491,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
             // context of the context before doing an <execvp>.
             for (size_t i = 0; procenv[i] != nullptr; i++)
               if (ACE_OS::putenv (procenv[i]) != 0)
-                return ACE_INVALID_PID;
+                {
+                  return ACE_INVALID_PID;
+                }
 
             // Now the forked process has both inherited variables and
             // the user's supplied variables.
@@ -508,11 +554,15 @@ ACE_Process::running () const
     return result && code == STILL_ACTIVE;
 #else
   if (ACE_INVALID_PID == this->getpid ())
-    return 0;
+    {
+      return 0;
+    }
   else
-    return ACE_OS::kill (this->getpid (),
-                         0) == 0
-      || errno != ESRCH;
+    {
+      return ACE_OS::kill (this->getpid (),
+                           0) == 0
+        || errno != ESRCH;
+    }
 #endif /* ACE_WIN32 */
 }
 
@@ -601,7 +651,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
     }
 
   if (tv == ACE_Time_Value::max_time)
+  {
     return this->wait (status);
+  }
 
   // Need to wait but limited to specified time.
   // Force generation of SIGCHLD, even though we don't want to
@@ -633,7 +685,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
       // If SIGCHLD isn't delivered, we'll need to do something
       // with sigaction to force it.
       if (-1 == ACE_OS::sleep (tmo) && errno == EINTR)
+      {
         continue;
+      }
       // Timed out
       pid = 0;
       break;
@@ -655,7 +709,9 @@ ACE_Process::close_dup_handles ()
       for (ACE_HANDLE h = h_iter ();
            h != ACE_INVALID_HANDLE;
            h = h_iter ())
-        ACE_OS::closesocket (h);
+        {
+          ACE_OS::closesocket (h);
+        }
       this->dup_handles_.reset ();
     }
   return;
@@ -670,7 +726,9 @@ ACE_Process::close_passed_handles ()
       for (ACE_HANDLE h = h_iter ();
            h != ACE_INVALID_HANDLE;
            h = h_iter ())
-        ACE_OS::closesocket (h);
+        {
+          ACE_OS::closesocket (h);
+        }
       this->handles_passed_.reset ();
     }
   return;
@@ -703,7 +761,9 @@ ACE_Process::convert_env_buffer (char const *env) const
           buffer.push_back (str);
           start = ++i;
           if (env[start] == '\0')
-            break;
+            {
+              break;
+            }
         }
       else
         {
@@ -816,7 +876,9 @@ ACE_Process_Options::inherit_environment ()
 {
   // Ensure only once execution.
   if (environment_inherited_)
-    return;
+    {
+      return;
+    }
   environment_inherited_ = 1;
 
   // Get the existing environment.
@@ -864,7 +926,9 @@ ACE_Process_Options::inherit_environment ()
 
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
   if (this->use_unicode_environment_)
-    ::FreeEnvironmentStringsW (existing_wide_env);
+    {
+      ::FreeEnvironmentStringsW (existing_wide_env);
+    }
   else
 #endif
   ACE_TEXT_FreeEnvironmentStrings (existing_environment);
@@ -886,13 +950,17 @@ ACE_Process_Options::setenv (ACE_TCHAR *envp[])
   while (envp[i])
     {
       if (this->setenv_i (envp[i], ACE_OS::strlen (envp[i])) == -1)
+      {
         return -1;
+      }
       i++;
     }
 
 #if defined (ACE_WIN32)
   if (inherit_environment_)
-    this->inherit_environment ();
+    {
+      this->inherit_environment ();
+    }
 #endif /* ACE_WIN32 */
 
   return 0;
@@ -909,20 +977,26 @@ ACE_Process_Options::setenv (ACE_TCHAR const *format, ...)
   va_start (argp, format);
 
   // Add the rest of the varargs.
-  int status = ACE_OS::vsnprintf (stack_buf, DEFAULT_COMMAND_LINE_BUF_LEN, format, argp);
+  int const status = ACE_OS::vsnprintf (stack_buf, DEFAULT_COMMAND_LINE_BUF_LEN, format, argp);
   // End varargs.
   va_end (argp);
 
   if (status == -1)
+  {
     return -1;
+  }
 
   // Append the string to are environment buffer.
   if (this->setenv_i (stack_buf, ACE_OS::strlen (stack_buf)) == -1)
+  {
     return -1;
+  }
 
 #if defined (ACE_WIN32)
   if (inherit_environment_)
-    this->inherit_environment ();
+    {
+      this->inherit_environment ();
+    }
 #endif /* ACE_WIN32 */
 
   return 0;
@@ -974,7 +1048,9 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
           safe_stack_buf.reset (stack_buf);
         }
       else
+      {
         break;
+      }
     }
   while (1);
 
@@ -1004,11 +1080,15 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
   // Append the string to our environment buffer.
   if (this->setenv_i (safe_stack_buf.get (),
                       ACE_OS::strlen (safe_stack_buf.get ())) == -1)
+  {
     return -1;
+  }
 
 #if defined (ACE_WIN32)
   if (inherit_environment_)
-    this->inherit_environment ();
+    {
+      this->inherit_environment ();
+    }
 #endif /* ACE_WIN32 */
 
   return 0;
@@ -1026,7 +1106,9 @@ ACE_Process_Options::setenv_i (ACE_TCHAR *assignment,
   // make sure we have enough room.
   if (environment_argv_index_ == max_environ_argv_index_
       || (len + environment_buf_index_) >= environment_buf_len_)
+  {
     return -1;
+  }
 
   // Copy the new environment string.
   ACE_OS::memcpy (environment_buf_ + environment_buf_index_,
@@ -1057,11 +1139,17 @@ ACE_Process_Options::set_handles (ACE_HANDLE std_in,
   this->startup_info_.dwFlags = STARTF_USESTDHANDLES;
 
   if (std_in == ACE_INVALID_HANDLE)
-    std_in = ACE_STDIN;
+    {
+      std_in = ACE_STDIN;
+    }
   if (std_out == ACE_INVALID_HANDLE)
-    std_out = ACE_STDOUT;
+    {
+      std_out = ACE_STDOUT;
+    }
   if (std_err == ACE_INVALID_HANDLE)
-    std_err = ACE_STDERR;
+    {
+      std_err = ACE_STDERR;
+    }
 
   // STD handles may have value 0 (not ACE_INVALID_HANDLE) if there is no such
   // handle in the process.  This was observed to occur for stdin in console
@@ -1264,9 +1352,13 @@ ACE_TCHAR *
 ACE_Process_Options::env_buf ()
 {
   if (environment_buf_[0] == '\0')
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
+  {
     return environment_buf_;
+  }
 }
 
 ACE_TCHAR * const *
@@ -1317,7 +1409,9 @@ int
 ACE_Process_Options::dup_handles (ACE_Handle_Set &set) const
 {
   if (this->dup_handles_.num_set () == 0)
+  {
     return 0;
+  }
   set.reset ();
   set = this->dup_handles_;
   return 1;
@@ -1329,7 +1423,9 @@ int
 ACE_Process_Options::passed_handles (ACE_Handle_Set &set) const
 {
   if (this->handles_passed_.num_set () == 0)
+  {
     return 0;
+  }
   set.reset ();
   set = this->handles_passed_;
   return 1;

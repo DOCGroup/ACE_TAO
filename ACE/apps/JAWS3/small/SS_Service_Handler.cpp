@@ -18,7 +18,7 @@ TeraSS_Service_Handler::TeraSS_Service_Handler ()
 int
 TeraSS_Service_Handler::open (void *)
 {
-  int result = JAWS_Concurrency::instance ()->putq (this);
+  int const result = JAWS_Concurrency::instance ()->putq (this);
   if (result < 0)
     {
       return -1;

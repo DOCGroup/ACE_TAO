@@ -31,9 +31,11 @@ Object_B_Server::parse_args ()
       case 'o': // output the IOR to a file.
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case '?':
       default:
@@ -84,12 +86,14 @@ Object_B_Server::init (int argc,
 int
 Object_B_Server::run ()
 {
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Object_B_Server::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Object_B_Server::run"),
+                        -1);
+    }
 
   return 0;
 }
@@ -108,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int retval = object_B_Server.init (argc, argv);
+      int const retval = object_B_Server.init (argc, argv);
 
       if (retval == -1)
       {

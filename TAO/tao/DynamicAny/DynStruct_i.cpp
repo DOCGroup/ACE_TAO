@@ -19,7 +19,7 @@ TAO_DynStruct_i::TAO_DynStruct_i (CORBA::Boolean allow_truncation)
 void
 TAO_DynStruct_i::check_typecode (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc);
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc);
 
   if (kind == CORBA::tk_struct || kind == CORBA::tk_except)
     {
@@ -72,7 +72,7 @@ TAO_DynStruct_i::set_from_any (CORBA::Any const& any)
   TAO::Any_Impl *impl = any.impl ();
   TAO_OutputCDR out;
   TAO_InputCDR in (static_cast<ACE_Message_Block *> (nullptr));
-  TAO::Unknown_IDL_Type *unk = nullptr;
+  TAO::Unknown_IDL_Type *unk {};
 
   if (impl->encoded ())
     {
@@ -88,12 +88,12 @@ TAO_DynStruct_i::set_from_any (CORBA::Any const& any)
   else
     {
       impl->marshal_value (out);
-      TAO_InputCDR tmp_in (out);
+      TAO_InputCDR const tmp_in (out);
       in = tmp_in;
     }
 
   // If we have an exception type, unmarshal the repository ID.
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (any._tao_get_typecode ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (any._tao_get_typecode ());
 
   if (kind == CORBA::tk_except)
     {
@@ -223,7 +223,7 @@ TAO_DynStruct_i::current_member_kind ()
   CORBA::TypeCode_var tc =
   unaliased_tc->member_type (this->current_position_);
 
-  CORBA::TCKind retval = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TCKind const retval = TAO_DynAnyFactory::unalias (tc.in ());
 
   return retval;
 }
@@ -417,7 +417,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = any.type ();
+  CORBA::TypeCode_var const tc = any.type ();
   CORBA::Boolean equivalent =
     this->type_->equivalent (tc.in ());
 
@@ -427,7 +427,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
       TAO::Any_Impl *impl = any.impl ();
       TAO_OutputCDR out;
       TAO_InputCDR in (static_cast<ACE_Message_Block *> (nullptr));
-      TAO::Unknown_IDL_Type *unk = nullptr;
+      TAO::Unknown_IDL_Type *unk {};
 
       if (impl->encoded ())
         {
@@ -443,7 +443,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
       else
         {
           impl->marshal_value (out);
-          TAO_InputCDR tmp_in (out);
+          TAO_InputCDR const tmp_in (out);
           in = tmp_in;
         }
 
@@ -504,7 +504,7 @@ TAO_DynStruct_i::to_any ()
   TAO_OutputCDR out_cdr;
 
   // If we have an exception type, marshal the repository ID.
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (this->type_.in ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
   if (kind == CORBA::tk_except)
     {
@@ -512,7 +512,7 @@ TAO_DynStruct_i::to_any ()
     }
 
   TAO::Any_Impl *field_impl = nullptr;
-  TAO::Unknown_IDL_Type *field_unk = nullptr;
+  TAO::Unknown_IDL_Type *field_unk {};
   TAO_InputCDR field_in_cdr (static_cast<ACE_Message_Block *> (nullptr));
 
   for (CORBA::ULong i = 0; i < this->component_count_; ++i)
@@ -542,7 +542,7 @@ TAO_DynStruct_i::to_any ()
       else
         {
           field_impl->marshal_value (field_out_cdr);
-          TAO_InputCDR tmp (field_out_cdr);
+          TAO_InputCDR const tmp (field_out_cdr);
           field_in_cdr = tmp;
         }
 
@@ -558,7 +558,7 @@ TAO_DynStruct_i::to_any ()
                     CORBA::Any,
                     CORBA::NO_MEMORY ());
 
-  TAO::Unknown_IDL_Type *unk = nullptr;
+  TAO::Unknown_IDL_Type *unk {};
   ACE_NEW_THROW_EX (unk,
                     TAO::Unknown_IDL_Type (this->type_.in (),
                                            in_cdr),
@@ -576,7 +576,7 @@ TAO_DynStruct_i::equal (DynamicAny::DynAny_ptr rhs)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc = rhs->type ();
+  CORBA::TypeCode_var const tc = rhs->type ();
 
   if (!tc->equivalent (this->type_.in ()))
     {
@@ -645,7 +645,7 @@ TAO_DynStruct_i::current_component ()
       return DynamicAny::DynAny::_nil ();
     }
 
-  CORBA::ULong index = static_cast <CORBA::ULong> (this->current_position_);
+  CORBA::ULong const index = static_cast <CORBA::ULong> (this->current_position_);
 
   this->set_flag (this->da_members_[index].in (), false);
 

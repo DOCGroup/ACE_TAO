@@ -97,7 +97,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
       ACE_DEBUG ((LM_DEBUG, "Obtaining link interface.\n"));
     }
 
-  CosTrading::Link_var link_if = this->register_->link_if ();
+  CosTrading::Link_var const link_if = this->register_->link_if ();
 
   if (this->verbose_)
     {
@@ -192,7 +192,9 @@ TAO_Offer_Exporter::describe_offers ()
           length = offer_id_seq->length ();
 
           if (this->verbose_)
+          {
             ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
+          }
 
           for (CORBA::ULong i = 0; i < length; i++)
             {
@@ -223,7 +225,7 @@ TAO_Offer_Exporter::modify_offers ()
 
   try
     {
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
       if (offer_id_seq.ptr () != nullptr)
         {
@@ -264,7 +266,9 @@ withdraw_offers_using_constraints ()
     "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
+  {
     ACE_DEBUG ((LM_DEBUG, "Constraint: %C\n", constraint));
+  }
 
   try
     {
@@ -291,7 +295,9 @@ CosTrading::OfferIdSeq*
 TAO_Offer_Exporter::grab_offerids ()
 {
   if (this->verbose_)
+  {
     ACE_DEBUG ((LM_DEBUG, "TAO_Offer_Exporter::Grabbing all offer ids.\n"));
+  }
 
   CosTrading::OfferIdSeq_var offer_id_seq_result;
   try
@@ -308,7 +314,7 @@ TAO_Offer_Exporter::grab_offerids ()
       if (!CORBA::is_nil (offer_id_iter.in ()))
         {
           CosTrading::OfferIdSeq_var offer_id_seq_remaining;
-          CORBA::Boolean any_left = 0;
+          CORBA::Boolean any_left {};
           do
             {
               any_left =
@@ -317,7 +323,7 @@ TAO_Offer_Exporter::grab_offerids ()
 
               // Grow our result sequence with the remaining fragments.
               CORBA::ULong offers = offer_id_seq_remaining->length ();
-              CORBA::ULong old_length = offer_id_seq_result->length ();
+              CORBA::ULong const old_length = offer_id_seq_result->length ();
               offer_id_seq_result->length (old_length + offers);
 
               for (CORBA::ULong i = 0; i < offers; i++)

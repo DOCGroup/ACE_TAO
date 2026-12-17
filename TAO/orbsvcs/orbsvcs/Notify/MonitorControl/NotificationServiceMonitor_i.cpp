@@ -32,7 +32,7 @@ NotificationServiceMonitor_i::get_statistic_names ()
                   nullptr);
   Monitor::NameList_var safe_names = the_names;
   the_names->length (the_length);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (Monitor_Control_Types::NameList::Iterator iter (name_list);
        !iter.done ();
@@ -117,7 +117,7 @@ NotificationServiceMonitor_i::get_and_clear_statistics (
 
   for (CORBA::ULong i = 0; i < length; ++i)
     {
-      Monitor_Base* statistic = registry->get (names[i].in ());
+      Monitor_Base* const statistic = registry->get (names[i].in ());
 
       if (statistic != nullptr)
         {
@@ -146,7 +146,7 @@ NotificationServiceMonitor_i::clear_statistics (
 
   for (CORBA::ULong i = 0; i < length; ++i)
     {
-      Monitor_Base* statistic = registry->get (names[i].in ());
+      Monitor_Base* const statistic = registry->get (names[i].in ());
 
       if (statistic != nullptr)
         {
@@ -226,7 +226,7 @@ NotificationServiceMonitor_i::get_data (Monitor_Point_Registry* registry, char c
       // statistic was available.  However, we have failed to
       // retrieve it.  The only reason that could happen is if
       // some one removed the statistic from the registry.
-      Monitor::Numeric num;
+      Monitor::Numeric num {};
       num.count = 0;
       num.average = 0;
       num.sum_of_squares = 0;
@@ -248,7 +248,7 @@ NotificationServiceMonitor_i::get_invalid_names (
 {
   invalid.length (0);
 
-  CORBA::ULong ilength = 0;
+  CORBA::ULong ilength {};
   CORBA::ULong const length  = names.length ();
 
   for (CORBA::ULong i = 0; i < length; ++i)

@@ -252,7 +252,7 @@ protected:
    * processed is {ACE_NONBLOCK}, which enabled non-blocking I/O on
    * the {SVC_HANDLER} when it is opened.
    */
-  int flags_;
+  int flags_ {};
 
   /// Flag that indicates whether it shall use {select} in the
   /// {accept}-loop.
@@ -466,28 +466,28 @@ protected:
 
   /// true if {Acceptor} created the creation strategy and thus should
   /// delete it, else false.
-  bool delete_creation_strategy_;
+  bool delete_creation_strategy_ {};
 
   /// Accept strategy for an {Acceptor}.
   ACCEPT_STRATEGY *accept_strategy_ {};
 
   /// true if {Acceptor} created the accept strategy and thus should delete
   /// it, else false.
-  bool delete_accept_strategy_;
+  bool delete_accept_strategy_ {};
 
   /// Concurrency strategy for an {Acceptor}.
   CONCURRENCY_STRATEGY *concurrency_strategy_ {};
 
   /// true if {Acceptor} created the concurrency strategy and thus should
   /// delete it, else false.
-  bool delete_concurrency_strategy_;
+  bool delete_concurrency_strategy_ {};
 
   /// Scheduling strategy for an {Acceptor}.
   SCHEDULING_STRATEGY *scheduling_strategy_ {};
 
   /// true if {Acceptor} created the scheduling strategy and thus should
   /// delete it, else false.
-  bool delete_scheduling_strategy_;
+  bool delete_scheduling_strategy_ {};
 
   // = Service information objects.
 
@@ -674,7 +674,7 @@ private:
   SVC_HANDLER *svc_handler_ {};
 
   /// Hold the restart flag across asynchrony boundaries.
-  bool restart_;
+  bool restart_ {};
 
   /// Factory that establishes connections passively.
   PEER_ACCEPTOR peer_acceptor_;
@@ -684,7 +684,7 @@ private:
 
   /// true if Acceptor created the concurrency strategy and thus should
   /// delete it, else false.
-  bool delete_concurrency_strategy_;
+  bool delete_concurrency_strategy_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

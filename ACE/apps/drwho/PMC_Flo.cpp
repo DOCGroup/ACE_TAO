@@ -22,8 +22,10 @@ int
 PMC_Flo::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMC_Flo::encode"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMC_Flo::encode"));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   BS_Client,
@@ -106,7 +108,7 @@ Protocol_Record *
 PMC_Flo::insert_protocol_info (Protocol_Record &protocol_record)
 {
   Protocol_Record *prp = PM_Client::insert_protocol_info (protocol_record);
-  int length = std::strlen (prp->get_real ());
+  int const length = std::strlen (prp->get_real ());
 
   if (length > this->max_key_length)
   {

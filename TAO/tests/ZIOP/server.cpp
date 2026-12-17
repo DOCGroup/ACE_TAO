@@ -51,9 +51,11 @@ register_factories (CORBA::ORB_ptr orb)
     ::Compression::CompressionManager::_narrow (compression_manager.in ());
 
   if (CORBA::is_nil(manager.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Panic: nil compression manager\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Panic: nil compression manager\n"),
+                        1);
+    }
   ::Compression::CompressorFactory_ptr compressor_factory;
   ::Compression::CompressorFactory_var compr_fact;
 
@@ -111,7 +113,7 @@ create_low_value_policy (CORBA::ORB_ptr orb)
   // Setting policy for minimum amount of bytes that needs to be
   // compressed. If a message is smaller than this, it doesn't get
   // compressed
-  CORBA::ULong compression_low_value = 100;
+  CORBA::ULong const compression_low_value = 100;
   CORBA::Any low_value_any;
   low_value_any <<= compression_low_value;
 
@@ -122,7 +124,7 @@ CORBA::Policy_ptr
 create_compression_enabled_policy (CORBA::ORB_ptr orb)
 {
   // Setting policy whether compression is used.
-  CORBA::Boolean compression_enabling = true;
+  CORBA::Boolean const compression_enabling = true;
   CORBA::Any compression_enabling_any;
   compression_enabling_any <<= CORBA::Any::from_boolean(compression_enabling);
 
@@ -214,9 +216,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       if (parse_args (argc, argv) != 0)
       {
@@ -230,10 +234,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s\n",
+                             ior_output_file),
+                             1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 

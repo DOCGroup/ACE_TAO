@@ -24,9 +24,11 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to find the Naming Service\n"),
-                          1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to find the Naming Service\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -38,10 +40,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
       ACE_Scheduler_Factory::use_config (naming_context.in (), name);
 
-      RtecScheduler::RT_Info_Set_var infos;
-      RtecScheduler::Dependency_Set_var deps;
-      RtecScheduler::Config_Info_Set_var configs;
-      RtecScheduler::Scheduling_Anomaly_Set_var anomalies;
+      RtecScheduler::RT_Info_Set_var infos {};
+      RtecScheduler::Dependency_Set_var deps {};
+      RtecScheduler::Config_Info_Set_var configs {};
+      RtecScheduler::Scheduling_Anomaly_Set_var anomalies {};
 
       ACE_Scheduler_Factory::server ()->compute_scheduling
         (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,

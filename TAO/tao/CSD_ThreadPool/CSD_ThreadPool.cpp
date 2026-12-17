@@ -16,7 +16,9 @@ TAO_CSD_ThreadPool::init ()
 {
   static int initialized {};
   if (initialized == 1)
+  {
     return 0;
+  }
   initialized = 1;
 
   TAO_CSD_Framework_Loader::static_init();

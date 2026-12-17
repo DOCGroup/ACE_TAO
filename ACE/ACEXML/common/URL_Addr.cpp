@@ -23,7 +23,7 @@ ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
                                  size_t size,
                                  int ipaddr_format) const
 {
-  size_t total_len = this->calculate_length (ipaddr_format);
+  size_t const total_len = this->calculate_length (ipaddr_format);
   if (size < total_len)
     {
       return -1;
@@ -84,7 +84,9 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
 
   // Check validity of URL
   if (ACE_OS::strncmp (http, s, http_len) != 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid URL %s\n"), s), -1);
+  }
 
   ACEXML_Char const* url {};
   // Get the host name
@@ -143,9 +145,11 @@ ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_URL_Addr const &addr)
     addr_string_len_ (0)
 {
   if (this->set (addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACEXML_URL_Addr::ACEXML_URL_Addr")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACEXML_URL_Addr::ACEXML_URL_Addr")));
+    }
 }
 
 int

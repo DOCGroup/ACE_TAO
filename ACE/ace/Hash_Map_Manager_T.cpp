@@ -230,7 +230,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::bind_
                                                                                    INT_ID const &int_id,
                                                                                    ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry)
 {
-  size_t loc = 0;
+  size_t loc {};
   if (this->shared_find (ext_id, entry, loc) == -1)
     {
       void *ptr {};
@@ -259,7 +259,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::trybi
                                                                                       INT_ID &int_id,
                                                                                       ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry)
 {
-  size_t loc = 0;
+  size_t loc {};
   if (this->shared_find (ext_id, entry, loc) == -1)
     {
       // Not found.
@@ -289,7 +289,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::unbin
 {
   ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp {};
 
-  size_t loc = 0;
+  size_t loc {};
   if (this->shared_find (ext_id, temp, loc) == -1)
     {
       errno = ENOENT;
@@ -352,7 +352,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebin
                                                                                      INT_ID const &int_id,
                                                                                      ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry)
 {
-  size_t dummy = 0;
+  size_t dummy {};
   if (this->shared_find (ext_id, entry, dummy) == -1)
     {
       return this->bind_i (ext_id, int_id);
@@ -371,7 +371,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebin
                                                                                      INT_ID &old_int_id,
                                                                                      ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry)
 {
-  size_t dummy = 0;
+  size_t dummy {};
   if (this->shared_find (ext_id, entry, dummy) == -1)
     {
       return this->bind_i (ext_id, int_id);
@@ -392,7 +392,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::rebin
                                                                                      INT_ID &old_int_id,
                                                                                      ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry)
 {
-  size_t dummy = 0;
+  size_t dummy {};
   if (this->shared_find (ext_id, entry, dummy) == -1)
     {
       return this->bind_i (ext_id, int_id);

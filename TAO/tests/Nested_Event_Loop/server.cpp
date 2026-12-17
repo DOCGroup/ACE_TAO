@@ -50,14 +50,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       server_i servant (orb.in ());
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       server_var server_object =
         server::_narrow (object.in ());

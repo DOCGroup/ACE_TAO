@@ -20,7 +20,7 @@ Stock_Quoter_i::shutdown ()
 CORBA::Float Stock_Quoter_i::get_quote (char const *stock_id)
 {
   ACE_DEBUG ((LM_DEBUG, "Stock_Quoter_i::get_quote\n"));
-  CORBA::Float price = 0.0;
+  CORBA::Float price {};
   if (std::strcmp (stock_id, "BA") == 0)
   {
     price = 54.25;

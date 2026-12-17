@@ -42,7 +42,9 @@ int
 Logging_Process::prepare (ACE_Process_Options &options)
 {
   if (options.pass_handle (logging_peer_.get_handle ()) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "pass_handle"), -1);
+  }
   options.command_line ("%s", prog_name_);
   options.avoid_zombies (1);
   options.creation_flags (ACE_Process_Options::NO_EXEC);
@@ -87,7 +89,9 @@ Process_Per_Connection_Logging_Server::handle_connections ()
   }
   logging_peer.close ();
   if (pid == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn()"), -1);
+  }
 
   // See if there are any child processes that have
   // exited - reap their status and clean up handles held
@@ -166,15 +170,19 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
 #  endif /* ACE_WIN64 */
 #  if defined (ACE_HAS_TR24731_2005_CRT)
   if (::sscanf_s (argv[2], fmt, &client_handle_i) == 0)
-    return -1;
+    {
+      return -1;
+    }
 #  else
   if (::sscanf (argv[2], fmt, &client_handle_i) == 0)
-    return -1;
+    {
+      return -1;
+    }
 #  endif /* ACE_HAS_TR24731_2005_CRT */
   ACE_HANDLE client_handle =
     reinterpret_cast<ACE_HANDLE> (client_handle_i);
 #else
-  ACE_HANDLE client_handle = static_cast<ACE_HANDLE> (ACE_OS::atoi (argv[2]));
+  ACE_HANDLE const client_handle = static_cast<ACE_HANDLE> (ACE_OS::atoi (argv[2]));
 #endif /* ACE_WIN32 */
   ACE_SOCK_Stream client (client_handle);
 
@@ -192,7 +200,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Process_Per_Connection_Logging_Server server;
 
   if (server.run (argc, argv) == -1 && errno != EINTR)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+  }
 
   // Barrier synchronization.
   return ACE_Process_Manager::instance ()->wait ();

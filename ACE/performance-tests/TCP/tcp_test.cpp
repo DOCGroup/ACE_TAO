@@ -31,12 +31,12 @@
 #include <math.h>
 
 // Global variables (evil).
-static const u_short DEFPORT = 5050;
-static const int MAXPKTSZ = 65536;
-static const int DEFPKTSZ = 64;
-static const int DEFITERATIONS = 1000;
-static const int DEFINTERVAL = 0;
-static const int DEFAULT_THRNO = 10;
+static constexpr u_short DEFPORT = 5050;
+static constexpr int MAXPKTSZ = 65536;
+static constexpr int DEFPKTSZ = 64;
+static constexpr int DEFITERATIONS = 1000;
+static constexpr int DEFINTERVAL = 0;
+static constexpr int DEFAULT_THRNO = 10;
 
 static char sbuf[MAXPKTSZ];
 static char rbuf[MAXPKTSZ];
@@ -49,7 +49,7 @@ static int svr_thrno = DEFAULT_THRNO;
 static int server = 0;
 static int client = 0;
 static int nsamples = DEFITERATIONS;
-static int so_bufsz = 0;
+static int so_bufsz {};
 static u_int use_reactor = 0;
 static int usecs = 0;
 
@@ -137,8 +137,10 @@ Client::Client (ACE_INET_Addr const &remote_addr)
     {
       if (ACE_Reactor::instance ()->register_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "ACE_Reactor::register_handler: Client\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ACE_Reactor::register_handler: Client\n"));
+        }
     }
 }
 
@@ -160,15 +162,19 @@ Client::handle_input (ACE_HANDLE)
   ssize_t n = this->endpoint_.recv (buf, sizeof buf);
 
   if (n == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "handle_input"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "handle_input"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) buf of size %d = %*s\n",
-                n,
-                n,
-                buf));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) buf of size %d = %*s\n",
+                  n,
+                  n,
+                  buf));
+    }
 
   return 0;
 }
@@ -202,11 +208,15 @@ Client::run ()
   for (int j = 0; j != 100; ++j)
     {
       if (this->send (sbuf, bufsz) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "send"), -1);
+      }
 
       //      ssize_t n;
       if ((this->get_response (rbuf, bufsz)) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "get_response"), -1);
+      }
     }
 
   ACE_Sample_History history (nsamples);
@@ -222,11 +232,15 @@ Client::run ()
 
       ACE_hrtime_t start = ACE_OS::gethrtime ();
       if (this->send (sbuf, bufsz) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "send"), -1);
+      }
 
       //      ssize_t n;
       if ((this->get_response (rbuf, bufsz)) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "get_response"), -1);
+      }
 
       ACE_hrtime_t end = ACE_OS::gethrtime ();
 
@@ -269,9 +283,11 @@ Client::shutdown ()
     {
       if (ACE_Reactor::instance ()->remove_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ACE_Reactor::remove_handler: Client\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ACE_Reactor::remove_handler: Client\n"),
+                            -1);
+        }
     }
 
   return n;
@@ -304,22 +320,28 @@ Server::Server (ACE_INET_Addr const &addr)
   ACE_SOCK_Acceptor acceptor;
 
   if (acceptor.open (addr, 1) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "open"));
+  }
 
   ACE_DEBUG ((LM_DEBUG, "Listening on %s:%d\n",
               addr.get_host_name (),
               addr.get_port_number ()));
   if (acceptor.accept (this->endpoint_) == -1)
-    ACE_ERROR ((LM_ERROR, "Server::Server %p\n",
-                "accept failed"));
+    {
+      ACE_ERROR ((LM_ERROR, "Server::Server %p\n",
+                  "accept failed"));
+    }
 
   if (use_reactor)
     {
       if (ACE_Reactor::instance ()->register_handler
           (this,
            ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "ACE_Reactor::register_handler: Server\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ACE_Reactor::register_handler: Server\n"));
+        }
     }
 
 #if !defined (ACE_LACKS_SO_SNDBUF)
@@ -351,8 +373,10 @@ Server::Server (ACE_INET_Addr const &addr)
     }
 #endif /* !ACE_LACKS_SO_RCVBUF */
   if (acceptor.close () == -1)
-    ACE_ERROR ((LM_ERROR, "Server::Server %p\n",
-                "close failed"));
+    {
+      ACE_ERROR ((LM_ERROR, "Server::Server %p\n",
+                  "close failed"));
+    }
 }
 
 Server::~Server ()
@@ -374,9 +398,11 @@ Server::handle_input (ACE_HANDLE)
   ssize_t n = this->endpoint_.recv (buf, bufsz);
 
   if (n == -1)
-    ACE_DEBUG ((LM_ERROR,
-                "%p\n",
-                "handle_input: recv"));
+    {
+      ACE_DEBUG ((LM_ERROR,
+                  "%p\n",
+                  "handle_input: recv"));
+    }
 
   // Send the message back as the response.
   if (this->endpoint_.send (buf, n) == n)
@@ -391,9 +417,11 @@ Server::handle_input (ACE_HANDLE)
 
           if (ACE_Reactor::instance ()->remove_handler
               (this, ACE_Event_Handler::READ_MASK) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "ACE_Reactor::remove_handler: server\n"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "ACE_Reactor::remove_handler: server\n"),
+                                -1);
+            }
 
           ACE_Reactor::end_event_loop ();
         }
@@ -424,9 +452,11 @@ thread_pool_worker (void *)
   while (!ACE_Reactor::event_loop_done ())
     {
       if (ACE_Reactor::instance ()->handle_events () == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) %p\n"),
-                    ACE_TEXT ("Error handling events")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) %p\n"),
+                      ACE_TEXT ("Error handling events")));
+        }
     }
 
   return ACE_THR_FUNC_RETURN_NULL;
@@ -518,8 +548,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "server (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "server (%P|%t): sched_params failed\n"));
+        }
     }
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("hxwvb:I:p:sci:m:at:"));
@@ -540,22 +572,28 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           bufsz = ACE_OS::atoi (get_opt.opt_arg ());
 
           if (bufsz <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nMessage size must be greater than 0!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nMessage size must be greater than 0!\n\n"),
+                                1);
+            }
           else if (bufsz > BUFSIZ)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nbufsz must be <= %d\n",
-                               BUFSIZ),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nbufsz must be <= %d\n",
+                                 BUFSIZ),
+                                1);
+            }
           break;
 
         case 'i':
           nsamples = ACE_OS::atoi (get_opt.opt_arg ());
           if (nsamples <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nIterations must be greater than 0!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nIterations must be greater than 0!\n\n"),
+                                1);
+            }
           break;
 
         case 'a':
@@ -578,9 +616,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           so_bufsz = ACE_OS::atoi (get_opt.opt_arg ());
 
           if (so_bufsz <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nInvalid socket buffer size!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nInvalid socket buffer size!\n\n"),
+                                1);
+            }
           break;
 
         case 'I':
@@ -600,17 +640,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         case 'p':
           dstport = ACE_OS::atoi (get_opt.opt_arg ());
           if (dstport <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nInvalid port number!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nInvalid port number!\n\n"),
+                                1);
+            }
           break;
         case 't':
           svr_thrno = ACE_OS::atoi (get_opt.opt_arg ());
 
           if (svr_thrno <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nInvalid server thread number!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nInvalid server thread number!\n\n"),
+                                1);
+            }
           break;
 
         case 'c':
@@ -655,18 +699,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (remote_addr.set (ACE_HTONS(dstport),
                            static_cast<ACE_UINT32> (ACE_OS::inet_addr
                            (ACE_TEXT_ALWAYS_CHAR(argv[get_opt.opt_ind ()]))), 0) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "invalid IP address: %s\n",
-                           argv[get_opt.opt_ind ()]),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "invalid IP address: %s\n",
+                             argv[get_opt.opt_ind ()]),
+                            1);
+        }
     }
   else
     {
       if (remote_addr.set (dstport, argv[get_opt.opt_ind ()]) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "invalid IP address: %s\n",
-                           argv[get_opt.opt_ind ()]),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "invalid IP address: %s\n",
+                             argv[get_opt.opt_ind ()]),
+                            1);
+        }
     }
   get_opt.opt_ind ()++;
 

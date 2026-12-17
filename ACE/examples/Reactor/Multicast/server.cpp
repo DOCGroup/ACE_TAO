@@ -44,9 +44,9 @@ private:
   char buf_[4 * BUFSIZ];
   char hostname_[MAXHOSTNAMELEN];
 
-  int initialized_;
+  int initialized_ {};
   int count_;
-  long interval_;
+  long interval_ {};
   // time interval to log messages
 
   ACE_Time_Value *how_long_ {};
@@ -56,13 +56,13 @@ private:
   ACE_INET_Addr mcast_addr_;
 
   // = statistics on messages received
-  double total_bytes_received_;
-  int total_messages_received_;
-  int last_sequence_number_;
+  double total_bytes_received_ {};
+  int total_messages_received_ {};
+  int last_sequence_number_ {};
 };
 
-static const char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
-static const int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
+static constexpr int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 static constexpr int DURATION = 5;
 
 ACE_HANDLE
@@ -95,9 +95,11 @@ Server_Events::Server_Events (u_short port,
                 "hostname"));
 
   else if (this->mcast_dgram_.join (this->mcast_addr_) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "%p\n",
                 "join"));
+  }
   else
     {
       // Point to NULL so that we block in the beginning.
@@ -159,7 +161,7 @@ int
 Server_Events::handle_input (ACE_HANDLE)
 {
   // Receive message from multicast group.
-  iovec iovp[2];
+  iovec iovp[2] {};
   iovp[0].iov_base = buf_;
   iovp[0].iov_len  = sizeof (log_record_);
   iovp[1].iov_base = &buf_[sizeof (log_record_)];
@@ -201,10 +203,12 @@ Server_Events::handle_input (ACE_HANDLE)
                                          (void *) this->hostname_,
                                          ACE_Time_Value::zero,
                                          ACE_Time_Value (DURATION)) == -1)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p\n",
                                "schedule_timer"),
                               -1);
+          }
           this->initialized_ = 1;
         }
 
@@ -230,10 +234,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   if (reactor.register_handler (std::addressof (server_events),
                                 ACE_Event_Handler::READ_MASK) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 "%p\n%a",
                 "register_handler",
                 1));
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "starting up server\n"));

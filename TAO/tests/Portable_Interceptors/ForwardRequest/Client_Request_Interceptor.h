@@ -86,7 +86,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// Stringified reference to the object the initial request will be
   /// forwarded to by this interceptor.

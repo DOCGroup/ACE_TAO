@@ -33,8 +33,8 @@ namespace ACE
           return;
         }
 
-      double used_ram = this->sysinfo_.totalram - this->sysinfo_.freeram;
-      double percent_mem_usage = used_ram / this->sysinfo_.totalram * 100.0;
+      double const used_ram = this->sysinfo_.totalram - this->sysinfo_.freeram;
+      double const percent_mem_usage = used_ram / this->sysinfo_.totalram * 100.0;
 
       this->receive (percent_mem_usage);
 #endif

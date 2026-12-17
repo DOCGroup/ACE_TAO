@@ -74,8 +74,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 
   try
@@ -84,7 +86,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -102,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::Request_var request =
             object->_request ("test_method");
 
-          CORBA::ULongLong dummy = 0;
+          CORBA::ULongLong dummy {};
           request->add_in_arg ("send_time") <<= dummy;
 
           request->set_return_type (CORBA::_tc_ulonglong);
@@ -111,7 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Sample_History history (niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
       for (int i = 0; i < niterations; ++i)
         {
           ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -125,11 +129,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           request->set_return_type (CORBA::_tc_ulonglong);
           request->invoke ();
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           history.sample (now - start);
         }
 
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

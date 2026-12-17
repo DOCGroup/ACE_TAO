@@ -28,10 +28,10 @@ public:
   int svc () override;
 
 private:
-  std::unique_ptr <ACE_Thread_Barrier> ma_barrier_;
-  CORBA::ORB_var mv_orb_;
-  PortableServer::POA_var mv_rootPOA_;
-  PortableServer::POAManager_var mv_poaManager_;
+  std::unique_ptr <ACE_Thread_Barrier> ma_barrier_ {};
+  CORBA::ORB_var mv_orb_ {};
+  PortableServer::POA_var mv_rootPOA_ {};
+  PortableServer::POAManager_var mv_poaManager_ {};
 };
 
 ACE_FACTORY_DECLARE (bug_3252, DllOrb)

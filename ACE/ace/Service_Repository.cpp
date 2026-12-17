@@ -114,7 +114,7 @@ ACE_Service_Repository::fini ()
   ACE_TRACE ("ACE_Service_Repository::fini");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
-  int retval = 0;
+  int retval {};
   // Do not be tempted to use the prefix decrement operator.  Use
   // postfix decrement operator since the index is unsigned and may
   // wrap around the 0
@@ -128,10 +128,12 @@ ACE_Service_Repository::fini ()
       ACE_Service_Type *s =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
       if (s == nullptr)
-        ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d] -> 0\n"),
-                    this,
-                    i));
+        {
+          ACELIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d] -> 0\n"),
+                      this,
+                      i));
+        }
     }
   }
 #endif
@@ -210,10 +212,12 @@ ACE_Service_Repository::close ()
 
 #ifndef ACE_NLOGGING
   if(ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%d\n"),
-                this,
-                this->service_array_.size()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%d\n"),
+                  this,
+                  this->service_array_.size()));
+    }
 #endif
 
   // Do not use the prefix decrement operator since the index is
@@ -228,17 +232,21 @@ ACE_Service_Repository::close ()
       if(ACE::debug ())
         {
           if (s == nullptr)
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d] -> 0\n"),
-                        this,
-                        i));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d] -> 0\n"),
+                          this,
+                          i));
+            }
           else
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d], name=%s, object=%@\n"),
-                        this,
-                        i,
-                        s->name (),
-                        s));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d], name=%s, object=%@\n"),
+                          this,
+                          i,
+                          s->name (),
+                          s));
+            }
         }
 #endif
       delete s;
@@ -254,7 +262,9 @@ ACE_Service_Repository::~ACE_Service_Repository ()
   ACE_TRACE ("ACE_Service_Repository::~ACE_Service_Repository");
 #ifndef ACE_NLOGGING
   if(ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG, "ACE (%P|%t) SR::<dtor>, this=%@\n", this));
+  }
 #endif
   this->close ();
 }
@@ -299,7 +309,9 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 
       if (ignore_suspended
           && (*iter).second->active () == 0)
+      {
         return -2;
+      }
 
       return 0;
     }
@@ -330,20 +342,24 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
       if (ACE::debug ())
         {
           if (type == nullptr)
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                        ACE_TEXT (": skipping empty slot\n"),
-                        this,
-                        i));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
+                          ACE_TEXT (": skipping empty slot\n"),
+                          this,
+                          i));
+            }
           else
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                        ACE_TEXT (": trying name=%s, handle: %d -> %d\n"),
-                        this,
-                        i,
-                        type->name (),
-                        old_handle,
-                        new_handle));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
+                          ACE_TEXT (": trying name=%s, handle: %d -> %d\n"),
+                          this,
+                          i,
+                          type->name (),
+                          old_handle,
+                          new_handle));
+            }
         }
 #endif
 
@@ -353,14 +369,16 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
         {
 #ifndef ACE_NLOGGING
           if (ACE::debug ())
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                        ACE_TEXT (": relocating name=%s, handle: %d -> %d\n"),
-                        this,
-                        i,
-                        type->name (),
-                        old_handle,
-                        new_handle));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
+                          ACE_TEXT (": relocating name=%s, handle: %d -> %d\n"),
+                          this,
+                          i,
+                          type->name (),
+                          old_handle,
+                          new_handle));
+            }
 #endif
           type->dll (adll); // ups the refcount on adll
         }
@@ -376,7 +394,7 @@ ACE_Service_Repository::find (ACE_TCHAR const name[],
 {
   ACE_TRACE ("ACE_Service_Repository::find");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
-  size_t ignore_location = 0;
+  size_t ignore_location {};
   return this->find_i (name, ignore_location, srp, ignore_suspended);
 }
 
@@ -389,9 +407,9 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
 {
   ACE_TRACE ("ACE_Service_Repository::insert");
 
-  size_t i = 0;
+  size_t i {};
   int return_value = -1;
-  ACE_Service_Type const *s = nullptr;
+  ACE_Service_Type const *s {};
 
   // Establish scope for locking while manipulating the service
   // storage
@@ -416,7 +434,9 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
         // ACE_Service_Type_Dynamic_Guard ctor and dtor for details.
 
         if (i < this->service_array_.size ())
-          i = this->service_array_.size ();
+          {
+            i = this->service_array_.size ();
+          }
 
         this->service_array_[i] = sr;
         return_value = 0;
@@ -424,16 +444,18 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   }
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%d],")
-                ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
-                this,
-                i,
-                sr->name(),
-                (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
-                sr->type (),
-                (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
-                sr->active ()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%d],")
+                  ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
+                  this,
+                  i,
+                  sr->name(),
+                  (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
+                  sr->type (),
+                  (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
+                  sr->active ()));
+    }
 #endif
 
   // If necessary, delete outside the lock. (s may be nullptr, but
@@ -441,7 +463,9 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   delete s;
 
   if (return_value == -1)
-    ACE_OS::last_error (ENOSPC);
+    {
+      ACE_OS::last_error (ENOSPC);
+    }
 
   return return_value;
 }
@@ -454,9 +478,11 @@ ACE_Service_Repository::resume (ACE_TCHAR const name[],
   ACE_TRACE ("ACE_Service_Repository::resume");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, srp, 0))
-    return -1;
+    {
+      return -1;
+    }
 
   return this->service_array_[i]->resume ();
 }
@@ -469,9 +495,11 @@ ACE_Service_Repository::suspend (ACE_TCHAR const name[],
 {
   ACE_TRACE ("ACE_Service_Repository::suspend");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, srp, 0))
-    return -1;
+    {
+      return -1;
+    }
 
   return this->service_array_[i]->suspend ();
 }
@@ -490,7 +518,9 @@ ACE_Service_Repository::remove (ACE_TCHAR const name[], ACE_Service_Type **ps)
 
     // Not found!?
     if (this->remove_i (name, &s) == -1)
-      return -1;
+      {
+        return -1;
+      }
   }
 
   if (ps != nullptr)
@@ -523,7 +553,7 @@ ACE_Service_Repository::remove (ACE_TCHAR const name[], ACE_Service_Type **ps)
 int
 ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
 {
-  size_t i = 0;
+  size_t i {};
   if (-1 == this->find_i (name, i, nullptr, false))
     return -1;    // Not found
 
@@ -567,7 +597,9 @@ ACE_Service_Repository_Iterator::ACE_Service_Repository_Iterator
     ignore_suspended_ (ignored_suspended)
 {
   while (!(done() || valid()))
-    this->next_++;
+    {
+      this->next_++;
+    }
 }
 
 /// Obtains a pointer to the next valid service in the table.  If there
@@ -578,7 +610,9 @@ ACE_Service_Repository_Iterator::next (ACE_Service_Type const *&sr)
   ACE_TRACE ("ACE_Service_Repository_Iterator::next");
 
   if (done ())
-    return 0;
+    {
+      return 0;
+    }
 
   sr = this->svc_rep_.service_array_[this->next_];
   return 1;
@@ -593,7 +627,10 @@ ACE_Service_Repository_Iterator::advance ()
 {
   ACE_TRACE ("ACE_Service_Repository_Iterator::advance");
 
-  if (done()) return 0;
+  if (done())
+    {
+      return 0;
+    }
 
   do this->next_++; while (!(done () || valid ()));
 

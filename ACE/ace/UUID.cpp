@@ -41,7 +41,9 @@ namespace ACE_Utils
         if (nullptr != this->as_string_.get ())
           {
             if (nullptr == rhs.as_string_.get () || *this != rhs)
-              this->as_string_.reset ();
+              {
+                this->as_string_.reset ();
+              }
           }
 
         // Copy the contents of the UUID.
@@ -60,7 +62,9 @@ namespace ACE_Utils
   {
     // Compute the string representation only once.
     if (nullptr != this->as_string_.get ())
-      return this->as_string_.get ();
+      {
+        return this->as_string_.get ();
+      }
 
     // Get a buffer exactly the correct size. Use the nil UUID as a
     // gauge.  Don't forget the trailing nul.
@@ -288,7 +292,7 @@ namespace ACE_Utils
       }
 
     /// Support versions 1, 3, and 4 only
-    ACE_UINT16 V1 = this->uuid_.time_hi_and_version_;
+    ACE_UINT16 const V1 = this->uuid_.time_hi_and_version_;
 
     if ((V1 & 0xF000) != 0x1000 &&
         (V1 & 0xF000) != 0x3000 &&
@@ -502,7 +506,7 @@ namespace ACE_Utils
       ACE_UINT64_LITERAL (0x1B21DD213814000);
 
     /// Get the time of day, convert to 100ns ticks then add the offset.
-    ACE_Time_Value now = ACE_OS::gettimeofday ();
+    ACE_Time_Value const now = ACE_OS::gettimeofday ();
     ACE_UINT64 time;
     now.to_usec (time);
     time = time * 10;

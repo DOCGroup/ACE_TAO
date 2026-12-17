@@ -87,10 +87,12 @@ Time_Handler::handle_time_out (ACE_Time_Value const &, void const *arg)
 {
   size_t current_counter = *(reinterpret_cast<size_t const *> (arg));
   if (current_counter != counter)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Expected timer %d, not %d\n"),
-                counter,
-                current_counter));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Expected timer %d, not %d\n"),
+                  counter,
+                  current_counter));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("[%@] Timer id %d with counter #%d|%d expired.\n"),
@@ -127,11 +129,15 @@ Time_Handler::timer_id (long t)
 Repeat_Timer_Handler::~Repeat_Timer_Handler ()
 {
   if (this->expirations_ == 2)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Repeater expired twice; correct\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Repeater expired twice; correct\n")));
+    }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Repeater expired %d times; should be 2\n"),
-                this->expirations_));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Repeater expired %d times; should be 2\n"),
+                  this->expirations_));
+    }
 }
 
 void
@@ -182,7 +188,9 @@ test_registering_all_handlers ()
         ACE_Proactor::instance ()->schedule_timer
             (rt[i], std::addressof (which[i]), ACE_Time_Value (2 * secs + 1));
       if (t_id[i] == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("schedule_timer")));
+      }
       rt[i].timer_id (t_id[i]);
     }
 
@@ -213,7 +221,9 @@ test_registering_one_handler ()
         ACE_Proactor::instance ()->schedule_timer
           (rt[0], std::addressof (which[i]), ACE_Time_Value (2 * secs + 1));
       if (t_id[i] == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("schedule_timer")));
+      }
     }
 
   while (!done)
@@ -243,7 +253,9 @@ test_canceling_odd_timers ()
       t_id[i] = ACE_Proactor::instance ()->schedule_timer
         (rt[i], std::addressof (which[i]), ACE_Time_Value (2 * secs + 1));
       if (t_id[i] == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("schedule_timer")));
+      }
       rt[i].timer_id (t_id[i]);
     }
 
@@ -252,7 +264,9 @@ test_canceling_odd_timers ()
     if (ACE_ODD (rt[i].timer_id ()))
       {
         if (ACE_Proactor::instance ()->cancel_timer (rt[i].timer_id ()) == -1)
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
+          {
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
+          }
       }
 
   while (!done)
@@ -265,7 +279,7 @@ static void
 test_cancel_repeat_timer ()
 {
   Repeat_Timer_Handler *handler = new Repeat_Timer_Handler;
-  ACE_Time_Value timeout (Repeat_Timer_Handler::REPEAT_INTERVAL);
+  ACE_Time_Value const timeout (Repeat_Timer_Handler::REPEAT_INTERVAL);
   long t_id = ACE_Proactor::instance ()->schedule_repeating_timer
     (*handler, nullptr, timeout);
   if (t_id == -1)
@@ -279,7 +293,9 @@ test_cancel_repeat_timer ()
 
   ACE_Time_Value test_timer (4 * Repeat_Timer_Handler::REPEAT_INTERVAL);
   if (-1 == ACE_Proactor::instance ()->proactor_run_event_loop (test_timer))
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("proactor loop fail")));
+  }
 
   // handler should be deleted by its own handle_time_out().
   return;

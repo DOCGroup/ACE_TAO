@@ -447,7 +447,7 @@ protected:
   size_t aiocb_list_max_size_;
 
   /// To maintain the current size of the array (list).
-  size_t aiocb_list_cur_size_;
+  size_t aiocb_list_cur_size_ {};
 
   /// Mutex to protect work with lists.
   ACE_SYNCH_MUTEX mutex_;
@@ -459,10 +459,10 @@ protected:
 
   /// Number of ACE_POSIX_Asynch_Result's waiting for start
   /// i.e. deferred AIOs
-  size_t num_deferred_aiocb_ ;
+  size_t num_deferred_aiocb_ {};
 
   /// Number active,i.e. running requests
-  size_t num_started_aio_ ;
+  size_t num_started_aio_ {};
 
   /// Queue which keeps "post_completed" ACE_POSIX_Asynch_Result's
   ACE_Unbounded_Queue<ACE_POSIX_Asynch_Result *> result_queue_;

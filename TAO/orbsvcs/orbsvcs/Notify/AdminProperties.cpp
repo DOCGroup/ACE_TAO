@@ -77,7 +77,9 @@ TAO_Notify_AdminProperties::queue_full ()
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->global_queue_lock_, 1);
 
   if (this->max_global_queue_length () == 0)
-    return 0;
+    {
+      return 0;
+    }
   else
     if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
       return 1;

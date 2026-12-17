@@ -34,7 +34,7 @@ namespace TAO
       // If a protocol factory is obtained from the Service
       // Configurator then do not transfer ownership to the
       // TAO_Protocol_Item.
-      bool transfer_ownership = false;
+      bool transfer_ownership {};
 
       protocol_factory =
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (
@@ -43,10 +43,12 @@ namespace TAO
       if (protocol_factory == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_WARNING,
-                        ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
-                        ACE_TEXT(" Repository. Using default instance.\n"),
-                        name));
+            {
+              TAOLIB_ERROR ((LM_WARNING,
+                          ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
+                          ACE_TEXT(" Repository. Using default instance.\n"),
+                          name));
+            }
 
           ACE_NEW_RETURN (protocol_factory,
                           T,
@@ -84,7 +86,9 @@ namespace TAO
           delete item;
 
           if (transfer_ownership == false)
-            delete protocol_factory;
+            {
+              delete protocol_factory;
+            }
 
           return -1;
         }

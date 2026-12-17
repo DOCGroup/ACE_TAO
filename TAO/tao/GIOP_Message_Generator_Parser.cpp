@@ -29,7 +29,7 @@ TAO_GIOP_Message_Generator_Parser::parse_reply (
   // and the reply status type.  status can be NO_EXCEPTION,
   // SYSTEM_EXCEPTION, USER_EXCEPTION, LOCATION_FORWARD,
   // LOCATION_FORWARD_PERM
-  CORBA::ULong rep_stat = 0;
+  CORBA::ULong rep_stat {};
   if (!stream.read_ulong (rep_stat))
     {
       if (TAO_debug_level > 0)
@@ -55,9 +55,11 @@ TAO_GIOP_Message_Generator_Parser::parse_locate_reply (
   if (!cdr.read_ulong (params.request_id_))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t|%N|%l):parse_locate_reply, ")
-                    ACE_TEXT ("extracting request id\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t|%N|%l):parse_locate_reply, ")
+                      ACE_TEXT ("extracting request id\n")));
+        }
 
       return -1;
     }
@@ -69,13 +71,15 @@ TAO_GIOP_Message_Generator_Parser::parse_locate_reply (
   // Please note here that we are NOT converting to the Pluggable
   // messaging layer exception as this is GIOP specific. Not many
   // messaging protocols have the locate_* messages.
-  CORBA::ULong locate_reply_status;
+  CORBA::ULong locate_reply_status {};
   if (!cdr.read_ulong (locate_reply_status))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO N|(%P|%t|l) parse_locate_reply, ")
-                    ACE_TEXT ("extracting locate reply status\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO N|(%P|%t|l) parse_locate_reply, ")
+                      ACE_TEXT ("extracting locate reply status\n")));
+        }
 
       return -1;
     }

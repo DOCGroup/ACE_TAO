@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // create child poa with PERSISTENT policy
-      CORBA::PolicyList policies;
+      CORBA::PolicyList policies {};
       policies.length (2);
       policies[0] =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -68,7 +68,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       PingObject_i *server_impl = 0;
       ACE_NEW_RETURN (server_impl,
@@ -81,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (server_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       PingObject_var server =
         PingObject::_narrow (object.in ());

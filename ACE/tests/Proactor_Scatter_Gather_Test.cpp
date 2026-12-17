@@ -407,7 +407,9 @@ Receiver::~Receiver ()
     }
 
   if (this->socket_handle_ != ACE_INVALID_HANDLE)
-    ACE_OS::closesocket (this->socket_handle_);
+    {
+      ACE_OS::closesocket (this->socket_handle_);
+    }
 
   Receiver::writer_->on_delete_receiver ();
 
@@ -434,9 +436,11 @@ Receiver::open (ACE_HANDLE handle, ACE_Message_Block &)
 
   // Open the ACE_Asynch_Read_Stream
   if (this->rs_.open (*this, this->socket_handle_) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("Receiver::ACE_Asynch_Read_Stream::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("Receiver::ACE_Asynch_Read_Stream::open")));
+    }
   else
     {
       if (this->odd_)
@@ -587,7 +591,9 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
               this->initiate_read_stream ();
             }
           else
-            ACE_TEST_ASSERT (0);
+            {
+              ACE_TEST_ASSERT (0);
+            }
         }
     }
   else if (mb && !Receiver::writer_)
@@ -690,7 +696,9 @@ Writer::~Writer ()
               ACE_TEXT ("Writer::~Writer\n")));
 
   if (this->output_file_handle_ != ACE_INVALID_HANDLE)
-    ACE_OS::close (this->output_file_handle_);
+    {
+      ACE_OS::close (this->output_file_handle_);
+    }
 
   Receiver::writer_ = 0;
 }
@@ -735,9 +743,11 @@ Writer::open ()
                 ACE_TEXT ("Writer::open::ACE_OS::open")));
   // Open the ACE_Asynch_Write_File
   else if (this->wf_.open (*this, this->output_file_handle_) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("Writer::open::ACE_Asynch_Write_File::open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("Writer::open::ACE_Asynch_Write_File::open")));
+    }
 }
 
 int
@@ -844,7 +854,7 @@ Writer::initiate_write_file ()
   // update the remainders of the chains
   this->odd_chain_  = new_odd_chain_head;
   this->even_chain_ = new_even_chain_head;
-  size_t increment_writing_file_offset = united_mb->total_length ();
+  size_t const increment_writing_file_offset = united_mb->total_length ();
 
   // Reconstruct the file
   // Write the size, not the length, because we must write in chunks
@@ -893,9 +903,11 @@ Writer::handle_write_file (ACE_Asynch_Write_File::Result const &result)
   last_chunk (mb, last_mb);
 
   if (last_mb->space ())
-    ACE_OS::truncate (output_file,
-                      this->reported_file_offset_ -
-                        static_cast<u_long> (last_mb->space ()));
+    {
+      ACE_OS::truncate (output_file,
+                        this->reported_file_offset_ -
+                          static_cast<u_long> (last_mb->space ()));
+    }
 
   free_chunks_chain (mb);
 
@@ -1105,13 +1117,19 @@ Sender::~Sender ()
     }
 
   if (this->socket_handle_[ODD] != ACE_INVALID_HANDLE)
-    ACE_OS::closesocket (this->socket_handle_[ODD]);
+    {
+      ACE_OS::closesocket (this->socket_handle_[ODD]);
+    }
 
   if (this->socket_handle_[EVEN] != ACE_INVALID_HANDLE)
-    ACE_OS::closesocket (this->socket_handle_[EVEN]);
+    {
+      ACE_OS::closesocket (this->socket_handle_[EVEN]);
+    }
 
   if (this->input_file_handle_ != ACE_INVALID_HANDLE)
-    ACE_OS::close (this->input_file_handle_);
+    {
+      ACE_OS::close (this->input_file_handle_);
+    }
 
   if (client_only)
     {
@@ -1155,9 +1173,11 @@ Sender::open (ACE_HANDLE handle, ACE_Message_Block &)
       ACE_SOCK_Stream    sock_stream;
       if (-1 == sock_connector.connect (sock_stream,
                                         this->connector_->get_address ()))
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("Sender::open::ACE_SOCK_Connector::connect")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("Sender::open::ACE_SOCK_Connector::connect")));
+        }
 
       else
         {
@@ -1165,21 +1185,27 @@ Sender::open (ACE_HANDLE handle, ACE_Message_Block &)
 
           // Open odd ACE_Asynch_Write_Stream
           if (this->ws_[ODD].open (*this, this->socket_handle_[ODD]) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Sender::open::ACE_Asynch_Write_Stream::open")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("Sender::open::ACE_Asynch_Write_Stream::open")));
+            }
 
           // Open even ACE_Asynch_Write_Stream
           else if (this->ws_[EVEN].open (*this, this->socket_handle_[EVEN]) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Sender::open::ACE_Asynch_Write_Stream::open")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("Sender::open::ACE_Asynch_Write_Stream::open")));
+            }
 
           // Open ACE_Asynch_Read_File
           else if (this->rf_.open (*this, this->input_file_handle_) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Sender::open::ACE_Asynch_Read_File::open")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("Sender::open::ACE_Asynch_Read_File::open")));
+            }
           else
             // Start an asynchronous read
             {
@@ -1339,7 +1365,9 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
     // verify sent all
     ACE_TEST_ASSERT (0 == mb->total_length ());
   else
-    ACE_TEST_ASSERT (0);
+    {
+      ACE_TEST_ASSERT (0);
+    }
 
   free_chunks_chain (mb);
 
@@ -1421,17 +1449,23 @@ run_main (int argc, ACE_TCHAR *argv[])
   chunk_size = ACE_OS::getpagesize ();
 
   if (client_only)
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("Running as client only, page size %d\n"),
-                chunk_size));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("Running as client only, page size %d\n"),
+                  chunk_size));
+    }
   else if (server_only)
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("Running as server only, page size %d\n"),
-                chunk_size));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("Running as server only, page size %d\n"),
+                  chunk_size));
+    }
   else
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("Running as server and client, page size %d\n"),
-                chunk_size));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("Running as server and client, page size %d\n"),
+                  chunk_size));
+    }
 
   Acceptor  acceptor;
   Connector connector;
@@ -1457,7 +1491,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       // connect to first destination
       if (addr.set (port, host, 1, addr.get_type ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), host), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), host), -1);
+        }
       connector.set_address (addr);
       if (-1 == connector.connect (addr))
         {
@@ -1506,15 +1542,21 @@ run_main (int argc, ACE_TCHAR *argv[])
       }
 
       if (0 == success)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("input file and the output file identical!\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("input file and the output file identical!\n")));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("input file and the output file are different!\n")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("input file and the output file are different!\n")));
+        }
     }
 
   if (!client_only)
-    ACE_OS::unlink (output_file);
+    {
+      ACE_OS::unlink (output_file);
+    }
 
   ACE_END_TEST;
 

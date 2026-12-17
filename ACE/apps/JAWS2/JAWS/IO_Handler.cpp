@@ -362,7 +362,7 @@ JAWS_Asynch_Handler::dispatch_handler ()
   ACE_thread_t thr_name;
   thr_name = ACE_OS::thr_self ();
 
-  JAWS_Thread_ID tid (thr_name);
+  JAWS_Thread_ID const tid (thr_name);
 #endif /* 0 */
 
   JAWS_IO_Handler **iohref = JAWS_Waiter_Singleton::instance ()->find (tid);
@@ -451,9 +451,13 @@ JAWS_Asynch_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result
   result.message_block ().release ();
 
   if (result.act () == (void *) JAWS_Asynch_IO::CONFIRMATION)
-    this->handler ()->confirmation_message_complete ();
+    {
+      this->handler ()->confirmation_message_complete ();
+    }
   else
+  {
     this->handler ()->error_message_complete ();
+  }
 }
 
 void

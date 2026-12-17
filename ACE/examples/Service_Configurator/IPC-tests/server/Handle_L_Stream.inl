@@ -56,9 +56,13 @@ Handle_L_Stream::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local ACE_Stream\n"));
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, buf, length);
+    {
+      ACE_OS::strncpy (*strp, buf, length);
+    }
   return ACE_OS::strlen (buf);
 }
 
@@ -84,10 +88,14 @@ Handle_L_Stream::init (int argc, ACE_TCHAR *argv[])
   sus.set (this->rendezvous);
 
   if (this->open (sus) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+    }
   else if (ACE_Reactor::instance ()->register_handler (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("registering service with ACE_Reactor")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("registering service with ACE_Reactor")), -1);
+    }
   return 0;
 }
 
@@ -121,9 +129,11 @@ Handle_L_Stream::handle_input (ACE_HANDLE)
       return -1;
     }
   else
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("received file descriptor %H on ACE_Stream %s\n"),
-                handle, sa.get_path_name ()));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("received file descriptor %H on ACE_Stream %s\n"),
+                  handle, sa.get_path_name ()));
+    }
 
   ACE_OS::puts ("----------------------------------------");
 

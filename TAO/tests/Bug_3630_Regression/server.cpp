@@ -23,7 +23,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
       for (size_t i = 0; i < extra_argc; ++i)
-        largv[argc + i] = extra[i];
+        {
+          largv[argc + i] = extra[i];
+        }
 
       int largc = argc + extra_argc;
 
@@ -56,7 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           second_largv[i] = argv[i];
         }
       for (size_t i = 0; i < extra_argc; ++i)
-        second_largv[argc + i] = second_extra[i];
+        {
+          second_largv[argc + i] = second_extra[i];
+        }
 
       int second_largc = argc + extra_argc;
 
@@ -85,11 +89,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (result == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Test passed!\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Test passed!\n")));
+    }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Test failed. Result: %d\n"),
-                result));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Test failed. Result: %d\n"),
+                  result));
+    }
   return result;
 }

@@ -629,13 +629,13 @@ private:
   void cleanup_ostream ();
 
   /// Status of operation (-1 means failure, >= 0 means success).
-  int status_;
+  int status_ {};
 
   /// Type of error that occurred (see <sys/errno.h>).
-  int errnum_;
+  int errnum_ {};
 
   /// Line number where the error occurred.
-  int linenum_;
+  int linenum_ {};
 
   /// File where the error occurred.
   char file_[MAXPATHLEN + 1];
@@ -665,10 +665,10 @@ private:
   ACE_Log_Msg_Callback *msg_callback_ {};
 
   /// Depth of the nesting for printing traces.
-  int trace_depth_;
+  int trace_depth_ {};
 
   /// Are we already within an ACE_Trace constructor call?
-  bool trace_active_;
+  bool trace_active_ {};
 
   /// Are we allowing tracing in this thread?
   bool tracing_enabled_;
@@ -689,7 +689,7 @@ private:
   u_long priority_mask_;
 
   /// Always timestamp?
-  int timestamp_;
+  int timestamp_ {};
 
   /// @name Process-wide state
   /// These fields are not kept in thread-specific storage.

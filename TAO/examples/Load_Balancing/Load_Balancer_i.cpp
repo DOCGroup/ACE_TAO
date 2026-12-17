@@ -65,13 +65,17 @@ Object_Group_Factory_i::make_group (int random,
       // Create an appropriate servant.
       Object_Group_i * group_servant {};
       if (random)
+      {
         ACE_NEW_THROW_EX (group_servant,
                           Random_Object_Group (id, this),
                           CORBA::NO_MEMORY ());
+      }
       else
+      {
         ACE_NEW_THROW_EX (group_servant,
                           RR_Object_Group (id, this),
                           CORBA::NO_MEMORY ());
+      }
 
       // Temporarily put the servant into the auto_ptr.
       std::unique_ptr<Object_Group_i> temp (group_servant);
@@ -404,7 +408,7 @@ RR_Object_Group::resolve ()
 {
   CORBA::Object_var obj;
 
-  size_t group_size = members_.current_size ();
+  size_t const group_size = members_.current_size ();
   if (group_size == 0)
   {
     throw Load_Balancer::no_such_member ();
@@ -446,7 +450,7 @@ RR_Object_Group::unbind (char const *id)
 
   // As we remove the id from the <member_id_list>, we note the
   // position of the id in the list.
-  size_t position = 0;
+  size_t position {};
   Object_Group_i::ITERATOR iter (member_id_list_);
   while (member_id != *(iter.next ()))
     {
@@ -458,7 +462,9 @@ RR_Object_Group::unbind (char const *id)
 
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
+  {
     next_--;
+  }
 
   else if (position == next_)
   {

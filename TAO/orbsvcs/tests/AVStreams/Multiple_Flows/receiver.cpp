@@ -35,7 +35,9 @@ Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Proto
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
   if (std::strcmp (flowname, "Data_Receiver1") == 0)
+  {
     RECEIVER::instance ()->protocol_object (object);
+  }
   return 0;
 }
 
@@ -92,9 +94,11 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                         this->output_file_);
 
       if (result == frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
       frame = frame->cont ();
     }
@@ -206,10 +210,12 @@ Receiver::init (int argc,
 
   // Initialize the naming services
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to initialize "
-                       "the TAO_Naming_Client\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to initialize "
+                         "the TAO_Naming_Client\n"),
+                        -1);
+    }
 
   // Register the receiver object with the naming server.
   this->naming_client_->rebind (name,

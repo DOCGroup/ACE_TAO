@@ -36,7 +36,7 @@ private:
 
     TAO_SYNCH_MUTEX lock_;
     EngineVector    engines_;
-    unsigned        failure_count_;
+    unsigned        failure_count_ {};
     unsigned        num_loops_;
 };
 

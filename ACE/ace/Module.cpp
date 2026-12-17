@@ -208,9 +208,11 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module (ACE_TCHAR const *module_name
   this->q_pair_[1] = 0;
 
   if (this->open (module_name, writer_q, reader_q, args, flags) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Module")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Module")));
+    }
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
@@ -223,7 +225,9 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::close (int flags /* = M_DELETE_NONE */)
   // Only pay attention to the flags parameter if we haven't already
   // set the task delete policies.
   if (this->flags_ == M_FLAGS_NOT_SET)
-    ACE_SET_BITS (flags_, flags);
+    {
+      ACE_SET_BITS (flags_, flags);
+    }
 
   if (this->close_i (0, flags_) == -1)
     {

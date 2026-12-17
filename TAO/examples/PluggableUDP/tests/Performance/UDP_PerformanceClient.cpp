@@ -36,7 +36,7 @@ UDP_PerformanceClient::svc ()
   client_name += "_";
   client_name += pid;
 
-  ACE_UINT32 micro_seconds = 0;
+  ACE_UINT32 micro_seconds {};
   ACE_UINT32 delta_micro_seconds = 1;
 
   try

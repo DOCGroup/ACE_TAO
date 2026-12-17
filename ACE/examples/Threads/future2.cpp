@@ -80,7 +80,7 @@ private:
 
   char *name_;
   ACE_Activation_Queue activation_queue_;
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
 };
 
 /**
@@ -100,9 +100,9 @@ public:
   int call () override;
 
 private:
-  Scheduler *scheduler_;
-  u_long param_;
-  int count_;
+  Scheduler *scheduler_ {};
+  u_long param_ {};
+  int count_ {};
   ACE_Future<u_long> future_result_;
 };
 
@@ -142,7 +142,7 @@ public:
   int call () override;
 
 private:
-  Scheduler *scheduler_;
+  Scheduler *scheduler_ {};
   ACE_Future<char*> future_result_;
 };
 
@@ -399,11 +399,17 @@ test_active_object (int n_iterations)
       if (i == 0)
         {
           if (!fresulta.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker A is should be ready!!!\n"));
+          }
           if (!fresultb.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker B is should be ready!!!\n"));
+          }
           if (!fresultc.ready ())
+          {
             ACE_DEBUG ((LM_DEBUG," (%t) ERROR: worker C is should be ready!!!\n"));
+          }
         }
 
       // When the workers are active we will block here until the
@@ -467,14 +473,18 @@ test_cancellation (int n_iterations)
   fresulta.cancel (10);
 
   if (!fresulta.ready ())
+  {
     ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should be ready!!!\n"));
+  }
 
   u_long resulta = fresulta;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) cancelled result %u\n", (u_int) resulta));
 
   if (resulta != 10)
+  {
     ACE_DEBUG ((LM_DEBUG, " (%t) cancelled result should be 10!!\n", resulta));
+  }
 
   resulta = fresultb;
 
@@ -502,9 +512,13 @@ test_timeout (int n_iterations)
   fresulta.get (resulta, delay);
 
   if (fresulta.ready ())
-    ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should not be ready!!!\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG," (%t) ERROR: future A is should not be ready!!!\n"));
+    }
   else
+  {
     ACE_DEBUG ((LM_DEBUG," (%t) timed out on future A\n"));
+  }
 
   // now we wait until we are done...
   fresulta.get (resulta);
@@ -517,7 +531,7 @@ test_timeout (int n_iterations)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  int n_iterations = determine_iterations ();
+  int const n_iterations = determine_iterations ();
 
   test_active_object (n_iterations);
   test_cancellation (n_iterations);

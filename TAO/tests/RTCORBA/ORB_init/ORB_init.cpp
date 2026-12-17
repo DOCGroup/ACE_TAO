@@ -68,7 +68,7 @@ test_multiple_orbs (char const *test_name,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int iterations = 5;
+  int const iterations = 5;
   int rt_orb = 0;
   int destroy = 0;
 

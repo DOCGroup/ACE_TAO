@@ -159,7 +159,7 @@ template <typename CHAR_TYPE>
 int
 ACE_Arg_Shifter_T<CHAR_TYPE>::consume_arg (int number)
 {
-  int retval = 0;
+  int retval {};
 
   // Stick knowns at the end of the vector (consumed).
   if (this->is_anything_left() >= number)
@@ -167,7 +167,9 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::consume_arg (int number)
       for (int i = 0, j = this->back_ - (number - 1);
            i < number;
            ++i, ++j, ++this->current_index_)
-        this->argv_[j] = this->temp_[this->current_index_];
+        {
+          this->argv_[j] = this->temp_[this->current_index_];
+        }
 
       this->back_ -= number;
       retval = 1;
@@ -180,7 +182,7 @@ template <typename CHAR_TYPE>
 int
 ACE_Arg_Shifter_T<CHAR_TYPE>::ignore_arg (int number)
 {
-  int retval = 0;
+  int retval {};
 
   // Keep unknowns at the head of the vector.
   if (this->is_anything_left () >= number)
@@ -188,7 +190,9 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::ignore_arg (int number)
       for (int i = 0;
            i < number;
            i++, this->current_index_++, this->front_++)
-        this->argv_[this->front_] = this->temp_[this->current_index_];
+        {
+          this->argv_[this->front_] = this->temp_[this->current_index_];
+        }
 
       retval = 1;
       this->argc_ += number;

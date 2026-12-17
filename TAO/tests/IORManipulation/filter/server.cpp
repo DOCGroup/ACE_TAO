@@ -23,7 +23,7 @@ class Hello : public POA_Test::Hello
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -35,9 +35,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -50,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (obj.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (obj.in ());
 
       Filter_Localhost filter;
       obj = filter.sanitize_profiles (hello.in ());

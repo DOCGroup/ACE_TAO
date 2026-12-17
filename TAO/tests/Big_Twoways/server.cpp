@@ -71,15 +71,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic got a nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic got a nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Coordinator *coordinator_impl {};
       ACE_NEW_RETURN (coordinator_impl,
@@ -151,13 +155,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "done.\n"));
 
       ACE_DEBUG ((LM_DEBUG, "Giving start signal . . . "));
-      CORBA::ULong j;
+      CORBA::ULong j {};
       for (j = 0; j != peer_count; ++j)
         {
           // Make a copy of the sessions, excluding the j-th element
           Test::Session_List other_sessions (peer_count - 1);
           other_sessions.length (peer_count - 1);
-          CORBA::ULong count = 0;
+          CORBA::ULong count {};
           for (CORBA::ULong k = 0; k != peer_count; ++k)
             {
               if (k == j)

@@ -42,14 +42,14 @@ int Logging_Handler::recv_log_record (ACE_Message_Block *&mblk)
 
     // Extract the byte-order and use helper methods to
     // disambiguate octet, booleans, and chars.
-    ACE_CDR::Boolean byte_order;
+    ACE_CDR::Boolean byte_order {};
     cdr >> ACE_InputCDR::to_boolean (byte_order);
 
     // Set the byte-order on the stream...
     cdr.reset_byte_order (byte_order);
 
     // Extract the length
-    ACE_CDR::ULong length;
+    ACE_CDR::ULong length {};
     cdr >> length;
 
     // Ensure there's sufficient room for log record payload.
@@ -78,12 +78,14 @@ Logging_Handler::write_log_record (ACE_Message_Block *mblk)
   // Peer hostname is in the <mblk> and the log record data
   // is in its continuation.
   if (log_file_.send_n (mblk) == -1)
+  {
     return -1;
+  }
   if (ACE::debug ()) {
     // Build a CDR stream from the log record data.
     ACE_InputCDR cdr (mblk->cont ());
-    ACE_CDR::Boolean byte_order;
-    ACE_CDR::ULong length;
+    ACE_CDR::Boolean byte_order {};
+    ACE_CDR::ULong length {};
     // Extract the byte-order and length, ending up at the start
     // of the log record itself. Use the byte order to properly
     // set the CDR stream for extracting the contents.

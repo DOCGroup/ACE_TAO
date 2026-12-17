@@ -53,7 +53,9 @@ TAO_SCIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
 {
   // Sanity check.
   if (this->endpoint_count_ == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Check if multiple endpoints should be put in one profile or
   // if they should be spread across multiple profiles.
@@ -78,7 +80,9 @@ TAO_SCIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   int const count = mprofile.profile_count ();
   if ((mprofile.size () - count) < this->endpoint_count_
       && mprofile.grow (count + this->endpoint_count_) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Create a profile for each acceptor endpoint.
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
@@ -105,7 +109,9 @@ TAO_SCIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
 
       TAO_Codeset_Manager *csm = this->orb_core_->codeset_manager();
       if (csm)
-        csm->set_codeset(pfile->tagged_components());
+        {
+          csm->set_codeset(pfile->tagged_components());
+        }
     }
 
   return 0;
@@ -116,7 +122,7 @@ TAO_SCIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            CORBA::Short priority)
 {
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   TAO_SCIOP_Profile *sciop_profile {};
 
   // Do not check <mprofile> for the presence of an existing
@@ -144,7 +150,9 @@ TAO_SCIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
 
       TAO_Codeset_Manager *csm = this->orb_core_->codeset_manager();
       if (csm)
-        csm->set_codeset(sciop_profile->tagged_components());
+        {
+          csm->set_codeset(sciop_profile->tagged_components());
+        }
 
       index = 1;
     }
@@ -175,7 +183,9 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
@@ -187,7 +197,9 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       //
       if (endp->port() == this->addrs_[i].get_port_number()
           && std::strcmp(endp->host(), this->hosts_[i]) == 0)
-        return 1;
+        {
+          return 1;
+        }
     }
 
   return 0;
@@ -221,11 +233,15 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     }
 
   if (address == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_Multihomed_INET_Addr addr;
 
@@ -240,29 +256,37 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
       // Check for multiple network interfaces.
       if (this->probe_interfaces (orb_core) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // First convert the port into a usable form.
       ACE_INET_Addr temp_addr;
       if (temp_addr.set (address + sizeof (':')) != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // Now reset the port and set the host.
       if (addr.set (temp_addr.get_port_number (),
                     static_cast<ACE_UINT32> (INADDR_ANY),
                     1) != 0)
-        return -1;
+        {
+          return -1;
+        }
       else
-        return this->open_i (addr,
-                             reactor);
+        {
+          return this->open_i (addr,
+                               reactor);
+        }
     }
 
   // If we've reached this point, then the address consists of one or
   // more hostnames, followed perhaps by a port.
 
-  u_short port_number = 0;
+  u_short port_number {};
   char *tmp_host {};
-  size_t hostname_length = 0;
+  size_t hostname_length {};
 
   if (port_separator_loc != nullptr) {
     // Port separator was found.  Check that the next character is
@@ -282,7 +306,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Read the port number
     ACE_INET_Addr temp_addr;
     if (temp_addr.string_to_addr(port_loc) != 0)
-      return -1;
+      {
+        return -1;
+      }
     port_number = temp_addr.get_port_number();
 
     // Set the length of the hostname
@@ -304,7 +330,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   // There may be multiple hostnames.  Parse them.
   ACE_Array<ACE_CString> hostnames;
   if (parse_multiple_hostnames(tmp_host, hostnames) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Check that at least one hostname was obtained.
   if (hostnames.size() < 1) {
@@ -317,7 +345,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   }
 
   // Obtain the primary ip address.
-  ACE_UINT32 primary_ip_addr = 0;
+  ACE_UINT32 primary_ip_addr {};
   {
     // Obtain a char* for the primary hostname.
     ACE_CString & primary_hostname_obj = hostnames[0];
@@ -327,7 +355,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Convert the primary hostname to ACE_UINT32
     ACE_INET_Addr temp_addr;
     if (temp_addr.set((u_short) 0, primary_hostname) != 0)
-      return -1;
+      {
+        return -1;
+      }
 
     primary_ip_addr = temp_addr.get_ip_address();
   }
@@ -335,7 +365,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   // Allocate an array of secondary ip addresses.
   ACE_UINT32 *secondary_ip_addrs {};
   std::unique_ptr<ACE_UINT32[]> secondary_ip_addrs_auto;
-  size_t num_secondary_ip_addrs = hostnames.size() - 1;
+  size_t const num_secondary_ip_addrs = hostnames.size() - 1;
   if (num_secondary_ip_addrs > 0) {
     ACE_NEW_RETURN(secondary_ip_addrs,
                    ACE_UINT32[num_secondary_ip_addrs],
@@ -344,7 +374,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   }
 
   // Populate the array of secondary ip addresses
-  size_t i = 0;
+  size_t i {};
   ACE_INET_Addr temp_addr;
   while (i < num_secondary_ip_addrs) {
     // Obtain a char* for a single secondary hostname.
@@ -354,7 +384,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
     // Obtain the ip address for this secondary hostname.
     if (temp_addr.set((u_short) 0, hostname) != 0)
-      return -1;
+      {
+        return -1;
+      }
 
     // Put secondary ip address into the array
     secondary_ip_addrs[i++] = temp_addr.get_ip_address();
@@ -410,7 +442,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                           this->addrs_[i],
                           this->hosts_[i],
                           this->hostname_in_ior_) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
     else
     {
@@ -423,7 +457,9 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                           this->addrs_[i],
                           this->hosts_[i],
                           hostname) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
 
     ++i;
@@ -456,11 +492,15 @@ TAO_SCIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Check for multiple network interfaces.
   if (this->probe_interfaces (orb_core) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Now that each network interface's hostname has been cached, open
   // an endpoint on each network interface using the INADDR_ANY
@@ -470,7 +510,9 @@ TAO_SCIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
   if (addr.set (static_cast<u_short> (0),
                 static_cast<ACE_UINT32> (INADDR_ANY),
                 1) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->open_i (addr,
                        reactor);
@@ -503,10 +545,12 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
                                      this->concurrency_strategy_) == -1)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot open acceptor")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot open acceptor")));
+            }
           return -1;
         }
     }
@@ -514,15 +558,17 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
     {
       ACE_Multihomed_INET_Addr a(addr);
 
-      bool found_a_port = false;
+      bool found_a_port {};
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
       for (ACE_UINT32 p = requested_port; p <= last_port; p++)
         {
           if (TAO_debug_level > 5)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) SCIOP_Acceptor::open_i() ")
-                        ACE_TEXT ("trying to listen on port %d\n"), p));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) SCIOP_Acceptor::open_i() ")
+                          ACE_TEXT ("trying to listen on port %d\n"), p));
+            }
 
           // Now try to actually open on that port
           a.set_port_number ((u_short)p);
@@ -541,11 +587,13 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
       if (!found_a_port)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                        ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
-                        ACE_TEXT ("- %p\n\n"),
-                        requested_port, last_port, ACE_TEXT("")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                          ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
+                          ACE_TEXT ("- %p\n\n"),
+                          requested_port, last_port, ACE_TEXT("")));
+            }
           return -1;
         }
     }
@@ -558,10 +606,12 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
     {
       // @@ Should this be a catastrophic error???
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                    ACE_TEXT ("- %p\n\n"),
-                    ACE_TEXT ("cannot get local addr")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                      ACE_TEXT ("- %p\n\n"),
+                      ACE_TEXT ("cannot get local addr")));
+        }
       return -1;
     }
 
@@ -641,7 +691,7 @@ int
 TAO_SCIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                            char *&host)
 {
-  int result = 0;
+  int result {};
   char const *tmp {};
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
@@ -657,16 +707,20 @@ TAO_SCIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
       tmp = new_addr.get_host_addr ();
     }
   else
-    tmp = addr.get_host_addr ();
+    {
+      tmp = addr.get_host_addr ();
+    }
 
   if (tmp == nullptr || result != 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("\n\nTAO (%P|%t) ")
-                    ACE_TEXT ("SCIOP_Acceptor::dotted_decimal_address ")
-                    ACE_TEXT ("- %p\n\n"),
-                    ACE_TEXT ("cannot determine hostname")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("\n\nTAO (%P|%t) ")
+                      ACE_TEXT ("SCIOP_Acceptor::dotted_decimal_address ")
+                      ACE_TEXT ("- %p\n\n"),
+                      ACE_TEXT ("cannot determine hostname")));
+        }
       return -1;
     }
 
@@ -682,7 +736,7 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // TAO_SCIOP_Profile for each endpoint setup on the probed
   // network interfaces.
   ACE_INET_Addr *if_addrs {};
-  size_t if_cnt = 0;
+  size_t if_cnt {};
 
   if (ACE::get_ip_interfaces (if_cnt,
                               if_addrs) != 0
@@ -712,10 +766,12 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
-  size_t lo_cnt = 0;  // Loopback interface count
+  size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
-      ++lo_cnt;
+      {
+        ++lo_cnt;
+      }
 
   // The instantiation for this template is in
   // tao/SCIOP_Connector.cpp.
@@ -725,9 +781,13 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // in the list of interfaces to query for a hostname, otherwise
   // exclude it from the list.
   if (if_cnt == lo_cnt)
-    this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt);
+    {
+      this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt);
+    }
   else
-    this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt - lo_cnt);
+    {
+      this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt - lo_cnt);
+    }
 
   ACE_NEW_RETURN (this->addrs_,
                   ACE_INET_Addr[this->endpoint_count_],
@@ -742,7 +802,7 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   // The number of hosts/interfaces we want to cache may not be the
   // same as the number of detected interfaces so keep a separate
   // count.
-  size_t host_cnt = 0;
+  size_t host_cnt {};
 
   for (size_t i = 0; i < if_cnt; ++i)
     {
@@ -750,7 +810,9 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
       // non-loopback interfaces.
       if (if_cnt != lo_cnt &&
           if_addrs[i].is_loopback ())
-        continue;
+        {
+          continue;
+        }
 
       if (this->hostname_in_ior_ != nullptr)
         {
@@ -766,20 +828,26 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
                               if_addrs[i],
                               this->hosts_[host_cnt],
                               this->hostname_in_ior_) != 0)
-            return -1;
+            {
+              return -1;
+            }
         }
       else
         {
           if (this->hostname (orb_core,
                               if_addrs[i],
                               this->hosts_[host_cnt]) != 0)
-            return -1;
+            {
+              return -1;
+            }
         }
 
       // Copy the addr.  The port is (re)set in
       // TAO_SCIOP_Acceptor::open_i().
       if (this->addrs_[host_cnt].set (if_addrs[i]) != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       ++host_cnt;
     }
@@ -801,7 +869,7 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
   ACE_OS::strncpy(hostnames_copy, hostnames, hostnames_string_length);
 
   // Count the number of hostnames separated by "+"
-  size_t num_hostnames = 0;
+  size_t num_hostnames {};
   char *last = nullptr;
   const char* hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);
 
@@ -827,7 +895,7 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
   ACE_OS::strncpy(hostnames_copy, hostnames, hostnames_string_length);
 
   // Iterate over the hostnames and stuff them into the array
-  size_t index = 0;
+  size_t index {};
   last = nullptr;
   hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);
 
@@ -859,8 +927,8 @@ TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
                     profile.profile_data.length ());
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-  CORBA::Octet major = 0;
-  CORBA::Octet minor = 0;
+  CORBA::Octet major {};
+  CORBA::Octet minor {};
 
   // Read the version. We just read it here. We don't*do any*
   // processing.
@@ -878,7 +946,7 @@ TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
     }
 
   CORBA::String_var host;
-  CORBA::UShort port = 0;
+  CORBA::UShort port {};
 
   // Get host and port. No processing here too..
   if (cdr.read_string (host.out ()) == 0
@@ -895,7 +963,9 @@ TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 
   // ... and object key.
   if (!(cdr >> object_key))
-    return -1;
+    {
+      return -1;
+    }
 
   // We are NOT bothered about the rest.
 
@@ -911,7 +981,7 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
-  ACE_CString options (str);
+  ACE_CString const options (str);
 
   size_t len = options.length ();
 
@@ -926,7 +996,9 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
   // before the object key.
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
-      ++option_count;
+      {
+        ++option_count;
+      }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -942,14 +1014,20 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
   for (CORBA::ULong j = 0; j < option_count; ++j)
     {
       if (j < option_count - 1)
-        end = options.find (option_delimiter, begin);
+        {
+          end = options.find (option_delimiter, begin);
+        }
       else
-        end = len;
+        {
+          end = len;
+        }
 
       if (end == begin)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("TAO (%P|%t) Zero length SCIOP option.\n")),
-                          -1);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("TAO (%P|%t) Zero length SCIOP option.\n")),
+                            -1);
+        }
       else if (end != ACE_CString::npos)
         {
           ACE_CString opt = options.substring (begin, end - begin);
@@ -958,20 +1036,24 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
 
           if (slot == len - 1
               || slot == ACE_CString::npos)
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) SCIOP option <%C> is ")
-                               ACE_TEXT ("missing a value.\n"),
-                               opt.c_str ()),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) SCIOP option <%C> is ")
+                                 ACE_TEXT ("missing a value.\n"),
+                                 opt.c_str ()),
+                                -1);
+            }
 
           ACE_CString name = opt.substring (0, slot);
           ACE_CString value = opt.substring (slot + 1);
 
           if (name.length () == 0)
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Zero length SCIOP ")
-                               ACE_TEXT ("option name.\n")),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Zero length SCIOP ")
+                                 ACE_TEXT ("option name.\n")),
+                                -1);
+            }
 
           if (name == "priority")
             {
@@ -985,12 +1067,14 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
               int const range = ACE_OS::atoi (value.c_str ());
               // @@ What's the lower bound on the range?  zero, or one?
               if (range < 1 || range > ACE_MAX_DEFAULT_PORT)
-                TAOLIB_ERROR_RETURN ((LM_ERROR,
-                                   ACE_TEXT ("TAO (%P|%t) Invalid SCIOP endpoint ")
-                                   ACE_TEXT ("portspan: <%C>\n")
-                                   ACE_TEXT ("Valid range 1 -- %d\n"),
-                                   value.c_str (), ACE_MAX_DEFAULT_PORT),
-                                  -1);
+                {
+                  TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("TAO (%P|%t) Invalid SCIOP endpoint ")
+                                     ACE_TEXT ("portspan: <%C>\n")
+                                     ACE_TEXT ("Valid range 1 -- %d\n"),
+                                     value.c_str (), ACE_MAX_DEFAULT_PORT),
+                                    -1);
+                }
 
               this->port_span_ = static_cast<u_short> (range);
             }
@@ -999,10 +1083,12 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
               this->hostname_in_ior_ = value.rep ();
             }
           else
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Invalid SCIOP option: <%C>\n"),
-                               name.c_str ()),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Invalid SCIOP option: <%C>\n"),
+                                 name.c_str ()),
+                                -1);
+            }
 
           begin = end + 1;
         }

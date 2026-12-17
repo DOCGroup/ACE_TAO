@@ -45,7 +45,7 @@ namespace TAO
     TAO_InputCDR &strm,
     std::vector<T> &target)
   {
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {
@@ -108,7 +108,7 @@ namespace TAO
     TAO_InputCDR &strm,
     std::vector<typename T::_ptr_type> &target)
   {
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {
@@ -179,7 +179,7 @@ namespace TAO
     const std::vector<typename T_forany::_slice_type *> &source)
   {
     using array_traits = TAO::Array_Traits<T_forany>;
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
 
     if (! (strm >> new_length))
       {

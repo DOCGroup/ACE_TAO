@@ -142,7 +142,9 @@ ACE::crc32 (iovec const *iov, int len, ACE_UINT32 crc)
                       *e = static_cast<char const *> (iov[i].iov_base) + iov[i].iov_len;
            p != e;
            ++p)
-        COMPUTE (crc, *p);
+        {
+          COMPUTE (crc, *p);
+        }
     }
 
   return ~crc;

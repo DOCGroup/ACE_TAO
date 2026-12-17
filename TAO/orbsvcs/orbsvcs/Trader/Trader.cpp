@@ -73,7 +73,7 @@ TAO_Trader_Base::trading_components () const
 CORBA::Boolean
 TAO_Trader_Base::is_valid_property_name (char const *ident)
 {
-  bool return_value = false;
+  bool return_value {};
 
   if (ident == nullptr)
   {
@@ -632,7 +632,7 @@ bool
 operator== (CosTrading::Admin::OctetSeq const& left,
             CosTrading::Admin::OctetSeq const& right)
 {
-  bool return_value = false;
+  bool return_value {};
 
   CORBA::ULong const left_length = left.length ();
   CORBA::ULong const right_length = right.length ();
@@ -717,13 +717,17 @@ TAO_Trader_Factory::manufacture_trader ()
   }
 
   if (this->threadsafe_)
-    ACE_NEW_RETURN (return_value,
-                    MT_TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    nullptr);
+    {
+      ACE_NEW_RETURN (return_value,
+                      MT_TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
+                      nullptr);
+    }
   else
-    ACE_NEW_RETURN (return_value,
-                    TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    nullptr);
+    {
+      ACE_NEW_RETURN (return_value,
+                      TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
+                      nullptr);
+    }
 
   TAO_Import_Attributes_i &import_attributes =
     return_value->import_attributes ();

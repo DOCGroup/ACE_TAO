@@ -30,11 +30,15 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
       {
         int num = ACE_OS::atoi (currentArg);
         if (num >= 1)
+        {
           threadCnt = num;
+        }
         as.consume_arg ();
       }
       else
+      {
         as.ignore_arg ();
+      }
     }
 
     // Initialize the ORB

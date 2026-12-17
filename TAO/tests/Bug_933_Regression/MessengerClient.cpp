@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
     // Destringify ior
     CORBA::Object_var obj = orb->string_to_object(ior);
@@ -69,12 +71,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     IOP::Codec_var codec =
        codec_factory->create_codec (encoding);
 
-    CORBA::String_var user_name = CORBA::string_dup ("Ru");
+    CORBA::String_var const user_name = CORBA::string_dup ("Ru");
 
-    CORBA::Any user_name_as_any;
+    CORBA::Any user_name_as_any {};
     user_name_as_any <<= user_name.in ();
 
-    CORBA::OctetSeq_var client_user_name = codec->encode (user_name_as_any);
+    CORBA::OctetSeq_var const client_user_name = codec->encode (user_name_as_any);
 
       messenger->send_message (client_user_name.in ());
 

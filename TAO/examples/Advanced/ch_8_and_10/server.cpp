@@ -28,9 +28,13 @@ operator<< (ostream & os, CORBA::Exception const & e)
     CORBA::TypeCode_var tc = tmp.type ();
     char const *p = tc->name ();
     if (*p != '\0')
+    {
         os << p;
+    }
     else
+    {
         os << tc->id ();
+    }
     return os;
 }
 
@@ -46,7 +50,7 @@ CCS::ModelType
 Thermometer_impl::
 get_model ()
 {
-    char buf[32];
+    char buf[32] {};
     assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
     return CORBA::string_dup (buf);
 }
@@ -57,7 +61,7 @@ CCS::TempType
 Thermometer_impl::
 get_temp ()
 {
-    short temp;
+    short temp {};
     assert (
         ICP_get (m_anum, "temperature", &temp, sizeof (temp)
     ) == 0);
@@ -70,7 +74,7 @@ CCS::LocType
 Thermometer_impl::
 get_loc ()
 {
-    char buf[32];
+    char buf[32] {};
     assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
     return CORBA::string_dup (buf);
 }
@@ -152,7 +156,7 @@ Thermometer_impl::location (char const *loc)
 CCS::TempType
 Thermostat_impl::get_nominal_temp ()
 {
-    short temp;
+    short temp {};
     assert (
         ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)
     ) == 0);
@@ -165,7 +169,7 @@ CCS::TempType
 Thermostat_impl::
 set_nominal_temp (CCS::TempType new_temp)
 {
-    short old_temp;
+    short old_temp {};
 
     // We need to return the previous nominal temperature,
     // so we first read the current nominal temperature before
@@ -261,7 +265,7 @@ Controller_impl::list ()
 
     // Loop over the m_assets map and create a
     // reference for each device.
-    CORBA::ULong count = 0;
+    CORBA::ULong count {};
     AssetMap::iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++)
         listv[count++] = i->second->_this ();
@@ -274,7 +278,7 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-    CCS::Controller::EChange ec;    // Just in case we need it
+    CCS::Controller::EChange ec {};    // Just in case we need it
 
     // We cannot add a delta value to a thermostat's temperature
     // directly, so for each thermostat, we read the nominal
@@ -294,7 +298,7 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
-            CORBA::ULong len = ec.errors.length ();
+            CORBA::ULong const len = ec.errors.length ();
             ec.errors.length (len + 1);
             ec.errors[len].tmstat_ref = tlist[i];
             ec.errors[len].info = bt.details;
@@ -304,7 +308,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
+      {
         throw ec;
+      }
 }
 
 // IDL find operation
@@ -329,7 +335,9 @@ find (CCS::Controller::SearchSeq & slist)
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
+              {
                 slist[i].device = where->second->_this ();
+              }
         } else {
             // Search for model or location string.
             char const * search_str;
@@ -353,7 +361,7 @@ find (CCS::Controller::SearchSeq & slist)
                 } else {
                     // Each further match appends a new
                     // element to the search sequence.
-                    CORBA::ULong len = slist.length ();
+                    CORBA::ULong const len = slist.length ();
                     slist.length (len + 1);
                     slist[len].key = slist[i].key;
                     slist[len].device = where->second->_this ();

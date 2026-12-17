@@ -211,7 +211,7 @@ private:
   ACE_TCHAR *host_ {};
 
   /// Port number for remote host.
-  u_short port_;
+  u_short port_ {};
 
   /// Read stream
   ACE_Asynch_Read_Stream rd_stream_;
@@ -269,7 +269,7 @@ private:
   MT_TASK &ph_;
 
   /// Handle of our thread.
-  ACE_HANDLE thr_handle_;
+  ACE_HANDLE thr_handle_ {};
 };
 
 Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])
@@ -320,7 +320,9 @@ Peer_Handler::open (void *)
 
       // Establish connection with server.
       if (connector.connect (stream_, addr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "connect"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "connect"), -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) connected.\n"));
     }
@@ -331,7 +333,9 @@ Peer_Handler::open (void *)
 
       if ((acceptor.open (local_addr) == -1) ||
           (acceptor.accept (this->stream_) == -1))
-        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "accept failed"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "accept failed"), -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) accepted.\n"));
     }
@@ -462,7 +466,9 @@ int
 STDIN_Handler::open (void *)
 {
   if (this->activate (THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    }
 
   return 0;
 }
@@ -569,9 +575,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Peer_Handler peer_handler (argc, argv);
 
   if (peer_handler.open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p open failed, errno = %d.\n",
-                       "peer_handler", errno), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p open failed, errno = %d.\n",
+                         "peer_handler", errno), 0);
+    }
 
   // Open active object for reading from stdin.
   STDIN_Handler *stdin_handler =
@@ -579,9 +587,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Spawn thread.
   if (stdin_handler->open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p open failed, errno = %d.\n",
-                       "stdin_handler", errno), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p open failed, errno = %d.\n",
+                         "stdin_handler", errno), 0);
+    }
 
   // Register proactor with Reactor so that we can demultiplex
   // "waitable" events and I/O operations from a single thread.

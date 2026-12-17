@@ -203,15 +203,15 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
           else
             {
               // @@ Print the any value...
-              CORBA::Char       char_val;
-              CORBA::Octet     octet_val;
-              CORBA::Boolean boolean_val;
-              CORBA::Short     short_val;
-              CORBA::UShort   ushort_val;
-              CORBA::Long       long_val;
-              CORBA::ULong     ulong_val;
-              CORBA::Float     float_val;
-              CORBA::Double   double_val;
+              CORBA::Char       char_val {};
+              CORBA::Octet     octet_val {};
+              CORBA::Boolean boolean_val {};
+              CORBA::Short     short_val {};
+              CORBA::UShort   ushort_val {};
+              CORBA::Long       long_val {};
+              CORBA::ULong     ulong_val {};
+              CORBA::Float     float_val {};
+              CORBA::Double   double_val {};
               char const *    string_val {};
 
               if ((*value) >>= CORBA::Any::to_char (char_val))
@@ -295,14 +295,18 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
               ior_file = ACE_OS::fopen (file_name, "r");
 
               if (ior_file == nullptr)
-                ACE_ERROR ((LM_ERROR,
-                            "Unable to open %s for reading: %p\n",
-                            file_name));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              "Unable to open %s for reading: %p\n",
+                              file_name));
+                }
 
               arg_shifter.consume_arg ();
             }
           else
-            ior_file = ACE_OS::fdopen (ACE_STDIN, ACE_TEXT("r"));
+            {
+              ior_file = ACE_OS::fdopen (ACE_STDIN, ACE_TEXT("r"));
+            }
 
           if (ior_file != nullptr)
             {
@@ -310,7 +314,9 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
               this->ior_ = read_buffer.read ();
             }
           else
-            ACE_ERROR ((LM_ERROR, "Couldn't load ior.\n"));
+            {
+              ACE_ERROR ((LM_ERROR, "Couldn't load ior.\n"));
+            }
         }
       else
         {

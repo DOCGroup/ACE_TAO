@@ -42,7 +42,7 @@ public:
 
 private:
   /// Keeping a count of the incoming frames.
-  int frame_count_;
+  int frame_count_ {};
 };
 
 /// Supplies AVStreams with the receiver callback.

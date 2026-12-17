@@ -39,7 +39,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          argv);
 
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       // Connect to the server
       CORBA::Object_var tmp =

@@ -41,7 +41,7 @@ RolyPoly_i::number (char *&str)
   // Preppare state update.
   //
 
-  CORBA::Any a;
+  CORBA::Any a {};
 
   a <<= this->number_;
 

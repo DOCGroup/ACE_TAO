@@ -35,7 +35,7 @@ protected:
 
   Protocol_Record **hash_table;
   Protocol_Record *current_ptr {};
-  int current_index;
+  int current_index {};
   int hash_table_size;
 };
 #endif /* _HASH_TABLE_H */

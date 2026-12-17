@@ -87,8 +87,8 @@ File_Parser<ENTRY>::getint (ACE_INT32 &value)
 template <class ENTRY> FP_RETURN_TYPE
 File_Parser<ENTRY>::readword (char buf[])
 {
-  int wordlength = 0;
-  int c;
+  int wordlength {};
+  int c {};
 
   // Skip over leading delimiters and get word.
 
@@ -125,7 +125,9 @@ File_Parser<ENTRY>::readword (char buf[])
       // if the EOLINE is just a delimiter, don't return EOLINE
       // so that the word gets processed
       if (wordlength > 0)
-        ACE_OS::ungetc (c, this->infile_);
+        {
+          ACE_OS::ungetc (c, this->infile_);
+        }
       else
         {
           return FPRT::RT_EOLINE;
@@ -167,7 +169,7 @@ File_Parser<ENTRY>::skipline ()
 {
   // Skip the remainder of the line.
 
-  int c;
+  int c {};
 
   while ((c = ACE_OS::getc (this->infile_)) != '\n' && c != EOF)
     continue;

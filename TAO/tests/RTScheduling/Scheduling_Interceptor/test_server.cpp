@@ -100,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var current_obj = orb->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = orb->resolve_initial_references ("RTScheduler_Current");
 
       RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
@@ -146,10 +146,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           FILE* output_file = ACE_OS::fopen (filename, "w");
           if (output_file == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               filename),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 filename),
+                                -1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }

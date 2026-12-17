@@ -30,7 +30,9 @@ HTTP_Response::espouse_line ()
   // client.  This information should be obtained from the config.
 
   if (count < 0)
+  {
     return -1;
+  }
 
   this->mb_->wr_ptr (count);
   return 0;

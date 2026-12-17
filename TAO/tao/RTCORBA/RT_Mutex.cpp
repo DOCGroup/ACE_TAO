@@ -31,7 +31,7 @@ TAO_RT_Mutex::unlock ()
 CORBA::Boolean
 TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
 {
-  int result;
+  int result {};
 
   if (wait_time == 0)
     // No wait.
@@ -54,11 +54,15 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
     }
 
   if (result == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (result == -1 &&
            (errno == ETIME ||
             errno == EBUSY))
-    return 0;
+    {
+      return 0;
+    }
   else
     // Some really bad error.
     {

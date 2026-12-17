@@ -122,7 +122,7 @@ namespace TAO
 
     private:
       std::unique_ptr<TAO_Active_Object_Map> active_object_map_;
-      CORBA::ULong waiting_servant_deactivation_ { 0 } ;
+      CORBA::ULong waiting_servant_deactivation_ {};
     };
   }
 }

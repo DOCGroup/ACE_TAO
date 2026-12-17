@@ -15,7 +15,7 @@ HelloAgain::get_string_again ()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Upcall get_string_again in process ..\n"));
 
   /// Use portable thread IDs
-  ACE_Thread_ID self_ID;
+  ACE_Thread_ID self_ID {};
   // Thread ID from Server
   ACE_Thread_ID this_ID;
   this_ID.id (this->thr_id_);
@@ -44,7 +44,7 @@ HelloAgain::get_string ()
                 "(%P|%t) HelloAgain::get_string Upcall get_string in process ..\n"));
 
     // Use portable thread IDs
-    ACE_Thread_ID self_ID;
+    ACE_Thread_ID self_ID {};
     ACE_Thread_ID this_ID;
     this_ID.id (this->thr_id_);
 

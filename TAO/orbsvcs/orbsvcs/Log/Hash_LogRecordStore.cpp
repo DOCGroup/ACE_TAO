@@ -120,7 +120,7 @@ int
 TAO_Hash_LogRecordStore::log (DsLogAdmin::LogRecord const &const_rec)
 {
   // Get log record size...
-  size_t record_size = log_record_size (const_rec);
+  size_t const record_size = log_record_size (const_rec);
 
   // Check if we are allowed to write...
   if (max_size_ !=0 && ((current_size_ + record_size) >= max_size_))
@@ -156,7 +156,7 @@ int
 TAO_Hash_LogRecordStore::retrieve_i (DsLogAdmin::RecordId id,
                                      DsLogAdmin::LogRecord &rec)
 {
-  int retval = rec_map_.find (id, rec);
+  int const retval = rec_map_.find (id, rec);
   return retval;
 }
 
@@ -202,7 +202,7 @@ TAO_Hash_LogRecordStore::remove_i (DsLogAdmin::RecordId id)
 void
 TAO_Hash_LogRecordStore::remove_i (LOG_RECORD_STORE_ITER iter)
 {
-  size_t size = log_record_size(iter->item ());
+  size_t const size = log_record_size(iter->item ());
 
   rec_map_.unbind (std::addressof (*iter));
 
@@ -216,15 +216,17 @@ TAO_Hash_LogRecordStore::purge_old_records ()
   CORBA::ULongLong num_records_to_purge = this->num_records_ * 5U / 100U;
 
   if (num_records_to_purge < 1)
+  {
     num_records_to_purge = 1;
+  }
 
-  CORBA::ULong count = 0; // count of matches found.
+  CORBA::ULong count {}; // count of matches found.
 
   if (num_records_to_purge > 0 )
     {
       // Create iterators
       LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-      LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+      LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
       for (CORBA::ULongLong i = 0;
            iter != iter_end && i < num_records_to_purge;
@@ -272,9 +274,9 @@ TAO_Hash_LogRecordStore::set_records_attribute (
 
   // Create iterators
   LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-  LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+  LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-  CORBA::ULong count = 0; // count of matches found.
+  CORBA::ULong count {}; // count of matches found.
 
   for ( ; iter != iter_end; ++iter)
     {
@@ -297,7 +299,7 @@ TAO_Hash_LogRecordStore::get_record_attribute (DsLogAdmin::RecordId id)
 {
   DsLogAdmin::LogRecord rec;
 
-  int retval = this->retrieve_i (id, rec);
+  int const retval = this->retrieve_i (id, rec);
 
   if (retval == -1)
     {
@@ -321,7 +323,7 @@ TAO_Hash_LogRecordStore::flush ()
 size_t
 TAO_Hash_LogRecordStore::log_record_size (DsLogAdmin::LogRecord const &rec)
 {
-  size_t mb_size = 0;
+  size_t mb_size {};
   TAO::Any_Impl *impl = rec.info.impl ();
 
   if (impl->encoded ())
@@ -361,9 +363,9 @@ TAO_Hash_LogRecordStore::query_i (char const *constraint,
 
   // Create iterators
   LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-  LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+  LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-  CORBA::ULong count = 0;       // count of matches found.
+  CORBA::ULong count {};       // count of matches found.
 
   for ( ; ((iter != iter_end) && (count < how_many)); ++iter)
     {
@@ -404,7 +406,7 @@ TAO_Hash_LogRecordStore::query_i (char const *constraint,
                         CORBA::NO_MEMORY ());
 
       // Transfer ownership to the POA.
-      PortableServer::ServantBase_var safe_iter_query = iter_query;
+      PortableServer::ServantBase_var const safe_iter_query = iter_query;
 
       // Activate it.
       PortableServer::ObjectId_var oid =
@@ -445,8 +447,10 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
                    from_time);
 
   if (how_many >= 0)
-    ACE_OS::sprintf (constraint, "time >= %s",
-                     ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+    {
+      ACE_OS::sprintf (constraint, "time >= %s",
+                       ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+    }
   else
     {
       ACE_OS::sprintf (constraint, "time < %s",
@@ -469,9 +473,9 @@ TAO_Hash_LogRecordStore::match (char const *grammar, char const *constraint)
 
   // Create iterators
   LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-  LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+  LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-  CORBA::ULong count = 0; // count of matches found.
+  CORBA::ULong count {}; // count of matches found.
 
   for ( ; iter != iter_end; ++iter)
     {
@@ -499,9 +503,9 @@ TAO_Hash_LogRecordStore::delete_records (char const *grammar,
 
   // Create iterators
   LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-  LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+  LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-  CORBA::ULong count = 0; // count of matches found.
+  CORBA::ULong count {}; // count of matches found.
 
   while (iter != iter_end)
     {
@@ -526,7 +530,7 @@ TAO_Hash_LogRecordStore::delete_records (char const *grammar,
 CORBA::ULong
 TAO_Hash_LogRecordStore::delete_records_by_id (DsLogAdmin::RecordIdList const &ids)
 {
-  CORBA::ULong count (0);
+  CORBA::ULong count {};
 
   for (CORBA::ULong i = 0; i < ids.length (); i++)
     {
@@ -554,9 +558,9 @@ TAO_Hash_LogRecordStore::remove_old_records ()
 
   // Create iterators
   LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
-  LOG_RECORD_STORE_ITER iter_end (rec_map_.end ());
+  LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-  CORBA::ULong count = 0; // count of matches found.
+  CORBA::ULong count {}; // count of matches found.
 
   while (iter != iter_end)
     {
@@ -588,7 +592,9 @@ TAO_Hash_LogRecordStore::check_grammar (char const *grammar)
   if (std::strcmp (grammar, "TCL") != 0 &&
       std::strcmp (grammar, "ETCL") != 0 &&
       std::strcmp (grammar, "EXTENDED_TCL") != 0)
+  {
     throw DsLogAdmin::InvalidGrammar ();
+  }
 }
 
 DsLogAdmin::AdministrativeState

@@ -122,14 +122,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      Child_var child = Child::_narrow (object.in ());
+      Child_var const child = Child::_narrow (object.in ());
 
       Reply_Handler reply_handler_servant;
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (reply_handler_servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       AMI_ChildHandler_var reply_handler_object =
         AMI_ChildHandler::_narrow (object_act.in ());

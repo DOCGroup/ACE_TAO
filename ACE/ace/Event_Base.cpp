@@ -27,7 +27,7 @@ ACE_Event_Base::~ACE_Event_Base ()
 int
 ACE_Event_Base::remove ()
 {
-  int result = 0;
+  int result {};
   if (!this->removed_)
     {
       this->removed_ = true;

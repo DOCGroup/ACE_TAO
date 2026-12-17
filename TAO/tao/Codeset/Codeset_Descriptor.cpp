@@ -33,7 +33,7 @@ TAO_Codeset_Descriptor::~TAO_Codeset_Descriptor ()
 void
 TAO_Codeset_Descriptor::ncs (ACE_TCHAR const *name)
 {
-  ACE_CDR::ULong n = 0;
+  ACE_CDR::ULong n {};
   if (ACE_Codeset_Registry::locale_to_registry
       (ACE_TEXT_ALWAYS_CHAR (name), n) == 0)
     {
@@ -53,10 +53,12 @@ TAO_Codeset_Descriptor::ncs (ACE_CDR::ULong n)
   if (this->max_bytes_ == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR((LM_ERROR,
-                   ACE_TEXT("(%P|%t) TAO_Codeset_Descriptor::ncs, ")
-                   ACE_TEXT("unknown codeset id 0x%x\n"),
-                   n));
+        {
+          TAOLIB_ERROR((LM_ERROR,
+                     ACE_TEXT("(%P|%t) TAO_Codeset_Descriptor::ncs, ")
+                     ACE_TEXT("unknown codeset id 0x%x\n"),
+                     n));
+        }
       this->ncs_ = 0;
     }
 }

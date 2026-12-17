@@ -84,7 +84,7 @@ private:
   ACE_TCHAR const *ior_output_file_ {};
 
   /// Name of the ORB we're linking dynamically.
-  ACE_CString orb_;
+  ACE_CString orb_ {};
 };
 
 /// The following Factory is used by @c ACE_Service_Config and the

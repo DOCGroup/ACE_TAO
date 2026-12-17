@@ -141,9 +141,11 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -201,7 +203,9 @@ void ST_AMH_Server::run_event_loop ()
 
           // when all calls from client have been received, exit
           if (calls_received == num_calls )
+          {
             return;
+          }
         }
     }
   catch (CORBA::Exception const &)
@@ -245,7 +249,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   // Do a couple of calls on the server. If the sever is trying to
   // do something stupid like sending an exception to us, then it
   // won't be able to handle more than 1 request from us.
-  Test::Timestamp time = 10;
+  Test::Timestamp const time = 10;
 
   for (int i = 0; i < num_calls; i++)
     {
@@ -260,7 +264,9 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) != 0)
+  {
     return 1;
+  }
 
   ST_AMH_Server amh_server;
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);

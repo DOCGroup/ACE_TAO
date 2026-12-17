@@ -37,14 +37,18 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
   // Skip to the end of the login name.
 
   while (ACE_OS::ace_isalnum (*buf_ptr))
-    buf_ptr++;
+    {
+      buf_ptr++;
+    }
 
   *buf_ptr++ = '\0';
 
   // Now skip over white space to *start* of real name!
 
   while (ACE_OS::ace_isspace (*buf_ptr) || *buf_ptr == '\0')
-    buf_ptr++;
+    {
+      buf_ptr++;
+    }
 
   real_name = buf_ptr;
 
@@ -61,7 +65,9 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
   // Skip over consecutive blank lines.
 
   while (*buf_ptr == '\n')
-    buf_ptr++;
+    {
+      buf_ptr++;
+    }
 
   this->current_ptr = buf_ptr;
 }
@@ -76,7 +82,9 @@ File_Manager::open_passwd_file ()
   FILE *fp = ACE_OS::fdopen (f, "w");
 
   if (fp == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   passwd *pwent;
 
@@ -103,7 +111,9 @@ File_Manager::open_passwd_file ()
   ACE_OS::fclose (fp);
 
   if (this->mmap_.map (filename) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   this->buffer_ptr = static_cast<char *> (this->mmap_.addr ());
 

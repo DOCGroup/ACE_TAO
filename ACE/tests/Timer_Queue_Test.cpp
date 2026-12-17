@@ -136,7 +136,7 @@ test_functionality (ACE_Timer_Queue *tq)
   long timer_id2;
 
   // Do a test on earliest_time.
-  ACE_Time_Value earliest_time = tq->gettimeofday ();
+  ACE_Time_Value const earliest_time = tq->gettimeofday ();
 
   void const *timer_act {};
   ACE_NEW (timer_act, int (1));
@@ -322,7 +322,7 @@ test_performance (ACE_Timer_Queue *tq,
         + ACE_Time_Value(0, i * TIMER_DISTANCE * 1000));
     }
 
-  ACE_Time_Value last_time = times[max_iterations-1];
+  ACE_Time_Value const last_time = times[max_iterations-1];
 
   timer.start ();
 
@@ -387,7 +387,7 @@ test_performance (ACE_Timer_Queue *tq,
   for (i = 0; i < max_iterations; ++i)
     {
       ACE_NEW (timer_act, int (42));
-      long result = tq->schedule (&eh, timer_act, times[i]);
+      long const result = tq->schedule (&eh, timer_act, times[i]);
       ACE_TEST_ASSERT (result != -1);
     }
 
@@ -521,7 +521,7 @@ test_unique_timer_heap_ids ()
 {
   Example_Handler eh;
   ACE_Timer_Heap timer_heap (44);
-  ACE_Time_Value anytime(1);
+  ACE_Time_Value const anytime(1);
   ACE_Bounded_Set<long> timer_ids (max_iterations);
   long timer_id = -1;
   bool all_unique = true;
@@ -558,16 +558,20 @@ test_unique_timer_heap_ids ()
                       timer_id));
           timer_heap.cancel (timer_id);
           if (timer_id == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Failed to cancel timer")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("Failed to cancel timer")));
+            }
 
           timer_ids.remove (timer_id);
         }
     }
 
   if (all_unique)
+  {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("All timer ids were unique.\n")));
+  }
 
   return;
 }
@@ -607,7 +611,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Timer_Queue_Test"));
 
   if (argc > 1)
+  {
     max_iterations = ACE_OS::atoi (argv[1]);
+  }
 
   // Perform initializations.
 

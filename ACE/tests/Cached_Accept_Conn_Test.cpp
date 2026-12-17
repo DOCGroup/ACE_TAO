@@ -81,9 +81,11 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   if (result == 0)
     {
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Accept succeeded with handle %H\n"),
-                    svc_handler->get_handle ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Accept succeeded with handle %H\n"),
+                      svc_handler->get_handle ()));
+        }
       return result;
     }
 
@@ -91,9 +93,11 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   // limit was exhausted, then purge the connection cache of some
   // entries.
   if (0 != this->out_of_sockets_handler ())
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("out_of_sockets_handler")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("out_of_sockets_handler")));
+    }
 
   // Close down handler to avoid memory leaks.
   svc_handler->close (0);
@@ -127,10 +131,12 @@ int
 Client_Svc_Handler::open (void *)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("opening Client_Svc_Handler %@ with handle %H\n"),
-                this,
-                this->peer ().get_handle ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("opening Client_Svc_Handler %@ with handle %H\n"),
+                  this,
+                  this->peer ().get_handle ()));
+    }
   return 0;
 }
 
@@ -153,10 +159,12 @@ int
 Server_Svc_Handler::open (void *)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("opening Server_Svc_Handler %@ with handle %H\n"),
-                this,
-                this->peer ().get_handle ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("opening Server_Svc_Handler %@ with handle %H\n"),
+                  this,
+                  this->peer ().get_handle ()));
+    }
 
   return this->close ();
 }
@@ -199,15 +207,19 @@ cached_connect (STRATEGY_CONNECTOR &con,
   int result = con.connect (svc_handler,
                             remote_addr);
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connection failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connection failed")),
+                        -1);
+    }
   else
     if (debug)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Connection successful to server at port %d!\n"),
-                  remote_addr.get_port_number ()));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("Connection successful to server at port %d!\n"),
+                    remote_addr.get_port_number ()));
+      }
 
   // Reset Svc_Handler state.
   svc_handler->recycle_state (ACE_RECYCLABLE_PURGABLE_BUT_NOT_IDLE);
@@ -310,13 +322,17 @@ test_connection_management (CACHING_STRATEGY &caching_strategy)
         }
 
       if (debug)
+        {
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("starting server at port %d\n"),
                         server_addr.get_port_number ()));
+        }
 
       // Run the cached blocking test.
       if (-1 == cached_connect (strategy_connector, server_addr))
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cached_connect")));
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cached_connect")));
+        }
       else
         {
           server ();
@@ -434,7 +450,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   // Validate options.
-  int result = parse_args (argc, argv);
+  int const result = parse_args (argc, argv);
   if (result != 0)
   {
     return result;
@@ -462,7 +478,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   // <keep_handles_available> to play with.
   ACE_Handle_Gobbler handle_gobbler;
   if (0 != handle_gobbler.consume_handles (keep_handles_available))
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("handle_gobbler")));
+  }
 
   // Do we need to test all the strategies.  Note, that the less
   // useful null strategy is ignored in this case.

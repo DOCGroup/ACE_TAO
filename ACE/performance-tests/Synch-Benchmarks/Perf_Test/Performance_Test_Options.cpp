@@ -9,10 +9,12 @@ Performance_Test_Options performance_test_options;
 size_t
 Performance_Test_Options::count ()
 {
-  size_t total = 0;
+  size_t total {};
 
   if (performance_test_options.verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "Thread work count size = %d\n", performance_test_options.thr_wc_size));
+  }
 
   for (int i = 0; i < performance_test_options.thr_wc_size; i++)
     {
@@ -94,9 +96,13 @@ Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
               this->physical_connections (size_t (-connections));
             }
           else if (connections > 0)
-            this->logical_connections (size_t (connections));
+            {
+              this->logical_connections (size_t (connections));
+            }
           else
-            ACE_DEBUG ((LM_WARNING, "warning, 0 connections!\n"));
+            {
+              ACE_DEBUG ((LM_WARNING, "warning, 0 connections!\n"));
+            }
 
           break;
         }
@@ -161,7 +167,9 @@ Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
             ACE_Trace::start_tracing ();
           }
         else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT("OFF")) == 0)
-          ACE_Trace::stop_tracing ();
+          {
+            ACE_Trace::stop_tracing ();
+          }
 #endif /* ACE_HAS_TRACE */
         break;
       case 't':                 // Set # of threads contending the lock.
@@ -293,8 +301,8 @@ Performance_Test_Options::print_results ()
   this->_itimer.elapsed_rusage (rusage);
 
   size_t total    = this->count ();
-  double nbytes   = total * this->msg_size ();
-  double cpu_time = et.user_time + et.system_time;
+  double const nbytes = total * this->msg_size ();
+  double const cpu_time = et.user_time + et.system_time;
 
 #if 0
   mutex_timer.print_total ("ACE_Thread_Mutex overhead:", mutex_counter, 2);
@@ -463,7 +471,9 @@ Performance_Test_Options::print_results ()
 #endif /* ACE_HAS_PRUSAGE_T */
     }
   if (performance_test_options.do_eager_exit ())
+  {
     ACE_OS::_exit (0);
+  }
 }
 #endif /* ACE_HAS_THREADS */
 

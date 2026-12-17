@@ -125,8 +125,8 @@ Task::run_iteration ()
   EC_Counting_Consumer consumer_0 ("Consumer/0");
   EC_Counting_Consumer consumer_1 ("Consumer/1");
 
-  const int event_type = 20;
-  const int event_source = 10;
+  constexpr int event_type = 20;
+  constexpr int event_source = 10;
 
   ACE_ConsumerQOS_Factory consumer_qos;
   consumer_qos.start_disjunction_group ();
@@ -172,28 +172,36 @@ Task::run_iteration ()
     }
 
   if (consumer_0.disconnect_count != count_0)
-    ACE_ERROR ((LM_ERROR,
-                "ERROR: incorrect number of disconnect calls (%d/%d) for "
-                "consumer 0 (%d)\n",
-                consumer_0.disconnect_count, count_0,
-                use_callbacks));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "consumer 0 (%d)\n",
+                  consumer_0.disconnect_count, count_0,
+                  use_callbacks));
+    }
   if (supplier_0.disconnect_count != count_0)
-    ACE_ERROR ((LM_ERROR,
-                "ERROR: incorrect number of disconnect calls (%d/%d) for "
-                "supplier 0 (%d)\n",
-                supplier_0.disconnect_count, count_0,
-                use_callbacks));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "supplier 0 (%d)\n",
+                  supplier_0.disconnect_count, count_0,
+                  use_callbacks));
+    }
 
   if (consumer_1.disconnect_count != count_1)
-    ACE_ERROR ((LM_ERROR,
-                "ERROR: incorrect number of disconnect calls (%d/%d) for "
-                "consumer 1 (%d)\n",
-                consumer_1.disconnect_count, count_1,
-                use_callbacks));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "consumer 1 (%d)\n",
+                  consumer_1.disconnect_count, count_1,
+                  use_callbacks));
+    }
   if (supplier_1.disconnect_count != count_1)
-    ACE_ERROR ((LM_ERROR,
-                "ERROR: incorrect number of disconnect calls (%d/%d) for "
-                "supplier 1 (%d)\n",
-                supplier_1.disconnect_count, count_1,
-                use_callbacks));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "supplier 1 (%d)\n",
+                  supplier_1.disconnect_count, count_1,
+                  use_callbacks));
+    }
 }

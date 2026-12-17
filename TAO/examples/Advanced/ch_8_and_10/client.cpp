@@ -40,7 +40,9 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
 
     // If device is a thermostat, show nominal temperature.
     if (!CORBA::is_nil (tmstat.in ()))
+    {
         os << "\tNominal temp: " << tmstat->get_nominal() << endl;
+    }
     return os;
 }
 
@@ -180,7 +182,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         // If there are no devices at all, we are finished.
         if (len == 0)
+        {
             return 0;
+        }
 
         // Show details for each device.
         for (CORBA::ULong i = 0; i < list->length(); i++)

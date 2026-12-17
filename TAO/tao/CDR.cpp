@@ -76,9 +76,11 @@ TAO_OutputCDR::TAO_OutputCDR (size_t size,
 #if defined (TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS)
   // Zero out the buffer if we allocated the buffer.
   if (size == 0)
-    (void) ACE_OS::memset (this->current()->wr_ptr(),
-                           0,
-                           this->current()->space());
+    {
+      (void) ACE_OS::memset (this->current()->wr_ptr(),
+                             0,
+                             this->current()->space());
+    }
 #endif /* TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS */
 }
 
@@ -224,10 +226,10 @@ TAO_OutputCDR::fragment_stream (ACE_CDR::ULong pending_alignment,
 int
 TAO_OutputCDR::offset (char* pos)
 {
-  int offset = 0;
+  int offset {};
   ACE_Message_Block const * cur_mb = this->begin ();
   char* wr_ptr = this->current ()->wr_ptr ();
-  bool found = false;
+  bool found {};
 
   while (cur_mb != this->end ())
   {

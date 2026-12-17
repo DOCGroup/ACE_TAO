@@ -26,7 +26,7 @@ public:
   Test_SIGINT_Handler (ACE_Reactor *reactor, char const *message)
     : message_ (message)
   {
-    int result = reactor->register_handler (SIGINT, this);
+    int const result = reactor->register_handler (SIGINT, this);
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT("Main::Test_SIGINT_Handler (%u) - Result %i\n"),
                 this,
@@ -66,7 +66,7 @@ class Test_SIGINT_Shutdown_Handler : public ACE_Event_Handler
 public:
   Test_SIGINT_Shutdown_Handler (ACE_Reactor *reactor)
   {
-    int result = reactor->register_handler (SIGINT, this);
+    int const result = reactor->register_handler (SIGINT, this);
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT("Main::Test_SIGINT_Shutdown_Handler (%u) - Result %i\n"),
                 this,
@@ -112,7 +112,9 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_DEBUG ((LM_DEBUG,"\nwaiting for SIGINT\n"));
       if (ACE_Reactor::instance ()->handle_events () == -1)
+      {
         ACE_ERROR ((LM_ERROR,"%p\n","handle_events"));
+      }
     }
 
   ACE_END_TEST;

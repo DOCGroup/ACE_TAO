@@ -26,13 +26,17 @@ TAO_Notify_Object::TAO_Notify_Object ()
 , shutdown_ (false)
 {
   if (TAO_debug_level > 2 )
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  created\n", this ));
+  }
 }
 
 TAO_Notify_Object::~TAO_Notify_Object ()
 {
   if (TAO_debug_level > 2 )
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  destroyed\n", this ));
+  }
 
   this->destroy_proxy_poa ();
   this->destroy_object_poa ();
@@ -145,8 +149,14 @@ TAO_Notify_Object::destroy_proxy_poa ()
   {
     try
     {
-      if ( this->proxy_poa_ == this->object_poa_ ) this->object_poa_ = nullptr;
-      if ( this->proxy_poa_ == this->poa_ ) this->poa_ = nullptr;
+      if ( this->proxy_poa_ == this->object_poa_ )
+      {
+        this->object_poa_ = nullptr;
+      }
+      if ( this->proxy_poa_ == this->poa_ )
+      {
+        this->poa_ = nullptr;
+      }
 
       if ( this->own_proxy_poa_ == true )
       {
@@ -173,8 +183,14 @@ TAO_Notify_Object::destroy_object_poa ()
   {
     try
     {
-      if (this->object_poa_ == this->proxy_poa_) this->proxy_poa_ = nullptr;
-      if (this->object_poa_ == this->poa_) this->poa_ = nullptr;
+      if (this->object_poa_ == this->proxy_poa_)
+      {
+        this->proxy_poa_ = nullptr;
+      }
+      if (this->object_poa_ == this->poa_)
+      {
+        this->poa_ = nullptr;
+      }
 
       if (this->own_object_poa_ == true)
       {

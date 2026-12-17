@@ -26,8 +26,8 @@ void
 HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   int c;
-  int thr_strategy = 0;
-  int io_strategy = 0;
+  int thr_strategy {};
+  int io_strategy {};
   ACE_TCHAR const *prog = argc > 0 ? argv[0] : ACE_TEXT ("HTTP_Server");
 
   // Set some defaults
@@ -193,8 +193,10 @@ HTTP_Server::synch_thread_pool (HTTP_Handler_Factory &factory)
   // Main thread opens the acceptor
   if (this->acceptor_.open (ACE_INET_Addr (this->port_), 1,
                             PF_INET, this->backlog_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("HTTP_Acceptor::open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("HTTP_Acceptor::open")), -1);
+    }
 
   // Create a pool of threads to handle incoming connections.
   Synch_Thread_Pool_Task t (this->acceptor_, this->tm_, this->threads_, factory);
@@ -212,8 +214,10 @@ Synch_Thread_Pool_Task::Synch_Thread_Pool_Task (HTTP_Acceptor &acceptor,
     factory_ (factory)
 {
   if (this->activate (THR_DETACHED | THR_NEW_LWP, threads) == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                ACE_TEXT ("Synch_Thread_Pool_Task::open")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("Synch_Thread_Pool_Task::open")));
+    }
 }
 
 int
@@ -228,8 +232,10 @@ Synch_Thread_Pool_Task::svc ()
 
       // Lock in this accept.  When it returns, we have a connection.
       if (this->acceptor_.accept (stream) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"),
-                           ACE_TEXT ("HTTP_Acceptor::accept")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"),
+                             ACE_TEXT ("HTTP_Acceptor::accept")), -1);
+        }
 
       ACE_Message_Block *mb {};
       ACE_NEW_RETURN (mb,
@@ -259,8 +265,10 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
   // Main thread opens the acceptor
   if (this->acceptor_.open (ACE_INET_Addr (this->port_), 1,
                             PF_INET, this->backlog_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("HTTP_Acceptor::open")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("HTTP_Acceptor::open")), -1);
+    }
 
   ACE_SOCK_Stream stream;
 
@@ -271,8 +279,10 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
   for (;;)
     {
       if (this->acceptor_.accept (stream) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("HTTP_Acceptor::accept")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("HTTP_Acceptor::accept")), -1);
+        }
 
       Thread_Per_Request_Task *t;
       // Pass grp_id as a constructor param instead of into open.
@@ -283,9 +293,11 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
                       -1);
 
       if (t->open () != 0)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("Thread_Per_Request_Task::open")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("Thread_Per_Request_Task::open")),
+                            -1);
+        }
 
       // Throttling is not allowing too many threads to run away.
       // Should really use some sort of condition variable here.
@@ -334,9 +346,11 @@ Thread_Per_Request_Task::open (void *)
     }
 
   if (status == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Thread_Per_Request_Task::open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Thread_Per_Request_Task::open")),
+                        -1);
+    }
   return 0;
 }
 

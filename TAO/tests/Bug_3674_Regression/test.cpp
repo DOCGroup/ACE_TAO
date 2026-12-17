@@ -16,19 +16,21 @@ namespace
   //------------------------------------------------------------------
   // For simplicity most of the main variables are available GLOBALLY.
   int Result {};
-  CORBA::ORB_var orb;
+  CORBA::ORB_var orb {};
   PortableInterceptor::Current_var PICurrent;
   PortableInterceptor::SlotId slot_id = 2093843221;
-  testInterface_var server;
+  testInterface_var server {};
 
   void isCorrect (CORBA::Any const &data, CORBA::Long const correct, ACE_TCHAR const * const ID)
     {
       CORBA::Long actual {};
       if (data >>= actual)
         if (correct == actual)
-          ACE_DEBUG ((LM_DEBUG,
-                      ". %s retrieved CORRECT long (%d) from the TSC.\n",
-                      ID, actual));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ". %s retrieved CORRECT long (%d) from the TSC.\n",
+                        ID, actual));
+          }
         else
           {
             ACE_DEBUG ((LM_DEBUG,
@@ -241,7 +243,7 @@ namespace
       void firstCalling () override
         {
           // Insert some data into the allocated PICurrent slot BEFORE we start.
-          CORBA::Any data;
+          CORBA::Any data {};
           CORBA::Long number = 2;  // Different from the client's data
           data <<= number;
           PICurrent.in()->set_slot (slot_id, data);
@@ -257,7 +259,7 @@ namespace
       void secondCalling () override
         {
           // Insert some data into the allocated PICurrent slot.
-          CORBA::Any data;
+          CORBA::Any data {};
           CORBA::Long number = 3;  // Different from other server's data
           data <<= number;
           PICurrent.in()->set_slot (slot_id, data);
@@ -336,7 +338,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Start of actual regression test...\n"));
       // Insert some data into the allocated PICurrent slot BEFORE we start.
-      CORBA::Any data;
+      CORBA::Any data {};
       CORBA::Long number = 1;
       data <<= number;
       PICurrent.in ()->set_slot (slot_id, data);

@@ -73,10 +73,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // This loop should print out the contents of file "output", which should
   // have the strings "fourth\n" and "fifth\n" in them.
 
-  char line[BUFSIZ];
+  char line[BUFSIZ] {};
 
   while (infile.getline (line, BUFSIZ, '\n'))
+  {
     std::cout << line << std::endl;
+  }
 
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
   return 0;

@@ -24,7 +24,7 @@ public:
   virtual void process ();
 
 protected:
-  int max_key_length;
+  int max_key_length {};
 
   virtual char *handle_protocol_entries (char const *cp,
                                          char const *key_name1,

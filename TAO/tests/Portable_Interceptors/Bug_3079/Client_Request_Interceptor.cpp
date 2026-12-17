@@ -56,7 +56,7 @@ Client_Request_Interceptor::receive_exception (
               this->exception_count_));
   if (CORBA::is_nil (this->orb_.in ()))
   {
-    int argc = 0;
+    int argc {};
     ACE_TCHAR **argv {};
     this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
   }
@@ -89,7 +89,9 @@ Client_Request_Interceptor::receive_exception (
       id = tc->id ();
 
       if (std::strcmp (id, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+      {
           throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+      }
     }
 }
 

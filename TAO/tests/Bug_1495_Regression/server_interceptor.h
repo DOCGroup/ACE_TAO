@@ -56,7 +56,7 @@ public:
 private:
   char const *myname_;
   CORBA::Object_var forward_location_;
-  bool forward_location_done_;
+  bool forward_location_done_ {};
 };
 
 #if defined(_MSC_VER)

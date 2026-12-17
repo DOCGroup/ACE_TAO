@@ -25,9 +25,11 @@ TAO_IOR_Multicast::TAO_IOR_Multicast (char const *ior,
                   port,
                   mcast_addr,
                   service_id) == -1)
-    ORBSVCS_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("TAO_IOR_Multicast")));
+    {
+      ORBSVCS_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("TAO_IOR_Multicast")));
+    }
 }
 
 TAO_IOR_Multicast::~TAO_IOR_Multicast ()
@@ -45,7 +47,9 @@ TAO_IOR_Multicast::init (char const *ior,
                          TAO_Service_ID service_id)
 {
   if (this->mcast_addr_.set (port, mcast_addr) == -1)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_IOR_Multicast::init() %p\n", "set"), -1);
+  }
   return this->common_init (ior, service_id);
 }
 
@@ -58,7 +62,7 @@ TAO_IOR_Multicast::init (char const *ior,
   char const *tmpnic = ACE_OS::strchr (mcast_addr, '@');
 
   CORBA::String_var actual_mcast_addr;
-  CORBA::ULong length_addr;
+  CORBA::ULong length_addr {};
 
   if (tmpnic != nullptr)
     {
@@ -84,10 +88,12 @@ TAO_IOR_Multicast::init (char const *ior,
     }
 
   if (this->mcast_addr_.set (actual_mcast_addr.in ()) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "set"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "set"),
+                        -1);
+    }
 
   return this->common_init (ior, service_id);
 }
@@ -100,10 +106,12 @@ TAO_IOR_Multicast::common_init (char const *ior,
   this->ior_ = ior;
 
   if (this->response_addr_.set (static_cast<u_short> (0)) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-    "TAO_IOR_Multicast::common_init() %p\n",
-                       "set"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+      "TAO_IOR_Multicast::common_init() %p\n",
+                         "set"),
+                        -1);
+    }
   else if (this->response_.open (this->response_addr_) == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -123,10 +131,12 @@ TAO_IOR_Multicast::common_init (char const *ior,
   else
     {
       if (this->mcast_dgram_.join (this->mcast_addr_) == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-      "TAO_IOR_Multicast::common_init() %p\n",
-                           "subscribe"),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+        "TAO_IOR_Multicast::common_init() %p\n",
+                             "subscribe"),
+                            -1);
+        }
     }
   return 0;
 }
@@ -142,14 +152,16 @@ int
 TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 {
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "Entered TAO_IOR_Multicast::handle_input\n"));
+  }
 
   // The length of the service name string that follows.
-  CORBA::Short header;
+  CORBA::Short header {};
   // Port to which to reply.
-  ACE_UINT16 remote_port;
+  ACE_UINT16 remote_port {};
   // Name of the service for which the client is looking.
-  char service_name[BUFSIZ];
+  char service_name[BUFSIZ] {};
 
   ACE_INET_Addr remote_addr;
 
@@ -160,14 +172,18 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
                                        remote_addr,
                                        MSG_PEEK);
   if (n <= 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_IOR_Multicast::handle_input - peek %d\n",
-                       n),
-                      0);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_IOR_Multicast::handle_input - peek %d\n",
+                         n),
+                        0);
+    }
   else if (ACE_NTOHS (header) <= 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-    "TAO_IOR_Multicast::handle_input() Header value < 1\n"),
-                      0);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+      "TAO_IOR_Multicast::handle_input() Header value < 1\n"),
+                        0);
+    }
 
   // Receive full client multicast request.
   int const iovcnt = 3;
@@ -185,14 +201,16 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
                                iovcnt,
                                remote_addr);
   if (n <= 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_IOR_Multicast::handle_input recv = %d\n",
-                       n),
-                      0);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_IOR_Multicast::handle_input recv = %d\n",
+                         n),
+                        0);
+    }
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
+      ACE_TCHAR addr[64] {};
       remote_addr.addr_to_string (addr, sizeof (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Received multicast from %s.\n"
@@ -235,7 +253,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
       ACE_INET_Addr peer_tmp (peer_addr);
       peer_tmp.set_port_number (static_cast<u_short> (0));
       ACE_INET_Addr *tmp {};
-      size_t cnt = 0;
+      size_t cnt {};
       int const err = ACE::get_ip_interfaces (cnt, tmp);
       if (err == 0)
         {
@@ -256,7 +274,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   if (TAO_debug_level > 0)
     {
-      ACE_TCHAR addr[64];
+      ACE_TCHAR addr[64] {};
       peer_addr.addr_to_string (addr, sizeof (addr));
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "(%P|%t) Replying to peer %s.\n",
@@ -265,7 +283,9 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   // Connect.
   if (connector.connect (stream, peer_addr) == -1)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "IOR_Multicast::connect failed\n"), 0);
+  }
   // Send the IOR back to the client.  (Send iovec, which contains ior
   // length as the first element, and ior itself as the second.)
 
@@ -291,17 +311,21 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
 
   // Check for error.
   if (result == -1)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "IOR_Multicast::send failed\n"), 0);
+  }
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-    "(%P|%t) TAO_IOR_Multicast::handle_input() ior_: <%s>\n"
-                "sent to %s:%u.\n"
-                "result from send = %d\n",
-                this->ior_.c_str (),
-                peer_addr.get_host_name (),
-                peer_addr.get_port_number (),
-                result));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+      "(%P|%t) TAO_IOR_Multicast::handle_input() ior_: <%s>\n"
+                  "sent to %s:%u.\n"
+                  "result from send = %d\n",
+                  this->ior_.c_str (),
+                  peer_addr.get_host_name (),
+                  peer_addr.get_port_number (),
+                  result));
+    }
   return 0;
 }
 

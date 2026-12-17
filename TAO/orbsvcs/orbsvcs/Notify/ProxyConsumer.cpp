@@ -115,7 +115,9 @@ TAO_Notify_ProxyConsumer::push_i (TAO_Notify_Event * event)
       TAO_Notify::Routing_Slip_Ptr routing_slip =
         TAO_Notify::Routing_Slip::create (pevent);
       if (DEBUG_LEVEL > 0)
+      {
         ORBSVCS_DEBUG((LM_DEBUG, ACE_TEXT ("ProxyConsumer routing event.\n")));
+      }
       routing_slip->route (this, true);
       routing_slip->wait_persist ();
     }
@@ -129,7 +131,7 @@ TAO_Notify_ProxyConsumer::push_i (TAO_Notify_Event * event)
 bool
 TAO_Notify_ProxyConsumer::supports_reliable_events () const
 {
-  bool reliable = false;
+  bool reliable {};
   CosNotification::PropertyValue value;
   if (this->find_qos_property_value (CosNotification::EventReliability, value))
     {

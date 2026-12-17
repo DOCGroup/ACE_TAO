@@ -17,9 +17,9 @@ public:
 
   PortableServer::POA_ptr _default_POA () override;
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
-  PortableServer::ObjectId id_;
+  PortableServer::ObjectId id_ {};
 };
 
 PortableServer::POA_ptr
@@ -124,7 +124,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
 
   servant.id_ = id;
 
-  CORBA::Object_var object = poa->id_to_reference (id);
+  CORBA::Object_var const object = poa->id_to_reference (id);
 
   test_var test =
     test::_narrow (object.in ());
@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =

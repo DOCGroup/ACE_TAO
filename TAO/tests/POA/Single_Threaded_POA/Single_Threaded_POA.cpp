@@ -59,9 +59,9 @@ test_i::method ()
       PortableServer::ObjectId_var id =
         this->poa_->activate_object (this);
 
-      CORBA::Object_var object = this->poa_->id_to_reference (id.in ());
+      CORBA::Object_var const object = this->poa_->id_to_reference (id.in ());
 
-      test_var self = test::_narrow (object.in ());
+      test_var const self = test::_narrow (object.in ());
 
       self->method ();
     }
@@ -114,10 +114,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
       PortableServer::POA_var root_poa =
@@ -161,13 +161,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
-      test_var object1 = test::_narrow (object_act.in ());
+      test_var const object1 = test::_narrow (object_act.in ());
 
       id = root_poa->activate_object (std::addressof (servant2));
 
       object_act = root_poa->id_to_reference (id.in ());
 
-      test_var object2 = test::_narrow (object_act.in ());
+      test_var const object2 = test::_narrow (object_act.in ());
 
       Worker worker1 (object1.in ());
       Worker worker2 (object2.in ());

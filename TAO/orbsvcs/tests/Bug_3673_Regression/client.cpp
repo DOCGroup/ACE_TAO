@@ -4,7 +4,7 @@
 
 
 const ACE_TCHAR *ior = ACE_TEXT("file://shutdown.ior");
-bool shutdown_nsmain = false;
+bool shutdown_nsmain {};
 int test_count = 10;
 
 int
@@ -39,7 +39,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object ("corbaloc:iiop:1.2@localhost:9931/NameService");

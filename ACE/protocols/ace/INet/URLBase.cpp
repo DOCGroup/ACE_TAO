@@ -149,7 +149,9 @@ namespace ACE
             return URLStream (rh);
           }
         else
+        {
           return URLStream (nullptr);
+        }
       }
 
     URLStream URL_Base::open (ClientRequestHandler& rh) const
@@ -160,7 +162,7 @@ namespace ACE
 
     URL_Base* URL_Base::create_from_string (ACE_CString const& url_string)
       {
-        ACE_CString::size_type pos = url_string.find (':');
+        ACE_CString::size_type const pos = url_string.find (':');
         if (pos >0 )
           {
             Factory* url_factory {};
@@ -197,7 +199,7 @@ namespace ACE
         // the protocol prefix) we allow for the fact we
         // may get a url passed without the actual prefix
 
-        ACE_CString::size_type pos = url_string.find (':');
+        ACE_CString::size_type const pos = url_string.find (':');
         if (pos > 0 && url_string[pos+1] == '/' && url_string[pos+2] == '/')
           {
             // in case we find a scheme check for the right protocol
@@ -217,7 +219,9 @@ namespace ACE
             factories_ = URL_Base::TURLFactorySingleton::instance ();
           }
         if (url_factory)
+        {
           factories_->bind (url_factory->protocol (), url_factory);
+        }
       }
 
     void URL_Base::deregister_factory (Factory* url_factory)
@@ -307,7 +311,9 @@ namespace ACE
             if (ch == '/' || ch == '?' || ch == '#' || ch == eof)
               this->set_port (port);
             else
+            {
               this->set_port (0);
+            }
           }
         else
           {
@@ -332,7 +338,9 @@ namespace ACE
         ACE::IOS::CString_OStream sos;
         sos << this->get_host().c_str ();
         if (this->get_port () != this->default_port ())
+        {
           sos << ':' << this->get_port ();
+        }
         return sos.str ();
       }
 
@@ -349,10 +357,14 @@ namespace ACE
       {
         ACE::IOS::CString_OStream sos;
         if (!this->get_user_info ().empty ())
+        {
           sos << this->get_user_info ().c_str () << "@";
+        }
         sos << this->get_host().c_str ();
         if (this->get_port () != this->default_port ())
+        {
           sos << ':' << this->get_port ();
+        }
         return sos.str ();
       }
 
@@ -425,18 +437,24 @@ namespace ACE
         for (; it != URL_INetAuthBase::authenticators_.end ();
              ++it)
           {
-            authenticator_ptr auth_ptr = (*it).int_id_;
+            authenticator_ptr const auth_ptr = (*it).int_id_;
 
             // release lock before calling user code
             if (URL_INetAuthBase::authenticators_.mutex ().release () != 0)
+            {
               return false;
+            }
 
             if (auth_ptr->authenticate (authentication))
+            {
               return true;
+            }
 
             // re-acquire lock
             if (URL_INetAuthBase::authenticators_.mutex ().acquire () != 0)
+            {
               return false;
+            }
           }
 
         return false;

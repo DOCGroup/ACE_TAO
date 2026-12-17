@@ -43,7 +43,7 @@ class IOR_corbaname_Client_i
   ACE_TCHAR **argv_;
 
   /// ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Naming context
   CosNaming::NamingContextExt_var naming_context_;

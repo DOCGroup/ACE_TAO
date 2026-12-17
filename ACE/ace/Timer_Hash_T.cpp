@@ -50,9 +50,9 @@ public:
   }
 
   void const *act_ {};
-  size_t pos_;
-  long orig_id_;
-  TYPE type_;
+  size_t pos_ {};
+  long orig_id_ {};
+  TYPE type_ {};
   /// Pointer to next token.
   Hash_Token<TYPE> *next_ {};
 };
@@ -422,7 +422,9 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dump () const
 
   for (size_t i = 0; i < this->table_size_; ++i)
     if (!this->table_[i]->is_empty ())
-      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %d contains nodes"), i));
+      {
+        ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %d contains nodes"), i));
+      }
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -520,7 +522,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::schedule_i (
   // size of a pointer is 64 bits, but a long is 32. Since this class
   // is not much used, I'm hacking this, at least for now. If it becomes
   // an issue, I'll look at it again then.
-  intptr_t hi = reinterpret_cast<intptr_t> (h);
+  intptr_t const hi = reinterpret_cast<intptr_t> (h);
   if (this->pointer_base_ == 0)
     {
       this->pointer_base_ = hi & 0xffffffff00000000;

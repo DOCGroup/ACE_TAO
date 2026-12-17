@@ -106,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           /// Access the monitor's value a few times and watch it grow.
           for (int i = 0; i < n_iterations; ++i)
             {
-              Monitor::DataList_var data;
+              Monitor::DataList_var data {};
 
               if (mp_clear)
                 {

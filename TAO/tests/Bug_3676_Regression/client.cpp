@@ -67,7 +67,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
@@ -79,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // This call must issue LocateRequest message.
-      CORBA::PolicyList_var pl;
+      CORBA::PolicyList_var pl {};
       tmp->_validate_connection (pl.out ());
 
       // There was a LocateRequest call, first request flag
@@ -90,7 +92,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Test FAILED after LocateRequest (bug#3676 is not fixed)!!\n"));
         }
 
-      Test::Hello_var hello = Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -100,7 +102,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::String_var the_string = hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       // Either _narrow or get_string issued a remote call,
       // first request flag is off.

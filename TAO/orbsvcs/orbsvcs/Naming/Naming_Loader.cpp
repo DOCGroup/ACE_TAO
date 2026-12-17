@@ -21,7 +21,9 @@ TAO_Naming_Loader::TAO_Naming_Loader (TAO_Naming_Server *server)
   // If no server was provided, then we will construct one of the
   // base class type.
   if (naming_server_ == nullptr)
+  {
     ACE_NEW (naming_server_, TAO_Naming_Server);
+  }
 }
 
 TAO_Naming_Loader::~TAO_Naming_Loader ()

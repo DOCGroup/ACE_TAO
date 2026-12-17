@@ -66,9 +66,11 @@ run_test (CORBA::ORB_ptr orb_ptr,
         Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference is nil\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Object reference is nil\n"),
+                            1);
+        }
 
       server->method (0);
 
@@ -91,7 +93,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // To use the smart proxy it is necessary to allocate the
       // user-defined smart factory on the heap as the smart proxy

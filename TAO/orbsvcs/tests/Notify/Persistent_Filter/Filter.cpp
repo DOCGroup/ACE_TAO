@@ -144,7 +144,9 @@ FilterClient::wait_ready ()
         break;
       }
     else
-      ACE_OS::sleep (1);
+      {
+        ACE_OS::sleep (1);
+      }
   }
 }
 

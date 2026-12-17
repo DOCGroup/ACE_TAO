@@ -72,10 +72,10 @@ protected:
   char const *name_;
 
   /// The value
-  TYPE value_;
+  TYPE value_ {};
 
   /// Is the value valid
-  CORBA::Boolean valid_;
+  CORBA::Boolean valid_ {};
 };
 
 /**
@@ -135,10 +135,10 @@ protected:
   char const *name_;
 
   /// The value
-  TYPE value_;
+  TYPE value_ {};
 
   /// Is the value valid
-  CORBA::Boolean valid_;
+  CORBA::Boolean valid_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

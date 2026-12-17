@@ -153,7 +153,7 @@ TAO_CEC_Pulling_Strategy_Adapter::handle_timeout (
 void
 TAO_CEC_Pull_Event::work (TAO_CEC_ProxyPullConsumer *consumer)
 {
-  CORBA::Boolean has_event = 0;
+  CORBA::Boolean has_event {};
   CORBA::Any_var any;
 
   try

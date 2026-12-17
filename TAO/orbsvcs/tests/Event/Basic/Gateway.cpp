@@ -70,9 +70,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       gateway.observer_handle (h);
 
-      const int event_type = 20;
-      const int event_source = 10;
-      const int milliseconds = 50;
+      constexpr int event_type = 20;
+      constexpr int event_source = 10;
+      constexpr int milliseconds = 50;
 
       EC_Counting_Supplier supplier_00;
 

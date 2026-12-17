@@ -71,10 +71,10 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
 
   Client_Parameters::stats = new Stats(total_num);
 
-  int missed_deadlines = 0;
+  int missed_deadlines {};
   // sleep_time is in microseconds, and requests_sec is per second, hence the pow(10,6)
   float sleep_time = (1/requests_sec) * (1000.0 * 1000.0); // pow(10,6);
-  float delta = 0;
+  float delta {};
   ACE_OS::srand(ACE_OS::time(nullptr));
   for(int i = 0; i < total_num; i++) { // i is used as a id for threads
     ACE_Profile_Timer timer;

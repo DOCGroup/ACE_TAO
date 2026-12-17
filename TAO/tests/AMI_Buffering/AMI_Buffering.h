@@ -50,14 +50,14 @@ public:
   Test::AMI_Buffering_Admin_var admin_;
 
   /// nesting depth count for receive_data processing
-  int nest_;
+  int nest_ {};
 
   /// maximum nesting depth reached during run
-  int max_nest_;
+  int max_nest_ {};
 
   /// flag indicating that a shutdown is required as soon
   /// as the nest count reaches 0.
-  bool must_shutdown_;
+  bool must_shutdown_ {};
 };
 
 #include /**/ "ace/post.h"

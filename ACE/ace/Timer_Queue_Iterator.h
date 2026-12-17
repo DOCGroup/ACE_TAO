@@ -22,7 +22,7 @@ class ACE_Timer_Node_Dispatch_Info_T
 {
 public:
   /// The type of object held in the queue
-  TYPE type_;
+  TYPE type_ {};
 
   /// Asynchronous completion token associated with the timer.
   void const *act_ {};
@@ -128,17 +128,17 @@ public:
 
 private:
   /// Type of object stored in the Queue
-  TYPE type_;
+  TYPE type_ {};
 
   /// Asynchronous completion token associated with the timer.
   void const *act_ {};
 
   /// Time until the timer expires.
-  ACE_Time_Value timer_value_;
+  ACE_Time_Value timer_value_ {};
 
   /// If this is a periodic timer this holds the time until the next
   /// timeout.
-  ACE_Time_Value interval_;
+  ACE_Time_Value interval_ {};
 
   /// Pointer to previous timer.
   ACE_Timer_Node_T<TYPE> *prev_ {};

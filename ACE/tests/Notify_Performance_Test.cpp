@@ -74,10 +74,14 @@ client (void *arg)
       handler = nullptr;
     }
   else
+  {
     handler = static_cast<Handler *> (arg);
+  }
 
   for (int i = 0; i < opt_nloops; i++)
-    ACE_Reactor::instance ()->notify (handler);
+    {
+      ACE_Reactor::instance ()->notify (handler);
+    }
 
   if (--thread_counter == 0)
   {
@@ -148,11 +152,15 @@ print_results (ACE_Profile_Timer::ACE_Elapsed_Time &et)
               ACE_TEXT ("\tIteration per thread: %d\n"),
               opt_nloops));
   if (opt_pass_notify_data)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\tData was passed in the notify() call\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\tData was passed in the notify() call\n")));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\tNo data was passed in the notify() call\n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\tNo data was passed in the notify() call\n")));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\tTiming results notify() call:\n")));
@@ -219,7 +227,9 @@ run_main (int argc, ACE_TCHAR *argv[])
        ACE_THR_FUNC (client),
        (void *) std::addressof (handler),
        THR_NEW_LWP | THR_DETACHED) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n%a"), ACE_TEXT ("thread create failed")));
+  }
 
   // Timer business
   ACE_Profile_Timer timer;

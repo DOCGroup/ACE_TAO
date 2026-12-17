@@ -73,7 +73,9 @@ ACE_ATM_Stream::get_peer_name () const
   ACE_OS::sprintf (buffer, "%s%02x.", buffer, 0);
   buffer[ ATM_ADDR_SIZE * 3 - 1 ] = '\0';
   for (index = 0; index < ACE_OS::strlen (buffer); ++index)
-    buffer[index] = ACE_OS::ace_tolower (buffer[index]);
+    {
+      buffer[index] = ACE_OS::ace_tolower (buffer[index]);
+    }
 
   ifstream atm_hosts ("C:/WINNT/atmhosts");
   assert (atm_hosts.is_open ());
@@ -87,7 +89,9 @@ ACE_ATM_Stream::get_peer_name () const
     atm_hosts.getline (line, 256);
     // Convert the line to lower case to ease comparison
     for (index = 0; index < ACE_OS::strlen (line); ++index)
-      line[index] = ACE_OS::ace_tolower (line[index]);
+      {
+        line[index] = ACE_OS::ace_tolower (line[index]);
+      }
     if (ACE_OS::strstr (line, buffer) != nullptr)
       {
         char *strtok_p;

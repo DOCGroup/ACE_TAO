@@ -109,7 +109,9 @@ Broadcaster_i::say (Receiver_ptr receiver,
            // behave well on other ORBs since <_is_equivalent> isn't
            // guaranteed to differentiate object references.
           if ((*iter).receiver_.in ()->_is_equivalent (receiver) == 1)
+          {
             sender_nickname = (*iter).nickname_;
+          }
         }
 
       // Broadcast the message to all registered clients

@@ -45,7 +45,9 @@ TAO_Set_Update_Interceptor::send_request (
       IOP::ServiceContext const *scp {};
 
       if ((a.in() >>= scp) == 0)
+      {
         return;
+      }
 
       IOP::ServiceContext sc = *scp;
       ri->add_request_service_context (sc, 0);
@@ -63,7 +65,9 @@ TAO_Set_Update_Interceptor::send_request (
 
         // Add Transaction Depth Context
         if ((cdr << transaction_depth) == 0)
+        {
           throw CORBA::MARSHAL ();
+        }
         sc.context_id = FTRT::FT_TRANSACTION_DEPTH;
 
         ACE_CDR::consolidate(&mb, cdr.begin());
@@ -100,7 +104,9 @@ TAO_Set_Update_Interceptor::send_request (
           throw CORBA::MARSHAL ();
         }
         if ((cdr << sequence_number) == 0)
+        {
           throw CORBA::MARSHAL ();
+        }
         sc.context_id = FTRT::FT_SEQUENCE_NUMBER;
 
         ACE_CDR::consolidate(&mb, cdr.begin());

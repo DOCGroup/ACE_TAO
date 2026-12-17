@@ -59,7 +59,7 @@ private:
   unsigned char use_LifeCycle_Service_;
 
   /// Keep a reference to the POA for use by the move operation
-  PortableServer::POA_var poa_var_;
+  PortableServer::POA_var poa_var_ {};
 };
 
 // Forward declaration.
@@ -99,10 +99,10 @@ private:
   Quoter_i **my_quoters_;
 
   /// Number of quoters.
-  size_t quoter_num_;
+  size_t quoter_num_ {};
 
   /// Which quoter to return next.
-  size_t next_quoter_;
+  size_t next_quoter_ {};
 };
 
 #endif /* QUOTER_IMPL_H */

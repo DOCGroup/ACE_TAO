@@ -65,8 +65,8 @@ Echo_Client_Request_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -80,7 +80,7 @@ void
 Echo_Client_Request_Interceptor::receive_other (
   PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)
@@ -97,7 +97,7 @@ void
 Echo_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)
@@ -115,8 +115,8 @@ Echo_Client_Request_Interceptor::receive_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
     }
@@ -126,12 +126,12 @@ Echo_Client_Request_Interceptor::receive_reply (
         ri->arguments ();
 
       CORBA::Long param1, param2, result;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
 
@@ -147,7 +147,7 @@ void
 Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)
@@ -198,7 +198,7 @@ void
 Echo_Server_Request_Interceptor::receive_request (
   PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)
@@ -218,8 +218,8 @@ Echo_Server_Request_Interceptor::receive_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -240,7 +240,7 @@ void
 Echo_Server_Request_Interceptor::send_reply (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)
@@ -257,8 +257,8 @@ Echo_Server_Request_Interceptor::send_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
       ACE_DEBUG ((LM_DEBUG,
@@ -272,12 +272,12 @@ Echo_Server_Request_Interceptor::send_reply (
         ri->arguments ();
 
       CORBA::Long param1, param2, result = 0;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
 
@@ -293,7 +293,7 @@ void
 Echo_Server_Request_Interceptor::send_exception (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   // Do not count the _is_a calls
   if (std::strcmp (op.in (), "_is_a") != 0)

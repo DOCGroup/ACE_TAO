@@ -58,7 +58,7 @@ Airplane_Client_i::parse_args ()
 int
 Airplane_Client_i::get_planes (size_t count)
 {
-  int rc = 0;
+  int rc {};
   for (size_t i = 0; i < count; i++)
     {
       try
@@ -126,8 +126,10 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
       this->server_ = Paper_Airplane_Server::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-          "Error: invalid server key <%s>\n", this->server_key_), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+            "Error: invalid server key <%s>\n", this->server_key_), -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {

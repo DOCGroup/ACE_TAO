@@ -77,7 +77,9 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
          this->connectors_[this->size_++] = connector.release ();
         }
       else
+      {
         return -1;
+      }
     }
 
   return 0;
@@ -154,7 +156,7 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
 TAO_Profile *
 TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
 {
-  CORBA::ULong tag = 0;
+  CORBA::ULong tag {};
 
   // If there is an error we abort.
   if (!(cdr >> tag))
@@ -215,7 +217,7 @@ TAO_Connector_Registry::create_profile (TAO_InputCDR &cdr)
 
   // ProfileData is encoded as a sequence of octet. So first get the
   // length of the sequence.
-  CORBA::ULong encap_len = 0;
+  CORBA::ULong encap_len {};
   if (!(cdr >> encap_len))
   {
     TAOLIB_ERROR ((LM_ERROR,

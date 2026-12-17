@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
 
-    Message msg;
+    Message msg {};
     bool first (true);
     ACE_Time_Value start_time, time;
 
@@ -109,7 +109,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
       }
 
-      if (msg.sn + 1 == message_count) break;
+      if (msg.sn + 1 == message_count)
+        {
+          break;
+        }
     }
 
     time = ACE_OS::gettimeofday () - start_time;

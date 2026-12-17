@@ -60,7 +60,7 @@ public:
 
 private:
   CORBA::ORB_ptr orb_;
-  bool started_;
+  bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
@@ -109,7 +109,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 int
 send_event (int id)
 {
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup ("TAO Test Suite");

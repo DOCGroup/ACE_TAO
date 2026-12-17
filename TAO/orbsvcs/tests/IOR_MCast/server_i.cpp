@@ -52,7 +52,7 @@ Server_i::init (int &argc, ACE_TCHAR **argv)
       // Activate the POA Manager.
       poa_manager->activate ();
 
-      CORBA::String_var ior;
+      CORBA::String_var ior {};
 
       // Create the servant
       MCast_Server_i server_i;
@@ -135,8 +135,10 @@ Server_i::enable_multicast (char const *ior)
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "MCast_Server: cannot register Event handler\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "MCast_Server: cannot register Event handler\n"));
+        }
       return -1;
     }
 

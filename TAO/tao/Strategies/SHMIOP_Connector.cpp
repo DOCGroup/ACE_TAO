@@ -81,12 +81,16 @@ int
 TAO_SHMIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_SHMEM_PROFILE)
+  {
     return -1;
+  }
 
   TAO_SHMIOP_Endpoint *shmiop_endpoint =
     dynamic_cast <TAO_SHMIOP_Endpoint *>(endpoint);
   if (shmiop_endpoint == nullptr)
+  {
     return -1;
+  }
 
    ACE_INET_Addr const &remote_address =
      shmiop_endpoint->object_addr ();
@@ -123,25 +127,31 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                                        ACE_Time_Value *timeout)
 {
   if (TAO_debug_level > 0)
+    {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - SHMIOP_Connector::make_connection, ")
                   ACE_TEXT ("looking for SHMIOP connection.\n")));
+    }
 
   TAO_SHMIOP_Endpoint *shmiop_endpoint =
     this->remote_endpoint (desc.endpoint ());
 
   if (shmiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   ACE_INET_Addr const &remote_address =
     shmiop_endpoint->object_addr ();
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
-                "making a new connection to <%C:%d>\n",
-                shmiop_endpoint->host (),
-                shmiop_endpoint->port ()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
+                  "making a new connection to <%C:%d>\n",
+                  shmiop_endpoint->host (),
+                  shmiop_endpoint->port ()));
+    }
 
   // Get the right synch options
   ACE_Synch_Options synch_options;
@@ -193,13 +203,15 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   // At this point, the connection has be successfully connected.
   // #REFCOUNT# is one.
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
-                "new %C connection to <%C:%d> on Transport[%H]\n",
-                transport->is_connected() ? "connected" : "not connected",
-                shmiop_endpoint->host (),
-                shmiop_endpoint->port (),
-                svc_handler->peer ().get_handle ()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
+                  "new %C connection to <%C:%d> on Transport[%H]\n",
+                  transport->is_connected() ? "connected" : "not connected",
+                  shmiop_endpoint->host (),
+                  shmiop_endpoint->port (),
+                  svc_handler->peer ().get_handle ()));
+    }
 
   // Add the handler to Cache
   int retval =
@@ -242,10 +254,12 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       (void) transport->close_connection ();
 
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
-                    "could not register the transport in the reactor.\n",
-                    transport->id ()));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
+                      "could not register the transport in the reactor.\n",
+                      transport->id ()));
+        }
 
       return nullptr;
     }
@@ -262,7 +276,7 @@ TAO_SHMIOP_Connector::create_profile (TAO_InputCDR& cdr)
                   TAO_SHMIOP_Profile (this->orb_core ()),
                   nullptr);
 
-  int r = pfile->decode (cdr);
+  int const r = pfile->decode (cdr);
   if (r == -1)
     {
       pfile->_decr_refcnt ();
@@ -310,10 +324,14 @@ TAO_SHMIOP_Connector::check_prefix (char const *endpoint)
   // isn't in the IOR then it is not an IOR we can use.
   if (slot == len0
       && ACE_OS::strncasecmp (endpoint, protocol[0], len0) == 0)
-    return 0;
+    {
+      return 0;
+    }
   else if (slot == len1
            && ACE_OS::strncasecmp (endpoint, protocol[1], len1) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   return -1;
   // Failure: not an SHMIOP IOR
@@ -330,12 +348,16 @@ TAO_SHMIOP_Endpoint *
 TAO_SHMIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_SHMEM_PROFILE)
+  {
     return nullptr;
+  }
 
   TAO_SHMIOP_Endpoint *shmiop_endpoint =
     dynamic_cast <TAO_SHMIOP_Endpoint *>(endpoint);
   if (shmiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   return shmiop_endpoint;
 }

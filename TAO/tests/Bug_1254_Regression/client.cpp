@@ -37,7 +37,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
@@ -53,7 +55,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test\n"));
 
-      BlobType1 blob1;
+      BlobType1 blob1 {};
 
       blob1.length (16384);
       for(CORBA::ULong i = 0; i <  blob1.length(); i++)
@@ -61,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           blob1[i] = i & 255;
         }
 
-      BlobType2 blob2;
+      BlobType2 blob2 {};
 
       blobServer->test(blob1, blob2);
 

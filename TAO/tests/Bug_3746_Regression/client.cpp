@@ -36,7 +36,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
@@ -166,9 +168,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               error= 1;
             }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        "Client - **SUCCESS** Sent and Server got %u longs\n",
-                        result));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Client - **SUCCESS** Sent and Server got %u longs\n",
+                          result));
+            }
         }
       catch (::CORBA::Exception const &ex)
         {

@@ -42,10 +42,10 @@ public:
 
 private:
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
+  CosEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_ {};
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::SupplierAdmin_var supplier_admin_;
+  CosEventChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 };
 
 #endif /* COSECSUPPLIER_H_ */

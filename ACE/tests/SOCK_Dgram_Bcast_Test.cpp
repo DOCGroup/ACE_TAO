@@ -43,10 +43,14 @@ int send_datagram (ACE_SOCK_Dgram_Bcast &socket, int datagram_no)
     if (socket.send (dgram_buffer,
                      ACE_OS::strlen (dgram_buffer) + 1,
                      dgram_port) < 0 )
+      {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                            ACE_TEXT ("Cannot broadcast datagram")), -1);
+      }
     else
+      {
         ACE_DEBUG ((LM_INFO, ACE_TEXT ("%C sent\n"), dgram_buffer));
+      }
     return 0;
 }
 
@@ -146,15 +150,19 @@ int run_auto_test (ACE_TCHAR const *prog_name)
   opts.command_line (ACE_TEXT ("%s -p %d -t %d -a -r"),
                      prog_name, dgram_port, static_cast<int>(dgram_recv_timeout.msec ()));
   if ((child_pid = ACE_Process_Manager::instance ()->spawn (opts)) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n()")), -1);
+  }
 
 #elif defined (ACE_HAS_THREADS)
   ACE_UNUSED_ARG (prog_name);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("Running auto_tests in thread mode\n")));
   if (ACE_Thread_Manager::instance ()->spawn (run_thread_receiver) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawn_n ()")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawn_n ()")), -1);
+    }
 #else
   ACE_ERROR_RETURN ((LM_ERROR,
                      ACE_TEXT ("Cannot run in auto_test mode without fork or threads.\n")),
@@ -196,8 +204,10 @@ int run_auto_test (ACE_TCHAR const *prog_name)
                   receiver_exit_code));
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Cannot open broadcast socket")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Cannot open broadcast socket")), -1);
+    }
   return (receiver_exit_code);
 }
 

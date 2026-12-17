@@ -28,9 +28,9 @@ public:
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
 
 private:
-  Quoter::Event data_;
+  Quoter::Event data_ {};
 
-  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
+  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_ {};
 
   POA_RtecEventComm::PushSupplier_tie<Quoter_Stock_i> &supplier_personality_;
 };

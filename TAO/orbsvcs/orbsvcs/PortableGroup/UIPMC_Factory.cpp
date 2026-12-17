@@ -8,7 +8,7 @@
 #include "ace/UUID.h"
 #include "ace/Arg_Shifter.h"
 
-static const char the_prefix[] = "uipmc";
+static constexpr char the_prefix[] = "uipmc";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -104,10 +104,12 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
                   this->listener_interfaces_+= always_char;
                 }
               else
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                                ACE_TEXT ("TAO_UIPMC_Protocol_Factory::init - ")
-                                ACE_TEXT ("ignoring invalid -ORBListenerInterfaces %C\n"),
-                                always_char));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                                  ACE_TEXT ("TAO_UIPMC_Protocol_Factory::init - ")
+                                  ACE_TEXT ("ignoring invalid -ORBListenerInterfaces %C\n"),
+                                  always_char));
+                }
             }
 
           arg_shifter.consume_arg ();

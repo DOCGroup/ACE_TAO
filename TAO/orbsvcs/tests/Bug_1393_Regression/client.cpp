@@ -8,12 +8,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb_ = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb_ = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb_->resolve_initial_references ("InterfaceRepository");
 
-      CORBA::Repository_var repo_ = CORBA::Repository::_narrow (object.in ());
+      CORBA::Repository_var const repo_ = CORBA::Repository::_narrow (object.in ());
 
 
       CORBA::ContainedSeq_var interfaces =

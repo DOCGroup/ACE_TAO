@@ -68,13 +68,17 @@ test_i::method ()
     if (debug)
       {
         if (lane)
-          ACE_DEBUG ((LM_DEBUG,
-                      "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
-                      lane->pool ().id (),
-                      lane->id ()));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
+                        lane->pool ().id (),
+                        lane->id ()));
+          }
         else
-          ACE_DEBUG ((LM_DEBUG,
-                      "test_i::method request in thread %t (default thread pool)\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "test_i::method request in thread %t (default thread pool)\n"));
+          }
       }
 }
 
@@ -82,8 +86,10 @@ void
 test_i::shutdown ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "test_i::shutdown\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "test_i::shutdown\n"));
+    }
 
   this->orb_->shutdown (false);
 }
@@ -197,7 +203,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id_act =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
   test_var test =
     test::_narrow (object.in ());
@@ -281,7 +287,7 @@ rt_poa (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id_act =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
   test_var test =
     test::_narrow (object.in ());

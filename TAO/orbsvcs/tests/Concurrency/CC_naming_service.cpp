@@ -83,8 +83,10 @@ CC_naming_service::get_obj_from_name (const char *c_name,
           obj = my_name_client_->resolve (ns_name);
         }
       if (CORBA::is_nil (obj.in ()))
+      {
         ACE_DEBUG((LM_DEBUG,
                    "OBJ was nill (aieee)\n"));
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -141,9 +143,11 @@ CC_naming_service::init_naming_service ()
         (factory_obj.in ());
 
       if (CORBA::is_nil (this->factory_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not resolve lock set factory in Naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not resolve lock set factory in Naming service\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {

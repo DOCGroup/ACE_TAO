@@ -1,10 +1,10 @@
 #include "Sender.h"
 
 Sender::Sender (CORBA::ORB_ptr orb)
-  :  message_count_ (0)
-  ,  byte_count_ (0)
+  :  message_count_ {}
+  ,  byte_count_ {}
   ,  orb_ (CORBA::ORB::_duplicate (orb))
-  ,  is_done_ (false)
+  ,  is_done_ {}
 {
 }
 
@@ -68,6 +68,8 @@ Sender::shutdown ()
                  this->mutex_);
 
       if (this->is_done_ == false)
+      {
         this->is_done_ = true;
+      }
     }
 }

@@ -60,15 +60,21 @@ FTP_Client_Callback::handle_timeout (void *)
                 }
             }
           else
+          {
             return 0;
+          }
         }
       else
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+      }
     }
   mb.wr_ptr (n);
-  int result = this->protocol_object_->send_frame (std::addressof (mb));
+  int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
+  }
   ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
   return 0;
 }
@@ -190,10 +196,12 @@ Client::bind_to_server (char const *name)
     {
       // Initialize the naming services
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       CosNaming::Name server_mmdevice_name (1);
       server_mmdevice_name.length (1);
@@ -205,10 +213,12 @@ Client::bind_to_server (char const *name)
         AVStreams::MMDevice::_narrow (server_mmdevice_obj.in ());
 
       if (CORBA::is_nil (this->server_mmdevice_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not resolve Server_Mmdevice in Naming service <%C>\n",
-                           name),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not resolve Server_Mmdevice in Naming service <%C>\n",
+                             name),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -305,29 +315,39 @@ Client::run ()
                                      flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind_devs for client_mmdevice failed\n"),-1);
+      }
       if (this->bind_to_server ("Server_MMDevice1") == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Error binding to the naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Error binding to the naming service\n"),
+                            -1);
+        }
       result = this->streamctrl_.bind_devs (AVStreams::MMDevice::_nil (),
                                             this->server_mmdevice_.in (),
                                             the_qos.inout (),
                                             flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"(%N,%l) streamctrl::bind_devs for mmdevice 1 failed\n"),-1);
+      }
       if (this->bind_to_server ("Server_MMDevice2") == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Error binding to the naming service\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Error binding to the naming service\n"),
+                            -1);
+        }
       result = this->streamctrl_.bind_devs (AVStreams::MMDevice::_nil (),
                                             this->server_mmdevice_.in (),
                                             the_qos.inout (),
                                             flow_spec);
 
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"(%N,%l) streamctrl::bind_devs for mmdevice 2 failed\n"),-1);
+      }
       AVStreams::flowSpec start_spec (1);
       start_spec.length (1);
       start_spec [0] = CORBA::string_dup (this->flowname_);
@@ -375,10 +395,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int result = 0;
   result = CLIENT::instance ()->init (argc, argv);
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);
+  }
   result = CLIENT::instance ()->run ();
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
+  }
 
   CLIENT::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

@@ -159,7 +159,7 @@ private:
   size_t size_;
 
   /// Keeps track of the current top of stack.
-  size_t top_;
+  size_t top_ {};
 
   /// Holds the stack's contents.
   T *stack_;
@@ -287,7 +287,7 @@ private:
   size_t size_;
 
   /// Keeps track of the current top of stack.
-  size_t top_;
+  size_t top_ {};
 
   /// Holds the stack's contents.
   T stack_[ACE_SIZE];
@@ -489,7 +489,7 @@ private:
   ACE_Node<T> *head_ {};
 
   /// Current size of the stack.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Allocation strategy of the stack.
   ACE_Allocator *allocator_;
@@ -983,7 +983,7 @@ protected:
   T *head_;
 
   /// Size of this list.
-  size_t size_;
+  size_t size_ {};
 
   /// Allocation Strategy of the queue.
   ACE_Allocator *allocator_;
@@ -1270,7 +1270,7 @@ protected:
   ssize_t next_;
 
   /// The number of non free items that the iterator had pointed at.
-  size_t iterated_items_;
+  size_t iterated_items_ {};
 
   /// Dump the state of an object.
   void dump_i () const;
@@ -1472,14 +1472,14 @@ private:
   struct
   {
     /// Item in the set.
-    T item_;
+    T item_ {};
 
     /// Keeps track of whether this item is in use or not.
     int is_free_;
   } search_structure_[ACE_SIZE];
 
   /// Current size of the set.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Maximum size of the set.
   size_t max_size_;
@@ -1678,7 +1678,7 @@ private:
   struct Search_Structure
   {
     /// Item in the set.
-    T item_;
+    T item_ {};
 
     /// Keeps track of whether this item is in use or not.
     int is_free_;
@@ -1688,7 +1688,7 @@ private:
   Search_Structure *search_structure_ {};
 
   /// Current size of the set.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Maximum size of the set.
   size_t max_size_;
@@ -1916,7 +1916,7 @@ private:
   ACE_DNode<T> *tail_ {};
 
   /// Current size of the set.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Allocation strategy of the set.
   ACE_Allocator *allocator_;

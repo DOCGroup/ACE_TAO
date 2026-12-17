@@ -59,7 +59,7 @@ protected:
   Heap & timer_heap_;
 
   /// Position in the array where the iterator is at
-  size_t position_;
+  size_t position_ {};
 };
 
 /**

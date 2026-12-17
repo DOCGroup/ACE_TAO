@@ -36,7 +36,7 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 private:
-  int handled_;
+  int handled_ {};
 
   static int task_count_;
 };
@@ -96,7 +96,9 @@ Test_Task::svc ()
       // ACE_DEBUG ((LM_DEBUG, "(%t) calling notify %d\n", i));
 
       if (this->reactor ()->notify (this, ACE_Event_Handler::READ_MASK) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%t) %p\n", "notify"), -1);
+      }
 
       // ACE_DEBUG ((LM_DEBUG, "(%t) leaving notify %d\n", i));
     }
@@ -165,8 +167,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_Reactor *react1 = ACE_Reactor::instance ();
   ACE_Reactor *react2 = new ACE_Reactor ();
-  Test_Task tt1[MAX_TASKS];
-  Test_Task tt2[MAX_TASKS];
+  Test_Task tt1[MAX_TASKS] {};
+  Test_Task tt2[MAX_TASKS] {};
 
   for (int i = 0; i < MAX_TASKS; i++)
     {
@@ -176,11 +178,15 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (worker), static_cast<void *> (react1), THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    }
 
   else if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (worker), static_cast<void *> (react2), THR_NEW_LWP) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
   ACE_DEBUG ((LM_DEBUG, "(%t) done\n"));

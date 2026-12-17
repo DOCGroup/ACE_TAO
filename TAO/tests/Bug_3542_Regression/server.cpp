@@ -16,7 +16,7 @@ ACE_TCHAR const * const scpc_unloadOrb = ACE_REMOVE_SERVICE_DIRECTIVE ("testDllO
 int
 ACE_TMAIN (int, ACE_TCHAR **)
 {
-  int result = 0;
+  int result {};
 #if 0
   ACE_Service_Config serviceConfig;
 

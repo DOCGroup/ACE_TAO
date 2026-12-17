@@ -81,7 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (callee_i);
 
-      CORBA::Object_var object_act = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
       Callee_var callee = Callee::_narrow (object_act.in ());
 
@@ -95,9 +95,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var str = _orb->object_to_string(callee.in ());
           FILE *output_file= ACE_OS::fopen ("ior", "w");
           if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                              "Cannot open output file for writing IOR: ior\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                "Cannot open output file for writing IOR: ior\n"),
+                                1);
+            }
           ACE_OS::fprintf (output_file, "%s", str.in ());
           ACE_OS::fclose (output_file);
         }

@@ -167,7 +167,9 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
             {
               if (bands[i].low <= priority &&
                   bands[i].high >= priority)
-                return;
+                {
+                  return;
+                }
             }
 
           throw ::CORBA::BAD_PARAM ();
@@ -409,7 +411,9 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
                            TAO_PriorityBandedConnectionPolicy *priority_bands)
 {
   if (priority_bands == nullptr)
-    return 1;
+    {
+      return 1;
+    }
 
   RTCORBA::PriorityBands &bands =
     priority_bands->priority_bands_rep ();
@@ -420,7 +424,9 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
     {
       if (bands[i].low <= lane->lane_priority () &&
           bands[i].high >= lane->lane_priority ())
-        return 1;
+        {
+          return 1;
+        }
     }
 
   return 0;

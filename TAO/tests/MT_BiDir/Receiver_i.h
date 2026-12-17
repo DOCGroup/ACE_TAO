@@ -25,8 +25,8 @@ public:
 
 private:
   TAO_SYNCH_MUTEX mutex_;
-  CORBA::ULong message_count_;
-  CORBA::ULong byte_count_;
+  CORBA::ULong message_count_ {};
+  CORBA::ULong byte_count_ {};
 };
 
 #include /**/ "ace/post.h"

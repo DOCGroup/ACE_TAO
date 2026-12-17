@@ -53,7 +53,7 @@ private:
 };
 
 // 2. Establish the number of threads.
-static const int nthreads = 4;
+static constexpr int nthreads = 4;
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -70,7 +70,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     mgr->activate();
 
     if (parse_args (argc, argv) != 0)
-      return 1;
+      {
+        return 1;
+      }
 
     // Create a servant.
     PortableServer::Servant_var<Messenger_i> messenger_servant = new Messenger_i;

@@ -46,7 +46,7 @@ private:
   Fl_Roller* y_roller_;
   // The rollers
 
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
   // The server.
 };
 

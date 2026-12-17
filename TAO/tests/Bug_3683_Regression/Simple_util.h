@@ -53,11 +53,11 @@ private:
 
   /// A holder of the servant that does ref counting for him.
   using Servant_var = TAO_Intrusive_Ref_Count_Handle<Servant>;
-  Servant_var servant_;
+  Servant_var servant_ {};
 
   /// The ORB manager - a helper class for accessing the POA and
   /// registering objects.
-  TAO_ORB_Manager orb_manager_;
+  TAO_ORB_Manager orb_manager_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TCHAR *ior_output_file_ {};
@@ -123,7 +123,7 @@ private:
   int parse_args ();
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// # of arguments on the command line.
   int argc_ {};
@@ -136,7 +136,7 @@ private:
 
   /// Server object
   using ServerInterface_var = TAO_Intrusive_Ref_Count_Handle<ServerInterface>;
-  ServerInterface_var server_;
+  ServerInterface_var server_ {};
 
   /// Flag to use the naming service
   int naming_ {};

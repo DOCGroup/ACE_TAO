@@ -132,8 +132,8 @@ Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent co
   received_++;
 
   CORBA::ULong id = 0;
-  CORBA::ULong group = 0;
-  CORBA::ULong type = 0;
+  CORBA::ULong group {};
+  CORBA::ULong type {};
 
   ACE_ASSERT(event.filterable_data.length() == 3);
   ACE_ASSERT(std::strcmp(event.filterable_data[0].name.in(), "id") == 0);
@@ -144,12 +144,18 @@ Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent co
   event.filterable_data[2].value >>= type;
 
   if (consumerFilter_ == OrOp)
-    validate(type != 1 || group != 1);
+    {
+      validate(type != 1 || group != 1);
+    }
   else if (consumerFilter_ == AndOp)
-    validate(type != 1 && group != 1);
+    {
+      validate(type != 1 && group != 1);
+    }
 
   if (supplierFilter_ == OrOp)
-    validate(type != 0 || group != 0);
+    {
+      validate(type != 0 || group != 0);
+    }
   else if (supplierFilter_ == AndOp)
     validate(type != 0 && group != 0);
 

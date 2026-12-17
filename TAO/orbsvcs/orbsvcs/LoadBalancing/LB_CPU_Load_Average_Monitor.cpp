@@ -19,7 +19,7 @@ TAO_LB_CPU_Load_Average_Monitor::TAO_LB_CPU_Load_Average_Monitor (
 
   if (location_id == nullptr)
     {
-      char host[MAXHOSTNAMELEN + 1];
+      char host[MAXHOSTNAMELEN + 1] {};
       if (ACE_OS::hostname (host, sizeof (host)) != 0)
         {
           // Couldn't determine hostname.  Use the current time
@@ -45,7 +45,9 @@ TAO_LB_CPU_Load_Average_Monitor::TAO_LB_CPU_Load_Average_Monitor (
       this->location_[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(location_id));
 
       if (location_kind != nullptr)
+      {
         this->location_[0].kind = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(location_kind));
+      }
     }
 }
 
@@ -69,7 +71,7 @@ TAO_LB_CPU_Load_Average_Monitor::the_location ()
 CosLoadBalancing::LoadList *
 TAO_LB_CPU_Load_Average_Monitor::loads ()
 {
-  CORBA::Float load = 0;
+  CORBA::Float load {};
 
   // Obtain the number of processors each time a load is computed.
   // The idea is to take into account the processor failures that can
@@ -109,7 +111,7 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
   //
   // @todo Make this configurable so that the load average over the
   //       last 5 and 15 minutes can be used instead.
-  double loadavg[1];
+  double loadavg[1] {};
 
 # if defined (ACE_LINUX) \
      && ((defined (__GLIBC__) && defined (__GLIBC_MINOR__) \
@@ -140,7 +142,7 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
 
 #   if defined (ACE_LACKS_GETLOADAVG)
 
-  int const samples = 0;
+  int const samples {};
 
 #   else
 
@@ -159,7 +161,9 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
       ACE_ASSERT (num_processors > 0);
 
       if (num_processors > 0)
-        load = loadavg[0] / num_processors;
+        {
+          load = loadavg[0] / num_processors;
+        }
       else
         throw CORBA::TRANSIENT ();  // Correct exception?
     }
@@ -168,7 +172,7 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
 
 #elif defined (__NetBSD__) || defined (__APPLE__)
 
-  double loadavg[1];
+  double loadavg[1] {};
 
   int const samples = ::getloadavg (loadavg, 1);
 
@@ -186,7 +190,9 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
       ACE_ASSERT (num_processors > 0);
 
       if (num_processors > 0)
-        load = loadavg[0] / num_processors;
+        {
+          load = loadavg[0] / num_processors;
+        }
       else
         throw CORBA::TRANSIENT ();  // Correct exception?
     }

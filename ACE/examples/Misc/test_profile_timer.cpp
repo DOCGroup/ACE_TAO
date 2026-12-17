@@ -15,11 +15,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (int i = 0; i < iterations; i++)
+  {
     ACE_OS::getpid ();
+  }
 
   timer.stop ();
 
-  ACE_Profile_Timer::ACE_Elapsed_Time et;
+  ACE_Profile_Timer::ACE_Elapsed_Time et {};
 
   timer.elapsed_time (et);
 

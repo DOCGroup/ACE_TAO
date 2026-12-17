@@ -46,7 +46,7 @@ CEC_Counting_Consumer::disconnect ()
 void
 CEC_Counting_Consumer::dump_results (int expected_count, int tolerance)
 {
-  int diff = this->event_count - expected_count;
+  int const diff = this->event_count - expected_count;
   if (diff > tolerance || diff < -tolerance)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -152,7 +152,9 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
     this->supplier_proxy_->try_pull (has_event);
 
   if (has_event)
+  {
     this->event_count++;
+  }
 
   return event._retn ();
 }
@@ -160,7 +162,7 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
 void
 CEC_Pull_Counting_Consumer::dump_results (int expected_count, int tolerance)
 {
-  int diff = this->event_count - expected_count;
+  int const diff = this->event_count - expected_count;
   if (diff > tolerance || diff < -tolerance)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -230,7 +232,7 @@ CEC_Counting_Consumer_Task::run ()
 
   int stop = 0;
   do {
-    CORBA::Boolean has_event;
+    CORBA::Boolean has_event {};
     CORBA::Any_var event =
       this->consumer_->try_pull (has_event);
 

@@ -59,15 +59,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (::parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var obj =
         orb->string_to_object (ior);
 
       if (CORBA::is_nil (obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Nil server object reference\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Nil server object reference\n"),
+                            -1);
+        }
 
       TX_Object_var txObject =
         TX_Object::_narrow (obj.in ());

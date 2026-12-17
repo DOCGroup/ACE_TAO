@@ -57,7 +57,9 @@ Time_Date_Client_i::run (char const *name,
                   str_var.in()));
 
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
     }
   catch (CORBA::UserException const &range_ex)
     {

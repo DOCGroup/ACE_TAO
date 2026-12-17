@@ -18,7 +18,7 @@ ACE_CString outfile;
 #if defined (ACE_HAS_SSL) && ACE_HAS_SSL == 1
 int ssl_mode = ACE_SSL_Context::SSLv23;
 bool verify_peer = true;
-bool ignore_verify = false;
+bool ignore_verify {};
 ACE_CString certificate;
 ACE_CString private_key;
 ACE_CString ca_location;
@@ -139,7 +139,9 @@ class My_HTTP_RequestHandler
             std::cout << this->in_length_ << "] " << ((this->read_length_ * 100) / this->in_length_) << "%";
           }
         else
+        {
           std::cout << "???]";
+        }
         std::cout.flush ();
       }
 
@@ -151,7 +153,7 @@ class My_HTTP_RequestHandler
       }
 
   private:
-    int in_length_;
+    int in_length_ {};
     int read_length_;
 };
 
@@ -194,7 +196,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"), ACE::HTTPS::Context::instance ().has_trusted_ca ()));
     }
   if (ignore_verify)
+  {
     ACE::INet::SSL_CallbackManager::instance ()->set_certificate_callback (new ACE::INet::SSL_CertificateAcceptor);
+  }
 #endif
 
   std::cout << "Starting..." << std::endl;
@@ -269,7 +273,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           if (!outfile.empty ())
             std::cout << '\'' << outfile.c_str () << '\'' << std::endl;
           else
+          {
             std::cout << "(stdout)" << std::endl;
+          }
 
           (*sout) << urlin->rdbuf ();
           sout->flush ();

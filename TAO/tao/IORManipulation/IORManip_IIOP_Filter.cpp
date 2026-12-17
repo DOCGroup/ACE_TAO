@@ -177,7 +177,7 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
 
   // Get the endpoints tagged component
   TAO_Tagged_Components const &comps = profile->tagged_components ();
-  IOP::TaggedComponent tagged_component;
+  IOP::TaggedComponent tagged_component {};
   tagged_component.tag = TAO_TAG_ENDPOINTS;
 
   if (comps.get_component (tagged_component))
@@ -192,13 +192,17 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
       // Extract the Byte Order.
       CORBA::Boolean byte_order {};
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
+      {
         return 0;
+      }
 
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       if (!(in_cdr >> endpoints))
+      {
         return 0;
+      }
     }
   else
     {
@@ -229,7 +233,7 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
   new_profile->tagged_components () = comps;
 
   // Set the endpoints component to an empty list
-  IOP::TaggedComponent tagged_component;
+  IOP::TaggedComponent tagged_component {};
   tagged_component.tag = TAO_TAG_ENDPOINTS;
   new_profile->tagged_components ().set_component (tagged_component);
 

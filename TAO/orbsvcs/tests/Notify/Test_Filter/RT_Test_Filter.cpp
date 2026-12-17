@@ -34,7 +34,9 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
   for (CORBA::ULong i = 0; i < constraint_list.length (); ++i)
     {
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%t) received  = %s\n", constraint_list[i].constraint_expr.in ()));
+      }
 
       // Check Poolid
       if (ACE_OS::strncmp (constraint_list[i].constraint_expr.in (), PoolId_prefix, poolId_index) == 0)
@@ -44,7 +46,9 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
               this->expected_pool_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[poolId_index]);
 
               if (TAO_debug_level > 0)
+              {
                 ACE_DEBUG ((LM_DEBUG, "(%t) Parsed Pool Id = %d\n", this->expected_pool_id_));
+              }
             }
         }
       // Check Poolid
@@ -55,7 +59,9 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
               this->expected_lane_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[laneId_index]);
 
               if (TAO_debug_level > 0)
+              {
                 ACE_DEBUG ((LM_DEBUG, "(%t) Parsed Lane Id = %d\n", this->expected_lane_id_));
+              }
             }
         }
     }
@@ -119,13 +125,15 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
                       CORBA::INTERNAL ());
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "TAO_Notify_Tests_RT_Test_Filter (%x) ::match_structured (%t)\n", this));
+  }
 
   TAO_Root_POA *poa = dynamic_cast<TAO_Root_POA*>(this->_default_POA ());
 
   ACE_ASSERT (poa != nullptr);
 
-  CORBA::ORB_ptr orb = poa->orb_core ().orb ();
+  CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
 
   CORBA::Object_var object =
     orb->resolve_initial_references ("RTCurrent");
@@ -148,12 +156,14 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
     {
       if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
         {
-          CORBA::Short event_priority = 0;
+          CORBA::Short event_priority {};
           prop_seq[i].value >>= event_priority;
 
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG,"(%P, %t) Event at %d priority, expected at %d\n",
-                        current->the_priority (), event_priority));
+            {
+              ACE_DEBUG ((LM_DEBUG,"(%P, %t) Event at %d priority, expected at %d\n",
+                          current->the_priority (), event_priority));
+            }
 
           if (current->the_priority () != event_priority)
             {
@@ -168,38 +178,46 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
   if (lane)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t) Expected (pool = %d; lane = %d), Received (pool = %d; lane = %d)\n",
-                    this->expected_pool_id_,
-                    this->expected_lane_id_,
-                    lane->pool ().id (),
-                    lane->id ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t) Expected (pool = %d; lane = %d), Received (pool = %d; lane = %d)\n",
+                      this->expected_pool_id_,
+                      this->expected_lane_id_,
+                      lane->pool ().id (),
+                      lane->id ()));
+        }
 
       if (this->expected_lane_id_ != lane->id ()
           ||
           this->expected_pool_id_ != lane->pool ().id ())
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t) Error: Expected (pool = %d; lane = %d), Received (pool = %d; lane = %d)\n",
-                    this->expected_pool_id_,
-                    this->expected_lane_id_,
-                    lane->pool ().id (),
-                    lane->id ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t) Error: Expected (pool = %d; lane = %d), Received (pool = %d; lane = %d)\n",
+                      this->expected_pool_id_,
+                      this->expected_lane_id_,
+                      lane->pool ().id (),
+                      lane->id ()));
+        }
     }
   else
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t)(default thread pool) Expected (pool = %d; lane = %d)\n",
-                    this->expected_pool_id_,
-                    this->expected_lane_id_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t)(default thread pool) Expected (pool = %d; lane = %d)\n",
+                      this->expected_pool_id_,
+                      this->expected_lane_id_));
+        }
 
       if (this->expected_lane_id_ != 0
           ||
           this->expected_pool_id_ != 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    " (%t) Error: (default thread pool) Expected (pool = %d; lane = %d)\n",
-                    this->expected_pool_id_,
-                    this->expected_lane_id_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      " (%t) Error: (default thread pool) Expected (pool = %d; lane = %d)\n",
+                      this->expected_pool_id_,
+                      this->expected_lane_id_));
+        }
     }
 
   return 1;

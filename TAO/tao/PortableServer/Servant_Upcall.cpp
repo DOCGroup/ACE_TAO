@@ -39,7 +39,7 @@ namespace TAO
     {
       while (1)
         {
-          bool wait_occurred_restart_call = false;
+          bool wait_occurred_restart_call {};
 
           int const result =
             this->prepare_for_upcall_i (key,
@@ -73,7 +73,7 @@ namespace TAO
       bool &wait_occurred_restart_call)
     {
       // Acquire the object adapter lock first.
-      int result = this->object_adapter_->lock ().acquire ();
+      int const result = this->object_adapter_->lock ().acquire ();
       if (result == -1)
         // Locking error.
         throw ::CORBA::OBJ_ADAPTER ();

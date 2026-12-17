@@ -37,7 +37,10 @@ namespace ACE
     typename BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::int_type
     BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::overflow (int_type c)
       {
-        if (!(this->mode_ & ios_type::out)) return char_traits::eof ();
+        if (!(this->mode_ & ios_type::out))
+          {
+            return char_traits::eof ();
+          }
 
         if (c != char_traits::eof ())
         {
@@ -53,7 +56,10 @@ namespace ACE
     typename BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::int_type
     BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::underflow ()
       {
-        if (!(this->mode_ & ios_type::in)) return char_traits::eof ();
+        if (!(this->mode_ & ios_type::in))
+          {
+            return char_traits::eof ();
+          }
 
         if (this->gptr () && (this->gptr () < this->egptr ()))
           {
@@ -61,7 +67,10 @@ namespace ACE
           }
 
         int putback = int (this->gptr () - this->eback ());
-        if (putback > 4) putback = 4;
+        if (putback > 4)
+          {
+            putback = 4;
+          }
 
         ACE_OS::memmove (this->buffer_.get () + (4 - putback),
                          this->gptr () - putback,
@@ -104,7 +113,10 @@ namespace ACE
       {
         if (this->pptr () && this->pptr () > this->pbase ())
         {
-          if (this->flush_buffer () == -1) return -1;
+          if (this->flush_buffer () == -1)
+            {
+              return -1;
+            }
         }
         return 0;
       }
