@@ -48,9 +48,9 @@ class ACE_Export ACE_DLL_Handle
 {
 public:
   ACE_DLL_Handle (ACE_DLL_Handle const &) = delete;
-  void operator= (ACE_DLL_Handle const &) = delete;
+  ACE_DLL_Handle &operator= (ACE_DLL_Handle const &) = delete;
   ACE_DLL_Handle (ACE_DLL_Handle &&) = delete;
-  void operator= (ACE_DLL_Handle &&) = delete;
+  ACE_DLL_Handle &operator= (ACE_DLL_Handle &&) = delete;
   /// Error stack. Fixed size should suffice. Ignores any errors exceeding the size.
   using ERROR_STACK = ACE_Fixed_Stack<ACE_TString, 10>;
 
@@ -227,9 +227,9 @@ class ACE_Export ACE_DLL_Manager
 {
 public:
   ACE_DLL_Manager (ACE_DLL_Manager const &) = delete;
-  void operator= (ACE_DLL_Manager const &) = delete;
+  ACE_DLL_Manager &operator= (ACE_DLL_Manager const &) = delete;
   ACE_DLL_Manager (ACE_DLL_Manager &&) = delete;
-  void operator= (ACE_DLL_Manager &&) = delete;
+  ACE_DLL_Manager &operator= (ACE_DLL_Manager &&) = delete;
   friend class ACE_Framework_Repository;
   friend class ACE_Object_Manager;
 

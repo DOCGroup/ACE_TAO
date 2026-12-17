@@ -35,6 +35,7 @@ public:
 
   TAO_Seq_Out_T &operator= (TAO_Seq_Out_T<T> const &);
   TAO_Seq_Out_T &operator= (T *);
+  TAO_Seq_Out_T &operator= (T_var const &) = delete;
 
   operator T *& ();
   T * operator-> ();

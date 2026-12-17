@@ -152,9 +152,7 @@ TAO_AV_TCP_Transport::recv (iovec *iov,
 
 // TAO_AV_TCP_Protocol_Factory
 
-TAO_AV_TCP_Factory::TAO_AV_TCP_Factory ()
-{
-}
+TAO_AV_TCP_Factory::TAO_AV_TCP_Factory () = default;
 
 TAO_AV_TCP_Factory::~TAO_AV_TCP_Factory () = default;
 
@@ -486,9 +484,7 @@ TAO_AV_TCP_Base_Acceptor::make_svc_handler (TAO_AV_TCP_Flow_Handler *&handler)
 
 // TAO_AV_TCP_Acceptor
 
-TAO_AV_TCP_Acceptor::TAO_AV_TCP_Acceptor ()
-{
-}
+TAO_AV_TCP_Acceptor::TAO_AV_TCP_Acceptor () = default;
 
 TAO_AV_TCP_Acceptor::~TAO_AV_TCP_Acceptor () = default;
 

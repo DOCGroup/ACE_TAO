@@ -28,6 +28,7 @@ public:
   Grid_Factory_i (Grid_Factory_i const&) = delete;
   Grid_Factory_i (Grid_Factory_i&&) = delete;
   Grid_Factory_i& operator= (Grid_Factory_i&&) = delete;
+  Grid_Factory_i& operator= (Grid_Factory_i const&) = delete;
 
   /// This function creates and returns a <Grid>.
   Grid_ptr make_grid (CORBA::Short,

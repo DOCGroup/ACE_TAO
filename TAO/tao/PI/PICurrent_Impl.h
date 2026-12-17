@@ -43,7 +43,7 @@ namespace TAO
   {
   public:
     PICurrent_Impl (PICurrent_Impl const &) = delete;
-    void operator= (PICurrent_Impl const &) = delete;
+    PICurrent_Impl &operator= (PICurrent_Impl const &) = delete;
     PICurrent_Impl (PICurrent_Impl &&) = delete;
     void operator= (PICurrent_Impl &&) = delete;
     PICurrent_Impl (TAO_ORB_Core *orb_core= nullptr,

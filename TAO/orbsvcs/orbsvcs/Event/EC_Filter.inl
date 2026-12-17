@@ -35,8 +35,6 @@ TAO_EC_Filter::matches (RtecEventComm::EventHeader const &rhs, RtecEventComm::Ev
 }
 
 ACE_INLINE
-TAO_EC_Null_Filter::TAO_EC_Null_Filter ()
-{
-}
+TAO_EC_Null_Filter::TAO_EC_Null_Filter () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

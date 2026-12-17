@@ -14,9 +14,7 @@ char * Test_Dummy_i::getMessage ()
    return CORBA::string_dup("Test::Dummy---->Hello World");
 }
 
-Test_Time_i::Test_Time_i ()
-{
-}
+Test_Time_i::Test_Time_i () = default;
 
 Test_Time_i::~Test_Time_i () = default;
 

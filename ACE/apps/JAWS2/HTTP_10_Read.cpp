@@ -7,9 +7,7 @@
 
 // --------------- READ TASK ----------------------
 
-JAWS_HTTP_10_Read_Task::JAWS_HTTP_10_Read_Task ()
-{
-}
+JAWS_HTTP_10_Read_Task::JAWS_HTTP_10_Read_Task () = default;
 
 JAWS_HTTP_10_Read_Task::~JAWS_HTTP_10_Read_Task () = default;
 

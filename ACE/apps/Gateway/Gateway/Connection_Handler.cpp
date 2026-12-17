@@ -42,9 +42,7 @@ Connection_Handler::total_bytes (size_t bytes)
   this->total_bytes_ += bytes;
 }
 
-Connection_Handler::Connection_Handler ()
-{
-}
+Connection_Handler::Connection_Handler () = default;
 
 Connection_Handler::Connection_Handler (Connection_Config_Info const &pci)
   : local_addr_ (pci.local_port_),

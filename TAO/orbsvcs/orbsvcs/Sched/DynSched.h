@@ -36,7 +36,7 @@ class TAO_RTSched_Export ACE_DynScheduler
 public:
   ACE_DynScheduler (const ACE_DynScheduler &) = delete;
   ACE_DynScheduler (ACE_DynScheduler &&) = delete;
-  ACE_DynScheduler &operator= (const ACE_DynScheduler &) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler const &) = delete;
   ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
   using handle_t = RtecScheduler::handle_t;
   using Dependency_Info = RtecScheduler::Dependency_Info;

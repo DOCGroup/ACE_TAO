@@ -39,7 +39,7 @@ namespace TAO
   {
   public:
     ORBInitializer_Registry (ORBInitializer_Registry const &) = delete;
-    void operator= (ORBInitializer_Registry const &) = delete;
+    ORBInitializer_Registry &operator= (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry (ORBInitializer_Registry &&) = delete;
     void operator= (ORBInitializer_Registry &&) = delete;
     ORBInitializer_Registry ();

@@ -736,9 +736,7 @@ LoggingWorker::end ()
     }
 }
 
-Worker::Worker ()
-{
-}
+Worker::Worker () = default;
 
 void
 Worker::orb (CORBA::ORB_ptr orb)

@@ -82,6 +82,7 @@ public:
    * reallocate a new @c array_, and then copy the contents of @a s.
    */
   void operator= (ACE_Array_Base<T> const &s);
+  void operator= (ACE_Array_Base<T> &&) = delete;
 
   /// Clean up the array (e.g., delete dynamically allocated memory).
   ~ACE_Array_Base ();
