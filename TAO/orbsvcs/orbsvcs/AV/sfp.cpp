@@ -1144,7 +1144,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
           // Also reduce the number of credits.
           if (this->max_credit_ > 0)
           {
-            this->current_credit_--;
+            --this->current_credit_;
           }
         }
     }

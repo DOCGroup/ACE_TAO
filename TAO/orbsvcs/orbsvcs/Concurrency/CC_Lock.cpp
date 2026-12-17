@@ -87,7 +87,7 @@ CC_Lock::unlock ()
     throw CORBA::INTERNAL ();
   }
 
-  lock_held_--;
+  --lock_held_;
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
@@ -145,7 +145,7 @@ CC_Lock::GetLocksHeld ()
 void
 CC_Lock::DecLocksHeld ()
 {
-  this->lock_held_--;
+  --this->lock_held_;
 }
 
 void

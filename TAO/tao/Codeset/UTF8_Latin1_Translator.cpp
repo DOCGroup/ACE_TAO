@@ -120,7 +120,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
   if (len > 0 && len <= cdr.length())
     {
       // detract terminating '\0' from length
-      len--;
+      --len;
       try
         {
           x.resize (len);

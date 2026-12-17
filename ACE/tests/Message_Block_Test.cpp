@@ -152,7 +152,7 @@ Worker_Task::svc ()
           ACE_Message_Block *dup;
 
           // Enqueue <current_count> duplicates with msg_priority == 1.
-          for (i = current_count; i > 0; i--)
+          for (i = current_count; i > 0; --i)
             {
               ACE_ALLOCATOR_RETURN (dup,
                                     mb->duplicate (),
@@ -184,7 +184,7 @@ Worker_Task::svc ()
                       current_count));
 
           // Dequeue the same <current_count> duplicates.
-          for (i = current_count; i > 0; i--)
+          for (i = current_count; i > 0; --i)
             {
               if (-1 == this->msg_queue ()->dequeue_head (dup))
                 {

@@ -1054,7 +1054,7 @@ RR_Object_Group::unbind (char const *id)
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
     {
-      this->next_--;
+      --this->next_;
     }
   else if (curr_size == 0)
     {

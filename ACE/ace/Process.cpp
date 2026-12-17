@@ -434,7 +434,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         if (!options.handle_inheritance ())
           {
             // Set close-on-exec for all FDs except standard handles
-            for (int i = ACE::max_handles () - 1; i >= 0; i--)
+            for (int i = ACE::max_handles () - 1; i >= 0; --i)
               {
                 if (i == ACE_STDIN || i == ACE_STDOUT || i == ACE_STDERR)
                 {

@@ -326,7 +326,7 @@ Server_Service_Handler::handle_read_stream(
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  this->pending_reads_--;
+  --this->pending_reads_;
 
   if (!result.success () || 0 == result.bytes_transferred ())
   {
@@ -393,7 +393,7 @@ Server_Service_Handler::handle_write_stream (
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  this->pending_writes_--;
+  --this->pending_writes_;
 
   if (!result.success () || 0 == result.bytes_transferred ())
   {
@@ -654,7 +654,7 @@ Acceptor::accept (size_t bytes_to_read, const void *act)
     bytes_to_read, act);
   if (rc != 0)
     {
-      this->accept_cnt_--;
+      --this->accept_cnt_;
     }
 
   return rc;
@@ -775,7 +775,7 @@ Client_Service_Handler::handle_read_stream (
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  this->pending_reads_--;
+  --this->pending_reads_;
 
   if (!result.success () || 0 == result.bytes_transferred ())
   {
@@ -853,7 +853,7 @@ Client_Service_Handler::handle_write_stream (
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
-  this->pending_writes_--;
+  --this->pending_writes_;
 
   if (!result.success () || 0 == result.bytes_transferred ())
   {

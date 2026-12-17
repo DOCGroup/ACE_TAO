@@ -216,7 +216,7 @@ producer (Thread_Pool &thread_pool)
           // thread_pool.dump ();
 
                 // Send a shutdown message to the waiting threads and exit.
-          for (size_t i = thread_pool.thr_count (); i > 0; i--)
+          for (size_t i = thread_pool.thr_count (); i > 0; --i)
             {
               //FUZZ: disable check_for_NULL
               ACE_DEBUG ((LM_DEBUG,

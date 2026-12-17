@@ -204,7 +204,7 @@ template <class KEY, class DATA> int
 JAWS_Assoc_Array_Iterator<KEY,DATA>::last ()
 {
   this->j_ = this->aa_.maxsize_;
-  for (this->i_ = this->aa_.maxsize_; this->i_ > 0; this->i_--)
+  for (this->i_ = this->aa_.maxsize_; this->i_ > 0; --this->i_)
     {
       if (this->aa_.k_array_[this->i_-1] != 0)
         {
@@ -238,7 +238,7 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
 {
   if (this->i_ > 0)
     {
-      for (this->j_ = this->i_; this->i_ > 0; this->i_--)
+      for (this->j_ = this->i_; this->i_ > 0; --this->i_)
         {
           if (this->aa_.k_array_[this->i_-1] != 0)
             {
@@ -253,7 +253,7 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
     }
   else
     {
-      this->i_--;
+      --this->i_;
     }
 
   return 1;

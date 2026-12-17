@@ -64,7 +64,7 @@ Session::svc ()
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-        this->active_thread_count_--;
+        --this->active_thread_count_;
         if (this->more_work ())
           {
             return 0;

@@ -113,7 +113,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                     " traders.\n"));
       }
 
-  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; i--)
+  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; --i)
     {
       try
         {

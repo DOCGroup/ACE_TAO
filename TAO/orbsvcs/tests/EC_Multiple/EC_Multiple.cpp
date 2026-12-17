@@ -912,7 +912,7 @@ void
 Test_ECG::shutdown_supplier (void* /* supplier_cookie */,
                              RtecEventComm::PushConsumer_ptr consumer)
 {
-  this->running_suppliers_--;
+  --this->running_suppliers_;
   if (this->running_suppliers_ != 0)
   {
     return;
@@ -938,7 +938,7 @@ void
 Test_ECG::shutdown_consumer (int id)
 {
   ACE_DEBUG ((LM_DEBUG, "Shutdown consumer %d\n", id));
-  this->running_consumers_--;
+  --this->running_consumers_;
 
   if (this->running_consumers_ == 0)
     {
@@ -1380,7 +1380,7 @@ Test_Supplier::push (RtecEventComm::EventSet const& events)
       ACE_hrtime_t t = ACE_OS::gethrtime ();
       ORBSVCS_Time::hrtime_to_TimeT (s.header.creation_time, t);
 
-      this->message_count_--;
+      --this->message_count_;
 
       if (this->message_count_ < 0)
         {

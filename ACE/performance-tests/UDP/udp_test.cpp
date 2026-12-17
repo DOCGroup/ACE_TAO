@@ -288,7 +288,7 @@ Client::run ()
 
           tracking_last_over = true;
           since_over.start ();
-          i--;
+          --i;
           continue;
         }
 

@@ -125,7 +125,7 @@ MIF_Scheduler::wait ()
 void
 MIF_Scheduler::resume_main ()
 {
-  wait_--;
+  --wait_;
   wait_cond_.signal ();
 }
 

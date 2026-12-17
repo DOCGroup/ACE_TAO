@@ -1375,7 +1375,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
   // the search cardinality counter.
   if (return_value)
     {
-      this->search_card_--;
+      --this->search_card_;
       if (this->search_card_ == 0)
         {
           CORBA::String_var search_card =

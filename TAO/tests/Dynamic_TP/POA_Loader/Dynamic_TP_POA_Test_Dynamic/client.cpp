@@ -93,7 +93,7 @@ int ClientTask::svc ()
     ndx = client_num++;
   }
 
-  for (int i = 5; i > 0; i--)
+  for (int i = 5; i > 0; --i)
     {
       try
         {
@@ -171,7 +171,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      for (int i = 3; i > 0; i--)
+      for (int i = 3; i > 0; --i)
         {
           try
             {

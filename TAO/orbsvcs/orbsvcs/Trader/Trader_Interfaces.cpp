@@ -557,7 +557,7 @@ federated_query (CosTrading::LinkNameSeq const& links,
   CosTrading::PolicySeq policies_to_pass;
   policies.copy_to_pass (policies_to_pass, request_id);
 
-  for (int i = links.length () - 1; i >= 0; i--)
+  for (int i = links.length () - 1; i >= 0; --i)
     {
       CosTrading::OfferSeq* out_offers {};
       CosTrading::OfferIterator* out_offer_iter {};
@@ -1066,7 +1066,7 @@ resolve (CosTrading::TraderName const &name)
     {
       // Create a new Trader Name with the first link removed.
       CosTrading::TraderName trader_name (name.length () - 1);
-      for (int i = trader_name.length () - 1; i >= 0; i--)
+      for (int i = trader_name.length () - 1; i >= 0; --i)
         trader_name[i] = name[i + 1];
 
       return_value = remote_reg->resolve (trader_name);
