@@ -47,7 +47,7 @@ TAO_Interpreter::build_tree (char const *constraints)
 int
 TAO_Interpreter::is_empty_string (char const *str)
 {
-  bool return_value {};
+  int return_value = 0;
 
   if (str != nullptr)
     {

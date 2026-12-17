@@ -228,7 +228,7 @@ TAO_Property_Evaluator::~TAO_Property_Evaluator ()
 int
 TAO_Property_Evaluator::is_dynamic_property (int index)
 {
-  bool return_value {};
+  int return_value = 0;
   int num_properties = this->props_.length();
 
   // Ensure index is in bounds.
@@ -378,7 +378,7 @@ int
 TAO_Property_Evaluator_By_Name::
 is_dynamic_property(char const *property_name)
 {
-  bool predicate {};
+  int predicate = 0;
   int index {};
   CORBA::String_var prop_name (property_name);
 

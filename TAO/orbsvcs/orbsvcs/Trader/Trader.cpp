@@ -110,7 +110,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
   int return_value = 1;
 
   // Allow scoped identifiers
-  CORBA::Boolean done {};
+  CORBA::Boolean done = false;
   char const * pos =
     ACE_OS::strstr (ident,
                     double_colon);

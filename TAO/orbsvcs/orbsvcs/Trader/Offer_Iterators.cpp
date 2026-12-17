@@ -120,8 +120,8 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
     {
       CORBA::ULong offset {};
       CORBA::Boolean any_left {};
-      CosTrading::OfferIterator* iter = this->iters_.front ();
-      this->iters_.pop_front ();
+      CosTrading::OfferIterator* iter = nullptr;
+      this->iters_.dequeue_head (iter);
 
       // Determine how many offers we should retrieve from this
       // iterator.
