@@ -3251,7 +3251,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
     ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
 
   ACE_Array<ACE_TCHAR> msg_buf(total_buffer_size);
-  if (msg_buf.size() == 0)
+  if (msg_buf.empty ())
     {
       return -1;
     }

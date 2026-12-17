@@ -173,7 +173,7 @@ namespace
           }
       }
 
-    return (tcs.size () > 0);
+    return !tcs.empty ();
   }
 
   // For TC_Info_List whose elements are duplicated prior to addition,
@@ -1589,7 +1589,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       return false;
     }
 
-  if (indirect_infos.size () == 0)
+  if (indirect_infos.empty ())
     {
       cleanup_tc_info_list(direct_infos);
       return true;

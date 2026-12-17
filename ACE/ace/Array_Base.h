@@ -112,6 +112,9 @@ public:
    */
   int get (T &item, size_type slot) const;
 
+  /// Returns true if the array contains no elements.
+  bool empty () const noexcept;
+
   /// Returns the @c cur_size_ of the array.
   size_type size () const;
 

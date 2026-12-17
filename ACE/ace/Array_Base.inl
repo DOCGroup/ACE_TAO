@@ -66,6 +66,12 @@ ACE_Array_Base<T>::rend () const
   return const_reverse_iterator (this->begin ());
 }
 
+template <class T> ACE_INLINE bool
+ACE_Array_Base<T>::empty () const noexcept
+{
+  return this->cur_size_ == 0;
+}
+
 template <class T> ACE_INLINE typename ACE_Array_Base<T>::size_type
 ACE_Array_Base<T>::size () const
 {
