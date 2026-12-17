@@ -34,7 +34,6 @@ public:
 
   /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -74,7 +73,6 @@ public:
 
   /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

@@ -38,7 +38,6 @@ public:
 
   /// The thread entry point.
   int svc () override;
-  // The thread entry point.
 
   void shutdown ();
 
@@ -64,7 +63,6 @@ public:
 
   /// The thread entry point.
   int svc () override;
-  // The thread entry point.
 
 private:
   /// The orb

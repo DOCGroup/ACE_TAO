@@ -262,7 +262,6 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
         }
     }
   else
-    // Call up to our parent to do the SVC_HANDLER initialization.
     {
       // Call up to our parent to do the SVC_HANDLER initialization.
       return this->inherited::activate_svc_handler (svc_handler, arg);

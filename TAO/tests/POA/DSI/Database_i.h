@@ -52,7 +52,6 @@ public:
 
     /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
-    // Returns the default POA for this servant.
 
     virtual void is_a (CORBA::ServerRequest_ptr request);
     // Handles the _is_a call
@@ -93,7 +92,6 @@ public:
 
     /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
-    // Returns the default POA for this servant.
 
   protected:
     /// ORB (auto) pointer

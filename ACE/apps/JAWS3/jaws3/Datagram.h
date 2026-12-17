@@ -21,8 +21,6 @@ public:
                       , JAWS_Event_Completer *completer
                       , void *act = nullptr
                       ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -32,9 +30,6 @@ public:
                        , JAWS_Event_Completer *completer
                        , void *act = nullptr
                        ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
-  // ADDR_ANY is assumed for the local access point.
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -45,9 +40,6 @@ public:
                        , JAWS_Event_Completer *completer
                        , void *act = nullptr
                        ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
-  // Use the specified local access point.
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -57,8 +49,6 @@ public:
                       , ACE_Time_Value const &timeout
                       , void *act = nullptr
                       ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -69,9 +59,6 @@ public:
                        , ACE_Time_Value const &timeout
                        , void *act = nullptr
                        ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
-  // ADDR_ANY is assumed for the local access point.
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -83,9 +70,6 @@ public:
                        , ACE_Time_Value const &timeout
                        , void *act = nullptr
                        ) = 0;
-  // The address to new_dgram is passed back as the data member of
-  // the JAWS_Event_Result that is returned to the completer.
-  // Use the specified local access point.
 };
 
 class JAWS_Export JAWS_Datagram
