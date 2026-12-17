@@ -30,120 +30,14 @@ namespace ACE_Utils
     static constexpr bool is_signed = std::is_signed_v<T>;
   };
 
-  /**
-   * @struct To_Unsigned
-   *
-   * @brief Retrieve unsigned counterpart to given type or value.
-   *
-   * Retrieve unsigned counterpart to given type or value.
-   */
-  template<typename T> struct To_Unsigned;
-
-  template<>
-  struct To_Unsigned<unsigned char>
+  /// Retrieve the unsigned counterpart of an integer type or value.
+  template<typename T>
+  struct To_Unsigned
   {
-    using unsigned_type = unsigned char;
+    using signed_type = std::make_signed_t<T>;
+    using unsigned_type = std::make_unsigned_t<T>;
 
-    constexpr unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<unsigned short>
-  {
-    using unsigned_type = unsigned short;
-
-    constexpr unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<unsigned int>
-  {
-    using unsigned_type = unsigned int;
-
-    constexpr unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<unsigned long>
-  {
-    using unsigned_type = unsigned long;
-
-    constexpr unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<>
-  struct To_Unsigned<unsigned long long>
-  {
-    using unsigned_type = unsigned long long;
-
-    constexpr unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<signed char>
-  {
-    using signed_type = signed char;
-    using unsigned_type = unsigned char;
-
-    constexpr unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed short>
-  {
-    using signed_type = short;
-    using unsigned_type = unsigned short;
-
-    constexpr unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed int>
-  {
-    using signed_type = int;
-    using unsigned_type = unsigned int;
-
-    constexpr unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed long>
-  {
-    using signed_type = long;
-    using unsigned_type = unsigned long;
-
-    constexpr unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<>
-  struct To_Unsigned<signed long long>
-  {
-    using signed_type = long long;
-    using unsigned_type = unsigned long long;
-
-    constexpr unsigned_type operator() (signed_type x)
+    constexpr unsigned_type operator() (T x)
     {
       return static_cast<unsigned_type> (x);
     }
