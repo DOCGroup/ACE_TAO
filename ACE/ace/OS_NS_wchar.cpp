@@ -111,23 +111,13 @@ ACE_OS::wcscpy_emulation (wchar_t *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCSPN)
 size_t
-ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
+ACE_OS::wcscspn_emulation (wchar_t const *string, wchar_t const *reject)
 {
-  const wchar_t *scan {};
-  const wchar_t *rej_scan {};
-  int count = 0;
-
-  for (scan = s; *scan; ++scan)
+  size_t count {};
+  while (string[count] != L'\0' && ACE_OS::strchr (reject, string[count]) == nullptr)
     {
-      for (rej_scan = reject; *rej_scan; ++rej_scan)
-        if (*scan == *rej_scan)
-          {
-            return count;
-          }
-
       ++count;
     }
-
   return count;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCSPN */
@@ -337,22 +327,14 @@ ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSPN)
 size_t
-ACE_OS::wcsspn_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsspn_emulation (wchar_t const *string, wchar_t const *accept)
 {
-  const wchar_t *p = string;
-  const wchar_t *spanp {};
-  wchar_t c;
-
-  // Skip any characters in charset, excluding the terminating \0.
-cont:
-  c = *p++;
-  for (spanp = charset; *spanp != 0; ++spanp)
-    if (*spanp == c)
-      {
-        goto cont;
-      }
-  return (p - 1 - string);
+  size_t count {};
+  while (string[count] != L'\0' && ACE_OS::strchr (accept, string[count]) != nullptr)
+    {
+      ++count;
+    }
+  return count;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */
 

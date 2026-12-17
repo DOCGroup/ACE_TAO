@@ -399,6 +399,11 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strspn (strspn1,
                                 ACE_TEXT_WIDE ("mno")) == 0);
 
+    ACE_TEST_ASSERT (ACE_OS::strspn (L"\u2013ab", L"\u2013a") == 2);
+    ACE_TEST_ASSERT (ACE_OS::strcspn (L"ab\u2013", L"\u2013") == 2);
+    ACE_TEST_ASSERT (ACE_OS::strspn (L"abc", L"") == 0);
+    ACE_TEST_ASSERT (ACE_OS::strcspn (L"abc", L"") == 3);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strchr (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr (wchar_t version)\n")));
