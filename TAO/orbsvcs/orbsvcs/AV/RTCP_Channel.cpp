@@ -118,7 +118,7 @@ int
 RTCP_Channel_In::updateStatistics(RTCP_SR_Packet *sr)
 {
   // calculate the last SR time in 1/65536 sec.
-  ACE_Time_Value now = ACE_OS::gettimeofday ();
+  ACE_Time_Value const now = ACE_OS::gettimeofday ();
   this->last_sr_time_ = static_cast<ACE_UINT32> (now.sec () * 65536 +
                          now.usec () * 0.065536);
 
@@ -150,7 +150,7 @@ int
 RTCP_Channel_In::update_seq(ACE_UINT16 seq)
 {
   // The following is taken from RFC 1889 Appendix A.1
-  ACE_UINT16 udelta = seq - this->max_seq_;
+  ACE_UINT16 const udelta = seq - this->max_seq_;
   constexpr int MAX_DROPOUT = 3000;
   constexpr int MAX_MISORDER = 100;
   constexpr int MIN_SEQUENTIAL = 2;
@@ -310,7 +310,7 @@ RTCP_Channel_In::getRRBlock()
                           ((this->ntp_ts_lsw_ & 0xFFFF0000) >> 16);
 
   // calculate the delay since last SR (dlsr)
-  ACE_Time_Value now = ACE_OS::gettimeofday ();
+  ACE_Time_Value const now = ACE_OS::gettimeofday ();
   ACE_UINT32 now32 = static_cast<ACE_UINT32> (now.sec () * 65536 +
                       now.usec () * 0.065536);
 

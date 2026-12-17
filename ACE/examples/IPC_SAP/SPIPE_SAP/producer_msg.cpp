@@ -13,8 +13,8 @@
 
 #include "shared.h"
 
-const int DEFAULT_SIZE = 4 * 1024;
-const int DEFAULT_COUNT = 100;
+constexpr int DEFAULT_SIZE = 4 * 1024;
+constexpr int DEFAULT_COUNT = 100;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -163,7 +163,7 @@ ACE_Get_Opt::~ACE_Get_Opt ()
   ACE_TRACE ("ACE_Get_Opt::~ACE_Get_Opt");
 
   size_t i = 0;
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   ACE_Get_Opt_Long_Option *option {};
   for (i = 0; i < size; ++i)
     {
@@ -255,7 +255,7 @@ ACE_Get_Opt::long_option_i ()
       s++;
     }
 
-  size_t len = s - this->nextchar_;
+  size_t const len = s - this->nextchar_;
   // set last_option_ to nextchar_, up to the '='.
   this->last_option (ACE_TString (this->nextchar_, len));
 
@@ -481,7 +481,7 @@ ACE_Get_Opt::operator () ()
   // preceding one doesn't take an argument.
   if (this->nextchar_ == nullptr || *this->nextchar_ == '\0')
     {
-      int retval = this->nextchar_i ();
+      int const retval = this->nextchar_i ();
       if (retval != 0)
       {
         return retval;
@@ -651,7 +651,7 @@ ACE_Get_Opt::dump () const
               this->ordering_));
 
   // now loop through the
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   for (u_int i = 0; i < size ; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")
@@ -672,7 +672,7 @@ ACE_Get_Opt::permute_args ()
   ACE_TRACE ("ACE_Get_Opt::permute_args");
 
   u_long cyclelen, i, j, ncycle, nnonopts, nopts;
-  u_long opt_end = this->optind;
+  u_long const opt_end = this->optind;
   int cstart, pos = 0;
   ACE_TCHAR *swap {};
 

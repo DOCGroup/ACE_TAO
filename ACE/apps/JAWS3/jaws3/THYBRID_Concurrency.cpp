@@ -73,7 +73,7 @@ JAWS_THYBRID_Concurrency::putq (JAWS_Protocol_Handler *ph)
   }
 
   JAWS_CONCURRENCY_TASK *task = this;
-  int result = task->putq (& ph->mb_);
+  int const result = task->putq (& ph->mb_);
 
   if (result != -1)
     {
@@ -109,7 +109,7 @@ JAWS_THYBRID_Concurrency::getq (JAWS_Protocol_Handler *&ph)
     return -1;
   }
 
-  int getting = ++(this->getting_);
+  int const getting = ++(this->getting_);
 
   if (getting > this->min_number_of_threads_)
     {

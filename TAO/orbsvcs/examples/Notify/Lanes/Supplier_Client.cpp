@@ -65,7 +65,7 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 
   poa_manager->activate ();
 
-  CosNotifyChannelAdmin::EventChannel_var ec = this->create_ec ();
+  CosNotifyChannelAdmin::EventChannel_var const ec = this->create_ec ();
 
   // Create a Supplier Admin
   CosNotifyChannelAdmin::AdminID adminid = 0;
@@ -87,7 +87,7 @@ TAO_Notify_Lanes_Supplier_Client::create_ec ()
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
 
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Create an EventChannel
   CosNotification::QoSProperties qos;

@@ -151,7 +151,7 @@ FileImpl::Descriptor::fd ()
 CORBA::Long
 FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   const CORBA::Octet *data = &buffer[0];
 
@@ -169,7 +169,7 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 File::Descriptor::DataBuffer *
 FileImpl::Descriptor::read (CORBA::Long num_bytes)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (num_bytes);
   int length = ACE_OS::read (file_descriptor, buffer, num_bytes);
@@ -190,7 +190,7 @@ CORBA::ULong
 FileImpl::Descriptor::lseek (CORBA::ULong offset,
                              CORBA::Long whence)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Long result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
                                                     offset,
@@ -207,7 +207,7 @@ void
 FileImpl::Descriptor::destroy ()
 {
   // Get the ACE_HANDLE for this object reference
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   // Close the file corresponding to this object reference.
   ACE_OS::close (file_descriptor);

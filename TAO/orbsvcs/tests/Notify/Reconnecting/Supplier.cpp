@@ -8,8 +8,8 @@
 #include "ace/OS_NS_strings.h"
 
 
-static const char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
-static const char NAMING_SERVICE_NAME[] = "NameService";
+static constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
+static constexpr char NAMING_SERVICE_NAME[] = "NameService";
 
 ///////////////////////////
 // StructuredPushSupplier_i

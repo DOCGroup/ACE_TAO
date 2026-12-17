@@ -208,7 +208,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       // but we want to show that chaining works!
       TAO_OutputCDR cdr;
 
-      CORBA::Boolean byte_order = TAO_ENCAP_BYTE_ORDER;
+      CORBA::Boolean const byte_order = TAO_ENCAP_BYTE_ORDER;
       cdr << CORBA::Any::from_boolean (byte_order);
 
       // The typecode name standard, the encode method is not (in
@@ -238,7 +238,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           event[0].header.source = supplier->supplier_id ();
           event[0].header.ttl = 1;
 
-          ACE_hrtime_t t = ACE_OS::gethrtime ();
+          ACE_hrtime_t const t = ACE_OS::gethrtime ();
           ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time, t);
 
           if (i == static_cast<CORBA::Long> (this->event_count_) - 1)

@@ -109,7 +109,7 @@ object_creation_test (PortableServer::POA_ptr poa,
             poa->create_reference ("IDL:Test/Simple:1.0");
         }
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       creation.sample (now - start);
     }
 

@@ -147,7 +147,7 @@ void
 Client_i::test_for_new_interval ()
 {
   TimeBase::TimeT lower = 666666666;
-  TimeBase::TimeT upper = 999999999;
+  TimeBase::TimeT const upper = 999999999;
 
   ACE_DEBUG ((LM_DEBUG,
               "[CLIENT] Process/Thread Id : (%P/%t) Testing new_interval ()\n"));

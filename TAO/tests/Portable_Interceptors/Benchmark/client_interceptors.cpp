@@ -40,7 +40,7 @@ void
 Vault_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
@@ -79,12 +79,12 @@ void
 Vault_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
       CORBA::Long result;
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }
@@ -239,7 +239,7 @@ void
 Vault_Client_Request_Dynamic_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
@@ -270,13 +270,13 @@ void
 Vault_Client_Request_Dynamic_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "ready") == 0)
     {
       CORBA::Short result;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }
@@ -285,7 +285,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_reply (
     {
       CORBA::Long result;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
     }

@@ -37,13 +37,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       //get the root poa
-      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_object.in ());
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -53,8 +53,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Get a reference to the IOR Table
-      CORBA::Object_var tobj = orb->resolve_initial_references ("IORTable");
-      IORTable::Table_var table = IORTable::Table::_narrow (tobj.in ());
+      CORBA::Object_var const tobj = orb->resolve_initial_references ("IORTable");
+      IORTable::Table_var const table = IORTable::Table::_narrow (tobj.in ());
 
       //get an object id for the name
       PortableServer::ObjectId_var oid =
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //activate the object for the given id
       Messenger_i messenger (orb.in ());
       poa->activate_object_with_id (oid.in (), std::addressof (messenger));
-      CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
+      CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
       //bind the ior string to the name
       CORBA::String_var messenger_ior_string = orb->object_to_string (messenger_obj.in ());

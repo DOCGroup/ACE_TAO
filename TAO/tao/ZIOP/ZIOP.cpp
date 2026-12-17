@@ -127,7 +127,7 @@ TAO_ZIOP_Loader::dump_msg (char const *type,  u_char const *ptr,
       return;
     }
 
-  static const char digits[] = "0123456789ABCD";
+  static constexpr char digits[] = "0123456789ABCD";
   int const byte_order = ptr[TAO_GIOP_MESSAGE_FLAGS_OFFSET] & 0x01;
 
   TAOLIB_DEBUG ((LM_DEBUG,
@@ -186,8 +186,8 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
     {
       ZIOP::CompressionData data;
       // first set the read pointer after the header
-      size_t begin = qd.msg_block ()-> rd_ptr() - qd.msg_block ()->base ();
-      char * initial_rd_ptr = qd.msg_block ()-> rd_ptr();
+      size_t const begin = qd.msg_block ()-> rd_ptr() - qd.msg_block ()->base ();
+      char * const initial_rd_ptr = qd.msg_block ()-> rd_ptr();
       size_t const wr = qd.msg_block ()->wr_ptr () - qd.msg_block ()->base ();
 
       TAO_InputCDR cdr ((*db),
@@ -368,7 +368,7 @@ TAO_ZIOP_Loader::check_min_ratio (::Compression::CompressionRatio const &this_ra
    // Note we don't want to overload the receiver with messages that have not
    // compressed enough, i.e. the achieved ratio must be at least as small as
    // the min_ratio, (i.e. smaller ratios are better).
-  bool allow_compression = this_ratio <= min_ratio;
+  bool const allow_compression = this_ratio <= min_ratio;
   if (allow_compression)
     {
       if (TAO_debug_level > 8)
@@ -556,7 +556,7 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
           data.data = output;
           cdr << data;
           mb.rd_ptr(initial_rd_ptr);
-          size_t begin = (mb.rd_ptr() - mb.base ());
+          size_t const begin = (mb.rd_ptr() - mb.base ());
           mb.data_block ()->base ()[0 + begin] = 0x5A;
           mb.data_block ()->base ()[TAO_GIOP_MESSAGE_SIZE_OFFSET + begin] =
             static_cast<char> (cdr.length() - TAO_GIOP_MESSAGE_HEADER_LEN);

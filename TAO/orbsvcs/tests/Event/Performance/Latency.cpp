@@ -182,13 +182,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       task.activate ();
 
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
       while (!task.done () || !consumer.done ())
         {
           ACE_Time_Value tv (1, 0);
           orb->run (tv);
         }
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       ACE_Thread_Manager::instance ()->wait ();
 
@@ -209,7 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       history.collect_basic_stats (stats);
       stats.dump_results (ACE_TEXT("Latency"), gsf);
 
-      ACE_hrtime_t elapsed_microseconds = (end - start) / gsf;
+      ACE_hrtime_t const elapsed_microseconds = (end - start) / gsf;
       double elapsed_seconds =
         ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
       double throughput =
@@ -295,7 +295,7 @@ EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
   ACE_hrtime_t creation;
   ORBSVCS_Time::TimeT_to_hrtime (creation,
                                  events[0].header.creation_time);
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, *this->mutex_);
   this->history_->sample (now - creation);
@@ -350,7 +350,7 @@ Task::svc ()
 
       for (;;)
         {
-          ACE_hrtime_t creation = ACE_OS::gethrtime ();
+          ACE_hrtime_t const creation = ACE_OS::gethrtime ();
           ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time,
                                          creation);
           this->consumer_->push (event);

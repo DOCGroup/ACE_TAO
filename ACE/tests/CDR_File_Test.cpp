@@ -69,8 +69,8 @@ operator << (ostream &os,
      << "Short:             " << t.word2_ << endl
      << "Long:              " << t.word4_ << endl;
 
-  ACE_CDR::ULongLong hi = (t.word8_ >> 32);
-  ACE_CDR::ULongLong lo = (t.word8_ & 0xffffffff);
+  ACE_CDR::ULongLong const hi = (t.word8_ >> 32);
+  ACE_CDR::ULongLong const lo = (t.word8_ & 0xffffffff);
 
   os << "ULongLong 1st half: "
      << hex

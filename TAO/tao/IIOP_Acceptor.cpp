@@ -611,7 +611,7 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
   // interface then the endpoint created on each interface will be on
   // the same port.  This is how a wildcard socket bind() is supposed
   // to work.
-  unsigned short port = address.get_port_number ();
+  unsigned short const port = address.get_port_number ();
   for (CORBA::ULong j = 0; j < this->endpoint_count_; ++j)
     {
       this->addrs_[j].set_port_number (port, 1);
@@ -1340,7 +1340,7 @@ TAO_IIOP_Acceptor::parse_options_i (int &argc,
                             -1);
         }
 
-      ACE_CString name = argv[i]->substring (0, slot);
+      ACE_CString const name = argv[i]->substring (0, slot);
       ACE_CString value = argv[i]->substring (slot + 1);
 
       if (name.length () == 0)

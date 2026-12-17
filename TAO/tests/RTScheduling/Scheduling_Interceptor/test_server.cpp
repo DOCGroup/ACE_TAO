@@ -100,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var current_obj = orb->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = orb->resolve_initial_references ("RTScheduler_Current");
 
       RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 

@@ -62,7 +62,7 @@ Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   // Keep handling log records until client closes connection
   // or this thread is asked to cancel itself.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   while (!mgr->testcancel (me) &&
          logging_handler.log_record () != -1)
   {

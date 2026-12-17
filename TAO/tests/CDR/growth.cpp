@@ -19,7 +19,7 @@
 static int
 test_write (TAO_OutputCDR &cdr, int n)
 {
-  CORBA::Long l = 0xdeadbeef;
+  CORBA::Long const l = 0xdeadbeef;
 
   for (int i = 0; i < n; ++i)
     {
@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           reading.stop_incr ();
         }
-      double m = n * x;
+      double const m = n * x;
 
       ACE_Time_Value wtv;
       writing.elapsed_time_incr (wtv);
@@ -150,8 +150,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       rusecs *= static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_USECS);
       rusecs += rtv.usec ();
 
-      double write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
-      double read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
+      double const write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
+      double const read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
       if (!quiet)
         {
           ACE_OS::printf ("AVE: %d %f %f\n",

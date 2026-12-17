@@ -287,7 +287,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
   DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> dispatch_item;
   ACE_hthread_t thr_handle;
 
-  int found = this->ready_queue_.find (guid, dispatch_item);
+  int const found = this->ready_queue_.find (guid, dispatch_item);
   if (found == 0 && flag == BLOCK)
     {
       thr_handle = dispatch_item->thread_handle ();
@@ -306,7 +306,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
       //@@ Need to investigate this further. Also we can consider
       //using the Thread-Safe interface pattern.
       //mon.release ();
-      int rc = this->cancel_schedule (guid);
+      int const rc = this->cancel_schedule (guid);
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t): update schedule for block done\n"));

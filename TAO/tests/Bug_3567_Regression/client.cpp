@@ -255,7 +255,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (handler));
 
-      CORBA::Object_var hnd_object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const hnd_object = root_poa->id_to_reference (id.in ());
 
       A::AMI_AMI_TestHandler_var the_handler_var =
         A::AMI_AMI_TestHandler::_narrow (hnd_object.in ());

@@ -51,9 +51,9 @@ Progress_Window::Progress_Window (int n_peers, int n_iterations, int x, int y, i
   int sy = y + 5;
 
   // Set the width of the sliders...
-  int sx = x + 60;
-  int sw = w - 65;
-  int max = this->n_peers_ * this->n_iterations_;
+  int const sx = x + 60;
+  int const sw = w - 65;
+  int const max = this->n_peers_ * this->n_iterations_;
   for (int i = 0; i < this->n_peers_; ++i)
     {
       Fl_Slider *obj;
@@ -90,7 +90,7 @@ Progress_Window::sent_request (CORBA::Long id)
   obj->value (obj->value () + 1);
   obj->redraw ();
 
-  int i = static_cast<int> (obj->value ());
+  int const i = static_cast<int> (obj->value ());
   if (i % 100 == 0)
     {
       ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
@@ -109,7 +109,7 @@ Progress_Window::recv_reply (CORBA::Long id)
   obj->value (obj->value () + 1);
   obj->redraw ();
 
-  int i = static_cast<int> (obj->value ());
+  int const i = static_cast<int> (obj->value ());
   if (i % 100 == 0)
     {
       ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
@@ -119,7 +119,7 @@ Progress_Window::recv_reply (CORBA::Long id)
 CORBA::Long
 Progress_Window::bind (Peer_ptr a_peer)
 {
-  CORBA::ULong l = this->peers_.length ();
+  CORBA::ULong const l = this->peers_.length ();
   this->peers_.length (l + 1);
   this->peers_[l] = Peer::_duplicate (a_peer);
 

@@ -142,7 +142,7 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       ACE_DEBUG ((LM_DEBUG,
                   "Cacelling Asynch Read "));
 
-      int ret_val = this->rs_.cancel ();
+      int const ret_val = this->rs_.cancel ();
       if (ret_val == -1)
         {
           ACE_ERROR ((LM_ERROR,

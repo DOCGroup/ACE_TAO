@@ -129,15 +129,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (my_impl,
                       SimpleImpl (orb.in ()),
                       -1);
-      PortableServer::ServantBase_var safe (my_impl);
+      PortableServer::ServantBase_var const safe (my_impl);
 
       // Create CORBA object for servant and REGISTER with POA
       PortableServer::ObjectId_var id =
         root_poa->activate_object (my_impl);
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      simple_var server = simple::_narrow (object_act.in ());
+      simple_var const server = simple::_narrow (object_act.in ());
 
       // Get the IOR for our object
       CORBA::String_var ior = orb->object_to_string (server.in ());

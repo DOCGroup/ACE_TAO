@@ -164,7 +164,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
             {
               // number type
               ACE_TCHAR* endptr {};
-              unsigned long value = ACE_OS::strtoul (end + 6, &endptr, 16);
+              unsigned long const value = ACE_OS::strtoul (end + 6, &endptr, 16);
               if (config_.set_integer_value (section, name,
                                              static_cast<u_int> (value)))
                 {
@@ -180,9 +180,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           else if (ACE_OS::strncmp (end, ACE_TEXT ("hex:"), 4) == 0)
             {
               // binary type
-              size_t string_length = ACE_OS::strlen (end + 4);
+              size_t const string_length = ACE_OS::strlen (end + 4);
               // divide by 3 to get the actual buffer length
-              size_t length = string_length / 3;
+              size_t const length = string_length / 3;
               size_t remaining = length;
               u_char* data {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -199,7 +199,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               ACE_TCHAR* endptr {};
               while (remaining)
                 {
-                  u_char charin = (u_char) ACE_OS::strtoul (inb, &endptr, 16);
+                  u_char const charin = (u_char) ACE_OS::strtoul (inb, &endptr, 16);
                   *out = charin;
                   ++out;
                   --remaining;
@@ -236,7 +236,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           // processing a file in the old format.
           // Try and process the line as such and if it fails,
           // return an error
-          int rc = process_previous_line_format (buffer, section);
+          int const rc = process_previous_line_format (buffer, section);
           if (rc != 0)
             {
               ACE_OS::fclose (in);
@@ -474,7 +474,7 @@ ACE_Registry_ImpExp::process_previous_line_format (ACE_TCHAR* buffer,
       else if (*end == '#')
         {
           // number type
-          u_int value = ACE_OS::atoi (end + 1);
+          u_int const value = ACE_OS::atoi (end + 1);
           if (config_.set_integer_value (section, buffer, value))
           {
             return -4;
@@ -559,7 +559,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
 #endif
       // Now find the start of the value
       ACE_TCHAR *value = this->squish (end);
-      size_t value_len = ACE_OS::strlen (value);
+      size_t const value_len = ACE_OS::strlen (value);
       if (value_len > 0)
         {
           // ACE 5.2 (and maybe earlier) exported strings may be enclosed

@@ -64,7 +64,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     }
 
     // the server listens on localhost on default port (from common.h)
-    ACE_INET_Addr serverAddr(PORT, "localhost");
+    ACE_INET_Addr const serverAddr(PORT, "localhost");
 
     ACE_SOCK_Stream stream;
     ACE_SOCK_Connector connector;

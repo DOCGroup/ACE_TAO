@@ -384,7 +384,7 @@ reference_count_test ()
 
   unsigned int ref_count = 1;
 
-  RefCounted counted (&ref_count);
+  RefCounted const counted (&ref_count);
 
   ACE_TEST_ASSERT (counted.refcount () == 1);
 

@@ -63,7 +63,7 @@ QUEUE *squeue (ALLOCATOR *shmem_allocator)
 
   // Create a new map (because we've just created a new
   // memory-mapped file).
-  size_t queue_size = sizeof (QUEUE);
+  size_t const queue_size = sizeof (QUEUE);
 
   queue = shmem_allocator->malloc (queue_size);
 
@@ -186,9 +186,9 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
   QUEUE *queue = squeue (shmem_allocator);
   char buf[128];
   ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
-  Record newRecord (recordId, recordId+1, buf);
+  Record const newRecord (recordId, recordId+1, buf);
 
-  int result = queue->enqueue_tail (newRecord, shmem_allocator);
+  int const result = queue->enqueue_tail (newRecord, shmem_allocator);
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

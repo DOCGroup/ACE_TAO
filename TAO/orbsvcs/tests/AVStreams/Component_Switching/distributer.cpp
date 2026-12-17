@@ -38,7 +38,7 @@ Distributer_Sender_StreamEndPoint::get_callback (char const *flow_name,
   /// for further upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString fname = flow_name;
+  ACE_CString const fname = flow_name;
 
   this->callback_.flowname (fname);
 
@@ -69,7 +69,7 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *flow_name,
   /// for further upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString flowname (flow_name);
+  ACE_CString const flowname (flow_name);
   this->callback_.flowname (flowname);
 
   return 0;
@@ -110,7 +110,7 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
                     "Handle Connection Requested flowname %C\n",
                     entry.flowname ()));
 
-      ACE_CString flowname (entry.flowname ());
+      ACE_CString const flowname (entry.flowname ());
 
       int const result = connection_manager.streamctrls ().find (flowname);
 
@@ -444,7 +444,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       while (!DISTRIBUTER::instance ()->done ())
         {
-          CORBA::Boolean wp = orb->work_pending ();
+          CORBA::Boolean const wp = orb->work_pending ();
 
           if (wp)
             {

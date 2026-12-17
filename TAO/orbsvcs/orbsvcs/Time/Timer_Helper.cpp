@@ -96,8 +96,8 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
       // to minutes.
 
       ACE_OS::tzset ();
-      long arg = ACE_OS::timezone () / 60;
-      CORBA::Short goodarg = static_cast<CORBA::Short> (arg);
+      long const arg = ACE_OS::timezone () / 60;
+      CORBA::Short const goodarg = static_cast<CORBA::Short> (arg);
       clerk_->time_displacement_factor (goodarg);
 
       // Set the inaccuracy.

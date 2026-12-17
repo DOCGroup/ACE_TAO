@@ -250,7 +250,7 @@ TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
   CORBA::Boolean continue_skipping = true;
 
   // return status
-  TAO::traverse_status retval = TAO::TRAVERSE_CONTINUE;
+  TAO::traverse_status const retval = TAO::TRAVERSE_CONTINUE;
 
   // First, skip the type hint. This will be the type_id encoded in an
   // object reference.
@@ -751,7 +751,7 @@ TAO_Marshal_Array::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 
   // get element typecode
   // Typecode of the element.
-  CORBA::TypeCode_var tc2 = tc->content_type ();
+  CORBA::TypeCode_var const tc2 = tc->content_type ();
 
   // For CORBA basic types, the skip can be optimized
   CORBA::TCKind const kind = tc2->kind ();

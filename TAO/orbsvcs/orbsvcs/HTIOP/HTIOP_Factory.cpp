@@ -8,7 +8,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "tao/IOPC.h"
 
-static const char the_prefix[] = "htiop";
+static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

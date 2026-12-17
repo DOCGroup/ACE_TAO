@@ -108,7 +108,7 @@ Test_Unbounded_String::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::String_out str_out (this->out_);
+      CORBA::String_out const str_out (this->out_);
 
       this->ret_ = objref->test_unbounded_string (this->in_,
                                                   this->inout_,

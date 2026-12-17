@@ -255,7 +255,7 @@ TAO_CEC_ProxyPushSupplier::invoke (TAO_CEC_TypedEvent const &typed_event)
 void
 TAO_CEC_ProxyPushSupplier::push_nocopy (CORBA::Any &event)
 {
-  Destroy_Guard auto_destroy (this->refcount_, this->event_channel_, this);
+  Destroy_Guard const auto_destroy (this->refcount_, this->event_channel_, this);
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
@@ -488,7 +488,7 @@ CosEventComm::PushConsumer_ptr
 TAO_CEC_ProxyPushSupplier::apply_policy (CosEventComm::PushConsumer_ptr pre)
 {
   this->nopolicy_consumer_ = CosEventComm::PushConsumer::_duplicate (pre);
-  CORBA::Object_var post_obj = apply_policy_obj (pre);
+  CORBA::Object_var const post_obj = apply_policy_obj (pre);
   CosEventComm::PushConsumer_var post =
     CosEventComm::PushConsumer::_narrow (post_obj.in ());
   return post._retn ();
@@ -500,7 +500,7 @@ TAO_CEC_ProxyPushSupplier::apply_policy (CosTypedEventComm::TypedPushConsumer_pt
 {
   this->nopolicy_typed_consumer_ =
     CosTypedEventComm::TypedPushConsumer::_duplicate (pre);
-  CORBA::Object_var post_obj = apply_policy_obj (pre);
+  CORBA::Object_var const post_obj = apply_policy_obj (pre);
   CosTypedEventComm::TypedPushConsumer_var post =
     CosTypedEventComm::TypedPushConsumer::_narrow (post_obj.in ());
   return post._retn ();

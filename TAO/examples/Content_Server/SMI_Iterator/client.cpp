@@ -285,7 +285,7 @@ spawn_viewer (char const *content_type,
                      viewer,
                      filename);
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

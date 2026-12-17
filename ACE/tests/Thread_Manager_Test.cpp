@@ -168,7 +168,7 @@ ThrMgr_Task::svc ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Task 0x%x, thread %t waiting to be cancelled\n"),
               this));
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   for (int i = 0; i < 30 && !this->thr_mgr ()->testcancel (me); ++i)
     {
       ACE_OS::sleep (1);
@@ -213,7 +213,7 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
   }
 
   ACE_Task_Base *task_list[10];
-  int num_tasks = mgr->task_all_list (task_list, 10);
+  int const num_tasks = mgr->task_all_list (task_list, 10);
   if (2 != num_tasks)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected 2 tasks; got %d\n"),
@@ -287,7 +287,7 @@ run_main (int, ACE_TCHAR *[])
                   -1);
 
   // Register a signal handler.
-  ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGINT);
+  ACE_Sig_Action const sa ((ACE_SignalHandler) handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
   ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();

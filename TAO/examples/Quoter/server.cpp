@@ -53,7 +53,7 @@ Quoter_Server::init (int argc,
   try
     {
       exception_message = "While ORB Manager init";
-      int result = this->orb_manager_.init (argc, argv);
+      int const result = this->orb_manager_.init (argc, argv);
 
       if (result == -1)
         {
@@ -241,7 +241,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int result = quoter_server.init (argc, argv);
+      int const result = quoter_server.init (argc, argv);
 
       if (result == -1)
       {

@@ -69,7 +69,7 @@ Sender_StreamEndPoint::get_callback (char const *flowname, TAO_AV_Callback *&cal
   /// for further upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString flow_name (flowname);
+  ACE_CString const flow_name (flowname);
   this->callback_.flowname (flow_name);
 
   return 0;
@@ -105,7 +105,7 @@ Sender_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &flowspec)
       TAO_Forward_FlowSpec_Entry entry;
       entry.parse (flowspec[i]);
 
-      ACE_CString flowname (entry.flowname ());
+      ACE_CString const flowname (entry.flowname ());
 
       Connection_Manager &connection_manager =
         SENDER::instance ()->connection_manager ();

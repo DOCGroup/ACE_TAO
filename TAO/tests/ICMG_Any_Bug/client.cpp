@@ -68,8 +68,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       request->invoke ();
 
-      CORBA::NamedValue_ptr results = request->result ();
-      CORBA::Any * obj_any = results->value ();
+      CORBA::NamedValue_ptr const results = request->result ();
+      CORBA::Any * const obj_any = results->value ();
 
       CORBA::Object_var obj2;
       *obj_any >>= CORBA::Any::to_object (obj2);

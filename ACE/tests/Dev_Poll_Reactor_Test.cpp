@@ -154,7 +154,7 @@ Client::handle_timeout (ACE_Time_Value const &, void const *)
 
   this->call_count_++;
 
-  int status = this->handle_output (this->get_handle ());
+  int const status = this->handle_output (this->get_handle ());
   if (status == -1 || this->call_count_ > 10)
     {
       if (this->reactor ()->end_reactor_event_loop () == 0)
@@ -331,7 +331,7 @@ class TestAcceptor : public ACCEPTOR
 public:
   int accept_svc_handler (Server * handler) override
   {
-    int result = this->ACCEPTOR::accept_svc_handler (handler);
+    int const result = this->ACCEPTOR::accept_svc_handler (handler);
 
     if (result != 0)
       {
@@ -355,8 +355,8 @@ public:
 //       return -1;
 
 // #if 0
-    ACE_Time_Value delay (2, 0);
-    ACE_Time_Value restart (2, 0);
+    ACE_Time_Value const delay (2, 0);
+    ACE_Time_Value const restart (2, 0);
     if (handler->reactor ()->schedule_timer (handler,
                                              nullptr,
                                              delay,
@@ -415,8 +415,8 @@ public:
                 (int) remote_addr.get_port_number ()));
 
 // #if 0
-    ACE_Time_Value delay (4, 0);
-    ACE_Time_Value restart (3, 0);
+    ACE_Time_Value const delay (4, 0);
+    ACE_Time_Value const restart (3, 0);
     if (handler->reactor ()->schedule_timer (handler,
                                              nullptr,
                                              delay,

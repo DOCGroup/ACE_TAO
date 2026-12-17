@@ -281,7 +281,7 @@ lookup_all_subtypes (char const *type,
   // Scan all types inserted after the super types. If the transitive
   // closure of a type's super type relation includes the super type
   // being considered, then perform a search on that type.
-  CORBA::ULong num_types = all_types->length ();
+  CORBA::ULong const num_types = all_types->length ();
   CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct;
   for (CORBA::ULong i = 0;
        i < num_types && offer_filter.ok_to_consider_more ();

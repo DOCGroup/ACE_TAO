@@ -23,7 +23,7 @@ static char const *TESTER = "http_tester";
 static int QUIET = 0;
 static char const *INTERFACE = "le0";
 static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
-static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 static char const *OUTPUT_FILE_NAME = "benchd.log";
 static ACE_HANDLE OUTPUT_FILE;
 
@@ -58,7 +58,7 @@ Handle_Events::handle_input (ACE_HANDLE h)
 
   if (h == 0)
     {
-      int readresult = ACE_OS::read (h, buf, BUFSIZ);
+      int const readresult = ACE_OS::read (h, buf, BUFSIZ);
       if (readresult > 0)
         {
           if (this->mcast_.send (buf, readresult) != readresult)

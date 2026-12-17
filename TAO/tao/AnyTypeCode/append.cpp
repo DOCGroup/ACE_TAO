@@ -378,9 +378,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
                            TAO_InputCDR *src,
                            TAO_OutputCDR *dest)
 {
-  CORBA::TypeCode_var discrim_tc = tc->discriminator_type ();
+  CORBA::TypeCode_var const discrim_tc = tc->discriminator_type ();
 
-  CORBA::ULong kind = discrim_tc->kind ();
+  CORBA::ULong const kind = discrim_tc->kind ();
 
   // Save the discriminator value in a temporary variable...
   CORBA::Short short_v = CORBA::Short();
@@ -720,7 +720,7 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
       TAO::traverse_status retval =
         TAO::TRAVERSE_CONTINUE;
 
-      CORBA::TCKind kind = tc2->kind ();
+      CORBA::TCKind const kind = tc2->kind ();
 
       switch (kind)
         {
@@ -927,10 +927,10 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
   CORBA::ULong bounds = tc->length ();
 
   // get element typecode
-  CORBA::TypeCode_var tc2 = tc->content_type ();
+  CORBA::TypeCode_var const tc2 = tc->content_type ();
 
   // For CORBA basic types, the copy can be optimized
-  CORBA::TCKind kind = tc2->kind ();
+  CORBA::TCKind const kind = tc2->kind ();
 
   // Return status.
   TAO::traverse_status retval =

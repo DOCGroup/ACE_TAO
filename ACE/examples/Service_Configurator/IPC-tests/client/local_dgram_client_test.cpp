@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ACE_HANDLE handle = ACE_OS::open (file_name, O_RDONLY);
+  ACE_HANDLE const handle = ACE_OS::open (file_name, O_RDONLY);
 
   if (handle == -1)
     {

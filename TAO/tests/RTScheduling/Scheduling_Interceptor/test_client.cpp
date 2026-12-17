@@ -78,13 +78,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          CORBA::Object_var current_obj = orb->resolve_initial_references ("RTScheduler_Current");
+          CORBA::Object_var const current_obj = orb->resolve_initial_references ("RTScheduler_Current");
 
           RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
           char const * name {};
-          CORBA::Policy_ptr sched_param {};
-          CORBA::Policy_ptr implicit_sched_param {};
+          CORBA::Policy_ptr const sched_param {};
+          CORBA::Policy_ptr const implicit_sched_param {};
 
           current->begin_scheduling_segment (name,
                                             sched_param,

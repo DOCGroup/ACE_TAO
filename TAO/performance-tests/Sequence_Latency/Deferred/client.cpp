@@ -447,7 +447,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   Test::double_load dl (sz);
   dl.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   CORBA::Request_var *request;
   ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -477,7 +477,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
           CORBA::ULongLong retval;
           if ((request[j]->return_value () >>= retval) == 1)
             {
-              ACE_hrtime_t now = ACE_OS::gethrtime ();
+              ACE_hrtime_t const now = ACE_OS::gethrtime ();
               history.sample (ACE_HRTIME_TO_U64 (now) - retval);
             }
         }

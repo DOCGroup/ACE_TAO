@@ -65,7 +65,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CORBA::String_var full_name = stock->full_name ();
 
           // Get the price
-          CORBA::Double price = stock->price ();
+          CORBA::Double const price = stock->price ();
 
           Quoter::Modify_Stock_var modify_stock =
             Quoter::Modify_Stock::_narrow (stock.in ());

@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -62,14 +62,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (test_impl,
                       TestCallback (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer (test_impl);
+      PortableServer::ServantBase_var const owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (test_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::TestCallback_var client = Test::TestCallback::_narrow (object.in ());
+      Test::TestCallback_var const client = Test::TestCallback::_narrow (object.in ());
 
       poa_manager->activate ();
 
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
-      Test::TestServer_var server = Test::TestServer::_narrow (tmp.in ());
+      Test::TestServer_var const server = Test::TestServer::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

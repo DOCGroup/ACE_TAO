@@ -42,7 +42,7 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'i':                 // Total iterations
         {
-          int tmp = ACE_OS::atoi (get_opt.opt_arg ());
+          int const tmp = ACE_OS::atoi (get_opt.opt_arg ());
           if (tmp <= 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

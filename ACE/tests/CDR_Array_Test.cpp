@@ -220,7 +220,7 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
               int dk;
               for (dk = 0; dk < delta; dk++)
                 {
-                  int tdelta = t - mymax(sk, dk);
+                  int const tdelta = t - mymax(sk, dk);
 
                   CDR_Test<T, H>::do_test(tdelta, niter, 1,
                                           srcbuf, dstbuf,
@@ -287,7 +287,7 @@ CDR_Test<T, H>::ttoh (T const & t, char* s)
   const unsigned char* q;
   for (q = p; q < p + H::size (); ++q)
     {
-      int k = *q;
+      int const k = *q;
       *s++ = digits[ k >> 4 ];
       *s++ = digits[ k & 15 ];
     }
@@ -349,7 +349,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
 
   if (!use_array && (total % 4) != 0)
     {
-      int lasttotal = total;
+      int const lasttotal = total;
       total -= (total % 4);
       ACE_DEBUG((LM_DEBUG,
                  ACE_TEXT( "Rounding from %d to %d elements.\n" ),
@@ -486,7 +486,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
       {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("====== Read iteration %d\n"), n));
 
-        size_t size = (total + dst_offset) * H::size ();
+        size_t const size = (total + dst_offset) * H::size ();
         ACE_InputCDR is (toread, size, opposite_byte_order);
 
         // This is intrusive...
@@ -915,7 +915,7 @@ run_main (int argc, ACE_TCHAR *argv[])
         {
           if (opts[i].c == opt)
             {
-              int v = ACE_OS::atoi (get_opt.opt_arg ());
+              int const v = ACE_OS::atoi (get_opt.opt_arg ());
               if (!(opts[i].checkf) (v))
                 {
                   usage(ACE_TEXT("CDR_Array_Test"));
@@ -958,27 +958,27 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       {
         CDR_Test<ACE_CDR::LongLong, LongLongHelper>
-          test (qtotal, niter, use_array);
+          const test (qtotal, niter, use_array);
       }
       {
         CDR_Test<ACE_CDR::Long, LongHelper>
-          test (wtotal, niter, use_array);
+          const test (wtotal, niter, use_array);
       }
       {
         CDR_Test<ACE_CDR::Short, ShortHelper>
-          test (htotal, niter, use_array);
+          const test (htotal, niter, use_array);
       }
       {
         CDR_Test<ACE_CDR::Char, CharHelper>
-          test (ctotal, niter, use_array);
+          const test (ctotal, niter, use_array);
       }
       {
         CDR_Test<ACE_CDR::Double, DoubleHelper>
-          test (dtotal, niter, use_array);
+          const test (dtotal, niter, use_array);
       }
       {
         CDR_Test<ACE_CDR::Float, FloatHelper>
-          test (ftotal, niter, use_array);
+          const test (ftotal, niter, use_array);
       }
     }
 

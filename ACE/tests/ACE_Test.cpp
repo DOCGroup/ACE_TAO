@@ -33,7 +33,7 @@ log2_test ()
 int
 ace_debug_test ()
 {
-  int test_status = 0;
+  int const test_status = 0;
 
   // Check if ACE::debug() is by default false when no ACE_DEBUG environment variable
   // is there

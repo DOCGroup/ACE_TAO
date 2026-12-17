@@ -260,7 +260,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Event_Server event_server;
 
   // Run the event server's event-loop.
-  int result = event_server.svc ();
+  int const result = event_server.svc ();
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("exiting main\n")));
 

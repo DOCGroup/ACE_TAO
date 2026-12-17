@@ -79,7 +79,7 @@ Logger_Server::init (int argc,
                 str.in ()));
 
     // Initialize the naming service
-    int ret = this->init_naming_service ();
+    int const ret = this->init_naming_service ();
     if (ret != 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -123,7 +123,7 @@ Logger_Server::init_naming_service ()
 int
 Logger_Server::run ()
 {
-  int ret = this->orb_manager_.run ();
+  int const ret = this->orb_manager_.run ();
   if (ret == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

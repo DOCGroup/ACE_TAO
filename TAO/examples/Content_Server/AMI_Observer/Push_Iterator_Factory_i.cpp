@@ -76,7 +76,7 @@ Push_Iterator_Factory_i::modification_date
   struct tm *t_gmt = ACE_OS::gmtime (&(file_status->st_mtime));
 
   // A time string is probably never going to exceed 256 bytes.
-  const size_t buflen = 256;
+  constexpr size_t buflen = 256;
   char buf[buflen];
 
   // Format the time to conform to RFC 1123.

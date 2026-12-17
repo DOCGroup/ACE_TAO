@@ -139,7 +139,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
   test_var test =
     test::_narrow (object.in ());

@@ -230,7 +230,7 @@ mutex_test_thread (void *args)
 {
   Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
 
-  RTCORBA::Mutex_ptr mutex = data->mutex;
+  RTCORBA::Mutex_ptr const mutex = data->mutex;
   int *shared_var = data->shared_var;
 
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
@@ -341,7 +341,7 @@ mutex_test_try_lock_thread (void *args)
   // test out try_lock() failure cases
   Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
 
-  RTCORBA::Mutex_ptr mutex = data->mutex;
+  RTCORBA::Mutex_ptr const mutex = data->mutex;
   CORBA::Boolean result;
 
   try
@@ -477,7 +477,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // RTORB.
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
-      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
       {
         return -1;

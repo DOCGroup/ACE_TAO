@@ -81,7 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (callee_i);
 
-      CORBA::Object_var object_act = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
       Callee_var callee = Callee::_narrow (object_act.in ());
 

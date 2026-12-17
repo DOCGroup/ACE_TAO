@@ -522,7 +522,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::schedule_i (
   // size of a pointer is 64 bits, but a long is 32. Since this class
   // is not much used, I'm hacking this, at least for now. If it becomes
   // an issue, I'll look at it again then.
-  intptr_t hi = reinterpret_cast<intptr_t> (h);
+  intptr_t const hi = reinterpret_cast<intptr_t> (h);
   if (this->pointer_base_ == 0)
     {
       this->pointer_base_ = hi & 0xffffffff00000000;

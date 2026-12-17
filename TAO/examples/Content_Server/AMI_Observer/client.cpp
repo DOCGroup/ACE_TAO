@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // 1 millisecond delay to reduce "busy waiting" in ORB event
       // loop.
-      ACE_Time_Value tv (0, 1000);
+      ACE_Time_Value const tv (0, 1000);
 
       // Run the ORB event loop.
       while (request_count > 0)

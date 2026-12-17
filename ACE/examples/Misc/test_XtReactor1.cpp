@@ -23,7 +23,7 @@ public:
     : reactor_ (r),
       msg_ (1000000) // Make a very big message block.
   {
-    int flags = ACE_OS::fcntl (ACE_STDOUT, F_GETFL);
+    int const flags = ACE_OS::fcntl (ACE_STDOUT, F_GETFL);
 
     if (flags != -1
         && ACE_OS::fcntl (ACE_STDOUT,

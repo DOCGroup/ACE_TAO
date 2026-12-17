@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (input_ior);
 
       // narrow the object reference to a ThreeTier reference
-      ThreeTier_var target = ThreeTier::_narrow (object.in ());
+      ThreeTier_var const target = ThreeTier::_narrow (object.in ());
 
       if (CORBA::is_nil (target.in ()))
         {

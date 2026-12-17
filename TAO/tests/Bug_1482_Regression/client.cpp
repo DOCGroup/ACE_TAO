@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT timeout_period = 10 * 1000;
+      constexpr TimeBase::TimeT timeout_period = 10 * 1000;
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;

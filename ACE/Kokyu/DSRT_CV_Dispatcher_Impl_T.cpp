@@ -227,7 +227,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
                       ACE_TEXT ("thr_setprio failed")));
         }
 
-      int rc = this->cancel_schedule (guid);
+      int const rc = this->cancel_schedule (guid);
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t): update schedule for block done\n"));

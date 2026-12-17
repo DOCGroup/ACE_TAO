@@ -593,7 +593,7 @@ TAO::PG_Object_Group::locations_of_members ()
 
   PortableGroup::Locations * result {};
 
-  CORBA::ULong count = static_cast<CORBA::ULong> (this->members_.current_size ());
+  CORBA::ULong const count = static_cast<CORBA::ULong> (this->members_.current_size ());
 
   ACE_NEW_THROW_EX (
     result,
@@ -698,7 +698,7 @@ TAO::PG_Object_Group::create_member (
       // @@ what if factory_type != type_id != this->type_id_
 
       int created = 0; // bool
-      CORBA::ULong factory_count = factories->length ();
+      CORBA::ULong const factory_count = factories->length ();
       for (CORBA::ULong factory_pos = 0;
            ! created && factory_pos < factory_count;
            ++factory_pos)
@@ -775,7 +775,7 @@ TAO::PG_Object_Group::create_members (size_t count)
         role_.c_str(),
         factory_type.out ());
 
-  CORBA::ULong factory_count = factories->length ();
+  CORBA::ULong const factory_count = factories->length ();
   if (factory_count > 0)
     {
       CORBA::ULong factory_pos = 0;

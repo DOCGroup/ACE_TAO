@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int blocked_calls = 0;
       for (int i = 0; i != iterations; ++i)
         {
-          ACE_Time_Value start = ACE_OS::gettimeofday ();
+          ACE_Time_Value const start = ACE_OS::gettimeofday ();
 
           blocking_sync_none->slow_operation (payload,
                                               sleep_microseconds);

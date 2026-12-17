@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get the main thread id..
-      ACE_thread_t thr_id = ACE_Thread::self ();
+      ACE_thread_t const thr_id = ACE_Thread::self ();
 
       Server_Task server_task (sender,
                                manual_event,

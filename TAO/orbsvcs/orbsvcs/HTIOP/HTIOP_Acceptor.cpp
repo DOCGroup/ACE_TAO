@@ -883,7 +883,7 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
 
   ACE_CString options (str);
   size_t len = options.length ();
-  const char option_delimiter = '&';
+  constexpr char option_delimiter = '&';
 
   // Count the number of options.
   CORBA::ULong option_count = 1;

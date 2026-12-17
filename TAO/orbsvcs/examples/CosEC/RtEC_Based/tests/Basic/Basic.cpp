@@ -78,13 +78,13 @@ Basic::init_CosEC ()
                     CosEC_ServantBase (),
                     CORBA::NO_MEMORY ());
 
-  PortableServer::ServantBase_var ec_var (ec);
+  PortableServer::ServantBase_var const ec_var (ec);
 
   ec->init (this->root_poa_.in(),
             this->root_poa_.in(),
             nullptr,nullptr,nullptr);
 
-  int retval = ec->activate ();
+  int const retval = ec->activate ();
 
   if (retval == -1)
   {

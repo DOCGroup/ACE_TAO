@@ -89,7 +89,7 @@ Peer_Router_Context::Peer_Router_Context (u_short port)
   : reference_count_ (0)
 {
   // Initialize the Acceptor's "listen-mode" socket.
-  ACE_INET_Addr endpoint (port);
+  ACE_INET_Addr const endpoint (port);
   if (this->open (endpoint) == -1)
     {
       ACE_ERROR ((LM_ERROR,

@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("CLIENT: Issuing request %d.\n"),
                       i));
 
-          CORBA::Short number = server->number ();
+          CORBA::Short const number = server->number ();
 
           ACE_DEBUG ((LM_INFO,
                       ACE_TEXT ("CLIENT: Request %d returns %d.\n"),

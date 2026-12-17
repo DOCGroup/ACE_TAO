@@ -51,7 +51,7 @@ TAO_UIPMC_Transport::write_unique_id (
   TAO_OutputCDR &miop_hdr) const
 {
   // This is unique within single machine.
-  unsigned long pid = static_cast<unsigned long> (ACE_OS::getpid ());
+  unsigned long const pid = static_cast<unsigned long> (ACE_OS::getpid ());
 
   // This is unique within single process.
   static ACE_Atomic_Op<TAO_SYNCH_MUTEX, unsigned long> cnt = 0;

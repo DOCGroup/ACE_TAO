@@ -86,7 +86,7 @@ static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
         break;
       }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
       {

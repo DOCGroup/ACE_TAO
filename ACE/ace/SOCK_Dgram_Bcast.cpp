@@ -129,7 +129,7 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
     }
 
 #if !defined (ACE_WIN32)
-  ACE_HANDLE s = this->get_handle ();
+  ACE_HANDLE const s = this->get_handle ();
 
   char buf[BUFSIZ];
   struct ifconf ifc;

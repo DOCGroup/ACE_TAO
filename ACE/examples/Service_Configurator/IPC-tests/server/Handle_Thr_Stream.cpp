@@ -165,7 +165,7 @@ CLI_Stream<PR_ST_2>::svc ()
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::fflush (stdout);
 
-  time_t t = ACE_OS::time (nullptr);
+  time_t const t = ACE_OS::time (nullptr);
 #if !defined(ACE_LACKS_CUSERID)
   ACE_OS::cuserid (login_name);
 #else

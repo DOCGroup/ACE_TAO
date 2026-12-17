@@ -1083,7 +1083,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
   // Logging is supposed to be a benign activity (i.e., not interfer
   // with normal application operations), so don't inadvertently smash
   // errno!
-  ACE_Errno_Guard guard (errno);
+  ACE_Errno_Guard const guard (errno);
 
   ACE_Log_Record log_record (log_priority,
                              ACE_OS::gettimeofday (),
@@ -1114,7 +1114,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
   // check it several times, so this way we only lock once
-  u_long flags = this->flags ();
+  u_long const flags = this->flags ();
 
   if (ACE_BIT_ENABLED (flags, ACE_Log_Msg::VERBOSE))
     {
@@ -2077,7 +2077,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     wchar_t *wchar_t_str {};
                     if (sizeof (ACE_OS::WChar) != sizeof (wchar_t))
                       {
-                        size_t len = ACE_OS::wslen (wchar_str) + 1;
+                        size_t const len = ACE_OS::wslen (wchar_str) + 1;
                         ACE_NEW_NORETURN(wchar_t_str, wchar_t[len]);
                         if (wchar_t_str == nullptr)
                           {
@@ -3087,14 +3087,14 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
   // check it several times, so this way we only lock once
-  u_long flags = this->flags ();
+  u_long const flags = this->flags ();
 
   // Format the message and print it to stderr and/or ship it off to
   // the log_client daemon, and/or print it to the ostream.  Of
   // course, only print the message if "SILENT" mode is disabled.
   if (ACE_BIT_DISABLED (flags, ACE_Log_Msg::SILENT))
     {
-      bool tracing = this->tracing_enabled ();
+      bool const tracing = this->tracing_enabled ();
       this->stop_tracing ();
 
 #if !defined (ACE_WIN32)
@@ -3225,7 +3225,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
   // estimate how many bytes can be output
   // We can fit 16 bytes output in text mode per line, 4 chars per byte;
   // i.e. we need 68 bytes of buffer per line.
-  size_t hexdump_size = (end_ptr - wr_ptr -58)/68*16;
+  size_t const hexdump_size = (end_ptr - wr_ptr -58)/68*16;
 
   if (hexdump_size < size)
     {

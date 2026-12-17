@@ -214,7 +214,7 @@ test_char_seq (Test::Roundtrip_ptr roundtrip)
   Test::char_load cl (sz);
   cl.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
       ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -226,7 +226,7 @@ test_char_seq (Test::Roundtrip_ptr roundtrip)
       history.sample (now - start);
     }
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

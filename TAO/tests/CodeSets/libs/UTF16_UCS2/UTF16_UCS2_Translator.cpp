@@ -263,7 +263,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
                     // zero.
         return this->write_4(cdr, &len);
 
-      ACE_CDR::ULong l = len * ACE_UTF16_CODEPOINT_SIZE;
+      ACE_CDR::ULong const l = len * ACE_UTF16_CODEPOINT_SIZE;
       if (this->write_4 (cdr, &l) && x != nullptr)
         {
           if (cdr.do_byte_swap())
@@ -279,7 +279,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
   else
     {
       // pre GIOP 1.2:  include null terminator in length
-      ACE_CDR::ULong l = len + 1;
+      ACE_CDR::ULong const l = len + 1;
 
       if (this->write_4 (cdr, &l))
         {

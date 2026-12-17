@@ -29,7 +29,7 @@ public:
 
     // Spawn the new process; prepare() hook is called first.
     ACE_Process_Options options;
-    pid_t pid = this->spawn (options);
+    pid_t const pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
       {
         ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -187,7 +187,7 @@ public:
     int i = 0;
     while (true)
       {
-        ssize_t retval = ACE_OS::read (ACE_STDIN, &str[i], 1);
+        ssize_t const retval = ACE_OS::read (ACE_STDIN, &str[i], 1);
         if (retval > 0)
           {
             if (str[i] == '\n')

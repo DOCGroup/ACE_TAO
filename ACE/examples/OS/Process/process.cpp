@@ -110,7 +110,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 test_more ()
 {
-  ACE_HANDLE infile = ACE_OS::open (print_file, O_RDONLY);
+  ACE_HANDLE const infile = ACE_OS::open (print_file, O_RDONLY);
 
   if (infile == ACE_INVALID_HANDLE)
     {
@@ -180,7 +180,7 @@ test_ls ()
   ACE_Process new_process;
   if (new_process.spawn (options) == -1)
     {
-      int error_number = ACE_OS::last_error ();
+      int const error_number = ACE_OS::last_error ();
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p errno = %d.\n"),
                   ACE_TEXT ("test_ls"),
@@ -284,7 +284,7 @@ win32_test_ls ()
   startup_info.cb = sizeof startup_info;
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
-  ACE_HANDLE std_out = ACE_STDOUT;
+  ACE_HANDLE const std_out = ACE_STDOUT;
 
   if (!::DuplicateHandle (::GetCurrentProcess (),
                           std_out,
@@ -349,9 +349,9 @@ win32_spawn_environment_process ()
   startup_info.cb = sizeof (startup_info);
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
-  ACE_HANDLE std_in = ACE_STDIN;
-  ACE_HANDLE std_out = ACE_STDOUT;
-  ACE_HANDLE std_err = ACE_STDERR;
+  ACE_HANDLE const std_in = ACE_STDIN;
+  ACE_HANDLE const std_out = ACE_STDOUT;
+  ACE_HANDLE const std_err = ACE_STDERR;
 
   if (!::DuplicateHandle (::GetCurrentProcess(),
                           std_out,

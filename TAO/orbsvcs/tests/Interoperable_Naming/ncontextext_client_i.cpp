@@ -76,7 +76,7 @@ NContextExt_Client_i::get_name ()
 
   for (int i = 0; i < len; ++i)
     {
-      int rand_value = ACE_OS::rand () % 10;
+      int const rand_value = ACE_OS::rand () % 10;
 
       switch (rand_value)
         {

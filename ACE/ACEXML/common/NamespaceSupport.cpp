@@ -88,8 +88,8 @@ ACEXML_NamespaceSupport::init ()
   // @@ No way to tell if the new fails.
   ACE_NEW_RETURN (effective_context_, ACEXML_NS_CONTEXT(), -1);
 
-  ACEXML_String prefix (ACEXML_TABOO_NS_PREFIX, nullptr, false);
-  ACEXML_String uri (ACEXML_XMLNS_URI_name, nullptr, false);
+  ACEXML_String const prefix (ACEXML_TABOO_NS_PREFIX, nullptr, false);
+  ACEXML_String const uri (ACEXML_XMLNS_URI_name, nullptr, false);
   return this->effective_context_->bind (prefix, uri);
 }
 
@@ -117,8 +117,8 @@ ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
       return -1;
     }
 
-  ACEXML_String ns_prefix (prefix, nullptr, false);
-  ACEXML_String ns_uri (uri, nullptr, false);
+  ACEXML_String const ns_prefix (prefix, nullptr, false);
+  ACEXML_String const ns_uri (uri, nullptr, false);
 
   return this->effective_context_->rebind (ns_prefix, ns_uri);
 }

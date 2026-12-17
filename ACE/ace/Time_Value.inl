@@ -174,7 +174,7 @@ ACE_Time_Value::set_msec (ACE_UINT64 const &ms)
 {
   // ACE_OS_TRACE ("ACE_Time_Value::set_msec");
   // Convert millisecond units to seconds;
-  ACE_UINT64 secs = ms / 1000;
+  ACE_UINT64 const secs = ms / 1000;
   this->tv_.tv_sec = static_cast<long> (secs);
   // Convert remainder to microseconds;
   this->tv_.tv_usec = static_cast<long>((ms - (secs * 1000)) * 1000);

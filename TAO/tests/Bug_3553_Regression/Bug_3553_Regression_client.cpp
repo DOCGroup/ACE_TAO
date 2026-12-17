@@ -51,15 +51,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get the RTORB.
-      CORBA::Object_var obj = orb->resolve_initial_references ("RTORB");
-      RTCORBA::RTORB_var rtorb = RTCORBA::RTORB::_narrow (obj.in ());
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RTORB");
+      RTCORBA::RTORB_var const rtorb = RTCORBA::RTORB::_narrow (obj.in ());
       //create the private connections policy. This means that every connection
       // to the server uses his own socket.
       CORBA::PolicyList policies (1);
       policies.length (1);
       policies[0] = rtorb->create_private_connection_policy ();
 
-      CORBA::Object_var pol_current_object = orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const pol_current_object = orb->resolve_initial_references ("PolicyCurrent");
 
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (pol_current_object.in ());

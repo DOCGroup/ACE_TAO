@@ -882,7 +882,7 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
   // Officially, the Android OS does not support AIO so if ACE_HAS_AIO_CALLS is defined
   // then a 3rd party library must be in use and this check is invalid.
 
-  long max_os_aio_num = ACE_OS::sysconf (_SC_AIO_MAX);
+  long const max_os_aio_num = ACE_OS::sysconf (_SC_AIO_MAX);
 
   // Define max limit AIO's for concrete OS
   // -1 means that there is no limit, but it is not true
@@ -960,7 +960,7 @@ int
 ACE_POSIX_AIOCB_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (std::addressof (wait_time));
+  ACE_Countdown_Time const countdown (std::addressof (wait_time));
   return this->handle_events_i (wait_time.msec ());
 }
 
@@ -983,7 +983,7 @@ ACE_POSIX_AIOCB_Proactor::post_completion (ACE_POSIX_Asynch_Result *result)
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1));
 
-  int ret_val = this->putq_result (result);
+  int const ret_val = this->putq_result (result);
 
   return ret_val;
 }
@@ -999,8 +999,8 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
       return -1;
     }
 
-  int sig_num = result->signal_number ();
-  int ret_val = this->result_queue_.enqueue_tail (result);
+  int const sig_num = result->signal_number ();
+  int const ret_val = this->result_queue_.enqueue_tail (result);
 
   if (ret_val == -1)
     {
@@ -1151,7 +1151,7 @@ ACE_POSIX_AIOCB_Proactor::get_result_status (ACE_POSIX_Asynch_Result *asynch_res
   if (error_status == EINPROGRESS)
     return 0;  // not completed
 
-  ssize_t op_return = aio_return (aio_ptr);
+  ssize_t const op_return = aio_return (aio_ptr);
   if (op_return > 0)
     {
       transfer_count = static_cast<size_t> (op_return);
@@ -1249,14 +1249,14 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
 
   // Find a free slot and store.
 
-  ssize_t slot = allocate_aio_slot (result);
+  ssize_t const slot = allocate_aio_slot (result);
 
   if (slot < 0)
     {
       return -1;
     }
 
-  size_t index = static_cast<size_t> (slot);
+  size_t const index = static_cast<size_t> (slot);
 
   result_list_[index] = result;   //Store result ptr anyway
   aiocb_list_cur_size_++;
@@ -1412,7 +1412,7 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
 
   ACE_POSIX_Asynch_Result *result = result_list_[i];
 
-  int ret_val = start_aio_i (result);
+  int const ret_val = start_aio_i (result);
 
   switch (ret_val)
     {
@@ -1496,7 +1496,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
           }
         else      // Cancel started aio
           {
-            int rc_cancel = this->cancel_aiocb (asynch_result);
+            int const rc_cancel = this->cancel_aiocb (asynch_result);
 
             if (rc_cancel == 0)    //notification in the future
               num_cancelled++;     //it is OS responsiblity
@@ -1519,7 +1519,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
 {
   // This method is called from cancel_aio
   // to cancel a previously submitted AIO request
-  int rc = ::aio_cancel (0, result);
+  int const rc = ::aio_cancel (0, result);
 
   // Check the return value and return 0/1/2 appropriately.
   if (rc == AIO_CANCELED)
@@ -1631,7 +1631,7 @@ int
 ACE_POSIX_SIG_Proactor::handle_events (ACE_Time_Value &wait_time)
 {
   // Decrement <wait_time> with the amount of time spent in the method
-  ACE_Countdown_Time countdown (std::addressof (wait_time));
+  ACE_Countdown_Time const countdown (std::addressof (wait_time));
   return this->handle_events_i (std::addressof (wait_time));
 }
 

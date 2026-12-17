@@ -65,7 +65,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   // next, compose and dump what we want to say.
 
   // calc throughput.
-  double seconds = this->diff_sec (base_time_, end_time_);
+  double const seconds = this->diff_sec (base_time_, end_time_);
 
   char out_msg[BUFSIZ];
 
@@ -79,7 +79,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
         return;
   }
 
-  double t_avg = samples_count_ / seconds;
+  double const t_avg = samples_count_ / seconds;
 
   ACE_OS::sprintf (out_msg,
                    "# Throughput: %.2f (events/second) ["
@@ -93,7 +93,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
 
   for (i = 0; i != this->samples_count_; ++i)
     {
-      ACE_UINT32 val_2 = Task_Stats::diff_usec (time_inv_[i], time_exec_[i]);
+      ACE_UINT32 const val_2 = Task_Stats::diff_usec (time_inv_[i], time_exec_[i]);
 
       // Write the normalized value.
       // we will need this to calculate the var^2
@@ -109,8 +109,8 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
 
   for (i = 0; i != this->samples_count_; ++i)
     {
-      ACE_UINT64 diff = this->time_exec_[i] - this->mean_;
-      ACE_UINT64 diff_sq = diff * diff;
+      ACE_UINT64 const diff = this->time_exec_[i] - this->mean_;
+      ACE_UINT64 const diff_sq = diff * diff;
 
       this->var_2_ += diff_sq;
     }

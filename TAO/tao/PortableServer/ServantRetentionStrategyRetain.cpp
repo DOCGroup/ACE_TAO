@@ -457,7 +457,7 @@ namespace TAO
             iter != end;
             ++iter)
         {
-          TAO_Active_Object_Map::user_id_map::value_type map_pair = *iter;
+          TAO_Active_Object_Map::user_id_map::value_type const map_pair = *iter;
           TAO_Active_Object_Map_Entry *active_object_map_entry = map_pair.second ();
 
           if (!active_object_map_entry->deactivated_)
@@ -539,7 +539,7 @@ namespace TAO
           this->poa_->servant_activated_hook (servant, user_id_bound.in ());
 
           // ATTENTION: Trick locking here, see class header for details
-          Non_Servant_Upcall non_servant_upcall (*this->poa_);
+          Non_Servant_Upcall const non_servant_upcall (*this->poa_);
           ACE_UNUSED_ARG (non_servant_upcall);
 
           // If this operation causes the object to be activated, _add_ref
@@ -619,7 +619,7 @@ namespace TAO
           this->poa_->servant_activated_hook (servant, system_id_bound.in ());
 
           // ATTENTION: Trick locking here, see class header for details
-          Non_Servant_Upcall non_servant_upcall (*this->poa_);
+          Non_Servant_Upcall const non_servant_upcall (*this->poa_);
           ACE_UNUSED_ARG (non_servant_upcall);
 
           // If this operation causes the object to be activated, _add_ref
@@ -725,7 +725,7 @@ namespace TAO
       this->poa_->servant_activated_hook (servant, user_id.in ());
 
       // ATTENTION: Trick locking here, see class header for details
-      Non_Servant_Upcall non_servant_upcall (*this->poa_);
+      Non_Servant_Upcall const non_servant_upcall (*this->poa_);
       ACE_UNUSED_ARG (non_servant_upcall);
 
       // The implementation of activate_object will invoke _add_ref at
@@ -830,7 +830,7 @@ namespace TAO
       this->poa_->servant_activated_hook (servant, id);
 
       // ATTENTION: Trick locking here, see class header for details
-      Non_Servant_Upcall non_servant_upcall (*this->poa_);
+      Non_Servant_Upcall const non_servant_upcall (*this->poa_);
       ACE_UNUSED_ARG (non_servant_upcall);
 
       // The implementation of activate_object_with_id will invoke

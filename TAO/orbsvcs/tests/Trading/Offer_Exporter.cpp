@@ -97,7 +97,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
       ACE_DEBUG ((LM_DEBUG, "Obtaining link interface.\n"));
     }
 
-  CosTrading::Link_var link_if = this->register_->link_if ();
+  CosTrading::Link_var const link_if = this->register_->link_if ();
 
   if (this->verbose_)
     {
@@ -225,7 +225,7 @@ TAO_Offer_Exporter::modify_offers ()
 
   try
     {
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
       if (offer_id_seq.ptr () != nullptr)
         {
@@ -323,7 +323,7 @@ TAO_Offer_Exporter::grab_offerids ()
 
               // Grow our result sequence with the remaining fragments.
               CORBA::ULong offers = offer_id_seq_remaining->length ();
-              CORBA::ULong old_length = offer_id_seq_result->length ();
+              CORBA::ULong const old_length = offer_id_seq_result->length ();
               offer_id_seq_result->length (old_length + offers);
 
               for (CORBA::ULong i = 0; i < offers; i++)

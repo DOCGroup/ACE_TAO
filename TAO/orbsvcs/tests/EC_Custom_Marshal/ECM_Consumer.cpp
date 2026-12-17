@@ -247,7 +247,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
       ACE_Message_Block::release (mb);
 
-      CORBA::ULong n = info.trajectory.length ();
+      CORBA::ULong const n = info.trajectory.length ();
       // ACE_DEBUG ((LM_DEBUG, "Payload contains <%d> elements\n", n));
       // ACE_DEBUG ((LM_DEBUG, "Inventory <%s> contains <%d> elements\n",
       // other.description.in (),

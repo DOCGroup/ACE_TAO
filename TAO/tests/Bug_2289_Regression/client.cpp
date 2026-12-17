@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (test_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       MyInterface_var test_ref =
         MyInterface::_narrow (object.in ());
@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
 
-      CORBA::Boolean temp = server->myMethod (MyInterfaceImpl::my_string);
+      CORBA::Boolean const temp = server->myMethod (MyInterfaceImpl::my_string);
 
       if (temp)
         {

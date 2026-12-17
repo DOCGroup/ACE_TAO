@@ -108,7 +108,7 @@ Worker_Thread::validate_connection ()
   // exceptions.  If the connection can still not be setup, return
   // failure.
   CORBA::PolicyList_var inconsistent_policies;
-  int max_attempts = 10;
+  int const max_attempts = 10;
   int current_attempt = 0;
   for (;;)
     {

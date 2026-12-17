@@ -36,7 +36,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::OctetSeq_var encoded_data;
         CORBA::Any_var decoded_data;
 
-        Foo::type_ulong l = 9192631;
+        constexpr Foo::type_ulong l = 9192631;
 
         CORBA::Any tmp;
 

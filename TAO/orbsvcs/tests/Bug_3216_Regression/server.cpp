@@ -145,9 +145,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       my_poa->activate_object_with_id (server_id.in (), hello_impl);
 
-      CORBA::Object_var hello = my_poa->id_to_reference (server_id.in ());
+      CORBA::Object_var const hello = my_poa->id_to_reference (server_id.in ());
 
-      CORBA::String_var ior = orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Get a ref to the IORManipulation object
       CORBA::Object_var IORM =

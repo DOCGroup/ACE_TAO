@@ -41,7 +41,7 @@ ACE_Obstack_T<ACE_CHAR_T>::request (size_t len)
 
   // Check to see if there's room for the requested length, including
   // any part of an existing string, if any.
-  size_t resulting_len = (this->curr_->cur_ - this->curr_->block_) + len;
+  size_t const resulting_len = (this->curr_->cur_ - this->curr_->block_) + len;
 
   // Increase the length of the underlying chunks if the request made is
   // for bigger sized chunks.

@@ -17,7 +17,7 @@ TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
       PortableServer::POA_var defPOA =
         this->_default_POA ();
 
-      TAO_CEC_EventChannel_Attributes attr (defPOA.in (), defPOA.in ());
+      TAO_CEC_EventChannel_Attributes const attr (defPOA.in (), defPOA.in ());
 
       ACE_NEW_THROW_EX (impl,
                         TAO_CEC_EventChannel (attr),
@@ -103,7 +103,7 @@ TAO_EventLogFactory_i::create (
                   max_size,
                   & thresholds,
                   id_out);
-  DsLogAdmin::LogId id = id_out;
+  DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
   DsLogAdmin::Log_var log =

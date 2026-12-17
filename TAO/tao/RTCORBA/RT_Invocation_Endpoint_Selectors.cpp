@@ -287,7 +287,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   while (ep != nullptr)
     {
       // Get the priority of the endpoint.
-      CORBA::Short endpoint_priority = ep->priority ();
+      CORBA::Short const endpoint_priority = ep->priority ();
 
       // If <all_endpoints_are_valid> or match the priority of the
       // client thread or match the priority of the band or

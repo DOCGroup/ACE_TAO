@@ -648,7 +648,7 @@ public:
       ACE_DEBUG( (LM_INFO, "MyArray (") );
       for (CORBA::ULong a_idx = 0; a_idx < 2; ++a_idx)
         {
-          CORBA::ULong length = arr[a_idx].length ();
+          CORBA::ULong const length = arr[a_idx].length ();
           ACE_DEBUG( (LM_INFO, "[%u].length () == %u  ", a_idx, length));
         }
     }

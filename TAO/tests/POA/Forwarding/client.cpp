@@ -64,7 +64,7 @@ do_calls (test_ptr test)
       for (int i = 1; i <= iterations; i++)
         {
           // Invoke the doit() method of the test reference.
-          CORBA::Long result = test->doit ();
+          CORBA::Long const result = test->doit ();
 
           // Print the result of doit () method of the test reference.
           ACE_DEBUG ((LM_DEBUG,

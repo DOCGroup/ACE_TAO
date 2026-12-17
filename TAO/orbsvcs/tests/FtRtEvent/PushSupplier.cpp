@@ -106,7 +106,7 @@ int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time, void 
     event[0].header.source = 1;
     event[0].header.ttl = 1;
 
-    ACE_Time_Value time_val = ACE_OS::gettimeofday ();
+    ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
 
     event[0].header.ec_send_time = time_val.sec () * 10000000 + time_val.usec () * 10;
     event[0].data.any_value <<= seq_no_;

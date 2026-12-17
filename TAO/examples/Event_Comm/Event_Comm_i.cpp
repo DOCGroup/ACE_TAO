@@ -332,7 +332,7 @@ Notifier_i::push (Event_Comm::Event const &event)
 
   for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
     {
-      Event_Comm::Consumer_ptr consumer_ref = me->int_id_->consumer ();
+      Event_Comm::Consumer_ptr const consumer_ref = me->int_id_->consumer ();
       ACE_ASSERT (consumer_ref != nullptr);
 
 #if defined (ACE_HAS_REGEX)

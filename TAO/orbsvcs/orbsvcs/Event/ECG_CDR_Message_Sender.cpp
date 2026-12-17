@@ -42,9 +42,9 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
   // ACE_ASSERT (max_fragment_payload != 0);
 
 #if defined (ACE_HAS_BROKEN_DGRAM_SENDV)
-  const int TAO_WRITEV_MAX = ACE_IOV_MAX - 1;
+  constexpr int TAO_WRITEV_MAX = ACE_IOV_MAX - 1;
 #else
-  const int TAO_WRITEV_MAX = ACE_IOV_MAX;
+  constexpr int TAO_WRITEV_MAX = ACE_IOV_MAX;
 #endif /* ACE_HAS_BROKEN_DGRAM_SENDV */
   iovec iov[TAO_WRITEV_MAX];
 
@@ -56,7 +56,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
                                   max_fragment_payload,
                                   total_length);
 
-  CORBA::ULong request_id = this->endpoint_rptr_->next_request_id ();
+  CORBA::ULong const request_id = this->endpoint_rptr_->next_request_id ();
 
   // Reserve the first iovec for the header...
   int iovcnt = 1;

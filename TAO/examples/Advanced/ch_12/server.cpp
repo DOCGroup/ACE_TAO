@@ -505,7 +505,7 @@ find (CCS::Controller::SearchSeq & slist)
                 {
                   // Further matches each append a new
                   // element to the search sequence.
-                  CORBA::ULong len = slist.length ();
+                  CORBA::ULong const len = slist.length ();
                   slist.length (len + 1);
                   slist[len].key = slist[i].key;
                   slist[len].device = make_dref (m_poa.in (), where->first);

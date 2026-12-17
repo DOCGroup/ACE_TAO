@@ -15,7 +15,7 @@ int producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try releasing the semaphore (%d): ",
                   i));
 
-      int result = sema.release ();
+      int const result = sema.release ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",
@@ -33,7 +33,7 @@ int consumer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
                   "Try acquiring the semaphore (%d): ",
                   i));
 
-      int result = sema.acquire ();
+      int const result = sema.acquire ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s",

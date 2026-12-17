@@ -1082,7 +1082,7 @@ TAO_Transport::drain_queue_helper (int &iovcnt, iovec iov[],
   // As a side-effect, this decrements the timeout() pointed-to value by
   // the time used in this function.  That might be important as there are
   // potentially long running system calls invoked from here.
-  TAO::ORB_Countdown_Time countdown(dc.timeout());
+  TAO::ORB_Countdown_Time const countdown(dc.timeout());
 
   size_t byte_count = 0;
 
@@ -1412,7 +1412,7 @@ TAO_Transport::check_buffering_constraints_i (TAO_Stub *stub, bool &must_flush)
       ACE_Event_Handler *eh = this->event_handler_i ();
       ACE_Reactor * const reactor = eh->reactor ();
       this->current_deadline_ = new_deadline;
-      ACE_Time_Value delay = new_deadline - ACE_OS::gettimeofday ();
+      ACE_Time_Value const delay = new_deadline - ACE_OS::gettimeofday ();
 
       if (this->flush_timer_pending ())
         {

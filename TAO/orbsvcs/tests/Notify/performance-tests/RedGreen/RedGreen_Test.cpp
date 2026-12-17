@@ -572,7 +572,7 @@ RedGreen_Test_StructuredPushSupplier::send_event (
   event.filterable_data[0].name = CORBA::string_dup("latency_base");
 
   // Record current time.
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
   TimeBase::TimeT latency_base;
   ORBSVCS_Time::hrtime_to_TimeT (latency_base,

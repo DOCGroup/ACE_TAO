@@ -482,7 +482,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
           continue;
         }
 
-      CORBA::ULong current_length = protocols.length ();
+      CORBA::ULong const current_length = protocols.length ();
 
       // Make sure that this protocol is not already in the protocol
       // list.
@@ -532,12 +532,12 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
       return nullptr;
     }
 
-  RTCORBA::ThreadpoolId thread_pool_id = thread_pool_policy->threadpool ();
+  RTCORBA::ThreadpoolId const thread_pool_id = thread_pool_policy->threadpool ();
 
   // Get the RTORB.
-  CORBA::Object_var object = orb_core.resolve_rt_orb ();
+  CORBA::Object_var const object = orb_core.resolve_rt_orb ();
 
-  RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+  RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
   TAO_RT_ORB * const tao_rt_orb =
     dynamic_cast <TAO_RT_ORB *> (rt_orb.in ());

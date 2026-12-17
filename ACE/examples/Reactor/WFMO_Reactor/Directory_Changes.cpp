@@ -43,7 +43,7 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
 {
   this->reactor (std::addressof (reactor));
 
-  int change_notification_flags = FILE_NOTIFY_CHANGE_FILE_NAME;
+  int const change_notification_flags = FILE_NOTIFY_CHANGE_FILE_NAME;
 
   this->handle_ = ACE_TEXT_FindFirstChangeNotification (directory,  // pointer to name of directory to watch
                                                         FALSE, // flag for monitoring directory or directory tree
@@ -90,7 +90,7 @@ worker ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary file\n"));
-  ACE_HANDLE file = ACE_OS::open (temp_file, _O_CREAT | _O_EXCL);
+  ACE_HANDLE const file = ACE_OS::open (temp_file, _O_CREAT | _O_EXCL);
   if (file == ACE_INVALID_HANDLE)
     {
       ACE_ERROR ((LM_ERROR, "Error in creating %s: %p\n", temp_file, "ACE_OS::open"));

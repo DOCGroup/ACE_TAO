@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::Object_var object = orb->string_to_object (ior);
-      Test::OnewayIdle_var test = Test::OnewayIdle::_narrow (object.in ());
+      Test::OnewayIdle_var const test = Test::OnewayIdle::_narrow (object.in ());
       if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,

@@ -59,7 +59,7 @@ CORBA::Boolean
 TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
 {
   // Get the count
-  CORBA::ULong count = obj->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = obj->_stubobj ()->base_profiles ().profile_count ();
 
   // If the profile count is zero then return true
   if (count == 0)

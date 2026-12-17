@@ -117,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int timeout = 30;
+      constexpr int timeout = 30;
       int now = 0;
       while (now < timeout
         && ((expect_ex_kind != TAO::FOE_NON

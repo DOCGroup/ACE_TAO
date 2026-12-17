@@ -145,13 +145,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Task task (server.in (), iterations);
       task.activate ();
 
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
       while (!callback_i.done () || !task.done ())
         {
           ACE_Time_Value tv (1, 0);
           orb->run (tv);
         }
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       ACE_Thread_Manager::instance ()->wait ();
 
@@ -252,7 +252,7 @@ Task::svc ()
     {
       for (;;)
         {
-          Test::TimeStamp creation = ACE_OS::gethrtime ();
+          Test::TimeStamp const creation = ACE_OS::gethrtime ();
           this->server_->request (creation, payload);
 
           // ACE_Time_Value tv (0, 5000);

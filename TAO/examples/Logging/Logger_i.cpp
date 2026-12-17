@@ -86,7 +86,7 @@ Logger_i::priority_conversion (Logger::Log_Priority priority)
     }
   else
     {
-      int pval = static_cast<int> (priority);
+      int const pval = static_cast<int> (priority);
 
       return static_cast<ACE_Log_Priority> (1 << pval);
       // (1 << pval) == 2^pval. <ACE_Log_Priority> are powers of 2.

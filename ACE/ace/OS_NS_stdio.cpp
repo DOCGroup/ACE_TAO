@@ -293,7 +293,7 @@ ACE_OS::tempnam (const wchar_t *dir, const wchar_t *pfx)
   wchar_t *wname {};
   if (name != nullptr)
     {
-      size_t namelen = ACE_OS::strlen (name) + 1;
+      size_t const namelen = ACE_OS::strlen (name) + 1;
       wname = reinterpret_cast<wchar_t *>
         (ACE_OS::malloc (namelen * sizeof (wchar_t)));
       if (wname != nullptr)

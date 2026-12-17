@@ -46,7 +46,7 @@ CEC_Counting_Consumer::disconnect ()
 void
 CEC_Counting_Consumer::dump_results (int expected_count, int tolerance)
 {
-  int diff = this->event_count - expected_count;
+  int const diff = this->event_count - expected_count;
   if (diff > tolerance || diff < -tolerance)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -162,7 +162,7 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
 void
 CEC_Pull_Counting_Consumer::dump_results (int expected_count, int tolerance)
 {
-  int diff = this->event_count - expected_count;
+  int const diff = this->event_count - expected_count;
   if (diff > tolerance || diff < -tolerance)
     {
       ACE_DEBUG ((LM_DEBUG,

@@ -57,12 +57,12 @@ Echo_Client_i::run (char const *name,
       CORBA::Object_var object =
         client_->_set_policy_overrides (policyList, CORBA::ADD_OVERRIDE);
 
-      Echo_var srv (Echo::_narrow (object.in ()));
+      Echo_var const srv (Echo::_narrow (object.in ()));
 
       std::string const buf (this->payload_length_, 'a');
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Sending len: %B \n"), buf.length ()));
 
-      CORBA::String_var s = srv->echo_string (buf.c_str ());
+      CORBA::String_var const s = srv->echo_string (buf.c_str ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nString echoed by client has len %B\n"),

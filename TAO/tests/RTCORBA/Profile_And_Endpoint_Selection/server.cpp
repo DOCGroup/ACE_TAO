@@ -203,7 +203,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id_act =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
   test_var test =
     test::_narrow (object.in ());
@@ -287,7 +287,7 @@ rt_poa (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var id_act =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
   test_var test =
     test::_narrow (object.in ());

@@ -332,7 +332,7 @@ Sender::pace_data ()
           // Start timer before sending the frame.
           elapsed_timer.start ();
 
-          ProtocolObject_SetItor end = this->protocol_object_.end ();
+          ProtocolObject_SetItor const end = this->protocol_object_.end ();
           for (ProtocolObject_SetItor begin = this->protocol_object_.begin ();
                begin != end; ++begin)
             {

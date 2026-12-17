@@ -115,7 +115,7 @@ namespace ACE_RMCast
           unsigned short max_payload_size (
             params_.max_packet_size () - max_service_size);
 
-          u32 max_elem (NRTM::max_count (max_payload_size));
+          u32 const max_elem (NRTM::max_count (max_payload_size));
 
           Profile_ptr nrtm (create_nrtm (max_elem));
 
@@ -178,7 +178,7 @@ namespace ACE_RMCast
     unsigned short max_payload_size (
       params_.max_packet_size () - max_service_size);
 
-    u32 max_elem (NAK::max_count (max_payload_size));
+    u32 const max_elem (NAK::max_count (max_payload_size));
     u32 count (0);
 
     Queue::iterator i (q.begin ()), e (q.end ());
@@ -262,7 +262,7 @@ namespace ACE_RMCast
         {
           Queue& q = (*i).int_id_;
 
-          u64 old (q.max_sn ());
+          u64 const old (q.max_sn ());
 
           if (old < sn)
           {
@@ -336,8 +336,8 @@ namespace ACE_RMCast
 
       if (max_payload_size > data->size ())
       {
-        u32 max_size (max_payload_size - data->size ());
-        u32 max_elem (NRTM::max_count (max_size));
+        u32 const max_size (max_payload_size - data->size ());
+        u32 const max_elem (NRTM::max_count (max_size));
 
         if (max_elem > 0)
         {

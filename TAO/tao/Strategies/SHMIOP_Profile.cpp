@@ -435,7 +435,7 @@ TAO_SHMIOP_Profile::encode_endpoints ()
   {
     return -1;
   }
-  size_t length = out_cdr.total_length ();
+  size_t const length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = TAO_TAG_ENDPOINTS;

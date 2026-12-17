@@ -294,8 +294,8 @@ User_Input_Task::run_transmission (void *)
             /* NOTREACHED */
           case 0:
             {
-              ACE_Time_Value now = ACE_OS::gettimeofday ();
-              ACE_Time_Value send_every (0, driver_.send_period ());
+              ACE_Time_Value const now = ACE_OS::gettimeofday ();
+              ACE_Time_Value const send_every (0, driver_.send_period ());
               ACE_Time_Value send_at (send_every + now);
 
               Send_Handler *send_handler;

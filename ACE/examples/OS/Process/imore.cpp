@@ -216,7 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   }
 
   // Can I find the file you want?
-  ACE_HANDLE infile = ACE_OS::open (fname, O_RDONLY);
+  ACE_HANDLE const infile = ACE_OS::open (fname, O_RDONLY);
   if (infile == ACE_INVALID_HANDLE)
   {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", fname), -1);
@@ -277,7 +277,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   options.set_handles (infile);
   if (new_process.spawn (options) == -1)
     {
-      int error = ACE_OS::last_error ();
+      int const error = ACE_OS::last_error ();
       ACE_ERROR_RETURN ((LM_ERROR, "%p errno = %d.\n",
                          "test_more", error), -1);
     }

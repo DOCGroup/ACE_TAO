@@ -34,16 +34,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test_var hello = Test::_narrow (tmp.in ());
+      Test_var const hello = Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -65,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mycontainer.contents <<= myinner;
       myseq[0] <<= mycontainer;
       myseq[1] <<= mycontainer;
-      AnySeq_var params = hello->RunTest (myseq);
+      AnySeq_var const params = hello->RunTest (myseq);
 
       for (CORBA::ULong count = 0; count < params->length (); ++count)
       {

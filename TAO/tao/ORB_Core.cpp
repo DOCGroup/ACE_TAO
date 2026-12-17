@@ -766,7 +766,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
             }
           ACE_CString object_id (ACE_TEXT_ALWAYS_CHAR(current_arg),
                                  pos - current_arg);
-          ACE_CString IOR (ACE_TEXT_ALWAYS_CHAR(pos + 1));
+          ACE_CString const IOR (ACE_TEXT_ALWAYS_CHAR(pos + 1));
           if (!this->init_ref_map_.insert (
                  std::make_pair (InitRefMap::key_type (object_id),
                                  InitRefMap::data_type (IOR))).second)
@@ -1015,7 +1015,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
               return -1;
             }
 
-          ACE_CString lane (ACE_TEXT_ALWAYS_CHAR (current_arg));
+          ACE_CString const lane (ACE_TEXT_ALWAYS_CHAR (current_arg));
           arg_shifter.consume_arg ();
 
           if (arg_shifter.is_option_next ())
@@ -1080,7 +1080,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                 (ACE_TEXT("-ORBDisableRTCollocation"))))
         {
-          int disable_rt_collocation = ACE_OS::atoi (current_arg);
+          int const disable_rt_collocation = ACE_OS::atoi (current_arg);
           if (disable_rt_collocation)
             {
               this->orb_params ()->disable_rt_collocation_resolver (true);
@@ -1171,7 +1171,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                 (ACE_TEXT("-ORBForwardDelay"))))
         {
           int const msecs = ACE_OS::atoi (current_arg);
-          ACE_Time_Value delay(0, 1000*msecs);
+          ACE_Time_Value const delay(0, 1000*msecs);
           this->orb_params_.forward_on_exception_delay (delay);
           arg_shifter.consume_arg ();
         }
@@ -1211,7 +1211,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                 (ACE_TEXT("-ORBForwardOnceOnInvObjref"))))
         {
-          int forward = ACE_OS::atoi (current_arg);
+          int const forward = ACE_OS::atoi (current_arg);
           if (forward)
             {
               this->orb_params_.forward_once_exception (TAO::FOE_INV_OBJREF);
@@ -2329,7 +2329,7 @@ TAO_ORB_Core::run (ACE_Time_Value *tv, int perform_work)
       TAO_Leader_Follower &leader_follower = this->leader_follower ();
       TAO_LF_Strategy &lf_strategy = this->lf_strategy ();
 
-      TAO_LF_Event_Loop_Thread_Helper helper (leader_follower, lf_strategy, tv);
+      TAO_LF_Event_Loop_Thread_Helper const helper (leader_follower, lf_strategy, tv);
 
       result = helper.event_loop_return ();
       if (result != 0)

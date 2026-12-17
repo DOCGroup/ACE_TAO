@@ -1111,7 +1111,7 @@ namespace TAO
     ACE_Arg_Shifter arg_shifter (command_line.get_argc (),
                                  command_line.get_TCHAR_argv ());
 
-    size_t opt_len = ACE_OS::strlen (orb_opt);
+    size_t const opt_len = ACE_OS::strlen (orb_opt);
 
     bool found = false;
     while (arg_shifter.is_anything_left ())
@@ -1188,7 +1188,7 @@ namespace TAO
       size_t const shared_len = ACE_OS::strlen(shared);
       if (ACE_OS::strncmp (arg, shared, shared_len) == 0)
         {
-          ACE_TString orbid (orbconfig_string.substr (shared_len));
+          ACE_TString const orbid (orbconfig_string.substr (shared_len));
 
           // Get ORB Core
           TAO_ORB_Core_Auto_Ptr oc (TAO::ORB_Table::instance ()->find (

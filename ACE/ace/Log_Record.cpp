@@ -240,7 +240,7 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
       || ACE_BIT_ENABLED (verbose_flag,
                           ACE_Log_Msg::VERBOSE_LITE))
     {
-      ACE_Time_Value reftime (this->secs_, this->usecs_);
+      ACE_Time_Value const reftime (this->secs_, this->usecs_);
       if (nullptr == ACE::timestamp (reftime,
                                timestamp,
                                sizeof (timestamp) / sizeof (ACE_TCHAR)))

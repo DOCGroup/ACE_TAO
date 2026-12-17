@@ -32,7 +32,7 @@ TAO_PG_PropertyManager::set_default_properties (
   CORBA::ULong len = props.length ();
   for (CORBA::ULong i = 0; i < len; ++i)
     {
-      PortableGroup::Property property = props[i];
+      PortableGroup::Property const property = props[i];
 
       if (property.nam == factories)
       {
@@ -215,7 +215,7 @@ TAO_PG_PropertyManager::get_properties (
   PortableGroup::Properties_var dynamic_properties =
     this->object_group_manager_.get_properties (object_group);
 
-  CORBA::ULong dyn_props_len = dynamic_properties->length ();
+  CORBA::ULong const dyn_props_len = dynamic_properties->length ();
   if (dyn_props_len > properties_len)
   {
     properties_len = dyn_props_len;
@@ -238,7 +238,7 @@ TAO_PG_PropertyManager::get_properties (
       }
     }
 
-  CORBA::ULong def_props_len = this->default_properties_.length ();
+  CORBA::ULong const def_props_len = this->default_properties_.length ();
   if (def_props_len > properties_len)
   {
     properties_len = def_props_len;

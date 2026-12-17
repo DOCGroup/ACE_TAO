@@ -98,7 +98,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           if (!epmatch)
             {
               //Get next endpoint before removing current one.
-              TAO_Endpoint * next = ep_in_pfile->next ();
+              TAO_Endpoint * const next = ep_in_pfile->next ();
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,

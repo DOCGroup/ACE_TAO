@@ -92,7 +92,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       this->argv_ = argv;
 
       // Now check the arguments for our options
-      int retval = this->parse_args ();
+      int const retval = this->parse_args ();
 
       if (retval != 0)
       {

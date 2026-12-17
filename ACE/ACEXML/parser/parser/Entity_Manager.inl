@@ -4,8 +4,8 @@ ACEXML_Entity_Manager::add_entity (ACEXML_Char const *ref,
 {
   if (!this->entities_ )
     ACE_NEW_RETURN (this->entities_, ACEXML_ENTITIES_MANAGER, -1);
-  ACEXML_String name (ref, nullptr, false);
-  ACEXML_String value  (v, nullptr, false);
+  ACEXML_String const name (ref, nullptr, false);
+  ACEXML_String const value (v, nullptr, false);
   return this->entities_->bind (name, value);
 }
 

@@ -128,9 +128,9 @@ test_operation (base_ptr abs)
                   retval.in ()));
     }
 
-  CORBA::Object_var obj = abs->_to_object ();
+  CORBA::Object_var const obj = abs->_to_object ();
 
-  foo_var concrete = foo::_narrow (obj.in ());
+  foo_var const concrete = foo::_narrow (obj.in ());
 
   retval = concrete->foo_op ("foo_op");
 
@@ -156,7 +156,7 @@ test_exception (base_ptr abs)
 {
   try
     {
-      CORBA::String_var retval = abs->base_op ("bad_name");
+      CORBA::String_var const retval = abs->base_op ("bad_name");
 
       if (debug)
         {
@@ -200,7 +200,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      passer_var objref = passer::_narrow (obj.in ());
+      passer_var const objref = passer::_narrow (obj.in ());
 
       if (CORBA::is_nil (objref.in ()))
         {

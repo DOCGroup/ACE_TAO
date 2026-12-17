@@ -249,7 +249,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   // Do a couple of calls on the server. If the sever is trying to
   // do something stupid like sending an exception to us, then it
   // won't be able to handle more than 1 request from us.
-  Test::Timestamp time = 10;
+  Test::Timestamp const time = 10;
 
   for (int i = 0; i < num_calls; i++)
     {

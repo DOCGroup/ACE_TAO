@@ -41,7 +41,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback)
 void
 Simple_Server_i::ow_test ()
 {
-  int iter = this->ow_count_++;
+  int const iter = this->ow_count_++;
   ACE_DEBUG ((LM_DEBUG, "%t: Invoking ow test, iter = %d\n", iter));
 }
 

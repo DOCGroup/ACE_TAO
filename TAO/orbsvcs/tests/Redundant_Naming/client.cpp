@@ -192,7 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object *impl1 = new My_Test_Object (i+1);
-      Test_Object_var obj1 = impl1->_this ();
+      Test_Object_var const obj1 = impl1->_this ();
       impl1->_remove_ref ();
 
       level1.length (2);
@@ -470,7 +470,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Instantiate a dummy object and bind it under the new context.
     My_Test_Object *impl1 = new My_Test_Object (i+1);
-    Test_Object_var obj1 = impl1->_this ();
+    Test_Object_var const obj1 = impl1->_this ();
     impl1->_remove_ref ();
 
     int test_runs = 100;

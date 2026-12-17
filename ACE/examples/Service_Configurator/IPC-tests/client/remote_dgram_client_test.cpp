@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_SOCK_Dgram sd (ACE_Addr::sap_any);
   void *cp {};
-  ACE_INET_Addr sa (port_number, host_name);
+  ACE_INET_Addr const sa (port_number, host_name);
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Mem_Map mmap (file_name);
@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Next, send the file's contents.
 
-  ssize_t cc = sd.send (cp, mmap.size (), sa);
+  ssize_t const cc = sd.send (cp, mmap.size (), sa);
 
   if (cc == -1)
     {

@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 
       TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
-      TAO::Transport_Cache_Manager::HASH_MAP_ITER end_iter = cachemap.end ();
+      TAO::Transport_Cache_Manager::HASH_MAP_ITER const end_iter = cachemap.end ();
 
       bool tranportwithqueue = false;
       for (TAO::Transport_Cache_Manager::HASH_MAP_ITER iter = cachemap.begin ();

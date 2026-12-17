@@ -545,7 +545,7 @@ int IpAddress::parse_address( char const *inaddr)
 int IpAddress::addr_to_friendly()
 {
   in_addr ipAddr;
-  long result = ACE_OS::inet_addr(to_string());
+  long const result = ACE_OS::inet_addr(to_string());
   if (result == -1)
     return -1;    // expected a dotted quad!
 
@@ -847,7 +847,7 @@ SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
     switch (val.get_syntax()){
     case sNMP_SYNTAX_IPADDR:
     {
-      UdpAddress temp_udp(val.to_string());
+      UdpAddress const temp_udp(val.to_string());
       *this = temp_udp; // valid_flag is set by the udp assignment
     }
     break;
@@ -1497,7 +1497,7 @@ int IpxAddress::get_hostid( MacAddress& mac)
                 address_buffer[4],
                 address_buffer[5], address_buffer[6], address_buffer[7],
                 address_buffer[8], address_buffer[9]);
-       MacAddress temp( buffer);
+       MacAddress const temp( buffer);
        // mac = (SnmpSyntax&) temp;
        mac = temp;
        if ( mac.valid())
@@ -1633,7 +1633,7 @@ SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
       {
         // See if it is of the Ipx address family
         // This handles IpxSockAddress == IpxAddress
-        IpxSockAddress temp_ipx(val.to_string());
+        IpxSockAddress const temp_ipx(val.to_string());
         if (temp_ipx.valid()){
           *this = temp_ipx;             // ipxsock = ipxsock
         }

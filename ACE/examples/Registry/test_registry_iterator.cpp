@@ -15,7 +15,7 @@
 #include "ace/streams.h"
 
 // Indentation while printing names
-static const u_long INDENTATION_LEVEL = 3;
+static constexpr u_long INDENTATION_LEVEL = 3;
 
 // Prototypes
 static int print_naming_context (ACE_Registry::Naming_Context &naming_context,

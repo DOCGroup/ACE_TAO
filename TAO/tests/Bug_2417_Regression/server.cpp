@@ -52,14 +52,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -73,11 +73,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->the_POAManager();
 
       Publisher_impl publisher (orb.in ());
-      PortableServer::ObjectId_var id = root_poa->activate_object (std::addressof (publisher));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (publisher));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Publisher_var publisher_var = Publisher::_narrow (object.in ());
+      Publisher_var const publisher_var = Publisher::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (publisher_var.in ());
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const pmobj (
         orb->resolve_initial_references ("ORBPolicyManager"));
-      CORBA::PolicyManager_var policy_manager = CORBA::PolicyManager::_narrow (pmobj.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (pmobj.in ());
 
       CORBA::Any orb_level;
       orb_level <<= Messaging::SYNC_NONE;

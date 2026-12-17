@@ -126,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // The usual server side boilerplate code.
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             ENOMEM),
                           CORBA::COMPLETED_NO));
 
-      PortableServer::ServantBase_var safe_lm = lm;
+      PortableServer::ServantBase_var const safe_lm = lm;
 
       // Initialize the LoadManager servant.
       lm->initialize (orb->orb_core ()->reactor (),
@@ -205,9 +205,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // to support corbaloc
       // Get a reference to the IOR table.
-      CORBA::Object_var tobj = orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const tobj = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var table = IORTable::Table::_narrow (tobj.in ());
+      IORTable::Table_var const table = IORTable::Table::_narrow (tobj.in ());
 
       // bind your stringified IOR in the IOR table
       table->bind ("LoadManager", str.in ());

@@ -197,11 +197,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer(test_i);
 
-      PortableServer::ObjectId_var id = root_poa->activate_object (test_i);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_i);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test_var test = Test::_narrow (object.in ());
+      Test_var const test = Test::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (test.in ());
 

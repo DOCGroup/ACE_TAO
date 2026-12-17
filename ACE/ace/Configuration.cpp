@@ -1169,7 +1169,7 @@ ACE_Configuration_ExtId::operator!= (ACE_Configuration_ExtId const & rhs) const
 u_long
 ACE_Configuration_ExtId::hash () const
 {
-  ACE_TString temp (name_, nullptr, false);
+  ACE_TString const temp (name_, nullptr, false);
   return temp.hash ();
 }
 
@@ -1294,7 +1294,7 @@ ACE_Configuration_Heap::open (ACE_TCHAR const * file_name, void* base_address, s
       return -1;
     }
 
-  ACE_MMAP_Memory_Pool::OPTIONS options (base_address);
+  ACE_MMAP_Memory_Pool::OPTIONS const options (base_address);
 
   // Create the allocator with the appropriate options.  The name used
   // for  the lock is the same as one used for the file.
@@ -1553,7 +1553,7 @@ ACE_Configuration_Heap::open_section (ACE_Configuration_Section_Key const & base
       // Create a substring from the current location until the new found separator
       // Because both separator and sub_section are ACE_TCHAR*, the character size is
       // already taken into account.
-      ACE_TString tsub_section (sub_section);
+      ACE_TString const tsub_section (sub_section);
       ACE_TString const simple_section = tsub_section.substring(0, separator - sub_section);
       int const ret_val = open_simple_section (result, simple_section.c_str(), create, result);
       if (ret_val)
@@ -1852,7 +1852,7 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
 
   // Get the entry for this item (if it exists)
   VALUE_HASH::ENTRY* entry {};
-  ACE_Configuration_ExtId item_name (t_name);
+  ACE_Configuration_ExtId const item_name (t_name);
   if (section_int.value_hash_map_->VALUE_HASH::find (item_name, entry) == 0)
     {
       // found item, replace it
@@ -1862,7 +1862,7 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
       ACE_TCHAR* pers_value =
  static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_value, value.fast_rep ());
-      ACE_Configuration_Value_IntId new_value_int (pers_value);
+      ACE_Configuration_Value_IntId const new_value_int (pers_value);
       entry->int_id_ = new_value_int;
     }
   else
@@ -1915,11 +1915,11 @@ ACE_Configuration_Heap::set_integer_value (ACE_Configuration_Section_Key const &
 
   // Get the entry for this item (if it exists)
   VALUE_HASH::ENTRY* entry {};
-  ACE_Configuration_ExtId item_name (t_name);
+  ACE_Configuration_ExtId const item_name (t_name);
   if (section_int.value_hash_map_->VALUE_HASH::find (item_name, entry) == 0)
     {
       // found item, replace it
-      ACE_Configuration_Value_IntId new_value_int (value);
+      ACE_Configuration_Value_IntId const new_value_int (value);
       entry->int_id_ = new_value_int;
     }
   else
@@ -1969,7 +1969,7 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
 
   // Get the entry for this item (if it exists)
   VALUE_HASH::ENTRY* entry {};
-  ACE_Configuration_ExtId item_name (t_name);
+  ACE_Configuration_ExtId const item_name (t_name);
   if (section_int.value_hash_map_->VALUE_HASH::find (item_name, entry) == 0)
     {
       // found item, replace it
@@ -1978,7 +1978,7 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
       // Allocate the new value in this heap
       ACE_TCHAR* pers_value = static_cast<ACE_TCHAR *> (allocator_->malloc (length));
       ACE_OS::memcpy (pers_value, data, length);
-      ACE_Configuration_Value_IntId new_value_int (pers_value, length);
+      ACE_Configuration_Value_IntId const new_value_int (pers_value, length);
       entry->int_id_ = new_value_int;
     }
   else

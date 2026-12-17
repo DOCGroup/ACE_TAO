@@ -131,7 +131,7 @@ template <class BARRIER> int
 Worker_Task<BARRIER>::service (ACE_Message_Block *mb,
                                int iter)
 {
-  size_t length = mb->length ();
+  size_t const length = mb->length ();
 
   if (length > 0)
     {
@@ -164,7 +164,7 @@ Worker_Task<BARRIER>::svc ()
     {
       ACE_Message_Block *mb {};
 
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
 
       if (result == -1)
         {
@@ -175,7 +175,7 @@ Worker_Task<BARRIER>::svc ()
           break;
         }
 
-      size_t length = mb->length ();
+      size_t const length = mb->length ();
       this->service (mb,iter);
 
       if (length == 0)
@@ -307,7 +307,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) worker threads running=%d\n",

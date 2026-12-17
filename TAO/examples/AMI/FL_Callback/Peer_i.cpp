@@ -66,7 +66,7 @@ Peer_i::reply (CORBA::Long result)
 CORBA::Long
 Peer_i::request (CORBA::Long id)
 {
-  ACE_Time_Value tv  = this->delay_;
+  ACE_Time_Value const tv = this->delay_;
   ACE_OS::sleep (tv);
 
   return id;
@@ -112,7 +112,7 @@ Peer_Task::svc ()
 {
   for (int i = 0; i != this->iterations_; ++i)
     {
-      CORBA::ULong l = this->the_peers_.length ();
+      CORBA::ULong const l = this->the_peers_.length ();
       for (CORBA::ULong j = 0; j != l; ++j)
         {
           try

@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      PortableServer::POAManager_var poa_manager = root_goa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_goa->the_POAManager ();
 
       // Create UIPMC reference.
       CORBA::Object_var obj = orb->string_to_object (uipmc_url);

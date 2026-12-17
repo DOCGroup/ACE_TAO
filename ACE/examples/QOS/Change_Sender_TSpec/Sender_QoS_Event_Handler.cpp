@@ -62,7 +62,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
     }
 
   // Now proactively query the QoS object for QoS.
-  ACE_QoS ace_get_qos = this->qos_session_->qos ();
+  ACE_QoS const ace_get_qos = this->qos_session_->qos ();
 
   ACE_DEBUG ((LM_DEBUG,
               "\nReceiving Flowspec :\t\t\tSending Flowspec :\n\n"

@@ -168,7 +168,7 @@ ACE_Blob_Reader::receive_reply ()
       // Determine how many data bytes are actually there. This is
       // basically the total number of data bytes we read minus any
       // offset we have.
-      size_t data_bytes = bytes_read - offset_left;
+      size_t const data_bytes = bytes_read - offset_left;
 
       // Check for the case where the bytes read are enough to fulfill
       // our request (for length bytes). If this is the case, then we
@@ -343,7 +343,7 @@ ACE_Blob_Writer::receive_reply ()
     }
 
   // Get the return code.
-  int return_code = ACE_OS::atoi (ACE_OS::strtok_r (nullptr, " \t", std::addressof (lasts)));
+  int const return_code = ACE_OS::atoi (ACE_OS::strtok_r (nullptr, " \t", std::addressof (lasts)));
 
   // Check if the transaction succeeded. The only success codes are in
   // the range of 200-299 (HTTP specification).

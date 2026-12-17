@@ -243,7 +243,7 @@ void StubFaultConsumer::push_structured_event(CosNotification::StructuredEvent c
     ));
   CosNotification::FilterableEventBody const & filterable = notification.filterable_data;
 
-  size_t propertyCount = filterable.length ();
+  size_t const propertyCount = filterable.length ();
   for (size_t nProp = 0; nProp < propertyCount; ++nProp)
   {
     CosNotification::Property const & property = filterable[nProp];

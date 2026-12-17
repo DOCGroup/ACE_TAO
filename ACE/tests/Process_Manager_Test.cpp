@@ -146,7 +146,7 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
                         opts.process_name(),
                         opts.command_line_buf ()));
 
-  pid_t result = mgr.spawn (opts);
+  pid_t const result = mgr.spawn (opts);
 
   if (result != ACE_INVALID_PID)
     {
@@ -243,7 +243,7 @@ command_line_test ()
               ACE_TEXT ("Testing for last character of command line\n")));
   int result = 0;
   ACE_TCHAR const *command = ACE_TEXT ("test Hello");
-  size_t command_len = ACE_OS::strlen (command);
+  size_t const command_len = ACE_OS::strlen (command);
   ACE_Process_Options options (true, command_len + 1);
 
 #ifndef ACE_LACKS_VA_FUNCTIONS

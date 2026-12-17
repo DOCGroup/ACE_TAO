@@ -3980,7 +3980,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
         {
           // Increment the number of LWPs by one to emulate the
           // SunOS semantics.
-          int lwps = ACE_OS::thr_getconcurrency ();
+          int const lwps = ACE_OS::thr_getconcurrency ();
           if (lwps == -1)
             {
               if (errno == ENOTSUP)

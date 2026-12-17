@@ -36,16 +36,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      ctest_var hello = ctest::_narrow (tmp.in ());
+      ctest_var const hello = ctest::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

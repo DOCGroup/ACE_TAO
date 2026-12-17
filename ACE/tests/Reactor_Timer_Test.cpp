@@ -70,7 +70,7 @@ int
 Time_Handler::handle_timeout (ACE_Time_Value const &tv,
                               void const *arg)
 {
-  long current_count = static_cast<long> (reinterpret_cast<size_t> (arg));
+  long const current_count = static_cast<long> (reinterpret_cast<size_t> (arg));
   if (current_count >= 0)
   {
     ACE_TEST_ASSERT (current_count == the_count);

@@ -5,7 +5,7 @@
 #include "ace/OS_NS_string.h"
 #include <cstring>
 
-const IOP::ServiceId service_id = 0xdeadbeef;
+constexpr IOP::ServiceId service_id = 0xdeadbeef;
 const char *request_msg = "12345678";
 
 Echo_Client_Request_Interceptor::

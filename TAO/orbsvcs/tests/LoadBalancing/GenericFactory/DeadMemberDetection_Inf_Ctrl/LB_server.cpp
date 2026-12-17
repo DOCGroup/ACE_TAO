@@ -244,12 +244,12 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 
       property_three.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.InitialNumberMembers");
-      PortableGroup::InitialNumberMembersValue init_value = 3;
+      PortableGroup::InitialNumberMembersValue const init_value = 3;
       property_three.val <<= init_value;
 
       property_four.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MinimumNumberMembers");
-      PortableGroup::MinimumNumberMembersValue min_value = 3;
+      PortableGroup::MinimumNumberMembersValue const min_value = 3;
       property_four.val <<= min_value;
 
       this->object_group_ = this->lm_->create_object (repository_id,

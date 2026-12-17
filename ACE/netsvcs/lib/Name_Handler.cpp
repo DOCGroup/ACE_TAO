@@ -74,7 +74,7 @@ ACE_Name_Acceptor::init (int argc, ACE_TCHAR *argv[])
 
   // Ignore SIGPIPE so that each <SVC_HANDLER> can handle this on its
   // own.
-  ACE_Sig_Action sig ((ACE_SignalHandler) SIG_IGN, SIGPIPE);
+  ACE_Sig_Action const sig ((ACE_SignalHandler) SIG_IGN, SIGPIPE);
   ACE_UNUSED_ARG (sig);
 
   ACE_INET_Addr server_addr;
@@ -203,7 +203,7 @@ ACE_Name_Handler::send_request (ACE_Name_Request &request)
 {
   ACE_TRACE ("ACE_Name_Handler::send_request");
   void *buffer;
-  ssize_t length = request.encode (buffer);
+  ssize_t const length = request.encode (buffer);
 
   if (length == -1)
     {
@@ -259,7 +259,7 @@ ACE_Name_Handler::dispatch ()
 {
   ACE_TRACE ("ACE_Name_Handler::dispatch");
   // Dispatch the appropriate request.
-  int index = this->name_request_.msg_type ();
+  int const index = this->name_request_.msg_type ();
 
   // Invoke the appropriate member function obtained by indexing into
   // the op_table_. ACE_TABLE_MAP returns the same index (by bitwise
@@ -371,7 +371,7 @@ int
 ACE_Name_Handler::rebind ()
 {
   ACE_TRACE ("ACE_Name_Handler::rebind");
-  int result = this->shared_bind (1);
+  int const result = this->shared_bind (1);
   return result == 1 ? 0 : result;
 }
 

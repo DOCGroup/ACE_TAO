@@ -50,8 +50,8 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
 
   for (int m = 0; m < 100; m++)
     {
-      DataElement elem (m);
-      int result = ustack.push (elem);
+      DataElement const elem (m);
+      int const result = ustack.push (elem);
       if (result == -1)
         {
           ACE_ERROR_RETURN

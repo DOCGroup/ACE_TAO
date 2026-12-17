@@ -724,7 +724,7 @@ operator+ (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double result = static_cast<CORBA::Double> (left) + static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) + static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -755,7 +755,7 @@ operator- (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double result = static_cast<CORBA::Double> (left) - static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) - static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -786,7 +786,7 @@ operator* (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double result = static_cast<CORBA::Double> (left) * static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) * static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -820,7 +820,7 @@ operator/ (TAO_Literal_Constraint const& left,
         if (ACE::is_equal (static_cast<CORBA::Double> (right), 0.0))
           return TAO_Literal_Constraint ((CORBA::Double) 0.0);
 
-        CORBA::Double result = static_cast<CORBA::Double> (left) / static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) / static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -857,12 +857,12 @@ operator- (TAO_Literal_Constraint const& operand)
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double result = - static_cast<CORBA::Double> (operand);
+        CORBA::Double const result = - static_cast<CORBA::Double> (operand);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
       {
-        CORBA::LongLong result = - static_cast<CORBA::LongLong> (operand);
+        CORBA::LongLong const result = - static_cast<CORBA::LongLong> (operand);
         return TAO_Literal_Constraint (result);
       }
     case TAO_UNSIGNED:

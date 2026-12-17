@@ -23,7 +23,7 @@ ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
                                  size_t size,
                                  int ipaddr_format) const
 {
-  size_t total_len = this->calculate_length (ipaddr_format);
+  size_t const total_len = this->calculate_length (ipaddr_format);
   if (size < total_len)
     {
       return -1;

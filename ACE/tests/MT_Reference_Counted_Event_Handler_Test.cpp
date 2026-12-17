@@ -172,7 +172,7 @@ Pipe::open ()
     }
   else
     {
-      int af = my_addr.get_type ();
+      int const af = my_addr.get_type ();
       ACE_TCHAR const *local = ACE_LOCALHOST;
 #if defined (ACE_HAS_IPV6)
       if (af == AF_INET6)
@@ -1483,11 +1483,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   disable_signal (SIGPIPE, SIGPIPE);
 
-  int ignore_nested_upcalls = 1;
-  int perform_nested_upcalls = 0;
+  int const ignore_nested_upcalls = 1;
+  int const perform_nested_upcalls = 0;
 
-  int event_loop_thread_required = 1;
-  int event_loop_thread_not_required = 0;
+  int const event_loop_thread_required = 1;
+  int const event_loop_thread_not_required = 0;
 
   if (test_select_reactor)
     {

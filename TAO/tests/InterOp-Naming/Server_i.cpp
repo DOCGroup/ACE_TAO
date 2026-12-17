@@ -158,7 +158,7 @@ int
 Server_i::run ()
 {
   // Run the main event loop for the ORB.
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
   if (result == -1)
   {

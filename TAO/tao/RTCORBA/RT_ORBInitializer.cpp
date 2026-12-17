@@ -69,7 +69,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // orb_core() TAO extension.
-  TAO_ORBInitInfo_var tao_info = TAO_ORBInitInfo::_narrow (info);
+  TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
     {
@@ -141,7 +141,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  TAO_Priority_Mapping_Manager_var safe_manager = manager;
+  TAO_Priority_Mapping_Manager_var const safe_manager = manager;
 
   info->register_initial_reference ("PriorityMappingManager", manager);
 
@@ -189,7 +189,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
-  CORBA::Object_var safe_rt_orb = rt_orb;
+  CORBA::Object_var const safe_rt_orb = rt_orb;
 
   info->register_initial_reference (TAO_OBJID_RTORB, rt_orb);
 
@@ -202,7 +202,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
-  CORBA::Object_var safe_rt_current = current;
+  CORBA::Object_var const safe_rt_current = current;
 
   info->register_initial_reference (TAO_OBJID_RTCURRENT, current);
 

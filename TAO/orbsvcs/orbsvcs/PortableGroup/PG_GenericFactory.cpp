@@ -414,7 +414,7 @@ TAO_PG_GenericFactory::get_ObjectId (
   //                + 2 for "UL"  (unnecessary, but let's be safe)
   //                + 1 for null terminator
   //                + 1 for good luck. :-)
-  const size_t MAX_OID_LEN = 14;
+  constexpr size_t MAX_OID_LEN = 14;
 
   char oid_str[MAX_OID_LEN] = { 0 };
   ACE_OS::sprintf (oid_str,

@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = name1;
       iors [1] = name2;
 
-      CORBA::Object_var merged = iorm->merge_iors (iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
 
       // Check for set and get primaries
       // Make a dummy property set
@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get the primary
-      CORBA::Object_var prim = iorm->get_primary (&prop, merged.in ());
+      CORBA::Object_var const prim = iorm->get_primary (&prop, merged.in ());
 
       // Check whether we got back the right primary
       if (prim->_is_equivalent (name2.in ()))

@@ -36,7 +36,7 @@ void
 TAO_Notify_Lanes_Consumer::connect ()
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var objref = this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
     this->admin_->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT
@@ -127,9 +127,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
 void
 TAO_Notify_Lanes_Consumer::deactivate ()
 {
-  PortableServer::POA_var poa (this->_default_POA ());
+  PortableServer::POA_var const poa (this->_default_POA ());
 
-  PortableServer::ObjectId_var id (poa->servant_to_id (this));
+  PortableServer::ObjectId_var const id (poa->servant_to_id (this));
 
   poa->deactivate_object (id.in ());
 }

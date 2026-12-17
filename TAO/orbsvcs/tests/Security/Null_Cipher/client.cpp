@@ -11,7 +11,7 @@ void
 null_cipher_test (CORBA::ORB_ptr orb,
                   CORBA::Object_ptr obj)
 {
-  Security::QOP qop = Security::SecQOPIntegrity;
+  Security::QOP const qop = Security::SecQOPIntegrity;
   //  Security::EstablishTrust establish_trust = {0,1};
 
   CORBA::Any protection;

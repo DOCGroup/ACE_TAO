@@ -119,7 +119,7 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
       elapsed_time.user_time /= iterations;
       elapsed_time.system_time /= iterations;
 
-      double tmp = 1000 / elapsed_time.real_time;
+      double const tmp = 1000 / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\titerations\t = %d,\n"

@@ -835,7 +835,7 @@ ACE_Service_Gestalt::process_directives_i (ACE_Svc_Conf_Param *param)
   // this instance will own both the DLL and those static services,
   // which implies that their finalization will be performed in the
   // correct order, i.e. prior to finalizing the DLL
-  ACE_Service_Config_Guard guard (this);
+  ACE_Service_Config_Guard const guard (this);
 
   ::ace_yyparse (param);
 
@@ -867,10 +867,10 @@ ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
                         0);
     }
 
-  void * foo = xmldll.symbol (ACE_TEXT ("_ACEXML_create_XML_Svc_Conf_Object"));
+  void * const foo = xmldll.symbol (ACE_TEXT ("_ACEXML_create_XML_Svc_Conf_Object"));
   intptr_t const temp_p = reinterpret_cast<intptr_t> (foo);
 
-  ACE_XML_Svc_Conf::Factory factory = reinterpret_cast<ACE_XML_Svc_Conf::Factory> (temp_p);
+  ACE_XML_Svc_Conf::Factory const factory = reinterpret_cast<ACE_XML_Svc_Conf::Factory> (temp_p);
 
   if (factory == nullptr)
     {
@@ -1124,12 +1124,12 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
       bool add_default = true;
       bool has_files = this->svc_conf_file_queue_ &&
         !this->svc_conf_file_queue_->is_empty ();
-      bool has_cmdline = this->svc_queue_ && !this->svc_queue_->is_empty ();
+      bool const has_cmdline = this->svc_queue_ && !this->svc_queue_->is_empty ();
       if (has_files || has_cmdline)
         {
           // check if default file is already listed
           ACE_TString *sptr {};
-          ACE_TString default_svc_conf (ACE_DEFAULT_SVC_CONF);
+          ACE_TString const default_svc_conf (ACE_DEFAULT_SVC_CONF);
 
           for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);
                iter.next (sptr) != 0 && add_default;
@@ -1194,7 +1194,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   // into <open_i>.
   {
     // Make sure to save/restore errno properly.
-    ACE_Errno_Guard error (errno);
+    ACE_Errno_Guard const error (errno);
 
     if (!ignore_debug_flag)
       {
@@ -1341,7 +1341,7 @@ ACE_Service_Gestalt::process_directives (bool )
        iter.next (sptr) != 0;
        iter.advance ())
     {
-      int result = this->process_file (sptr->fast_rep ());
+      int const result = this->process_file (sptr->fast_rep ());
       if (result < 0)
         {
           return result;

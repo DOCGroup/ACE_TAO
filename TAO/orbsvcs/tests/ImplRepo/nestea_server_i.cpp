@@ -13,7 +13,7 @@
 const ACE_TCHAR NESTEA_DATA_FILENAME[] = ACE_TEXT("nestea.dat");
 
 // The server name of the Nestea Server
-const char SERVER_NAME[] = "nestea_server";
+constexpr char SERVER_NAME[] = "nestea_server";
 
 const int SELF_DESTRUCT_SECS = 8; // Must coordinate with run_test.pl
 
@@ -106,7 +106,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
       this->argv_ = argv;
 
       // Now check the arguments for our options
-      int retval = this->parse_args ();
+      int const retval = this->parse_args ();
 
       if (retval != 0)
       {

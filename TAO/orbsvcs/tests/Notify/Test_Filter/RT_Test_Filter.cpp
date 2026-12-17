@@ -133,7 +133,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   ACE_ASSERT (poa != nullptr);
 
-  CORBA::ORB_ptr orb = poa->orb_core ().orb ();
+  CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
 
   CORBA::Object_var object =
     orb->resolve_initial_references ("RTCurrent");

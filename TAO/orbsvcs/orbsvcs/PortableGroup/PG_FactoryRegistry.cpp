@@ -300,7 +300,7 @@ void TAO::PG_FactoryRegistry::register_factory (
     }
 
   PortableGroup::FactoryInfos & infos = role_info->infos_;
-  CORBA::ULong length = infos.length();
+  CORBA::ULong const length = infos.length();
   for (CORBA::ULong nInfo = 0u; nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -343,7 +343,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
     int found = 0;
-    CORBA::ULong length = infos.length();
+    CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = infos[nInfo];
@@ -627,7 +627,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     PortableGroup::FactoryInfos & found_infos = role_info->infos_;
     // iterate through the entry for this type
     int found = 0;
-    CORBA::ULong length = found_infos.length();
+    CORBA::ULong const length = found_infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
       PortableGroup::FactoryInfo & info = found_infos[nInfo];

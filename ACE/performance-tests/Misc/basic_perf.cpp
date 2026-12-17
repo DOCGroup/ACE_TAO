@@ -498,7 +498,7 @@ get_options (int argc, ACE_TCHAR *argv [])
         {
         case 'i':
           {
-            int temp = ACE_OS::atoi (get_opt.opt_arg ());
+            int const temp = ACE_OS::atoi (get_opt.opt_arg ());
             if (temp > 0)
               {
                 iterations = static_cast<u_int> (temp);

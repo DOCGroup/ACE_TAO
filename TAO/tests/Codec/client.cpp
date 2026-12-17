@@ -75,9 +75,9 @@ test_codec (IOP::Codec_ptr codec)
 {
 
   // Test values to be placed in the test structure.
-  const CORBA::Long A = 1010;
-  const CORBA::Long B = -3427;
-  const CORBA::ULongLong C = ACE_UINT64_LITERAL (2001);
+  constexpr CORBA::Long A = 1010;
+  constexpr CORBA::Long B = -3427;
+  constexpr CORBA::ULongLong C = ACE_UINT64_LITERAL (2001);
   CORBA::Char const D[] = "I'm Batman.";
   CORBA::WChar* E = gen_wstring (25);
 

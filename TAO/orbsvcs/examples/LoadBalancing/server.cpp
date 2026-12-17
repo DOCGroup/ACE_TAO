@@ -94,7 +94,7 @@ join_object_group (CORBA::ORB_ptr orb,
   catch (CosNaming::NamingContext::NotFound const &)
     {
       // Object group not created.  Create one.
-      const char repository_id[] = "IDL:Test/StockFactory:1.0";
+      constexpr char repository_id[] = "IDL:Test/StockFactory:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);

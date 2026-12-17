@@ -42,7 +42,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Listing 3 code/ch06
   ACE_SOCK_Stream status;
   ACE_OS::last_error (0);
-  ACE_SOCK_Connector statusConnector (status, addr);
+  ACE_SOCK_Connector const statusConnector (status, addr);
   if (ACE_OS::last_error ())
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -62,7 +62,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 4 code/ch06
   ACE_SOCK_Connector logConnector;
-  ACE_Time_Value timeout (10);
+  ACE_Time_Value const timeout (10);
   ACE_SOCK_Stream log;
   if (logConnector.connect (log, addr, std::addressof (timeout)) == -1)
     {

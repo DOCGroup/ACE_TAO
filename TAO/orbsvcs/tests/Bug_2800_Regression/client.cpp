@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          CORBA::String_var the_string = hello->get_string ();
+          CORBA::String_var const the_string = hello->get_string ();
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                       the_string.in ()));

@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);
-      IORTable::Locator_var owner_transfer (task);
+      IORTable::Locator_var const owner_transfer (task);
 
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =

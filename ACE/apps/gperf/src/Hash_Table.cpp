@@ -86,12 +86,12 @@ List_Node *
 Hash_Table::find (List_Node *item,
                   int ignore_length)
 {
-  size_t hash_val = ACE::hash_pjw (item->keysig.c_str ());
+  size_t const hash_val = ACE::hash_pjw (item->keysig.c_str ());
   // The following works since the hash table size_ is always a power
   // of 2...
-  size_t size = this->size_ - 1;
+  size_t const size = this->size_ - 1;
   size_t probe;
-  size_t increment = ((hash_val ^ (ignore_length == 0 ? item->length : 0)) | 1) & size;
+  size_t const increment = ((hash_val ^ (ignore_length == 0 ? item->length : 0)) | 1) & size;
 
   for (probe = hash_val & size;
        this->table_[probe]

@@ -15,7 +15,7 @@
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 
 // UDP port.
-static const int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 // Maximum message size.
 static int max_message_size = BUFSIZ;
@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_DEBUG ((LM_DEBUG, "\nEnter message ('Q':quit):\n"));
           }
 
-          ssize_t nbytes = ACE_OS::read (ACE_STDIN, buf, max_message_size);
+          ssize_t const nbytes = ACE_OS::read (ACE_STDIN, buf, max_message_size);
 
           if (nbytes <= 0)
             break; // End of file or error.

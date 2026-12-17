@@ -322,7 +322,7 @@ Svc_Handler::send_data ()
 #endif /* ACE_WIN32 */
       const unsigned int startShift = 4;
       unsigned int shift = startShift;
-      unsigned int trailingMask = 0xffff;
+      unsigned int const trailingMask = 0xffff;
       while (static_cast<ssize_t>(tryThreshold) < MAX)
         {
           IovecGuard all(1, 0, tryThreshold);

@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       mgr->activate ();
 
       Messenger_i messenger_servant (orb.in ());
-      PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (messenger_servant));
+      PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (messenger_servant));
       CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
       CORBA::String_var str = orb->object_to_string (messenger_obj.in());
 

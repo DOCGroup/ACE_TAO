@@ -108,12 +108,12 @@ set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
   if (CORBA::is_nil (tmstat))  // Don't call via nil reference
     return;
 
-  CCS::AssetType anum = tmstat->asset_num ();
+  CCS::AssetType const anum = tmstat->asset_num ();
   try
     {
       std::cout << "Setting thermostat " << anum
            << " to " << new_temp << " degrees." << std::endl;
-      CCS::TempType old_nominal = tmstat->set_nominal (new_temp);
+      CCS::TempType const old_nominal = tmstat->set_nominal (new_temp);
       std::cout << "Old nominal temperature was: "
            << old_nominal << std::endl;
       std::cout << "New nominal temperature is: "

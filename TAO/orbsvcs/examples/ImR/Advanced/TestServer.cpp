@@ -55,7 +55,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
       // No action.
     }
 
-  string::size_type begin = i;
+  string::size_type const begin = i;
 
   int j = 0;
 
