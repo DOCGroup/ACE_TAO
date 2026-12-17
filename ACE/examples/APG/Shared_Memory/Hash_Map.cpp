@@ -29,6 +29,7 @@ HASH_MAP* smap (ALLOCATOR *shmem_allocator)
   if (shmem_allocator->find (MAP_NAME, db) == 0)
   {
     return static_cast<HASH_MAP *> (db);
+  }
   size_t const hash_table_size = sizeof (HASH_MAP);
   void *hash_map = shmem_allocator->malloc (hash_table_size);
   if (hash_map == nullptr)

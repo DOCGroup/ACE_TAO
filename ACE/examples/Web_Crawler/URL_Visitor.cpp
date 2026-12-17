@@ -381,10 +381,12 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
         }
       Auto_Destroyer <URL_Processing_Strategy> phs (vs->make_header_strategy (**ihs));
       if (*phs == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "make_header_strategy"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "make_header_strategy"),
+                            -1);
+        }
       int const phs_result = phs->execute ();
       if (phs_result == -1)
         {

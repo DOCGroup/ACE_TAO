@@ -45,6 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (policy_mgr.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "failed to get policy manager\n"), 1);
+      }
       CORBA::String_var const ref_id = policy_mgr->_interface_repository_id ();
       ACE_DEBUG ((LM_DEBUG, "Policy MGR intid = %C\n", ref_id.in ()));
 

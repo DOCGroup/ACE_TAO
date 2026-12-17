@@ -209,6 +209,7 @@ void Hello::test_object_arg (::CORBA::Object_ptr o)
   if (debug)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_object_arg\n")));
+  }
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (o);
 
   CORBA::ULong error_count = 0;
@@ -225,6 +226,7 @@ void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::S
   if (debug)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_1\n")));
+  }
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (arg1);
 
   CORBA::ULong error_count = 0;

@@ -403,6 +403,7 @@ public:
     if (debug)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Wait_For_Event cmd\n")));
+    }
     int const retval = lf_.wait_for_event (&event_, &transport_, nullptr);
     // The worker has probably been shutdown in order for the client
     // leader event loop to exit - reactivate the worker so it from

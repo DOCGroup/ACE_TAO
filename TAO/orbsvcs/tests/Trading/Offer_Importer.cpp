@@ -37,6 +37,7 @@ TAO_Offer_Importer::perform_directed_queries ()
   if (this->verbose_)
   {
     ACE_DEBUG ((LM_DEBUG, "Obtaining link interface.\n"));
+  }
   CosTrading::Link_var const link_if = this->lookup_->link_if ();
 
   if (this->verbose_)
