@@ -62,6 +62,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                           CORBA::_tc_short,
                                                           foo_members);
 
+      if (foo_tc->member_count () != foo_length || _tc_foo->member_count () != foo_length
+          || foo_tc->default_index () != 3 || _tc_foo->default_index () != 3)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Incorrect union label count or default index\n"), -1);
+        }
+
       CORBA::ULong const bar_length {2};
       CORBA::StructMemberSeq bar_members (bar_length);
       bar_members.length (bar_length);
