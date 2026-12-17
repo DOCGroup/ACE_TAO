@@ -27,7 +27,6 @@ public:
   ACE_URL_Addr (ACE_TCHAR const *host_name,
                 ACE_TCHAR const *path_name,
                 u_short port = ACE_DEFAULT_HTTP_PORT);
-
   ACE_URL_Addr (ACE_URL_Addr const &addr);
 
   /// Essentially the copy constructor.

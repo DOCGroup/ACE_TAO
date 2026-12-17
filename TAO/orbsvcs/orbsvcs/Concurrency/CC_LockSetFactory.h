@@ -32,7 +32,6 @@ class TAO_Concurrency_Serv_Export CC_LockSetFactory
 {
 public:
   CC_LockSetFactory ();
-
   ~CC_LockSetFactory () override;
 
   CosConcurrencyControl::LockSet_ptr create () override;

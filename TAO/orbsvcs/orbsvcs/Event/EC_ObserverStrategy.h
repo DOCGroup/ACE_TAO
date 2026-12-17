@@ -118,7 +118,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Basic_ObserverStrategy :
 public:
   TAO_EC_Basic_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                  ACE_Lock* lock);
-
   virtual ~TAO_EC_Basic_ObserverStrategy () override;
 
   // = The TAO_EC_ObserverStrategy methods.
@@ -226,7 +225,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_ObserverStrategy :
 public:
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
-
   virtual ~TAO_EC_Reactive_ObserverStrategy () override;
 
 protected:

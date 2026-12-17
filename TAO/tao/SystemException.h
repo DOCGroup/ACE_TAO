@@ -83,7 +83,6 @@ namespace CORBA
      *       copy.
      */
     SystemException (SystemException const & src);
-
     ~SystemException () override = default;
 
     /// Get the minor status.
@@ -132,7 +131,6 @@ namespace CORBA
 
   protected:
     SystemException ();
-
     SystemException & operator= (SystemException const &src);
 
     /// Constructor using a repository id.

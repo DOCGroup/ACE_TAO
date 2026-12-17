@@ -28,7 +28,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Shutdown : public TAO_Not
 {
 public:
   TAO_Notify_Method_Request_Shutdown (TAO_Notify_ThreadPool_Task* task);
-
   ~TAO_Notify_Method_Request_Shutdown () override;
 
   /// Create a copy of this object.

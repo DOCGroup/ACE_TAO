@@ -40,7 +40,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway
 {
 public:
   TAO_EC_Gateway ();
-
   virtual ~TAO_EC_Gateway ();
 
   /// The gateway must disconnect from all the relevant event channels,

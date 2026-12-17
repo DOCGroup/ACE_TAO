@@ -29,9 +29,7 @@ class ACE_Export ACE_MEM_Addr : public ACE_Addr
 {
 public:
   ACE_MEM_Addr ();
-
   ACE_MEM_Addr (ACE_MEM_Addr const &);
-
   ACE_MEM_Addr& operator= (ACE_MEM_Addr const&) = default;
 
   /// Creates an ACE_MEM_Addr from a @a port_number

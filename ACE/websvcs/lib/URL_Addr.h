@@ -32,7 +32,6 @@ public:
   ACE_URL_Addr (const ACE_URL_Addr& address);
 
   ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
-
   ~ACE_URL_Addr () override;
 
   /// Get the original URL

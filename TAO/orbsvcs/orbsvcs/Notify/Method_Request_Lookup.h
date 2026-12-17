@@ -49,7 +49,6 @@ public:
 
 protected:
   TAO_Notify_Method_Request_Lookup (TAO_Notify_Event const * event, TAO_Notify_ProxyConsumer * proxy);
-
   TAO_Notify_Method_Request_Lookup (TAO_Notify::Delivery_Request_Ptr const& delivery, TAO_Notify_ProxyConsumer * proxy);
 
   /// Execute the dispatch operation.
@@ -82,7 +81,6 @@ public:
   TAO_Notify_Method_Request_Lookup_Queueable (
     TAO_Notify::Delivery_Request_Ptr & request,
     TAO_Notify_ProxyConsumer * proxy_consumer);
-
   ~TAO_Notify_Method_Request_Lookup_Queueable () override;
 
   /// Execute the Request
@@ -106,7 +104,6 @@ public:
   TAO_Notify_Method_Request_Lookup_No_Copy (
     TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);
-
   ~TAO_Notify_Method_Request_Lookup_No_Copy () override;
 
   /// Execute the Request

@@ -38,7 +38,6 @@ class AccountManager_i : public POA_Bank::AccountManager
 {
 public:
   AccountManager_i ();
-
   ~AccountManager_i () override;
 
   /// Return the Account interface with the given name from the server.

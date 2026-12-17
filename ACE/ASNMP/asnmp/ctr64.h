@@ -40,7 +40,6 @@ public:
 
   /// constructor with values
   Counter64 (unsigned long hiparm, unsigned long loparm);
-
   Counter64 (Counter64 const &ctr64);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)

@@ -55,7 +55,6 @@ public:
 
 private:
   ACEXML_Parser_Context (const ACEXML_Parser_Context& src);
-
   ACEXML_Parser_Context& operator= (const ACEXML_Parser_Context& src);
 
   /// Current input char stream.

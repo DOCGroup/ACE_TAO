@@ -28,7 +28,6 @@ class TAO_Notify_ProxySupplier_T : public virtual TAO_Notify_Proxy_T <SERVANT_TY
 {
 public:
   TAO_Notify_ProxySupplier_T ();
-
   virtual ~TAO_Notify_ProxySupplier_T ();
 
   /// Notification of subscriptions set at the admin.

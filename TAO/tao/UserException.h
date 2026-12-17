@@ -34,7 +34,6 @@ namespace CORBA
   {
   public:
     UserException (UserException const &rhs);
-
     ~UserException () override = default;
 
     UserException &operator= (UserException const &rhs);

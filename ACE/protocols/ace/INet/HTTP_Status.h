@@ -84,9 +84,7 @@ namespace ACE
 
               /// Constructor; sets corresponding reason
               Status(Code status);
-
               Status(Code status, ACE_CString const& reason);
-
               Status(Status const& status);
 
               /// Copy assignment

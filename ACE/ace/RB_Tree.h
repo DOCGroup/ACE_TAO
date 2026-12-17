@@ -190,7 +190,6 @@ public:
   /// @}
 
   ACE_RB_Tree (ACE_Allocator *alloc = nullptr);
-
   ACE_RB_Tree (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &rbt);
 
   /// Initialize an RB Tree.

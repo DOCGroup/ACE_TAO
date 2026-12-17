@@ -47,7 +47,6 @@ namespace TAO_Notify
 
   public:
     Reconnection_Registry (Topology_Parent & parent);
-
     ~Reconnection_Registry () override;
 
     /// @name Normal operation

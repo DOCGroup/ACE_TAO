@@ -40,7 +40,6 @@ class TAO_Property_Serv_Export CosProperty_Hash_Key
   //     ACE_Hash_Map_Manager.
 public:
   CosProperty_Hash_Key ();
-
   CosProperty_Hash_Key (char const * & name);
   // Constructor from a const string.
 
@@ -266,7 +265,6 @@ public:
   TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
   TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
   TAO_PropertySetDef ();
-
   TAO_PropertySetDef (CosPropertyService::PropertyTypes const allowed_property_types,
                       CosPropertyService::PropertyDefs const allowed_property);
   // The factory uses this constructor.

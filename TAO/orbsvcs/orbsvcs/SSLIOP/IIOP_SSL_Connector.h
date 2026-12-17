@@ -35,7 +35,6 @@ namespace TAO
   {
   public:
     IIOP_SSL_Connector ();
-
     ~IIOP_SSL_Connector () override;
 
     int open (TAO_ORB_Core *orb_core) override;

@@ -41,7 +41,6 @@ namespace ACE
               Response(Status const& status);
 
               Response(ACE_CString const& version, Status const& status = Status());
-
               ~Response () override;
 
               /// Reset the response object

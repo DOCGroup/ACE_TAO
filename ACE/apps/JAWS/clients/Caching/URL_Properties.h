@@ -62,11 +62,8 @@ public:
   /// to support DBCS or UNICODE.
   ACE_URL_Property (ACE_UINT16 const *name,
                     ACE_UINT16 const *value);
-
   ACE_URL_Property (ACE_URL_Property const &p);
-
   ~ACE_URL_Property ();
-
   ACE_URL_Property &operator= (ACE_URL_Property const &rhs);
 
   /// Equals operator.
@@ -144,9 +141,7 @@ public:
 
   /// Copy ctor.
   ACE_URL_Offer (ACE_URL_Offer const &o);
-
   ~ACE_URL_Offer ();
-
   ACE_URL_Offer &operator= (ACE_URL_Offer const &rhs);
 
   /// Equality operator.

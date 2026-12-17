@@ -62,7 +62,6 @@ public:
   TAO_ECG_Mcast_EH (TAO_ECG_Dgram_Handler *recv,
                     ACE_TCHAR const *net_if = nullptr,
                     CORBA::ULong buf_sz = 0);
-
   virtual ~TAO_ECG_Mcast_EH () override;
 
   /**

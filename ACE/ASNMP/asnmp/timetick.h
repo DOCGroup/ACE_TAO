@@ -42,9 +42,7 @@ class ASNMP_Export TimeTicks : public SnmpUInt32
 {
 public:
   TimeTicks (unsigned long const i = 0);
-
   TimeTicks (TimeTicks const &t);
-
   ~TimeTicks() override;
 
   /// syntax type

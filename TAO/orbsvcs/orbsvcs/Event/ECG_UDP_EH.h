@@ -48,7 +48,6 @@ public:
    * used for the @a recv argument.
    */
   TAO_ECG_UDP_EH (TAO_ECG_Dgram_Handler *recv);
-
   virtual ~TAO_ECG_UDP_EH () override;
 
   /// Open the datagram and register itself with this->reactor().

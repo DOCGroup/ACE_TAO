@@ -23,7 +23,6 @@ TAO249_ServerRequest_Interceptor ();
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor &&) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor &&) = delete;
-
 ~TAO249_ServerRequest_Interceptor () override;
 
   /**

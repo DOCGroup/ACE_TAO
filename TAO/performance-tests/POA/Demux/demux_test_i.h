@@ -9,7 +9,6 @@ class Demux_Test_i : public POA_Demux_Test
 {
 public:
   Demux_Test_i ();
-
   Demux_Test_i (PortableServer::POA_ptr poa)
     : poa_ (PortableServer::POA::_duplicate (poa))
     {

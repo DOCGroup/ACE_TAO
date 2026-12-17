@@ -35,7 +35,6 @@ public:
   friend class ACEXML_AttributesImpl;
 
   ACEXML_Attribute ();
-
   ACEXML_Attribute (ACEXML_Attribute const &attr);
 
   /// Initialize all attribute fields.
@@ -44,7 +43,6 @@ public:
                     ACEXML_Char const *qName,
                     ACEXML_Char const *type,
                     ACEXML_Char const *value);
-
   ~ACEXML_Attribute ();
 
   /// Set all members.

@@ -14,7 +14,6 @@ public:
   Peer (Peer &&) = delete;
   Peer &operator= (Peer const &) = delete;
   Peer &operator= (Peer &&) = delete;
-
   ~Peer () override;
 
   /// @name Skeleton methods

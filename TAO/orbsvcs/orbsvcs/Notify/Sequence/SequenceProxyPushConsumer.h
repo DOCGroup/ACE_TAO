@@ -37,7 +37,6 @@ class TAO_Notify_Serv_Export TAO_Notify_SequenceProxyPushConsumer
   friend class TAO_Notify_Builder;
 public:
   TAO_Notify_SequenceProxyPushConsumer ();
-
   ~TAO_Notify_SequenceProxyPushConsumer () override;
 
   const char * get_proxy_type_name () const override;

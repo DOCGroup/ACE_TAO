@@ -22,9 +22,7 @@ class Basic_Logging_Service
 
 public:
   Basic_Logging_Service ();
-
   ~Basic_Logging_Service () override;
-
   Basic_Logging_Service (Basic_Logging_Service const &) = delete;
   Basic_Logging_Service (Basic_Logging_Service &&) = delete;
   Basic_Logging_Service &operator= (Basic_Logging_Service const &) = delete;

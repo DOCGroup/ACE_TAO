@@ -28,7 +28,6 @@ class Results
 public:
   /// ctor
   Results ();
-
   ~Results ();
 
   /// prints the time stats

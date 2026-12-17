@@ -35,7 +35,6 @@ public:
   TAO_EC_RTCORBA_Dispatching (RTCORBA::ThreadpoolLanes const &lanes,
                               RTCORBA::PriorityMapping *mapping,
                               RTCORBA::Current_ptr current);
-
   ~TAO_EC_RTCORBA_Dispatching () override;
 
   // = The EC_Dispatching methods.

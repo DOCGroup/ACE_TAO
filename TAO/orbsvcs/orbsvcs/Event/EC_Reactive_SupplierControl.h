@@ -81,7 +81,6 @@ public:
                                    ACE_Time_Value const &timeout,
                                    TAO_EC_Event_Channel_Base *event_channel,
                                    CORBA::ORB_ptr orb);
-
   virtual ~TAO_EC_Reactive_SupplierControl () override;
 
   /// Receive the timeout from the adapter

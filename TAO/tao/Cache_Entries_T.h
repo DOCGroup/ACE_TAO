@@ -60,9 +60,7 @@ namespace TAO
     using transport_type = TRANSPORT_TYPE;
 
     Cache_IntId_T ();
-
     Cache_IntId_T (transport_type *transport);
-
     Cache_IntId_T (Cache_IntId_T const & rhs);
 
     ~Cache_IntId_T ();

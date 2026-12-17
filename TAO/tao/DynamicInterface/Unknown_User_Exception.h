@@ -38,7 +38,6 @@ namespace CORBA
   {
   public:
     UnknownUserException ();
-
     UnknownUserException (CORBA::Any& exception);
 
     UnknownUserException (UnknownUserException const& e);

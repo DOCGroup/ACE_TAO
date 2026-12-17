@@ -18,7 +18,6 @@ class Messenger_i : public virtual POA_Messenger
 {
 public:
   Messenger_i ();
-
   ~Messenger_i () override;
 
   Messenger_i (Messenger_i const &) = delete;

@@ -21,7 +21,6 @@ class TAO_Notify_ORB_Objects
 {
 public:
   TAO_Notify_ORB_Objects ();
-
   ~TAO_Notify_ORB_Objects ();
 
   /// Resolves all the references.

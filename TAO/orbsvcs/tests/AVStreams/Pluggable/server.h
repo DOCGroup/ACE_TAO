@@ -50,7 +50,6 @@ class Server
 {
 public:
   Server ();
-
   ~Server ();
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;

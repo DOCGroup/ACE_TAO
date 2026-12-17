@@ -21,9 +21,7 @@ class RTEvent_Logging_Service
 
 public:
   RTEvent_Logging_Service ();
-
   ~RTEvent_Logging_Service () override;
-
   RTEvent_Logging_Service (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service (RTEvent_Logging_Service &&) = delete;
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service const &) = delete;

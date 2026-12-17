@@ -34,7 +34,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Simple_AddrServer : public POA_RtecUDPAdmin
 {
 public:
   TAO_EC_Simple_AddrServer (CORBA::UShort port);
-
   virtual ~TAO_EC_Simple_AddrServer () override;
 
   // = The RtecUDPAdmin::AddrServer methods

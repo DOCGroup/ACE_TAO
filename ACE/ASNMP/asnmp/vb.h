@@ -73,7 +73,6 @@ public:
   /// constructor to initialize the oid
   /// makes a vb with oid portion and value portion initialized, (valid)
   Vb( Oid const& vb, SnmpSyntax const &val, const SmiUINT32=SNMP_CLASS_SUCCESS);
-
   Vb (Vb const &vb);
 
   /**

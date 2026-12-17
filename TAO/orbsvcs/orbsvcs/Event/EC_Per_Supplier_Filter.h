@@ -41,7 +41,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Per_Supplier_Filter : public TAO_EC_Supplie
 {
 public:
   TAO_EC_Per_Supplier_Filter (TAO_EC_Event_Channel_Base* ec);
-
   virtual ~TAO_EC_Per_Supplier_Filter () override;
 
   // = The TAO_EC_Supplier_Filter methods.

@@ -31,7 +31,6 @@ public:
   };
 
   Clerk_i ();
-
   ~Clerk_i ();
 
   Clerk_i (Clerk_i const &) = delete;
