@@ -20,7 +20,6 @@ public:
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
   Worker& operator= (Worker&&) = delete;
-  // ctor
 
   /// Entry point for the server thread.
   int svc () override;

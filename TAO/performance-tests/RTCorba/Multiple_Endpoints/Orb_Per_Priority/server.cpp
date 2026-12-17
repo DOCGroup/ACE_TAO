@@ -13,7 +13,6 @@ class Server : public ACE_Task_Base
 {
 public:
   Server ();
-  // ctor
 
   /// Sets the server and thread attributes.
   void set (Test_i *server, int priority, int argc, ACE_TCHAR *argv[]);

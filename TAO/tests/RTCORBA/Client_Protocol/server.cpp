@@ -14,7 +14,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
   Test_i (CORBA::ORB_ptr orb);
-  // ctor
 
   void test_method () override;
 

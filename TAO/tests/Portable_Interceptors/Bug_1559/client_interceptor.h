@@ -23,7 +23,6 @@ class Echo_Client_Request_Interceptor
   // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
   Echo_Client_Request_Interceptor (char const *orb_id);
-  // ctor.
   ~Echo_Client_Request_Interceptor () override;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;

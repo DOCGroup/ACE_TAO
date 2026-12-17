@@ -13,7 +13,6 @@
 
 #define MAX_HOP_COUNT 20
 
-// CTOR
 MT_Object_i::MT_Object_i ()
 {
 }

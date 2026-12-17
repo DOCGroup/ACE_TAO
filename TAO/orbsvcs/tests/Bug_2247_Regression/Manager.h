@@ -13,7 +13,6 @@ class Manager
 {
 public:
   Manager ();
-  // Ctor
 
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;

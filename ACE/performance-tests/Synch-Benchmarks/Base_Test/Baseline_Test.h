@@ -82,7 +82,6 @@ public:
   Baseline_Test_Options (Baseline_Test_Options &&) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
   Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
-  // ctor.
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse and set the Baseline_Test options and flags.

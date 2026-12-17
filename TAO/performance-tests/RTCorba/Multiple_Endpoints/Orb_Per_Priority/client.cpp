@@ -17,7 +17,6 @@ class Client : public ACE_Task_Base
 {
 public:
   Client ();
-  // ctor
 
   /// Sets the test attributes.
   void set (int niterations,

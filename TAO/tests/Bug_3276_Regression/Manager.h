@@ -7,7 +7,6 @@ class Manager
 {
 public:
   Manager ();
-  // Ctor
 
   ~Manager ();
 

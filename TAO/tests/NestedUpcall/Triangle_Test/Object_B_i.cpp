@@ -10,7 +10,6 @@
 #include "Object_B_i.h"
 #include "ace/OS_NS_unistd.h"
 
-// CTOR
 Object_B_i::Object_B_i ()
 {
 }
