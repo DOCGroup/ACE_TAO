@@ -92,9 +92,13 @@ public:
       wait_ (2)
     {
       if (IP_MAX_MEMBERSHIPS == 0)
+      {
         this->groups_ = MCT_GROUPS;
+      }
       else
+      {
         this->groups_ = (std::min) (IP_MAX_MEMBERSHIPS, MCT_GROUPS);
+      }
     }
   ~MCT_Config ()
     {}
@@ -251,10 +255,14 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
             // I'm assuming 0 means unlimited, so just use whatever the
             // user provides.
             if (IP_MAX_MEMBERSHIPS == 0)
+            {
               this->groups_ = n;
+            }
             else
+            {
               this->groups_ = (std::min) ((std::max) (n, MCT_MIN_GROUPS),
                                        IP_MAX_MEMBERSHIPS);
+            }
             break;
           }
         case 'd':
@@ -305,7 +313,9 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
                               ACE_SOCK_Dgram_Mcast::DEFOPT_NULLIFACE);
               }
             else if (ACE_OS::strcasecmp (c, ACE_TEXT ("DEFOPTS")) == 0)
+            {
               this->sdm_opts_ = ACE_SOCK_Dgram_Mcast::DEFOPTS;
+            }
             else
               {
                 help = 1;
@@ -607,7 +617,9 @@ MCT_Event_Handler::handle_close (ACE_HANDLE /*fd*/,
   // If this is the last handler, use the finished flag to signal
   // the task to exit.
   if (--MCT_Event_Handler::active_handlers_ == 0)
+  {
     finished = 1;
+  }
 
   // The DONT_CALL flag keeps the reactor from calling handle_close ()
   // again, since we commit suicide below.
@@ -694,7 +706,9 @@ MCT_Task::open (void *)
               if (j > 0
                   && ACE_BIT_ENABLED (ACE_SOCK_Dgram_Mcast::OPT_BINDADDR_YES,
                                       this->config_.options ()))
+              {
                 break;
+              }
 
               if (handler->join (addr) == -1)
                 ACE_ERROR_RETURN ((LM_ERROR,
@@ -744,7 +758,9 @@ MCT_Task::svc ()
 
   // loop and call handle_events...
   while (!finished)
+  {
     this->reactor ()->handle_events ();
+  }
 
   return 0;
 }
@@ -763,7 +779,9 @@ int send_dgram (ACE_SOCK_Dgram &socket, ACE_INET_Addr addr, int done = 0)
     {
       char buf[MAX_STRING_SIZE];
       if (done)
+      {
         buf[0] = 0;
+      }
       else
         ACE_OS::snprintf (buf, MAX_STRING_SIZE, "%s/%d", address, port);
 
@@ -834,7 +852,9 @@ int advance_addr (ACE_INET_Addr &addr)
   int a, b, c, d;
   ::sscanf (addr.get_host_addr (), "%d.%d.%d.%d", &a, &b, &c, &d);
   if (d < 255)
+  {
     ++d;
+  }
   else if (c < 255)
     {
       d = 1;
@@ -874,7 +894,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   MCT_Config config;
   retval = config.open (argc, argv);
   if (retval != 0)
+  {
     return 1;
+  }
 
   ACE_TCHAR const *temp = ACE_TEXT ("Multicast_Test");
   ACE_TString test = temp;
@@ -897,7 +919,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // Dump the configuration info to the log if caller passed debug option.
   if (config.debug ())
+  {
     config.dump ();
+  }
 
   ACE_Reactor *reactor = ACE_Reactor::instance ();
 
@@ -912,7 +936,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // now produce the datagrams...
   if (ACE_BIT_ENABLED (role, MCT_Config::PRODUCER))
+  {
     retval += producer (config);
+  }
 
   if (ACE_BIT_ENABLED (role, MCT_Config::CONSUMER))
     {

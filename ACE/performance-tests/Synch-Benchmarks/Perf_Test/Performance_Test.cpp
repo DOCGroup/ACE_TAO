@@ -34,7 +34,9 @@ Performance_Test::pre_run_test (Benchmark_Base *bb)
   Benchmark_Performance *bp = (Benchmark_Performance *) bb;
 
   if (this->n_lwps_ > 0)
+  {
     ACE_Thread::setconcurrency (this->n_lwps_);
+  }
 
       // We should probably use a "barrier" here rather than
       // THR_SUSPENDED since many OS platforms lack the ability to

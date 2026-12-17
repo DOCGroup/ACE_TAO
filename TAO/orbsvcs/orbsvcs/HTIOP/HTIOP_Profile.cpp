@@ -157,7 +157,9 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
       length_host = cp_pos - ior;
     }
   else
+  {
     length_host = okd - ior;
+  }
 
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
@@ -196,7 +198,9 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
             CORBA::COMPLETED_NO);
         }
       else
+      {
         this->endpoint_.host_ = CORBA::string_dup (tmp_host);
+      }
     }
 
   TAO::ObjectKey ok;
@@ -222,7 +226,9 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
-        other_endp = other_endp->next_;
+        {
+          other_endp = other_endp->next_;
+        }
       else
         return 0;
     }
@@ -342,7 +348,9 @@ TAO::HTIOP::Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   // OCTET SEQUENCE for object key
   if (this->ref_object_key_)
-    encap << this->ref_object_key_->object_key ();
+    {
+      encap << this->ref_object_key_->object_key ();
+    }
   else
     {
       ORBSVCS_ERROR ((LM_ERROR,
@@ -352,7 +360,9 @@ TAO::HTIOP::Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   if (this->version_.major > 1
       || this->version_.minor > 0)
+  {
     this->tagged_components ().encode (encap);
+  }
 }
 
 int
@@ -384,7 +394,9 @@ TAO::HTIOP::Profile::encode_endpoints ()
   TAO_OutputCDR out_cdr;
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) == 0
       || (out_cdr << endpoints) == 0)
+  {
     return -1;
+  }
   size_t length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;

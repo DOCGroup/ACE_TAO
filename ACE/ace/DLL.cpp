@@ -149,13 +149,19 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
     {
       // If we have a good handle and its the same name, just return.
       if (ACE_OS::strcmp (this->dll_name_, dll_filename) == 0)
-        return 0;
+        {
+          return 0;
+        }
       else
-        this->close ();
+        {
+          this->close ();
+        }
     }
 
   if (!this->dll_name_)
+  {
     this->dll_name_ = ACE::strnew (dll_filename);
+  }
 
   this->open_mode_ = open_mode;
   this->close_handle_on_destruction_ = close_handle_on_destruction;
@@ -173,7 +179,9 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
         {
           errors.pop (errtmp);
           if (this->errmsg_.length () > 0)
+          {
             this->errmsg_ += ACE_TEXT ("\n");
+          }
           this->errmsg_ += errtmp;
         }
       this->error_ = 1;
@@ -194,7 +202,9 @@ ACE_DLL::symbol (ACE_TCHAR const *sym_name, int ignore_errors)
 
   void *sym {};
   if (this->dll_handle_)
+  {
     sym = this->dll_handle_->symbol (sym_name, ignore_errors, this->errmsg_);
+  }
 
   if (!sym)
     this->error_ = 1;
@@ -257,7 +267,9 @@ ACE_DLL::get_handle (bool become_owner) const
   ACE_SHLIB_HANDLE handle = ACE_SHLIB_INVALID_HANDLE;
 
   if (this->dll_handle_)
+  {
     handle = this->dll_handle_->get_handle (become_owner);
+  }
 
   return handle;
 }

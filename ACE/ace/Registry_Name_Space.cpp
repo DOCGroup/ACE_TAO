@@ -124,7 +124,9 @@ ACE_Registry_Name_Space::resolve (ACE_NS_WString const &name,
     this->context_.resolve (name.char_rep (), query_object);
 #endif /* ACE_USES_WCHAR */
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   // Resize the value passed by the user
   // Note: -1 is used because the size includes the null terminator
@@ -141,9 +143,13 @@ ACE_Registry_Name_Space::resolve (ACE_NS_WString const &name,
   result = this->context_.resolve (name.char_rep (), object);
 #endif /* ACE_USES_WCHAR */
   if (object.size () != query_object.size ())
-    return -1;
+    {
+      return -1;
+    }
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   return 0;
 }
@@ -156,7 +162,9 @@ ACE_Registry_Name_Space:: list_names (ACE_WSTRING_SET &set,
   int result = this->list_name_entries (binding_set,
                                         pattern);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
@@ -177,7 +185,9 @@ ACE_Registry_Name_Space::list_values (ACE_WSTRING_SET &set,
   int result = this->list_name_entries (binding_set,
                                         pattern);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
@@ -209,7 +219,9 @@ ACE_Registry_Name_Space::list_name_entries (ACE_BINDING_SET &set,
   ACE_Registry::Binding_List list;
   int result = this->context_.list (list);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   // Iterator through all entries
   for (ACE_Registry::Binding_List::iterator i = list.begin ();

@@ -42,10 +42,14 @@ ACE_Stats::sample (const ACE_INT32 value)
         }
 
       if (value < min_)
+      {
         min_ = value;
+      }
 
       if (value > max_)
+      {
         max_ = value;
+      }
 
       return 0;
     }
@@ -346,11 +350,17 @@ ACE_Stats::square_root (ACE_UINT64 const n,
           // Multiply carefully to avoid overflow.
           ACE_UINT64 mid_squared = mid; mid_squared *= mid;
           if (mid_squared == n)
-            break;
+            {
+              break;
+            }
           else if (mid_squared < n)
-            floor = mid;
+            {
+              floor = mid;
+            }
           else
-            ceiling = mid;
+            {
+              ceiling = mid;
+            }
         }
     }
 
@@ -388,9 +398,13 @@ ACE_Stats::square_root (ACE_UINT64 const n,
               break;
             }
           else if (current <= target)
-            floor = mid;
+            {
+              floor = mid;
+            }
           else
-            ceiling = mid;
+            {
+              ceiling = mid;
+            }
         }
 
       // Check to see if the fractional part should be one greater.

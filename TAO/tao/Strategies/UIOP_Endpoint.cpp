@@ -71,7 +71,9 @@ CORBA::ULong
 TAO_UIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
-    return this->hash_val_;
+    {
+      return this->hash_val_;
+    }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -80,7 +82,9 @@ TAO_UIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
-      return this->hash_val_;
+      {
+        return this->hash_val_;
+      }
 
     this->hash_val_ =
       ACE::hash_pjw (this->rendezvous_point ());

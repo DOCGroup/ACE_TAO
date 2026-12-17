@@ -111,10 +111,14 @@ TAO_Marshal_Any::append (CORBA::TypeCode_ptr,
   CORBA::TypeCode_var elem_tc;
 
   if (!(*src >> elem_tc.inout ()))
-    throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
+    {
+      throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
+    }
 
   if (!(*dest << elem_tc.in ()))
-    throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
+    {
+      throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
+    }
 
   // append the data
   TAO::traverse_status retval =
@@ -342,7 +346,9 @@ TAO_Marshal_Struct::append (CORBA::TypeCode_ptr  tc,
     }
 
   if (retval == TAO::TRAVERSE_CONTINUE)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
 
   if (TAO_debug_level > 0)
     TAOLIB_DEBUG ((LM_DEBUG,
@@ -376,7 +382,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_short (short_v)
             || !dest->write_short (short_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -384,7 +392,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_ushort (ushort_v)
             || !dest->write_ushort (ushort_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -392,7 +402,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_long (long_v)
             || !dest->write_long (long_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -400,7 +412,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_ulong (ulong_v)
             || !dest->write_ulong (ulong_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -408,7 +422,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_ulong (enum_v)
             || !dest->write_ulong (enum_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -416,7 +432,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_char (char_v)
             || !dest->write_char (char_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -424,7 +442,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_wchar (wchar_v)
             || !dest->write_wchar (wchar_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -432,7 +452,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
       {
         if (!src->read_boolean (boolean_v)
             || !dest->write_boolean (boolean_v))
+        {
           return TAO::TRAVERSE_STOP;
+        }
       }
       break;
 
@@ -462,7 +484,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
             tc->default_index ();
 
           if (i != default_index)
-            throw ::CORBA::BAD_TYPECODE ();
+            {
+              throw ::CORBA::BAD_TYPECODE ();
+            }
           // Found the default branch, save its position and continue
           // trying to find the current value...
           default_member = i;
@@ -475,7 +499,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::Short d;
             if ((any >>= d) && d == short_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -483,7 +509,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::UShort d;
             if ((any >>= d) && d == ushort_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -491,7 +519,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::Long d;
             if ((any >>= d) && d == long_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -499,7 +529,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::ULong d;
             if ((any >>= d) && d == ulong_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -514,7 +546,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
                   dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
                 if (!unk)
-                  throw ::CORBA::INTERNAL ();
+                  {
+                    throw ::CORBA::INTERNAL ();
+                  }
 
                 // We don't want unk's rd_ptr to move, in case
                 // we are shared by another Any, so we use this
@@ -542,7 +576,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::Char d;
             if ((any >>= CORBA::Any::to_char (d)) && d == char_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -550,7 +586,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::WChar d;
             if ((any >>= CORBA::Any::to_wchar (d)) && d == wchar_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -558,7 +596,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
           {
             CORBA::Boolean d;
             if ((any >>= CORBA::Any::to_boolean (d)) && d == boolean_v)
-              current_member = i;
+              {
+                current_member = i;
+              }
           }
           break;
 
@@ -817,7 +857,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
         }// end of switch
 
       if (retval == TAO::TRAVERSE_CONTINUE)
-        return TAO::TRAVERSE_CONTINUE;
+        {
+          return TAO::TRAVERSE_CONTINUE;
+        }
     }
   // error exit
   if (TAO_debug_level > 0)
@@ -1000,7 +1042,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
     }// end of switch
 
   if (retval == TAO::TRAVERSE_CONTINUE)
-    return retval;
+    {
+      return retval;
+    }
 
   // error exit
   if (TAO_debug_level > 0)
@@ -1210,7 +1254,9 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
     }
 
   if (retval == TAO::TRAVERSE_CONTINUE)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
 
   if (TAO_debug_level > 0)
     TAOLIB_DEBUG ((LM_DEBUG,

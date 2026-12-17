@@ -146,7 +146,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
   ACE_HANDLE s = handle;
 
   if (s == ACE_INVALID_HANDLE)
-    s = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+    {
+      s = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+    }
 
   if (s == ACE_INVALID_HANDLE)
     ACELIB_ERROR_RETURN ((LM_ERROR,
@@ -179,7 +181,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
       hostent *hp = ACE_OS::gethostbyname (ACE_TEXT_ALWAYS_CHAR (host_name));
 
       if (hp == nullptr)
-        return -1;
+        {
+          return -1;
+        }
       else
         ACE_OS::memcpy ((char *) &ip_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
@@ -220,7 +224,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
                       sizeof if_addr);
 
       if (ip_addr.sin_addr.s_addr != if_addr.sin_addr.s_addr)
+      {
         continue;
+      }
 
       if (ifr->ifr_addr.sa_family != AF_INET)
         {
@@ -253,7 +259,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
         }
 
       if (ACE_BIT_ENABLED (flags.ifr_flags, IFF_LOOPBACK))
-        continue;
+        {
+          continue;
+        }
 
       if (ACE_BIT_ENABLED (flags.ifr_flags, IFF_BROADCAST))
         {
@@ -321,7 +329,9 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
                            addr_size, hostname,
                            static_cast<ACE_SOCKET_LEN> (len),
                            nullptr, 0, NI_NAMEREQD) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   if (ACE::debug ())
     ACELIB_DEBUG ((LM_DEBUG,
@@ -366,7 +376,9 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
    // if it's not found in the host file or the DNS datase, there is nothing
    // much we can do. embed the IP address
    if (hp == 0 || hp->h_name == 0)
-     return -1;
+     {
+       return -1;
+     }
 
    if (ACE::debug())
      ACELIB_DEBUG ((LM_DEBUG,
@@ -460,7 +472,9 @@ get_ip_interfaces_win32 (size_t &count,
                     0);
   closesocket (sock);
   if (status == SOCKET_ERROR)
-    return -1;
+    {
+      return -1;
+    }
 
   n_interfaces = bytes / sizeof(INTERFACE_INFO);
 
@@ -496,7 +510,9 @@ get_ip_interfaces_win32 (size_t &count,
                         0);
       closesocket (sock);
       if (status != SOCKET_ERROR)
-        n_v6_interfaces = v6info->iAddressCount;
+        {
+          n_v6_interfaces = v6info->iAddressCount;
+        }
     }
 # endif /* ACE_HAS_IPV6 */
 
@@ -513,12 +529,16 @@ get_ip_interfaces_win32 (size_t &count,
 
       lpii = &info[i];
       if (!(lpii->iiFlags & IFF_UP))
-        continue;
+        {
+          continue;
+        }
 
       // We assume IPv4 addresses here
       addrp = reinterpret_cast<struct sockaddr_in *> (&lpii->iiAddress.AddressIn);
       if (addrp->sin_addr.s_addr == INADDR_ANY)
-        continue;
+        {
+          continue;
+        }
 
       // Set the address for the caller.
       addrs[count].set(addrp, sizeof(sockaddr_in));
@@ -533,11 +553,15 @@ get_ip_interfaces_win32 (size_t &count,
       struct sockaddr_in6 *addr6p;
 
       if (v6info->Address[i].lpSockaddr->sa_family != AF_INET6)
-        continue;
+        {
+          continue;
+        }
 
       addr6p = reinterpret_cast<struct sockaddr_in6 *> (v6info->Address[i].lpSockaddr);
       if (IN6_IS_ADDR_UNSPECIFIED(&addr6p->sin6_addr))  // IN6ADDR_ANY?
-        continue;
+        {
+          continue;
+        }
 
       // Set the address for the caller.
       addrs[count].set(reinterpret_cast<struct sockaddr_in *> (addr6p), sizeof(sockaddr_in6));
@@ -567,12 +591,16 @@ get_ip_interfaces_getifaddrs (size_t &count,
   struct ifaddrs *p_if {};
 
   if (::getifaddrs (&ifap) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Count number of interfaces.
   size_t num_ifs = 0;
   for (p_if = ifap; p_if != nullptr; p_if = p_if->ifa_next)
-    ++num_ifs;
+    {
+      ++num_ifs;
+    }
 
   // Now create and initialize output array.
   ACE_NEW_RETURN (addrs,
@@ -590,11 +618,15 @@ get_ip_interfaces_getifaddrs (size_t &count,
        p_if = p_if->ifa_next)
     {
       if (p_if->ifa_addr == nullptr)
+      {
         continue;
+      }
 
       // Check to see if it's up.
       if ((p_if->ifa_flags & IFF_UP) != IFF_UP)
+      {
         continue;
+      }
 
       if (p_if->ifa_addr->sa_family == AF_INET)
         {
@@ -755,7 +787,9 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
               int addrlen = static_cast<int> (sizeof (struct sockaddr_in));
 #  if defined (ACE_HAS_IPV6)
               if (addr->sin_family == AF_INET6)
-                addrlen = static_cast<int> (sizeof (struct sockaddr_in6));
+                {
+                  addrlen = static_cast<int> (sizeof (struct sockaddr_in6));
+                }
 #  endif
               addrs[count].set (addr, addrlen);
               ++count;
@@ -810,7 +844,9 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
 
           error = ACE_OS::getaddrinfo (s_ipaddr, 0, &hints, &res0);
           if (error)
-            continue;
+            {
+              continue;
+            }
 
           if (res0->ai_family == AF_INET6 &&
                 !IN6_IS_ADDR_UNSPECIFIED (&reinterpret_cast<sockaddr_in6 *> (res0->ai_addr)->sin6_addr))
@@ -923,7 +959,9 @@ return 0;
       /* In OpenBSD, the length of the list is returned. */
       ifcfg.ifc_len -= sizeof (struct ifreq);
       if (ifcfg.ifc_len < 0)
+      {
         break;
+      }
 
       ++if_count;
 # if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (__Lynx__)

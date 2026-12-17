@@ -643,7 +643,9 @@ Acceptor::accept (size_t bytes_to_read, const void *act)
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
   if  (this->cancel_flag_!= 0)
-    return -1;
+    {
+      return -1;
+    }
 
   this->accept_cnt_++;
   int rc = this->ACE_Asynch_Acceptor<Server_Service_Handler>::accept (

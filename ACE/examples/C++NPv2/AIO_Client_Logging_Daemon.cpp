@@ -109,7 +109,9 @@ void AIO_Output_Handler::start_write (ACE_Message_Block *mblk) {
   if (mblk != nullptr) {
     can_write_ = 0;
     if (writer_.write (*mblk, mblk->length ()) == -1)
+    {
       ungetq (mblk);
+    }
   }
 }
 
@@ -162,10 +164,14 @@ void AIO_Input_Handler::open
 void AIO_Input_Handler::handle_read_stream
     (ACE_Asynch_Read_Stream::Result const &result) {
   if (!result.success () || result.bytes_transferred () == 0)
-    delete this;
+    {
+      delete this;
+    }
   else if (result.bytes_transferred () < result.bytes_to_read ())
-    reader_.read (*mblk_, result.bytes_to_read () -
-                  result.bytes_transferred ());
+    {
+      reader_.read (*mblk_, result.bytes_to_read () -
+                    result.bytes_transferred ());
+    }
   else if (mblk_->length () == LOG_HEADER_SIZE) {
     ACE_InputCDR cdr (mblk_);
 
@@ -195,7 +201,9 @@ void AIO_CLD_Acceptor::close () {
     iter (clients_.begin ());
   AIO_Input_Handler **ih;
   for (; iter.next (ih); ++iter)
+  {
     delete *ih;
+  }
 }
 
 AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
@@ -221,7 +229,9 @@ int AIO_CLD_Connector::validate_connection
     ACE_Time_Value delay (retry_delay_);
     retry_delay_ *= 2;
     if (retry_delay_ > MAX_RETRY_DELAY)
+    {
       retry_delay_ = MAX_RETRY_DELAY;
+    }
     proactor ()->schedule_timer (*this, nullptr, delay);
     return -1;
   }
@@ -301,7 +311,9 @@ int AIO_Client_Logging_Daemon::init
 
   if (cld_addr_.set (cld_port) == -1 ||
       sld_addr_.set (sld_port, sld_host) == -1)
+  {
     return -1;
+  }
   return activate ();
 }
 
@@ -314,7 +326,9 @@ int AIO_Client_Logging_Daemon::fini () {
 int AIO_Client_Logging_Daemon::svc () {
   if (acceptor_.open (cld_addr_) == -1) return -1;
   if (CLD_CONNECTOR::instance ()->connect (sld_addr_) == 0)
+  {
     ACE_Proactor::instance ()->proactor_run_event_loop ();
+  }
   acceptor_.close ();
   CLD_CONNECTOR::close ();
   OUTPUT_HANDLER::close ();

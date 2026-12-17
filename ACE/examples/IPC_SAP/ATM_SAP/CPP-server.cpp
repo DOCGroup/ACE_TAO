@@ -120,7 +120,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           total += r_bytes;
 
           if ( total > 10000000 )
-            break;
+            {
+              break;
+            }
         }
 
       timer.stop_incr();

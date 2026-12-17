@@ -26,9 +26,13 @@ ACE_Logging_Strategy::priorities (ACE_TCHAR *priority_string, ACE_Log_Msg::MASK_
   // Choose priority mask to change.
 
   if (mask == ACE_Log_Msg::PROCESS)
-    priority_mask = process_priority_mask_;
+    {
+      priority_mask = process_priority_mask_;
+    }
   else
+  {
     priority_mask = thread_priority_mask_;
+  }
 
   ACE_TCHAR *strtokp {};
 
@@ -90,9 +94,13 @@ ACE_Logging_Strategy::priorities (ACE_TCHAR *priority_string, ACE_Log_Msg::MASK_
 
   // Affect right priority mask.
   if (mask == ACE_Log_Msg::PROCESS)
-    process_priority_mask_ = priority_mask;
+    {
+      process_priority_mask_ = priority_mask;
+    }
   else
+  {
     thread_priority_mask_ = priority_mask;
+  }
 }
 
 // Parse the string containing all the flags and set the flags
@@ -161,7 +169,9 @@ ACE_Logging_Strategy::parse_args (int argc, ACE_TCHAR *argv[])
           // been set already, don't set it.
           if (ACE_BIT_ENABLED (this->flags_, ACE_Log_Msg::LOGGER) &&
               this->logger_key_ == nullptr)
+          {
             this->logger_key_ = ACE::strnew (ACE_DEFAULT_LOGGER_KEY);
+          }
           break;
         case 'i':
           // Interval (in secs) at which logfile size is sampled.
@@ -339,11 +349,15 @@ ACE_Logging_Strategy::init (int argc, ACE_TCHAR *argv[])
             }
           // open a stream only if such doesn't exists
           else if (output_file == 0)
-            output_file = ACE_OS::fopen (this->filename_,
-                                         ACE_TEXT ("at"));
+            {
+              output_file = ACE_OS::fopen (this->filename_,
+                                           ACE_TEXT ("at"));
+            }
 
           if (output_file == 0)
-            return -1;
+            {
+              return -1;
+            }
 #else
           ostream *output_file = this->log_msg_->msg_ostream ();
           // Create a new ofstream to direct output to the file.

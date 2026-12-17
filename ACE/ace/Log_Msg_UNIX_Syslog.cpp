@@ -31,7 +31,9 @@ int
 ACE_Log_Msg_UNIX_Syslog::open (ACE_TCHAR const * logger_key)
 {
   if (logger_key == nullptr)
-    logger_key = ACE_Log_Msg::program_name ();
+    {
+      logger_key = ACE_Log_Msg::program_name ();
+    }
 
   // Initialize the UNIX syslog facility.  Default the syslog log
   // options LOG_CONS and LOG_PID to be set.  There really should be a
@@ -121,7 +123,9 @@ ACE_Log_Msg_UNIX_Syslog::log (ACE_Log_Record &log_record)
                   ACE_TEXT_ALWAYS_CHAR (line));
         }
       else // No formatting required.
-        syslog (syslog_priority, "%s", ACE_TEXT_ALWAYS_CHAR (line));
+        {
+          syslog (syslog_priority, "%s", ACE_TEXT_ALWAYS_CHAR (line));
+        }
     }
 
   return 0;

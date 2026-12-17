@@ -38,7 +38,9 @@ TAO_Notify_Tests_Periodic_Consumer::init_state (ACE_Arg_Shifter& arg_shifter)
 {
   // First, let the base class look for options.
   if (TAO_Notify_Tests_StructuredPushConsumer::init_state (arg_shifter) == -1)
+  {
     return -1;
+  }
 
   ACE_TCHAR const *current_arg {};
 
@@ -52,7 +54,9 @@ TAO_Notify_Tests_Periodic_Consumer::init_state (ACE_Arg_Shifter& arg_shifter)
           if (max_count_ == 0)
           {
             if (this->client_)
+            {
               this->client_->done (this);
+            }
           }
         }
        else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Check_Priority")) == 0)
@@ -174,7 +178,9 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
   if (this->count_ == -2)
     {
       if (--warmup_countdown_ == 0)
+      {
         this->count_ = -1;
+      }
 
       return;
     }
@@ -183,7 +189,9 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
       this->handle_start_event (prop_seq);
 
       if (this->max_count_ > 0)
+      {
         this->stats_.init (this->max_count_);
+      }
 
       this->count_ = 0;
       return;
@@ -237,7 +245,9 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
       stats_.end_time (ACE_OS::gethrtime ());
 
       if (this->client_)
+      {
         this->client_->done (this);
+      }
 
       if (TAO_debug_level > 0)
         ACE_DEBUG ((LM_DEBUG, "(%P, %t)Consumer %s done\n", this->name_.c_str ()));

@@ -55,7 +55,9 @@ ACE_Intrusive_Auto_Ptr<X>::reset (X *p)
   // Avoid deleting the underlying auto_ptr if assigning the same actual
   // pointer value.
   if (this->rep_ == p)
-    return;
+    {
+      return;
+    }
 
   X *old_rep = this->rep_;
   this->rep_ = p;
@@ -74,7 +76,9 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
 {
   // do nothing when aliasing
   if (this->rep_ == rhs.rep_)
-    return;
+    {
+      return;
+    }
 
   // assign a zero
   if (rhs.rep_  == nullptr)

@@ -140,7 +140,9 @@ FilterClient::wait_ready ()
       = ec_->get_all_supplieradmins ();
 
     if (cons_ids->length () + sup_ids->length () == 3)
-      break;
+      {
+        break;
+      }
     else
       ACE_OS::sleep (1);
   }
@@ -165,7 +167,9 @@ FilterClient::wait_consumer_complete ()
         ++i;
       }
       else
+      {
         break;
+      }
     }
     catch (CORBA::OBJECT_NOT_EXIST const &)
     {
@@ -196,7 +200,9 @@ FilterClient::run_consumer ()
     { // if we still need to wait for events, run the orb.
       while (!this->done_)
         if (this->orb_->work_pending ())
+        {
           this->orb_->perform_work ();
+        }
     }
 
   //ACE_DEBUG ((LM_DEBUG, "(%P|%t)destroying consumer admins ... \n"));
@@ -242,7 +248,9 @@ FilterClient::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_context_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());

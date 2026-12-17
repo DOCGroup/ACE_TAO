@@ -33,7 +33,9 @@ reverse_file (ACE_HANDLE file_handle,
   --i;
 
   if (array[i] == '\0')
-    array[i] = '\n';
+    {
+      array[i] = '\n';
+    }
 
   while (i-- > 0)
     {

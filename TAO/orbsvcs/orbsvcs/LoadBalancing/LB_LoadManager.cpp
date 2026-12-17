@@ -85,7 +85,9 @@ TAO_LB_LoadManager::push_loads (
     CosLoadBalancing::LoadList const & loads)
 {
   if (loads.length () == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX,
@@ -93,7 +95,9 @@ TAO_LB_LoadManager::push_loads (
                this->load_lock_);
 
     if (this->load_map_.rebind (the_location, loads) == -1)
+    {
       throw CORBA::INTERNAL ();
+    }
   }
 
   // Analyze loads for object groups that have members residing at the
@@ -158,9 +162,13 @@ TAO_LB_LoadManager::get_loads (PortableGroup::Location const & the_location)
                     0);
 
   if (this->load_map_.find (the_location, *tmp) == 0)
-    return loads._retn ();
+    {
+      return loads._retn ();
+    }
   else
-    throw CosLoadBalancing::LocationNotFound ();
+    {
+      throw CosLoadBalancing::LocationNotFound ();
+    }
 }
 
 void
@@ -214,7 +222,9 @@ TAO_LB_LoadManager::enable_alert (PortableGroup::Location const & the_location)
       }
     }
   else
+  {
     throw CosLoadBalancing::LoadAlertNotFound ();
+  }
 }
 
 void
@@ -267,7 +277,9 @@ TAO_LB_LoadManager::disable_alert (PortableGroup::Location const & the_location)
       }
     }
   else
+  {
     throw CosLoadBalancing::LoadAlertNotFound ();
+  }
 }
 
 void
@@ -276,7 +288,9 @@ TAO_LB_LoadManager::register_load_alert (
     CosLoadBalancing::LoadAlert_ptr load_alert)
 {
   if (CORBA::is_nil (load_alert))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->load_alert_lock_);
 
@@ -344,7 +358,9 @@ TAO_LB_LoadManager::register_load_monitor (
     CosLoadBalancing::LoadMonitor_ptr load_monitor)
 {
   if (CORBA::is_nil (load_monitor))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   const CosLoadBalancing::LoadMonitor_var the_monitor =
     CosLoadBalancing::LoadMonitor::_duplicate (load_monitor);
@@ -424,7 +440,9 @@ TAO_LB_LoadManager::remove_load_monitor (
              this->monitor_lock_);
 
   if (this->monitor_map_.unbind (the_location) != 0)
+  {
     throw CosLoadBalancing::LocationNotFound ();
+  }
 
   // If no load monitors are registered with the load balancer than
   // shutdown the "pull monitoring."
@@ -693,7 +711,9 @@ TAO_LB_LoadManager::next_member (PortableServer::ObjectId const & oid)
     this->object_group_manager_.object_group (oid);
 
   if (CORBA::is_nil (object_group.in ()))
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 
   PortableGroup::Properties_var properties =
     this->get_properties (object_group.in ());
@@ -745,16 +765,24 @@ TAO_LB_LoadManager::next_member (PortableServer::ObjectId const & oid)
         }
 
         if (this->object_group_manager_.is_alive (oid, obj.in ()))
+        {
           break;
+        }
       }
 
       if (CORBA::is_nil (obj.in ()))
-        throw CORBA::OBJECT_NOT_EXIST ();
+        {
+          throw CORBA::OBJECT_NOT_EXIST ();
+        }
       else
-        return obj._retn ();
+        {
+          return obj._retn ();
+        }
     }
   else
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
 }
 
 void
@@ -917,7 +945,9 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
           CosLoadBalancing::CustomStrategy_ptr strategy;
           if (!(property.val >>= strategy)
               || CORBA::is_nil (strategy))
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
 
       else if (property.nam == this->built_in_balancing_strategy_info_name_)
@@ -939,12 +969,16 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
                   property.val <<= strategy.in ();
                 }
               else
-                throw PortableGroup::InvalidProperty (
-                  property.nam,
-                  property.val);
+                {
+                  throw PortableGroup::InvalidProperty (
+                    property.nam,
+                    property.val);
+                }
             }
           else
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
       else if (property.nam == this->built_in_balancing_strategy_name_)
         {

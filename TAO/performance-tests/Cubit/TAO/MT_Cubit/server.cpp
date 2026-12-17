@@ -46,7 +46,9 @@ Server::init (int argc, ACE_TCHAR **argv)
 
   result = GLOBALS::instance ()->sched_fifo_init ();
   if (result == -1)
+  {
     return result;
+  }
 
   this->argc_ = argc;
   this->argv_ = argv;
@@ -100,15 +102,19 @@ Server::init_low_priority ()
   // Drop the priority.
   if (GLOBALS::instance ()->thread_per_rate == 1
       || GLOBALS::instance ()->use_multiple_priority == 1)
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        1);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          1);
+    }
   else
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        0);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          0);
+    }
 
   this->num_priorities_ = this->priority_.number_of_priorities ();
   this->grain_ = this->priority_.grain ();
@@ -132,8 +138,10 @@ Server::write_iors ()
   for (j = 1;
        j < GLOBALS::instance ()->num_of_objs;
        ++j)
-    this->cubits_[j] =
-      ACE_OS::strdup (this->low_priority_tasks_[j-1]->get_servant_ior (0));
+    {
+      this->cubits_[j] =
+        ACE_OS::strdup (this->low_priority_tasks_[j-1]->get_servant_ior (0));
+    }
 
   FILE *ior_f {};
 
@@ -354,7 +362,9 @@ Server::start_servants ()
 
   int result = this->write_iors ();
   if (result != 0)
+  {
     return result;
+  }
   return 0;
 }
 

@@ -70,7 +70,9 @@ Handler::Handler (ACE_Reactor &reactor)
                   ACE_Event_Handler::READ_MASK | ACE_Event_Handler::WRITE_MASK))
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("register")));
       else
-        this->ok_ = true;
+        {
+          this->ok_ = true;
+        }
     }
 }
 
@@ -261,7 +263,9 @@ run_main (int, ACE_TCHAR *[])
   ACE_Reactor select_reactor (std::addressof (select_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ACE_Select_Reactor\n")));
   if (!test_reactor_dispatch_order (select_reactor))
-    ++result;
+    {
+      ++result;
+    }
 
   // Winsock 2 things are needed for WFMO_Reactor.
 #if defined (ACE_WIN32) && \
@@ -271,7 +275,9 @@ run_main (int, ACE_TCHAR *[])
   ACE_Reactor wfmo_reactor (std::addressof (wfmo_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ACE_WFMO_Reactor\n")));
   if (!test_reactor_dispatch_order (wfmo_reactor))
-    ++result;
+    {
+      ++result;
+    }
 
 #endif /* ACE_WIN32 && ACE_HAS_WINSOCK2 */
 

@@ -109,7 +109,9 @@ Supplier_Router::put (ACE_Message_Block *mb,
   // information that was in the message, e.g., in order to figure out
   // what operation it was and what it's "parameters" where, etc.
   else if (this->is_reader ())
-    return this->put_next (mb);
+    {
+      return this->put_next (mb);
+    }
 
   else // if (this->is_writer ())
     {
@@ -138,7 +140,9 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
   ACE_TCHAR const *module_name = this->name ();
 
   if (this->context ()->acceptor ().get_local_addr (addr) == -1)
+  {
     return -1;
+  }
 
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%") ACE_TEXT_PRIs

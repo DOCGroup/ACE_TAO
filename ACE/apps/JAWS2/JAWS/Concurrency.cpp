@@ -38,7 +38,9 @@ JAWS_Concurrency_Base::singleton_mb ()
           this->mb_acquired_ = 1;
 
           if (result == -1 || mb == nullptr)
+          {
             return nullptr;
+          }
 
           this->mb_ = mb;
         }
@@ -138,7 +140,9 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
         {
           JAWS_TRACE ("JAWS_Concurrency_Base::svc_hook, recycling");
           if (handler)
+          {
             handler->done ();
+          }
           handler = 0;
           JAWS_IO_Handler **ioh = waiter->find_by_index (waiter_index);
           *ioh = 0;
@@ -149,7 +153,9 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
       result = task->put (mb);
 
       if (result == 0 || result == -3)
-        handler = mb->io_handler ();
+        {
+          handler = mb->io_handler ();
+        }
       else handler = nullptr;
 
       if (result == 1 || result == 2)
@@ -176,7 +182,9 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
             ACE_ERROR ((LM_ERROR, "%p\n", "JAWS_Concurrency_Base::svc_hook"));
 
           if (handler)
+          {
             handler->done ();
+          }
 
           handler = nullptr;
           if (result == -2)
@@ -189,7 +197,9 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
         }
 
       if (handler == nullptr)
+      {
         break;
+      }
 
       mb = handler->message_block ();
       task = handler->task ();

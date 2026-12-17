@@ -39,7 +39,9 @@ ACE_FIFO::open (ACE_TCHAR const *r, int flags, mode_t perms,
   if ((flags & O_CREAT) != 0
       && ACE_OS::mkfifo (this->rendezvous_, perms) == -1
       && !(errno == EEXIST))
+  {
     return -1;
+  }
 
   this->set_handle (ACE_OS::open (this->rendezvous_, flags, 0, sa));
   return this->get_handle () == ACE_INVALID_HANDLE ? -1 : 0;

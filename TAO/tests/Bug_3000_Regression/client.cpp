@@ -129,7 +129,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->perform_work ();
         }
       if (shutdown_server)
+      {
         service->shutdown ();
+      }
 
       root_poa->destroy (true, true);
 

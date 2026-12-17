@@ -84,7 +84,9 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
                                     "SERVER");
 
       if (CORBA::is_nil (this->orb_.in ()))
+      {
         return -1;
+      }
 
       CORBA::Object_var poa_object =
         this->orb_->resolve_initial_references ("RootPOA");

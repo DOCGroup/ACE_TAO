@@ -81,7 +81,9 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 {
   int r = this->TAO_IIOP_Profile::decode (cdr);
   if (r != 1)
+  {
     return r;
+  }
 
   // Attempt to decode SSLIOP::SSL tagged component.  It may not be
   // there if we are dealing with pure IIOP profile.
@@ -101,7 +103,9 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
       if (cdr_component >> this->ssl_endpoint_.ssl_component_)
         ssl_component_found = 1;
       else
+      {
         return -1;
+      }
     }
 
   // Since IIOP portion of the profile has already been decoded, we
@@ -124,7 +128,9 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
           // ssl endpoints encoded.
 
           if (this->decode_tagged_endpoints () == -1)
+          {
             return -1;
+          }
 
           return 1;
         }
@@ -181,7 +187,9 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
+      {
         other_endp = other_endp->next_;
+      }
       else
         return 0;
     }
@@ -205,7 +213,9 @@ TAO_SSLIOP_Profile::add_endpoint (TAO_SSLIOP_Endpoint * endp)
   // decoding a profile, and IIOP endpoints have been added before we
   // even get to SSLIOP-specific decoding.
   if (endp->iiop_endpoint () != nullptr)
+  {
     this->TAO_IIOP_Profile::add_endpoint (endp->iiop_endpoint ());
+  }
 }
 
 int
@@ -348,7 +358,9 @@ void
 TAO_SSLIOP_Profile::remove_endpoint (TAO_SSLIOP_Endpoint *endp)
 {
   if (endp == nullptr)
+  {
     return;
+  }
 
   // special handling for the target matching the base endpoint
   if (endp == std::addressof (this->ssl_endpoint_))
@@ -375,7 +387,9 @@ TAO_SSLIOP_Profile::remove_endpoint (TAO_SSLIOP_Endpoint *endp)
   while (cur != nullptr)
   {
     if (cur == endp)
+    {
       break;
+    }
     last = cur;
     cur = cur->next_;
   }

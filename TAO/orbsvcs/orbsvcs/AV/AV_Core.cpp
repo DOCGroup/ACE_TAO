@@ -138,7 +138,9 @@ TAO_AV_Core::run ()
 {
   this->stop_run_ = false;
   while (!this->stop_run_ && this->orb_->work_pending ())
-    this->orb_->perform_work ();
+    {
+      this->orb_->perform_work ();
+    }
   return 0;
 }
 
@@ -230,7 +232,9 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
           address_flow_set.insert (entry);
         }
       else
+      {
         flow_set.insert (entry);
+      }
     } //End of For Loop
 
   int result = -1;
@@ -421,7 +425,9 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
                 */
                 int len = new_flowspec.length ();
                 if (i == len)
+                {
                   new_flowspec.length (len+1);
+                }
                 new_flowspec [i++] = entry.entry_to_string ();
                 if (TAO_debug_level > 0)
                   ORBSVCS_DEBUG ((LM_DEBUG, "reverse Flow Spec Is %s\n", entry.entry_to_string ()));
@@ -447,7 +453,9 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
 
                 int len = new_flowspec.length ();
                 if (i == len)
+                {
                   new_flowspec.length (len+1);
+                }
                 new_flowspec [i++] = entry.entry_to_string ();
               }
           }
@@ -522,10 +530,14 @@ TAO_AV_Core::init_reverse_flows (TAO_Base_StreamEndPoint *endpoint,
                 this->get_flow_spec_entry (forward_flow_spec_set,
                                            entry->flowname ());
               if (forward_entry != nullptr)
+              {
                 forward_entry->set_peer_addr (address);
+              }
             }
           else
+          {
             connector_flow_set.insert (entry);
+          }
         }
     }
   int result = -1;
@@ -557,7 +569,9 @@ TAO_AV_Core::get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
        ++begin)
     {
       if (std::strcmp ((*begin)->flowname (),flowname) == 0)
+      {
         return (*begin);
+      }
     }
   return nullptr;
 }
@@ -575,7 +589,9 @@ TAO_AV_Core::get_acceptor (char const *flowname)
       for (;acceptor != end; ++acceptor)
         {
           if (std::strcmp ((*acceptor)->flowname (),flowname) == 0)
+          {
             return *acceptor;
+          }
         }
     }
   catch (CORBA::Exception const &ex)
@@ -622,7 +638,9 @@ TAO_AV_Core::get_connector (char const *flowname)
   for (;connector != end; ++connector)
     {
       if (std::strcmp ((*connector)->flowname (),flowname) == 0)
+      {
         return *connector;
+      }
     }
   return nullptr;
 }
@@ -650,7 +668,9 @@ TAO_AV_Flow_Protocol_Factory *
 TAO_AV_Core::get_flow_protocol_factory(char const *flow_protocol)
 {
   if (flow_protocol == nullptr)
+  {
     return nullptr;
+  }
 
   for (TAO_AV_Flow_ProtocolFactorySetItor control_flow_factory =
          this->flow_protocol_factories_.begin ();
@@ -672,7 +692,9 @@ TAO_AV_Transport_Factory *
 TAO_AV_Core::get_transport_factory(char const *transport_protocol)
 {
   if (transport_protocol == nullptr)
+  {
     return nullptr;
+  }
 
   for (TAO_AV_TransportFactorySetItor transport_factory =
          this->transport_factories_.begin ();
@@ -1125,9 +1147,13 @@ TAO_AV_Core::get_flowname (char const *flow_spec_entry_str)
   ACE_CString::size_type slash_pos = flow_spec_entry.find ('\\');
   ACE_CString flow_name;
   if (slash_pos != flow_spec_entry.npos)
-    flow_name = flow_spec_entry.substring (0, slash_pos);
+    {
+      flow_name = flow_spec_entry.substring (0, slash_pos);
+    }
   else
+  {
     flow_name = flow_spec_entry_str;
+  }
   return CORBA::string_dup (flow_name.c_str ());
 }
 

@@ -21,7 +21,9 @@ TAO_FT_Random::next_location (
 
   // No locations exist, so we can't get the next one
   if (len == 0)
+  {
     return false;
+  }
 
   CORBA::ULong i = 0;
   if (len > 1)

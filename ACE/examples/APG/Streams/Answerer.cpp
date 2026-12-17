@@ -143,11 +143,17 @@ protected:
     ACE_FILE_Addr addr = this->get_message_destination (message);
 
     if (message->is_text ())
-      Util::convert_to_unicode (incoming, addr);
+      {
+        Util::convert_to_unicode (incoming, addr);
+      }
     else if (message->is_audio ())
-      Util::convert_to_mp3 (incoming, addr);
+      {
+        Util::convert_to_mp3 (incoming, addr);
+      }
     else if (message->is_video ())
-      Util::convert_to_mpeg (incoming, addr);
+      {
+        Util::convert_to_mpeg (incoming, addr);
+      }
 
     message->addr (addr);
     return 0;

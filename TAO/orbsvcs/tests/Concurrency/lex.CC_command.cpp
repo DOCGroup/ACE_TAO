@@ -611,14 +611,20 @@ ACE_CC_YY_DECL
       ace_cc_yy_start = 1;  /* first start state */
 
     if ( ! ace_cc_yyin )
+    {
       ace_cc_yyin = stdin;
+    }
 
     if ( ! ace_cc_yyout )
+    {
       ace_cc_yyout = stdout;
+    }
 
     if ( ! ace_cc_yy_current_buffer )
-      ace_cc_yy_current_buffer =
-        ace_cc_yy_create_buffer( ace_cc_yyin, ACE_CC_YY_BUF_SIZE );
+      {
+        ace_cc_yy_current_buffer =
+          ace_cc_yy_create_buffer( ace_cc_yyin, ACE_CC_YY_BUF_SIZE );
+      }
 
     ace_cc_yy_load_buffer_state();
     }
@@ -652,7 +658,9 @@ ace_cc_yy_match:
         {
         ace_cc_yy_current_state = (int) ace_cc_yy_def[ace_cc_yy_current_state];
         if ( ace_cc_yy_current_state >= 124 )
+        {
           ace_cc_yy_c = ace_cc_yy_meta[(unsigned int) ace_cc_yy_c];
+        }
         }
       ace_cc_yy_current_state = ace_cc_yy_nxt[ace_cc_yy_base[ace_cc_yy_current_state] + (unsigned int) ace_cc_yy_c];
       ++ace_cc_yy_cp;
@@ -997,9 +1005,13 @@ static int ace_cc_yy_get_next_buffer()
         int new_size = b->ace_cc_yy_buf_size * 2;
 
         if ( new_size <= 0 )
-          b->ace_cc_yy_buf_size += b->ace_cc_yy_buf_size / 8;
+          {
+            b->ace_cc_yy_buf_size += b->ace_cc_yy_buf_size / 8;
+          }
         else
+        {
           b->ace_cc_yy_buf_size *= 2;
+        }
 
         b->ace_cc_yy_ch_buf = (char *)
           /* Include room in for 2 EOB chars. */
@@ -1022,7 +1034,9 @@ static int ace_cc_yy_get_next_buffer()
       }
 
     if ( num_to_read > ACE_CC_YY_READ_BUF_SIZE )
+    {
       num_to_read = ACE_CC_YY_READ_BUF_SIZE;
+    }
 
     /* Read in more data. */
     ACE_CC_YY_INPUT( (&ace_cc_yy_current_buffer->ace_cc_yy_ch_buf[number_to_move]),
@@ -1048,7 +1062,9 @@ static int ace_cc_yy_get_next_buffer()
     }
 
   else
+  {
     ret_val = EOB_ACT_CONTINUE_SCAN;
+  }
 
   ace_cc_yy_n_chars += number_to_move;
   ace_cc_yy_current_buffer->ace_cc_yy_ch_buf[ace_cc_yy_n_chars] = ACE_CC_YY_END_OF_BUFFER_CHAR;
@@ -1081,7 +1097,9 @@ static ace_cc_yy_state_type ace_cc_yy_get_previous_state()
       {
       ace_cc_yy_current_state = (int) ace_cc_yy_def[ace_cc_yy_current_state];
       if ( ace_cc_yy_current_state >= 124 )
+      {
         ace_cc_yy_c = ace_cc_yy_meta[(unsigned int) ace_cc_yy_c];
+      }
       }
     ace_cc_yy_current_state = ace_cc_yy_nxt[ace_cc_yy_base[ace_cc_yy_current_state] + (unsigned int) ace_cc_yy_c];
     }
@@ -1115,7 +1133,9 @@ ace_cc_yy_state_type ace_cc_yy_current_state;
     {
     ace_cc_yy_current_state = (int) ace_cc_yy_def[ace_cc_yy_current_state];
     if ( ace_cc_yy_current_state >= 124 )
+    {
       ace_cc_yy_c = ace_cc_yy_meta[(unsigned int) ace_cc_yy_c];
+    }
     }
   ace_cc_yy_current_state = ace_cc_yy_nxt[ace_cc_yy_base[ace_cc_yy_current_state] + (unsigned int) ace_cc_yy_c];
   ace_cc_yy_is_jam = (ace_cc_yy_current_state == 123);

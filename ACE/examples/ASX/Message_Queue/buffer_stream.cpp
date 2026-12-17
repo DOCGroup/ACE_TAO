@@ -206,7 +206,9 @@ Consumer::svc ()
       result = this->getq (mb, std::addressof (this->timeout_));
 
       if (result == -1)
+      {
         break;
+      }
 
       int length = ACE_Utils::truncate_cast<int> (mb->length ());
 
@@ -218,7 +220,9 @@ Consumer::svc ()
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
   if (result == -1 && errno == EWOULDBLOCK)
@@ -234,7 +238,9 @@ Filter::put (ACE_Message_Block *mb,
              ACE_Time_Value *tv)
 {
   if (mb->length () == 0)
-    return this->put_next (mb, tv);
+    {
+      return this->put_next (mb, tv);
+    }
   else
     {
       char buf[BUFSIZ];

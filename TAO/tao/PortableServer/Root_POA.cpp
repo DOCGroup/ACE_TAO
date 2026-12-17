@@ -343,14 +343,18 @@ TAO_Root_POA::complete_destruction_i ()
 
   // Remove POA from the POAManager.
   if (this->poa_manager_.remove_poa (this) != 0)
-    throw ::CORBA::OBJ_ADAPTER ();
+    {
+      throw ::CORBA::OBJ_ADAPTER ();
+    }
 
   // Remove POA from the Object Adapter.
   int result = this->object_adapter ().unbind_poa (this,
                                                    this->folded_name_,
                                                    this->system_name_.in ());
   if (result != 0)
-    throw ::CORBA::OBJ_ADAPTER ();
+    {
+      throw ::CORBA::OBJ_ADAPTER ();
+    }
 
   // Cleanup all strategies
   this->active_policy_strategies_.cleanup ();
@@ -787,7 +791,9 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
                          CORBA::Boolean wait_for_completion)
 {
   if (this->cleanup_in_progress_)
-    return;
+    {
+      return;
+    }
 
   // Is the <wait_for_completion> semantics for this thread correct?
   TAO_Root_POA::check_for_valid_wait_for_completions (this->orb_core (), wait_for_completion);
@@ -840,7 +846,9 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
       this->adapter_state_changed (array_obj_ref_template, PortableInterceptor::INACTIVE);
 
       if (adapter != nullptr)
-        adapter->release (array_obj_ref_template[0]);
+        {
+          adapter->release (array_obj_ref_template[0]);
+        }
     }
 
   // Destroy all child POA's now.
@@ -941,7 +949,9 @@ TAO_Root_POA::delete_child (TAO_Root_POA::String const &child)
   // If we are not closing down, we must remove this child from our
   // collection.
   if (!this->cleanup_in_progress_)
-    result = this->children_.unbind (child);
+    {
+      result = this->children_.unbind (child);
+    }
 
   // Otherwise, if we are closing down, we are currently iterating
   // over our children and there is not need to remove this child from
@@ -1118,9 +1128,13 @@ TAO_Root_POA::activate_object (PortableServer::Servant servant)
       // may have changed while we are waiting.  Therefore, we need to
       // restart this call.
       if (wait_occurred_restart_call)
-        continue;
+        {
+          continue;
+        }
       else
+      {
         return result;
+      }
     }
 }
 
@@ -1144,9 +1158,13 @@ TAO_Root_POA::activate_object_with_id (PortableServer::ObjectId const &id,
       // may have changed while we are waiting.  Therefore, we need to
       // restart this call.
       if (wait_occurred_restart_call)
-        continue;
+        {
+          continue;
+        }
       else
+      {
         return;
+      }
     }
 }
 
@@ -1217,7 +1235,9 @@ TAO_Root_POA::check_for_valid_wait_for_completions (TAO_ORB_Core const &orb_core
                 }
             }
           else
+          {
             break;
+          }
 
           poa_current_impl =
             poa_current_impl->previous_current_impl_;
@@ -2087,7 +2107,9 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
   // less profiles than endpoints.
   int result = mprofile.set (static_cast <CORBA::ULong> (profile_count));
   if (result == -1)
-    error = true;
+    {
+      error = true;
+    }
 
   if (!error)
     {
@@ -2097,31 +2119,41 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
                               acceptor_registry.begin (),
                               acceptor_registry.end ());
       if (result == -1)
-        error = true;
+        {
+          error = true;
+        }
     }
 
   if (!error)
-    result = filter->encode_endpoints (mprofile);
+    {
+      result = filter->encode_endpoints (mprofile);
+    }
 
   if (result == -1)
-    error = true;
+    {
+      error = true;
+    }
 
   if (error)
-    throw ::CORBA::INTERNAL (
-      CORBA::SystemException::_tao_minor_code (
-        TAO_MPROFILE_CREATION_ERROR,
-        0),
-      CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::INTERNAL (
+        CORBA::SystemException::_tao_minor_code (
+          TAO_MPROFILE_CREATION_ERROR,
+          0),
+        CORBA::COMPLETED_NO);
+    }
 
   // Make sure we have at least one profile.  <mp> may end up being
   // empty if none of the acceptor endpoints have the right priority
   // for this object, for example.
   if (mprofile.profile_count () == 0)
-    throw ::CORBA::BAD_PARAM (
-      CORBA::SystemException::_tao_minor_code (
-        TAO_MPROFILE_CREATION_ERROR,
-        0),
-      CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::BAD_PARAM (
+        CORBA::SystemException::_tao_minor_code (
+          TAO_MPROFILE_CREATION_ERROR,
+          0),
+        CORBA::COMPLETED_NO);
+    }
 
   TAO_Stub *stub =
     this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
@@ -2459,7 +2491,9 @@ TAO::ORT_Adapter *
 TAO_Root_POA::ORT_adapter ()
 {
   if (this->ort_adapter_ != nullptr)
-    return this->ort_adapter_;
+    {
+      return this->ort_adapter_;
+    }
 
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (nullptr);

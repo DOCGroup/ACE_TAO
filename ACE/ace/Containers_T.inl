@@ -285,7 +285,9 @@ ACE_Array<T>::operator= (ACE_Array<T> const &s)
   // Check for "self-assignment".
 
   if (this != std::addressof (s))
-    this->ACE_Array_Base<T>::operator= (s);
+    {
+      this->ACE_Array_Base<T>::operator= (s);
+    }
 }
 
 /// Compare this array with @a s for inequality.
@@ -435,7 +437,9 @@ ACE_DLList_Reverse_Iterator<T>::next (T *&ptr)
   ACE_DLList_Node *temp =
     ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::next ();
   if (temp == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   ptr = (T *) temp->item_;
   return 1;
 }

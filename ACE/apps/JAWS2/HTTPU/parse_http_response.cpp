@@ -12,7 +12,9 @@ Parse_HTTP_Response::Parse_HTTP_Response (char const *response)
     error_ (0)
 {
   if (response != nullptr)
+  {
     this->init (response);
+  }
 }
 
 Parse_HTTP_Response::~Parse_HTTP_Response ()
@@ -64,7 +66,9 @@ Parse_HTTP_Response::init (char const *response)
       *p++ = '\0';
     }
   else
+  {
     this->error_ = BAD_RESPONSE;
+  }
 }
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
