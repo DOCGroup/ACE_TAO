@@ -493,7 +493,7 @@ TAO_UIPMC_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp_codepoint)
 {
   int tos = IPDSFIELD_DSCP_DEFAULT << 2;
 
-  CORBA::Long codepoint = dscp_codepoint;
+  CORBA::Long const codepoint = dscp_codepoint;
 
   tos = static_cast<int> (codepoint) << 2;
 

@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         persistent_poa->id_to_reference (id.in ());
 
 
-      UDP_var udp_var = UDP::_narrow (obj.in ());
+      UDP_var const udp_var = UDP::_narrow (obj.in ());
 
       // UDP_var udp_var = udp_i._this ();
       if (CORBA::is_nil (udp_var.in ()))

@@ -107,7 +107,7 @@ TAO_EC_Basic_ObserverStrategy::create_observer_list (
   ACE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_,
                  RtecEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR());
 
-  int size = static_cast<int> (this->observers_.current_size ());
+  int const size = static_cast<int> (this->observers_.current_size ());
   RtecEventChannelAdmin::Observer_var *tmp {};
   ACE_NEW_RETURN (tmp,
                   RtecEventChannelAdmin::Observer_var[size],

@@ -299,7 +299,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
       if (this->parse_args () == -1)
         return -1;
 
-      int naming_result = this->init_naming_service ();
+      int const naming_result = this->init_naming_service ();
       if (naming_result == -1)
         return naming_result;
 

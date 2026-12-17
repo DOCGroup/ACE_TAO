@@ -24,7 +24,7 @@ Client_Task::svc ()
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT timeout_period = 20 * 1000;
+      TimeBase::TimeT const timeout_period = 20 * 1000;
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;

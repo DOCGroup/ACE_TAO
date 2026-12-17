@@ -19,7 +19,7 @@ TAO_Notify_RT_StructuredProxyPushSupplier::activate (PortableServer::Servant ser
   CORBA::Object_var object = TAO_Notify_Proxy::activate (servant);
 
   // Obtain our ref.
-  CORBA::Object_var obj = this->ref ();
+  CORBA::Object_var const obj = this->ref ();
 
   this->event_forwarder_ = Event_Forwarder::StructuredProxyPushSupplier::_narrow (obj.in ());
 

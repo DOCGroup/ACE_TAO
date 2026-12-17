@@ -18,7 +18,7 @@ public:
 
   void shutdown () override;
 
-  char *create_and_activate_server ();
+  char *create_and_activate_server () const;
 private:
   CORBA::ORB_var orb_;
 };

@@ -105,7 +105,7 @@ TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)
   e.header.ttl = eqos.header.ttl;
   e.header.type = eqos.header.type;
 
-  ACE_hrtime_t t = ACE_OS::gethrtime ();
+  ACE_hrtime_t const t = ACE_OS::gethrtime ();
 
   ORBSVCS_Time::hrtime_to_TimeT (e.header.creation_time,
                                  t);

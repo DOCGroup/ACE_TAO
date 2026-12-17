@@ -150,7 +150,7 @@ Leader_Follower_Task::svc ()
         // Wait until there is no leader.
         while (leader_available)
           {
-            int result = this->synch_.condition_.wait ();
+            int const result = this->synch_.condition_.wait ();
 
             if (result == -1)
               {

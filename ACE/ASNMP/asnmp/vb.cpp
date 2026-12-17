@@ -209,7 +209,7 @@ int Vb::get_value (SnmpUInt32 &u)
 {
    if (iv_vb_value_ && iv_vb_value_->valid())
    {
-       SmiUINT32 syntax = iv_vb_value_->get_syntax();
+       SmiUINT32 const syntax = iv_vb_value_->get_syntax();
        if (syntax == sNMP_SYNTAX_GAUGE32 ||
            syntax == sNMP_SYNTAX_CNTR32 ||
            syntax == sNMP_SYNTAX_TIMETICKS ||

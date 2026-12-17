@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                 }
 
               ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - loop_forever call\n"));
-              CORBA::String_var the_string = hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
 
               ACE_ERROR_RETURN ((LM_ERROR,
                                   "ERROR - We have managed to invoke a server method. \n"),

@@ -379,8 +379,8 @@ run_main (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-  int extra_iterations_needed = 1;
-  int extra_iterations_not_needed = 0;
+  int const extra_iterations_needed = 1;
+  int const extra_iterations_not_needed = 0;
 
   if (test_select_reactor)
     {

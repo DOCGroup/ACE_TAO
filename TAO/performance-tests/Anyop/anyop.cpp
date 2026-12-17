@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         stub->type_id = CORBA::string_dup ("IDL:Param_Test:1.0");
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -89,11 +89,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= param_test.in ();
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test_ptr o;
@@ -106,16 +106,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test_ptr o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -149,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -158,11 +158,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Short o;
@@ -175,16 +175,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Short o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -217,7 +217,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -226,11 +226,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Long o;
@@ -243,16 +243,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Long o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -286,7 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -295,11 +295,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Double o;
@@ -312,16 +312,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 CORBA::Double o;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -364,7 +364,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         i.d = 3.1416;
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -372,11 +372,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test::Fixed_Struct const *o {};
@@ -389,16 +389,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test::Fixed_Struct const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -432,7 +432,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
@@ -450,11 +450,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test::Fixed_Struct const *o {};
@@ -467,16 +467,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test::Fixed_Struct const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -509,7 +509,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "\n"));
 
       {
-        CORBA::ULong len = 1024;
+        CORBA::ULong const len = 1024;
         Param_Test::Long_Seq i (len);
         i.length (len);
 
@@ -519,7 +519,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -527,11 +527,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test::Long_Seq const *o {};
@@ -544,16 +544,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test::Long_Seq const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -586,9 +586,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "\n"));
 
       {
-        CORBA::ULong len = 1024;
+        CORBA::ULong const len = 1024;
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
         for (j = 0; j != n; ++j)
           {
             CORBA::Any any;
@@ -605,11 +605,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 Param_Test::Long_Seq const *o {};
@@ -622,16 +622,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 Param_Test::Long_Seq const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -665,7 +665,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -675,11 +675,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Any const *o {};
@@ -695,18 +695,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 CORBA::Any const *o {};
                 CORBA::Short oo;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 result = *o >>= oo;
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -740,7 +740,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -753,11 +753,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 CORBA::Any const *o {};
@@ -773,18 +773,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 CORBA::Any const *o {};
                 CORBA::Short oo;
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 result = *o >>= oo;
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -818,7 +818,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -827,11 +827,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
             if (insertion == 1)
               {
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 any <<= i;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
 
                 char const *o {};
@@ -844,16 +844,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                 char const *o {};
 
-                ACE_hrtime_t start = ACE_OS::gethrtime ();
+                ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
                 result = any >>= o;
 
-                ACE_hrtime_t now = ACE_OS::gethrtime ();
+                ACE_hrtime_t const now = ACE_OS::gethrtime ();
                 history.sample (now - start);
               }
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         if (insertion == 1)
           {
@@ -889,7 +889,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         ACE_Sample_History history (n);
-        ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
         for (j = 0; j != n; ++j)
           {
@@ -898,15 +898,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             any <<= i;
             CORBA::Any copy;
 
-            ACE_hrtime_t start = ACE_OS::gethrtime ();
+            ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
             copy = any;
 
-            ACE_hrtime_t now = ACE_OS::gethrtime ();
+            ACE_hrtime_t const now = ACE_OS::gethrtime ();
             history.sample (now - start);
           }
 
-        ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+        ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
         ACE_DEBUG ((LM_DEBUG,
                     "Copy test finished\n"));

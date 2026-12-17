@@ -14,7 +14,7 @@ the_operation (CORBA::Long &x)
 
 char *
 test_i::
-create_and_activate_server ()
+create_and_activate_server () const
 {
   PortableServer::Servant_var<test_i> impl (
       new test_i (this->orb_.in ()));
@@ -28,7 +28,7 @@ create_and_activate_server ()
   PortableServer::ObjectId_var id =
     root_poa->activate_object (impl.in ());
 
-  CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
   Test_var ref = Test::_narrow (object.in ());
 

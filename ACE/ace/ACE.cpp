@@ -333,7 +333,7 @@ ACE::hash_pjw (char const *str, size_t len)
       char const temp = str[i];
       hash = (hash << 4) + (temp * 13);
 
-      u_long g = hash & 0xf0000000;
+      u_long const g = hash & 0xf0000000;
 
       if (g)
         {
@@ -364,7 +364,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
       const wchar_t temp = str[i];
       hash = (hash << 4) + (temp * 13);
 
-      u_long g = hash & 0xf0000000;
+      u_long const g = hash & 0xf0000000;
 
       if (g)
         {
@@ -532,7 +532,7 @@ ACE::recv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred = ACE::recv_i (handle, buf, n);
+          ssize_t const bytes_transferred = ACE::recv_i (handle, buf, n);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -558,7 +558,7 @@ ACE::recvmsg (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred = ACE_OS::recvmsg (handle, msg, flags);
+          ssize_t const bytes_transferred = ACE_OS::recvmsg (handle, msg, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1026,7 +1026,7 @@ ACE::recvv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred = ACE_OS::recvv (handle, iov, iovcnt);
+          ssize_t const bytes_transferred = ACE_OS::recvv (handle, iov, iovcnt);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1810,7 +1810,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
       iovp[i].iov_len = va_arg (argp, int);
     }
 
-  ssize_t result = ACE_OS::sendv (handle, iovp, total_tuples);
+  ssize_t const result = ACE_OS::sendv (handle, iovp, total_tuples);
 #if !defined (ACE_HAS_ALLOCA)
 # ifdef ACE_HAS_ALLOC_HOOKS
   ACE_Allocator::instance ()->free (iovp);
@@ -1842,7 +1842,7 @@ ACE::sendv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred = ACE_OS::sendv (handle, iov, iovcnt);
+          ssize_t const bytes_transferred = ACE_OS::sendv (handle, iov, iovcnt);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -2409,7 +2409,7 @@ ACE::format_hexdump (char const *buffer,
   ACE_TCHAR textver[bytes_per_line + 1];
 
   // Format up to bytes_per_line input bytes per output line.
-  size_t max_input_bytes = (obuf_sz / output_chars_per_line) * bytes_per_line;
+  size_t const max_input_bytes = (obuf_sz / output_chars_per_line) * bytes_per_line;
   ACE_TCHAR const *const obuf_start = obuf;
 
   if (size > max_input_bytes)
@@ -2526,7 +2526,7 @@ ACE::timestamp (ACE_Time_Value const& time_value,
   ACE_Time_Value cur_time =
     (time_value == ACE_Time_Value::zero) ?
         ACE_Time_Value (ACE_OS::gettimeofday ()) : time_value;
-  time_t secs = cur_time.sec ();
+  time_t const secs = cur_time.sec ();
   struct tm tms;
   ACE_OS::localtime_r (&secs, &tms);
   ACE_OS::snprintf (date_and_time,
@@ -2762,7 +2762,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
     {
 #if defined (ACE_HAS_POLL)
 
-      int n = ACE_OS::poll (&fds, 1, timeout);
+      int const n = ACE_OS::poll (&fds, 1, timeout);
 
 #else
       int const select_width = rd_handle.select_width ();
@@ -2847,7 +2847,7 @@ ACE::daemonize (ACE_TCHAR const pathname[],
       for (int i = ACE::max_handles () - 1; i >= 0; i--)
         ACE_OS::close (i);
 
-      int fd = ACE_OS::open ("/dev/null", O_RDWR, 0);
+      int const fd = ACE_OS::open ("/dev/null", O_RDWR, 0);
       if (fd != -1)
         {
           ACE_OS::dup2 (fd, ACE_STDIN);
@@ -2888,7 +2888,7 @@ ACE::fork (ACE_TCHAR const *program_name,
       // Another way to avoid zombies is to ignore or catch the
       // SIGCHLD signal; we don't use that approach here.
 
-      pid_t pid = ACE_OS::fork ();
+      pid_t const pid = ACE_OS::fork ();
       if (pid == 0)
         {
           // The child process forks again to create a grandchild.
@@ -2974,7 +2974,7 @@ ACE::set_handle_limit (int new_limit,
                        int increase_limit_only)
 {
   ACE_TRACE ("ACE::set_handle_limit");
-  int cur_limit = ACE::max_handles ();
+  int const cur_limit = ACE::max_handles ();
   int max_limit = cur_limit;
 
   if (cur_limit == -1)
@@ -2986,7 +2986,7 @@ ACE::set_handle_limit (int new_limit,
   struct rlimit rl;
 
   ACE_OS::memset ((void *) &rl, 0, sizeof rl);
-  int r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
+  int const r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
   if (r == 0)
     {
       max_limit = rl.rlim_max;
@@ -3039,7 +3039,7 @@ ACE::gcd (u_long x, u_long y)
 {
   while (y != 0)
     {
-      u_long r = x % y;
+      u_long const r = x % y;
       x = y;
       y = r;
     }
@@ -3063,7 +3063,7 @@ ACE::minimum_frame_size (u_long period1, u_long period2)
     }
 
   // if neither is zero, find the greatest common divisor of the two periods
-  u_long greatest_common_divisor = ACE::gcd (period1, period2);
+  u_long const greatest_common_divisor = ACE::gcd (period1, period2);
 
   // explicitly consider cases to reduce risk of possible overflow errors
   if (greatest_common_divisor == 1)

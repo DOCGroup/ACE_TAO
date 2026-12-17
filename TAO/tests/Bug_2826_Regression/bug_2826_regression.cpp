@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poaMgr = rootPOA->the_POAManager ();
+      PortableServer::POAManager_var const poaMgr = rootPOA->the_POAManager ();
 
       poaMgr->activate ();
 
@@ -95,11 +95,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Foo_i servant;
-      PortableServer::ObjectId_var oid = fooPoa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 
-    CORBA::Object_var obj = fooPoa->id_to_reference (oid.in ());
+    CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
 
-      foo_var client = foo::_narrow (obj.in ());
+      foo_var const client = foo::_narrow (obj.in ());
 
       client->check ();
 

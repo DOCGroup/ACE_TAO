@@ -199,7 +199,7 @@ TAO_ECG_Mcast_EH::delete_unwanted_subscriptions (
 {
   for (size_t i = 0; i < this->subscriptions_.size (); ++i)
     {
-      ACE_INET_Addr multicast_group = this->subscriptions_[i].mcast_addr;
+      ACE_INET_Addr const multicast_group = this->subscriptions_[i].mcast_addr;
       if (multicast_addresses.find (multicast_group))
         {
           // Remove from the list of subscriptions to be added,

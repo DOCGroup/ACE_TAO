@@ -97,7 +97,7 @@ int
 Read_Handler::handle_input (ACE_HANDLE h)
 {
   char buf[BUFSIZ];
-  ssize_t result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
+  ssize_t const result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
   if (opt_debug)
     ACE_DEBUG((LM_DEBUG,
                ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
@@ -209,16 +209,16 @@ sender (void *arg)
   // Keep blasting data on all possible connections until this thread
   // is canceled. If we manage to overrun the receiver on all sockets,
   // sleep a bit for the receivers to catch up.
-  ACE_thread_t me = ACE_Thread::self ();
+  ACE_thread_t const me = ACE_Thread::self ();
   ACE_Thread_Manager *tm = ACE_Thread_Manager::instance ();
-  size_t send_cnt = ACE_OS::strlen (ACE_ALPHABET);
+  size_t const send_cnt = ACE_OS::strlen (ACE_ALPHABET);
   bool fail = false;
   while (!tm->testcancel (me) && !fail)
     {
       bool sent_something = false;
       for (i = 0; i < opt_nconnections; i++)
         {
-          ssize_t cnt = socks[i].send (ACE_ALPHABET, send_cnt);
+          ssize_t const cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%t) h %H sent %b\n"),
@@ -258,7 +258,7 @@ ACE_THR_FUNC_RETURN
 reactor_loop (void *p)
 {
   ACE_Reactor *r = reinterpret_cast<ACE_Reactor *> (p);
-  int me = reactor_thread_nr++;
+  int const me = reactor_thread_nr++;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor loop %d starting...\n"), me));
   if (me == 0)
   {
@@ -309,7 +309,7 @@ run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
   ACE_INET_Addr connection_addr (server_addr.get_port_number (),
                                  ACE_DEFAULT_SERVER_HOST);
 
-  int sender_grp = tm->spawn (sender, &connection_addr);
+  int const sender_grp = tm->spawn (sender, &connection_addr);
   if (-1 == sender_grp)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("sender spawn")));

@@ -226,7 +226,7 @@ Consumer::svc ()
         break;
       }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
         ACE_OS::write (ACE_STDOUT,

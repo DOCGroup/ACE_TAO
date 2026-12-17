@@ -219,7 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::ObjectId_var id_act =
           root_poa->activate_object (servant);
 
-        CORBA::Object_var object = root_poa->id_to_reference (id_act.in ());
+        CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
         test_factory_var test_factory =
           test_factory::_narrow (object.in ());

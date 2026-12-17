@@ -17,7 +17,7 @@ JAWS_synch_send ( ACE_HANDLE handle
 {
   JAWS_Event_Result io_result;
 
-  ssize_t result = ACE::send_n (handle, mb->rd_ptr (), mb->length (), tv);
+  ssize_t const result = ACE::send_n (handle, mb->rd_ptr (), mb->length (), tv);
   if (result < 0)
     {
       if (errno == ETIME)
@@ -111,7 +111,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
     tvp = std::addressof (tv);
   }
 
-  ssize_t result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
+  ssize_t const result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
   if (result < 0)
     {
       JAWS_Event_Result tmp_io_result ( 0

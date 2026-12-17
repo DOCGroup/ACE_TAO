@@ -159,7 +159,7 @@ work (ACE_Thread_Manager *thr_mgr,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  size_t stack_size = argc > 1 ? ACE_OS::atoi (argv[1]) : default_stack_size;
+  size_t const stack_size = argc > 1 ? ACE_OS::atoi (argv[1]) : default_stack_size;
   int const n_tasks = argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_TASKS;
   u_int iterations = argc > 3 ? ACE_OS::atoi (argv[3]) : DEFAULT_ITERATIONS;
 

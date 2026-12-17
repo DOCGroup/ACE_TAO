@@ -120,7 +120,7 @@ run_main (int, ACE_TCHAR *[])
   }
 
   {
-    ARRAY array (0);
+    ARRAY const array (0);
   }
 
   {
@@ -129,9 +129,9 @@ run_main (int, ACE_TCHAR *[])
     array1[0] = 4;
     array1[1] = 4;
 
-    ARRAY array2 (2, 4);
+    ARRAY const array2 (2, 4);
 
-    ARRAY array3 (array2);
+    ARRAY const array3 (array2);
 
     ARRAY array4;
     array4 = array2;

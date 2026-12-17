@@ -69,7 +69,7 @@ static ACE_THR_FUNC_RETURN
 consumer (void *)
 {
   ACE_UPIPE_Stream c_stream;
-  ACE_UPIPE_Addr c_addr (ACE_TEXT ("/tmp/conupipe"));
+  ACE_UPIPE_Addr const c_addr (ACE_TEXT ("/tmp/conupipe"));
 
   int verb = options.verbose ();
   int msiz = ACE_Utils::truncate_cast<int> (options.message_size ());
@@ -145,7 +145,7 @@ static void *
 supplier (void *dummy)
 {
   ACE_UPIPE_Stream s_stream;
-  ACE_UPIPE_Addr serv_addr (ACE_TEXT ("/tmp/supupipe"));
+  ACE_UPIPE_Addr const serv_addr (ACE_TEXT ("/tmp/supupipe"));
   ACE_UPIPE_Connector con;
 
   int iter = ACE_Utils::truncate_cast<int> (options.iterations ());

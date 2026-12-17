@@ -56,7 +56,7 @@ ACE_Token_Proxy *
 ACE_Token_Collection::is_member (ACE_TCHAR const *token_name)
 {
   ACE_TRACE ("ACE_Token_Collection::is_member");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   ACE_Token_Proxy *temp {};
   // Get the token from the collection.
   return collection_.find (name, temp) == -1 ? nullptr : temp;
@@ -66,7 +66,7 @@ int
 ACE_Token_Collection::is_member (ACE_Token_Proxy const &token)
 {
   ACE_TRACE ("ACE_Token_Collection::is_member");
-  TOKEN_NAME token_name (token.name ());
+  TOKEN_NAME const token_name (token.name ());
   return collection_.find (token_name) == 0;
 }
 
@@ -108,10 +108,10 @@ ACE_Token_Collection::acquire (ACE_TCHAR const *token_name,
                                ACE_Synch_Options &options)
 {
   ACE_TRACE ("ACE_Token_Collection::acquire");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   ACE_Token_Proxy *temp {};
   // Get the token from the collection.
-  int result = collection_.find (name, temp);
+  int const result = collection_.find (name, temp);
   // did we find it?
   if (result == -1)
     {
@@ -126,10 +126,10 @@ ACE_Token_Collection::tryacquire (ACE_TCHAR const *token_name,
                                   void (*sleep_hook)(void *))
 {
   ACE_TRACE ("ACE_Token_Collection::tryacquire");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   ACE_Token_Proxy *temp {};
   // Get the token from the collection.
-  int result = collection_.find (name, temp);
+  int const result = collection_.find (name, temp);
   // did we find it?
   if (result == -1)
     {
@@ -194,11 +194,11 @@ ACE_Token_Collection::renew (ACE_TCHAR const *token_name,
                              ACE_Synch_Options &options)
 {
   ACE_TRACE ("ACE_Token_Collection::renew");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   ACE_Token_Proxy *temp {};
 
   // Get the token from the collection.
-  int result = collection_.find (name, temp);
+  int const result = collection_.find (name, temp);
 
   // Did we find it?
   if (result == -1)
@@ -234,10 +234,10 @@ ACE_Token_Collection::release (ACE_TCHAR const *token_name,
                                ACE_Synch_Options &options)
 {
   ACE_TRACE ("ACE_Token_Collection::release");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   ACE_Token_Proxy *temp {};
   // get the token from the collection
-  int result = collection_.find (name, temp);
+  int const result = collection_.find (name, temp);
   // did we find it?
   if (result != 0)
     {

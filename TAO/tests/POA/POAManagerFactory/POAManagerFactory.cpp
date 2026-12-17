@@ -203,7 +203,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         for (CORBA::ULong i = 0; i < managers->length(); ++i)
         {
-          CORBA::String_var name = managers[i]->get_id ();
+          CORBA::String_var const name = managers[i]->get_id ();
           if (verbose)
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT("Validate listed POAManager [%C]: "),
@@ -241,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POAManager_var manager
           = poa_manager_factory->find ("POAManager1");
 
-        CORBA::String_var name = manager->get_id ();
+        CORBA::String_var const name = manager->get_id ();
 
         VERIFY_CONDITION ((std::strcmp (name.in (), "POAManager1") == 0
                            && manager.in () == poa_manager_1.in ()));

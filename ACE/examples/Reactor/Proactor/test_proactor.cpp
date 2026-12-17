@@ -132,7 +132,7 @@ Receiver::open (ACE_HANDLE handle,
                                                                      0,
                                                                      0);
 
-      size_t bytes_transferred = message_block.length ();
+      size_t const bytes_transferred = message_block.length ();
 
       // <complete> for Accept would have already moved the <wr_ptr>
       // forward. Update it to the beginning position.
@@ -387,7 +387,7 @@ Sender::open (ACE_TCHAR const *host,
     ACE_OS::filesize (this->input_file_);
 
   // Connect to remote host
-  ACE_INET_Addr address (port, host);
+  ACE_INET_Addr const address (port, host);
   ACE_SOCK_Connector connector;
   if (connector.connect (this->stream_,
                          address) == -1)

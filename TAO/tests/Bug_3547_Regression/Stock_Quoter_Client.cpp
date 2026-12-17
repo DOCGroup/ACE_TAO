@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     UDPTestI_var server = UDPTestI::_narrow (udp_obj.in ());
 
-    Stock_Quoter_var quoter = Stock_Quoter::_narrow (stock_quoter_obj.in ());
+    Stock_Quoter_var const quoter = Stock_Quoter::_narrow (stock_quoter_obj.in ());
 
     std::fill_n (Msg, 1000, static_cast<unsigned char> (1));
     //UDP->send( 10 );
@@ -72,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     try
       {
-        CORBA::Float current_stock_price = quoter->get_quote ("BA");
+        CORBA::Float const current_stock_price = quoter->get_quote ("BA");
         cout << "Stock Id: BA, Price = " << current_stock_price << endl;
       }
       catch (Bad_Ticker_Symbol const &e)

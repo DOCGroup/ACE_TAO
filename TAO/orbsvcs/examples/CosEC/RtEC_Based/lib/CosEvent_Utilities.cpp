@@ -52,7 +52,7 @@ CosEC_ServantBase::activate ()
   this->activate_rtec ();
 
   // Activate the CosEC
-  int retval = this->activate_cosec ();
+  int const retval = this->activate_cosec ();
   if (retval != 0)
   {
     return -1;
@@ -82,7 +82,7 @@ CosEC_ServantBase::activate (char const *servant_id)
   this->activate_rtec ();
 
   // Activate the CosEC
-  int retval = this->activate_cosec ();
+  int const retval = this->activate_cosec ();
   if (retval != 0)
   {
     return -1;
@@ -349,7 +349,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
       else
         do
           {
-            int type_val = ACE_OS::atoi (tok);
+            int const type_val = ACE_OS::atoi (tok);
             ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_type (%d)\n",
                         type_val));
             consumer_qos.insert_type (type_val,
@@ -379,7 +379,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
       else
         do
           {
-            int source_val = ACE_OS::atoi (tok);
+            int const source_val = ACE_OS::atoi (tok);
             ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_source (%d)\n",
                         source_val));
             consumer_qos.insert_type (source_val,

@@ -180,7 +180,7 @@ ACE_MEM_IO::recv (void *buf,
       buf_len = this->buf_size_;
     }
 
-  size_t length = (len > buf_len ? buf_len : len);
+  size_t const length = (len > buf_len ? buf_len : len);
 
   ACE_OS::memcpy (static_cast<char *> (buf) + count,
                   static_cast<char *> (this->recv_buffer_->data ()) + this->cur_offset_,

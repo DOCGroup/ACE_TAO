@@ -306,7 +306,7 @@ ACE_Reactor::run_alertable_reactor_event_loop (ACE_Time_Value &tv,
 
   for (;;)
     {
-      int result = this->implementation_->alertable_handle_events (tv);
+      int const result = this->implementation_->alertable_handle_events (tv);
 
       if (eh != nullptr && (*eh)(this))
         {
@@ -333,7 +333,7 @@ ACE_Reactor::register_handler (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int result = this->implementation ()->register_handler (event_handler, mask);
+  int const result = this->implementation ()->register_handler (event_handler, mask);
   if (result == -1)
     // Reset the old reactor in case of failures.
     event_handler->reactor (old_reactor);

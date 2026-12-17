@@ -45,15 +45,15 @@
 
 #define ACE_LOG_FILE_EXT_NAME ACE_TEXT (".log")
 
-const size_t ACE_MAX_CLIENTS = 30;
-const size_t ACE_NS_MAX_ENTRIES = 1000;
-const size_t ACE_DEFAULT_USECS = 1000;
-const size_t ACE_MAX_TIMERS = 4;
-const size_t ACE_MAX_DELAY = 10;
+constexpr size_t ACE_MAX_CLIENTS = 30;
+constexpr size_t ACE_NS_MAX_ENTRIES = 1000;
+constexpr size_t ACE_DEFAULT_USECS = 1000;
+constexpr size_t ACE_MAX_TIMERS = 4;
+constexpr size_t ACE_MAX_DELAY = 10;
 const size_t ACE_MAX_INTERVAL = 0;
-const size_t ACE_MAX_ITERATIONS = 10;
-const size_t ACE_MAX_PROCESSES = 10;
-const size_t ACE_MAX_THREADS = 4;
+constexpr size_t ACE_MAX_ITERATIONS = 10;
+constexpr size_t ACE_MAX_PROCESSES = 10;
+constexpr size_t ACE_MAX_THREADS = 4;
 
 #define ACE_START_TEST(NAME) \
   ACE_TCHAR const *program = NAME; \

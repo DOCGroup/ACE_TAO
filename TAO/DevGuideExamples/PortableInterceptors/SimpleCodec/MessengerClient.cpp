@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IOP::Codec_var codec =
         codec_factory->create_codec (encoding);
 
-      CORBA::Long uid = 64321;
+      constexpr CORBA::Long uid = 64321;
 
       CORBA::Any uid_as_any;
 

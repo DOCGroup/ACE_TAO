@@ -24,7 +24,7 @@ Simple_Server_i::sendOctetSeq (Octet_Seq const &)
 CORBA::Long
 Simple_Server_i::get_number (CORBA::Long)
 {
-  CORBA::Long tmp = Simple_Server_count;
+  CORBA::Long const tmp = Simple_Server_count;
   Simple_Server_count = 0;
   return tmp;
 }

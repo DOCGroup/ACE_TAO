@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("ORBPolicyManager");
@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::PolicyManager::_narrow (object.in ());
       if (CORBA::is_nil (policy_mgr.in ()))
         ACE_ERROR_RETURN ((LM_ERROR, "failed to get policy manager\n"), 1);
-      CORBA::String_var ref_id = policy_mgr->_interface_repository_id ();
+      CORBA::String_var const ref_id = policy_mgr->_interface_repository_id ();
       ACE_DEBUG ((LM_DEBUG, "Policy MGR intid = %C\n", ref_id.in ()));
 
       CORBA::Object_var poa_object =
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       child_poa->activate_object_with_id (id.in (), std::addressof (server_impl));
 
-      CORBA::Object_var obj = child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const obj = child_poa->id_to_reference (id.in ());
 
       CORBA::String_var ior = orb->object_to_string (obj.in ());
 

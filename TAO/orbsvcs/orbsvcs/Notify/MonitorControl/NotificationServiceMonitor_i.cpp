@@ -117,7 +117,7 @@ NotificationServiceMonitor_i::get_and_clear_statistics (
 
   for (CORBA::ULong i = 0; i < length; ++i)
     {
-      Monitor_Base* statistic = registry->get (names[i].in ());
+      Monitor_Base* const statistic = registry->get (names[i].in ());
 
       if (statistic != nullptr)
         {
@@ -146,7 +146,7 @@ NotificationServiceMonitor_i::clear_statistics (
 
   for (CORBA::ULong i = 0; i < length; ++i)
     {
-      Monitor_Base* statistic = registry->get (names[i].in ());
+      Monitor_Base* const statistic = registry->get (names[i].in ());
 
       if (statistic != nullptr)
         {

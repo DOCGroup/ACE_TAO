@@ -121,7 +121,7 @@ client (void *arg)
 
   // if connect succesful, what is the max port number we connected
   // up to now.
-  int connected_port = server_addr.get_port_number ();
+  int const connected_port = server_addr.get_port_number ();
 
   if (connected_port > max_connected_port)
     {

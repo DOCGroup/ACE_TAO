@@ -602,7 +602,7 @@ void TAO::FT_FaultNotifier_i::disconnect_consumer (FT::FaultNotifier::ConsumerId
 {
   METHOD_ENTRY(TAO::FT_FaultNotifier_i::disconnect_consumer);
 
-  size_t index = static_cast<size_t> (connection);
+  size_t const index = static_cast<size_t> (connection);
   if (index < this->proxy_infos_.size())
   {
     ProxyInfo & info = this->proxy_infos_[index];

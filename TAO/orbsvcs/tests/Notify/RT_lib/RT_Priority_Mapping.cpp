@@ -9,7 +9,7 @@ TAO_Notify_Tests_RT_Priority_Mapping::~TAO_Notify_Tests_RT_Priority_Mapping ()
 void
 TAO_Notify_Tests_RT_Priority_Mapping::init (CORBA::ORB_ptr orb)
 {
-  CORBA::Object_var object = orb->resolve_initial_references ("PriorityMappingManager");
+  CORBA::Object_var const object = orb->resolve_initial_references ("PriorityMappingManager");
 
   RTCORBA::PriorityMappingManager_var mapping_manager =
     RTCORBA::PriorityMappingManager::_narrow (object.in ());

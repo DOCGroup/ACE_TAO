@@ -10,21 +10,21 @@
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
-const int WCHAR_TO_SERVER         = 0x00000001;
-const int WSTRING_TO_SERVER       = 0x00000002;
-const int WARRAY_TO_SERVER        = 0x00000004;
-const int ANY_WCHAR_TO_SERVER     = 0x00000008;
-const int WSTRING_EXCEPTION       = 0x00000010;
-const int WCHAR_FROM_SERVER       = 0x00000020;
-const int WSTRING_FROM_SERVER     = 0x00000040;
-const int WARRAY_FROM_SERVER      = 0x00000080;
-const int ANY_WCHAR_FROM_SERVER   = 0x00000100;
-const int ANY_WSTRING_TO_SERVER   = 0x00000200;
-const int ANY_WSTRING_FROM_SERVER = 0x00000400;
-const int ANY_WSTRING_ECHO        = 0x00000800;
-const int WSTRUCTSEQ_FROM_SERVER  = 0x00001000;
-const int WSTRUCTSEQ_TO_SERVER    = 0x00002000;
-const int NUL_WSTRING_TO_SERVER   = 0x00004000;
+constexpr int WCHAR_TO_SERVER         = 0x00000001;
+constexpr int WSTRING_TO_SERVER       = 0x00000002;
+constexpr int WARRAY_TO_SERVER        = 0x00000004;
+constexpr int ANY_WCHAR_TO_SERVER     = 0x00000008;
+constexpr int WSTRING_EXCEPTION       = 0x00000010;
+constexpr int WCHAR_FROM_SERVER       = 0x00000020;
+constexpr int WSTRING_FROM_SERVER     = 0x00000040;
+constexpr int WARRAY_FROM_SERVER      = 0x00000080;
+constexpr int ANY_WCHAR_FROM_SERVER   = 0x00000100;
+constexpr int ANY_WSTRING_TO_SERVER   = 0x00000200;
+constexpr int ANY_WSTRING_FROM_SERVER = 0x00000400;
+constexpr int ANY_WSTRING_ECHO        = 0x00000800;
+constexpr int WSTRUCTSEQ_FROM_SERVER  = 0x00001000;
+constexpr int WSTRUCTSEQ_TO_SERVER    = 0x00002000;
+constexpr int NUL_WSTRING_TO_SERVER   = 0x00004000;
 const int TBD_16 = 0x00008000; // update ALL_TESTS if this is defined
 const int TBD_15 = 0x00010000; // update ALL_TESTS if this is defined
 const int TBD_14 = 0x00020000; // update ALL_TESTS if this is defined
@@ -43,7 +43,7 @@ const int TBD_2  = 0x20000000; // update ALL_TESTS if this is defined
 const int TBD_1  = 0x40000000; // update ALL_TESTS if this is defined
 const int TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
 
-const int ALL_TESTS = 0x00007FFF;
+constexpr int ALL_TESTS              = 0x00007FFF;
 
 // The length of this array determines which tests are run for "all tests"
 char const * test_name[] =
@@ -65,7 +65,7 @@ char const * test_name[] =
     "nul_wstring_to_server"
   };
 
-const int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
+constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
 int tests_to_run = 0;
 int verbose = 0;
@@ -166,7 +166,7 @@ run_one_test (interop::WChar_Passer_ptr server,
         CORBA::Any a;
         a <<= ref.get_wstring(data_set);
         CORBA::WChar const *ws {};
-        CORBA::Any_var test = server->any_echo (a);
+        CORBA::Any_var const test = server->any_echo (a);
         if (test >>= ws)
           {
             return ref.match_wstring (data_set,ws);

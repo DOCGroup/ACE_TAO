@@ -32,7 +32,7 @@ JAWS_TPR_Concurrency::putq (JAWS_Protocol_Handler *ph)
   }
 
   JAWS_CONCURRENCY_TASK *task = this;
-  int result = task->putq (& ph->mb_);
+  int const result = task->putq (& ph->mb_);
 
   if (result != -1)
     {
@@ -63,7 +63,7 @@ JAWS_TPR_Concurrency::getq (JAWS_Protocol_Handler *&ph)
     return -1;
   }
 
-  int getting = ++(this->getting_);
+  int const getting = ++(this->getting_);
 
   if (getting > 1 && task->msg_queue ()->message_count () == 0)
     {
@@ -72,7 +72,7 @@ JAWS_TPR_Concurrency::getq (JAWS_Protocol_Handler *&ph)
     }
 
   ACE_Message_Block *mb {};
-  int result = task->getq (mb);
+  int const result = task->getq (mb);
 
   if (result != -1)
     {

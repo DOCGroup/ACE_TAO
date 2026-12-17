@@ -41,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
                         CORBA::NO_MEMORY ());
-      CORBA::ValueFactoryBase_var vtp_factory_owner = vtp_factory;
+      CORBA::ValueFactoryBase_var const vtp_factory_owner = vtp_factory;
 
       orb->register_value_factory (vtp_factory->tao_repository_id (),
                                    vtp_factory);

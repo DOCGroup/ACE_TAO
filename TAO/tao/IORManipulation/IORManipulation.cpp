@@ -135,7 +135,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   }
 
   // Since we are removing from group ...
-  CORBA::ULong count = group->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = group->_stubobj ()->base_profiles ().profile_count ();
 
   // make sure we have some profiles
   if (count == 0 ||
