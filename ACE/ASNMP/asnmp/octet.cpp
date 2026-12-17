@@ -32,6 +32,7 @@
 #include <limits>
 #include <memory>
 #include <new>
+#include <string_view>
 #include <utility>
 
 SmiUINT32 OctetStr::get_syntax()
@@ -210,158 +211,81 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
    return *this;                       // return self reference
 }
 
+namespace
+{
+  std::string_view octet_view (OctetStr const &value)
+  {
+    if (value.length () == 0)
+      {
+        return {};
+      }
+    return {reinterpret_cast<char const *> (value.data ()), value.length ()};
+  }
+
+  std::string_view octet_view (char const *value)
+  {
+    return value ? std::string_view (value) : std::string_view {};
+  }
+}
+
 bool operator== (OctetStr const &lhs, OctetStr const &rhs)
 {
-   if( lhs.left_comparison( rhs.smival.value.string.len, rhs)==0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) == octet_view (rhs);
 }
 
 bool operator!= (OctetStr const &lhs, OctetStr const &rhs)
 {
-   if( lhs.left_comparison( rhs.smival.value.string.len, rhs)!=0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) != octet_view (rhs);
 }
 
 bool operator< (OctetStr const &lhs, OctetStr const &rhs)
 {
-   if( lhs.left_comparison( rhs.smival.value.string.len, rhs)<0)
-      {
-        return true;
-      }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) < octet_view (rhs);
 }
 
 bool operator<= (OctetStr const &lhs, OctetStr const &rhs)
 {
-   if(( lhs.left_comparison( rhs.smival.value.string.len, rhs)<0) ||
-      ( lhs.left_comparison( rhs.smival.value.string.len, rhs)==0))
-      {
-        return true;
-      }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) <= octet_view (rhs);
 }
 
 bool operator> (OctetStr const &lhs, OctetStr const &rhs)
 {
-  if( lhs.left_comparison( rhs.smival.value.string.len, rhs)>0)
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return octet_view (lhs) > octet_view (rhs);
 }
 
 bool operator>= (OctetStr const &lhs, OctetStr const &rhs)
 {
-  if(( lhs.left_comparison( rhs.smival.value.string.len, rhs)>0) ||
-     ( lhs.left_comparison( rhs.smival.value.string.len, rhs)==0))
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return octet_view (lhs) >= octet_view (rhs);
 }
 
 bool operator== (OctetStr const &lhs, char const *rhs)
 {
-   OctetStr const to( rhs);
-   if( lhs.left_comparison( to.smival.value.string.len,to)==0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) == octet_view (rhs);
 }
 
 bool operator!= (OctetStr const &lhs, char const *rhs)
 {
-   OctetStr const to( rhs);
-   if ( lhs.left_comparison( to.smival.value.string.len,to)!=0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) != octet_view (rhs);
 }
 
 bool operator< (OctetStr const &lhs, char const *rhs)
 {
-   OctetStr const to( rhs);
-   if ( lhs.left_comparison( to.smival.value.string.len,to)<0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) < octet_view (rhs);
 }
 
 bool operator<= (OctetStr const &lhs, char *rhs)
 {
-   OctetStr const to( rhs);
-   if (( lhs.left_comparison( to.smival.value.string.len,to)<0) ||
-       ( lhs.left_comparison( to.smival.value.string.len,to)==0))
-      {
-        return true;
-      }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) <= octet_view (rhs);
 }
 
 bool operator> (OctetStr const &lhs, char const *rhs)
 {
-   OctetStr const to( rhs);
-   if ( lhs.left_comparison( to.smival.value.string.len,to)>0)
-       {
-         return true;
-       }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) > octet_view (rhs);
 }
 
 bool operator>= (OctetStr const &lhs, char const *rhs)
 {
-   OctetStr const to( rhs);
-   if (( lhs.left_comparison( to.smival.value.string.len,to)>0) ||
-       ( lhs.left_comparison( to.smival.value.string.len,to)==0))
-      {
-        return true;
-      }
-   else
-   {
-     return false;
-   }
+  return octet_view (lhs) >= octet_view (rhs);
 }
 
 OctetStr &OctetStr::operator+= (char const *a)

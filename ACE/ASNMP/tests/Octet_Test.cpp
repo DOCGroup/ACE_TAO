@@ -171,6 +171,16 @@ static void TestOctet()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o6(\"str\") [%s]\n",
     o6.to_string()));
 
+  OctetStr const prefix ("a");
+  OctetStr const extension ("a\0b", 3);
+  OctetStr const high_byte ("\xff", 1);
+  ACE_TEST_ASSERT (prefix != extension && extension != prefix);
+  ACE_TEST_ASSERT (prefix < extension && extension > prefix);
+  ACE_TEST_ASSERT (!(extension <= prefix) && !(prefix >= extension));
+  ACE_TEST_ASSERT (extension != "a" && extension > "a");
+  ACE_TEST_ASSERT (extension < "aa" && high_byte > "z");
+  ACE_TEST_ASSERT (OctetStr () == nullptr);
+
    ACE_TEST_ASSERT(!(o3 < o3));
    ACE_TEST_ASSERT(!(o3 > o3));
    ACE_TEST_ASSERT(o3 >= o3);
