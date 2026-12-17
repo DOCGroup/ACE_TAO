@@ -89,7 +89,7 @@ Savable_File_Guard::create_stream (char const *mode)
   return savable_.storable_factory_.create_stream ("test.dat", mode);
 }
 
-typedef TAO::Storable_File_Guard SFG;
+using SFG = TAO::Storable_File_Guard;
 
 Savable::Savable (TAO::Storable_Factory & storable_factory)
   : storable_factory_(storable_factory)

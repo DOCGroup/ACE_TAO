@@ -22,7 +22,7 @@
 u_int ctx = 0;
 u_int ct = 0;
 
-typedef struct
+struct task_info
 {
   char name[15];
   WIND_TCB *tcb;
@@ -31,7 +31,7 @@ typedef struct
 #else
   INSTR *pc;
 #endif
-} task_info;
+};
 
 const u_int SWITCHES = 25000;
 task_info tInfo[SWITCHES];

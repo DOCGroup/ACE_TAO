@@ -43,10 +43,10 @@ SOFTWARE.
 
 // CMU code to define "oid" typedef (old C style)
 #ifndef EIGHTBIT_SUBIDS
-typedef unsigned long   oid;
+using oid = unsigned long;
 #define MAX_SUBID   0xFFFFFFFF
 #else
-typedef unsigned char   oid;
+using oid = unsigned char;
 #define MAX_SUBID   0xFF
 #endif
 
@@ -106,7 +106,7 @@ typedef unsigned char   oid;
 
 #define SNMP_MSG_LENGTH 1500
 
-typedef struct sockaddr_in  ipaddr;
+using ipaddr = struct sockaddr_in;
 
 /// Protocol data unit fields.
 struct snmp_pdu {

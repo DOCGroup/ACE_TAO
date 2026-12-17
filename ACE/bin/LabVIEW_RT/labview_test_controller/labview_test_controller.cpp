@@ -28,7 +28,7 @@
 
 // TEST_FUNC is the prototype for the called test's main entrypoint. It's
 // the normal C main.
-typedef int (*TEST_FUNC) (int argc, char *argv[]);
+using TEST_FUNC = int (*) (int argc, char *argv[]);
 
 // Thread entrypoints
 static unsigned int __stdcall test_control (void *param);

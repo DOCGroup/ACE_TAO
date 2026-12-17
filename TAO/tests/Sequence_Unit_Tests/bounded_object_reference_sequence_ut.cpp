@@ -22,15 +22,15 @@ CORBA::ULong const TMAX = 64;
 
 struct Tester
 {
-  typedef bounded_object_reference_sequence<mock_reference,mock_reference_var,TMAX> tested_sequence;
+  using tested_sequence = bounded_object_reference_sequence<mock_reference,mock_reference_var,TMAX>;
   static_assert (std::is_move_constructible_v<tested_sequence>);
   static_assert (!std::is_nothrow_move_constructible_v<tested_sequence>);
-  typedef tested_sequence::value_type value_type;
-  typedef tested_sequence::const_value_type const_value_type;
+  using value_type = tested_sequence::value_type;
+  using const_value_type = tested_sequence::const_value_type;
 
-  typedef tested_sequence::element_traits tested_element_traits;
-  typedef tested_sequence::allocation_traits tested_allocation_traits;
-  typedef TAO::details::range_checking<value_type,true> range;
+  using tested_element_traits = tested_sequence::element_traits;
+  using tested_allocation_traits = tested_sequence::allocation_traits;
+  using range = TAO::details::range_checking<value_type,true>;
 
   int test_default_constructor()
   {

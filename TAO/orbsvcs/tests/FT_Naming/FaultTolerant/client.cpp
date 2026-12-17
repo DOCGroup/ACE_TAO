@@ -143,18 +143,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_TCHAR *nm1ref {};
   ACE_TCHAR *nm2ref {};
 
-  typedef enum {
+  enum fault_tolerant_test {
     TT_FAILOVER,
     TT_PERSISTENCE,
     TT_EQUIVALENCE
-  } fault_tolerant_test;
+  };
   fault_tolerant_test test_type = TT_FAILOVER;
 
-  typedef enum {
+  enum fault_tolerant_test_phase {
     TT_INIT,
     TT_CREATE,
     TT_VALIDATE
-  } fault_tolerant_test_phase;
+  };
   fault_tolerant_test_phase test_phase = TT_INIT;
 
   //////////////////////////////////////////////////////////////////////////////
