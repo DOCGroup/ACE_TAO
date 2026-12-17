@@ -6,7 +6,7 @@
 
 #include "DllORB.h"
 
-const int max_length = 1000;
+constexpr int max_length = 1000;
 
 #if defined (ACE_USES_WCHAR)
 # define LOAD_ORB_DIRECTIVE "testDllOrb -ORBDebugLevel 0 -ORBId testDllOrb -ORBDottedDecimalAddresses 1 -ORBInitRef NameService=iioploc://%ls:%ls/NameService"

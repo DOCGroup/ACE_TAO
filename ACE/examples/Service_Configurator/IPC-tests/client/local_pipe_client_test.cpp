@@ -78,7 +78,7 @@ do_client_processing (ACE_LSOCK_Stream &sc)
 
   // Do a silly dup just for fun...
 
-  ACE_HANDLE fd1 = ACE_OS::open (file_name, O_RDONLY);
+  ACE_HANDLE const fd1 = ACE_OS::open (file_name, O_RDONLY);
 
   if (fd1 == ACE_INVALID_HANDLE)
   {

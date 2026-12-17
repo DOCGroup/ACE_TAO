@@ -35,7 +35,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
   PortableServer::POA_var defPOA =
     this->_default_POA ();
 
-  TAO_EC_Event_Channel_Attributes attr (defPOA.in (), defPOA.in ());
+  TAO_EC_Event_Channel_Attributes const attr (defPOA.in (), defPOA.in ());
 
   this->impl = nullptr;
   ACE_NEW_THROW_EX (impl,
@@ -46,7 +46,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
 
   impl->activate ();
 
-  PortableServer::ObjectId_var oidec = poa_->activate_object (ec.get ());
+  PortableServer::ObjectId_var const oidec = poa_->activate_object (ec.get ());
 
   ec.release ();
 
@@ -95,7 +95,7 @@ TAO_RTEventLogFactory_i::create (
                   max_size,
                   & thresholds,
                   id_out);
-  DsLogAdmin::LogId id = id_out;
+  DsLogAdmin::LogId const id = id_out;
 
 #if (TAO_HAS_MINIMUM_POA == 0)
   DsLogAdmin::Log_var log =

@@ -91,7 +91,7 @@ run_main (int, ACE_TCHAR *[])
                   current_threads_in_second_section.value (),
                   ACE_Thread_Manager::instance ()->count_threads ()));
 
-      ACE_Time_Value pause (1, 0);
+      ACE_Time_Value const pause (1, 0);
       ACE_OS::sleep (pause);
     }
 

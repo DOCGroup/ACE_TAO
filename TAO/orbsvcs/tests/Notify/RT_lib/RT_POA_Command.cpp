@@ -67,7 +67,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
               // -Lanes lane-count -Lane prio statc_thr dyn_thr
               if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"))))
                 {
-                  int lanecount = ACE_OS::atoi (current_arg);
+                  int const lanecount = ACE_OS::atoi (current_arg);
                   lanes_.length (lanecount);
                   arg_shifter.consume_arg ();
 
@@ -107,7 +107,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
               if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
                 {
-                  int bandcount = ACE_OS::atoi (current_arg);
+                  int const bandcount = ACE_OS::atoi (current_arg);
                   bands_.length (bandcount);
                   arg_shifter.consume_arg ();
 
@@ -351,7 +351,7 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
     }
 
   // Add the activation policy
-  int act_index = poa_policy_list.length ();
+  int const act_index = poa_policy_list.length ();
   poa_policy_list.length (act_index + 1);
 
   poa_policy_list[act_index] = activation_policy;

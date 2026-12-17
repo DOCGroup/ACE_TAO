@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Policy_Tester policy_tester;
 
-      int result = policy_tester.init (argc, argv);
+      int const result = policy_tester.init (argc, argv);
 
       if (result != 0)
       {

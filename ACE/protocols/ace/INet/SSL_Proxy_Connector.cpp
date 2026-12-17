@@ -177,7 +177,7 @@ namespace ACE
 
         if (reset_blocking_mode)
           {
-              ACE_Errno_Guard eguard (errno);
+              ACE_Errno_Guard const eguard (errno);
               ACE::clr_flags (handle, ACE_NONBLOCK);
           }
 
@@ -199,7 +199,7 @@ namespace ACE
         new_stream.set_handle (proxy_handle);
 
         // Finalize the connection by performing the SSL handshake
-        int result = this->ssl_connect (new_stream, timeout);
+        int const result = this->ssl_connect (new_stream, timeout);
 
         if (result == -1)
           new_stream.close ();

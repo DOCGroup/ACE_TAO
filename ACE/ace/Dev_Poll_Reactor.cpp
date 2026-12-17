@@ -1703,7 +1703,7 @@ ACE_Dev_Poll_Reactor::suspend_handler (ACE_Event_Handler *event_handler)
       return -1;
     }
 
-  ACE_HANDLE handle = event_handler->get_handle ();
+  ACE_HANDLE const handle = event_handler->get_handle ();
 
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
@@ -1814,7 +1814,7 @@ ACE_Dev_Poll_Reactor::resume_handler (ACE_Event_Handler *event_handler)
       return -1;
     }
 
-  ACE_HANDLE handle = event_handler->get_handle ();
+  ACE_HANDLE const handle = event_handler->get_handle ();
 
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
@@ -1879,7 +1879,7 @@ ACE_Dev_Poll_Reactor::resume_handler_i (ACE_HANDLE handle)
   if (!info->suspended)
     return 0;
 
-  ACE_Reactor_Mask mask = info->mask;
+  ACE_Reactor_Mask const mask = info->mask;
   if (mask == ACE_Event_Handler::NULL_MASK)
     {
       info->suspended = false;
@@ -2222,7 +2222,7 @@ ACE_Dev_Poll_Reactor::restart (bool r)
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, false));
 
-  bool current_value = this->restart_;
+  bool const current_value = this->restart_;
   this->restart_ = r;
   return current_value;
 }

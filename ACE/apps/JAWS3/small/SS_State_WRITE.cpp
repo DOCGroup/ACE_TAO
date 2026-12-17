@@ -13,12 +13,12 @@
 int
 TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
 {
-  JAWS_Event_Result fake_bad_result (0, JAWS_Event_Result::JE_ERROR);
+  JAWS_Event_Result const fake_bad_result (0, JAWS_Event_Result::JE_ERROR);
 
   // Retrieve context
   TeraSS_Data *tdata = static_cast<TeraSS_Data *> (data);
 
-  ACE_FILE_Addr file_addr (tdata->mb ().rd_ptr ());
+  ACE_FILE_Addr const file_addr (tdata->mb ().rd_ptr ());
   ACE_FILE_Connector file_connector;
 
   if (file_connector.connect (tdata->file_io (), file_addr, 0, ACE_Addr::sap_any, 0, O_RDONLY) < 0)

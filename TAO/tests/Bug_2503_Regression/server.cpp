@@ -20,7 +20,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
   {
-    CORBA::ORB_var orb = initialize_orb_and_poa (argc, argv);
+    CORBA::ORB_var const orb = initialize_orb_and_poa (argc, argv);
 
     parse_args (argc, argv);
 

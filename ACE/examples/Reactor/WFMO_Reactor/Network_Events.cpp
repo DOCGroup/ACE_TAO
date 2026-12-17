@@ -154,7 +154,7 @@ Network_Listener::handle_input (ACE_HANDLE handle)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  int reset_new_handle = this->reactor ()->uses_event_associations ();
+  int const reset_new_handle = this->reactor ()->uses_event_associations ();
 
   int result = this->acceptor_.accept (stream, // stream
                                        &remote_address, // remote address

@@ -103,14 +103,14 @@ operator ()(QoSDescriptor_t const &qos1, QoSDescriptor_t const &qos2)
     }
 
   typename QoSDescriptor_t::Now now_functor;
-  Time_t now = now_functor ();
+  Time_t const now = now_functor ();
 
-  Time_t exec_time1 = qos1.exec_time_;
-  Time_t deadline1 = qos1.deadline_;
-  Time_t laxity1 = deadline1 - now - exec_time1;
-  Time_t exec_time2 = qos2.exec_time_;
-  Time_t deadline2 = qos2.deadline_;
-  Time_t laxity2 = deadline2 - now - exec_time2;
+  Time_t const exec_time1 = qos1.exec_time_;
+  Time_t const deadline1 = qos1.deadline_;
+  Time_t const laxity1 = deadline1 - now - exec_time1;
+  Time_t const exec_time2 = qos2.exec_time_;
+  Time_t const deadline2 = qos2.deadline_;
+  Time_t const laxity2 = deadline2 - now - exec_time2;
 
   if (laxity1 < laxity2)
     {

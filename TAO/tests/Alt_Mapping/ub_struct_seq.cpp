@@ -36,7 +36,7 @@ Test_Unbounded_Struct_Sequence::init_parameters (Alt_Mapping_ptr)
   Generator *gen = GENERATOR::instance (); // value generator
 
   // Get some sequence length (not more than 10).
-  CORBA::ULong len = static_cast<CORBA::ULong> (gen->gen_long () % 10) + 1;
+  CORBA::ULong const len = static_cast<CORBA::ULong> (gen->gen_long () % 10) + 1;
 
   // set the length of the sequence
   this->in_.resize (len);

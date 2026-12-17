@@ -16,23 +16,23 @@ int run_timeout_test = 0;
 int run_timeout_reactive_test = 0;
 int run_buffer_size_test = 0;
 
-const int PAYLOAD_LENGTH = 1024;
-const int BUFFERED_MESSAGES_COUNT = 10;
-const unsigned int TIMEOUT_MILLISECONDS = 50;
-const int BUFFER_SIZE = 10 * PAYLOAD_LENGTH;
+constexpr int PAYLOAD_LENGTH = 1024;
+constexpr int BUFFERED_MESSAGES_COUNT = 10;
+constexpr unsigned int TIMEOUT_MILLISECONDS = 50;
+constexpr int BUFFER_SIZE = 10 * PAYLOAD_LENGTH;
 
 /// Check that no more than 10% of the messages are not sent.
-const double LIVENESS_TOLERANCE = 0.9;
+constexpr double LIVENESS_TOLERANCE = 0.9;
 
 /// Limit the depth of the liveness test, avoid blowing up the stack
 /// on the server
-const int LIVENESS_MAX_DEPTH = 256;
+constexpr int LIVENESS_MAX_DEPTH = 256;
 
 /// Factor in GIOP overhead in the buffer size test
-const double GIOP_OVERHEAD = 0.9;
+constexpr double GIOP_OVERHEAD = 0.9;
 
 ACE_Time_Value const TRANSIENT_HOLDOFF (0, 500); // 0.5ms delay
-const int TRANSIENT_LIMIT = 10;
+constexpr int TRANSIENT_LIMIT = 10;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -64,7 +64,7 @@ test_cache_map_manager (size_t table_size,
       {
         i = 0;
 
-        CACHE_MAP_MANAGER::ITERATOR end = map.end ();
+        CACHE_MAP_MANAGER::ITERATOR const end = map.end ();
 
         for (CACHE_MAP_MANAGER::ITERATOR iter = map.begin ();
              iter != end;
@@ -86,7 +86,7 @@ test_cache_map_manager (size_t table_size,
       {
         k = iterations - 1;
 
-        CACHE_MAP_MANAGER::REVERSE_ITERATOR rend = map.rend ();
+        CACHE_MAP_MANAGER::REVERSE_ITERATOR const rend = map.rend ();
 
         for (CACHE_MAP_MANAGER::REVERSE_ITERATOR iter = map.rbegin ();
              iter != rend;
@@ -108,7 +108,7 @@ test_cache_map_manager (size_t table_size,
       {
         i = 0;
 
-        CACHE_MAP_MANAGER::iterator end = map.end ();
+        CACHE_MAP_MANAGER::iterator const end = map.end ();
 
         for (CACHE_MAP_MANAGER::iterator iter = map.begin ();
              iter != end;
@@ -130,7 +130,7 @@ test_cache_map_manager (size_t table_size,
       {
         k = iterations - 1;
 
-        CACHE_MAP_MANAGER::reverse_iterator rend = map.rend ();
+        CACHE_MAP_MANAGER::reverse_iterator const rend = map.rend ();
 
         for (CACHE_MAP_MANAGER::reverse_iterator iter = map.rbegin ();
              iter != rend;
@@ -188,7 +188,7 @@ test_hash_cache_map_manager (size_t table_size,
       {
         i = 0;
 
-        HASH_CACHE_MAP_MANAGER::ITERATOR end = map.end ();
+        HASH_CACHE_MAP_MANAGER::ITERATOR const end = map.end ();
 
         for (HASH_CACHE_MAP_MANAGER::ITERATOR iter = map.begin ();
              iter != end;
@@ -210,7 +210,7 @@ test_hash_cache_map_manager (size_t table_size,
       {
         k = iterations - 1;
 
-        HASH_CACHE_MAP_MANAGER::REVERSE_ITERATOR rend = map.rend ();
+        HASH_CACHE_MAP_MANAGER::REVERSE_ITERATOR const rend = map.rend ();
 
         for (HASH_CACHE_MAP_MANAGER::REVERSE_ITERATOR iter = map.rbegin ();
              iter != rend;
@@ -232,7 +232,7 @@ test_hash_cache_map_manager (size_t table_size,
       {
         i = 0;
 
-        HASH_CACHE_MAP_MANAGER::iterator end = map.end ();
+        HASH_CACHE_MAP_MANAGER::iterator const end = map.end ();
 
         for (HASH_CACHE_MAP_MANAGER::iterator iter = map.begin ();
              iter != end;
@@ -254,7 +254,7 @@ test_hash_cache_map_manager (size_t table_size,
       {
         k = iterations - 1;
 
-        HASH_CACHE_MAP_MANAGER::reverse_iterator rend = map.rend ();
+        HASH_CACHE_MAP_MANAGER::reverse_iterator const rend = map.rend ();
 
         for (HASH_CACHE_MAP_MANAGER::reverse_iterator iter = map.rbegin ();
              iter != rend;
@@ -317,7 +317,7 @@ test_active_map_manager (size_t table_size,
       {
         i = 0;
 
-        ACTIVE_MAP_MANAGER::iterator end = map.end ();
+        ACTIVE_MAP_MANAGER::iterator const end = map.end ();
 
         for (ACTIVE_MAP_MANAGER::iterator iter = map.begin ();
              iter != end;
@@ -341,7 +341,7 @@ test_active_map_manager (size_t table_size,
       {
         k = iterations - 1;
 
-        ACTIVE_MAP_MANAGER::reverse_iterator rend = map.rend ();
+        ACTIVE_MAP_MANAGER::reverse_iterator const rend = map.rend ();
 
         for (ACTIVE_MAP_MANAGER::reverse_iterator iter = map.rbegin ();
              iter != rend;
@@ -401,7 +401,7 @@ test_hash_map_manager (size_t table_size,
       {
         i = 0;
 
-        HASH_ITERATOR end = map.end ();
+        HASH_ITERATOR const end = map.end ();
         for (HASH_ITERATOR iter = map.begin ();
              iter != end;
              ++iter)
@@ -443,7 +443,7 @@ test_hash_map_manager (size_t table_size,
 
       {
         k = iterations - 1;
-        HASH_REVERSE_ITERATOR rend = map.rend ();
+        HASH_REVERSE_ITERATOR const rend = map.rend ();
 
         for (HASH_REVERSE_ITERATOR iter = map.rbegin ();
              iter != rend;
@@ -487,7 +487,7 @@ test_hash_map_manager (size_t table_size,
       {
         i = 0;
 
-        HASH_MAP_MANAGER::iterator end = map.end ();
+        HASH_MAP_MANAGER::iterator const end = map.end ();
         for (HASH_MAP_MANAGER::iterator iter = map.begin ();
              iter != end;
              ++iter)
@@ -529,7 +529,7 @@ test_hash_map_manager (size_t table_size,
 
       {
         k = iterations - 1;
-        HASH_MAP_MANAGER::reverse_iterator rend = map.rend ();
+        HASH_MAP_MANAGER::reverse_iterator const rend = map.rend ();
 
         for (HASH_MAP_MANAGER::reverse_iterator iter = map.rbegin ();
              iter != rend;
@@ -606,7 +606,7 @@ test_map_manager (size_t table_size,
       {
         i = 0;
 
-        ITERATOR end = map.end ();
+        ITERATOR const end = map.end ();
         for (ITERATOR iter = map.begin ();
              iter != end;
              ++iter)
@@ -648,7 +648,7 @@ test_map_manager (size_t table_size,
 
       {
         k = iterations - 1;
-        REVERSE_ITERATOR rend = map.rend ();
+        REVERSE_ITERATOR const rend = map.rend ();
 
         for (REVERSE_ITERATOR iter = map.rbegin ();
              iter != rend;
@@ -692,7 +692,7 @@ test_map_manager (size_t table_size,
       {
         i = 0;
 
-        MAP_MANAGER::iterator end = map.end ();
+        MAP_MANAGER::iterator const end = map.end ();
         for (MAP_MANAGER::iterator iter = map.begin ();
              iter != end;
              ++iter)
@@ -734,7 +734,7 @@ test_map_manager (size_t table_size,
 
       {
         k = iterations - 1;
-        MAP_MANAGER::reverse_iterator rend = map.rend ();
+        MAP_MANAGER::reverse_iterator const rend = map.rend ();
 
         for (MAP_MANAGER::reverse_iterator iter = map.rbegin ();
              iter != rend;
@@ -804,10 +804,10 @@ test_map_manager (size_t table_size,
     ACE_TEST_ASSERT (map.bind (i, i) != -1);
 
   // Unbind one at a time.
-  MAP_MANAGER::iterator end = map.end ();
+  MAP_MANAGER::iterator const end = map.end ();
   while (true)
     {
-      MAP_MANAGER::iterator iter = map.begin ();
+      MAP_MANAGER::iterator const iter = map.begin ();
       if (iter == end)
       {
         break;

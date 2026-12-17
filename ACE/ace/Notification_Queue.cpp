@@ -134,7 +134,7 @@ ACE_Notification_Queue::purge_pending_notifications(
       // ... this is the more complicated case, we want to remove the
       // node from the notify_queue_ list.  First save the next node
       // on the list:
-      ACE_Notification_Queue_Node * next = node->next();
+      ACE_Notification_Queue_Node * const next = node->next();
 
       // ... then remove it ...
       notify_queue_.unsafe_remove(node);

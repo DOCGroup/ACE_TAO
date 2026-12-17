@@ -29,7 +29,7 @@ int Client::open (void *p)
 int Client::handle_input (ACE_HANDLE)
 {
   char buf[64];
-  ssize_t recv_cnt = this->peer ().recv (buf, sizeof (buf) - 1);
+  ssize_t const recv_cnt = this->peer ().recv (buf, sizeof (buf) - 1);
   if (recv_cnt > 0)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%.*C"),
@@ -106,7 +106,7 @@ int Client::handle_output (ACE_HANDLE)
 // Listing 6 code/ch07
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr port_to_connect (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
+  ACE_INET_Addr const port_to_connect (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
   ACE_Connector<Client, ACE_SOCK_CONNECTOR> connector;
   Client client;
   Client *pc = &client;

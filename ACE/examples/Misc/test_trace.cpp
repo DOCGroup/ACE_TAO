@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   My_Task task (MAX_DEPTH);
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-  int n_threads = argc > 3 ? ACE_OS::atoi (argv[3]) : 4;
+  int const n_threads = argc > 3 ? ACE_OS::atoi (argv[3]) : 4;
 
   if (task.activate (THR_BOUND | THR_DETACHED, n_threads) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

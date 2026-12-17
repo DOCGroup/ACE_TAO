@@ -134,7 +134,7 @@ writer (void *)
       if (current_readers > 0)
         ACE_DEBUG ((LM_DEBUG, "(%t) readers found!!!\n"));
 
-      ACE_thread_t self = ACE_Thread::self ();
+      ACE_thread_t const self = ACE_Thread::self ();
       shared_thr_id = self;
 
       for (int loop = 1; loop <= n_loops; loop++)

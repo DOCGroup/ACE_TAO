@@ -285,7 +285,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   1));
   barrier.wait ();
 #else
-  pid_t pid = ACE_OS::fork (argv[0]);
+  pid_t const pid = ACE_OS::fork (argv[0]);
 
   if (pid == -1)
     ACE_ERROR ((LM_ERROR,

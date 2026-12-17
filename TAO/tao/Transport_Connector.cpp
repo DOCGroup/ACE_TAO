@@ -539,7 +539,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
             {
               if (TAO_debug_level > 4)
                 {
-                  TAO::Connection_Role cr = base_transport->opened_as ();
+                  TAO::Connection_Role const cr = base_transport->opened_as ();
 
                   TAOLIB_DEBUG ((LM_DEBUG,
                               ACE_TEXT("TAO (%P|%t) - Transport_Connector::connect, ")

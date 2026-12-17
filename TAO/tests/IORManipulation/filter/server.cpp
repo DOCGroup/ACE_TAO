@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (obj.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (obj.in ());
 
       Filter_Localhost filter;
       obj = filter.sanitize_profiles (hello.in ());

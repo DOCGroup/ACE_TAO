@@ -40,7 +40,7 @@ Server_Task::svc ()
                             ACE_Thread::self ()),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer (hello_impl);
+     PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
      Test::Hello_var hello =
        hello_impl->_this ();

@@ -48,10 +48,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   int zero_args {};
   CORBA::ORB_var orb = CORBA::ORB_init (zero_args,
                                         nullptr);
-  CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-  PortableServer::POA_var poa = PortableServer::POA::_narrow (obj);
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+  PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj);
   XImpl *x_servant = new XImpl;
-  PortableServer::ServantBase_var sbv (x_servant);
+  PortableServer::ServantBase_var const sbv (x_servant);
   X_var x = x_servant->_this ();
   X* ximpl = x;
 #endif

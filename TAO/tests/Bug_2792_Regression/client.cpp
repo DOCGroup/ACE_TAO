@@ -12,7 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       foo[0] = "Hello World";
       CORBA::StringSeq const &bar = foo;
       ACE_DEBUG ((LM_DEBUG, "String: %C\n", bar[0].in ()));
-      CORBA::String_var mystring = bar[0].in ();
+      CORBA::String_var const mystring = bar[0].in ();
     }
   catch (CORBA::Exception const &ex)
     {

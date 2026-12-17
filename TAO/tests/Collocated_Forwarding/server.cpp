@@ -10,7 +10,7 @@
 #include "tao/IORManipulation/IORManipulation.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const CORBA::ULong passes_before_forward = 6;
+constexpr CORBA::ULong passes_before_forward = 6;
 
 bool direct_collocation = false;
 

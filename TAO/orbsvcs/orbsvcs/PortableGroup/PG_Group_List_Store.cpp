@@ -159,7 +159,7 @@ PortableGroup::ObjectGroupId
 TAO::PG_Group_List_Store::get_next_group_id ()
 {
   File_Guard fg(*this, SFG::MUTATOR);
-  PortableGroup::ObjectGroupId next_id = this->next_group_id_;
+  PortableGroup::ObjectGroupId const next_id = this->next_group_id_;
   ++this->next_group_id_;
   this->write (fg.peer ());
   return next_id;

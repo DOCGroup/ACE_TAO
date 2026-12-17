@@ -105,7 +105,7 @@ init_test (void const *base_addr = nullptr)
 {
   // Cleanup the MMAP file so we won't trip over the leftover mmap
   // file from the previous crash.
-  ACE_MMAP_Memory_Pool_Options options (base_addr);
+  ACE_MMAP_Memory_Pool_Options const options (base_addr);
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_MMAP_Memory_Pool mmap (MMAP_FILENAME, &options);
   //FUZZ: enable check_for_lack_ACE_OS
@@ -171,8 +171,8 @@ initialize (MALLOC *allocator)
 
   data1->long_test_= lt;
 
-  long long_cont_1 = *lt->bpl_;
-  long long_cont_2 = lt->bpl_[3];
+  long const long_cont_1 = *lt->bpl_;
+  long const long_cont_2 = lt->bpl_[3];
 
   ACE_TEST_ASSERT (long_cont_1 == 1000);
   ACE_TEST_ASSERT (long_cont_2 == 1003);
@@ -191,8 +191,8 @@ initialize (MALLOC *allocator)
 
   data2->long_test_= lt;
 
-  long long_cont_3 = *lt->bpl_;
-  long long_cont_4 = lt->bpl_[4];
+  long const long_cont_3 = *lt->bpl_;
+  long const long_cont_4 = lt->bpl_[4];
 
   ACE_TEST_ASSERT (long_cont_3 == 2000);
   ACE_TEST_ASSERT (long_cont_4 == 2004);
@@ -243,7 +243,7 @@ parent (Test_Data *data)
   char *big_buf = static_cast<char *> (myalloc->malloc (1024 * 4069));
 #endif /* ACE_TEST_REMAP_ON_FAULT */
 
-  int result = myalloc->bind ("bar", data);
+  int const result = myalloc->bind ("bar", data);
 
 #if defined (ACE_TEST_REMAP_ON_FAULT)
   myalloc->free (big_buf);
@@ -359,7 +359,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_TEST_ASSERT (result != -1);
 
       ACE_Process p;
-      pid_t pid = p.spawn (options);
+      pid_t const pid = p.spawn (options);
       if (pid == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
@@ -386,7 +386,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       void *data {};
       MALLOC *myalloc = myallocator (CHILD_BASE_ADDR);
-      int result = myalloc->find ("foo", data);
+      int const result = myalloc->find ("foo", data);
       ACE_TEST_ASSERT (result != -1);
 
       ACE_DEBUG ((LM_DEBUG,

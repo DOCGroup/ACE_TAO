@@ -87,8 +87,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (my_argc, my_argv.argv ());
 
       // check if custom policy installed in ORB
-      ACE_Time_Value tv_hr = ACE_High_Res_Timer::gettimeofday_hr ();
-      ACE_Time_Value tv_orb = orb->orb_core ()->reactor ()->timer_queue ()->gettimeofday ();
+      ACE_Time_Value const tv_hr = ACE_High_Res_Timer::gettimeofday_hr ();
+      ACE_Time_Value const tv_orb = orb->orb_core ()->reactor ()->timer_queue ()->gettimeofday ();
       ACE_Time_Value tv_diff = tv_orb - tv_hr;
       // The custom policy gives an offset of +10s
       if (tv_diff.sec () != 10)

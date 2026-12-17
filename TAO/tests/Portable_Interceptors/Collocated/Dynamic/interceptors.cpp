@@ -81,7 +81,7 @@ Echo_Client_Request_Interceptor::receive_other (
 {
   client_interceptor_check_++;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -97,7 +97,7 @@ Echo_Client_Request_Interceptor::receive_reply (
 {
   client_interceptor_check_++;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -127,7 +127,7 @@ Echo_Client_Request_Interceptor::receive_reply (
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
 
@@ -147,7 +147,7 @@ Echo_Client_Request_Interceptor::receive_exception (
 {
   client_interceptor_check_++;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -194,7 +194,7 @@ Echo_Server_Request_Interceptor::receive_request (
 {
   ++server_interceptor_check_;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   PortableInterceptor::ObjectId_var test_oid =
     ri->object_id ();
@@ -232,7 +232,7 @@ Echo_Server_Request_Interceptor::send_reply (
 {
   ++server_interceptor_check_;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Echo_Server_Request_Interceptor::send_reply from \"%C\"\n",
@@ -263,7 +263,7 @@ Echo_Server_Request_Interceptor::send_reply (
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 
-      CORBA::Any_var result_any = ri->result ();
+      CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
 
@@ -281,7 +281,7 @@ Echo_Server_Request_Interceptor::send_exception (
 {
   ++server_interceptor_check_;
 
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Echo_Server_Request_Interceptor::send_exception "

@@ -63,12 +63,12 @@ namespace Test
         ACE_NEW_RETURN (test_impl,
                         test_i (),
                         1);
-        PortableServer::ServantBase_var owner_transfer (test_impl);
+        PortableServer::ServantBase_var const owner_transfer (test_impl);
 
         PortableServer::ObjectId_var id =
           root_poa->activate_object (test_impl);
 
-        CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+        CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
         Hang_var test =
           Hang::_narrow (object.in ());
