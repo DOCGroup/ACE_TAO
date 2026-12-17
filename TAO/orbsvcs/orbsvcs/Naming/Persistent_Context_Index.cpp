@@ -38,7 +38,7 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
   // Allocate memory for items to be stored in the table.
   size_t poa_id_len = std::strlen (poa_id) + 1;
   size_t counter_len = sizeof (ACE_UINT32);
-  char *ptr = (char *) this->allocator_->malloc (poa_id_len + counter_len);
+  char *ptr = static_cast<char *> (this->allocator_->malloc (poa_id_len + counter_len));
 
   if (ptr == nullptr)
     {
@@ -276,7 +276,7 @@ TAO_Persistent_Context_Index::create_index ()
   // This is the easy case since if we find hash table in the
   // memory-mapped file we know it's already initialized.
   if (this->allocator_->find (TAO_NAMING_CONTEXT_INDEX, context_index) == 0)
-    this->index_ = (CONTEXT_INDEX *) context_index;
+    this->index_ = static_cast<CONTEXT_INDEX *> (context_index);
 
   // Create a new <index_> (because we've just created a new
   // memory-mapped file).

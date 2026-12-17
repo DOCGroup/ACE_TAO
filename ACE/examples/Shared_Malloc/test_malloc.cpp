@@ -147,7 +147,7 @@ spawn ()
           };
 
           if (ACE_OS::execv (Options::instance ()->program_name (),
-                             (char *const *) argv) == -1)
+                             const_cast<char *const *> (argv)) == -1)
             ACE_ERROR ((LM_ERROR, "%p\n", "exec failed"));
           ACE_OS::_exit (1);
         }

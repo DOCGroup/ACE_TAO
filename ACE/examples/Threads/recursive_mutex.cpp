@@ -77,7 +77,7 @@ static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   ACE_Recursive_Thread_Mutex *rm
-    = (ACE_Recursive_Thread_Mutex *) arg;
+    = static_cast<ACE_Recursive_Thread_Mutex *> (arg);
 
   recursive_worker (0, rm);
   return ACE_THR_FUNC_RETURN_NULL;

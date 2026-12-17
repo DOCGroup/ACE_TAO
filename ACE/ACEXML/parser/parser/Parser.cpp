@@ -1869,7 +1869,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
   if (ch != ';' || !more_digit)
     return -1;
   buf[i] = 0;
-  ACEXML_UCS4 sum = (ACEXML_UCS4) ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10));
+  ACEXML_UCS4 sum = static_cast<ACEXML_UCS4> (ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10)));
   // [WFC: Legal Character]
   if (!this->isChar (sum))
     return -1;

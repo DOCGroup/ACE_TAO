@@ -22,7 +22,7 @@ public:
 
     this->threshold_ = 3;
     int itemp = 80 + ACE_OS::rand () % 10; // 80 <= t <= 90
-    return (float)itemp;
+    return static_cast<float> (itemp);
   }
 
   const char *address ()

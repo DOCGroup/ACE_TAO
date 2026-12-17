@@ -71,7 +71,7 @@ void __fastcall TChatClientWindow::ReadIOR (String filename)
 }
 void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
 {
-  String* str = (String*)Message.WParam;
+  String* str = reinterpret_cast<String *> (Message.WParam);
   for (int i = 1; i <= str->Length (); i++)
     if (ACE_OS::ace_isspace ((*str)[i]))
       {

@@ -79,7 +79,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_NEW_RETURN(factory_creation_id,
     PortableGroup::GenericFactory::FactoryCreationId,
     CORBA::Object::_nil());
-  *factory_creation_id <<= (CORBA::ULong) ++id;
+  *factory_creation_id <<= static_cast<CORBA::ULong> (++id);
 
   // create an acceptor and get the listen address
 

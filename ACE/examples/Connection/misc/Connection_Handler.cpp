@@ -137,7 +137,7 @@ Connection_Handler::handle_input (ACE_HANDLE)
                          this->get_handle ()),
                         -1);
     default:
-      if (buf[0] == (char) EOF)
+      if (buf[0] == static_cast<char> (EOF))
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) closing log daemon (fd = %H)\n"),
                            this->get_handle ()),

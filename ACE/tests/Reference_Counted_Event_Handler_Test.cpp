@@ -146,7 +146,7 @@ Reference_Counted_Event_Handler::handle_timeout (ACE_Time_Value const &,
 {
   ACE_DEBUG ((LM_DEBUG,
               "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %d\n",
-              (char const *) arg,
+              static_cast<char const *> (arg),
               this->reference_count_.load ()));
 
   --this->events_;
@@ -559,7 +559,7 @@ Simple_Event_Handler::handle_timeout (ACE_Time_Value const &,
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Simple_Event_Handler::handle_timeout() for arg = %C\n"),
-              (char const *) arg));
+              static_cast<char const *> (arg)));
 
   --this->events_;
 

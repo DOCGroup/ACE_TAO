@@ -118,7 +118,7 @@ ACE_Ping_Socket::ACE_Ping_Socket (ACE_Addr const & local,
   int size = 64 * 1024;
   ACE_SOCK::set_option (SOL_SOCKET,
                         SO_RCVBUF,
-                        (void *) &size,
+                        static_cast<void *> (&size),
                         sizeof (size));
 }
 
@@ -289,7 +289,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
     }
 
   sockaddr_in *addr_connect = nullptr;
-  addr_connect = (sockaddr_in *) remote_addr.get_addr ();
+  addr_connect = reinterpret_cast<sockaddr_in *> (remote_addr.get_addr ());
 
   /*
    * Nulling port field to prevent strange behavior, when a raw
@@ -303,7 +303,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
   if (to_connect && !this->connected_socket_)
     {
       if (ACE_OS::connect (this->get_handle (),
-                           (sockaddr*) addr_connect,
+                           reinterpret_cast<sockaddr *> (addr_connect),
                            remote_addr.get_size ()) == -1)
         {
           if (errno != EINTR)
@@ -318,7 +318,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
   int datalen = ICMP_DATA_LENGTH;
   struct icmp *_icmp = nullptr;
 
-  _icmp = (struct icmp *) this->icmp_send_buff_;
+  _icmp = reinterpret_cast<struct icmp *> (this->icmp_send_buff_);
   _icmp->icmp_type = ICMP_ECHO;
   _icmp->icmp_code = 0;
   _icmp->icmp_id = ACE_OS::getpid () & 0xFFFF;
@@ -327,12 +327,12 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
 #if defined (ACE_WIN32)
   _icmp->icmp_data = GetTickCount ();
 #else  /* #if defined (ACE_WIN32) */
-  gettimeofday ((struct timeval *) &_icmp->icmp_data, nullptr);
+  gettimeofday (reinterpret_cast<struct timeval *> (&_icmp->icmp_data), nullptr);
 #endif  /* #if defined (ACE_WIN32) */
 
   int length_icmp = ICMP_MIN + datalen; // checksum ICMP header and data.
   _icmp->icmp_cksum = 0;
-  _icmp->icmp_cksum = inherited::calculate_checksum ((u_short *) _icmp,
+  _icmp->icmp_cksum = inherited::calculate_checksum (reinterpret_cast<u_short *> (_icmp),
                                                      length_icmp);
   ssize_t rval_send = -1;
 

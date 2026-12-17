@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_TCHAR const *logger_key = argc < 3 ? ACE_DEFAULT_LOGGER_KEY : argv[2];
   int verbose = argc < 4 ? 0 : ACE_Log_Msg::VERBOSE;
 
-  ACE_OS::srand ((u_int) ACE_OS::time (0));
+  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0)));
 
   if (ACE_LOG_MSG->open (prog_name, ACE_Log_Msg::LOGGER, logger_key) == -1)
     {

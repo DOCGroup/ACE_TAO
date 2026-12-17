@@ -156,8 +156,8 @@ High_Priority_Task::svc ()
 
   for (u_int i = 0; i < high_iterations; ++i)
     {
-      time_ [i] = (u_long) ((ACE_OS::gethrtime () - starttime)/
-                            (ACE_UINT32) 1000000u);
+      time_ [i] = static_cast<u_long> ((ACE_OS::gethrtime () - starttime)/
+                            static_cast<ACE_UINT32> (1000000u));
       ACE_OS::select (0, nullptr, nullptr, nullptr, std::addressof (pause));
     }
 

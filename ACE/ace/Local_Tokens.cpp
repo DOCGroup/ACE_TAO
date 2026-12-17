@@ -86,7 +86,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
   : cond_var_ (lock_),
     next_ (0),
     // This const typecast is safe.
-    proxy_ ((ACE_Token_Proxy *) new_proxy),
+    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy)),
     nesting_level_ (0),
     sleep_hook_ (0)
 {
@@ -200,13 +200,13 @@ ACE_TSS_TPQ_Entry::make_TSS_TYPE () const
 ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
 {
 #if !defined (ACE_NO_TSS_TOKENS)
-  return  (ACE_TPQ_Entry *) (*((ACE_TSS<ACE_TPQ_Entry> *) this));
+  return  (ACE_TPQ_Entry *) (*(static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this)));
 #else
   // Not sure this is the right thing to do, but it seems to work.
   // The base class ALSO has a proxy_ and client_id_ members (weird?)
   // which don't get initialised.  The following two lines make this
   // the same as the subclass, so that the slicing works .
-  ACE_TPQ_ENTRY::proxy ((ACE_Token_Proxy *)(this->proxy_));
+  ACE_TPQ_ENTRY::proxy (const_cast<ACE_Token_Proxy *> (this->proxy_));
   ACE_TPQ_ENTRY::client_id (this->client_id_);
   return  (ACE_TPQ_Entry *) this;
 #endif /* !ACE_NO_TSS_TOKENS */

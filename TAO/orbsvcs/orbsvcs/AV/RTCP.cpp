@@ -211,7 +211,7 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   s.uid = ACE_OS::getuid();
   s.gid = ACE_OS::getgid();
 
-  unsigned char *string_val = (unsigned char *) std::addressof (s);
+  unsigned char *string_val = reinterpret_cast<unsigned char *> (std::addressof (s));
   int length = sizeof(s);
 
   MD5_CTX context;
@@ -225,8 +225,8 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
 
   MD5Init (std::addressof (context));
   MD5Update (std::addressof (context), string_val, length);
-  MD5Final ((unsigned char*)&digest, std::addressof (context));
-  r = 0;
+  MD5Final (reinterpret_cast<unsigned char *> (&digest), std::addressof (context));
+  r=0;
   for (i=0; i<3; i++)
     r ^= digest.x[i];
 

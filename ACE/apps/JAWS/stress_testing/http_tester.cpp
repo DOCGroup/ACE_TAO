@@ -7,7 +7,7 @@ Stats *Client_Parameters::stats;
 static void *
 client_thread (void *data)
 {
-  Client_Parameters *cp = (Client_Parameters *) data;
+  Client_Parameters *cp = static_cast<Client_Parameters *> (data);
   float latency = 0, throughput;
   URL *u = cp->url;
 
@@ -91,7 +91,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
       }
     Client_Parameters *cp = new Client_Parameters(i);
 
-    double r = ((double)ACE_OS::rand()/(double)RAND_MAX);
+    double r = (static_cast<double> (ACE_OS::rand())/(double)RAND_MAX);
     // cerr << " choosing between " << url1 << url2 << url3 << " with r == " << r;
     if(r <= p1)   cp->url = new URL(url1);
     if( (r > p1) && (r <= (p1 + p2)))   cp->url = new URL(url2);
@@ -115,7 +115,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
   if (missed_deadlines != 0)
     {
       cout << "missed deadlines " << missed_deadlines << endl;
-      cout << "missed deadlines as a % of total requests: " << (float) missed_deadlines / total_num * 100 << endl;
+      cout << "missed deadlines as a % of total requests: " << static_cast<float> (missed_deadlines) / total_num * 100 << endl;
     }
   return 0;
 }

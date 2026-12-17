@@ -143,7 +143,7 @@ ACE_OS::mmap (void *addr,
 #  endif /* ACE_OS_EXTRA_MMAP_FLAGS */
   ACE_UNUSED_ARG (file_mapping);
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_OSCALL_RETURN ((void *) ::mmap ((ACE_MMAP_TYPE) addr,
+  ACE_OSCALL_RETURN ((void *) ::mmap (static_cast<ACE_MMAP_TYPE> (addr),
                                       len,
                                       prot,
                                       flags,
@@ -177,7 +177,7 @@ ACE_OS::mprotect (void *addr, size_t len, int prot)
   DWORD dummy; // Sigh!
   return ::VirtualProtect(addr, len, prot, &dummy) ? 0 : -1;
 #elif !defined (ACE_LACKS_MPROTECT)
-  return ::mprotect ((ACE_MMAP_TYPE) addr, len, prot);
+  return ::mprotect (static_cast<ACE_MMAP_TYPE> (addr), len, prot);
 #else
   ACE_UNUSED_ARG (addr);
   ACE_UNUSED_ARG (len);
@@ -194,7 +194,7 @@ ACE_OS::msync (void *addr, size_t len, int sync)
   ACE_UNUSED_ARG (sync);
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::FlushViewOfFile (addr, len), ace_result_), int, -1);
 #elif !defined (ACE_LACKS_MSYNC)
-  return ::msync ((ACE_MMAP_TYPE) addr, len, sync);
+  return ::msync (static_cast<ACE_MMAP_TYPE> (addr), len, sync);
 #else
   ACE_UNUSED_ARG (addr);
   ACE_UNUSED_ARG (len);
@@ -212,7 +212,7 @@ ACE_OS::munmap (void *addr, size_t len)
 
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::UnmapViewOfFile (addr), ace_result_), int, -1);
 #elif !defined (ACE_LACKS_MMAP) && !defined (ACE_LACKS_MUNMAP)
-  return ::munmap ((ACE_MMAP_TYPE) addr, len);
+  return ::munmap (static_cast<ACE_MMAP_TYPE> (addr), len);
 #else
   ACE_UNUSED_ARG (addr);
   ACE_UNUSED_ARG (len);

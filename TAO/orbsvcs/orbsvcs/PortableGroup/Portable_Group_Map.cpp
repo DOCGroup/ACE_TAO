@@ -127,11 +127,11 @@ u_long
 TAO_GroupId_Hash::operator () (PortableGroup::TagGroupTaggedComponent const *id) const
 {
   u_long hash =
-    ACE::hash_pjw ((char const *) id->group_domain_id,
-                   std::strlen ((char const *) id->group_domain_id));
+    ACE::hash_pjw (static_cast<char const *> (id->group_domain_id),
+                   std::strlen (static_cast<char const *> (id->group_domain_id)));
 
   // Truncate the object_group_id in half for the has.
-  hash += (u_long) (id->object_group_id / 1);
+  hash += static_cast<u_long> (id->object_group_id / 1);
   hash += id->object_group_ref_version;
 
   return hash;
