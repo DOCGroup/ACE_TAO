@@ -441,8 +441,7 @@ Oid& Oid::operator+=( Oid const &o)
   ACE_NEW_RETURN(new_oid,
         SmiUINT32[ smival.value.oid.len + o.smival.value.oid.len], *this);
   if (smival.value.oid.ptr) {
-    std::memcpy (new_oid, smival.value.oid.ptr,
-                 (size_t) (smival.value.oid.len*sizeof(SmiUINT32)));
+    std::memcpy (new_oid, smival.value.oid.ptr, (size_t) (smival.value.oid.len*sizeof(SmiUINT32)));
 
     delete [] smival.value.oid.ptr;
   }

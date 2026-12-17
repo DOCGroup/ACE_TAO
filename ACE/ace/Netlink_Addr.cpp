@@ -37,7 +37,7 @@ ACE_Netlink_Addr::ACE_Netlink_Addr (ACE_Netlink_Addr const &sa)
 
 int ACE_Netlink_Addr::set (sockaddr_nl const *un, int len)
 {
-  (void) std::memcpy ((void *) &this->nl_,un,len);
+  (void) std::memcpy (&this->nl_,un,len);
   return 0;
 }
 

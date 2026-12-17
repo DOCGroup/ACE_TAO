@@ -127,7 +127,7 @@ TAO_Notify_POA_Helper::long_to_ObjectId (CORBA::Long id) const
   CORBA::Octet *buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
   // Copy the contents
-  std::memcpy (buffer, (char*)&id, buffer_size);
+  std::memcpy (buffer, &id, buffer_size);
 
   // @@ Pradeep: TAO guarantees that Long is 4 bytes wide, but the
   // standard only guarantees that it is at least 4 bytes wide. You

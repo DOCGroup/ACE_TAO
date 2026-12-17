@@ -36,9 +36,7 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
        i != nullptr;
        i = i->cont ())
     {
-      std::memcpy (this->buffer_ + copy_offset,
-                      i->rd_ptr (),
-                      i->length ());
+      std::memcpy (this->buffer_ + copy_offset, i->rd_ptr (), i->length ());
       copy_offset += i->length ();
     }
 }
@@ -126,9 +124,7 @@ TAO_Asynch_Queued_Message::clone (ACE_Allocator *alloc)
                   char[sz],
                   nullptr);
 
-  std::memcpy (buf,
-                  this->buffer_ + this->offset_,
-                  sz);
+  std::memcpy (buf, this->buffer_ + this->offset_, sz);
 
   TAO_Asynch_Queued_Message *qm {};
 
