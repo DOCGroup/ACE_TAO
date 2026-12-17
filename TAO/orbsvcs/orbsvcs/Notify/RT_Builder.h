@@ -26,7 +26,6 @@ class TAO_RT_Notify_Export TAO_Notify_RT_Builder : public TAO_Notify_Builder
 {
 public:
   TAO_Notify_RT_Builder ();
-
   ~TAO_Notify_RT_Builder () override;
 
   TAO_Notify_RT_Builder (TAO_Notify_RT_Builder const &) = delete;

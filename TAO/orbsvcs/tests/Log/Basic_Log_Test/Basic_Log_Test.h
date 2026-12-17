@@ -41,8 +41,8 @@ class BasicLog_Test
   /// Verifies that a locked log rejects writes with LogLocked.
   int test_adminState ();
 
-  /// Checks the current log size and verifies that setting it below the
-  /// current size raises InvalidParam.
+  /// Verifies that a maximum size below the current log size raises InvalidParam,
+  /// then increases the maximum size and attempts another write.
   int test_logSize();
 
   /// Checks the record count before and after compaction at the specified

@@ -32,9 +32,8 @@ public:
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
 
-  /// @name RtecEventComm::PushSupplier methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushSupplier methods
+
   void disconnect_push_supplier () override;
   /// @}
 };

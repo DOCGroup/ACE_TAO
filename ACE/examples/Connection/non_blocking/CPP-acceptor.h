@@ -63,7 +63,6 @@ public:
 
   /// Closes down the server.
   int fini () override;
-  /// @}
 
   /// Runs the interactive service.
   virtual int svc ();

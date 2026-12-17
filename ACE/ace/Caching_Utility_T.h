@@ -210,9 +210,8 @@ public:
   using CLEANUP_STRATEGY = ACE_Handler_Cleanup_Strategy<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  ACE_Handler_Caching_Utility (
-    ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
-    bool delete_cleanup_strategy = false);
+  ACE_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
+                               bool delete_cleanup_strategy = false);
 
   ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility const&) = delete;
   ACE_Handler_Caching_Utility& operator= (ACE_Handler_Caching_Utility const&) = delete;
@@ -268,9 +267,8 @@ public:
   using CLEANUP_STRATEGY = ANCLE<KEY, VALUE, CONTAINER>;
   using CLEANUP_STRATEGY_BASE = ACLE<KEY, VALUE, CONTAINER>;
 
-  ACE_Null_Caching_Utility (
-    ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
-    bool delete_cleanup_strategy = false);
+  ACE_Null_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
+                            bool delete_cleanup_strategy = false);
 
   ACE_Null_Caching_Utility (ACE_Null_Caching_Utility const&) = delete;
   ACE_Null_Caching_Utility& operator= (ACE_Null_Caching_Utility const&) = delete;

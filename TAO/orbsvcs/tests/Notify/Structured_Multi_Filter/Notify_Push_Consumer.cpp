@@ -7,7 +7,7 @@
 static CORBA::Long
 expected_event_count (int sent, NS_FilterType consumer_filter, NS_FilterType supplier_filter)
 {
-  // By sending multiples of 9, all group/type combinations are covered evenly.
+  // Calculate the expected event count. Multiples of 9 cover all group/type combinations evenly.
   ACE_ASSERT (sent % 9 == 0);
 
   if (consumer_filter == NS_FilterType::and_op && supplier_filter == NS_FilterType::and_op)

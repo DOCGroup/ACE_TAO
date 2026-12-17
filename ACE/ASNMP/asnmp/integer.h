@@ -38,7 +38,6 @@ class ASNMP_Export SnmpUInt32 : public SnmpSyntax
 {
 public:
   explicit SnmpUInt32 (unsigned long const i = 0);
-
   SnmpUInt32 (SnmpUInt32 const &c);
 
   ~SnmpUInt32 () override = default;

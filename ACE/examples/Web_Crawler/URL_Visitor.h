@@ -189,9 +189,7 @@ public:
   URL_Validation_Visitation_Strategy_Factory (URL *,
                                               URL_Validation_Visitor &);
 
-  /// @name Factory methods
-  /// @{
-
+  // = Factory Methods.
   /// Factory Method that makes an @c HTTP_Header_Iterator.
   URL_Iterator *make_header_iterator () override;
 

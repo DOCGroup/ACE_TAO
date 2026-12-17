@@ -43,10 +43,10 @@ protected:
   /// Shut down the router when it is removed from the stream.
   int close (u_long flags = 0) override;
 
-  /// Queue a message received from a peer for forwarding up the stream.
+  /// Broadcast reader messages to consumers and queue writer messages for forwarding.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
 
-  /// Dequeue messages and pass them up the stream.
+  /// Dequeue writer messages and forward them down the stream.
   int svc () override;
 
   /// @}

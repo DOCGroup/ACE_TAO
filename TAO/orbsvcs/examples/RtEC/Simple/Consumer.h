@@ -32,9 +32,8 @@ public:
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
 
-  /// @name RtecEventComm::PushConsumer methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushConsumer methods
+
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
   /// @}

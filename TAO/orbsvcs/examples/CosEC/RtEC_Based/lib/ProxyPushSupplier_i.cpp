@@ -27,7 +27,7 @@ public:
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;
   TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper const &) = delete;
   TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper &&) = delete;
-  /// Receives data supplied by the RT Event Channel.
+
   void push (RtecEventComm::EventSet const &data) override;
 
   /// Disconnects the consumer from the event channel.

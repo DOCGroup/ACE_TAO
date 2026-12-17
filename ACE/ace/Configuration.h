@@ -537,7 +537,6 @@ public:
   ACE_Configuration_ExtId (ACE_Configuration_ExtId const & rhs);
 
   ~ACE_Configuration_ExtId () = default;
-
   ACE_Configuration_ExtId& operator= (ACE_Configuration_ExtId const & rhs);
 
   /// Equality comparison operator (must match name_).

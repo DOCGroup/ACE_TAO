@@ -62,10 +62,10 @@ public:
   Worker &operator= (Worker &&) = delete;
   Worker (CORBA::ORB_ptr orb, ACE_TString const &ior);
 
-  /// Task_Base methods.
+  // Task_Base methods.
   int svc () override;
 
-  /// Returns the kind of exception received by the worker.
+  /// Returns a bitmask of the exception kinds received by the worker.
   int received_ex_kind () const;
 
   /// Returns the number of exceptions received by the worker.

@@ -264,6 +264,7 @@ public:
    * Perform a deep copy of the rhs into the lhs.
    */
   ACE_Unbounded_Set_Ex<T, C> & operator= (ACE_Unbounded_Set_Ex<T, C> const &);
+
   /**
    * Destroy the nodes of the set.
    */

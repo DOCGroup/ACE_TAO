@@ -55,7 +55,7 @@ TimeTicks &TimeTicks::operator= (unsigned long const i)
   return *this;
 }
 
-/// Overloaded assignment from another TimeTicks value.
+// Overloaded assignment from another TimeTicks value.
 TimeTicks &TimeTicks::operator= (TimeTicks const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;

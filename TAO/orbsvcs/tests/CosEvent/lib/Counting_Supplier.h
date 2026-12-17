@@ -42,7 +42,6 @@ public:
   /// Push an event.
   void push (CORBA::Any const &events);
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
   /// @}
 

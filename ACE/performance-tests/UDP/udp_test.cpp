@@ -77,7 +77,7 @@ public:
           ACE_INET_Addr const &remote_addr);
   ~Client () override;
 
-  /// Overrides ACE_Event_Handler methods.
+  // Overrides ACE_Event_Handler methods.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle,
@@ -491,7 +491,7 @@ public:
 
   ~Server () override;
 
-  /// Overrides ACE_Event_Handler methods.
+  // Overrides ACE_Event_Handler methods.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle,

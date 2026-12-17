@@ -49,7 +49,7 @@ private:
   /// Per-thread throughput statistics.
   ACE_Throughput_Stats throughput_;
 
-  /// Barriers for coordinating connection setup.
+  // Barriers for coordinating connection setup.
   ACE_Barrier *before_connection_ {};
   ACE_Barrier *after_connection_ {};
 };

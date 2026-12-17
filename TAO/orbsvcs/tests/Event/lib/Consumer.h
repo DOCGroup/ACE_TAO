@@ -64,9 +64,8 @@ public:
   /// Printout the statistics
   virtual void dump_results (ACE_TCHAR const *name, ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
 
-  /// @name RtecEventComm::PushConsumer operations
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushConsumer methods
+
   void push (RtecEventComm::EventSet const & events) override;
   void disconnect_push_consumer () override;
   /// @}

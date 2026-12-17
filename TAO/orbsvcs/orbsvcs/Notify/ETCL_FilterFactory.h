@@ -39,7 +39,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ETCL_FilterFactory :
 {
 public:
   TAO_Notify_ETCL_FilterFactory ();
-
   ~TAO_Notify_ETCL_FilterFactory () override;
 
   TAO_Notify_ETCL_FilterFactory (TAO_Notify_ETCL_FilterFactory const &) = delete;

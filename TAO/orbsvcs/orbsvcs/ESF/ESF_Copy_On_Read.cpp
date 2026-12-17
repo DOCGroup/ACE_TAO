@@ -27,6 +27,7 @@ TAO_ESF_Copy_On_Read<PROXY,COLLECTION,ITERATOR,ACE_LOCK>::
 {
   // Keep a snapshot of proxy pointers while temporary references protect them
   // as workers run outside the collection lock.
+  // TODO: Use an allocator for the snapshot array.
   PROXY **proxies {};
   size_t size {};
   try

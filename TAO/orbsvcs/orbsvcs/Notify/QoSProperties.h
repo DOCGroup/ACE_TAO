@@ -62,7 +62,7 @@ public:
   TAO_Notify_Property_Short const& order_policy() const;
   TAO_Notify_Property_Time const& blocking_policy() const;
 
-  /// The non-const accessors are used during topology load.
+  // The non-const accessors are used during topology load.
   TAO_Notify_Property_Short& event_reliability ();
   TAO_Notify_Property_Short& connection_reliability ();
   TAO_Notify_Property_Short& priority ();

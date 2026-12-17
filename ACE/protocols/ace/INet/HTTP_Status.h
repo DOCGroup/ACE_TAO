@@ -86,7 +86,6 @@ namespace ACE
               explicit Status(Code status);
 
               Status(Code status, ACE_CString const& reason);
-
               Status(Status const& status);
 
               Status& operator =(Status const& status);

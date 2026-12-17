@@ -80,8 +80,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// @name Protected construction and destruction
-  /// @{
+  // = Ensure we are an abstract class.
   ACE_TLI ();
 
   ~ACE_TLI ();

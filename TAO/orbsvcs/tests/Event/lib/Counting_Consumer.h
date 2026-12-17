@@ -37,9 +37,8 @@ public:
   /// expected count.
   void dump_results (int expected_count, int tolerance);
 
-  /// @name RtecEventComm::PushConsumer operations
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushConsumer methods
+
   void push (RtecEventComm::EventSet const & events) override;
   void disconnect_push_consumer () override;
   /// @}

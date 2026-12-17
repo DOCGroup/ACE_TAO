@@ -236,10 +236,10 @@ protected:
 
   Options options_;
 
-  /// Whether all streams have been destroyed.
+  /// Whether to stop after all streams have been destroyed or SIGINT was received.
   bool done_ {};
 
-  /// Number of active streams.
+  /// Number of active streams, decremented when a stream is destroyed.
   int stream_count_ {};
 
   /// Signal handler registered with the reactor.

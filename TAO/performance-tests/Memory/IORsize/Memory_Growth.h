@@ -16,7 +16,6 @@ class Memory_Growth
 public:
   explicit Memory_Growth (CORBA::ORB_ptr orb);
 
-  /// The skeleton methods
   virtual void send_objref (const Test::PayLoad &p);
 
   virtual void shutdown ();

@@ -52,7 +52,6 @@ public:
   void push (RtecEventComm::EventSet const & events);
   void disconnect_push_consumer ();
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
 
   /// Count the number of events sent

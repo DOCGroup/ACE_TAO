@@ -51,7 +51,6 @@ public:
   TAO_Notify_Event (TAO_Notify_Event &&) = delete;
   TAO_Notify_Event &operator= (TAO_Notify_Event const &) = delete;
   TAO_Notify_Event &operator= (TAO_Notify_Event &&) = delete;
-
   ~TAO_Notify_Event () override;
 
   /// Translate Any to Structured

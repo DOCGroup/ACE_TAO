@@ -33,9 +33,7 @@ public:
   explicit ACEXML_SAXException (ACEXML_Char const *msg);
 
   ACEXML_SAXException& operator= (ACEXML_SAXException const& src);
-
   ACEXML_SAXException (ACEXML_SAXException const &ex);
-
   ~ACEXML_SAXException () override;
 
   /// Throw the exception.
@@ -73,9 +71,7 @@ class ACEXML_Export ACEXML_SAXNotSupportedException
 {
 public:
   ACEXML_SAXNotSupportedException ();
-
   ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex);
-
   ACEXML_SAXNotSupportedException& operator= (ACEXML_SAXNotSupportedException const &ex);
 
   /// Constructor which accepts an informational message
@@ -116,9 +112,7 @@ public:
   explicit ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg);
 
   ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex);
-
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
-
   ~ACEXML_SAXNotRecognizedException () override;
 
   /// Throw the exception.
@@ -154,9 +148,7 @@ public:
   explicit ACEXML_SAXParseException (ACEXML_Char const *msg);
 
   ACEXML_SAXParseException (ACEXML_SAXParseException const &ex);
-
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
-
   ~ACEXML_SAXParseException () override;
 
   /// Throw the exception.

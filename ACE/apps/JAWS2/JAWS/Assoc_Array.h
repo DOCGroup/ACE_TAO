@@ -20,7 +20,7 @@ public:
   JAWS_Assoc_Array &operator= (JAWS_Assoc_Array const &) = delete;
   JAWS_Assoc_Array &operator= (JAWS_Assoc_Array &&) = delete;
 
-  /// Return the index associated with key k, or -1 if not found.
+  /// Return the index from @c find_i() for @a k.
   int index (KEY const &k);
 
   /// Return the data associated with key k, or nullptr if not found.

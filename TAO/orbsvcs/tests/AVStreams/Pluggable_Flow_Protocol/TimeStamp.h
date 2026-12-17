@@ -55,6 +55,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
   /// @note Some platforms still don't support Covariant returns
   int match_protocol (char const *flow_string) override;
+  /// @note Some platforms still don't support covariant returns.
   TAO_AV_Protocol_Object *make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                  TAO_Base_StreamEndPoint *endpoint,
                                                  TAO_AV_Flow_Handler *handler,

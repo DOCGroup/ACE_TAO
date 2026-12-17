@@ -191,7 +191,6 @@ public:
   /// @}
 
   ACE_RB_Tree (ACE_Allocator *alloc = nullptr);
-
   ACE_RB_Tree (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &rbt);
 
   /// Initialize an RB Tree.
@@ -582,7 +581,6 @@ template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 class ACE_RB_Tree_Iterator_Base
 {
 public:
-
   ACE_RB_Tree_Iterator_Base (ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &iter);
 
   /// Assignment operator: copies both the tree reference and the position in the tree.

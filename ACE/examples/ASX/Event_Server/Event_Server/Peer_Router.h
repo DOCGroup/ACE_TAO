@@ -114,7 +114,7 @@ private:
   /// Non-owning index of active peer handlers.
   PEER_MAP peer_map_;
 
-  /// Number of references held by the router and peer handlers.
+  /// Number of references held by the consumer and supplier routers.
   int reference_count_ {};
 
   /// Private to ensure dynamic allocation.

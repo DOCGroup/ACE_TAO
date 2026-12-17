@@ -56,7 +56,7 @@ Quoter_Server::init (int argc,
                             -1);
         }
 
-      // ORB_init removes ORB options, so preserve only the remaining app args.
+      // Save the remaining arguments in argc_ and argv_ for parse_args().
       this->argc_ = argc;
       ACE_TCHAR **argv_copy {};
       ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);

@@ -226,7 +226,7 @@ void UdpTarget::get_address (UdpAddress &address) const
   address = udp_address_;
 }
 
-/// Set the address.
+// Set the address.
 int UdpTarget::set_address (UdpAddress &udp_address)
 {
   udp_address_ = udp_address;
@@ -235,7 +235,7 @@ int UdpTarget::set_address (UdpAddress &udp_address)
   return validity_;
 }
 
-/// Assign from another UDP target.
+// Assign from another UDP target.
 UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
@@ -265,7 +265,7 @@ char const *UdpTarget::to_string ()
   return output_buffer_;
 }
 
-/// Compare UDP targets for equivalence.
+// Compare UDP targets for equivalence.
 bool operator== (UdpTarget const &lhs, UdpTarget const &rhs)
 {
   // need to compare all the members of a UdpTarget

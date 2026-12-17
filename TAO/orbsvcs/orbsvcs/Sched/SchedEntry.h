@@ -100,7 +100,7 @@ public:
 
   /// Merges dispatches according to info type, update
   /// relevant scheduling characteristics for this entry.
-  /// Returns 0 if all is well, or -1 if an error occurred.
+  /// Returns the resulting @c Propagation_Status.
   Propagation_Status merge_dispatches (
     ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries,
     ACE_CString & unresolved_locals,

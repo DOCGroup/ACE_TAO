@@ -16,8 +16,6 @@ class Simple
 public:
   Simple () = default;
 
-  /// The skeleton methods
-
   void destroy () override;
 };
 

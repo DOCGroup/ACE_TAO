@@ -76,7 +76,6 @@ public:
 
   /// Destroys the IPC client.
   int fini () override;
-  /// @}
 
   /// Runs the client service.
   virtual int svc ();

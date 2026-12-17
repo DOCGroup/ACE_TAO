@@ -10,7 +10,6 @@
 class Top_i : public POA_Diamond::Top
 {
 public:
-  /// Constructor and destructor.
   Top_i ();
   ~Top_i () override;
 
@@ -21,7 +20,6 @@ public:
 class Left_i : public POA_Diamond::Left
 {
 public:
-  /// Constructor and destructor.
   Left_i ();
   ~Left_i () override;
 
@@ -35,7 +33,6 @@ public:
 class Right_i : public POA_Diamond::Right
 {
 public:
-  /// Constructor and destructor.
   Right_i ();
   ~Right_i () override;
 
@@ -52,7 +49,6 @@ public:
 class Buttom_i : public POA_Diamond::Buttom
 {
 public:
-  /// Constructor and destructor.
   Buttom_i ();
   ~Buttom_i () override;
 

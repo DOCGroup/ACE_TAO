@@ -20,8 +20,7 @@ class Consumer_Entry
 {
 public:
   Consumer_Entry (Event_Comm::Consumer *consumer,
-                 char const *filtering_criteria);
-
+                  char const *filtering_criteria);
   ~Consumer_Entry ();
   Consumer_Entry (Consumer_Entry const &) = delete;
   Consumer_Entry &operator= (Consumer_Entry const &) = delete;

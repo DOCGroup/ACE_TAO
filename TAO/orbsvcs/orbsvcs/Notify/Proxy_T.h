@@ -30,7 +30,6 @@ class TAO_Notify_Proxy_T : public SERVANT_TYPE, public virtual TAO_Notify_Proxy
 {
 public:
   TAO_Notify_Proxy_T ();
-
   virtual ~TAO_Notify_Proxy_T ();
 
   /// Return this proxy as a servant.

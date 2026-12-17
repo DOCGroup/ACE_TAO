@@ -145,7 +145,7 @@ namespace ACE_OS
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
-  /// Find the first occurrence of @a substring in @a string.
+  /// Find the first occurrence of @a charset in @a string.
   extern ACE_Export
   wchar_t *wcsstr_emulation (wchar_t const *string, wchar_t const *substring);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSTR */

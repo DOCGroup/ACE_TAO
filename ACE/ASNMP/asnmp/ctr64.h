@@ -39,7 +39,6 @@ public:
   Counter64 (ACE_UINT64 llw = 0);
 
   Counter64 (unsigned long hiparm, unsigned long loparm);
-
   Counter64 (Counter64 const &ctr64);
 
   ~Counter64 () override = default;

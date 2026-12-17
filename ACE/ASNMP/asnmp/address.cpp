@@ -86,7 +86,7 @@ bool operator==( Address const &lhs, Address const &rhs)
                       static_cast<char const *> (rhs)) == 0;
 }
 
-/// Overloaded inequality operator, are two addresses unequal?
+// Overloaded inequality operator, are two addresses unequal?
 bool operator!=( Address const &lhs, Address const &rhs)
 {
   return (!( lhs == rhs));
@@ -99,7 +99,7 @@ bool operator>( Address const &lhs, Address const &rhs)
                       static_cast<char const *> (rhs)) > 0;
 }
 
-/// Overloaded >= operator, is a1 greater than or equal to a2?
+// Overloaded >= operator, is a1 greater than or equal to a2?
 bool operator>=( Address const &lhs,Address const &rhs)
 {
   if (( lhs > rhs) || ( lhs == rhs))
@@ -112,7 +112,7 @@ bool operator>=( Address const &lhs,Address const &rhs)
     }
 }
 
-/// Overloaded <= operator, is a1 less than or equal to a2?
+// Overloaded <= operator, is a1 less than or equal to a2?
 bool operator<=( Address const &lhs,Address const &rhs)
 {
   if (( lhs < rhs) || ( lhs == rhs))
@@ -132,7 +132,7 @@ bool operator<( Address const &lhs, Address const &rhs)
                       static_cast<char const *> (rhs)) < 0;
 }
 
-/// Overloaded equivalence operator, are an address and a string equal?
+// Overloaded equivalence operator, are an address and a string equal?
 bool operator==( Address const &lhs,char const *rhs)
 {
   if (!rhs && !lhs.valid())
@@ -142,13 +142,13 @@ bool operator==( Address const &lhs,char const *rhs)
   return std::strcmp (static_cast<char const *> (lhs), rhs) == 0;
 }
 
-/// Overloaded inequality operator, are an address and a string unequal?
+// Overloaded inequality operator, are an address and a string unequal?
 bool operator!=( Address const &lhs,char const *rhs)
 {
   return (!( lhs == rhs));
 }
 
-/// Overloaded > operator, is an address greater than a string?
+// Overloaded > operator, is an address greater than a string?
 bool operator>( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -158,7 +158,7 @@ bool operator>( Address const &lhs,char const *rhs)
   return std::strcmp (static_cast<char const *> (lhs), rhs) > 0;
 }
 
-/// Overloaded >= operator, is an address greater than or equal to a string?
+// Overloaded >= operator, is an address greater than or equal to a string?
 bool operator>=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -168,7 +168,7 @@ bool operator>=( Address const &lhs,char const *rhs)
   return std::strcmp (static_cast<char const *> (lhs), rhs) >= 0;
 }
 
-/// Overloaded < operator, is an address less than a string?
+// Overloaded < operator, is an address less than a string?
 bool operator<( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -178,7 +178,7 @@ bool operator<( Address const &lhs,char const *rhs)
   return std::strcmp (static_cast<char const *> (lhs), rhs) < 0;
 }
 
-/// Overloaded <= operator, is an address less than or equal to a string?
+// Overloaded <= operator, is an address less than or equal to a string?
 bool operator<=( Address const &lhs,char const *rhs)
 {
   if (!rhs)

@@ -11,7 +11,6 @@ class  Test_i : public virtual POA_Test
 {
 public:
   Test_i (short server_num, CORBA::Short reply_delay_secs);
-
   ~Test_i () override;
 
   CORBA::Short get_server_num () override;

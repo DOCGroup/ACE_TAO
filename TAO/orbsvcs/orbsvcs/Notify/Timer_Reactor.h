@@ -32,7 +32,6 @@ public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Timer_Reactor>;
 
   TAO_Notify_Timer_Reactor ();
-
   ~TAO_Notify_Timer_Reactor () override;
 
   TAO_Notify_Timer_Reactor (TAO_Notify_Timer_Reactor const &) = delete;

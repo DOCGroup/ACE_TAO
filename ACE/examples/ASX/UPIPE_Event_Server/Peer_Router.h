@@ -65,7 +65,7 @@ protected:
   ROUTER *router_task_ {};
 
 private:
-  /// Not used by this handler.
+  /// Receive messages from the peer on the handler thread.
   int svc () override;
 };
 

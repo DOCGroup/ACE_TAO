@@ -106,7 +106,6 @@ class ACE_Caching_Strategy_Adapter
   : public ACE_Caching_Strategy<ATTRIBUTES, CACHING_UTILITY>
 {
 public:
-  /// When @a implementation is non-null, @a delete_implementation controls ownership.
   ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = nullptr,
                                 bool delete_implementation = false);
 

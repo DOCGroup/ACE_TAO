@@ -26,7 +26,6 @@ class TAO_RT_Notify_Export TAO_Notify_RT_Factory : public TAO_Notify_Default_Fac
 {
 public:
   TAO_Notify_RT_Factory ();
-
   ~TAO_Notify_RT_Factory () override;
 
   /// Instruct the compiler that we want the create

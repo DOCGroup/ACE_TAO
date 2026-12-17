@@ -214,7 +214,7 @@ private:
   /// Points to the next profile to be used.  0 ... pfiles_.size ()
   TAO_PHandle current_ {};
 
-  /// Index plus 1 of last valid entry!  May be < pfiles_.size ().
+  /// One past the last valid entry. May be less than @c size_.
   TAO_PHandle last_ {};
 };
 

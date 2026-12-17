@@ -26,7 +26,6 @@ class TAO_RT_Notify_Export TAO_RT_Notify_Service : public TAO_CosNotify_Service
 {
 public:
   TAO_RT_Notify_Service ();
-
   ~TAO_RT_Notify_Service () override;
 
   TAO_RT_Notify_Service (TAO_RT_Notify_Service const &) = delete;

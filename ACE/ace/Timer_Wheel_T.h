@@ -131,9 +131,9 @@ public:
   /// cancelled.
   int cancel (TYPE const &type, int dont_call_handle_close = 1) override;
 
-  /// Cancel a timer, storing the magic cookie in act (if nonzero).
-  /// Calls the functor if dont_call_handle_close is 0 and returns 1
-  /// on success.
+  // Cancel a timer and store its activation cookie if act is non-null.
+  // Calls the functor if dont_call_handle_close is 0. Returns 1 on success
+  // or 0 if the timer is not found.
   int cancel (long timer_id, void const **act = nullptr, int dont_call_handle_close = 1) override;
 
   /**
@@ -148,7 +148,7 @@ public:
 
   /// Run the @c functor for all timers whose values are <= @a current_time.
   /// This does not account for @c timer_skew. Returns the number of
-  /// timers canceled.
+  /// timers expired.
   int expire (ACE_Time_Value const &current_time) override;
 
   /// Returns a pointer to this @c ACE_Timer_Queue_T's iterator.

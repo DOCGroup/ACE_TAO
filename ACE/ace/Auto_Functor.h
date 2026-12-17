@@ -55,7 +55,6 @@ public:
   using element_type = X;
   using functor_type = Functor;
 
-  /// noexcept
   explicit Auto_Functor (X * p = nullptr,
       Functor functor = Functor());
 

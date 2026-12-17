@@ -286,10 +286,10 @@ private:
   /// Number of arguments in the ARGV array.
   int argc_ {};
 
-  /// Raw array required by ACE_OS::string_to_argv and the argv() API; released with its matching allocator.
+  /// The array of argument strings returned by argv().
   CHAR_TYPE **argv_ {};
 
-  /// Raw buffer required by ACE_OS argument conversion; released with its matching allocator.
+  /// Buffer containing the argument text generated from the queue.
   CHAR_TYPE *buf_ {};
 
   /// Total length of the arguments in the queue, not counting

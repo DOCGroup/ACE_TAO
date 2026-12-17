@@ -30,7 +30,6 @@ namespace Stock
   {
   public:
     Priority_Mapping ();
-
     ~Priority_Mapping () override;
 
     /// Stock priorities.

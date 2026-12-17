@@ -27,7 +27,6 @@ class TAO_RTEC_Perf_Export Peer_Base
 public:
   Peer_Base (CORBA::ORB_ptr orb,
              RTServer_Setup &rtserver_setup);
-
   ~Peer_Base () override;
 
   /// @{

@@ -32,6 +32,7 @@ Consumer_Router::open (void *)
       return this->activate (Options::instance ().t_flags ());
     }
   else // if (this->is_reader ())
+
     {
       // Nothing to do since this side is primarily used to transmit to
       // Consumers, rather than receive.

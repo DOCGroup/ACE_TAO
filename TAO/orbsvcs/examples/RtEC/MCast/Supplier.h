@@ -40,9 +40,8 @@ public:
   /// Push a single event
   void perform_push ();
 
-  /// @name RtecEventComm::PushSupplier methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushSupplier methods
+
   void disconnect_push_supplier () override;
   /// @}
 

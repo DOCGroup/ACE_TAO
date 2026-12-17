@@ -16,7 +16,6 @@ class Roundtrip
 public:
   explicit Roundtrip (CORBA::ORB_ptr orb);
 
-  /// The skeleton methods
   virtual Test::Timestamp test_method (Test::Timestamp send_time);
 
   virtual void shutdown ();

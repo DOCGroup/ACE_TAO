@@ -63,7 +63,7 @@ public:
   File_Parser &operator= (File_Parser const &) = delete;
   File_Parser &operator= (File_Parser &&) = delete;
 
-  /// Open or close the configured input file.
+  // Open or close the configured input file.
   int open (ACE_TCHAR const filename[]);
   int close ();
 

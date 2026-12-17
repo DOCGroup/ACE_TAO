@@ -9,8 +9,7 @@ class  Inner_callback_i : public virtual POA_AMI_InnerHandler
 public:
   Inner_callback_i (PortableServer::POA_ptr p,
                     AMH_MiddleResponseHandler_ptr rh);
-
-  ~Inner_callback_i () override;
+  ~Inner_callback_i() override;
   Inner_callback_i (Inner_callback_i const &) = delete;
   Inner_callback_i (Inner_callback_i &&) = delete;
   Inner_callback_i &operator= (Inner_callback_i const &) = delete;

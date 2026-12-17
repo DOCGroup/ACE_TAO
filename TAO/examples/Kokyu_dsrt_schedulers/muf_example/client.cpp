@@ -36,6 +36,7 @@ public:
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker &&) = delete;
+    //          int sleep_time);
 
   int svc () override;
 

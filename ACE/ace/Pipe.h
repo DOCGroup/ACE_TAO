@@ -145,8 +145,8 @@ public:
   ssize_t sendv_n (const iovec iov[],
                    int n) const;
 
-  /// Fill all @a n buffers. Return the total bytes read, 0 on EOF, or -1 on error.
-  /// A partial read can advance the entries in @a iov.
+  /// Receive data into the @a n buffers in @a iov.
+  /// On POSIX, calls readv() once and may read fewer bytes than requested.
   ssize_t recvv_n (iovec iov[],
                    int n) const;
 

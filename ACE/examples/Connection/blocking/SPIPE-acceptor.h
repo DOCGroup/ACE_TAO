@@ -63,7 +63,7 @@ public:
   int fini () override;
   /// @}
 
-  /// Run the interative service.
+  /// Run the interactive service.
   virtual int svc ();
 
 private:

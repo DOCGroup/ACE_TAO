@@ -41,7 +41,7 @@ public:
   /// @name Searching
   /// @{
 
-  /// Finds the value associated with @c key.
+  /// Finds the value associated with @a key.
   int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
 
   /// Re-reads the configuration file.

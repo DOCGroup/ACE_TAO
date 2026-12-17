@@ -19,7 +19,8 @@ public:
   virtual void accept ( ACE_Addr const &local_sap
                       , ACE_SOCK_Dgram &new_dgram
                       , JAWS_Event_Completer *completer
-                      , void *act = nullptr) = 0;
+                      , void *act = nullptr
+                      ) = 0;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -27,7 +28,8 @@ public:
   virtual void connect ( ACE_Addr const &remote_sap
                        , ACE_SOCK_Dgram &new_dgram
                        , JAWS_Event_Completer *completer
-                       , void *act = nullptr) = 0;
+                       , void *act = nullptr
+                       ) = 0;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -36,7 +38,8 @@ public:
                        , ACE_SOCK_Dgram &new_dgram
                        , ACE_Addr const &local_sap
                        , JAWS_Event_Completer *completer
-                       , void *act = nullptr) = 0;
+                       , void *act = nullptr
+                       ) = 0;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -44,7 +47,8 @@ public:
                       , ACE_SOCK_Dgram &new_dgram
                       , JAWS_Event_Completer *completer
                       , ACE_Time_Value const &timeout
-                      , void *act = nullptr) = 0;
+                      , void *act = nullptr
+                      ) = 0;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -53,7 +57,8 @@ public:
                        , ACE_SOCK_Dgram &new_dgram
                        , JAWS_Event_Completer *completer
                        , ACE_Time_Value const &timeout
-                       , void *act = nullptr) = 0;
+                       , void *act = nullptr
+                       ) = 0;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -63,7 +68,8 @@ public:
                        , ACE_Addr const &local_sap
                        , JAWS_Event_Completer *completer
                        , ACE_Time_Value const &timeout
-                       , void *act = nullptr) = 0;
+                       , void *act = nullptr
+                       ) = 0;
 };
 
 class JAWS_Export JAWS_Datagram

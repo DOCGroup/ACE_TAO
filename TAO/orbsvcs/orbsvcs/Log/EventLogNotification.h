@@ -47,7 +47,6 @@ public:
 
   ~TAO_EventLogNotification () override;
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
 
 protected:

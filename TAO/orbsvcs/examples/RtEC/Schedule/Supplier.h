@@ -34,9 +34,8 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   Supplier () = default;
 
-  /// @name RtecEventComm::PushSupplier methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushSupplier methods
+
   void disconnect_push_supplier () override;
   /// @}
 };

@@ -61,7 +61,7 @@ Vb::Vb (Vb const &vb)
 /// Release the OID and value storage owned by this variable binding.
 Vb::~Vb() = default;
 
-/// Return whether this variable binding has a valid OID and value.
+// Return whether this variable binding has a valid OID and value.
 int Vb::valid () const
 {
    return iv_vb_oid_.valid () && iv_vb_value_ != nullptr && iv_vb_value_->valid ();
@@ -317,7 +317,7 @@ SmiUINT32 Vb::get_syntax ()
   }
 }
 
-/// Return the printable value.
+// Return the printable value.
 char const *Vb::to_string_value ()
 {
   if (iv_vb_value_ != nullptr)

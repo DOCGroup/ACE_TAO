@@ -25,7 +25,7 @@ public:
   void perform_directed_queries ();
 
 private:
-  /// Query the bootstrapped trader using the supplied policies.
+  /// Run queries using the supplied policies, which may name a starting trader.
   void perform_queries_with_policies (TAO_Policy_Creator const & policy_manager);
 
   /// Display query results.

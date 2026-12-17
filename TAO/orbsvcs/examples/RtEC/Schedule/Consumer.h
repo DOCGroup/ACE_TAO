@@ -34,9 +34,8 @@ public:
   Consumer &operator= (Consumer &&) = delete;
   Consumer () = default;
 
-  /// @name RtecEventComm::PushConsumer methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushConsumer methods
+
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
   /// @}

@@ -36,9 +36,8 @@ public:
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
 
-  /// @name RtecEventComm::PushSupplier methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushSupplier methods
+
   void disconnect_push_supplier () override;
   /// @}
 
@@ -68,9 +67,8 @@ public:
   Timeout_Consumer &operator= (Timeout_Consumer &&) = delete;
   explicit Timeout_Consumer (Supplier *supplier_impl);
 
-  /// @name RtecEventComm::PushConsumer methods
-  /// @{
-  /// The skeleton methods.
+  // = The RtecEventComm::PushConsumer methods
+
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
   /// @}
