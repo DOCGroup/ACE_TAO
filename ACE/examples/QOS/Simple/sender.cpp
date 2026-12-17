@@ -215,7 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                       "Setting TTL with Multicast scope ACE_OS::ioctl call succeeds\n"));
         }
 
-      int bFlag = 0;
+      int bFlag {};
 
       // Should this be abstracted into QoS objects ?? Doesnt seem to have
       // to do anything directly with QoS.

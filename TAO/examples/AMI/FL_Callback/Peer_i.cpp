@@ -9,7 +9,7 @@ Peer_Handler_i::Peer_Handler_i (Peer_i *peer)
 void
 Peer_Handler_i::request (CORBA::Long retval)
 {
-  static int i = 0;
+  static int i {};
   i++;
   if (i % 100 == 0)
   {

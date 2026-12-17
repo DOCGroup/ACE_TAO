@@ -36,7 +36,7 @@ static const char usage [] =
 "            [-s <suppliers>, [1]]\n"
 "            [-t <timeout interval>, msec [250]]]";
 
-static int received = 0;
+static int received {};
 
 Demo_Consumer::Demo_Consumer ()
 {

@@ -43,7 +43,7 @@ namespace FTRTEC
     }
 
     initialized = 1;
-    bool ami = false;
+    bool ami {};
 
     // Parse any service configurator parameters.
     while (argc > 0) {

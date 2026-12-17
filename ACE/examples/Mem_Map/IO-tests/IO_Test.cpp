@@ -41,7 +41,7 @@ Slow_Read_Write_Test::run_test (int iterations,
 
   while (--iterations >= 0)
     {
-      char c;
+      char c {};
 
       while (ACE_OS::read (ifd, &c, sizeof c) > 0)
         {

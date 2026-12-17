@@ -182,7 +182,7 @@ namespace TAO
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory);
 
-    bool use_persistence_;
+    bool use_persistence_ {};
 
     PG_Group_List_Store * list_store_ {};
 
@@ -210,7 +210,7 @@ namespace TAO
     ///// Support for object group persistent /////
 
     // Lazily read groups from store
-    bool groups_read_;
+    bool groups_read_ {};
     Storable_Factory * storable_factory_ {};
   };
 } // namespace TAO

@@ -127,7 +127,7 @@ public:
     ri->set_slot (slot_id, state);
 
     Any_var const state_get (pi_current_->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state_get >>= n;
 
     if (n == 5)
@@ -148,7 +148,7 @@ public:
       return; // Don't mess with PICurrent if not invoking test method.
 
     Any_var const state (ri->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state >>= n;
 
     if (n == 5)

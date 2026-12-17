@@ -66,7 +66,7 @@ public:
 private:
   static constexpr int DEVNAME_LENGTH = MAXPATHLEN + 1;
   /// Name of the device.
-  ACE_TCHAR devname_[DEVNAME_LENGTH];
+  ACE_TCHAR devname_[DEVNAME_LENGTH] {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

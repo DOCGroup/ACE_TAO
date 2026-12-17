@@ -160,7 +160,7 @@ IO_Task::IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq)
 int
 IO_Task::svc ()
 {
-  size_t i = 0;
+  size_t i {};
   size_t messages_queued = 1;
   size_t burst = 1;
 
@@ -282,7 +282,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   move_to_rt_class ();
   ACE_High_Res_Timer::calibrate ();
 
-  size_t i = 0;
+  size_t i {};
 
   ACE_NEW_RETURN (data_block,
                   ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> >,

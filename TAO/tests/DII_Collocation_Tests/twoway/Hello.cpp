@@ -194,7 +194,7 @@ void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
   {
     // Increment the error_count before calling test_method() and decrement
     // the error_count when the server handling the test_method() call.
-    CORBA::ULong error_count = 0;
+    CORBA::ULong error_count {};
     error_count ++;
     test->test_method (error_count);
     if (error_count != 0)
@@ -212,7 +212,7 @@ void Hello::test_object_arg (::CORBA::Object_ptr o)
   }
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (o);
 
-  CORBA::ULong error_count = 0;
+  CORBA::ULong error_count {};
   error_count ++;
   simple_test->test_method (error_count);
   if (error_count != 0)
@@ -229,7 +229,7 @@ void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::S
   }
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (arg1);
 
-  CORBA::ULong error_count = 0;
+  CORBA::ULong error_count {};
   error_count ++;
   simple_test->test_method (error_count);
   error_count ++;

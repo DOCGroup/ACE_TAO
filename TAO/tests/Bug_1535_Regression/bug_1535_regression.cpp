@@ -143,7 +143,7 @@ test_no_implicit_activation (
 
   Hello myhello (persistent_poa.in ());
 
-  bool succeed = false;
+  bool succeed {};
   try
     {
       // Implicit activation should fail

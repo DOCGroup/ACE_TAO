@@ -17,8 +17,8 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
     ACE_Byte *out_p         = static_cast<ACE_Byte *>(out_ptr);
 
     ACE_UINT64 src_len      = in_len;  // Save for stats
-    ACE_UINT64 out_index    = 0;
-    ACE_UINT64 out_base     = 0;
+    ACE_UINT64 out_index {};
+    ACE_UINT64 out_base {};
     size_t     run_count    = 0;
     bool       run_code     = false;
 
@@ -85,7 +85,7 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
 ACE_UINT64
 ACE_RLECompressor::decompress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len)
 {
-    ACE_UINT64  out_len     = 0;
+    ACE_UINT64  out_len {};
 
     ACE_Byte const *in_p    = static_cast<ACE_Byte const *>(in_ptr);
     ACE_Byte *out_p         = static_cast<ACE_Byte *>(out_ptr);

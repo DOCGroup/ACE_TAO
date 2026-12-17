@@ -86,7 +86,7 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
   // The proxy that we are connected to.
 
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
   // This supplier's id.
 
   // = Protected Methods

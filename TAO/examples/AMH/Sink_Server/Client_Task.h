@@ -55,7 +55,7 @@ private:
   int &argc_;
   ACE_TCHAR **argv_;
   const ACE_TCHAR *ior_;
-  int iterations_;
+  int iterations_ {};
 };
 
 #endif // Client_Task_H

@@ -26,7 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     }
 
     // Bind the example Naming Context, if necessary
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (1);
     name[0].id = CORBA::string_dup ("example");
     try {

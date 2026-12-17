@@ -78,7 +78,7 @@ consumer (void *)
   int verb = options.verbose ();
   int msiz = ACE_Utils::truncate_cast<int> (options.message_size ());
   time_t secs, par1, par2;
-  time_t currsec;
+  time_t currsec {};
 
   if (verb)
   {

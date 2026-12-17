@@ -35,5 +35,5 @@ private:
   PortableServer::POA_var poa_;
 
   /// Time spent in executing the upcall.
-  ACE_Time_Value nap_time_;
+  ACE_Time_Value nap_time_ {};
 };

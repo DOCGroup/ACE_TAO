@@ -42,7 +42,7 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   void operator= (const Echo_i&);
 };

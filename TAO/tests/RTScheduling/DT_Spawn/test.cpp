@@ -71,7 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          sched_param,
                                          implicit_sched_param);
 
-      size_t count = 0;
+      size_t count {};
       RTScheduling::Current::IdType_var id = current->id ();
       std::memcpy (&count, id->get_buffer (), id->length ());
 
@@ -80,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   count));
 
       //Initialize data to be passed to the Thread_Action::do method
-      Data spawn_data;
+      Data spawn_data {};
       spawn_data.data = "Harry Potter";
       spawn_data.current = RTScheduling::Current::_duplicate (current.in ());
 

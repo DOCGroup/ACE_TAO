@@ -70,13 +70,13 @@ private:
 
   /// Pseudo-reference to the ORB this interceptor is registered
   /// with.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// The number of exceptions intercepted by this interceptor.
-  CORBA::ULong exception_count_;
+  CORBA::ULong exception_count_ {};
 
   CORBA::String_var first_forward_str_;
   CORBA::String_var second_forward_str_;

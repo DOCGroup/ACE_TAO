@@ -67,7 +67,7 @@ public:
 
 private:
   CORBA::ORB_ptr orb_ {};
-  bool started_;
+  bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
@@ -134,7 +134,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
   std::unique_ptr<sig_i> sig_impl;
   try
     {
@@ -177,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ACE_DEBUG ((LM_DEBUG,
                       "1 supplier sending %d batches of %d events...\n",
                       num_events, batch_size));
-          CosNotification::EventBatch events;
+          CosNotification::EventBatch events {};
           events.length (batch_size);
           for (int i = 0; i < num_events; ++i)
             {

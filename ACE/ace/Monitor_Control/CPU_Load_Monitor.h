@@ -65,12 +65,12 @@ namespace ACE
 
       /// Linux implementation
 #if defined (ACE_LINUX)
-      unsigned long user_;
-      unsigned long wait_;
-      unsigned long kernel_;
-      unsigned long idle_;
-      unsigned long prev_idle_;
-      double prev_total_;
+      unsigned long user_ {};
+      unsigned long wait_ {};
+      unsigned long kernel_ {};
+      unsigned long idle_ {};
+      unsigned long prev_idle_ {};
+      double prev_total_ {};
 #endif
 #if defined (ACE_LINUX)
       FILE *file_ptr_;

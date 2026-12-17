@@ -89,18 +89,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     Security::QOP qop =
       Security::SecQOPIntegrityAndConfidentiality;
 
-    CORBA::Any want_protection;
+    CORBA::Any want_protection {};
     want_protection <<= qop;
 
     CORBA::Policy_var policy =
       orb->create_policy (Security::SecQOPPolicy,
                           want_protection);
 
-    Security::EstablishTrust establish_trust;
+    Security::EstablishTrust establish_trust {};
     establish_trust.trust_in_client = false;
     establish_trust.trust_in_target = true;
 
-    CORBA::Any want_trust;
+    CORBA::Any want_trust {};
     want_trust <<= establish_trust;
 
     CORBA::Policy_var policy2 =

@@ -33,7 +33,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     int size = 0, count = -1;
 
     // the server's answer is a single byte
-    char answer;
+    char answer {};
 
     // parse the <size> argument
     if ((argc < 2) || (((size = ACE_OS::strtol(argv[1], nullptr, 10)) < 1) ||

@@ -27,9 +27,9 @@ protected:
   void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   ACE_CString name_;
-  unsigned int expected_;
-  unsigned int count_;
-  unsigned int delay_count_;
+  unsigned int expected_ {};
+  unsigned int count_ {};
+  unsigned int delay_count_ {};
   unsigned long delay_period_;
   Notify_Test_Client& client_;
 };

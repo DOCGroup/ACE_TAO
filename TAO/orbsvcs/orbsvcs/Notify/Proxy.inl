@@ -15,7 +15,7 @@ TAO_Notify_Proxy::check_filters (TAO_Notify_Event const* event
   CORBA::Boolean const parent_val =
     parent_filter_admin.match (event);
 
-  CORBA::Boolean val = false;
+  CORBA::Boolean val {};
 
   if (filter_operator == CosNotifyChannelAdmin::AND_OP)
     {

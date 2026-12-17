@@ -16,14 +16,14 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
 {
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
   int guid;
   RTScheduling::Current::IdType_var id = this->current_->id ();
 
   std::memcpy (&guid, id->get_buffer (), sizeof (id->length ()));
 
   ACE_High_Res_Timer timer;
-  ACE_Time_Value elapsed_time;
+  ACE_Time_Value elapsed_time {};
 
   ACE_DEBUG ((LM_DEBUG, "Request in thread %t\n"));
 
@@ -59,7 +59,7 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
   ACE_Countdown_Time yield_count_down (std::addressof (yield_count_down_time));
 
   timer.start ();
-  int j=0;
+  int j {};
   while (compute_count_down_time > ACE_Time_Value::zero)
     {
       ACE::is_prime (prime_number,

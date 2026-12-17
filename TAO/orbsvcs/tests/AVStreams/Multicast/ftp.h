@@ -30,7 +30,7 @@ public:
                     void *&arg) override;
 
 protected:
-  int count_;
+  int count_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
 };
 

@@ -25,8 +25,8 @@ public:
   int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
-  Test::Peer_var local_peer_;
-  Test::Peer_var remote_peer_;
+  Test::Peer_var local_peer_ {};
+  Test::Peer_var remote_peer_ {};
 };
 
 int

@@ -30,10 +30,10 @@ protected:
 
   ACE_CString name_;
   CORBA::Short discard_policy_;
-  unsigned int count_;
+  unsigned int count_ {};
   Notify_Test_Client& client_;
-  int sent_;
-  int first_;
+  int sent_ {};
+  int first_ {};
 };
 
 #endif /* TAO_NOTIFY_SEQUENCE_PUSH_CONSUMER_H */

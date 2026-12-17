@@ -496,7 +496,7 @@ get_ip_interfaces_win32 (size_t &count,
 
 # if defined (ACE_HAS_IPV6) && defined (SIO_ADDRESS_LIST_QUERY)
 
-  LPSOCKET_ADDRESS_LIST v6info;
+  LPSOCKET_ADDRESS_LIST v6info {};
   char *buffer;
   DWORD buflen = sizeof (SOCKET_ADDRESS_LIST) + (63 * sizeof (SOCKET_ADDRESS));
   ACE_NEW_RETURN (buffer,

@@ -41,7 +41,7 @@ Push_Iterator_Factory_i::register_callback
   // Start sending data to the client callback object.
   handler->run ();
 
-  ACE_stat file_status;
+  ACE_stat file_status {};
   if (ACE_OS::stat (pathname,
                     &file_status) == -1)
     // HTTP 1.1 "Internal Server Error".

@@ -68,9 +68,9 @@ public:
 
 private:
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
-  CORBA::ULong receive_exception_count_;
+  CORBA::ULong receive_exception_count_ {};
 };
 
 #if defined(_MSC_VER)

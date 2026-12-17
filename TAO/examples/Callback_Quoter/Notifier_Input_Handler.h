@@ -58,13 +58,13 @@ private:
   FILE *ior_output_file_;
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_;
 
   /// Naming context for the naming service.
-  CosNaming::NamingContext_var naming_context_;
+  CosNaming::NamingContext_var naming_context_ {};
 
   /// helper class for getting access to Naming Service.
   TAO_Naming_Client naming_server_;

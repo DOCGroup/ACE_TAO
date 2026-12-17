@@ -39,7 +39,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_FlReactor::wait_for_multiple_events");
-  int nfound;
+  int nfound {};
 
   do
     {
@@ -64,7 +64,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       // to wait for one or more events...
 
       // Wait for something to happen.
-      double t = 0;
+      double t {};
       if (max_wait_time != nullptr)
         {
           t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
@@ -161,7 +161,7 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
       return -1;
     }
 
-  int condition = 0;
+  int condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     {

@@ -16,8 +16,8 @@ const int DESTROYED = 1;
 const int SHUTDOWN  = 2;
 int server_status = ALIVE;
 
-int successful_calls = 0;
-int failed_calls = 0;
+int successful_calls {};
+int failed_calls {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -156,7 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 void
 set_sync_scope_policy (Messaging::SyncScope sync_scope)
 {
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 

@@ -76,8 +76,8 @@ TAO_UIPMC_Profile::decode (TAO_InputCDR& cdr)
 
   // Read and verify major, minor versions, ignoring profiles
   // whose versions we don't understand.
-  CORBA::Octet major;
-  CORBA::Octet minor;
+  CORBA::Octet major {};
+  CORBA::Octet minor {};
   if (!cdr.read_octet (major) || !cdr.read_octet (minor))
     {
       if (TAO_debug_level)
@@ -143,7 +143,7 @@ TAO_UIPMC_Profile::decode_endpoints ()
 int
 TAO_UIPMC_Profile::decode_profile (TAO_InputCDR& cdr)
 {
-  CORBA::UShort port = 0u;
+  CORBA::UShort port {};
   ACE_CString address;
   if (!cdr.read_string (address) ||
       !cdr.read_ushort (port))
@@ -266,7 +266,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   string = pos + 1;
   pos = ACE_OS::strchr (string, '-');
 
-  bool parse_group_ref_version_flag = false;
+  bool parse_group_ref_version_flag {};
 
   if (pos != nullptr)
     {
@@ -308,7 +308,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   PortableGroup::ObjectGroupId group_id =
     ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
 
-  bool has_ref_version = false;
+  bool has_ref_version {};
   PortableGroup::ObjectGroupRefVersion ref_version = 0;
   if (parse_group_ref_version_flag)
     {
@@ -800,7 +800,7 @@ TAO_UIPMC_Profile::extract_group_component (
 //#endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
   // Extract the Byte Order.
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
   {
     return -1;
@@ -809,8 +809,8 @@ TAO_UIPMC_Profile::extract_group_component (
 
   // Read and verify major, minor versions, ignoring UIPMC profiles
   // whose versions we don't understand.
-  CORBA::Octet major;
-  CORBA::Octet minor;
+  CORBA::Octet major {};
+  CORBA::Octet minor {};
 
   // Read the version. We just read it here. We don't*do any*
   // processing.
@@ -828,7 +828,7 @@ TAO_UIPMC_Profile::extract_group_component (
 
   // Decode the endpoint.
   ACE_CString address;
-  CORBA::UShort port;
+  CORBA::UShort port {};
 
   if (!cdr.read_string (address) ||
       !cdr.read_ushort (port))

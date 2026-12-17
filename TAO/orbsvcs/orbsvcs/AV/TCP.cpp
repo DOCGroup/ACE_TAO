@@ -699,7 +699,7 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
     return -1;
   }
 
-  ACE_TCHAR server[MAXHOSTNAMELEN + 16];
+  ACE_TCHAR server[MAXHOSTNAMELEN + 16] {};
 
   (void) addr.addr_to_string (server, sizeof (server));
 

@@ -375,7 +375,7 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
 {
   TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
   TAO_Profile const* profile {};
-  CORBA::ULong slot;
+  CORBA::ULong slot {};
 
   // Iterate through the tagged profiles, and
   // create acceptors for the multicast ones.
@@ -401,7 +401,7 @@ TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile, PortableGr
   // group tag.
   TAO_Tagged_Components const &components = profile->tagged_components ();
 
-  IOP::TaggedComponent tagged_component;
+  IOP::TaggedComponent tagged_component {};
   tagged_component.tag = IOP::TAG_GROUP;
 
   // Try to find it.
@@ -418,7 +418,7 @@ TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile, PortableGr
                        tagged_component.component_data.length ());
 
   // Extract the Byte Order.
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
   if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
   {
     return -1;
@@ -440,8 +440,8 @@ TAO_GOA::create_group_acceptors (CORBA::Object_ptr the_ref,
 {
   TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
   TAO_Profile const* profile {};
-  CORBA::ULong slot;
-  int num = 0;
+  CORBA::ULong slot {};
+  int num {};
 
   // Iterate through the tagged profiles, and
   // create acceptors for the multicast ones.

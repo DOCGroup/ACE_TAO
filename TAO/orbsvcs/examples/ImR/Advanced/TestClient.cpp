@@ -168,7 +168,7 @@ int TestClient::svc ()
   ACE_DEBUG((LM_DEBUG, "* Client Thread started (%d.%d.%d.%d)\n",
              threadNum, iterations_, vec_size, requestCount_));
 
-  int     i           = 0;
+  int     i {};
   size_t  objIter     = 0;
   int     requestIter = 0;
 

@@ -75,7 +75,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   // Shared data: set by writer, read by reader.
-  int data;
+  int data {};
 
   // Work time for writer.
   work_time = argc == 2 ? ACE_OS::atoi (argv[1]) : 5;

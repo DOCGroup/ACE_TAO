@@ -40,14 +40,14 @@ private:
     LongVector actual_in_long_ [16];
     StringVector actual_in_string_ [16];
 
-    unsigned expected_op_count_[16];
-    unsigned actual_op_count_[16];
-    unsigned expected_in_value_type_[16];
+    unsigned expected_op_count_[16] {};
+    unsigned actual_op_count_[16] {};
+    unsigned expected_in_value_type_[16] {};
 
-    unsigned expected_callbacks_;
-    unsigned actual_callbacks_;
+    unsigned expected_callbacks_ {};
+    unsigned actual_callbacks_ {};
 
-    unsigned servant_error_count_;
+    unsigned servant_error_count_ {};
 };
 
 #endif

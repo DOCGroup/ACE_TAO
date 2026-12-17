@@ -174,7 +174,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
   TAO_InputCDR miop_hdr (buf, n);
 
   // Check for MIOP magic bytes.
-  CORBA::Octet miop_magic_recv[sizeof miop_magic];
+  CORBA::Octet miop_magic_recv[sizeof miop_magic] {};
   miop_hdr.read_octet_array (miop_magic_recv, sizeof miop_magic_recv);
   if (miop_magic_recv[0] != miop_magic [0] ||
       miop_magic_recv[1] != miop_magic [1] ||
@@ -194,7 +194,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
     }
 
   // Check MIOP version.
-  CORBA::Octet miop_version;
+  CORBA::Octet miop_version {};
   miop_hdr.read_octet (miop_version);
   if (miop_version !=
       ((TAO_DEF_MIOP_MAJOR & 0xf) << 4) + (TAO_DEF_MIOP_MINOR & 0xf))
@@ -213,7 +213,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
       return nullptr;
     }
 
-  CORBA::Octet miop_flags;
+  CORBA::Octet miop_flags {};
   miop_hdr.read_octet (miop_flags);
 
   // Retrieve the stop packet marker.
@@ -229,10 +229,10 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
   miop_hdr.read_ulong (packet_number);
 
   // We don't use number_of_packets since it's optional in the spec.
-  CORBA::ULong number_of_packets;
+  CORBA::ULong number_of_packets {};
   miop_hdr.read_ulong (number_of_packets);
 
-  CORBA::ULong id_length;
+  CORBA::ULong id_length {};
   miop_hdr.read_ulong (id_length);
 
   if (id_length > static_cast<CORBA::ULong> (MIOP_MAX_ID_LENGTH) ||
@@ -313,10 +313,10 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
           TAO_PG::UIPMC_Recv_Packet_Cleanup_Guard guard (this);
 
           ACE_INET_Addr from_addr;
-          CORBA::UShort packet_length;
-          CORBA::ULong packet_number = 0;
-          bool stop_packet = false;
-          u_long id_hash;
+          CORBA::UShort packet_length {};
+          CORBA::ULong packet_number {};
+          bool stop_packet {};
+          u_long id_hash {};
 
           char *start_data =
             this->recv_packet (aligned_buf, MIOP_MAX_DGRAM_SIZE, from_addr,
@@ -350,7 +350,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
                           id_hash));
             }
 
-          TAO_PG::UIPMC_Recv_Packet *packet = nullptr;
+          TAO_PG::UIPMC_Recv_Packet *packet {};
           if (this->incomplete_.find (id_hash, packet) == -1)
             {
               ACE_NEW_THROW_EX (packet,
@@ -549,7 +549,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
 
       // Make a node of the message block.
       TAO_Queued_Data qd (std::addressof (message_block));
-      size_t mesg_length = 0;
+      size_t mesg_length {};
 
       // Parse the incoming message for validity. The check needs to be
       // performed by the messaging objects.

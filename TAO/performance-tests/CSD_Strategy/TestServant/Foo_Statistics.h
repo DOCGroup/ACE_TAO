@@ -24,8 +24,8 @@ class CSD_PT_TestServant_Export Foo_Statistics
 
 
   private:
-    unsigned num_clients_;
-    unsigned num_loops_;
+    unsigned num_clients_ {};
+    unsigned num_loops_ {};
     unsigned expected_[5];
     unsigned actual_[5];
 };

@@ -197,7 +197,7 @@ private:
   CHAR_TYPE **argv_;
 
   /// The element in <temp_> we're currently examining.
-  int current_index_;
+  int current_index_ {};
 
   /// The index of @c argv_ in which we'll stick the next unknown
   /// argument.
@@ -208,7 +208,7 @@ private:
   /** This is not really the "front" at all.  It's the point after
    * which the unknown arguments end and at which the known arguments begin.
    */
-  int front_;
+  int front_ {};
 };
 
 using ACE_Arg_Shifter = ACE_Arg_Shifter_T<ACE_TCHAR>;

@@ -110,7 +110,7 @@ private:
    * Data up to @c offset has been sent already, only the
    * [offset_,size_) range remains to be sent.
    */
-  size_t offset_;
+  size_t offset_ {};
 
   /// The buffer containing the complete message.
   char *buffer_;

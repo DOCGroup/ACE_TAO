@@ -284,7 +284,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif /* ! ACE_WIN32 */
 
   // Wait till we are done.
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG, "Process exit with status %d\n", status));
 

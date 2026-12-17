@@ -159,7 +159,7 @@ protected:
 
   /// Maximum size of the array, i.e., the total number of @c T elements
   /// in @c array_.
-  size_type max_size_;
+  size_type max_size_ {};
 
   /**
    * Current size of the array.  This starts out being == to
@@ -168,7 +168,7 @@ protected:
    * keeping track of both sizes is to avoid reallocating memory if we
    * don't have to.
    */
-  size_type cur_size_;
+  size_type cur_size_ {};
 
   /// Pointer to the array's storage buffer.
   value_type * array_ {};
@@ -218,7 +218,7 @@ public:
 
 private:
   /// Pointer to the current item in the iteration.
-  size_t current_;
+  size_t current_ {};
 
   /// Pointer to the Array we're iterating over.
   ACE_Array_Base<T> &array_;

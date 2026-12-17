@@ -3,7 +3,7 @@
 #include "tao/LocalObject.h"
 #include "tao/ORBInitializer_Registry.h"
 
-PortableInterceptor::SlotId slot_id;
+PortableInterceptor::SlotId slot_id {};
 
 class ORB_Initializer : public virtual PortableInterceptor::ORBInitializer,
                         public virtual ::CORBA::LocalObject
@@ -35,11 +35,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableInterceptor::Current_var pic (
       PortableInterceptor::Current::_narrow (pic_obj.in ()));
 
-    CORBA::Any in;
+    CORBA::Any in {};
     in <<= CORBA::ULong (1);
     pic->set_slot (slot_id, in);
 
-    CORBA::ULong v (0);
+    CORBA::ULong v {};
     CORBA::Any_var out = pic->get_slot (slot_id);
     out >>= v;
 

@@ -37,7 +37,7 @@ run_thread (void *)
 {
   for (int x = 0; x < iterations; x++)
     {
-      int y = 0;
+      int y {};
       for (; y < reads; y++)
         {
           if (global_rlock->acquire () == -1)

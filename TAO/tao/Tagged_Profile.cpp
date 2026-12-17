@@ -88,7 +88,7 @@ TAO_Tagged_Profile::unmarshall_object_key_i (TAO_InputCDR &input)
 {
   CORBA::Boolean hdr_status = input.good_bit ();
 
-  CORBA::Long key_length = 0;
+  CORBA::Long key_length {};
   hdr_status = hdr_status && input.read_long (key_length);
 
   if (hdr_status)
@@ -138,7 +138,7 @@ TAO_Tagged_Profile::unmarshall_ref_addr_i (TAO_InputCDR &input)
    */
 
   // First read the profile index
-  CORBA::ULong prof_index =  0;
+  CORBA::ULong prof_index {};
 
   hdr_status = hdr_status && input.read_ulong (prof_index);
 
@@ -149,7 +149,7 @@ TAO_Tagged_Profile::unmarshall_ref_addr_i (TAO_InputCDR &input)
     }
 
   // Get the length of the type_id
-  CORBA::Long id_length = 0;
+  CORBA::Long id_length {};
   hdr_status = hdr_status && input.read_long (id_length);
 
   if (hdr_status)

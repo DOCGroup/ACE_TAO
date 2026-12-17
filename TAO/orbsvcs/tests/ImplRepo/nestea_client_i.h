@@ -41,7 +41,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};
@@ -53,9 +53,9 @@ private:
   Nestea_Bookshelf_ptr server_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  bool shutdown_server_;
+  bool shutdown_server_ {};
 };
 
 #endif /* NESTEA_CLIENT_I_H */

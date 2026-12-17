@@ -35,9 +35,9 @@ public:
   char const *key_name1_ {};
   char const *key_name2_ {};
   char const *tty_name_ {};
-  int idle_time_;
-  int active_count_;
-  int inactive_count_;
+  int idle_time_ {};
+  int active_count_ {};
+  int inactive_count_ {};
   Drwho_Node *next_ {};
 };
 

@@ -24,9 +24,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
-  CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotifyChannelAdmin::ChannelID id {};
+  CosNotification::QoSProperties initial_qos {};
+  CosNotification::AdminProperties initial_admin {};
 
   initial_admin.length (4);
 
@@ -49,14 +49,14 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   naming_context->rebind (name, ec.in ());
 
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
     CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (ifgop, adminid);
 
-  CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
+  CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
@@ -97,7 +97,7 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   std::cout << "Message:      " << message << std::endl;
 
   // Event Definition
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup ("OCI_TAO");

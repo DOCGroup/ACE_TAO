@@ -12,7 +12,7 @@
 int send_multicast (ACE_INET_Addr const &mcast_addr)
 {
   const char *message = "this is the message!\n";
-  ACE_SOCK_Dgram_Mcast udp;
+  ACE_SOCK_Dgram_Mcast udp {};
   if (-1 == udp.join (mcast_addr))
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -33,7 +33,7 @@ int send_multicast (ACE_INET_Addr const &mcast_addr)
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr nop;
+  ACE_INET_Addr nop {};
   send_multicast (nop);
   return 0;
 }

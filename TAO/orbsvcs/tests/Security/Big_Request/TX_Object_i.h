@@ -33,7 +33,7 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  DataSeq data_;
+  DataSeq data_ {};
 };
 
 #endif  /* TX_OBJECT_I_H */

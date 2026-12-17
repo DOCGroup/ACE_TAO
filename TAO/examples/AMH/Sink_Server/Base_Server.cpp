@@ -29,7 +29,7 @@ Base_Server::parse_args ()
   // systems!!! ***
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("o:"));
   int c;
-  int count_argv = 0;
+  int count_argv {};
 
   while ((c = get_opts ()) != -1)
     {

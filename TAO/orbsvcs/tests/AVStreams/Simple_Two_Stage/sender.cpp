@@ -227,7 +227,7 @@ Sender::init (int argc,
 
   // Set the address of the ftp client.
   ACE_INET_Addr addr;
-  char buf [BUFSIZ];
+  char buf [BUFSIZ] {};
 
   if (address_ != nullptr)
     addr.set (address_);
@@ -369,7 +369,7 @@ Sender::pace_data ()
               elapsed_timer.stop ();
 
               // Get the time elapsed after sending the previous frame.
-              ACE_Time_Value elapsed_time;
+              ACE_Time_Value elapsed_time {};
               elapsed_timer.elapsed_time (elapsed_time);
 
               if (TAO_debug_level > 0)

@@ -37,7 +37,7 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
   // XXX Can we (should we) include the scope id for IPv6 addresses?
   char hoststr[MAXHOSTNAMELEN+1];
 
-  bool result = false;
+  bool result {};
   if (ipaddr_format == 0)
     {
       result = (this->get_host_name (hoststr, MAXHOSTNAMELEN+1) == 0);
@@ -411,7 +411,7 @@ ACE_INET_Addr::set (u_short port_number,
       return 0;
     }
 
-  addrinfo hints;
+  addrinfo hints {};
   ACE_OS::memset (&hints, 0, sizeof hints);
   hints.ai_family = address_family;
   // The ai_flags used to contain AI_ADDRCONFIG as well but that prevented

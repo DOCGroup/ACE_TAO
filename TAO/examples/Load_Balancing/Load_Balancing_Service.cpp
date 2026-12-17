@@ -123,7 +123,7 @@ Load_Balancing_Service::~Load_Balancing_Service ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Load_Balancing_Service factory;
 
   if (factory.init (argc, argv) == -1)

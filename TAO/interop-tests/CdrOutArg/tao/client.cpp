@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Long lv;
+      CORBA::Long lv {};
       CORBA::Long_out arg (lv);
 
       server->get_out (arg);

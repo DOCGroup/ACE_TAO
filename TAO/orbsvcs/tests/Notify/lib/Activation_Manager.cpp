@@ -8,11 +8,11 @@
 
 TAO_Notify_Tests_Activation_Manager::TAO_Notify_Tests_Activation_Manager ()
   : barrier_ (0)
-  , active_suppliers_ (0)
-  , active_consumers_ (0)
+  , active_suppliers_ {}
+  , active_consumers_ {}
   , active_done_ (lock_)
   , ior_output_file_ (0)
-  , started_ (0)
+  , started_ {}
   , started_condition_ (lock_)
 {
   LOOKUP_MANAGER->_register (this);
@@ -189,11 +189,11 @@ TAO_Notify_Tests_Activation_Manager::activate_suppliers ()
 void
 TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
 {
-  char hostname[MAXHOSTNAMELEN];
+  char hostname[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (hostname, MAXHOSTNAMELEN);
 
   /// dump suppliers:
-  ACE_TCHAR msg[BUFSIZ];
+  ACE_TCHAR msg[BUFSIZ] {};
   ACE_OS::sprintf (msg, ACE_TEXT("# Stats generated on %s\n"), hostname);
 
   TAO_Notify_Tests_PeriodicSupplier_Iterator sup_iter(this->supplier_map_);

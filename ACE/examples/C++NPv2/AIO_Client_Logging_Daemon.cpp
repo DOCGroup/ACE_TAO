@@ -181,11 +181,11 @@ void AIO_Input_Handler::handle_read_stream
   else if (mblk_->length () == LOG_HEADER_SIZE) {
     ACE_InputCDR cdr (mblk_);
 
-    ACE_CDR::Boolean byte_order;
+    ACE_CDR::Boolean byte_order {};
     cdr >> ACE_InputCDR::to_boolean (byte_order);
     cdr.reset_byte_order (byte_order);
 
-    ACE_CDR::ULong length;
+    ACE_CDR::ULong length {};
     cdr >> length;
 
     mblk_->size (length + LOG_HEADER_SIZE);

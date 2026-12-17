@@ -273,7 +273,7 @@ protected:
   ACE_Node<T> *head_ {};
 
   /// Current size of the queue.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Allocation Strategy of the queue.
   ACE_Allocator *allocator_ {};

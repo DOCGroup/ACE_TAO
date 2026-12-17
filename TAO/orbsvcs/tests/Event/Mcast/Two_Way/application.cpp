@@ -124,11 +124,11 @@ private:
   Timeout_Handler timeout_handler_;
 
   /// Number of heartbeats we sent so far.
-  size_t n_timeouts_;
+  size_t n_timeouts_ {};
 
   /// Info we keep on each HEARTBEAT source.
   typedef struct {
-    pid_t pid;
+    pid_t pid {};
     char hostname [MAXHOSTNAMELEN];
     int total;
   } HEARTBEAT_SOURCE_ENTRY;

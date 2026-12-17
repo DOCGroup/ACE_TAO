@@ -38,14 +38,14 @@ public:
   /// Return the pointer to the copy of our ORB
   CORBA::ORB_ptr orb ();
 private:
-  CORBA::Object_var object_primary_;
-  CORBA::Object_var object_secondary_;
+  CORBA::Object_var object_primary_ {};
+  CORBA::Object_var object_secondary_ {};
 
   /// The merged IOR set
-  CORBA::Object_var merged_set_;
+  CORBA::Object_var merged_set_ {};
 
   /// Our ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /*TEST_FT_IOGR_MANAGER_H */

@@ -340,16 +340,16 @@ private:
   Task_State *ts_ {};
 
   /// number used for cubing.
-  u_int num_;
+  u_int num_ {};
 
   /// unique id of the task
-  u_int id_;
+  u_int id_ {};
 
   /// count of the number of calls made.
-  u_int call_count_;
+  u_int call_count_ {};
 
   /// number of calls that failed.
-  u_int error_count_;
+  u_int error_count_ {};
 
   /// ACE Unbounded set holding the latency values for all the
   /// requests of this thread.
@@ -359,13 +359,13 @@ private:
   MT_Cubit_Timer *timer_ {};
 
   /// frequency of CORBA requests.
-  ACE_timer_t frequency_;
+  ACE_timer_t frequency_ {};
 
   /// aggregate latency of the requests.
-  ACE_timer_t latency_;
+  ACE_timer_t latency_ {};
 
   // command-line arguments.
-  int argc_;
+  int argc_ {};
   ACE_TCHAR **argv_ {};
 };
 

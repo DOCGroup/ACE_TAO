@@ -264,10 +264,10 @@ private:
   TAO_GIOP_Fragmentation_Strategy * const fragmentation_strategy_;
 
   /// Are there more data fragments to come?
-  bool more_fragments_;
+  bool more_fragments_ {};
 
   /// Request ID for the request currently being marshaled.
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Stub object associated with the request.
   TAO_Stub * stub_ {};

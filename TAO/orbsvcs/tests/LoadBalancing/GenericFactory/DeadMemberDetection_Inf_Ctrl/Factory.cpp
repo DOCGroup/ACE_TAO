@@ -64,7 +64,7 @@ Factory::delete_object (
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T delete_object \n"));
   ACE_OS::sleep (10);
-  CORBA::ULong my_fcid = 0;
+  CORBA::ULong my_fcid {};
 
   if (fcid >>= my_fcid)
     {

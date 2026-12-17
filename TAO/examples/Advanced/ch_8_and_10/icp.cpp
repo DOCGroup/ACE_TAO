@@ -26,7 +26,7 @@ struct DeviceState {                // State for a device
     DeviceType      type;
     char const *    model {};
     string          location;
-    short           nominal_temp;   // For thermostats only
+    short           nominal_temp {};   // For thermostats only
 };
 using StateMap = std::map<unsigned long, DeviceState>;
 
@@ -67,7 +67,7 @@ ICP_online(unsigned long id)
         return -1;                      // Already exists
 
     // Fill in state.
-    DeviceState ds;
+    DeviceState ds {};
     ds.type = (id % 2) ? thermometer : thermostat;
     ds.model = (ds.type == thermometer)
                 ? "Sens-A-Temp" : "Select-A-Temp";
@@ -112,7 +112,7 @@ long
 vary_temp (long temp)
 {
     long r = ACE_OS::rand() % 50;
-    long delta;
+    long delta {};
     if (r < 5)
       {
         delta = 3;
@@ -174,8 +174,8 @@ static
 long
 actual_temp(const StateMap::iterator & pos)
 {
-    long sum = 0;
-    long count = 0;
+    long sum {};
+    long count {};
     StateMap::iterator where = std::find_if(
                                     dstate.begin(), dstate.end(),
                                     ThermostatInSameRoom(pos)

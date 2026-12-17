@@ -1464,7 +1464,7 @@ TAO_IMR_Op_Register::run ()
       else if (this->set_command_line_ &&
               (options->activator.in () == 0 || *options->activator.in () == 0))
         {
-          char host_name[MAXHOSTNAMELEN + 1];
+          char host_name[MAXHOSTNAMELEN + 1] {};
           ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
           options->activator = CORBA::string_dup (host_name);
           if (!this->quiet_)

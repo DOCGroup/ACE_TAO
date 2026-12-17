@@ -35,7 +35,7 @@ class Client
   CORBA::ORB_var orb_;
   Test_var test_obj_;
   Test_var management_;
-  Flushing_Strategy flush_strategy_;
+  Flushing_Strategy flush_strategy_ {};
 
   Test_var test_obj_none_timeout_;
   Test_var test_obj_eager_timeout_;

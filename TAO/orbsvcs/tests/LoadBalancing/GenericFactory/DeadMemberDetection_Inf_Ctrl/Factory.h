@@ -43,7 +43,7 @@ public:
 
 private:
   /// The factory creation id.
-  CORBA::ULong fcid_;
+  CORBA::ULong fcid_ {};
 
   /// Tracks the FactoryCreationIds managed by this factory.
   Factory_Map factory_map_;

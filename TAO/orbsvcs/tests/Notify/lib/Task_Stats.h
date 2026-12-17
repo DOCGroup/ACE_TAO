@@ -67,24 +67,24 @@ class TAO_NOTIFY_TEST_Export Task_Stats
 
  protected:
   /// Base and end times
-  ACE_UINT64 base_time_;
-  ACE_UINT64 end_time_;
+  ACE_UINT64 base_time_ {};
+  ACE_UINT64 end_time_ {};
 
   /// The maximum number of samples
-  size_t max_samples_;
+  size_t max_samples_ {};
 
   /// The number of samples
-  size_t samples_count_;
+  size_t samples_count_ {};
 
   /// The samples : the time of invocation. and the recorded exec. time .
   ACE_UINT64 *time_inv_;
   ACE_UINT64 *time_exec_;
 
   /// The mean of the data set.
-  ACE_UINT64 mean_;
+  ACE_UINT64 mean_ {};
 
   /// The Var^2 of the data set.
-  ACE_UINT64 var_2_;
+  ACE_UINT64 var_2_ {};
 };
 
 #if defined (__ACE_INLINE__)

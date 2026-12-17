@@ -197,7 +197,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
   try
     {
-      char buf[64];
+      char buf[64] {};
       ACE_OS::sprintf (buf, "thread_%lx", ACE_Utils::truncate_cast<long> ((intptr_t)this));
 
       this->orb_var_ =

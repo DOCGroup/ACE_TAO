@@ -64,8 +64,8 @@ run_test (test_ptr objref,
 {
   CORBA::Any_var result = objref->get_value (offset);
 
-  CORBA::Boolean status = 0;
-  CORBA::Long member_value = 0;
+  CORBA::Boolean status {};
+  CORBA::Long member_value {};
 
   switch (offset)
   {

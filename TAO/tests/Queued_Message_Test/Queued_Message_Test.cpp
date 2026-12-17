@@ -95,8 +95,8 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   TAO_Queued_Message *head {};
   TAO_Queued_Message *tail {};
 
-  int add_count = 0;
-  int del_count = 0;
+  int add_count {};
+  int del_count {};
 
   const int iterations = 100;
   int i;

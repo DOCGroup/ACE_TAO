@@ -18,7 +18,7 @@
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
   try
     {
       Driver driver;
@@ -173,7 +173,7 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Driver::run ()
 {
-  int error_count = 0;
+  int error_count {};
 
   switch (this->test_type_)
     {

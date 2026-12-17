@@ -293,7 +293,7 @@ namespace TAO
      * Used to determine when the factory is idle, and to avoid
      * fruitless searches for empty slots.
      */
-    size_t empty_slots_;
+    size_t empty_slots_ {};
 
     /**
      * boolean: starts false.  Set to true when it's time to quit.

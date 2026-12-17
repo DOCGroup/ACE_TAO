@@ -4,7 +4,7 @@
 
 
 const ACE_TCHAR *ior = ACE_TEXT("file://shutdown.ior");
-bool shutdown_nsmain = false;
+bool shutdown_nsmain {};
 int test_count = 10;
 
 int

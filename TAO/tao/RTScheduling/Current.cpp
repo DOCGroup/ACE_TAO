@@ -530,7 +530,7 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
   RTCORBA::PriorityMapping *pm =
     mapping_manager->mapping ();
 
-  RTCORBA::NativePriority native_priority;
+  RTCORBA::NativePriority native_priority {};
   pm->to_native (base_priority,
                  native_priority);
 

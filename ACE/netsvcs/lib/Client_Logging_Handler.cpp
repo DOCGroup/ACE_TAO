@@ -133,7 +133,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   ACE_SPIPE_Stream spipe;
   spipe.set_handle (handle);
-  int flags = 0;
+  int flags {};
 
   // We've got a framed IPC mechanism, so we can just to a <recv>.
   ssize_t result = spipe.recv (std::addressof (header_msg),

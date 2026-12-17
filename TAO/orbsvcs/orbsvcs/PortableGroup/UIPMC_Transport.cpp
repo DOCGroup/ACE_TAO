@@ -94,7 +94,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
     {
       // How much of the previously sent data have we had time to send?
       ACE_Time_Value const how_long = now - this->time_last_sent_;
-      ACE_UINT64 how_long_in_micro_seconds = 0u;
+      ACE_UINT64 how_long_in_micro_seconds {};
       how_long.to_usec (how_long_in_micro_seconds);
 
       ACE_UINT64 const octets_processed =
@@ -198,7 +198,7 @@ TAO_UIPMC_Transport::send (
   bytes_transferred = 0u;
 
   // Calculate the total number of bytes being sent.
-  u_long bytes_to_send = 0u;
+  u_long bytes_to_send {};
   for (int i = 0; i < iovcnt; ++i)
   {
     bytes_to_send += iov[i].iov_len;
@@ -301,7 +301,7 @@ TAO_UIPMC_Transport::send (
       this_fragment_iov[0].iov_base = miop_hdr.current ()->rd_ptr ();
       this_fragment_iov[0].iov_len  = MIOP_DEFAULT_HEADER_SIZE;
       int this_fragment_iovcnt = 1; // Just the MIOP Header so far!
-      u_long this_fragment_size= 0uL; // Just the payload data length (for now)
+      u_long this_fragment_size {}; // Just the payload data length (for now)
 
       // Obtain the next fragment's payload data.
       while (mb_iter.next_block (max_fragment_payload - this_fragment_size,
@@ -333,7 +333,7 @@ TAO_UIPMC_Transport::send (
       if (*packet_number == number_of_packets_required-1uL)
         *flags_field |= 0x02;
 
-      ssize_t already_sent = 0; // No data sent yet!
+      ssize_t already_sent {}; // No data sent yet!
       iovec *current_iov = this_fragment_iov;
       for (this_fragment_size+= MIOP_DEFAULT_HEADER_SIZE; // Now includes MIOP header
            this_fragment_size; // Still any data to send

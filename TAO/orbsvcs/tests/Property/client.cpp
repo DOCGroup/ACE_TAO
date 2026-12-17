@@ -167,7 +167,7 @@ Client::test_get_all_property_names ()
   // The extra ptr's and out's required to avoind SunnCC's warning
   // when foo.out () is passed to a function.
   CosPropertyService::PropertyNames_var names_var;
-  CosPropertyService::PropertyNames     *names_ptr = 0;
+  CosPropertyService::PropertyNames     *names_ptr {};
   CosPropertyService::PropertyNames_out names_out (names_ptr);
 
   CosPropertyService::PropertyNamesIterator_var iterator_var;
@@ -277,11 +277,11 @@ Client::test_get_properties ()
                           static_cast<char const*> (properties [pi].property_name.in ())));
 
               // Print the value.
-              CORBA::Char    char_val;
-              CORBA::Long    long_val;
-              CORBA::ULong  ulong_val;
-              CORBA::Float  float_val;
-              CORBA::Double double_val;
+              CORBA::Char    char_val {};
+              CORBA::Long    long_val {};
+              CORBA::ULong  ulong_val {};
+              CORBA::Float  float_val {};
+              CORBA::Double double_val {};
               char const *  string_val {};
 
               if (properties [pi].property_value >>=
@@ -471,7 +471,7 @@ Client::test_get_all_properties ()
 
               if (properties [pi].property_value.type () == CORBA::_tc_float)
                 {
-                  CORBA::Float f;
+                  CORBA::Float f {};
                   properties [pi].property_value >>= f;
                   ACE_DEBUG ((LM_DEBUG,"%f\n", f));
                 }
@@ -485,7 +485,7 @@ Client::test_get_all_properties ()
 
               if (properties [pi].property_value.type () == CORBA::_tc_long)
                 {
-                  CORBA::Long l;
+                  CORBA::Long l {};
                   properties [pi].property_value >>= l;
                   ACE_DEBUG ((LM_DEBUG,"%d\n", l));
                 }
@@ -514,21 +514,21 @@ Client::test_get_all_properties ()
               // Print the property_value.
               if (property->property_value.type () == CORBA::_tc_char)
                 {
-                  CORBA::Char c;
+                  CORBA::Char c {};
                   property->property_value >>= CORBA::Any::to_char (c);
                   ACE_DEBUG ((LM_DEBUG,"%c\n", c));
                 }
 
               if (property->property_value.type () == CORBA::_tc_short)
                 {
-                  CORBA::Short s;
+                  CORBA::Short s {};
                   property->property_value >>= s;
                   ACE_DEBUG ((LM_DEBUG,"%d\n", s));
                 }
 
               if (property->property_value.type () == CORBA::_tc_float)
                 {
-                  CORBA::Float f;
+                  CORBA::Float f {};
                   property->property_value >>= f;
                   ACE_DEBUG ((LM_DEBUG,"%f\n", f));
                 }
@@ -542,7 +542,7 @@ Client::test_get_all_properties ()
 
               if (property->property_value.type () == CORBA::_tc_long)
                 {
-                  CORBA::Long l;
+                  CORBA::Long l {};
                   property->property_value >>= l;
                   ACE_DEBUG ((LM_DEBUG,"%d\n", l));
                 }

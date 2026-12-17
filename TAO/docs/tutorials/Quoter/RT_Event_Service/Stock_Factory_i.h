@@ -20,7 +20,7 @@ public:
   Quoter::Stock_ptr get_stock (char const *symbol) override;
 
 private:
-  PortableServer::POA_var stock_factory_poa_;
+  PortableServer::POA_var stock_factory_poa_ {};
 };
 
 #endif /* TAO_TUTORIAL_QUOTER_RT_EVENT_SERVICE_STOCK_FACTORY_I_H */

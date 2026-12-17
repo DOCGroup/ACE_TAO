@@ -78,7 +78,7 @@ public:
   void print_iteration_time (const char *message);
 
 protected:
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   void start_timing ()
   {
@@ -549,7 +549,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get_options (argc, argv))
     ACE_OS::exit (-1);
 
-  ACE_utsname name;
+  ACE_utsname name {};
 
   if (ACE_OS::uname (std::addressof (name)) != -1)
     {
@@ -564,7 +564,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Calculate the time for an "empty iteration", and subtract it
   // from each test time.
-  ACE_hrtime_t iteration_time;
+  ACE_hrtime_t iteration_time {};
 
   Empty_Iteration_Test empty_iteration_test (timer);
   empty_iteration_test.run ();

@@ -75,7 +75,7 @@ private:
   TAO_Queued_Data *last_added_ {};
 
   /// The size of the queue
-  CORBA::ULong size_;
+  CORBA::ULong size_ {};
 
   /// Copy of our ORB Core
   TAO_ORB_Core *orb_core_;

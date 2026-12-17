@@ -16,9 +16,9 @@ const ACE_TCHAR *server2_ior = ACE_TEXT("file://server2.ior");
 const ACE_TCHAR *server1_shutdown_ior = ACE_TEXT("file://server1_shutdown.ior");
 const ACE_TCHAR *server2_shutdown_ior = ACE_TEXT("file://server2_shutdown.ior");
 
-CORBA::ORB_var orb;
-Demo::HelloWorld_var server1_shutdownObj;
-Demo::HelloWorld_var server2_shutdownObj;
+CORBA::ORB_var orb {};
+Demo::HelloWorld_var server1_shutdownObj {};
+Demo::HelloWorld_var server2_shutdownObj {};
 int test_duration = 30;
 bool reconnected = false;
 bool caught_exception = false;
@@ -47,7 +47,7 @@ public:
     else
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("ClientTask start.\n")));
-      int i = 0;
+      int i {};
       ACE_Time_Value due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
 
     while (ACE_OS::gettimeofday () < due)

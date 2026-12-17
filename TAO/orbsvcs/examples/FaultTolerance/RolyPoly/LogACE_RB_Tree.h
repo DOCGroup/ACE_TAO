@@ -36,7 +36,7 @@ public:
     //
     Map_ &m = const_cast<Map_ &> (map_);
 
-    RecordValueType tmp;
+    RecordValueType tmp {};
 
     return m.find (ri, tmp) == 0;
   }

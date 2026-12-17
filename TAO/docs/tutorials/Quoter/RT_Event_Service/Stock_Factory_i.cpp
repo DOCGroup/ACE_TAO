@@ -67,7 +67,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
     char symbol[max_symbol_length];
     const int max_full_name_length = 64;
     char full_name[max_full_name_length];
-    double price;
+    double price {};
 
     cin.getline (symbol, max_symbol_length, '\n');
     cin.getline (full_name, max_full_name_length, '\n');

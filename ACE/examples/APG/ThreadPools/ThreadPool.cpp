@@ -36,7 +36,7 @@ public:
 
   int svc () override
   {
-    ACE_Thread_ID id;
+    ACE_Thread_ID id {};
     thread_id_ = id;
     while (1)
       {
@@ -84,7 +84,7 @@ private:
   }
 
   IManager *manager_;
-  ACE_Thread_ID thread_id_;
+  ACE_Thread_ID thread_id_ {};
 };
 
 // Listing 1 code/ch16
@@ -126,7 +126,7 @@ public:
           }
 
         // Choose a worker.
-        Worker *worker = 0;
+        Worker *worker {};
         {
           ACE_GUARD_RETURN (ACE_Thread_Mutex,
                             worker_mon, this->workers_lock_, -1);

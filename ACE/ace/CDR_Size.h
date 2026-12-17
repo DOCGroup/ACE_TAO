@@ -155,7 +155,7 @@ private:
   bool good_bit_;
 
   /// Current size.
-  size_t size_;
+  size_t size_ {};
 
 protected:
   /// GIOP version information

@@ -92,7 +92,7 @@ public:
                                                         TAO_AV_Flow_Handler *handler,
                                                         TAO_AV_Transport *transport);
   virtual char const *control_flow_factory ();
-  int ref_count;
+  int ref_count {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -20,7 +20,7 @@ My_DII_Reply_Handler::~My_DII_Reply_Handler()
 void
 My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
 {
-  CORBA::NVList_var opList;
+  CORBA::NVList_var opList {};
 
   if (!CORBA::is_nil (this->response_handler_.in ()))
   {

@@ -94,7 +94,7 @@ private:
 
 private:
   int shutdown_;
-  ACE_thread_t current_leader_;
+  ACE_thread_t current_leader_ {};
   ACE_Thread_Mutex leader_lock_;
   ACE_Unbounded_Queue<Follower*> followers_;
   ACE_Thread_Mutex followers_lock_;
@@ -189,7 +189,7 @@ LF_ThreadPool::elect_new_leader ()
                         this->followers_lock_,
                         -1);
       // Get the old follower.
-      Follower *fw;
+      Follower *fw {};
       if (this->followers_.dequeue_head (fw) != 0)
       {
         return -1;

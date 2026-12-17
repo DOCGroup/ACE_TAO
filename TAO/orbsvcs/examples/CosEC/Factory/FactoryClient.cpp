@@ -54,13 +54,13 @@ protected:
   char const* factory_name_;
   // The name of the factory registered with the naming service.
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The ORB that we use.
 
-  CosNaming::NamingContext_var naming_context_;
+  CosNaming::NamingContext_var naming_context_ {};
   // Handle to the name service.
 
-  CosEventChannelFactory::ChannelFactory_var factory_;
+  CosEventChannelFactory::ChannelFactory_var factory_ {};
   // object from naming service.
 
   int use_naming_service;

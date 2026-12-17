@@ -251,11 +251,11 @@ private:
    * ORB::run), and the same leader could show up multiple times as it
    * receives nested upcalls and sends more requests.
    */
-  int leaders_;
+  int leaders_ {};
 
   /// Count the number of active clients, this is useful to know when
   /// to deactivate the reactor
-  int clients_;
+  int clients_ {};
 
   /// The reactor
   ACE_Reactor *reactor_ {};
@@ -265,13 +265,13 @@ private:
   /// wait strategy along with the dynamic thread pool, this is the case. It is
   /// still possible for a client leader to emerge in the case when no additional
   /// threads may be generated.
-  bool avoid_client_leader_;
+  bool avoid_client_leader_ {};
 
   /// Is a client thread the current leader?
-  int client_thread_is_leader_;
+  int client_thread_is_leader_ {};
 
   /// Are server threads waiting for the client leader to complete?
-  int event_loop_threads_waiting_;
+  int event_loop_threads_waiting_ {};
 
   /// Condition variable for server threads waiting for the client
   /// leader to complete.

@@ -69,7 +69,7 @@ private:
 
   /// Pseudo-reference to the ORB this interceptor is registered
   /// with.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The number of requests intercepted by this interceptor.
   CORBA::ULong request_count_;

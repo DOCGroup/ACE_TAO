@@ -42,7 +42,7 @@ private:
   size_t request_size_;
 
   char filename_[BUFSIZ];
-  size_t response_size_;
+  size_t response_size_ {};
 };
 
 /**

@@ -43,10 +43,10 @@ private:
   /// Server reference used for invocations.
   Test_var server_;
 
-  int niterations_;
+  int niterations_ {};
   // The number of iterations on each client thread.
 
-  int id_;
+  int id_ {};
   // The application ID for this thread...
 
   /// Per-thread throughput statistics.

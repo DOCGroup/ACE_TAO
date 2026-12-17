@@ -34,7 +34,7 @@ ACE_CDR::Boolean
 IBM1047_ISO8859::read_string (ACE_InputCDR& in,
                               ACE_CDR::Char *& x)
 {
-  ACE_CDR::ULong len;
+  ACE_CDR::ULong len {};
 
   in.read_ulong (len);
 

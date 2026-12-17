@@ -123,13 +123,13 @@ private:
   ACE_UINT32 *ssrc_list_;
 
   /// The number of ssrc's that are leaving the session (1 for non-mixers).
-  unsigned char ssrc_list_length_;
+  unsigned char ssrc_list_length_ {};
 
   /// An optional reason for leaving the session.
-  char reason_[256];
+  char reason_[256] {};
 
   /// The number of bytes in the reason for leaving the session.
-  unsigned char reason_length_;
+  unsigned char reason_length_ {};
 };
 
 /**
@@ -331,7 +331,7 @@ private:
 
   /// The number of chunks contained in this packet.
   /// 1 for end systems, 1+ for mixers
-  unsigned long num_chunks_;
+  unsigned long num_chunks_ {};
 
 //  unsigned long num_items_;
 

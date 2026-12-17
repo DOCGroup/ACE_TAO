@@ -38,10 +38,10 @@ private:
   CORBA::Object_var to_;
 
   /// How much requests to pass thru before forwarding.
-  CORBA::ULong request_pass_count_;
+  CORBA::ULong request_pass_count_ {};
 
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 };
 
 #endif  /* TEST_I_H */

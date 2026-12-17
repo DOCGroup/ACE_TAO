@@ -53,10 +53,10 @@ Service::call_are_you_there (Test::Callback_ptr callback)
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling are_you_there\n"));
   int const iterations = 10;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
-      CORBA::String_var outstr;
+      CORBA::String_var outstr {};
       CORBA::String_out out_str (outstr.out ());
       try
         {
@@ -78,7 +78,7 @@ Service::call_test_oneway (Test::Callback_ptr callback)
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling test_oneway\n"));
   int const iterations = 10;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
       try

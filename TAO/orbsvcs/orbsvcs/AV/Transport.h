@@ -351,7 +351,7 @@ public:
   virtual int match_protocol (char const *protocol_string);
   virtual TAO_AV_Acceptor *make_acceptor ();
   virtual TAO_AV_Connector *make_connector ();
-  int ref_count;
+  int ref_count {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

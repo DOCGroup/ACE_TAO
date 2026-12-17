@@ -73,7 +73,7 @@ private:
   TAO_Time_Service_Server *time_service_server_impl_ {};
 
   /// Reference of the time server.
-  CosTime::TimeService_var time_service_server_;
+  CosTime::TimeService_var time_service_server_ {};
 
   /// Naming context for the Naming Service.
   CosNaming::NamingContext_var time_service_server_context_;

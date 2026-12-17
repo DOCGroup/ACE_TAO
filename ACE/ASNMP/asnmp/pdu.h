@@ -146,33 +146,33 @@ protected:
   Vb *vbs_[MAX_VBS];
 
   /// count of Vbs
-  int vb_count_;
+  int vb_count_ {};
 
   /// SMI error status
-  int error_status_;
+  int error_status_ {};
 
   /// SMI error index
-  int error_index_;
+  int error_index_ {};
 
   /// valid boolean status of object construction
   /// SMI request id
-  int validity_;
-  unsigned long request_id_;
+  int validity_ {};
+  unsigned long request_id_ {};
 
   /// derived at run time based on request type
-  unsigned short pdu_type_;
+  unsigned short pdu_type_ {};
 
   /**
     * a timestamp associated with an infor
     * for notify Pdu objects only
     * traps & notifies
     */
-  TimeTicks notify_timestamp_;
+  TimeTicks notify_timestamp_ {};
 
   /// an id
-  Oid notify_id_;
+  Oid notify_id_ {};
 
-  Oid notify_enterprise_;
+  Oid notify_enterprise_ {};
 
 private:
   /// buffer for to_string()
