@@ -20,7 +20,9 @@ Parse_HTTP_Response::Parse_HTTP_Response (char const *response)
 Parse_HTTP_Response::~Parse_HTTP_Response ()
 {
   if (this->response_)
+  {
     ACE_OS::free (this->response_);
+  }
   this->response_ = 0;
   this->code_str_ = 0;
   this->version_ = 0;
@@ -46,17 +48,23 @@ Parse_HTTP_Response::init (char const *response)
       char *p = this->response_;
 
       while (*p == ' ' || *p == '\t')
-        p++;
+        {
+          p++;
+        }
 
       this->version_ = p++;
 
       while (*p != ' ' && *p != '\t')
-        p++;
+        {
+          p++;
+        }
 
       *p++ = '\0';
 
       while (*p == ' ' || *p == '\t')
-        p++;
+        {
+          p++;
+        }
 
       this->code_str_ = p;
 

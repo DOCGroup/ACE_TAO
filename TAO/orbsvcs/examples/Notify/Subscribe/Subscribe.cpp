@@ -316,15 +316,21 @@ Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::Struct
   for (CORBA::ULong i = 0; i < expected_subscription_.length (); i++)
   {
     if ( std::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
+    {
       found = true;
+    }
   }
 
   if (found)
-    ACE_DEBUG ((LM_DEBUG, "Structured Subscribe Consumer %d received subscribed event, domain = %s, type =  %s\n",
-                this->proxy_supplier_id_, domain_name, type_name));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Structured Subscribe Consumer %d received subscribed event, domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_, domain_name, type_name));
+    }
   else
-    ACE_ERROR ((LM_ERROR, "Error: Structured Subscribe Consumer %d received not subscribed event , domain = %s, type =  %s\n",
-                this->proxy_supplier_id_, domain_name, type_name));
+    {
+      ACE_ERROR ((LM_ERROR, "Error: Structured Subscribe Consumer %d received not subscribed event , domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_, domain_name, type_name));
+    }
 
   if (++g_result_count == EVENT_COUNT)
     subscribe_->done ();

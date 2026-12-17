@@ -62,14 +62,18 @@ static void
 do_drwho (SMR_Server &smr_server)
 {
   if (smr_server.receive () == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                Options::program_name));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  Options::program_name));
+    }
 
   if (smr_server.send () == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                Options::program_name));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  Options::program_name));
+    }
 }
 
 // If the server is started with any argument at all then it doesn't
@@ -89,7 +93,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int inetd_controlled = started_by_inetd ();
 
   if (!inetd_controlled && Options::get_opt (Options::BE_A_DAEMON))
+  {
     ACE::daemonize ();
+  }
 
   SMR_Server smr_server (Options::port_number);
 

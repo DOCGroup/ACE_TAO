@@ -17,7 +17,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int r = server.init (argc, argv);
 
       if (r == -1)
+      {
         return 1;
+      }
       else
         {
           server.run ();

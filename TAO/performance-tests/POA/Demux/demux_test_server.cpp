@@ -63,9 +63,11 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
       temp =
         this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (temp.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to get root poa reference.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to get root poa reference.\n"),
+                            1);
+        }
 
       this->root_poa_ =
         PortableServer::POA::_narrow (temp.in ());
@@ -95,10 +97,12 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
               "Before Parse Args\n"));
 
   if (this->parse_args () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%N:%l) Demux_Test_Server::init - "
-                       "parse_args failed\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%N:%l) Demux_Test_Server::init - "
+                         "parse_args failed\n"),
+                        -1);
+    }
 
   // init the Policies used by all the POAs
   CORBA::PolicyList policies (2);
@@ -327,9 +331,11 @@ Demux_Test_Server::parse_args ()
       case 'f':
         this->ior_fp_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_fp_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case 'o':
         this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
@@ -378,8 +384,10 @@ Demux_Test_Server::parse_args ()
       // open default IOR file
       this->ior_fp_ = ACE_OS::fopen ("ior.dat", "w");
       if (this->ior_fp_ == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to open file ior.dat for writing\n"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to open file ior.dat for writing\n"), -1);
+        }
     }
   return 0;
 }
@@ -390,10 +398,12 @@ Demux_Test_Server::init_naming_service ()
 {
   // Initialize the naming services
   if (this->my_name_client_.init (this->orb_.in ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize "
-                       "the ACE_Naming_Client.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to initialize "
+                         "the ACE_Naming_Client.\n"),
+                        -1);
+    }
 
   // success
   return 0;

@@ -39,12 +39,18 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
 
   bool result = false;
   if (ipaddr_format == 0)
-    result = (this->get_host_name (hoststr, MAXHOSTNAMELEN+1) == 0);
+    {
+      result = (this->get_host_name (hoststr, MAXHOSTNAMELEN+1) == 0);
+    }
   else
-    result = (this->get_host_addr (hoststr, MAXHOSTNAMELEN+1) != nullptr);
+    {
+      result = (this->get_host_addr (hoststr, MAXHOSTNAMELEN+1) != nullptr);
+    }
 
   if (!result)
-    return -1;
+    {
+      return -1;
+    }
 
   size_t total_len =
     std::strlen (hoststr)
@@ -61,7 +67,9 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
 #endif // ACE_HAS_IPV6
 
   if (size < total_len)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::snprintf (s, size, format,
                       ACE_TEXT_CHAR_TO_TCHAR (hoststr),
@@ -102,7 +110,9 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
 
   if (this->get_type () != sap.get_type ()
       || this->get_size () != sap.get_size ())
-    return false;
+    {
+      return false;
+    }
 
   return (ACE_OS::memcmp (std::addressof (this->inet_addr_),
                           &sap.inet_addr_,
@@ -152,7 +162,9 @@ ACE_INET_Addr::next ()
 {
   if (this->inet_addrs_.empty () ||
       this->inet_addrs_iter_ == this->inet_addrs_.end ())
-    return false;
+    {
+      return false;
+    }
 
   union ip46 next_a = *this->inet_addrs_iter_++;
   this->set_addr (&next_a, sizeof (next_a));
@@ -177,7 +189,9 @@ ACE_INET_Addr &
 ACE_INET_Addr::operator= (ACE_INET_Addr const & rhs)
 {
   if (this != std::addressof (rhs))
-    this->set (rhs);
+    {
+      this->set (rhs);
+    }
   return *this;
 }
 
@@ -235,7 +249,9 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
           *cp_pos = '\0'; // blank out ']'
           ++ip_addr; // skip over '['
           if (cp_pos[1] == ':')
-            port_p = cp_pos + 1;
+            {
+              port_p = cp_pos + 1;
+            }
           else
             port_p = cp_pos; // leads to error on missing port
         }
@@ -354,12 +370,16 @@ ACE_INET_Addr::set (u_short port_number,
 
 #if defined ACE_HAS_IPV6 && defined ACE_USES_IPV4_IPV6_MIGRATION
   if (address_family == AF_UNSPEC && !ACE::ipv6_enabled ())
-    address_family = AF_INET;
+    {
+      address_family = AF_INET;
+    }
 #endif /* ACE_HAS_IPV6 && ACE_USES_IPV4_IPV6_MIGRATION */
 
 #ifdef ACE_HAS_IPV6
   if (address_family == AF_UNSPEC && ACE::ipv6_enabled ())
-    address_family = AF_INET6;
+    {
+      address_family = AF_INET6;
+    }
 
   if (address_family != AF_INET
       && ACE_OS::inet_pton (AF_INET6, host_name,
@@ -458,7 +478,9 @@ static int get_port_number_from_name (char const port_name[],
 
       // Check for overflow.
       if (port_number < 0 || port_number > ACE_MAX_DEFAULT_PORT)
+      {
         return -1;
+      }
 
       // Return the port number.  NOTE: this number must
       // be returned in network byte order!
@@ -480,7 +502,9 @@ static int get_port_number_from_name (char const port_name[],
                                          &sentry,
                                          buf);
   if (sp != nullptr)
-    port_number = sp->s_port;
+    {
+      port_number = sp->s_port;
+    }
 #endif /* ACE_LACKS_GETSERVBYNAME */
 
   return port_number;
@@ -504,11 +528,15 @@ ACE_INET_Addr::set (char const port_name[],
 
   int address_family = PF_UNSPEC;
   if (std::strcmp (protocol, "tcp") == 0)
-    address_family = AF_INET;
+    {
+      address_family = AF_INET;
+    }
 
 #  if defined (ACE_HAS_IPV6)
   if (std::strcmp (protocol, "tcp6") == 0)
-    address_family = AF_INET6;
+    {
+      address_family = AF_INET6;
+    }
 #  endif /* ACE_HAS_IPV6 */
 
   return this->set (static_cast<u_short> (port_number),
@@ -548,10 +576,12 @@ ACE_INET_Addr::ACE_INET_Addr (u_short port_number,
                  host_name,
                  1,
                  address_family) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr: %p\n"),
-                ACE_TEXT_CHAR_TO_TCHAR ((host_name == nullptr) ?
-                                        "<unknown>" : host_name)));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr: %p\n"),
+                  ACE_TEXT_CHAR_TO_TCHAR ((host_name == nullptr) ?
+                                          "<unknown>" : host_name)));
+    }
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -566,11 +596,13 @@ ACE_INET_Addr::ACE_INET_Addr (u_short port_number,
                  host_name,
                  1,
                  address_family) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr: %p\n"),
-                ACE_TEXT_WCHAR_TO_TCHAR ((host_name == nullptr) ?
-                                         ACE_TEXT_WIDE ("<unknown>") :
-                                         host_name)));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr: %p\n"),
+                  ACE_TEXT_WCHAR_TO_TCHAR ((host_name == nullptr) ?
+                                           ACE_TEXT_WIDE ("<unknown>") :
+                                           host_name)));
+    }
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -585,7 +617,9 @@ ACE_INET_Addr::set (sockaddr_in const *addr, int len)
     {
       int const maxlen = static_cast<int> (sizeof (this->inet_addr_.in4_));
       if (len > maxlen)
+      {
         len = maxlen;
+      }
       ACE_OS::memcpy (std::addressof (this->inet_addr_.in4_), addr, len);
       this->base_set (AF_INET, len);
       return 0;
@@ -595,7 +629,9 @@ ACE_INET_Addr::set (sockaddr_in const *addr, int len)
     {
       int const maxlen = static_cast<int> (sizeof (this->inet_addr_.in6_));
       if (len > maxlen)
-        len = maxlen;
+        {
+          len = maxlen;
+        }
       ACE_OS::memcpy (std::addressof (this->inet_addr_.in6_), addr, len);
       this->base_set (AF_INET6, len);
       return 0;
@@ -632,7 +668,9 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
     {
 #if defined (ACE_HAS_IPV6)
       if (map)
-        this->set_type (AF_INET6);
+        {
+          this->set_type (AF_INET6);
+        }
       else
 #endif /* ACE_HAS_IPV6 */
         this->set_type (AF_INET);
@@ -670,9 +708,11 @@ ACE_INET_Addr::ACE_INET_Addr (u_short port_number,
 {
   ACE_TRACE ("ACE_INET_Addr::ACE_INET_Addr");
   if (this->set (port_number, inet_address) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    }
 }
 
 // Creates a ACE_INET_Addr from a PORT_NAME and the remote
@@ -686,8 +726,10 @@ ACE_INET_Addr::ACE_INET_Addr (char const port_name[],
   if (this->set (port_name,
                  host_name,
                  protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    }
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -700,8 +742,10 @@ ACE_INET_Addr::ACE_INET_Addr (wchar_t const port_name[],
   if (this->set (port_name,
                  host_name,
                  protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    }
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -715,8 +759,10 @@ ACE_INET_Addr::ACE_INET_Addr (char const port_name[],
   if (this->set (port_name,
                  ACE_HTONL (inet_address),
                  protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    }
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -729,8 +775,10 @@ ACE_INET_Addr::ACE_INET_Addr (wchar_t const port_name[],
   if (this->set (port_name,
                  ACE_HTONL (inet_address),
                  protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_INET_Addr::ACE_INET_Addr")));
+    }
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -762,7 +810,9 @@ ACE_INET_Addr::get_host_name (char hostname[],
   else
     {
       if (len == 1)
+      {
         hostname[0] = '\0';
+      }
       result = -1;
     }
 
@@ -780,15 +830,19 @@ ACE_INET_Addr::get_host_name (wchar_t hostname[],
 
   // We have a build in limitation of MAXHOSTNAMELEN
   if (len > MAXHOSTNAMELEN + 1)
-    len = MAXHOSTNAMELEN + 1;
+    {
+      len = MAXHOSTNAMELEN + 1;
+    }
 
   // Call the char version
   int const result = this->get_host_name (char_hostname, len);
 
   // And copy it over, if successful
   if (result == 0)
-    ACE_OS::strcpy (hostname,
-                    ACE_Ascii_To_Wide (char_hostname).wchar_rep ());
+    {
+      ACE_OS::strcpy (hostname,
+                      ACE_Ascii_To_Wide (char_hostname).wchar_rep ());
+    }
 
   return result;
 }
@@ -803,7 +857,9 @@ ACE_INET_Addr::get_host_name () const
 
   static char name[MAXHOSTNAMELEN + 1];
   if (this->get_host_name (name, MAXHOSTNAMELEN + 1) == -1)
-    ACE_OS::strcpy (name, "<unknown>");
+    {
+      ACE_OS::strcpy (name, "<unknown>");
+    }
   return name;
 }
 
@@ -814,11 +870,15 @@ ACE_INET_Addr::set_port_number (u_short port_number,
   ACE_TRACE ("ACE_INET_Addr::set_port_number");
 
   if (encode)
-    port_number = ACE_HTONS (port_number);
+    {
+      port_number = ACE_HTONS (port_number);
+    }
 
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == AF_INET6)
-    this->inet_addr_.in6_.sin6_port = port_number;
+    {
+      this->inet_addr_.in6_.sin6_port = port_number;
+    }
   else
 #endif /* ACE_HAS_IPV6 */
     this->inet_addr_.in4_.sin_port = port_number;
@@ -889,7 +949,9 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
     {
       ACE_UINT32 ip4 = *reinterpret_cast<ACE_UINT32 const *> (ip_addr);
       if (encode)
-        ip4 = ACE_HTONL (ip4);
+        {
+          ip4 = ACE_HTONL (ip4);
+        }
 
 
       if (this->get_type () == AF_INET && map == 0) {
@@ -991,12 +1053,18 @@ ACE_INET_Addr::set_interface (char const *intf_name)
 #endif
       // check to see if the interface lookup succeeded
       if (this->inet_addr_.in6_.sin6_scope_id != 0)
-        return 0;
+        {
+          return 0;
+        }
       else
-        return -1;
+        {
+          return -1;
+        }
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 #endif /* ACE_LINUX && ACE_HAS_IPV6 */
 

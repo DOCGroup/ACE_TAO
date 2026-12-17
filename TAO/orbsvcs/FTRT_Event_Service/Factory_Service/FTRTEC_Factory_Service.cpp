@@ -55,7 +55,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) == -1)
+    {
       return -1;
+    }
 
     CORBA::Object_var obj =
       orb->resolve_initial_references ("RootPOA");

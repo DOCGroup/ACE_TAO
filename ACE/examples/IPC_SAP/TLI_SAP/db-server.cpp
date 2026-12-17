@@ -55,7 +55,9 @@ lookup_name (ACE_HANDLE handle)
   ssize_t n = stream.recv (recvline, MAXLINE, &flags);
 
   if (n == -1)
-    ACE_OS::t_error ("stream.recv error");
+    {
+      ACE_OS::t_error ("stream.recv error");
+    }
 
   employee_id = ACE_OS::atoi (recvline);
   found = 0;
@@ -69,16 +71,24 @@ lookup_name (ACE_HANDLE handle)
       }
 
   if (found == 0)
-    n = ACE_OS::sprintf (sendline, "%s", "ERROR");
+    {
+      n = ACE_OS::sprintf (sendline, "%s", "ERROR");
+    }
 
   if (stream.send (sendline, n + 1, 0) == -1)
-    ACE_OS::t_error ("stream.send error");
+    {
+      ACE_OS::t_error ("stream.send error");
+    }
 
   if (stream.sndrel () == -1)
-    ACE_OS::t_error ("stream.send error");
+    {
+      ACE_OS::t_error ("stream.send error");
+    }
 
   if (stream.close () == -1)
-    ACE_OS::t_error ("stream.close error");
+    {
+      ACE_OS::t_error ("stream.close error");
+    }
 
   return 0;
 }

@@ -116,9 +116,11 @@ ACE_Runtime_Scheduler::set (::RtecScheduler::handle_t handle,
       || rt_info_[handle - 1].quantum != quantum
       || rt_info_[handle - 1].info_type != info_type
       || rt_info_[handle - 1].threads != static_cast<CORBA::Long> (threads))
-    ORBSVCS_ERROR ((LM_ERROR,
-                "invalid data for RT_Info: %s\n",
-                (char const*)rt_info_[handle - 1].entry_point));
+    {
+      ORBSVCS_ERROR ((LM_ERROR,
+                  "invalid data for RT_Info: %s\n",
+                  (char const*)rt_info_[handle - 1].entry_point));
+    }
   // TODO: throw something here.
 }
 

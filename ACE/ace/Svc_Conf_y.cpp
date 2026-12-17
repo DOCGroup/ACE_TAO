@@ -1091,7 +1091,9 @@ ace_yysetstate:
 
 
   if (ace_yystate == ACE_YYFINAL)
+  {
     ACE_YYACCEPT;
+  }
 
   goto ace_yybackup;
 
@@ -1512,7 +1514,9 @@ ace_yyerrlab:
         {
           /* Return failure if at end of input.  */
           if (ace_yychar == ACE_YYEOF)
+          {
             ACE_YYABORT;
+          }
         }
       else
         {
@@ -1534,7 +1538,9 @@ ace_yyerrorlab:
   /* Pacify compilers when the user code never invokes ACE_YYERROR and the
      label ace_yyerrorlab therefore never appears in user code.  */
   if (0)
+  {
     ACE_YYERROR;
+  }
   ++ace_yynerrs;
 
   /* Do not reclaim the symbols of the rule whose action triggered
@@ -1571,7 +1577,9 @@ ace_yyerrlab1:
 
       /* Pop the current state because it cannot handle the error token.  */
       if (ace_yyssp == ace_yyss)
+      {
         ACE_YYABORT;
+      }
 
 
       ace_yydestruct ("Error: popping",
@@ -1642,7 +1650,9 @@ ace_yyreturnlab:
     }
 #ifndef ace_yyoverflow
   if (ace_yyss != ace_yyssa)
+  {
     ACE_YYSTACK_FREE (ace_yyss);
+  }
 #endif
 
   return ace_yyresult;

@@ -157,18 +157,28 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
   int result = ACE_Select_Reactor::register_handler_i (handle,
                                                        handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int condition = 0;
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, FL_READ);
+    {
+      ACE_SET_BITS (condition, FL_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, FL_WRITE);
+    {
+      ACE_SET_BITS (condition, FL_WRITE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, FL_EXCEPT);
+    {
+      ACE_SET_BITS (condition, FL_EXCEPT);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, FL_READ);
+    {
+      ACE_SET_BITS (condition, FL_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
     {
       ACE_SET_BITS (condition, FL_WRITE); // connected, you may write

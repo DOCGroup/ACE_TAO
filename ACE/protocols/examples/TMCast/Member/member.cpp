@@ -27,7 +27,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     else if (argv[1][0] == 's') receiver = false;
     else throw Args ();
 
-    if (!receiver) ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
+    if (!receiver)
+    {
+      ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
+    }
 
     ACE_INET_Addr const address (argv[3]);
 

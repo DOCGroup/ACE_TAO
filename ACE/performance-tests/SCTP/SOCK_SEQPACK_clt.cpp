@@ -101,7 +101,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // can access. So the histogram created in one of the *_test() functions
   // will be reported out by the report() call
   if (testResultsHistogram)
-    ACE_SCTP::report();
+    {
+      ACE_SCTP::report();
+    }
 
   return 0;
 #endif /* ACE_HAS_SCTP */
@@ -174,10 +176,12 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   else
     nagle=1;
   if (-1 == stream.set_option(IPPROTO_SCTP, SCTP_NODELAY, &nagle, sizeof nagle))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("set_option")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("set_option")),
+                        0);
+    }
 
   // prime the client and server before starting the test
   for (cnt = 0; cnt < primerIterations; ++cnt){
@@ -185,35 +189,43 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
     // TODO : The message length should be CDR encoded
     ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     if (-1 == stream.send_n (&msgLenExpressed, ACE_CDR::LONG_SIZE, nullptr, &bt))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("send_n")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("send_n")),
+                          0);
+      }
 
     // send a message
     if (-1 == stream.send_n (buf, msgLen, nullptr, &bt))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("send_n")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("send_n")),
+                          0);
+      }
 
     // block for a Short reply
     ACE_CDR::Short reply;
     if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("recv_n")),
+                         0);
+      }
   }
 
   // AFTER PRIMING THE PUMP CREATE THE HISTOGRAM
   ACE_SCTP::HIST aceStream_hist = 0;
   aceStream_hist = createHistogram(msgLen);
   if (0 == aceStream_hist)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("histogram create failed")),
-                     0);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        ACE_TEXT ("%p\n"),
+                        ACE_TEXT ("histogram create failed")),
+                       0);
+    }
 
   iovec iov[2];
   // PERFORMANCE TEST LOOP
@@ -221,10 +233,12 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
     // get the start time
     startTime = ACE_OS::gethrtime();
     if (!startTime)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("ACE_OS::gethrtime()")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("ACE_OS::gethrtime()")),
+                         0);
+      }
 
     ACE_CDR::ULong msgLenExpressed = ACE_HTONL (msgLen);
     iov[0].iov_base = reinterpret_cast<char *> (&msgLenExpressed);
@@ -233,26 +247,32 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
     iov[1].iov_len = msgLen;
 
     if (-1 == stream.sendv_n (iov, 2))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("send_n")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("send_n")),
+                          0);
+      }
 
     // block for a Short reply
     ACE_CDR::Short reply;
     if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("recv_n")),
+                         0);
+      }
 
     // get the end time
     endTime = ACE_OS::gethrtime();
     if (!endTime)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("ACE_OS::gethrtime()")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("ACE_OS::gethrtime()")),
+                         0);
+      }
 
     // compute the message latency in micro-seconds
     messageLatency_usec =
@@ -283,14 +303,18 @@ ACE_SCTP::HIST runTest(ACE_SOCK_SEQPACK_Association & stream)
 {
   size_t msgLen = 1;
   for (int i=1; i <= Options_Manager::payload_size_power_of_2; i++)
-    msgLen *= 2;
+    {
+      msgLen *= 2;
+    }
 
 
   // send a header to the server that contains test parameters
   if (sendHeader(stream) < 0)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      ACE_TEXT ("Could NOT Send CDR Encoded Header")),
-                     0);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        ACE_TEXT ("Could NOT Send CDR Encoded Header")),
+                       0);
+    }
 
   // create the forward message buffer
 

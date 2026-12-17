@@ -32,9 +32,13 @@ ACE_FIFO_Send_Msg::send (ACE_Str_Buf const &send_msg)
                       (strbuf *) 0,
                       (strbuf *) &send_msg,
                       0) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return send_msg.len;
+    {
+      return send_msg.len;
+    }
 #else
   iovec iov[2];
 
@@ -73,7 +77,9 @@ ACE_FIFO_Send_Msg::ACE_FIFO_Send_Msg (ACE_TCHAR const *fifo_name,
 {
   ACE_TRACE ("ACE_FIFO_Send_Msg::ACE_FIFO_Send_Msg");
   if (this->ACE_FIFO_Send_Msg::open (fifo_name, flags, perms, sa) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_FIFO_Send_Msg")));
+  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

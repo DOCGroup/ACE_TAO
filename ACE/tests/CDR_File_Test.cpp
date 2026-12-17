@@ -206,19 +206,23 @@ run_test (int write_file,
       n = file.send (output_mb->rd_ptr (),
                      output_mb->length ());
       if (n != (size_t) output_mb->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("send failed on %p\n"),
-                           filename),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("send failed on %p\n"),
+                             filename),
+                            -1);
+        }
     }
   else // We're reading from the file.
     {
       ACE_FILE_Info info;
       if (file.get_info (info) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("get_info failed on %p\n"),
-                           filename),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("get_info failed on %p\n"),
+                             filename),
+                            -1);
+        }
 
       ACE_OFF_T msgsize = info.size_ - 1;
 
@@ -237,19 +241,23 @@ run_test (int write_file,
       // Move the file pointer back to the beginning of the file.
       if (file.seek (0,
                      SEEK_SET) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           filename),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             filename),
+                            -1);
+        }
 
       char byte_order;
       ssize_t size = file.recv (&byte_order, 1);
       if (size != 1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Read %d bytes, rather than expected ")
-                           ACE_TEXT ("1 bytes\n"),
-                           size),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Read %d bytes, rather than expected ")
+                             ACE_TEXT ("1 bytes\n"),
+                             size),
+                            -1);
+        }
 
       // Read the cdr data from the file into the buffer.
       size = file.recv (buffer, msgsize);
@@ -287,7 +295,9 @@ run_test (int write_file,
       *ace_file_stream::instance ()->output_file () << temp;
 
       if (!(temp == cdr_test))
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Data mismatch across file\n")));
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Data mismatch across file\n")));
+        }
     }
 
   return 0;
@@ -369,10 +379,12 @@ run_main (int argc, ACE_TCHAR *argv[])
                          0,
                          ((writing) ? (O_RDWR | O_CREAT) : O_RDONLY),
                          ACE_DEFAULT_FILE_PERMS) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("connect failed for %p\n"),
-                       filename.get_path_name ()),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("connect failed for %p\n"),
+                         filename.get_path_name ()),
+                        1);
+    }
 
   CDR_Test cdr_test ('a',
                      0x00ff,
@@ -403,10 +415,12 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       file.close ();
       if (file.unlink () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("unlink failed for %p\n"),
-                           filename.get_path_name ()),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("unlink failed for %p\n"),
+                             filename.get_path_name ()),
+                            1);
+        }
     }
 
   ACE_END_TEST;

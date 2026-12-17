@@ -126,8 +126,10 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
       this->server_ = Paper_Airplane_Server::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-          "Error: invalid server key <%s>\n", this->server_key_), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+            "Error: invalid server key <%s>\n", this->server_key_), -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {

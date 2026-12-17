@@ -328,7 +328,10 @@ ReplicaController::send_reply (
       {
         CORBA::Any_var tmp = target->get_state ();
 
-        if (tmp.ptr () != nullptr) state = tmp._retn ();
+        if (tmp.ptr () != nullptr)
+        {
+          state = tmp._retn ();
+        }
       }
     }
 

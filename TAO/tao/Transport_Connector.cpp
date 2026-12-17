@@ -94,7 +94,10 @@ TAO_Connector::corbaloc_scan (char const *str, size_t &len)
     {
       len = (slash_pos - str);
     }
-  else len = comma_pos - str;
+  else
+    {
+      len = comma_pos - str;
+    }
   return this->make_profile ();
 }
 
@@ -934,9 +937,11 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("%d transports, ["),
                   count));
       for (unsigned int i = 0; i < count; i++)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("%B%C"),transport[i]->id (),
-                    (i < (count -1) ? ", " : "]\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("%B%C"),transport[i]->id (),
+                      (i < (count -1) ? ", " : "]\n")));
+        }
     }
 
   int result = -1;

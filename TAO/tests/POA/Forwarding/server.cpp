@@ -43,9 +43,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (ior_output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "output IOR file not specified\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "output IOR file not specified\n"),
+                        -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -163,7 +165,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         parse_args (argc, argv);
 
       if (result == -1)
+      {
         return -1;
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =

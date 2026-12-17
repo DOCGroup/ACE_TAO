@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_HANDLE s_handle = peer_acceptor.open (addr);
 
   if (s_handle == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "peer_acceptor.open"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "peer_acceptor.open"), -1);
+    }
 
   poll_array[0].fd = s_handle;
 
@@ -62,36 +64,48 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               // recv will not block in this case!
             if (n == -1)
-              ACE_DEBUG ((LM_DEBUG, "%p\n", "read failed"));
+              {
+                ACE_DEBUG ((LM_DEBUG, "%p\n", "read failed"));
+              }
             else if (n == 0)
               {
                 // Handle client connection shutdown.
                 if (ACE_OS::close (poll_array[handle].fd) == -1)
-                  ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+                  {
+                    ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+                  }
                 poll_array[handle].fd = -1;
 
                 if (handle + 1 == width)
                   {
                     while (poll_array[handle].fd == -1)
-                      handle--;
+                      {
+                        handle--;
+                      }
                     width = handle + 1;
                   }
               }
             else
-              ACE_DEBUG ((LM_DEBUG, "%*s\n", n, buf));
+              {
+                ACE_DEBUG ((LM_DEBUG, "%*s\n", n, buf));
+              }
           }
 
       if (ACE_BIT_ENABLED (poll_array[0].revents, POLLIN))
         {
           if (peer_acceptor.accept (new_stream) == -1)
-            ACE_DEBUG ((LM_DEBUG, "%p\n", "accept failed"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "%p\n", "accept failed"));
+            }
 
           ACE_SPIPE_Addr client;
           ACE_HANDLE n_handle = new_stream.get_handle ();
 
           if (new_stream.get_remote_addr (client) == -1)
-            ACE_DEBUG ((LM_DEBUG, "%p\n",
-                        "get_remote_addr failed"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "%p\n",
+                          "get_remote_addr failed"));
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       "n_handle = %H, uid = %d, gid = %d\n",
@@ -103,7 +117,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (ACE_OS::ioctl (n_handle,
                              I_SRDOPT, (void *) arg) == -1)
-            ACE_DEBUG ((LM_DEBUG, "%p\n", "ioctl failed"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "%p\n", "ioctl failed"));
+            }
 
           poll_array[n_handle].fd = n_handle;
 

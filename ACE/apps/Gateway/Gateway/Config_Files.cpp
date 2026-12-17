@@ -25,15 +25,21 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
     if (result == FPRT::RT_EOFILE)
-      return FPRT::RT_EOFILE;
+      {
+        return FPRT::RT_EOFILE;
+      }
     else if (result == FPRT::RT_EOLINE
              || result == FPRT::RT_COMMENT)
-      line_number++;
+      {
+        line_number++;
+      }
 
   // Get the payload type.
   result = this->getint (entry.type_);
   if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
 
   // get all the consumers.
   entry.total_consumers_ = 0;
@@ -43,9 +49,13 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
     ++entry.total_consumers_; // do nothing (should check against max...)
 
   if (result == FPRT::RT_EOLINE || result == FPRT::RT_EOFILE)
-    return FPRT::RT_SUCCESS;
+    {
+      return FPRT::RT_SUCCESS;
+    }
   else
-    return result;
+    {
+      return result;
+    }
 }
 
 FP_RETURN_TYPE
@@ -63,15 +73,21 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
     if (result == FPRT::RT_EOFILE)
-      return FPRT::RT_EOFILE;
+      {
+        return FPRT::RT_EOFILE;
+      }
     else if (result == FPRT::RT_EOLINE
              || result == FPRT::RT_COMMENT)
-      ++line_number;
+      {
+        ++line_number;
+      }
 
   // Get the hostname.
   result = this->getword (entry.host_);
   if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
 
   ACE_INT32 port;
 
@@ -82,20 +98,30 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
       // Get the proxy role, i.e., 'C' (Consumer) or 'S' (Supplier).
       result = this->getword (buf);
       if (result != FPRT::RT_SUCCESS)
-        return result;
+        {
+          return result;
+        }
       else
-        entry.connection_role_ = buf[0];
+        {
+          entry.connection_role_ = buf[0];
+        }
 
       if (entry.connection_role_ == 'C')
-        entry.remote_port_ = Options::instance ()->consumer_connector_port ();
+        {
+          entry.remote_port_ = Options::instance ()->consumer_connector_port ();
+        }
       else if (entry.connection_role_ == 'S')
-        entry.remote_port_ = Options::instance ()->supplier_connector_port ();
+        {
+          entry.remote_port_ = Options::instance ()->supplier_connector_port ();
+        }
       else
         // Yikes, this is a *weird* error!
         entry.remote_port_ = 0;
     }
   else if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
   else
     {
       entry.remote_port_ = (unsigned short) port;
@@ -103,35 +129,51 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
       // Get the proxy role, i.e., 'C' (Consumer) or 'S' (Supplier).
       result = this->getword (buf);
       if (result != FPRT::RT_SUCCESS)
-        return result;
+        {
+          return result;
+        }
       else
-        entry.connection_role_ = buf[0];
+        {
+          entry.connection_role_ = buf[0];
+        }
     }
 
   // Get the max retry delay.
   result = this->getint (entry.max_retry_timeout_);
   if (result == FPRT::RT_DEFAULT)
-    entry.max_retry_timeout_ = Options::instance ()->max_timeout ();
+    {
+      entry.max_retry_timeout_ = Options::instance ()->max_timeout ();
+    }
   else if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
 
   // Get the local port number.
   result = this->getint (port);
   if (result == FPRT::RT_DEFAULT)
     entry.local_port_ = 0; // @@ Should make this an option.
   else if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
   else
-    entry.local_port_ = (unsigned short) port;
+    {
+      entry.local_port_ = (unsigned short) port;
+    }
 
   ACE_INT32 priority;
 
   // Get the priority.
   result = this->getint (priority);
   if (result != FPRT::RT_SUCCESS)
-    return result;
+    {
+      return result;
+    }
   else
-    entry.priority_ = priority;
+    {
+      entry.priority_ = priority;
+    }
 
   return FPRT::RT_SUCCESS;
 }
@@ -157,19 +199,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Read config file line at a time.
     while ((result = connection_config_file.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
       if (result == FPRT::RT_PARSE_ERROR)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Error line %d.\n",
-                    line_number));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Error line %d.\n",
+                      line_number));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
-                    entry.connection_id_,
-                    entry.host_,
-                    entry.remote_port_,
-                    entry.connection_role_,
-                    entry.max_retry_timeout_,
-                    entry.local_port_,
-                    entry.priority_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
+                      entry.connection_id_,
+                      entry.host_,
+                      entry.remote_port_,
+                      entry.connection_role_,
+                      entry.max_retry_timeout_,
+                      entry.local_port_,
+                      entry.priority_));
+        }
 
     connection_config_file.close ();
   }

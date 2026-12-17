@@ -95,9 +95,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var str = _orb->object_to_string(callee.in ());
           FILE *output_file= ACE_OS::fopen ("ior", "w");
           if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                              "Cannot open output file for writing IOR: ior\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                "Cannot open output file for writing IOR: ior\n"),
+                                1);
+            }
           ACE_OS::fprintf (output_file, "%s", str.in ());
           ACE_OS::fclose (output_file);
         }

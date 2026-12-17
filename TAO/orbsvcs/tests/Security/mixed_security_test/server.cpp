@@ -104,7 +104,9 @@ void
 publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 {
   if (filename == nullptr || CORBA::is_nil (orb) || CORBA::is_nil (o))
+  {
     throw IORPublicationException (IORPublicationException::BAD_PARAM);
+  }
 
   CORBA::String_var ior = orb->object_to_string (o);
 

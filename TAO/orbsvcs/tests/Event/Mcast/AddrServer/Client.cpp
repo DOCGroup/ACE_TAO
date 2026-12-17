@@ -19,15 +19,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-k")) == 0)
             {
               if (argv[i+1] != 0)
+              {
                 ior = argv[++i];
+              }
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "usage:  %s "
-                               "-k <ior> "
-                               "\n",
-                               argv [0]),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "usage:  %s "
+                                 "-k <ior> "
+                                 "\n",
+                                 argv [0]),
+                                1);
+            }
         }
 
       CORBA::Object_var tmp =

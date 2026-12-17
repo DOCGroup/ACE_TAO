@@ -6,7 +6,10 @@
 #include "Logging_Event_Handler.h"
 
 int Logging_Acceptor::open (ACE_INET_Addr const &local_addr) {
-  if (acceptor_.open (local_addr) == -1) return -1;
+  if (acceptor_.open (local_addr) == -1)
+  {
+    return -1;
+  }
   return reactor ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK);
 }

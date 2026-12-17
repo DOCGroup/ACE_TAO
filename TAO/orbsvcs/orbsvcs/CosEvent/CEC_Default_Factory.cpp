@@ -102,10 +102,12 @@ TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
           iteration_type = 3;
         }
       else
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "CEC_Default_Factory - "
-                    "unknown collection modifier <%s>\n",
-                    arg));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "CEC_Default_Factory - "
+                      "unknown collection modifier <%s>\n",
+                      arg));
+        }
     }
   return (synch_type << 8) |(collection_type << 4) | iteration_type;
 }
@@ -474,7 +476,9 @@ TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -489,7 +493,9 @@ TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_TypedEventChannel *)
 {
   if (this->dispatching_ == 0)
-    return new TAO_CEC_Reactive_Dispatching ();
+    {
+      return new TAO_CEC_Reactive_Dispatching ();
+    }
   else if (this->dispatching_ == 1)
     return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
                                       this->dispatching_threads_flags_,
@@ -1508,7 +1514,9 @@ TAO_CEC_ConsumerControl*
 TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 {
   if (this->consumer_control_ == 0)
-    return new TAO_CEC_ConsumerControl ();
+    {
+      return new TAO_CEC_ConsumerControl ();
+    }
   else if (this->consumer_control_ == 1)
     {
       int argc = 0;
@@ -1558,7 +1566,9 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
       int argc = 0;
@@ -1580,7 +1590,9 @@ TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
 {
   if (this->supplier_control_ == 0)
-    return new TAO_CEC_SupplierControl ();
+    {
+      return new TAO_CEC_SupplierControl ();
+    }
   else if (this->supplier_control_ == 1)
     {
       int argc = 0;

@@ -131,12 +131,16 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Error: (%P|%t):%p\n"),
-                ACE_TEXT ("sigemptyset failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("sigemptyset failed")));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
-    ACE_OS::sigaddset (&signal_set, i);
+    {
+      ACE_OS::sigaddset (&signal_set, i);
+    }
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -205,18 +209,22 @@ Client_Handler::~Client_Handler ()
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_sent_ != cli_req_no)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
-                    ACE_TEXT ("expected %d\n"),
-                    this->stream_.handle (),
-                    this->msgs_sent_,
-                    cli_req_no));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
+                      ACE_TEXT ("expected %d\n"),
+                      this->stream_.handle (),
+                      this->msgs_sent_,
+                      cli_req_no));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
-                    ACE_TEXT ("closing connection\n"),
-                    this->stream_.handle (),
-                    cli_req_no));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
+                      ACE_TEXT ("closing connection\n"),
+                      this->stream_.handle (),
+                      cli_req_no));
+        }
     }
   this->stream_.close ();
 }
@@ -227,16 +235,20 @@ Client_Handler::open (ACE_HANDLE handle)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H up\n"),
               this, handle));
   if (this->stream_.open (*this, handle) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Client_Handler: %p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Client_Handler: %p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
   this->block_.copy (test_string);
   if (this->stream_.write (this->block_, this->block_.length ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Client_Handler: %p\n"),
-                       ACE_TEXT ("initiate write")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Client_Handler: %p\n"),
+                         ACE_TEXT ("initiate write")),
+                        -1);
+    }
   return 0;
 }
 
@@ -301,18 +313,22 @@ Server_Handler::~Server_Handler ()
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_rcvd_ != cli_req_no)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) Server handle %H received %d messages; ")
-                    ACE_TEXT ("expected %d\n"),
-                    this->stream_.handle (),
-                    this->msgs_rcvd_,
-                    cli_req_no));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
+                      ACE_TEXT ("expected %d\n"),
+                      this->stream_.handle (),
+                      this->msgs_rcvd_,
+                      cli_req_no));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Server handle %H received %d messages; ")
-                    ACE_TEXT ("closing connection\n"),
-                    this->stream_.handle (),
-                    cli_req_no));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
+                      ACE_TEXT ("closing connection\n"),
+                      this->stream_.handle (),
+                      cli_req_no));
+        }
     }
   this->stream_.close ();
 }
@@ -323,15 +339,19 @@ Server_Handler::open (ACE_HANDLE handle)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H up\n"),
               this, handle));
   if (this->stream_.open (*this, handle) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Server_Handler: %p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Server_Handler: %p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
   if (this->stream_.read (this->block_, this->block_.space () - 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) Server_Handler: %p\n"),
-                       ACE_TEXT ("read")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) Server_Handler: %p\n"),
+                         ACE_TEXT ("read")),
+                        -1);
+    }
   return 0;
 }
 
@@ -374,10 +394,12 @@ Server_Handler::handle_read_stream
   while (b.length () >= test_string_len)
     {
       if (0 != ACE_OS::strncmp (b.rd_ptr (), test_string, test_string_len))
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) Read string: %C; expected: %C\n"),
-                          b.rd_ptr (),
-                          test_string));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) Read string: %C; expected: %C\n"),
+                            b.rd_ptr (),
+                            test_string));
+        }
       b.rd_ptr (test_string_len);
       // That ran up over the string; can we also consume the nul?
       if (b.length () > 0)
@@ -401,10 +423,12 @@ int
 Server_Acceptor::open (const ACE_INET_Addr &listen_addr)
 {
   if (this->acceptor_.open (listen_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("listen")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("listen")),
+                        -1);
+    }
   return 0;
 }
 
@@ -419,10 +443,12 @@ Server_Acceptor::handle_input (ACE_HANDLE)
 {
   ACE_SSL_SOCK_Stream new_stream;
   if (this->acceptor_.accept (new_stream) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) %p\n"),
-                       ACE_TEXT ("accept")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) %p\n"),
+                         ACE_TEXT ("accept")),
+                        -1);
+    }
   Server_Handler *new_handler {};
   ACE_NEW_RETURN (new_handler, Server_Handler, -1);
   if (new_handler->open (new_stream.get_handle ()) != 0)
@@ -451,10 +477,12 @@ proactor_loop (void *)
   int result =
     ACE_Proactor::instance ()->proactor_run_event_loop ();
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%t) %p\n"),
-                       ACE_TEXT ("Error handling events")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%t) %p\n"),
+                         ACE_TEXT ("Error handling events")),
+                        0);
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Done handling events.\n")));
 

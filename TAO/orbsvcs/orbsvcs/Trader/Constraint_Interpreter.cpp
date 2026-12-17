@@ -29,7 +29,9 @@ TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
       }
 
       if (type_checker.validate (this->root_) == -1)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
     }
 }
 
@@ -50,7 +52,9 @@ TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *con
       }
 
       if (validator.validate (this->root_) == -1)
+      {
         throw CosTrading::IllegalConstraint (constraints);
+      }
     }
 }
 
@@ -90,7 +94,9 @@ TAO_Preference_Interpreter::TAO_Preference_Interpreter (
       }
 
       if (type_checker.validate (this->root_) == -1)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
     }
 }
 
@@ -112,7 +118,9 @@ TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *pre
       }
 
       if (validator.validate (this->root_) == -1)
+      {
         throw CosTrading::Lookup::IllegalPreference (preference);
+      }
     }
 }
 
@@ -150,9 +158,13 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
           if (expr_type == TAO_FIRST
               || (expr_type == TAO_WITH
                   && ! static_cast<CORBA::Boolean> (pref_info.value_)))
-            this->offers_.enqueue_tail (pref_info);
+            {
+              this->offers_.enqueue_tail (pref_info);
+            }
           else
-            this->offers_.enqueue_head (pref_info);
+            {
+              this->offers_.enqueue_head (pref_info);
+            }
 
           if (expr_type == TAO_MIN || expr_type == TAO_MAX)
             {
@@ -183,7 +195,9 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
                       this->offers_.set (pref_info, i);
                     }
                   else
+                  {
                     break;
+                  }
                 }
             }
         }

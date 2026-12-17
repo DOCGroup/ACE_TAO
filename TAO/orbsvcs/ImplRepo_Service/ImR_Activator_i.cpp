@@ -122,7 +122,9 @@ ImR_Activator_i::register_with_imr (ImplementationRepository::Activator_ptr acti
   try
     {
       if (this->debug_ > 1)
+      {
         ORBSVCS_DEBUG( (LM_DEBUG, "(%P|%t) ImR Activator: Contacting ImplRepoService...\n"));
+      }
 
 #if defined (ACE_WIN32)
       // On Windows the notify of a death of a child process requires the
@@ -160,12 +162,16 @@ ImR_Activator_i::register_with_imr (ImplementationRepository::Activator_ptr acti
           this->registration_token_ = locator_->register_activator (name_.c_str (), activator);
 
           if (debug_ > 0)
+          {
             ORBSVCS_DEBUG((LM_DEBUG, "(%P|%t) ImR Activator: Registered with ImR\n"));
+          }
 
           return;
         }
       else if (this->debug_ > 1)
-        ORBSVCS_DEBUG((LM_DEBUG, "(%P|%t) ImR Activator: ImplRepoService not found\n"));
+        {
+          ORBSVCS_DEBUG((LM_DEBUG, "(%P|%t) ImR Activator: ImplRepoService not found\n"));
+        }
     }
   catch (CORBA::Exception const& ex)
     {
@@ -176,7 +182,9 @@ ImR_Activator_i::register_with_imr (ImplementationRepository::Activator_ptr acti
     }
 
   if (debug_ > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) ImR Activator: Not registered with ImR\n"));
+  }
 }
 
 int
@@ -226,7 +234,9 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
       CORBA::String_var ior = this->orb_->object_to_string (activator.in ());
 
       if (this->debug_ > 0)
+      {
         ORBSVCS_DEBUG((LM_DEBUG, "(%P|%t) ImR Activator: Starting <%C>\n", name_.c_str ()));
+      }
 
       this->register_with_imr (activator.in ()); // no throw
 
@@ -285,7 +295,9 @@ ImR_Activator_i::fini ()
   try
     {
       if (debug_ > 1)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) ImR Activator: Shutting down...\n"));
+      }
 
 #if defined (ACE_WIN32)
       // Stop our process watcher task
@@ -305,14 +317,18 @@ ImR_Activator_i::fini ()
   catch (CORBA::COMM_FAILURE const&)
     {
       if (debug_ > 1)
-        ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) ImR Activator: COMM_FAILURE, unable to unregister from ImR\n")));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) ImR Activator: COMM_FAILURE, unable to unregister from ImR\n")));
+        }
     }
   catch (CORBA::TRANSIENT const&)
     {
       if (debug_ > 1)
-        ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) ImR Activator: TRANSIENT, unable to unregister from ImR\n")));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) ImR Activator: TRANSIENT, unable to unregister from ImR\n")));
+        }
     }
   catch (CORBA::Exception const& ex)
     {
@@ -325,7 +341,9 @@ ImR_Activator_i::fini ()
       this->orb_->destroy ();
 
       if (debug_ > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) ImR Activator: Shut down successfully\n"));
+      }
     }
   catch (CORBA::Exception const& ex)
     {
@@ -395,9 +413,11 @@ CORBA::Boolean
 ImR_Activator_i::kill_server (char const* name, CORBA::Long lastpid, CORBA::Short signum)
 {
   if (debug_ > 1)
-    ORBSVCS_DEBUG((LM_DEBUG,
-                   "(%P|%t) ImR Activator: Killing server <%C>, lastpid <%d>\n",
-                   name, lastpid));
+    {
+      ORBSVCS_DEBUG((LM_DEBUG,
+                     "(%P|%t) ImR Activator: Killing server <%C>, lastpid <%d>\n",
+                     name, lastpid));
+    }
   pid_t const lpid = static_cast<pid_t>(lastpid);
   pid_t pid = 0;
   bool found = false;
@@ -433,10 +453,12 @@ ImR_Activator_i::kill_server (char const* name, CORBA::Long lastpid, CORBA::Shor
         }
 
       if (debug_ > 1)
-        ORBSVCS_DEBUG((LM_DEBUG,
-                       "(%P|%t) ImR Activator: Killing server <%C> "
-                       "signal <%d> to pid <%d> found <%d> this->notify_imr_ <%d> result <%d>\n",
-                       name, signum, static_cast<int> (pid), found, this->notify_imr_, result));
+        {
+          ORBSVCS_DEBUG((LM_DEBUG,
+                         "(%P|%t) ImR Activator: Killing server <%C> "
+                         "signal <%d> to pid <%d> found <%d> this->notify_imr_ <%d> result <%d>\n",
+                         name, signum, static_cast<int> (pid), found, this->notify_imr_, result));
+        }
       if (!found && result == 0 && this->notify_imr_)
         {
           this->process_map_.bind (pid, name);
@@ -530,9 +552,11 @@ ImR_Activator_i::start_server(char const* name,
 
   size_t const cmdline_buf_len = std::strlen(cmdline);
   if (debug_ > 0)
-    ORBSVCS_DEBUG((LM_DEBUG,
-                   "(%P|%t) ImR Activator: command line len <%d> <%C> directory <%C>\n",
-                   cmdline_buf_len, cmdline, dir)  );
+    {
+      ORBSVCS_DEBUG((LM_DEBUG,
+                     "(%P|%t) ImR Activator: command line len <%d> <%C> directory <%C>\n",
+                     cmdline_buf_len, cmdline, dir)  );
+    }
 
   ACE_Process_Options proc_opts (
                                  1,

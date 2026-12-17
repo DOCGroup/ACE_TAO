@@ -64,12 +64,14 @@ Hash_Table::~Hash_Table ()
 
       for (int i = static_cast<int> (this->size_ - 1); i >= 0; --i)
         if (this->table_[i])
-          ACE_DEBUG ((LM_DEBUG,
-                      "%8d, %*s, %s\n",
-                      i,
-                      keysig_width,
-                      this->table_[i]->keysig.c_str (),
-                      this->table_[i]->key.c_str ()));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "%8d, %*s, %s\n",
+                        i,
+                        keysig_width,
+                        this->table_[i]->keysig.c_str (),
+                        this->table_[i]->key.c_str ()));
+          }
       ACE_DEBUG ((LM_DEBUG,
                   "end dumping hash table\n\n"));
     }

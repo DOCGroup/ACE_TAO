@@ -204,10 +204,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                       pid2);
 
   if (pid1 == ACE_INVALID_PID || pid2 == ACE_INVALID_PID)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "start_n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) %p\n",
+                         "start_n"),
+                        1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t@%T) Test parent waiting (synchronously, "

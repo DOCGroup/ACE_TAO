@@ -100,19 +100,23 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
     {
       // If this allocation fails, the TAO_Queued_Data will be leaked.
       if (input_cdr_alloc == nullptr)
-        ACE_NEW_RETURN (qd->msg_block_,
-                        ACE_Message_Block (db,
-                                           0,
-                                           input_cdr_alloc),
-                        nullptr);
+        {
+          ACE_NEW_RETURN (qd->msg_block_,
+                          ACE_Message_Block (db,
+                                             0,
+                                             input_cdr_alloc),
+                          nullptr);
+        }
       else
-        ACE_NEW_MALLOC_RETURN (qd->msg_block_,
-                               static_cast<ACE_Message_Block*> (
-                                 input_cdr_alloc->malloc (sizeof (ACE_Message_Block))),
-                               ACE_Message_Block (db,
-                                                  0,
-                                                  input_cdr_alloc),
-                               nullptr);
+        {
+          ACE_NEW_MALLOC_RETURN (qd->msg_block_,
+                                 static_cast<ACE_Message_Block*> (
+                                   input_cdr_alloc->malloc (sizeof (ACE_Message_Block))),
+                                 ACE_Message_Block (db,
+                                                    0,
+                                                    input_cdr_alloc),
+                                 nullptr);
+        }
 
       ACE_CDR::mb_align (qd->msg_block_);
     }

@@ -173,7 +173,9 @@ TAO_IIOP_Endpoint::set (ACE_INET_Addr const &addr,
         }
     }
   else
-    this->host_ = CORBA::string_dup (tmp_host);
+    {
+      this->host_ = CORBA::string_dup (tmp_host);
+    }
 
   this->port_ = addr.get_port_number ();
 
@@ -258,13 +260,17 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
   // initialized.
   TAO_IIOP_Endpoint *candidate = (root == nullptr) ? this : next_;
   if (root == nullptr)
-    root = this;
+    {
+      root = this;
+    }
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_only)
     {
       if (candidate == nullptr || candidate->is_ipv6_decimal())
-        return candidate;
+        {
+          return candidate;
+        }
       ACE_INET_Addr const &addr = candidate->object_addr ();
       bool allowed = addr.get_type () == AF_INET6 &&
         !addr.is_ipv4_mapped_ipv6 ();
@@ -275,11 +281,15 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
   if (prefer_ipv6)
     {
       if (candidate == nullptr)
-        return !want_ipv6 ? candidate :
-          root->next_filtered_i(nullptr, ipv6_only, prefer_ipv6, false);
+        {
+          return !want_ipv6 ? candidate :
+            root->next_filtered_i(nullptr, ipv6_only, prefer_ipv6, false);
+        }
 
       if (want_ipv6 == candidate->is_ipv6_decimal())
-        return candidate;
+        {
+          return candidate;
+        }
 
       ACE_INET_Addr const &addr = candidate->object_addr ();
       bool really_ipv6 = addr.get_type () == AF_INET6 &&
@@ -341,9 +351,11 @@ TAO_IIOP_Endpoint::object_addr_i () const
 #if defined (ACE_HAS_IPV6)
   bool is_ipv4_decimal_ = false;
   if (!this->is_ipv6_decimal_)
-    is_ipv4_decimal_ =
-      ACE_OS::strspn (this->host_.in (), ".0123456789") ==
-                              std::strlen (this->host_.in ());
+    {
+      is_ipv4_decimal_ =
+        ACE_OS::strspn (this->host_.in (), ".0123456789") ==
+                                std::strlen (this->host_.in ());
+    }
 
   // If this is *not* an IPv4 decimal address at first try to
   // resolve the address as an IPv6 address; if that fails
@@ -401,7 +413,9 @@ TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
   size_t cnt = 0u;
   int const err = ACE::get_ip_interfaces (cnt, tmp);
   if (err != 0)
+  {
     return;
+  }
 #if defined (ACE_HAS_IPV6)
   char buf[64];
 #else /* ACE_HAS_IPV6 */
@@ -431,7 +445,9 @@ TAO_IIOP_Endpoint_none_duplicate_insert (
         break;
       }
   if (!found)
+  {
     vector.push_back (value);
+  }
 }
 
 // Given a comma separated list of preferred interface directives, which
@@ -479,9 +495,13 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
 
       ACE_CString wild_local;
       if (comma == ACE_CString::npos)
-        wild_local = csvPreferred.substr (assign + 1);
+        {
+          wild_local = csvPreferred.substr (assign + 1);
+        }
       else
-        wild_local = csvPreferred.substr (assign + 1, comma - assign - 1);
+        {
+          wild_local = csvPreferred.substr (assign + 1, comma - assign - 1);
+        }
       ACE_CString wild_remote = csvPreferred.substr (index, assign - index);
       index = comma + 1;
 
@@ -526,7 +546,9 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
           // remote endpoint.
         }
       if (comma == ACE_CString::npos)
+      {
         break;
+      }
     }
 }
 
@@ -576,7 +598,9 @@ TAO_IIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     dynamic_cast<TAO_IIOP_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
+  {
     return false;
+  }
 
   return (this->port_ == endpoint->port_
           && (std::strcmp (this->host (), endpoint->host ()) == 0));
@@ -586,7 +610,9 @@ CORBA::ULong
 TAO_IIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -595,7 +621,9 @@ TAO_IIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
     // A few comments about this optimization. The call below will
     // deadlock if the object_addr_set is false. If you don't belive

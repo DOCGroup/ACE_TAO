@@ -216,7 +216,9 @@ TAO_Hash_LogRecordStore::purge_old_records ()
   CORBA::ULongLong num_records_to_purge = this->num_records_ * 5U / 100U;
 
   if (num_records_to_purge < 1)
+  {
     num_records_to_purge = 1;
+  }
 
   CORBA::ULong count = 0; // count of matches found.
 
@@ -445,8 +447,10 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
                    from_time);
 
   if (how_many >= 0)
-    ACE_OS::sprintf (constraint, "time >= %s",
-                     ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+    {
+      ACE_OS::sprintf (constraint, "time >= %s",
+                       ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+    }
   else
     {
       ACE_OS::sprintf (constraint, "time < %s",
@@ -588,7 +592,9 @@ TAO_Hash_LogRecordStore::check_grammar (char const *grammar)
   if (std::strcmp (grammar, "TCL") != 0 &&
       std::strcmp (grammar, "ETCL") != 0 &&
       std::strcmp (grammar, "EXTENDED_TCL") != 0)
+  {
     throw DsLogAdmin::InvalidGrammar ();
+  }
 }
 
 DsLogAdmin::AdministrativeState

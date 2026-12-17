@@ -135,8 +135,10 @@ ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack_T (size_t size,
   ACE_TRACE ("ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack");
 
   if (this->allocator_strategy_ == nullptr)
-    ACE_ALLOCATOR (this->allocator_strategy_,
-                   ACE_Allocator::instance ());
+    {
+      ACE_ALLOCATOR (this->allocator_strategy_,
+                     ACE_Allocator::instance ());
+    }
 
   this->head_ = this->new_chunk ();
   this->curr_ = this->head_;
@@ -202,8 +204,10 @@ ACE_Obstack_T<ACE_CHAR_T>::unwind_i (void* obj)
       this->curr_->block_ = this->curr_->cur_ = reinterpret_cast<char*> (obj);
     }
   else if (obj != nullptr)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("Deletion of non-existent object.\n%a")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Deletion of non-existent object.\n%a")));
+    }
 }
 
 template <class ACE_CHAR_T> void

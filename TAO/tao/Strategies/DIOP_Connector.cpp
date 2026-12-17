@@ -32,7 +32,9 @@ TAO_DIOP_Connector::open (TAO_ORB_Core *orb_core)
 
   // Create our connect strategy
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   return 0;
 }
@@ -50,7 +52,9 @@ TAO_DIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
     this->remote_endpoint (endpoint);
 
   if (diop_endpoint == nullptr)
+  {
     return -1;
+  }
 
   ACE_INET_Addr const &remote_address =
     diop_endpoint->object_addr ();
@@ -89,7 +93,9 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     this->remote_endpoint (desc.endpoint ());
 
   if (diop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   ACE_INET_Addr const &remote_address =
     diop_endpoint->object_addr ();
@@ -131,8 +137,10 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
 #if defined (ACE_HAS_IPV6)
   if (remote_address.get_type () == AF_INET6)
-    local_addr.set (port,
-                    ACE_IPV6_ANY);
+    {
+      local_addr.set (port,
+                      ACE_IPV6_ANY);
+    }
 #endif /* ACE_HAS_IPV6 */
 
   svc_handler->local_addr (local_addr);
@@ -156,10 +164,12 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::connect, ")
-                ACE_TEXT ("new connection on HANDLE %H\n"),
-                svc_handler->peer ().get_handle ()));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::connect, ")
+                  ACE_TEXT ("new connection on HANDLE %H\n"),
+                  svc_handler->peer ().get_handle ()));
+    }
 
   TAO_DIOP_Transport *transport =
     dynamic_cast <TAO_DIOP_Transport *> (svc_handler->transport ());
@@ -171,12 +181,14 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
 
       // Give users a clue to the problem.
       if (TAO_debug_level > 3)
-        TAOLIB_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::make_connection, ")
-                    ACE_TEXT ("connection to <%C:%u> failed (%p)\n"),
-                    diop_endpoint->host (),
-                    diop_endpoint->port (),
-                    ACE_TEXT ("errno")));
+        {
+          TAOLIB_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::make_connection, ")
+                      ACE_TEXT ("connection to <%C:%u> failed (%p)\n"),
+                      diop_endpoint->host (),
+                      diop_endpoint->port (),
+                      ACE_TEXT ("errno")));
+        }
 
       return nullptr;
     }
@@ -260,10 +272,14 @@ TAO_DIOP_Connector::check_prefix (char const *endpoint)
   // isn't in the IOR then it is not an IOR we can use.
   if (slot == len0
       && ACE_OS::strncasecmp (endpoint, protocol[0], len0) == 0)
-    return 0;
+    {
+      return 0;
+    }
   else if (slot == len1
            && ACE_OS::strncasecmp (endpoint, protocol[1], len1) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   return -1;
   // Failure: not an DIOP IOR
@@ -280,7 +296,9 @@ TAO_DIOP_Endpoint *
 TAO_DIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != TAO_TAG_DIOP_PROFILE)
+  {
     return nullptr;
+  }
 
   return dynamic_cast<TAO_DIOP_Endpoint *> (endpoint);
 }

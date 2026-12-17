@@ -10,7 +10,9 @@ void get_interceptor_type (int argc, ACE_TCHAR *argv[],
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-r")) == 0)
         {
           if (ACE_OS::strcmp (argv[i+1], ACE_TEXT ("none")) == 0)
-            interceptor_type = IT_NONE;
+            {
+              interceptor_type = IT_NONE;
+            }
           if (ACE_OS::strcmp (argv[i+1], ACE_TEXT ("noop")) == 0)
             interceptor_type = IT_NOOP;
           if (ACE_OS::strcmp (argv[i+1], ACE_TEXT ("context")) == 0)

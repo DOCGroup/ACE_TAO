@@ -113,10 +113,12 @@ ServantManager_i::parse_string (ACE_TCHAR const *s)
   this->create_symbol_ = str.substr (index + 1);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "the servant dll:%s\n the factory_function:%s\n",
-                this->dllname_.c_str (),
-                this->create_symbol_.c_str ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "the servant dll:%s\n the factory_function:%s\n",
+                  this->dllname_.c_str (),
+                  this->create_symbol_.c_str ()));
+    }
 }
 
 // This method returns an ObjectId when given a DLL name and the

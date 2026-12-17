@@ -109,7 +109,9 @@ csdb_generator::read_line ()
           char *tpos = cpos - 1;
           while (tpos > source_line_ && ACE_OS::strchr(" \t",*tpos)) tpos--;
           if (tpos > source_line_)
-            continue;
+            {
+              continue;
+            }
         }
       if (i == 0 && in_entry_)
         {
@@ -243,10 +245,14 @@ csdb_generator::init_output (char const *srcfile)
 {
   ACE_stat buf;
   if (ACE_OS::stat (srcfile, &buf) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
+    }
 
   if (ace_src_ == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
+    }
 
   time_t now = ACE_OS::time();
   if (ACE_OS::strlen(ace_src_) > 0)
@@ -263,10 +269,12 @@ csdb_generator::init_output (char const *srcfile)
     }
   ACE_HANDLE fd = ACE_OS::mkstemp (tempfilename_);
   if (fd == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open output file, %p\n",
-                       tempfilename_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open output file, %p\n",
+                         tempfilename_),
+                        -1);
+    }
   outf_ = ACE_OS::fdopen (fd, "w");
 
   ACE_OS::fprintf (outf_,"/*\n * Codeset registry DB, generated %s * source: %s\n",
@@ -296,9 +304,13 @@ csdb_generator::write_entry ()
                    entry_.num_sets_);
   for (ACE_CDR::UShort j = 0; j < entry_.num_sets_; j++)
     if (j + 1 < entry_.num_sets_)
-      ACE_OS::fprintf (outf_,"0x%04x,",entry_.char_sets_[j]);
+      {
+        ACE_OS::fprintf (outf_,"0x%04x,",entry_.char_sets_[j]);
+      }
     else
-      ACE_OS::fprintf (outf_,"0x%04x",entry_.char_sets_[j]);
+      {
+        ACE_OS::fprintf (outf_,"0x%04x",entry_.char_sets_[j]);
+      }
   ACE_OS::fprintf (outf_,"},%d}",entry_.max_bytes_);
   return 0;
 }

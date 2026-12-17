@@ -24,7 +24,9 @@ run_reader_writer (void *)
       for (; y < 5; y++)
         {
           if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired (rwname) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
         }
@@ -32,7 +34,9 @@ run_reader_writer (void *)
       ACE_TOKEN_INVARIANTS::instance ()->rwlock_releasing (rwname);
 
       if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired (rwname) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
@@ -43,14 +47,18 @@ run_reader_writer (void *)
         }
 
       if (ACE_TOKEN_INVARIANTS::instance ()->writer_acquired (rwname) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "\t\t(%t) wlock acquired.\n"));
 
       ACE_TOKEN_INVARIANTS::instance ()->rwlock_releasing (rwname);
 
       if (ACE_TOKEN_INVARIANTS::instance ()->writer_acquired (rwname) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
@@ -67,14 +75,18 @@ run_mutex (void *)
   for (int x = 0; x < 50; x++)
     {
       if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired (mutexname) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "mutex acquire violated invariant.\n"), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "mutex acquire violated invariant.\n"), 0);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) mutex acquired.\n"));
 
       ACE_TOKEN_INVARIANTS::instance ()->mutex_releasing (mutexname);
 
       if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired (mutexname) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "mutex renew violated invariant.\n"), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "mutex renew violated invariant.\n"), 0);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) mutex renewed.\n"));
 
@@ -93,37 +105,59 @@ run_final_test ()
 
   // Mutex tests.
   if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired ("testing mutex") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "mutex test 1 failed.\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "mutex test 1 failed.\n"), 0);
+    }
   if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired ("testing mutex2") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "mutex test 2 failed.\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "mutex test 2 failed.\n"), 0);
+    }
   if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired ("testing mutex") == 0)
-    ACE_DEBUG ((LM_DEBUG, "mutex test 1 succeeded.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "mutex test 1 succeeded.\n"));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, "mutex test 1 failed..\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "mutex test 1 failed..\n"), 0);
+    }
 
   if (ACE_TOKEN_INVARIANTS::instance ()->mutex_acquired ("testing mutex2") == 0)
-    ACE_DEBUG ((LM_DEBUG, "mutex test 2 succeeded.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "mutex test 2 succeeded.\n"));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, "mutex test 2 failed..\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "mutex test 2 failed..\n"), 0);
+    }
 
   // RW tests.
   ACE_DEBUG ((LM_DEBUG, "starting rwlock tests 1 & 2\n"));
 
   // Multiple readers.
   if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired ("testing rwlock") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed.\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed.\n"), 0);
+    }
   if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired ("testing rwlock 2") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed.\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed.\n"), 0);
+    }
   if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired ("testing rwlock") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed..\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed..\n"), 0);
+    }
   if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired ("testing rwlock 2") == 0)
     ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed..\n"), 0);
 
   // Writer.
   if (ACE_TOKEN_INVARIANTS::instance ()->writer_acquired ("testing rwlock") == 0)
-    ACE_DEBUG ((LM_ERROR, "rwlock test 1 succeded.\n"));
+    {
+      ACE_DEBUG ((LM_ERROR, "rwlock test 1 succeded.\n"));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed...\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 1 failed...\n"), 0);
+    }
 
   // Releasing reader.
   ACE_TOKEN_INVARIANTS::instance ()->rwlock_releasing ("testing rwlock 2");
@@ -131,13 +165,19 @@ run_final_test ()
 
   // Writer.
   if (ACE_TOKEN_INVARIANTS::instance ()->writer_acquired ("testing rwlock 2") == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed....\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed....\n"), 0);
+    }
 
   // Reader.
   if (ACE_TOKEN_INVARIANTS::instance ()->reader_acquired ("testing rwlock 2") == 0)
-    ACE_DEBUG ((LM_DEBUG, "rwlock test 2 succeeded.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "rwlock test 2 succeeded.\n"));
+    }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed.....\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "rwlock test 2 failed.....\n"), 0);
+    }
 
   return 0;
 }
@@ -151,7 +191,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   if (mgr.spawn_n (2, ACE_THR_FUNC (run_reader_writer),
                    (void *) 0,
                    THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
   mgr.wait ();
 
@@ -161,7 +203,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   if (mgr.spawn_n (2, ACE_THR_FUNC (run_mutex),
                    (void *) 0,
                    THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
   mgr.wait ();
 

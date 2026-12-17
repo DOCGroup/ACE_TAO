@@ -37,7 +37,9 @@ Callback_Handler::next_chunk ()
     Web_Server::Chunk_Type::allocbuf (BUFSIZ);
 
   if (buf == 0)
-    throw CORBA::NO_MEMORY ();
+    {
+      throw CORBA::NO_MEMORY ();
+    }
 
   ssize_t bytes_read = this->file_io_.recv (buf,
                                             BUFSIZ);

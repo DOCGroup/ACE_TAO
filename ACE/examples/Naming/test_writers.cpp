@@ -33,7 +33,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               "(%P) opened with %d\n",
               i));
   if (i != 0)
+  {
     return -1;
+  }
   else
     {
       char key[128];
@@ -64,7 +66,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                       i));
 
           if (i != 0)
+          {
             return -1;
+          }
         }
     }
   return 0;

@@ -220,7 +220,9 @@ namespace ACE_RMCast
         if (r == -1)
         {
           if (errno != ETIME)
+          {
             ACE_OS::abort ();
+          }
         }
         else
         {

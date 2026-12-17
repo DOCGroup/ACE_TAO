@@ -84,10 +84,12 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
       && *key == '*')
     {
       if (this->default_addr_.set (mcast_addr) == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                     "mcast address specified: %s.\n",
-                           mcast_addr),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
+                                       "mcast address specified: %s.\n",
+                             mcast_addr),
+                            -1);
+        }
       return 0;
     }
 

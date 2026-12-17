@@ -208,7 +208,9 @@ operator>> (STREAM &stream,
   // if we don't have a quote, append until we see space
   if (c != '"')
     for (str = c; stream.get (c) && !isspace (c); str += c)
-      continue;
+      {
+        continue;
+      }
   else
     for (; stream.get (c) && c != '"'; str += c)
       if (c == '\\')

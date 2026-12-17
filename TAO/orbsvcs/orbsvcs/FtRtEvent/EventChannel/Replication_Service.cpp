@@ -54,7 +54,9 @@ namespace FTRTEC
       if (ACE_OS::strcasecmp (argv[0], ACE_TEXT("-threads")) ==0  && argc > 1) {
         FTRTEC::threads = ACE_OS::atoi(argv[1]);
         if (FTRTEC::threads ==0 )
+        {
           FTRTEC::threads = 1;
+        }
         ++argv; --argc;
       }
       ++argv; --argc;

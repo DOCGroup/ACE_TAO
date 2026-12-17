@@ -197,7 +197,9 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     CORBA::ORB_var orb = CORBA::ORB_init(ac, av);
 
     if (parse_args (ac, av) != 0)
+    {
       return 1;
+    }
 
     CORBA::ValueFactoryBase_var vfb = new MyEventFactory;
     CORBA::String_var id = _tc_MyEvent->id();

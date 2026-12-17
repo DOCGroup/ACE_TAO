@@ -16,7 +16,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       int r = clerk.init (argc, argv);
       if (r == -1)
+      {
         return 1;
+      }
       else
         {
           clerk.run ();

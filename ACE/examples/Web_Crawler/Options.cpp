@@ -66,9 +66,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               *s = ACE_TEXT ('\0');
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("invalid URL %s\n"),
-                        getopt.opt_arg ()));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("invalid URL %s\n"),
+                          getopt.opt_arg ()));
+            }
         }
         break;
       case ACE_TEXT ('v'):
