@@ -57,9 +57,13 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   if (result != 0)
-    ACE_DEBUG ((LM_DEBUG, "test failed\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "test failed\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG, "test succeeded\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "test succeeded\n"));
+    }
 
   return 0;
 }
@@ -76,7 +80,9 @@ update_counter (HKEY predefined,
   result = ACE_Predefined_Naming_Contexts::connect (parent_context,
                                                     predefined);
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+    }
 
   // Find application context name
   result = parent_context.resolve_context (application_context_name,
@@ -88,7 +94,9 @@ update_counter (HKEY predefined,
                                               application_context);
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
+    }
 
   // Counter
   u_long counter = 0;
@@ -118,7 +126,9 @@ update_counter (HKEY predefined,
     }
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
+    }
   else
     {
       current_counter = counter;

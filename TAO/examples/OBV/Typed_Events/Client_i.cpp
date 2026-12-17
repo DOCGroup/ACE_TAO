@@ -77,7 +77,9 @@ Checkpoint_Client_i::run (char const *name,
         }
 
       if (checkpoint.shutdown () == 1)
+      {
         checkpoint->shutdown ();
+      }
     }
   catch (CORBA::Exception const &ex)
     {

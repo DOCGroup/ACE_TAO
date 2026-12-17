@@ -48,11 +48,15 @@ run_thread (void *)
                   goto READ_DEADLOCK;
                 }
               else
-                return ACE_THR_FUNC_RETURN_NULL;
+                {
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
             }
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_rlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "reader acquire violated invariant.\n"), 0);
+            }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
         }
@@ -69,13 +73,17 @@ run_thread (void *)
                   goto READ_DEADLOCK;
                 }
               else
-                return ACE_THR_FUNC_RETURN_NULL;
+                {
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
             }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_rlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "reader renew violated invariant.\n"), 0);
+            }
         }
 
       READ_DEADLOCK:
@@ -84,19 +92,27 @@ run_thread (void *)
         {
           ACE_TOKEN_INVARIANTS::instance ()->releasing (global_rlock);
           if (global_rlock->release () == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
+            }
         }
 
       if (global_wlock->acquire () == -1)
-        ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
+        }
       else
         {
           if (write_sleep)
-            ACE_OS::sleep (1);
+            {
+              ACE_OS::sleep (1);
+            }
           ACE_DEBUG ((LM_DEBUG, "\t\t(%t) wlock acquired.\n"));
 
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_wlock) == 0)
-            ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "writer acquire violated invariant.\n"), 0);
+            }
 
           if (renew)
             {
@@ -109,19 +125,25 @@ run_thread (void *)
                     ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected during renew\n"));
                   }
                   else
-                    return ACE_THR_FUNC_RETURN_NULL;
+                    {
+                      return ACE_THR_FUNC_RETURN_NULL;
+                    }
                 }
 
               ACE_DEBUG ((LM_DEBUG, "(%t) rlock renewed.\n"));
 
               if (ACE_TOKEN_INVARIANTS::instance ()->acquired (global_wlock) == 0)
-                ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR, "writer renew violated invariant.\n"), 0);
+                }
             }
 
           ACE_TOKEN_INVARIANTS::instance ()->releasing (global_wlock);
 
           if (global_wlock->release () == 0)
-            ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
+            }
         }
     }
 
@@ -200,7 +222,9 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (remote)
     {
@@ -223,11 +247,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   if (mgr.spawn_n (threads, ACE_THR_FUNC (run_thread),
                    (void *) 0,
                    THR_BOUND | SUSPEND) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
 #if ! defined (ACE_HAS_PTHREADS)
   if (mgr.resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 #endif
 
   mgr.wait ();

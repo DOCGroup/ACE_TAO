@@ -31,13 +31,17 @@ public:
     ACE_Process_Options options;
     pid_t const pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
-      ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("spawn")), -1);
+      {
+        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("spawn")), -1);
+      }
 
     // Wait forever for my child to exit.
     if (this->wait () == -1)
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("wait")), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("wait")), -1);
+      }
 
     // Dump whatever happened.
     this->dumpRun ();
@@ -52,8 +56,10 @@ private:
     ACE_TRACE ("Manager::dumpRun");
 
     if (ACE_OS::lseek (this->outputfd_, 0, SEEK_SET) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("lseek")), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("lseek")), -1);
+      }
 
     char buf[1024];
     ssize_t length = 0;

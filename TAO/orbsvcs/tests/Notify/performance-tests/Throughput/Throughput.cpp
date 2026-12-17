@@ -39,7 +39,9 @@ Throughput_StructuredPushConsumer::push_structured_event (CosNotification::Struc
   CORBA::Boolean const ok = (notification.remainder_of_body >>= msg);
 
   if (!ok)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) Error extracting message body\n"));
+  }
 
   TimeBase::TimeT Throughput_base_recorded;
   ACE_hrtime_t Throughput_base;

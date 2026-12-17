@@ -89,18 +89,22 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
       // ACE_Queue in *front* of the list to preserve order.
       if (this->msg_queue ()->enqueue_head
           (event, (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "enqueue_head"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "enqueue_head"),
+                            -1);
+        }
 
       // Tell ACE_Reactor to call us back when we can send again.
       else if (ACE_Reactor::instance ()->schedule_wakeup
                (this, ACE_Event_Handler::WRITE_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n",
-                           "schedule_wakeup"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n",
+                             "schedule_wakeup"),
+                            -1);
+        }
       return 0;
     }
   else
@@ -274,16 +278,20 @@ Consumer_Handler::handle_output (ACE_HANDLE)
 
               if (ACE_Reactor::instance ()->cancel_wakeup
                   (this, ACE_Event_Handler::WRITE_MASK) == -1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%t) %p\n"),
-                            ACE_TEXT ("cancel_wakeup")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%t) %p\n"),
+                              ACE_TEXT ("cancel_wakeup")));
+                }
             }
         }
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p\n"),
-                ACE_TEXT ("dequeue_head - handle_output called by reactor but nothing in Q")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p\n"),
+                  ACE_TEXT ("dequeue_head - handle_output called by reactor but nothing in Q")));
+    }
 #endif /* ACE_WIN32 */
   return 0;
 }
@@ -471,10 +479,12 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
                   event->header_.len_,
                   data_received + header_received));
       if (Options::instance ()->enabled (Options::VERBOSE))
-        ACE_DEBUG ((LM_DEBUG,
-                    "data_ = %*s\n",
-                    event->header_.len_ - 2,
-                    event->data_));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "data_ = %*s\n",
+                      event->header_.len_ - 2,
+                      event->data_));
+        }
 
       // Encode before returning so that we can set things out in
       // network byte order.
@@ -597,19 +607,23 @@ Thr_Consumer_Handler::open (void *)
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "complete_connection_connection"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "complete_connection_connection"),
+                        -1);
+    }
 
   // Register ourselves to receive input events (which indicate that
   // the Consumer has shut down unexpectedly).
   else if (ACE_Reactor::instance ()->register_handler
       (this, ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "register_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "register_handler"),
+                        -1);
+    }
 
   // Reactivate message queue.  If it was active then this is the
   // first time in and we need to spawn a thread, otherwise the queue
@@ -661,9 +675,11 @@ Thr_Consumer_Handler::svc ()
            this->msg_queue ()->dequeue_head (mb) != -1;
            )
         if (this->send (mb) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "send failed"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "send failed"));
+          }
 
       ACE_ASSERT (errno == ESHUTDOWN);
 
@@ -733,10 +749,12 @@ Thr_Supplier_Handler::open (void *)
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "complete_connection_connection"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "complete_connection_connection"),
+                        -1);
+    }
 
   // Reactivate message queue.  If it was active then this is the
   // first time in and we need to spawn a thread, otherwise the queue

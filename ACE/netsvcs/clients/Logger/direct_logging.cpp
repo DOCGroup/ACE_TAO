@@ -27,7 +27,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ACE_OS::getpid ());
 
   if (connector.connect (logger, addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
+  }
 
   log_record.msg_data (DATA);
   size_t const max_payload_size =
@@ -61,9 +63,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iov[1].iov_len  = length;
 
   if (logger.sendv_n (iov, 2) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+    }
   else if (logger.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), -1);
+    }
 
 #if defined (ACE_WIN32)
   // !!Important, Winsock is broken in that if you don't close

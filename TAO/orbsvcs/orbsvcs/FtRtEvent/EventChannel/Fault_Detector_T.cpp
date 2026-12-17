@@ -23,10 +23,14 @@ Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::init_acceptor()
 {
   typename CONNECTOR::PEER_ADDR listen_addr;
   if (acceptor_.open(listen_addr, std::addressof (reactor_task_.reactor_)) != 0)
-    ORBSVCS_ERROR_RETURN((LM_ERROR, "Connot open acceptor\n"), -1);
+    {
+      ORBSVCS_ERROR_RETURN((LM_ERROR, "Connot open acceptor\n"), -1);
+    }
 
   if (acceptor_.acceptor().get_local_addr(listen_addr) !=0)
-    ORBSVCS_ERROR_RETURN((LM_ERROR, "Connot get local addr\n"), -1);
+    {
+      ORBSVCS_ERROR_RETURN((LM_ERROR, "Connot get local addr\n"), -1);
+    }
 
   ORBSVCS_DEBUG((LM_DEBUG, "listening at %s:%d\n", listen_addr.get_host_name(),
                                                listen_addr.get_port_number()));

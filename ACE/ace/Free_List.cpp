@@ -66,7 +66,9 @@ ACE_Locked_Free_List<T, ACE_LOCK>::add (T *element)
       this->size_++;
     }
   else
-    delete element;
+    {
+      delete element;
+    }
 }
 
 // Takes a element off the freelist and returns it.  It creates <inc>

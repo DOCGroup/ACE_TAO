@@ -362,9 +362,18 @@ int test_basic_invocations (Test * test_object)
   if (p2) p2->_remove_ref ();
   if (p3) p3->_remove_ref ();
 
-  if (mp1) mp1->_remove_ref ();
-  if (mp2) mp2->_remove_ref ();
-  if (mp3) mp3->_remove_ref ();
+  if (mp1)
+  {
+    mp1->_remove_ref ();
+  }
+  if (mp2)
+  {
+    mp2->_remove_ref ();
+  }
+  if (mp3)
+  {
+    mp3->_remove_ref ();
+  }
 
   return fail;
 }
@@ -1411,7 +1420,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =

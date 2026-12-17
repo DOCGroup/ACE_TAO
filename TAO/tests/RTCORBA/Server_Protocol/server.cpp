@@ -64,9 +64,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "%u",
                            &protocol_type);
         if (result == 0 || result == EOF)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-p> option"),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to process <-p> option"),
+                              -1);
+          }
 
         protocol_chosen = 1;
         break;
@@ -104,10 +106,12 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
     RTCORBA::ServerProtocolPolicy::_narrow (server_protocol.in ());
 
   if (CORBA::is_nil (policy.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "\nERROR: ORB default for ServerProtocolPolicy "
-                       "is missing\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "\nERROR: ORB default for ServerProtocolPolicy "
+                         "is missing\n"),
+                        -1);
+    }
 
   RTCORBA::ProtocolList_var const protocols = policy->protocols ();
 
@@ -131,20 +135,22 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
             RTCORBA::TCPProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (tcp_properties.in ()))
-            ACE_DEBUG ((LM_DEBUG,
-                        "     Properties:\n"
-                        "      send_buffer_size = %d\n"
-                        "      receive_buffer_size = %d\n"
-                        "      keep_alive = %d\n"
-                        "      dont_route = %d\n"
-                        "      no_delay = %d\n"
-                        "      enable_network_priority = %d\n",
-                        tcp_properties->send_buffer_size (),
-                        tcp_properties->recv_buffer_size (),
-                        tcp_properties->keep_alive (),
-                        tcp_properties->dont_route (),
-                        tcp_properties->no_delay (),
-                        tcp_properties->enable_network_priority ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "     Properties:\n"
+                          "      send_buffer_size = %d\n"
+                          "      receive_buffer_size = %d\n"
+                          "      keep_alive = %d\n"
+                          "      dont_route = %d\n"
+                          "      no_delay = %d\n"
+                          "      enable_network_priority = %d\n",
+                          tcp_properties->send_buffer_size (),
+                          tcp_properties->recv_buffer_size (),
+                          tcp_properties->keep_alive (),
+                          tcp_properties->dont_route (),
+                          tcp_properties->no_delay (),
+                          tcp_properties->enable_network_priority ()));
+            }
         }
       else if (protocol_type == TAO_TAG_UIOP_PROFILE)
         {
@@ -152,12 +158,14 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
             RTCORBA::UnixDomainProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (uiop_properties.in ()))
-            ACE_DEBUG ((LM_DEBUG,
-                        "     Properties:\n"
-                        "      send_buffer_size = %d\n"
-                        "      receive_buffer_size = %d\n",
-                        uiop_properties->send_buffer_size (),
-                        uiop_properties->recv_buffer_size ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "     Properties:\n"
+                          "      send_buffer_size = %d\n"
+                          "      receive_buffer_size = %d\n",
+                          uiop_properties->send_buffer_size (),
+                          uiop_properties->recv_buffer_size ()));
+            }
         }
       else if (protocol_type == TAO_TAG_SHMEM_PROFILE)
         {
@@ -190,10 +198,12 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
             RTCORBA::UserDatagramProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (diop_properties.in ()))
-            ACE_DEBUG ((LM_DEBUG,
-                        "     Properties:\n"
-                        "      enable_network_priority = %d\n",
-                        diop_properties->enable_network_priority ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "     Properties:\n"
+                          "      enable_network_priority = %d\n",
+                          diop_properties->enable_network_priority ()));
+            }
         }
       else if (protocol_type == TAO_TAG_SCIOP_PROFILE)
         {
@@ -201,20 +211,22 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
             RTCORBA::StreamControlProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (sciop_properties.in ()))
-            ACE_DEBUG ((LM_DEBUG,
-                        "     Properties:\n"
-                        "      send_buffer_size = %d\n"
-                        "      receive_buffer_size = %d\n"
-                        "      keep_alive = %d\n"
-                        "      dont_route = %d\n"
-                        "      no_delay = %d\n"
-                        "      enable_network_priority = %d\n",
-                        sciop_properties->send_buffer_size (),
-                        sciop_properties->recv_buffer_size (),
-                        sciop_properties->keep_alive (),
-                        sciop_properties->dont_route (),
-                        sciop_properties->no_delay (),
-                        sciop_properties->enable_network_priority ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "     Properties:\n"
+                          "      send_buffer_size = %d\n"
+                          "      receive_buffer_size = %d\n"
+                          "      keep_alive = %d\n"
+                          "      dont_route = %d\n"
+                          "      no_delay = %d\n"
+                          "      enable_network_priority = %d\n",
+                          sciop_properties->send_buffer_size (),
+                          sciop_properties->recv_buffer_size (),
+                          sciop_properties->keep_alive (),
+                          sciop_properties->dont_route (),
+                          sciop_properties->no_delay (),
+                          sciop_properties->enable_network_priority ()));
+            }
         }
     }
 
@@ -230,7 +242,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var object =
         orb->resolve_initial_references("RootPOA");
@@ -239,9 +253,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Panic <RootPOA> is nil\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Panic <RootPOA> is nil\n"),
+                            -1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();

@@ -60,8 +60,10 @@ Collocation_Tester::test_top ()
   failure += this->match_answer (Quote::top, msg.in (), "top_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure\n"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
@@ -98,8 +100,10 @@ Collocation_Tester::test_right ()
   failure += this->match_answer (Quote::right, msg.in (), "right_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
@@ -137,8 +141,10 @@ Collocation_Tester::test_left ()
   failure += this->match_answer (Quote::left, msg.in (), "left_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
@@ -184,8 +190,10 @@ Collocation_Tester::test_bottom ()
   failure += this->match_answer (Quote::bottom, msg.in (), "bottom_quote");
 
   if (failure)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("The test had %d/%d Failure"), failure, call_num));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
@@ -224,11 +232,15 @@ Collocation_Tester::run ()
   failure_num += this->test_bottom ();
 
   if (failure_num)
-    ACE_ERROR ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test failed in %d cases."), failure_num));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("\n\nThe Test Completed Successfully. Congratulations! ")));
+    }
 
   this->shutdown ();
 }

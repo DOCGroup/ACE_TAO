@@ -162,14 +162,20 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
           {
             this->concurrency_ = 1;
           }
-        else this->concurrency_ = 0;
+        else
+        {
+          this->concurrency_ = 0;
+        }
         break;
       case 'd':
         if (std::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
           {
             this->dispatch_ = 1;
           }
-        else this->dispatch_ = 0;
+        else
+        {
+          this->dispatch_ = 0;
+        }
         break;
       case 'n':
         this->nthreads_ = ACE_OS::atoi (getopt.opt_arg ());
@@ -207,7 +213,16 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
     }
 #endif /* ACE_NTRACE != 1*/
 
-  if (this->port_ == 0) this->port_ = 5432;
-  if (this->nthreads_ == 0) this->nthreads_ = 5;
-  if (this->maxthreads_ == 0) this->maxthreads_ = 20;
+  if (this->port_ == 0)
+    {
+      this->port_ = 5432;
+    }
+  if (this->nthreads_ == 0)
+    {
+      this->nthreads_ = 5;
+    }
+  if (this->maxthreads_ == 0)
+    {
+      this->maxthreads_ = 20;
+    }
 }

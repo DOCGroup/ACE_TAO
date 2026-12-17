@@ -101,12 +101,16 @@ Test_i::test_method (CORBA::Boolean client_propagated,
                   server_priority));
 
       if (index == -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "ERROR: object and thread priorities do not "
-                    "match the same band.\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERROR: object and thread priorities do not "
+                      "match the same band.\n"));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "Band %d was used for this invocation\n", index));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Band %d was used for this invocation\n", index));
+        }
     }
 }
 
@@ -177,7 +181,9 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
     reader.read (EOF, ' ', '\0');
 
   if (string == 0)
+  {
     return -1;
+  }
 
   CORBA::ULong bands_length =
     (reader.replaced () + 1) / 2;
@@ -252,10 +258,12 @@ create_object (PortableServer::POA_ptr poa,
       FILE *output_file =
         ACE_OS::fopen (filename, "w");
       if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           filename),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s",
+                             filename),
+                            -1);
+        }
       ACE_OS::fprintf (output_file,
                        "%s",
                        ior.in ());
@@ -377,9 +385,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RTCORBA::PriorityBands bands;
       result = get_priority_bands (bands);
       if (result != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Error reading priority bands from file\n"),
-                          result);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Error reading priority bands from file\n"),
+                            result);
+        }
 
       // Create a thread-pool.
       CORBA::ULong stacksize = 0;

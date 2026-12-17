@@ -49,10 +49,12 @@ test_simple_argv (ACE_TCHAR *argv[])
 
   // Print the contents of the combined <ACE_ARGV>.
   for (int i = 0; i < a.argc (); i++)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT (" (%d) %s\n"),
-                i,
-                a.argv ()[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT (" (%d) %s\n"),
+                  i,
+                  a.argv ()[i]));
+    }
 
   return 0;
 }
@@ -96,7 +98,9 @@ test_argv_type_converter ()
   }
 
   for (size_t i = 0; save_argv[i]; ++i)
-    ACE_OS::free (save_argv[i]);
+    {
+      ACE_OS::free (save_argv[i]);
+    }
 
   return 0;
 }
@@ -133,7 +137,9 @@ test_argv_type_converter2 ()
   }
 
   for (size_t i = 0; save_argv[i]; ++i)
-    ACE_OS::free (save_argv[i]);
+    {
+      ACE_OS::free (save_argv[i]);
+    }
 
   return 0;
 }
@@ -192,7 +198,9 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("argc: %d\n"), argc));
 
   for (int i = 0; i < argc; ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("argv[%02d] = %s\n"), i, argv[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("argv[%02d] = %s\n"), i, argv[i]));
+    }
 
   // args
   ACE_ARGV args;
@@ -208,7 +216,9 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args.argc ()));
 
   for (int i = 0; i < args.argc (); ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args[i]));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args.argc ()));
 
@@ -216,8 +226,10 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args.argc ()));
 
   for (int i = 0; i < args.argc (); ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argv ()[%02d]: %s\n"),
-                i, args.argv ()[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argv ()[%02d]: %s\n"),
+                  i, args.argv ()[i]));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args.argc ()));
 
@@ -235,7 +247,9 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args2.argc ()));
 
   for (int i = 0; i < args2.argc (); ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args2[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args2[i]));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args2.argc ()));
 
@@ -243,8 +257,10 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args2.argc ()));
 
   for (int i = 0; i < args2.argc (); ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argv ()[%02d]: %s\n"),
-                i, args2.argv ()[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argv ()[%02d]: %s\n"),
+                  i, args2.argv ()[i]));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args2.argc ()));
 
@@ -255,7 +271,9 @@ test_argv_quotes ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args3.argc ()));
 
   for (int i = 0; i < args3.argc (); ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args3[i]));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args[%02d]: %s\n"), i, args3[i]));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("args.argc (): %d\n"), args3.argc ()));
 

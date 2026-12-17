@@ -22,9 +22,11 @@ TAO_Acceptor::handle_accept_error (ACE_Event_Handler* base_acceptor)
   if (errno == EMFILE || errno == ENFILE)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
-                              "TAO_Acceptor::handle_accept_error - "
-                              "Too many files open\n"));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
+                                "TAO_Acceptor::handle_accept_error - "
+                                "Too many files open\n"));
+        }
 
       // If the user has decided to stop accepting when the file handles
       // run out, just return -1;
@@ -75,9 +77,11 @@ TAO_Acceptor::handle_expiration (ACE_Event_Handler* base_acceptor)
     }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
-                          "TAO_Acceptor::handle_expiration - "
-                          "Re-registering the acceptor\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
+                            "TAO_Acceptor::handle_expiration - "
+                            "Re-registering the acceptor\n"));
+    }
 
   // Try again to allow incoming connections
   reactor->register_handler (base_acceptor, ACE_Event_Handler::ACCEPT_MASK);

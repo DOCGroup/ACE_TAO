@@ -8,7 +8,10 @@ Test_impl::Test_impl (CORBA::ORB_ptr orb)
 void
 reflect_node (BaseNode *bn)
 {
-  if(bn == nullptr) return;
+  if(bn == nullptr)
+    {
+      return;
+    }
 
   reflect_node (bn->left ());
   reflect_node (bn->right ());

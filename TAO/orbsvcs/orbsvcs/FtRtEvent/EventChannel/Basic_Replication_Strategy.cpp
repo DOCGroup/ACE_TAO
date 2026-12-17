@@ -42,7 +42,9 @@ Basic_Replication_Strategy::check_validity()
       throw FTRT::OutOfSequence(exception);
     }
     else
+    {
       this->sequence_num_++;
+    }
 }
 
 void twoway_set_update(FtRtecEventChannelAdmin::EventChannel_var successor,
@@ -54,7 +56,10 @@ void twoway_set_update(FtRtecEventChannelAdmin::EventChannel_var successor,
       successor->set_update(state);
     }
     catch (CORBA::COMM_FAILURE const& ex){
-      if (ex.minor() == 6)   finished = false;
+      if (ex.minor() == 6)
+        {
+          finished = false;
+        }
       else
       {
         throw;
@@ -79,7 +84,9 @@ Basic_Replication_Strategy::replicate_request(
   FtRtecEventChannelAdmin::EventChannel_var successor = info_publisher->successor();
   if (!CORBA::is_nil(successor.in())) {
     if (info_publisher->is_primary())
+    {
       this->sequence_num_++;
+    }
 
     TAO_FTRTEC::Log(1, ACE_TEXT("replicate_request : sequence no = %d\n"), sequence_num_);
     Request_Context_Repository().set_sequence_number(sequence_num_);
@@ -114,8 +121,14 @@ Basic_Replication_Strategy::add_member(FTRT::ManagerInfo const & info,
       successor->add_member(info, object_group_ref_version);
     }
     catch (CORBA::COMM_FAILURE const& ex){
-      if (ex.minor() == 6) finished = false;
-      else throw;
+      if (ex.minor() == 6)
+        {
+          finished = false;
+        }
+      else
+      {
+        throw;
+      }
     }
   } while (!finished);
 }

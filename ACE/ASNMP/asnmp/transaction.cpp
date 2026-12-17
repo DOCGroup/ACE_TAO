@@ -97,14 +97,18 @@ int transaction::run (transaction_result *r)
     if (reactor->register_handler (session_.get_handle (),
                                   this,
                                   READ_MASK) == -1)
+    {
         return SNMP_CLASS_INTERNAL_ERROR;
+    }
 
     retry_counter_ = 0;
 
     // register a time handler and a socket with this
     ACE_Time_Value to (params_.get_timeout());
     if (reactor->schedule_timer(this, nullptr, to, to) == -1)
+    {
         return SNMP_CLASS_INTERNAL_ERROR;
+    }
 
     if ((rc = this->send()) < 0)      // send pkt to agent
         return rc;
@@ -140,7 +144,9 @@ int transaction::handle_timeout (ACE_Time_Value const &, void const *)
       }
     else
         if (retry_counter_++ > params_.get_retry())
+        {
             result_->result (this, SNMP_CLASS_TIMEOUT);
+        }
 
     return 0;
 }

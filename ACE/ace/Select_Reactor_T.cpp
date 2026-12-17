@@ -522,11 +522,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
                       tq,
                       disable_notify_pipe,
                       notify) == -1)
+      {
         ACELIB_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("ACE_Select_Reactor_T::open ")
                     ACE_TEXT ("failed inside ")
                     ACE_TEXT ("ACE_Select_Reactor_T::CTOR")));
+      }
     }
 }
 
@@ -556,10 +558,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
                   tq,
                   disable_notify_pipe,
                   notify) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("ACE_Select_Reactor_T::open ")
                 ACE_TEXT ("failed inside ACE_Select_Reactor_T::CTOR")));
+  }
 }
 
 // Close down the ACE_Select_Reactor_T instance, detaching any
@@ -821,12 +825,18 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handle_error ()
   // EINTR.  VxWorks doesn't even bother to always set errno on error
   // in select (specifically, it doesn't return EBADF for bad FDs).
   else
-    return this->check_handles ();
+    {
+      return this->check_handles ();
+    }
 #else
   else if (errno == EBADF)
-    return this->check_handles ();
+    {
+      return this->check_handles ();
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 #endif  /* __MVS__ || ACE_WIN32 */
 }
 
@@ -862,7 +872,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
       this->remove_handler_i (handle, mask);
     }
   else if (status > 0)
-    ready_mask.set_bit (handle);
+    {
+      ready_mask.set_bit (handle);
+    }
 
   // Call remove_reference() if needed.
   if (reference_counting_required)
@@ -941,13 +953,19 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
            || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
           && this->wait_set_.rd_mask_.is_set (handle) == 0)
-        return -1;
+        {
+          return -1;
+        }
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK)
           && this->wait_set_.wr_mask_.is_set (handle) == 0)
-        return -1;
+        {
+          return -1;
+        }
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
           && this->wait_set_.ex_mask_.is_set (handle) == 0)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   if (eh != nullptr)
@@ -1029,7 +1047,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handl
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
   if (this->handler_rep_.find (handle) == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   return this->suspend_set_.rd_mask_.is_set (handle) ||
          this->suspend_set_.wr_mask_.is_set (handle) ||

@@ -218,9 +218,13 @@ ACE_Stats::print_summary (u_int const precision,
       // Build a format string, in case the C library doesn't support %*u.
       ACE_TCHAR format[32];
       if (tmp_precision == 0)
-        ACE_OS::snprintf (format, 32, ACE_TEXT ("%%%d"), tmp_precision);
+        {
+          ACE_OS::snprintf (format, 32, ACE_TEXT ("%%%d"), tmp_precision);
+        }
       else
-        ACE_OS::snprintf (format, 32, ACE_TEXT ("%%d.%%0%du"), tmp_precision);
+        {
+          ACE_OS::snprintf (format, 32, ACE_TEXT ("%%d.%%0%du"), tmp_precision);
+        }
 
       ACE_Stats_Value u (tmp_precision);
       ((ACE_Stats *) this)->mean (u, scale_factor);

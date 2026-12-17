@@ -147,8 +147,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   if (status != -1)
-    ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::ForwardRequest test passed.\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "PortableInterceptor::ForwardRequest test passed.\n"));
+    }
 
   return status;
 }

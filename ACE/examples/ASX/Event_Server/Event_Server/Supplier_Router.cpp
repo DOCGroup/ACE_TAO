@@ -157,9 +157,13 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
                    this->is_reader () ?
                      ACE_TEXT ("reader") : ACE_TEXT ("writer"));
   if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, module_name, length);
+    {
+      ACE_OS::strncpy (*strp, module_name, length);
+    }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

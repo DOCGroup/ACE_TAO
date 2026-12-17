@@ -26,9 +26,11 @@ ClientService::open (void *p)
   ACE_INET_Addr peer_addr;
   if (this->peer ().get_remote_addr (peer_addr) == 0 &&
       peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN) == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) Connection from %s\n"),
-                peer_name));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) Connection from %s\n"),
+                  peer_name));
+    }
   return 0;
 }
 // Listing 4
@@ -57,10 +59,12 @@ ClientService::handle_input (ACE_HANDLE)
     return 0;
   }
   if (send_cnt == -1 && ACE_OS::last_error () != EWOULDBLOCK)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("send")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("send")),
+                        0);
+    }
   if (send_cnt == -1)
   {
     send_cnt = 0;
@@ -100,11 +104,15 @@ ClientService::handle_output (ACE_HANDLE)
       ssize_t send_cnt =
         this->peer ().send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send")));
+        }
       else
+      {
         mb->rd_ptr (static_cast<size_t> (send_cnt));
+      }
       if (mb->length () > 0)
         {
           this->ungetq (mb);

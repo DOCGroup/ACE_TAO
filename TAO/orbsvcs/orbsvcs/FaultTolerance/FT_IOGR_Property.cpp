@@ -242,10 +242,12 @@ TAO_FT_IOGR_Property::encode_properties (
   if (this->ft_group_tagged_component_ == nullptr)
     {
       if (TAO_debug_level > 2)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "TAO-FT (%P|%t) - The group tagged component ",
-                           "is null\n"),
-                          0);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "TAO-FT (%P|%t) - The group tagged component ",
+                             "is null\n"),
+                            0);
+        }
     }
 
   // the version info
@@ -350,7 +352,9 @@ TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::Ta
           CORBA::Boolean byte_order;
 
           if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+          {
             throw CORBA::MARSHAL ();
+          }
 
           cdr.reset_byte_order (static_cast<int> (byte_order));
 

@@ -128,7 +128,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (remote)
     {
@@ -151,10 +153,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (mgr.spawn_n (threads, ACE_THR_FUNC (run_thread),
                    (void *) 0,
                     THR_BOUND | THR_SUSPENDED) == -1)
+    {
                     ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+    }
 
   if (mgr.resume_all () == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "resume failed"), -1);
+    }
 
   mgr.wait ();
 

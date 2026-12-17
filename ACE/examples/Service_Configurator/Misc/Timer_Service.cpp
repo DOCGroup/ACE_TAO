@@ -18,9 +18,11 @@ Timer_Service_1::init (int argc, ACE_TCHAR *argv[])
 
   // Printout the <argv> values for sanity's sake.
   for (int i = 0; i < argc; i++)
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("argv[%d] = %s\n"),
                 i, argv[i]));
+  }
 
   int interval = Timer_Service_1::TIMEOUT;
 

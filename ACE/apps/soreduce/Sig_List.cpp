@@ -27,7 +27,9 @@ void
 Sig_List::add (ACE_CString const &s)
 {
   if (this->index_of (s) != -1)
+  {
     return;
+  }
   modified_ = 1;
   if (has_nulls_)
     for (int i = 0; i < size_; i++)
@@ -64,7 +66,9 @@ Sig_List::add (Sig_List const &other)
         this->index_of (other.array_[i]->name()) == -1)
       {
         if (!has_nulls_)
-          array_[size_++] = other.array_[i]->dup();
+          {
+            array_[size_++] = other.array_[i]->dup();
+          }
         else
           for (int i = 0; i < size_; i++)
             if (array_[i] == 0)
@@ -101,7 +105,9 @@ Sig_List::remove_current ()
   if (index_ == size_ - 1)
     size_--;
   else
+  {
     has_nulls_++;
+  }
 }
 
 int

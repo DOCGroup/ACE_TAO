@@ -67,7 +67,9 @@ TAO_FTEC_Event_Channel::activate(TAO_FTEC_Event_Channel::MEMBERSHIP membership)
     detector_loader->init(0, nullptr);
 
     if (FTRTEC::Identification_Service::instance() == nullptr)
+    {
       ORBSVCS_ERROR_RETURN((LM_ERROR, "No Identification\n"), 0);
+    }
 
     // initialize naming_contex
     CosNaming::NamingContext_var naming_context

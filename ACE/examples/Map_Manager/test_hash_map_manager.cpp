@@ -15,8 +15,10 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 4)
-    ACE_ERROR_RETURN ((LM_ERROR, "usage: %s tablesize file1 file2\n",
-                       argv[0]), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "usage: %s tablesize file1 file2\n",
+                         argv[0]), -1);
+    }
   else
     {
       int total = ACE_OS::atoi (argv[1]);

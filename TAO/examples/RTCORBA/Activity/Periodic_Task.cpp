@@ -63,7 +63,9 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
           ACE_NEW_RETURN (task_stats_, Task_Stats (iter_), -1);
 
           if (task_stats_->init () == -1)
+          {
             return -1;
+          }
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Load"))))
         {

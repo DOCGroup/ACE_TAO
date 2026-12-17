@@ -107,7 +107,9 @@ ACE_OS::mmap (void *addr,
     }
 
   if (*file_mapping == 0)
-    ACE_FAIL_RETURN (MAP_FAILED);
+    {
+      ACE_FAIL_RETURN (MAP_FAILED);
+    }
 
 #  if defined (ACE_OS_EXTRA_MMAP_FLAGS)
   nt_flags |= ACE_OS_EXTRA_MMAP_FLAGS;
@@ -130,7 +132,9 @@ ACE_OS::mmap (void *addr,
     }
 
   if (addr_mapping == 0)
-    ACE_FAIL_RETURN (MAP_FAILED);
+    {
+      ACE_FAIL_RETURN (MAP_FAILED);
+    }
   else
     {
       return addr_mapping;

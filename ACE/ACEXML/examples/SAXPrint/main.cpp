@@ -92,10 +92,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_NEW_RETURN (zstm, ACEXML_ZipCharStream(), -1);
           if (zstm->open (filename) != 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Failed to open XML file: %s\n"),
-                               filename),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Failed to open XML file: %s\n"),
+                                 filename),
+                                -1);
+            }
           stm = zstm;
         }
       else
@@ -103,10 +105,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif /* USE_ZZIP */
           ACE_NEW_RETURN (fstm, ACEXML_FileCharStream (), -1);
           if (fstm->open (filename) != 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Failed to open XML file: %s\n"),
-                               filename),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Failed to open XML file: %s\n"),
+                                 filename),
+                                -1);
+            }
           stm = fstm;
 #ifdef USE_ZZIP
         }
@@ -116,20 +120,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ACE_NEW_RETURN (ustm, ACEXML_HttpCharStream (), -1);
       if (ustm->open (url) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Failed to open URL : %s\n"),
-                           url),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed to open URL : %s\n"),
+                             url),
+                            -1);
+        }
       stm = ustm;
     }
   else
     {
       ACE_NEW_RETURN (sstm, ACEXML_StrCharStream, -1);
       if (sstm->open (test_string, ACE_TEXT ("test_string")) < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Failed to open string : %s\n"),
-                           test_string),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed to open string : %s\n"),
+                             test_string),
+                            -1);
+        }
       stm = sstm;
     }
 
@@ -139,9 +147,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     ACEXML_Print_Handler (name),
                     -1);
   else
+  {
     ACE_NEW_RETURN (handler,
                     ACEXML_SAXPrint_Handler (name),
                     -1);
+  }
 
   std::unique_ptr<ACEXML_DefaultHandler> cleanup_handler (handler);
 

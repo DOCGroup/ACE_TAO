@@ -21,8 +21,10 @@ RTCP_Packet::RTCP_Packet(char* buffer)
   this->chd_.ver_ = (buffer[0] & 0xC0) >> 6;
 
   if (this->chd_.ver_ != RTP_VERSION)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "RTCP_Packet::RTCP_Packet version incorrect"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "RTCP_Packet::RTCP_Packet version incorrect"));
+    }
 
   this->chd_.pad_ = (buffer[0] & 0x20) >> 5;
   this->chd_.count_ = buffer[0] & 0x1F;
@@ -50,18 +52,24 @@ RTCP_Packet::is_valid (char is_first)
 {
   // make sure the RTP version is correct
   if (this->chd_.ver_ != RTP_VERSION)
+  {
     return 0;
+  }
 
   // these checks are only for the first RTCP packet in a compound packet
   if (is_first)
     {
       // the payload type must be RR or SR
       if ((this->chd_.pt_ != RTCP_PT_SR) && (this->chd_.pt_ != RTCP_PT_RR))
+      {
         return 0;
+      }
 
       // the padding bit must not be set
       if (this->chd_.pad_ != 0)
+      {
         return 0;
+      }
     }
 
   return 1;
@@ -87,7 +95,9 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
       this->ssrc_list_length_ = length;
 
       for (int i=0; i<length; i++)
-        this->ssrc_list_[i] = ssrc_list[i];
+        {
+          this->ssrc_list_[i] = ssrc_list[i];
+        }
     }
 
   // Optional - if there is a reason for leaving, store it.
@@ -101,12 +111,16 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
       this->reason_length_ = static_cast<unsigned char> (text_length);
     }
   else
+  {
     this->reason_length_ = 0;
+  }
 
   // Set the packet length
   this->chd_.length_ = static_cast<ACE_UINT16> (this->chd_.count_ + (this->reason_length_+1)/4);
   if ((this->reason_length_+1)%4)
+  {
     this->chd_.length_++;
+  }
 
   this->packet_data_ = 0;
 }
@@ -141,7 +155,9 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
       index+=this->reason_length_;
     }
   else
+  {
     this->reason_length_ = 0;
+  }
 
   // Decrement the length by the size of this message. This is necessary
   // because multiple RTCP packets may be contained in a single UDP packet.
@@ -236,9 +252,11 @@ RTCP_BYE_Packet::dump ()
   ORBSVCS_DEBUG ((LM_DEBUG,
               "\nRTCP_BYE_Packet:: from ssrc(s) "));
   for (int i=0; i< this->ssrc_list_length_; i++)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "%u ",
-                this->ssrc_list_[i]));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "%u ",
+                  this->ssrc_list_[i]));
+    }
   ORBSVCS_DEBUG ((LM_DEBUG,
               "\n    Reason '%s'\n",
               this->reason_));

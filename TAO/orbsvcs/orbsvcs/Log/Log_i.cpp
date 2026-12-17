@@ -589,7 +589,9 @@ TAO_Log_i::get_availability_status_i ()
 
     }
   else
+  {
     this->avail_status_.off_duty = 1;
+  }
   // The log_full flag is set by the write operations.
   return this->avail_status_;
 }
@@ -635,7 +637,9 @@ TAO_Log_i::set_capacity_alarm_thresholds (const
   // In the mean time, we're interepreting it to mean that events are
   // only sent when the value has changed.
   if (threshs == old_threshs.in ())
+  {
       return;
+  }
 
   this->recordstore_->set_capacity_alarm_thresholds (threshs);
 
@@ -1137,9 +1141,11 @@ TAO_Log_i::check_capacity_alarm_threshold ()
           else
             {
               if (TAO_debug_level > 0)
-                ORBSVCS_DEBUG ((LM_DEBUG,
-                            "threshold of %d breached\n",
-                            this->thresholds_[this->current_threshold_]));
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,
+                              "threshold of %d breached\n",
+                              this->thresholds_[this->current_threshold_]));
+                }
             }
 
           ++this->current_threshold_;

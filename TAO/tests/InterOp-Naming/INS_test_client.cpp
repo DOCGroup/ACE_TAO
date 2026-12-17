@@ -63,10 +63,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               objref = orb->resolve_initial_references (ACE_TEXT_ALWAYS_CHAR(argv[i]));
 
               if (CORBA::is_nil (objref.in ()))
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   " (%P|%t) Unable to resolve the "
-                                   "given name.\n"),
-                                  -1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     " (%P|%t) Unable to resolve the "
+                                     "given name.\n"),
+                                    -1);
+                }
 
               INS_var server = INS::_narrow (objref.in ());
 

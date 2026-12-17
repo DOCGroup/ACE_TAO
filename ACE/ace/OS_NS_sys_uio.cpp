@@ -29,7 +29,9 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
 
   // In case there's a single element, skip the memcpy.
   if (1 == n)
-    return ACE_OS::read (handle, iov[0].iov_base, iov[0].iov_len);
+    {
+      return ACE_OS::read (handle, iov[0].iov_base, iov[0].iov_len);
+    }
 
   ssize_t length = 0;
   int i;
@@ -95,7 +97,9 @@ ACE_OS::writev_emulation (ACE_HANDLE handle, const iovec *iov, int n)
   // must not be divided into multiple smaller writes.
 
   if (n == 1)
-    return ACE_OS::write (handle, iov[0].iov_base, iov[0].iov_len);
+    {
+      return ACE_OS::write (handle, iov[0].iov_base, iov[0].iov_len);
+    }
 
   ssize_t length = 0;
   for (int i = 0; i < n; ++i)
