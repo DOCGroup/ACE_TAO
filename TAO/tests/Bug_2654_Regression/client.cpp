@@ -87,7 +87,9 @@ Worker::svc ()
         return 0;
       }
     else
+    {
       ++this->busy_threads_;
+    }
   }
   bool excep = false;
   ACE_DEBUG ((LM_DEBUG, "(%t) starting loop\n"));
@@ -122,7 +124,9 @@ Worker::svc ()
     ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
     --this->busy_threads_;
     if (this->busy_threads_)
+    {
       return 0;
+    }
   }
 
   try

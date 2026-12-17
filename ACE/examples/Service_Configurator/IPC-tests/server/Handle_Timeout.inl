@@ -56,9 +56,13 @@ Handle_Timeout::init (int argc, ACE_TCHAR *argv[])
                                                 reinterpret_cast<void *> (arg),
                                                 delta,
                                                 interval) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int

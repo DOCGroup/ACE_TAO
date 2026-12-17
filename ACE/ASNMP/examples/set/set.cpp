@@ -73,8 +73,10 @@ set::set(int argc, char *argv[]): valid_(0)
 {
    Vb vb;                                  // construct a Vb object
    Oid req;
-   if (argc < 2)
+   if ( argc < 2)
+   {
      return;
+   }
    target_.get_write_community(community_);
    address_ = argv[argc - 1];
    if ( !address_.valid()) {
@@ -214,9 +216,11 @@ int set::run ()
    }
 
    // Build the required ASNMP objects.
-   if (address_.get_port () == 0)
-     address_.set_port (DEF_AGENT_PORT);
-   target_.set_address (address_); // make a target using the address
+   if (address_.get_port() == 0)
+   {
+     address_.set_port(DEF_AGENT_PORT);
+   }
+   target_.set_address( address_);         // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \

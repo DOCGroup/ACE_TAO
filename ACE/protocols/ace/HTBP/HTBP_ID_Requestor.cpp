@@ -23,7 +23,9 @@ ACE::HTBP::ID_Requestor::ID_Requestor (ACE::HTBP::Environment *env)
       int via_proxy = 0;
       env->get_htid_via_proxy (via_proxy);
       if (via_proxy && env->get_proxy_host (host_) == 0)
+      {
         env->get_proxy_port (port_);
+      }
     }
 }
 

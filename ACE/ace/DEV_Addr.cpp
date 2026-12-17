@@ -66,9 +66,11 @@ ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
                            0,
                            sizeof this->devname_);
   else
-    (void) ACE_OS::strsncpy (this->devname_,
-                             sa.devname_,
-                             ACE_DEV_Addr::DEVNAME_LENGTH);
+    {
+      (void) ACE_OS::strsncpy (this->devname_,
+                               sa.devname_,
+                               ACE_DEV_Addr::DEVNAME_LENGTH);
+    }
   return 0;
 }
 
@@ -96,7 +98,9 @@ ACE_DEV_Addr::operator= (ACE_DEV_Addr const &sa)
   ACE_TRACE ("ACE_DEV_Addr::operator=");
 
   if (this != std::addressof (sa))
+  {
     this->set (sa);
+  }
 
   return *this;
 }

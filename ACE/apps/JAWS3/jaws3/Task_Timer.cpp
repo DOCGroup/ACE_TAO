@@ -33,7 +33,9 @@ JAWS_Task_Timer::schedule_timer ( long *timer_id
                                      );
 
       if (completer)
+      {
         completer->timer_complete (timer_result, act);
+      }
 
       delete eh;
     }
@@ -55,7 +57,9 @@ JAWS_Task_Timer::schedule_absolute_timer ( long *timer_id
                                      );
 
       if (completer)
+      {
         completer->timer_complete (timer_result, act);
+      }
 
       delete eh;
     }
@@ -83,7 +87,9 @@ JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
                                      );
 
       if (completer)
+      {
         completer->timer_complete (timer_result, act);
+      }
 
       delete eh;
     }

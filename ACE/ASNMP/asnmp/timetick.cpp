@@ -72,8 +72,10 @@ TimeTicks &TimeTicks::operator= (TimeTicks const &uli)
 /// General assignment from any value.
 SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 {
-  if (this == std::addressof (in_val))        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
+    {
       return *this;
+    }
 
   valid_flag = 0;               // will get set true if really valid
   if (in_val.valid()) {

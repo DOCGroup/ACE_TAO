@@ -80,7 +80,9 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
 
   index++;
   if (index >= sizeof(tc_table)/sizeof(tc_table[0]))
+  {
     index = 0;
+  }
 
   return 0;
 }

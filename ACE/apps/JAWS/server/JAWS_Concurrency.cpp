@@ -26,7 +26,9 @@ JAWS_Concurrency_Base::svc ()
 
       result = this->getq (mb);
       if (result == -1 || mb == nullptr)
+      {
         break;
+      }
 
       this->put_next (mb);
     }

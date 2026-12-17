@@ -25,9 +25,13 @@ namespace ACE
         SessionFactory* factory)
       {
         if (factory == nullptr)
+        {
           this->factory_map_.unbind (scheme);
+        }
         else
+        {
           this->factory_map_.rebind (scheme, factory);
+        }
       }
 
     SessionFactory*
@@ -131,12 +135,16 @@ namespace ACE
     u_long ClientRequestHandler::HttpConnectionKey::hash () const
       {
         if (this->proxy_connection_)
-          return ACE_Hash<ACE_CString>()(this->proxy_target_host_) +
-                this->proxy_target_port_ +
-                (this->proxy_connection_ ? 1 : 0);
+          {
+            return ACE_Hash<ACE_CString>()(this->proxy_target_host_) +
+                  this->proxy_target_port_ +
+                  (this->proxy_connection_ ? 1 : 0);
+          }
         else
-          return INetConnectionKey::hash () +
-                (this->proxy_connection_ ? 1 : 0);
+          {
+            return INetConnectionKey::hash () +
+                  (this->proxy_connection_ ? 1 : 0);
+          }
       }
 
     ACE::INet::ConnectionKey* ClientRequestHandler::HttpConnectionKey::duplicate () const
@@ -203,16 +211,20 @@ namespace ACE
       {
         bool connected = false;
         if (http_url.has_proxy ())
-          connected = this->initialize_connection (http_url.get_scheme (),
-                                                   http_url.get_host(),
-                                                   http_url.get_port (),
-                                                   true,
-                                                   http_url.get_proxy_host(),
-                                                   http_url.get_proxy_port ());
+          {
+            connected = this->initialize_connection (http_url.get_scheme (),
+                                                     http_url.get_host(),
+                                                     http_url.get_port (),
+                                                     true,
+                                                     http_url.get_proxy_host(),
+                                                     http_url.get_proxy_port ());
+          }
         else
-          connected = this->initialize_connection (http_url.get_scheme (),
-                                                   http_url.get_host(),
-                                                   http_url.get_port ());
+          {
+            connected = this->initialize_connection (http_url.get_scheme (),
+                                                     http_url.get_host(),
+                                                     http_url.get_port ());
+          }
 
         if (connected)
           {
@@ -273,7 +285,9 @@ namespace ACE
                                                                                 port),
                                                             pch,
                                                             *session_factory))
+            {
               return false;
+            }
           }
         else
           {
@@ -281,7 +295,9 @@ namespace ACE
                                                                                 port),
                                                             pch,
                                                             *session_factory))
+            {
               return false;
+            }
           }
 
         this->session (dynamic_cast<SessionHolder*> (pch));

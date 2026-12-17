@@ -70,7 +70,9 @@ client (void *arg)
   // To pass or not to pass is the question
   Handler *handler {};
   if (!opt_pass_notify_data)
-    handler = nullptr;
+    {
+      handler = nullptr;
+    }
   else
     handler = (Handler *) arg;
 
@@ -78,7 +80,9 @@ client (void *arg)
     ACE_Reactor::instance ()->notify (handler);
 
   if (--thread_counter == 0)
+  {
     ACE_Reactor::instance()->end_reactor_event_loop ();
+  }
 
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -116,13 +120,21 @@ print_results (ACE_Profile_Timer::ACE_Elapsed_Time &et)
 {
   ACE_TCHAR const *reactor_type {};
   if (opt_wfmo_reactor)
-    reactor_type = ACE_TEXT ("WFMO_Reactor");
+    {
+      reactor_type = ACE_TEXT ("WFMO_Reactor");
+    }
   else if (opt_select_reactor)
-    reactor_type = ACE_TEXT ("Select_Reactor");
+    {
+      reactor_type = ACE_TEXT ("Select_Reactor");
+    }
   else if (opt_dev_poll_reactor)
-    reactor_type = ACE_TEXT ("Dev_Poll_Reactor");
+    {
+      reactor_type = ACE_TEXT ("Dev_Poll_Reactor");
+    }
   else
+  {
     reactor_type = ACE_TEXT ("Platform's default Reactor");
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nNotify_Performance Test statistics:\n\n")));

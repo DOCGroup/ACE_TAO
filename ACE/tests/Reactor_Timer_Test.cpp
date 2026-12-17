@@ -83,7 +83,9 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
               static_cast<ACE_INT64> (tv.sec ())));
 
   if (current_count == long (ACE_MAX_TIMERS - 1))
-    done = 1;
+    {
+      done = 1;
+    }
   else if (the_count == long (ACE_MAX_TIMERS - 1))
     {
       done = 1;
@@ -133,7 +135,9 @@ test_registering_all_handlers ()
     }
 
   while (!done)
-    ACE_Reactor::instance ()->handle_events ();
+    {
+      ACE_Reactor::instance ()->handle_events ();
+    }
 }
 
 static void
@@ -158,7 +162,9 @@ test_registering_one_handler ()
     }
 
   while (!done)
-    ACE_Reactor::instance ()->handle_events ();
+    {
+      ACE_Reactor::instance ()->handle_events ();
+    }
 }
 
 static void
@@ -195,7 +201,9 @@ test_canceling_odd_timers ()
       }
 
   while (!done)
-    ACE_Reactor::instance ()->handle_events ();
+    {
+      ACE_Reactor::instance ()->handle_events ();
+    }
 }
 
 static void
@@ -223,7 +231,9 @@ test_resetting_timer_intervals ()
   rt.timer_id (t_id);
 
   while (!done)
-    ACE_Reactor::instance ()->handle_events ();
+    {
+      ACE_Reactor::instance ()->handle_events ();
+    }
 }
 
 // If any command line arg is given, run the test with high res timer

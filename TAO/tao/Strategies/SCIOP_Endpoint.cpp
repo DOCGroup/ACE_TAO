@@ -97,10 +97,14 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
           return -1;
         }
       else
-        this->host_ = tmp;
+        {
+          this->host_ = tmp;
+        }
     }
   else
-    this->host_ = CORBA::string_dup (tmp_host);
+    {
+      this->host_ = CORBA::string_dup (tmp_host);
+    }
 
   this->port_ = addr.get_port_number();
 
@@ -117,7 +121,9 @@ TAO_SCIOP_Endpoint::addr_to_string (char *buffer, size_t length)
     + sizeof ('\0');
 
   if (length < actual_len)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::sprintf (buffer, "%s:%d",
                    this->host_.in (), this->port_);
@@ -161,7 +167,9 @@ TAO_SCIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   TAO_SCIOP_Endpoint *endpoint =
     dynamic_cast<TAO_SCIOP_Endpoint *> (endpt);
   if (endpoint == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   return (this->port_ == endpoint->port_
           && (std::strcmp(this->host(), endpoint->host()) == 0));
@@ -171,7 +179,9 @@ CORBA::ULong
 TAO_SCIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
-    return this->hash_val_;
+    {
+      return this->hash_val_;
+    }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -180,7 +190,9 @@ TAO_SCIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
-      return this->hash_val_;
+      {
+        return this->hash_val_;
+      }
 
     // A few comments about this optimization. The call below will
     // deadlock if the object_addr_set is false. If you don't belive
@@ -268,9 +280,13 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       ACE_CString::size_type length = 0;
 
       if (new_pos == ACE_CString::npos)
-        length = tmp.length () - pos;
+        {
+          length = tmp.length () - pos;
+        }
       else
-        length = new_pos - pos;
+        {
+          length = new_pos - pos;
+        }
 
       ACE_CString rem_tmp = tmp.substr (pos, length);
 

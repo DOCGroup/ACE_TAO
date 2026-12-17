@@ -145,7 +145,9 @@ Logging_Handler::open ()
   ACE_INET_Addr addr;
 
   if (this->cli_stream_.get_remote_addr (addr) == -1)
+  {
     return -1;
+  }
   else
     {
       ACE_OS::strncpy (this->host_name_,

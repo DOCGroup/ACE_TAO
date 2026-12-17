@@ -113,7 +113,9 @@ Simple_Tester::open ()
 
   // Start an asynchronous read file
   if (this->initiate_read_file () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -232,12 +234,16 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   Simple_Tester Simple_Tester;
 
   if (Simple_Tester.open () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int success = 1;
 

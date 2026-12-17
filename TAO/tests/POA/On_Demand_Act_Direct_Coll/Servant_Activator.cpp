@@ -52,5 +52,7 @@ ServantActivator::etherealize (PortableServer::ObjectId const &,
   // If there are no remaining activations i.e ObjectIds associated
   // with test_i delete it.
   if (!remaining_activations)
+  {
     delete servant;
+  }
 }

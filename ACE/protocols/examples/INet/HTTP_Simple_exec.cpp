@@ -243,13 +243,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
             {
               std::cout << "Length: ";
               if (my_rh.response ().get_content_length () != ACE::HTTP::Response::UNKNOWN_CONTENT_LENGTH)
-                std::cout << my_rh.response ().get_content_length () << " [";
+                {
+                  std::cout << my_rh.response ().get_content_length () << " [";
+                }
               else
+              {
                 std::cout << "(unknown) [";
+              }
               if (my_rh.response ().get_content_type () != ACE::HTTP::Response::UNKNOWN_CONTENT_TYPE)
-                std::cout << my_rh.response ().get_content_type ().c_str ();
+                {
+                  std::cout << my_rh.response ().get_content_type ().c_str ();
+                }
               else
+              {
                 std::cout << "(unknown)";
+              }
               std::cout  << "]" << std::endl;
             }
 

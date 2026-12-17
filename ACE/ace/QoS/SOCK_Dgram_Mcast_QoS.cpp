@@ -44,7 +44,9 @@ ACE_SOCK_Dgram_Mcast_QoS::open (ACE_INET_Addr const &addr,
   // Only perform the <open> initialization if we haven't been opened
   // earlier.
   if (this->get_handle () != ACE_INVALID_HANDLE)
-    return 0;
+    {
+      return 0;
+    }
 
   ACELIB_DEBUG ((LM_DEBUG,
               "Get Handle Returns Invalid Handle\n"));
@@ -56,7 +58,9 @@ ACE_SOCK_Dgram_Mcast_QoS::open (ACE_INET_Addr const &addr,
                       g,
                       flags,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->open_i (addr, nullptr, reuse_addr);
 }
@@ -121,7 +125,9 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
             // Convert to 0-based for indexing, next loop check.
             if (if_addrs[if_cnt].is_loopback())
-              continue;
+              {
+                continue;
+              }
             if (this->subscribe (mcast_addr,
                                  qos_params,
                                  reuse_addr,
@@ -130,7 +136,9 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
                                  protocol_family,
                                  protocol,
                                  protocolinfo) == 0)
-              ++nr_subscribed;
+              {
+                ++nr_subscribed;
+              }
           }
 
       delete [] if_addrs;
@@ -144,7 +152,9 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
         // 1 indicates a "short-circuit" return.  This handles the
         // rather bizarre semantics of checking all the interfaces on
         // NT.
-        return 1;
+        {
+          return 1;
+        }
     }
 #else
   ACE_UNUSED_ARG (mcast_addr);
@@ -160,9 +170,13 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (this->make_multicast_ifaddr (nullptr,
                                    mcast_addr,
                                    net_if) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -187,7 +201,9 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
                   g,
                   flags,
                   reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // The following method call only applies to Win32 currently.
   int result = this->subscribe_ifs (mcast_addr,
@@ -199,7 +215,9 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
                                     protocolinfo);
   // Check for the "short-circuit" return value of 1 (for NT).
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   // Tell network device driver to read datagrams with a
   // <mcast_request_if_> IP interface.
@@ -236,11 +254,15 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
                              sizeof ret_mreq.IMR_MULTIADDR.s_addr,
                              qos_params) == ACE_INVALID_HANDLE
           && errno != ENOTSUP)
-        return -1;
+        {
+          return -1;
+        }
 
       else
         if (qos_params.socket_qos () != nullptr && qos_session != nullptr)
-          qos_session->qos (*(qos_params.socket_qos ()));
+          {
+            qos_session->qos (*(qos_params.socket_qos ()));
+          }
 
       return 0;
     }

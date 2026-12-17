@@ -151,9 +151,13 @@ Event_Transceiver::handle_input (ACE_HANDLE handle)
 {
   // Determine whether we play the role of a consumer or a supplier.
   if (handle == ACE_STDIN)
-    return this->transmitter ();
+    {
+      return this->transmitter ();
+    }
   else
-    return this->receiver ();
+    {
+      return this->receiver ();
+    }
 }
 
 int

@@ -133,7 +133,9 @@ TAO_EC_Gateway_IIOP::disconnect_consumer_proxies_i ()
         {
           RtecEventComm::PushConsumer_ptr consumer = (*j).int_id_;
           if (CORBA::is_nil (consumer))
+          {
             continue;
+          }
           try
             {
               consumer->disconnect_push_consumer ();
@@ -187,7 +189,9 @@ void
 TAO_EC_Gateway_IIOP::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   if (c_qos.dependencies.length () == 0)
+  {
     return;
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -213,7 +217,9 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies_i ()
         {
           RtecEventComm::PushConsumer_ptr consumer = (*j).int_id_;
           if (CORBA::is_nil (consumer))
+          {
             continue;
+          }
 
           CORBA::release (consumer);
         }
@@ -236,7 +242,9 @@ TAO_EC_Gateway_IIOP::update_consumer_i (RtecEventChannelAdmin::ConsumerQOS const
 
   if (CORBA::is_nil (this->consumer_ec_.in ())
       || CORBA::is_nil (this->supplier_ec_.in ()))
+  {
     return;
+  }
 
   // ORBSVCS_DEBUG ((LM_DEBUG, "ECG (%t) update_consumer_i\n"));
 
@@ -274,11 +282,15 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
       // id or skip all subscriptions when we don't need to use the consumer
       // proxy map.
       if (sid == ACE_ES_EVENT_SOURCE_ANY || this->use_consumer_proxy_map_ == 0)
+      {
         continue;
+      }
 
       // Skip all the magic event types.
       if (ACE_ES_EVENT_ANY < h.type && h.type < ACE_ES_EVENT_UNDEFINED)
+      {
         continue;
+      }
 
       if (this->consumer_proxy_map_.find (sid, proxy) == -1)
         {
@@ -321,7 +333,9 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
               if (h.source != sid
                   || (ACE_ES_EVENT_ANY < h.type
                       && h.type < ACE_ES_EVENT_UNDEFINED))
+              {
                 continue;
+              }
               pub.publications[c].event.header = h;
               pub.publications[c].dependency_info.dependency_type =
                 RtecBase::TWO_WAY_CALL;
@@ -333,7 +347,9 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
           //            "ECG (%t) supplier id %d has %d elements\n",
           //            sid, c));
           if (c == 0)
+          {
             continue;
+          }
 
           pub.publications.length (c);
 
@@ -359,11 +375,15 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 
       // Skip all subscriptions with a specific source when we use the map
       if (sid != ACE_ES_EVENT_SOURCE_ANY && this->use_consumer_proxy_map_ == 1)
+      {
         continue;
+      }
 
       // Skip all the magic event types.
       if (ACE_ES_EVENT_ANY < h.type && h.type < ACE_ES_EVENT_UNDEFINED)
+      {
         continue;
+      }
 
       pub.publications[c].event.header = h;
       pub.publications[c].event.header.creation_time = ORBSVCS_Time::zero ();
@@ -460,7 +480,9 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
       if (this->use_ttl_ == 1)
         {
           if (events[i].header.ttl == 0)
+          {
             continue;
+          }
         }
 
       RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy = nullptr;
@@ -474,7 +496,9 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
         }
 
       if (CORBA::is_nil (proxy))
+      {
         continue;
+      }
 
       out[0] = events[i];
 

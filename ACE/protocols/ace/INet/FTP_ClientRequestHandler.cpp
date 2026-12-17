@@ -145,7 +145,9 @@ namespace ACE
                     ftp_url.get_user_info () != this->current_user_))
               {
                 if (!this->session ()->is_new_connection ())
+                {
                   rc = this->logout ();
+                }
 
                 if (rc)
                   {
@@ -209,7 +211,9 @@ namespace ACE
             return true;
           }
         else
+        {
           return false;
+        }
       }
 
     bool ClientRequestHandler::handle_credentials (URL const& url,
@@ -384,7 +388,9 @@ namespace ACE
             this->session ()->send_interrupt ();
             this->process_command (Request::FTP_ABOR);
             if (this->response_.status () == 426)
+            {
               this->session ()->receive_response (this->response_);
+            }
 
             stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr));
               {

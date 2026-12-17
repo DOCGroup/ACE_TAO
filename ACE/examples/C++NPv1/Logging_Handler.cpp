@@ -101,7 +101,9 @@ int Logging_Handler::log_record ()
 {
   ACE_Message_Block *mblk = nullptr;
   if (recv_log_record (mblk) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else {
     int result = write_log_record (mblk);
     mblk->release (); // Free up the contents.

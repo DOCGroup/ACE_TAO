@@ -11,7 +11,9 @@ PolicyFactory::create_policy (CORBA::PolicyType type, CORBA::Any const &value)
 
   CORBA::ULong val;
   if (!(value >>= val))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   Policy * p {};
   ACE_NEW_THROW_EX (p,

@@ -25,7 +25,9 @@ Simple_Server_i::validate_protocol ()
                          this->mutex_));
 
       if (this->validated_ != NOT_VALIDATED)
+      {
         return;
+      }
 
       TAO::Transport_Cache_Manager::HASH_MAP &map =
         this->orb_->orb_core ()->lane_resources ().transport_cache ().map ();
@@ -59,7 +61,9 @@ Simple_Server_i::validate_protocol ()
     }
 
   if (this->validated_ == VALIDATED_NOSUCCESS)
+  {
     throw Simple_Server::WrongProtocolType ();
+  }
 }
 
 CORBA::Long

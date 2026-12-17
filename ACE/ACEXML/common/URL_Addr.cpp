@@ -25,7 +25,9 @@ ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
 {
   size_t total_len = this->calculate_length (ipaddr_format);
   if (size < total_len)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_OS::sprintf (s, ACE_TEXT ("%s:%d/%s"),
@@ -73,7 +75,9 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
                                  int /*address_family */)
 {
   if (s == nullptr)
+  {
     return -1;
+  }
 
   ACEXML_Char const* http = ACE_TEXT ("http://");
   size_t http_len = ACE_OS::strlen (http);
@@ -85,7 +89,9 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
   ACEXML_Char const* url {};
   // Get the host name
   for (url = s + http_len; *url != '\0' && *url != ':' && *url != '/'; ++url)
-    ;
+    {
+      ;
+    }
 
   size_t host_len = url - s;
   host_len -= http_len;
@@ -102,21 +108,29 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
     {
       port = (unsigned short) ACE_OS::strtol (++url, nullptr, 10); // Skip over ':'
       while ( *url != '\0' && *url != '/' )
-        ++url;
+        {
+          ++url;
+        }
     }
 
   // Set the addr
   int result = this->ACE_INET_Addr::set (port, host_name);
 
   if (result == -1)
+  {
     return -1;
+  }
 
   // Get the path name
   ACEXML_Char const* path_name {};
   if (*url == '\0')
-    path_name = ACE_TEXT ("/");
+    {
+      path_name = ACE_TEXT ("/");
+    }
   else
+  {
     path_name = url;
+  }
 
   ACE_ALLOCATOR_RETURN (this->path_name_, ACE_OS::strdup (path_name), -1);
   return result;
@@ -140,7 +154,9 @@ ACEXML_URL_Addr::set (ACEXML_URL_Addr const &addr)
   ACE_OS::free (this->path_name_);
   ACE_OS::free (this->addr_string_);
   if (this->ACE_INET_Addr::set (addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       if (addr.path_name_)

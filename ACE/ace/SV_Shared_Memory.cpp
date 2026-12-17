@@ -33,11 +33,17 @@ ACE_SV_Shared_Memory::open_and_attach (key_t external_id,
 {
   ACE_TRACE ("ACE_SV_Shared_Memory::open_and_attach");
   if (this->open (external_id, sz, create, perms) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->attach (virtual_addr, flags) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     return 0;
+  }
 }
 
 /// Constructor interface to this->open_and_attach () member function.

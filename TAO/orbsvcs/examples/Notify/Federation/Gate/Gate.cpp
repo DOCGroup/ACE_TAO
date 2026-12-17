@@ -121,7 +121,9 @@ tracker ()
           ACE_OS::abort ();
       }
       else
+      {
         break;
+      }
     }
 
     CORBA::ULong seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
@@ -150,7 +152,9 @@ tracker ()
     for (; i < e.header.variable_header.length (); ++i)
     {
       if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
+      {
         break;
+      }
     }
 
     if (i == e.header.variable_header.length ())

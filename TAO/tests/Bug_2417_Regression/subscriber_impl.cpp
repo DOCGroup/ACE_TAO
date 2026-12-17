@@ -16,7 +16,9 @@ Subscriber_impl::onData (::CORBA::Double)
 {
   ++count;
   if (count > 100)
+  {
     this->shutdown ();
+  }
 }
 
 ::CORBA::Boolean

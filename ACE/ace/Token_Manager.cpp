@@ -93,7 +93,9 @@ ACE_Token_Manager::get_token (ACE_Token_Proxy *proxy,
     }
 
   if (proxy->token_ != nullptr)
-    proxy->token_->inc_reference ();
+    {
+      proxy->token_->inc_reference ();
+    }
 
   // The caller must check proxy->token_ because creation or insertion may fail.
 }
@@ -133,7 +135,9 @@ ACE_Token_Manager::check_deadlock (ACE_Tokens *token, ACE_Token_Proxy *proxy)
   ACE_TRACE ("ACE_Token_Manager::check_deadlock");
 
   if (token->visited ())
-    return 0;
+    {
+      return 0;
+    }
 
   token->visit (1);
 
@@ -197,7 +201,9 @@ ACE_Token_Manager::token_waiting_for (ACE_TCHAR const *client_id)
        iterator.advance ())
     {
       if (temp->int_id_->is_waiting_for (client_id))
-        return temp->int_id_;
+        {
+          return temp->int_id_;
+        }
     }
 
   // nothing was found, return NULL.

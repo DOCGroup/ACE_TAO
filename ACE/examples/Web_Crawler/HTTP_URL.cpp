@@ -60,7 +60,9 @@ HTTP_URL::send_request ()
                                   (OPTIONS::instance ()->timeout ()));
       this->stream ().svc_handler ()->idle (0);
       if (retval <= 0)
-        return -1;
+        {
+          return -1;
+        }
       else
         return retval;
     }

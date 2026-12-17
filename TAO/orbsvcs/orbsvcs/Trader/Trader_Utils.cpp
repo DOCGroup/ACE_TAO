@@ -141,7 +141,9 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
       this->num_policies_++;
 
       if (length < this->num_policies_)
+      {
         this->policies_.length (this->num_policies_);
+      }
 
       index = this->num_policies_ - 1;
 
@@ -180,7 +182,9 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
         }
     }
   else
+  {
     index = this->poltable_[pol_type];
+  }
 
   return this->policies_[index];
 }
@@ -319,7 +323,9 @@ TAO_Property_Evaluator::property_type (int index)
     }
   else
     // TypeCode is self-evident at this point.
-    prop_type = this->props_[index].value.type ();
+    {
+      prop_type = this->props_[index].value.type ();
+    }
 
   return prop_type;
 }
@@ -337,11 +343,15 @@ TAO_Property_Evaluator_By_Name (CosTrading::PropertySeq const& properties
       CosTrading::Property const& prop = this->props_[i];
 
       if (! TAO_Trader_Base::is_valid_property_name (prop.name))
+      {
         throw CosTrading::IllegalPropertyName (prop.name);
+      }
 
       CORBA::String_var prop_name = prop.name.in ();
       if (this->table_.bind (prop_name, i))
+      {
         throw CosTrading::DuplicatePropertyName (prop.name);
+      }
     }
 }
 
@@ -370,7 +380,9 @@ is_dynamic_property(char const *property_name)
   // If the property name is in the map, delegate evaluation to our
   // superclass. Otherwise, throw an exception.
   if (this->table_.find (prop_name, index) == 0)
+  {
     predicate = this->TAO_Property_Evaluator::is_dynamic_property(index);
+  }
 
   return predicate;
 }
@@ -403,7 +415,9 @@ TAO_Property_Evaluator_By_Name::property_type (char const *property_name)
   // If the property name is in the map, delegate evaluation to our
   // superclass. Otherwise, throw an exception.
   if (this->table_.find (prop_name, index) == 0)
+  {
     prop_type = this->TAO_Property_Evaluator::property_type (index);
+  }
 
   return prop_type;
 }
@@ -498,7 +512,9 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
       int index = -1;
 
       if (length < std::strlen (POLICY_NAMES[HOP_COUNT]))
+      {
         throw CosTrading::Lookup::IllegalPolicyName (pol_name);
+      }
 
       switch (pol_name[0])
         {
@@ -516,31 +532,49 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
           break;
         case 'r':
           if (pol_name[2] == 't')
-            index = RETURN_CARD;
+            {
+              index = RETURN_CARD;
+            }
           else if (pol_name[2] == 'q')
-            index = REQUEST_ID;
+            {
+              index = REQUEST_ID;
+            }
           break;
         case 's':
           if (pol_name[1] == 't')
-            index = STARTING_TRADER;
+            {
+              index = STARTING_TRADER;
+            }
           else if (pol_name[1] == 'e')
-            index = SEARCH_CARD;
+            {
+              index = SEARCH_CARD;
+            }
           break;
         case 'u':
           if (pol_name[4] == 'd')
+          {
             index = USE_DYNAMIC_PROPERTIES;
+          }
           if (pol_name[4] == 'm')
+          {
             index = USE_MODIFIABLE_PROPERTIES;
+          }
           if (pol_name[4] == 'p')
+          {
             index = USE_PROXY_OFFERS;
+          }
         }
 
       // Match the name of the policy, and insert its value into the
       // vector.
       if (index == -1 || std::strcmp (POLICY_NAMES[index], pol_name) != 0)
-        throw CosTrading::Lookup::IllegalPolicyName (pol_name);
+        {
+          throw CosTrading::Lookup::IllegalPolicyName (pol_name);
+        }
       else if (this->policies_[index] != nullptr)
-        throw CosTrading::DuplicatePolicyName (pol_name);
+        {
+          throw CosTrading::DuplicatePolicyName (pol_name);
+        }
       else
         this->policies_[index] = (CosTrading::Policy *) &(policies[j]);
     }
@@ -589,12 +623,18 @@ TAO_Policies::ulong_prop (POLICY_TYPE pol) const
       CORBA::Boolean equal_ulong = type->equal (CORBA::_tc_ulong);
 
       if (!equal_ulong)
-        throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        {
+          throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        }
       else
-        value >>= return_value;
+        {
+          value >>= return_value;
+        }
 
       if (max_value < return_value)
+      {
         return_value = max_value;
+      }
     }
 
   return return_value;
@@ -654,16 +694,24 @@ TAO_Policies::boolean_prop (POLICY_TYPE pol) const
         type->equal (CORBA::_tc_boolean);
 
       if (!equal_boolean)
-        throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        {
+          throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        }
       else
-        value >>= CORBA::Any::to_boolean (return_value);
+        {
+          value >>= CORBA::Any::to_boolean (return_value);
+        }
 
       if (!def_value &&
           pol != EXACT_TYPE_MATCH)
+      {
         return_value = false;
+      }
     }
   else
+  {
     return_value = def_value;
+  }
 
   return return_value;
 }
@@ -711,9 +759,13 @@ TAO_Policies::starting_trader () const
 
       if (!equal_tradername ||
           !equal_linknameseq)
-        throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        {
+          throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        }
       else
-        value >>= trader_name;
+        {
+          value >>= trader_name;
+        }
     }
 
   return trader_name;
@@ -739,12 +791,18 @@ TAO_Policies::link_follow_rule () const
         type->equal (CosTrading::_tc_FollowOption);
 
       if (!type_equal)
-        throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        {
+          throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        }
       else
-        value >>= return_value;
+        {
+          value >>= return_value;
+        }
 
       if (return_value > max_follow_policy)
+      {
         return_value = max_follow_policy;
+      }
     }
 
   return return_value;
@@ -792,9 +850,13 @@ TAO_Policies::request_id () const
         type->equal (CosTrading::Admin::_tc_OctetSeq);
 
       if (!equal_octetseq)
-        throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        {
+          throw CosTrading::Lookup::PolicyTypeMismatch (*policy);
+        }
       else
-        value >>= request_id;
+        {
+          value >>= request_id;
+        }
     }
 
   return request_id;
@@ -824,10 +886,12 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
             : query_link_follow_rule));
     }
   else
-    follow_option = (CosTrading::FollowOption)
-      (link_info.def_pass_on_follow_rule < trader_max_follow_policy
-       ? link_info.def_pass_on_follow_rule
-       : trader_max_follow_policy);
+    {
+      follow_option = (CosTrading::FollowOption)
+        (link_info.def_pass_on_follow_rule < trader_max_follow_policy
+         ? link_info.def_pass_on_follow_rule
+         : trader_max_follow_policy);
+    }
 
   CORBA::ULong i = 0;
   for (i = 0; i < policy_seq.length (); i++)
@@ -855,7 +919,9 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
     CosTrading::PolicySeq::allocbuf (REQUEST_ID + 1);
 
   if (policy_buffer == nullptr)
+  {
     return;
+  }
 
   for (int i = 0; i <= REQUEST_ID; i++)
     {
@@ -908,7 +974,9 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
     CosTrading::PolicySeq::allocbuf (REQUEST_ID + 1);
 
   if (policy_buffer == nullptr)
+  {
     return;
+  }
 
   for (int i = 0; i <= REQUEST_ID; i++)
     {
@@ -1035,7 +1103,9 @@ delete_properties (CosTrading::PropertyNameSeq const& deletes)
     {
       char const* dname = static_cast<char const*> (deletes[i]);
       if (! TAO_Trader_Base::is_valid_property_name (dname))
-        throw CosTrading::IllegalPropertyName (dname);
+        {
+          throw CosTrading::IllegalPropertyName (dname);
+        }
       else
         {
           CORBA::String_var prop_name (dname);
@@ -1044,7 +1114,9 @@ delete_properties (CosTrading::PropertyNameSeq const& deletes)
           else if (delete_me.insert (prop_name) == 1)
             throw CosTrading::DuplicatePropertyName (dname);
           else if (this->props_.find (prop_name) == -1)
-            throw CosTrading::Register::UnknownPropertyName (dname);
+            {
+              throw CosTrading::Register::UnknownPropertyName (dname);
+            }
         }
     }
 
@@ -1078,11 +1150,15 @@ merge_properties (CosTrading::PropertySeq const& modifies)
               // Can't assign a dynamic property to a property with
               // readonly mode, and can't reassign a readonly property.
               if (prop_eval.is_dynamic_property (i))
-                throw CosTrading::ReadonlyDynamicProperty (this->type_, mname);
+                {
+                  throw CosTrading::ReadonlyDynamicProperty (this->type_, mname);
+                }
               else if (this->props_.find (prop_name) == 0)
-                throw CosTrading::Register::ReadonlyProperty (
-                  this->type_,
-                  mname);
+                {
+                  throw CosTrading::Register::ReadonlyProperty (
+                    this->type_,
+                    mname);
+                }
             }
 
           // Validate the property type if the property is defined in
@@ -1105,14 +1181,18 @@ merge_properties (CosTrading::PropertySeq const& modifies)
                 type_def->equal (prop_type.in ());
 
               if (!td_equal)
+              {
                 throw CosTrading::PropertyTypeMismatch (mname, modifies[i]);
+              }
             }
 
           if (modify_me.insert (prop_name) == 1)
             throw CosTrading::DuplicatePropertyName (mname);
         }
       else
+      {
         throw CosTrading::IllegalPropertyName (mname);
+      }
     }
 }
 
@@ -1157,7 +1237,9 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
       char const *name = this->offer_->properties[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
+      {
         prop_seq[num_modified++] = *prop_value;
+      }
     }
 
   for (i = 0; i < merge_length; i++)
@@ -1166,7 +1248,9 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
       char const *name = modifies[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
+      {
         prop_seq[num_modified++] = *prop_value;
+      }
     }
 
   this->offer_->properties.length (total_length);
@@ -1263,7 +1347,9 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
             }
 
           if (!return_value)
+          {
             break;
+          }
         }
     }
 
@@ -1364,7 +1450,9 @@ TAO_Property_Filter (SPECIFIED_PROPS const& desired_props)
                 throw CosTrading::DuplicatePropertyName (pname);
             }
           else
+          {
             throw CosTrading::IllegalPropertyName (pname);
+          }
         }
     }
 }

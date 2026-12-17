@@ -147,10 +147,14 @@ void TestClient::buildIORList()
   ACE_TString ior;
   while (getline(iorFile, ior) != EOF )
   {
-    if (ior.length () > 0)
-      iors_.push_back (ior);
+    if (ior.length() > 0)
+      {
+        iors_.push_back(ior);
+      }
     else
+    {
       break;
+    }
   }
 }
 

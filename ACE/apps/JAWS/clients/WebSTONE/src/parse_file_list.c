@@ -144,11 +144,15 @@ parse_file_list (const char *url_list_file, page_list_t *page_list,
               returnval = strcspn(textvalue, "#");
               D_PRINTF( "Found first # at %d\n", returnval );
               if (returnval == 0)
-                continue;
+                {
+                  continue;
+                }
             }
 
           if (numpages >= *num_of_pages)
-          errexit("Out of space in parse_file_list()\n");
+            {
+              errexit("Out of space in parse_file_list()\n");
+            }
 
           pp = &page_list[numpages];
 

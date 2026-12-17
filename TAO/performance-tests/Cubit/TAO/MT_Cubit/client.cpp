@@ -44,7 +44,9 @@ switchHook (WIND_TCB *pOldTcb,    // pointer to old task's WIND_TCB.
   // We create the client threads with names starting with "@".
   char* name = ::taskName (::taskIdSelf ());
   if (name[0] == '@')
-    ++ctx;
+    {
+      ++ctx;
+    }
 
   if (ct < SWITCHES)
     {
@@ -103,7 +105,9 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
   int result;
   result = GLOBALS::instance ()->sched_fifo_init ();
   if (result == -1)
+  {
     return result;
+  }
   VX_VME_INIT;
   FORCE_ARGV (this->argc_,this->argv_);
   // Make sure we've got plenty of socket handles.  This call will use
@@ -120,11 +124,15 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
        ++i)
     {
       if (ACE_OS::strcmp (this->argv_[i],ACE_TEXT("-r")) == 0)
-        this->ts_->thread_per_rate_ = 1;
+        {
+          this->ts_->thread_per_rate_ = 1;
+        }
       else if (ACE_OS::strcmp (this->argv_[i],ACE_TEXT("-t")) == 0
                && (i - 1 < this->argc_))
-        this->ts_->thread_count_ =
-          ACE_OS::atoi (this->argv_[i+1]);
+        {
+          this->ts_->thread_count_ =
+            ACE_OS::atoi (this->argv_[i+1]);
+        }
     }
   return 0;
 }
@@ -143,7 +151,9 @@ Client_i::run ()
         }
     }
   else
+  {
     this->do_thread_per_rate_test ();
+  }
 }
 
 #if defined (ACE_HAS_VXTHREADS)
@@ -264,15 +274,19 @@ Client_i::init_low_priority ()
 {
   ACE_Sched_Priority prev_priority = this->high_priority_;
   if (this->ts_->use_multiple_priority_ == 1)
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        1);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          1);
+    }
   else
-    this->low_priority_ =
-      this->priority_.get_low_priority (this->num_low_priority_,
-                                        prev_priority,
-                                        0);
+    {
+      this->low_priority_ =
+        this->priority_.get_low_priority (this->num_low_priority_,
+                                          prev_priority,
+                                          0);
+    }
   this->num_priorities_ =
     this->priority_.number_of_priorities ();
   this->grain_ = this->priority_.grain ();
@@ -291,7 +305,9 @@ Client_i::calc_util_time ()
   for (u_int i = 0;
        i < NUM_UTIL_COMPUTATIONS;
        ++i)
-    this->util_thread_->computation ();
+    {
+      this->util_thread_->computation ();
+    }
 
   timer.stop ();
   this->util_task_duration_ = timer.get_elapsed () / NUM_UTIL_COMPUTATIONS;
@@ -462,7 +478,9 @@ Client_i::activate_util_thread ()
         this->low_priority_);
     }
   else
+  {
     this->util_thread_->close ();
+  }
   return 0;
 }
 
@@ -636,24 +654,32 @@ Client_i::do_priority_inversion_test ()
   // Create and activate the high priority client.
   int result = this->activate_high_client ();
   if (result < 0)
+  {
     return result;
+  }
 
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, this->ts_->ready_mtx_,-1));
 
   // Wait on the condition variable until the high priority thread
   // wakes us up.
   while (!this->ts_->ready_)
-    this->ts_->ready_cnd_.wait ();
+    {
+      this->ts_->ready_cnd_.wait ();
+    }
 
   result = this->activate_low_client ();
 
   if (result < 0)
+  {
     return result;
+  }
 
   // Activate the utilization thread if necessary.
   result = this->activate_util_thread ();
   if (result < 0)
+  {
     return result;
+  }
 
   // Wait for all the client threads to be initialized before going
   // any further.
@@ -742,7 +768,9 @@ Client_i::do_thread_per_rate_test ()
   // Wait on the condition variable until the high priority thread
   // wakes us up.
   while (!this->ts_->ready_)
-    this->ts_->ready_cnd_.wait ();
+    {
+      this->ts_->ready_cnd_.wait ();
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Argument parsing waiting done\n"));
@@ -828,7 +856,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int result = client.init (argc,argv);
 
   if (result < 0)
+  {
     return result;
+  }
 
   // Run the tests.
   client.run ();

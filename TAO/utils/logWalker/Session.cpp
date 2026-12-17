@@ -75,7 +75,9 @@ Session::alternate_address (const char *addrspec)
 {
   const char *equal = ACE_OS::strchr(addrspec,'=');
   if (equal == nullptr)
-   return;
+  {
+    return;
+  }
   ACE_CString name (addrspec,(equal - addrspec));
   ACE_CString value (equal+1);
   Session::alt_addrs_.bind(name,value);
@@ -99,7 +101,9 @@ Session::default_service (const char *addrspec)
 {
    const char *equal = ACE_OS::strchr(addrspec,'=');
   if (equal == nullptr)
+  {
     return;
+  }
   ACE_CString name (addrspec,(equal - addrspec));
   Endpoint ep (equal+1);
 
@@ -117,9 +121,13 @@ Session::find_process (long pid)
 {
   Processes::ENTRY *entry {};
   if (this->processes_.find(pid,entry) == 0)
-    return entry->item();
+    {
+      return entry->item();
+    }
   else
+  {
     return nullptr;
+  }
 }
 
 HostProcess *
@@ -129,9 +137,13 @@ Session::find_host_i (const Endpoint &endpoint, bool server)
     {
       Processes::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         break;
+      }
       if (entry->item()->has_endpoint(endpoint, server))
+      {
         return entry->item();
+      }
     }
   return nullptr;
 }
@@ -141,7 +153,9 @@ Session::find_host (const Endpoint &endpoint, bool server)
 {
   HostProcess *result = find_host_i (endpoint, server);
   if (result != nullptr)
+  {
     return result;
+  }
 
   Endpoint test (endpoint);
   ACE_CString alternate;
@@ -243,17 +257,23 @@ Session::dump ()
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       entry->item()->dump_summary (*strm);
     }
 
   if (single)
+  {
     *strm << "\n\n\nSession detail threads report: " << endl;
+  }
   for (Procs_By_Name::ITERATOR i (this->procs_by_name_); !i.done(); i.advance())
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       strm = this->split_details_ ?
         stream_for (strm,entry->item(),"threads", "summary.txt"):
         stream_for (strm,entry->item(),"threads.txt");
@@ -261,12 +281,16 @@ Session::dump ()
     }
 
   if (single)
+  {
     *strm << "\n\n\nSession detail peer process report: " << endl;
+  }
   for (Procs_By_Name::ITERATOR i (this->procs_by_name_); !i.done(); i.advance())
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       strm = this->split_details_ ?
         stream_for (strm,entry->item(),"peers", "summary.txt") :
         stream_for (strm,entry->item(),"peer_processes.txt");
@@ -274,23 +298,31 @@ Session::dump ()
     }
 
   if (single)
+  {
     *strm << "\n\n\nSession detail object report: " << endl;
+  }
   for (Procs_By_Name::ITERATOR i (this->procs_by_name_); !i.done(); i.advance())
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       strm = stream_for (strm,entry->item(),"objects.txt");
       entry->item()->dump_object_detail (*strm);
     }
 
   if (single)
+  {
     *strm << "\n\n\nSession detail invocation by peer process report: " << endl;
+  }
   for (Procs_By_Name::ITERATOR i (this->procs_by_name_); !i.done(); i.advance())
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       if (this->split_details_)
         {
           entry->item()->split_peer_invocations (this);
@@ -303,14 +335,18 @@ Session::dump ()
     }
 
   if (single)
+  {
     *strm << "\n\n\nSession detail invocation by thread report: " << endl;
+  }
 
   ACE_Time_Value start = ACE_Time_Value::zero;
   for (Procs_By_Name::ITERATOR i (this->procs_by_name_); !i.done(); i.advance())
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       if (start == ACE_Time_Value::zero ||
           entry->item()->start_time().msec() < start.msec())
         {
@@ -322,7 +358,9 @@ Session::dump ()
     {
       Procs_By_Name::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       if (this->split_details_)
         {
           entry->item()->split_thread_invocations (this, start);
@@ -346,7 +384,9 @@ Session::reconcile ()
     {
       Processes::ENTRY *entry;
       if (i.next(entry) == 0)
+      {
         continue;
+      }
       entry->item()->reconcile_peers(this);
     }
 

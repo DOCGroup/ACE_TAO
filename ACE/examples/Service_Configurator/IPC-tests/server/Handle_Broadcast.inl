@@ -18,11 +18,17 @@ ACE_INLINE int
 Handle_Broadcast::open (ACE_INET_Addr const &r, int async)
 {
   if (this->ACE_SOCK_Dgram::open (r) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && ACE_SOCK_Dgram::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -97,7 +103,9 @@ Handle_Broadcast::handle_input (ACE_HANDLE)
   ssize_t n = this->recv (buf, sizeof buf, sa);
 
   if (n== -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("received broadcast datagram from host %C\n"),

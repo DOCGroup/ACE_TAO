@@ -35,9 +35,13 @@ public:
 
     for (;;) {
       if (wait_for_multiple_events () == -1)
-        return -1;
+        {
+          return -1;
+        }
       if (handle_connections () == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
     ACE_NOTREACHED (return 0;)

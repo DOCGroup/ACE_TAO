@@ -25,7 +25,9 @@ TAO_EC_Timeout_Adapter::handle_timeout (ACE_Time_Value const & /* tv */,
     static_cast<TAO_EC_Timeout_Filter*> (const_cast<void*> (vp));
 
   if (filter == nullptr)
+  {
     return 0;
+  }
 
   try
     {

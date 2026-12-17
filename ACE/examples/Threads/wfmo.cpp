@@ -88,7 +88,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int thread_count = THREAD_COUNT;
 
   if (argc > 1)
-    thread_count = ACE_OS::atoi (argv[1]);
+    {
+      thread_count = ACE_OS::atoi (argv[1]);
+    }
 
   wfmo_test.open ((void *) thread_count);
 

@@ -11,12 +11,16 @@ operator== (CosNaming::Name const &lhs, CosNaming::Name const &rhs)
   CORBA::ULong const rhs_len = rhs.length ();
 
   if (lhs_len != rhs_len)
+  {
     return false;
+  }
 
   for (CORBA::ULong i = 0; i < lhs_len; ++i)
     if (std::strcmp (lhs[i].id.in (), rhs[i].id.in ()) != 0
         || std::strcmp (lhs[i].kind.in (), rhs[i].kind.in ()) != 0)
+    {
       return false;
+    }
 
   return true;
 }

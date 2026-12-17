@@ -62,7 +62,9 @@ namespace ACE
         if (!(this->mode_ & ios_type::in)) return char_traits::eof ();
 
         if (this->gptr () && (this->gptr () < this->egptr ()))
-          return char_traits::to_int_type (*this->gptr ());
+          {
+            return char_traits::to_int_type (*this->gptr ());
+          }
 
         int putback = int (this->gptr () - this->eback ());
         if (putback > 4) putback = 4;
@@ -72,18 +74,24 @@ namespace ACE
                          putback * sizeof (char_type));
 
         if (this->interceptor_)
-          this->interceptor_->before_read (this->bufsize_ - 4);
+          {
+            this->interceptor_->before_read (this->bufsize_ - 4);
+          }
 
         int n = this->read_from_stream (this->read_buffer_.get () + 4,
                                         this->bufsize_ - 4);
 
         if (this->interceptor_)
-          this->interceptor_->after_read (this->read_buffer_.get () + 4, n);
+          {
+            this->interceptor_->after_read (this->read_buffer_.get () + 4, n);
+          }
 
         if (n <= 0)
           {
             if (this->interceptor_)
-              this->interceptor_->on_eof ();
+              {
+                this->interceptor_->on_eof ();
+              }
 
             return char_traits::eof ();
           }
@@ -179,12 +187,16 @@ namespace ACE
         int n = int (this->pptr () - this->pbase ());
 
         if (this->interceptor_)
-          this->interceptor_->before_write (this->pbase (), n);
+          {
+            this->interceptor_->before_write (this->pbase (), n);
+          }
 
         int n_out = this->write_to_stream (this->pbase (), n);
 
         if (this->interceptor_)
-          this->interceptor_->after_write (n_out);
+          {
+            this->interceptor_->after_write (n_out);
+          }
 
         if (n_out == n)
         {

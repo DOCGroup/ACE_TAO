@@ -56,7 +56,9 @@ void twoway_set_update(FtRtecEventChannelAdmin::EventChannel_var successor,
     catch (CORBA::COMM_FAILURE const& ex){
       if (ex.minor() == 6)   finished = false;
       else
+      {
         throw;
+      }
     }
   } while(!finished);
 }
