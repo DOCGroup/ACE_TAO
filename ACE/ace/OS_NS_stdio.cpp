@@ -812,7 +812,7 @@ namespace { // helpers for vsnprintf_emulation
           return;
         }
       size_t const m = n > this->avail_ ? this->avail_ : n;
-      ACE_OS::memset (this->buf_, c, m);
+      std::memset (this->buf_, c, m);
       this->buf_ += m;
       this->avail_ -= m;
       this->written_ += n;
