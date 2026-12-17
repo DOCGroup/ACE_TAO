@@ -214,7 +214,7 @@ test_i::start ()
   Tests::ITERATOR iterator (this->tests_);
   while (!iterator.done ())
     {
-      Test_Object_And_Servant *test = 0;
+      Test_Object_And_Servant *test {};
       iterator.next (test);
 
       setup_test_parameters (test,

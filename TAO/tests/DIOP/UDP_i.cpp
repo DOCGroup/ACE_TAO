@@ -21,16 +21,18 @@ UDP_i::invoke (char const *client_name, UDP_ptr udpHandler, CORBA::Long request_
                   client_name,
                   request_id));
 
-      CORBA::Long last_request_id = 0;
+      CORBA::Long last_request_id {};
       if (request_id_table_.find (client_name,
                                   last_request_id) != -1)
         {
           if (last_request_id + 1 != request_id)
-            ACE_ERROR ((LM_ERROR,
-                        "UDP_i::invoke: failure on %C expected id = %d, got %d\n",
-                        client_name,
-                        last_request_id+1,
-                        request_id));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "UDP_i::invoke: failure on %C expected id = %d, got %d\n",
+                          client_name,
+                          last_request_id+1,
+                          request_id));
+            }
         }
 
       request_id_table_.rebind (client_name,

@@ -62,7 +62,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior1);
@@ -78,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Short number = 0;
+      CORBA::Short number {};
       for (int i = 1; i <= 4; ++i)
         {
           ACE_DEBUG ((LM_INFO,

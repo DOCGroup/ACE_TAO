@@ -50,8 +50,10 @@ set_priority ()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "server (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "server (%P|%t): sched_params failed\n"));
+        }
     }
 }
 
@@ -67,7 +69,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc,argv) == -1)
+      {
         return -1;
+      }
 
       ACE_Manual_Event wait_for_event;
 

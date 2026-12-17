@@ -46,10 +46,10 @@ private:
 
   int handle_timeout (ACE_Time_Value const &current_time,
                     void const *act = nullptr) override;
-  CORBA::ORB_var orb_;
-  CORBA::ULong seq_no_;
+  CORBA::ORB_var orb_ {};
+  CORBA::ULong seq_no_ {};
   ReactorTask reactor_task_;
-  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_;
+  RtecEventChannelAdmin::ProxyPushConsumer_var consumer_ {};
   PushSupplier_impl(const PushSupplier_impl&);
   bool operator==(const PushSupplier_impl&);
 };

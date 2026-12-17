@@ -46,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
        {
        cout << "Validating connection"<<endl;
-       CORBA::PolicyList_var pols;
+       CORBA::PolicyList_var pols {};
        tm->_validate_connection (pols.out ());
        cout << "Succesfull " <<endl;
        }

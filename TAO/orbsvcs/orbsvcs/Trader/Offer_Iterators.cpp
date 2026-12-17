@@ -99,7 +99,9 @@ TAO_Offer_Iterator_Collection::
 add_offer_iterator (CosTrading::OfferIterator_ptr offer_iter)
 {
   if (! CORBA::is_nil (offer_iter))
+  {
     this->iters_.enqueue_tail (offer_iter);
+  }
 }
 
 CORBA::Boolean
@@ -116,8 +118,8 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   while (offers_left > 0 && ! this->iters_.is_empty ())
     {
-      CORBA::ULong offset = 0;
-      CORBA::Boolean any_left = false;
+      CORBA::ULong offset {};
+      CORBA::Boolean any_left {};
       CosTrading::OfferIterator* iter = nullptr;
       this->iters_.dequeue_head (iter);
 
@@ -136,7 +138,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
           CORBA::release (iter);
         }
       else
+      {
         this->iters_.enqueue_head (iter);
+      }
 
       // Merge it with the passed set.
       offset = offers->length ();
@@ -149,7 +153,9 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   // Determine if we have anything left to offer.
   if (this->iters_.is_empty ())
+  {
     return_value = false;
+  }
 
   return return_value;
 }

@@ -35,9 +35,13 @@ operator<< (ostream & os, CORBA::Exception const & e)
   CORBA::TypeCode_var tc = tmp.type ();
   char const *p = tc->name ();
   if  (*p != '\0')
-    os << p;
+    {
+      os << p;
+    }
   else
-    os << tc->id ();
+    {
+      os << tc->id ();
+    }
   return os;
 }
 
@@ -58,7 +62,7 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
 
   // Look at the model via the network to determine
   // the repository ID.
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
   char const *rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
     ? "IDL:acme.com/CCS/Thermometer:1.0"
@@ -78,7 +82,7 @@ CCS::ModelType
 Thermometer_impl::
 get_model ()
 {
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
   return CORBA::string_dup (buf);
 }
@@ -89,7 +93,7 @@ CCS::TempType
 Thermometer_impl::
 get_temp ()
 {
-  short temp;
+  short temp {};
   assert (ICP_get (m_anum, "temperature", &temp, sizeof (temp)) == 0);
   return temp;
 }
@@ -100,7 +104,7 @@ CCS::LocType
 Thermometer_impl::
 get_loc ()
 {
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
   return CORBA::string_dup (buf);
 }
@@ -183,7 +187,7 @@ CCS::TempType
 Thermostat_impl::
 get_nominal_temp ()
 {
-  short temp;
+  short temp {};
   assert (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)) == 0);
   return temp;
 }
@@ -194,7 +198,7 @@ CCS::TempType
 Thermostat_impl::
 set_nominal_temp (CCS::TempType new_temp)
 {
-  short old_temp;
+  short old_temp {};
 
   // We need to return the previous nominal temperature,
   // so we first read the current nominal temperature before
@@ -337,7 +341,9 @@ Controller_impl::
   if  (anum % 2 == 0)
     throw CORBA::BAD_PARAM ();  // Thermometers have odd numbers
   if  (exists (anum))
-    throw CCS::Controller::DuplicateAsset ();
+    {
+      throw CCS::Controller::DuplicateAsset ();
+    }
 
   assert (ICP_online (anum) == 0);
   assert (ICP_set (anum, "location", loc) == 0);
@@ -392,7 +398,7 @@ Controller_impl::list ()
 
   // Loop over the m_assets set and create a
   // reference for each device.
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   AssetMap::iterator i;
 
   for  (i = m_assets.begin (); i != m_assets.end (); i++)
@@ -407,7 +413,7 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-  CCS::Controller::EChange ec;    // Just in case we need it
+  CCS::Controller::EChange ec {};    // Just in case we need it
 
   // We cannot add a delta value to a thermostat's temperature
   // directly, so for each thermostat, we read the nominal
@@ -440,7 +446,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
   // If we encountered errors in the above loop, we will have added
   // elements to the errors sequence.
   if  (ec.errors.length () != 0)
-    throw ec;
+    {
+      throw ec;
+    }
 }
 
 // IDL find operation
@@ -467,7 +475,9 @@ find (CCS::Controller::SearchSeq & slist)
           // Search for matching asset number.
           where = m_assets.find (slist[i].key.asset_num ());
           if  (where != m_assets.end ())
-            slist[i].device = make_dref (m_poa.in (), where->first);
+            {
+              slist[i].device = make_dref (m_poa.in (), where->first);
+            }
         }
       else
         {
@@ -535,17 +545,23 @@ preinvoke (PortableServer::ObjectId const& oid,
     }
 
   if  (std::strcmp (oid_string.in (), Controller_oid) == 0)
-    return m_ctrl;
+    {
+      return m_ctrl;
+    }
 
   istrstream istr (oid_string.in ());
-  CCS::AssetType anum;
+  CCS::AssetType anum {};
   istr >> anum;
   if  (istr.fail ())
-    throw CORBA::OBJECT_NOT_EXIST ();
+    {
+      throw CORBA::OBJECT_NOT_EXIST ();
+    }
 
   // Check whether the device is known.
   if  (!m_ctrl->exists (anum))
-    throw CORBA::OBJECT_NOT_EXIST ();
+    {
+      throw CORBA::OBJECT_NOT_EXIST ();
+    }
 
   // Look at the object map to find out whether
   // we have a servant in memory.
@@ -563,12 +579,16 @@ preinvoke (PortableServer::ObjectId const& oid,
           delete servant;
         }
       // Instantiate correct type of servant.
-      char buf[32];
+      char buf[32] {};
       assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
       if  (std::strcmp (buf, "Sens-A-Temp") == 0)
-        servant = new Thermometer_impl (anum);
+        {
+          servant = new Thermometer_impl (anum);
+        }
       else
-        servant = new Thermostat_impl (anum);
+        {
+          servant = new Thermostat_impl (anum);
+        }
     }
   else
     {
@@ -579,7 +599,9 @@ preinvoke (PortableServer::ObjectId const& oid,
       // If operation is "remove", also remove entry from
       // active object map -- the object is about to be deleted.
       if (std::strcmp (operation, "remove") == 0)
-        m_aom.erase (servant_pos);
+        {
+          m_aom.erase (servant_pos);
+        }
     }
 
   // We found a servant, or just instantiated it.  If the operation is

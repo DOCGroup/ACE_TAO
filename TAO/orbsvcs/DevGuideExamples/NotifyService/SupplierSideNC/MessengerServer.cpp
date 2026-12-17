@@ -36,7 +36,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     // Find the Naming Service.
     CORBA::Object_var rootObj =  orb->resolve_initial_references("NameService");
@@ -61,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
 
     // Bind it in the Naming Service.
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (1);
     name[0].id = CORBA::string_dup ("MessengerService");
     rootNC->rebind(name, messenger_obj.in());

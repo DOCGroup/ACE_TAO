@@ -58,7 +58,9 @@ run_standalone (Activator_Options& opts)
           status = server.fini ();
 
           if (status == -1)
+          {
             return 1;
+          }
         }
       return 0;
     }
@@ -90,7 +92,9 @@ run_service ()
   ACE_NT_SERVICE_RUN (service, SERVICE::instance (), ret);
 
   if (ret == 0)
-    ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    {
+      ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    }
 
   return ret;
 #else /* ACE_WIN32 */
@@ -108,7 +112,9 @@ static int
 run_service_command (Activator_Options& opts)
 {
   if (opts.service_command () == Activator_Options::SC_NONE)
+  {
     return 0;
+  }
 
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_SERVICES)
   SERVICE::instance()->name (IMR_ACTIVATOR_SERVICE_NAME, IMR_ACTIVATOR_DISPLAY_NAME);
@@ -157,7 +163,9 @@ run_service_command (Activator_Options& opts)
           ORBSVCS_ERROR ((LM_ERROR, "Error: Failed to install service. errno %d, error <%p>\n", errno, "install"));
         }
       if (ret == 0)
-        return 1;
+        {
+          return 1;
+        }
     }
   else if (opts.service_command () == Activator_Options::SC_REMOVE)
     {
@@ -199,7 +207,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     return 0;  // No error, but we should exit anyway.
 
   if (opts.service ())
+  {
     return run_service ();
+  }
 
   return run_standalone (opts);
 }

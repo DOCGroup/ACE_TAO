@@ -38,7 +38,7 @@ public:
 
 private:
   /// Can't use atomic op, because we added the set_last_used() method.
-  TAO_Notify_Object::ID seed_;
+  TAO_Notify_Object::ID seed_ {};
   TAO_SYNCH_MUTEX mtx_;
 };
 

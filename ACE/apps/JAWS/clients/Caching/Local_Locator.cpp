@@ -57,7 +57,9 @@ ACE_URL_Local_Locator::url_query (const ACE_URL_Locator::ACE_Selection_Criteria 
               shouldn't happen, internal error
 
       if (num_query == how_many)
-        break;
+        {
+          break;
+        }
     }
 
   return 0;
@@ -156,7 +158,9 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
           return -1;
         }
       if (offer_id == *item->id_)
-        target = item;
+        {
+          target = item;
+        }
     }
 
   if (target != nullptr)  // Aha, we found a target to work on
@@ -223,7 +227,9 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
                   // No matching property name were found,
                   // We want to add this property into the list.
                   if (j == sz)
-                    working[sz++] = (*modify)[i];
+                    {
+                      working[sz++] = (*modify)[i];
+                    }
                 }
             }
         }

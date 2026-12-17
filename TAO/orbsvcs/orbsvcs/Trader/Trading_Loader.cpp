@@ -49,13 +49,17 @@ TAO_Trading_Loader::TAO_Trading_Loader ()
         {
           char const* tmp = localhost.get_host_addr ();
           if (tmp == nullptr)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO Trading Service (%P|%t) ")
-                        ACE_TEXT ("TAO_Trading_Loader ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO Trading Service (%P|%t) ")
+                          ACE_TEXT ("TAO_Trading_Loader ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
           else
-            ACE_OS::strcpy (host_name, tmp);
+            {
+              ACE_OS::strcpy (host_name, tmp);
+            }
         }
 
       ACE_OS::sprintf (trader_name,
@@ -281,10 +285,12 @@ TAO_Trading_Loader::bootstrap_to_federation ()
     orb->resolve_initial_references ("TradingService");
 
   if (CORBA::is_nil (trading_obj.in ()))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "We're all alone. "
-                       "Unable to link to other traders.\n"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "We're all alone. "
+                         "Unable to link to other traders.\n"),
+                        -1);
+    }
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "*** Narrowing the lookup interface.\n"));
@@ -386,7 +392,9 @@ TAO_Trading_Loader::init_multicast_server ()
         ACE_OS::getenv ("TradingServicePort");
 
       if (port_number != nullptr)
-        port = static_cast<u_short> (ACE_OS::atoi (port_number));
+        {
+          port = static_cast<u_short> (ACE_OS::atoi (port_number));
+        }
       else
         {
           port = TAO_DEFAULT_TRADING_SERVER_REQUEST_PORT;
@@ -409,19 +417,25 @@ TAO_Trading_Loader::init_multicast_server ()
                                      port,
                                      ACE_DEFAULT_MULTICAST_ADDR,
                                      TAO_SERVICEID_TRADINGSERVICE) == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "Failed to init IOR multicast.\n"),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             "Failed to init IOR multicast.\n"),
+                            -1);
+        }
     }
 
   // Register event handler for the ior multicast.
   if (reactor->register_handler (std::addressof (this->ior_multicast_),
                                  ACE_Event_Handler::READ_MASK) == -1)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "cannot register Event handler\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "cannot register Event handler\n"));
+    }
   else
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "The multicast server setup is done.\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "The multicast server setup is done.\n"));
+    }
 
   // Other trader instances will bootstrap to us.
   this->bootstrapper_ = 1;
@@ -457,9 +471,11 @@ TAO_Trading_Loader::parse_args (int &argc, ACE_TCHAR *argv [])
                 ACE_OS::fopen (file_name, ACE_TEXT("w"));
 
               if (this->ior_output_file_ == nullptr)
-                ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                   "Unable to open %s for writing: %p\n",
-                                   file_name), -1);
+                {
+                  ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                     "Unable to open %s for writing: %p\n",
+                                     file_name), -1);
+                }
               arg_shifter.consume_arg ();
             }
           else

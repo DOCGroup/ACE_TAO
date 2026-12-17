@@ -48,7 +48,7 @@ Server_Request_Interceptor::receive_request (
   TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                     svc->context_data.length ());
 
-  CORBA::Boolean byte_order;
+  CORBA::Boolean byte_order {};
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
     {

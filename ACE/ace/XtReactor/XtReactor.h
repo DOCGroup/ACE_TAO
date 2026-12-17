@@ -31,10 +31,10 @@ class ACE_XtReactor_Export ACE_XtReactorID
 {
 public:
   /// Magic cookie.
-  XtInputId id_;
+  XtInputId id_ {};
 
   /// Underlying handle.
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
 
   /// Pointer to next node in the linked list.
   ACE_XtReactorID *next_ {};
@@ -115,9 +115,9 @@ protected:
                                        ACE_Select_Reactor_Handle_Set &,
                                        ACE_Time_Value *);
 
-  XtAppContext context_;
+  XtAppContext context_ {};
   ACE_XtReactorID *ids_ {};
-  XtIntervalId timeout_;
+  XtIntervalId timeout_ {};
 
 private:
   /// This method ensures there's an Xt timeout for the first timeout

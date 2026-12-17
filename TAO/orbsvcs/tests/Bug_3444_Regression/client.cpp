@@ -46,7 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Server::_unchecked_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Nil reference\n"), -1);
+      }
 
       server->shutdown ();
 

@@ -57,7 +57,7 @@ public:
 
 public:
   /// The ORB manager.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /**
    * @class Consumer_Data
@@ -74,7 +74,7 @@ public:
     Callback_Quoter::Consumer_var consumer_;
 
     /// Stores the stock threshold value.
-    CORBA::Long desired_value_;
+    CORBA::Long desired_value_ {};
   };
 
   using CONSUMERS = ACE_Unbounded_Set<Consumer_Data>;

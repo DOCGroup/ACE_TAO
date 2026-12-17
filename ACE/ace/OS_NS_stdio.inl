@@ -160,7 +160,9 @@ ACE_OS::flock_destroy (ACE_OS::ace_flock_t *lock,
       if (lock->lockname_ != nullptr)
         {
           if (unlink_file)
-            ACE_OS::unlink (lock->lockname_);
+            {
+              ACE_OS::unlink (lock->lockname_);
+            }
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free (
         static_cast<void *> (const_cast<ACE_TCHAR *> (lock->lockname_)));
@@ -363,7 +365,9 @@ ACE_OS::cuserid (char *user, size_t maxlen)
 #elif defined (ACE_WIN32)
   BOOL const result = GetUserNameA (user, (u_long *) &maxlen);
   if (result == FALSE)
-    ACE_FAIL_RETURN (0);
+    {
+      ACE_FAIL_RETURN (0);
+    }
   else
     {
       return user;
@@ -455,7 +459,9 @@ ACE_OS::cuserid (wchar_t *user, size_t maxlen)
 # if defined (ACE_WIN32)
   BOOL const result = GetUserNameW (user, (u_long *) &maxlen);
   if (result == FALSE)
-    ACE_FAIL_RETURN (nullptr);
+    {
+      ACE_FAIL_RETURN (nullptr);
+    }
   else
     {
       return user;
@@ -849,7 +855,9 @@ ACE_OS::rename (char const *old_name,
       flags = MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING;
     }
   if (::MoveFileExA (old_name, new_name, flags) == 0)
-    ACE_FAIL_RETURN (-1);
+    {
+      ACE_FAIL_RETURN (-1);
+    }
   return 0;
 #elif defined (ACE_RENAME_EQUIVALENT)
   return ACE_RENAME_EQUIVALENT (old_name, new_name);
@@ -880,7 +888,9 @@ ACE_OS::rename (const wchar_t *old_name,
       flags = MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING;
     }
   if (::MoveFileExW (old_name, new_name, flags) == 0)
-    ACE_FAIL_RETURN (-1);
+    {
+      ACE_FAIL_RETURN (-1);
+    }
   return 0;
 # elif defined (ACE_WIN32)
   ACE_UNUSED_ARG (flags);

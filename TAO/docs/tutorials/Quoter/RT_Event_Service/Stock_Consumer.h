@@ -24,7 +24,7 @@ public:
   void disconnect_push_consumer () override;
 
 private:
-  RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
+  RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_ {};
   // The supplier proxy.
 };
 

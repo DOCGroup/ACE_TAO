@@ -152,7 +152,7 @@ public:
 
 private:
   /// timer ID.
-  long tid_;
+  long tid_ {};
 };
 
 #endif /* _REACTOR_TIMER_QUEUE_TEST_H_ */

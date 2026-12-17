@@ -25,9 +25,9 @@ public:
   CORBA::Long endRetry () override;
 
 private:
-  long server_instance_;
+  long server_instance_ {};
   long retry_count_;
-  long retry_attempt_;
+  long retry_attempt_ {};
 };
 
 #endif /* MANAGERI_H_  */

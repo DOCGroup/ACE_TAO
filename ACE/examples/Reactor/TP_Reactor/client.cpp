@@ -33,21 +33,25 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     int size = 0, count = -1;
 
     // the server's answer is a single byte
-    char answer;
+    char answer {};
 
     // parse the <size> argument
     if ((argc < 2) || (((size = ACE_OS::strtol(argv[1], nullptr, 10)) < 1) ||
             (errno == EINVAL)))
+    {
         return printUsage(argv[0]);
+    }
 
     // take size as the number of MiB and create appropriate buffer
     size *= BASE;
     char *someData = new (std::nothrow) char[size];
 
     if (someData == nullptr)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%N:%l: Failed to allocate ")
-                         ACE_TEXT ("data buffer.\n")), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%N:%l: Failed to allocate ")
+                           ACE_TEXT ("data buffer.\n")), -1);
+      }
 
     // put someData in a kind of auto_ptr so it gets deleted automatically
     std::unique_ptr<char[]> pSomeData(someData);
@@ -55,7 +59,9 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     // parse the <count> argument if available
     if ((argc == 3) && (((count = ACE_OS::strtol(argv[2], nullptr, 10)) < 1) ||
             (errno == EINVAL)))
+    {
         return printUsage(argv[0]);
+    }
 
     // the server listens on localhost on default port (from common.h)
     ACE_INET_Addr const serverAddr(PORT, "localhost");

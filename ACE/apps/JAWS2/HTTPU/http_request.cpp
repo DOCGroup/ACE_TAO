@@ -37,7 +37,9 @@ HTTP_Request::espouse_line ()
                                this->url_.url_path ());
 
       if (count < 0)
+      {
         return -1;
+      }
 
       this->mb_->wr_ptr (count);
 
@@ -50,7 +52,9 @@ HTTP_Request::espouse_line ()
                            this->request_.version ());
 
   if (count < 0)
+  {
     return -1;
+  }
 
   this->mb_->wr_ptr (count);
 
@@ -63,7 +67,9 @@ HTTP_Request::espouse_line ()
                                    this->url_.host ());
 
           if (count < 0)
+          {
             return -1;
+          }
 
           this->mb_->wr_ptr (count);
         }

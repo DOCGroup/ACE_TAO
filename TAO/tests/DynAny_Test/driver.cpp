@@ -18,17 +18,19 @@
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
   try
     {
       Driver driver;
 
       // initialize the driver
       if (driver.init (argc, argv) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "(%N:%l) driver.cpp - "
-                          "Driver initialization failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                            "(%N:%l) driver.cpp - "
+                            "Driver initialization failed\n"),
+                            -1);
+        }
 
       // run the tests
       error_count = driver.run ();
@@ -78,10 +80,12 @@ Driver::init (int argc, ACE_TCHAR *argv[])
 
       // Parse command line and verify parameters.
       if (this->parse_args (argc, argv) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "(%N:%l) driver.cpp - "
-                          "parse_args failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                            "(%N:%l) driver.cpp - "
+                            "parse_args failed\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -96,12 +100,14 @@ int
 Driver::parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "usage:  %s\n"
-                       " -t [dynany|dynarray|dynenum|dynsequence|dynstruct|dynunion]\n"
-                       " -d\n",
-                       argv [0]),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "usage:  %s\n"
+                         " -t [dynany|dynarray|dynenum|dynsequence|dynstruct|dynunion]\n"
+                         " -d\n",
+                         argv [0]),
+                        -1);
+    }
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("t:d"));
   int c;
@@ -114,21 +120,35 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
         test_str = get_opts.opt_arg ();
 
         if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynany")))
-          this->test_type_ = TEST_DYNANY;
+          {
+            this->test_type_ = TEST_DYNANY;
+          }
         else if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynarray")))
-          this->test_type_ = TEST_DYNARRAY;
+          {
+            this->test_type_ = TEST_DYNARRAY;
+          }
         else if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynenum")))
-          this->test_type_ = TEST_DYNENUM;
+          {
+            this->test_type_ = TEST_DYNENUM;
+          }
         else if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynsequence")))
-          this->test_type_ = TEST_DYNSEQUENCE;
+          {
+            this->test_type_ = TEST_DYNSEQUENCE;
+          }
         else if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynstruct")))
-          this->test_type_ = TEST_DYNSTRUCT;
+          {
+            this->test_type_ = TEST_DYNSTRUCT;
+          }
         else if (!ACE_OS::strcmp (test_str, ACE_TEXT ("dynunion")))
-          this->test_type_ = TEST_DYNUNION;
+          {
+            this->test_type_ = TEST_DYNUNION;
+          }
         else
-          ACE_DEBUG ((LM_DEBUG,
-                      "I don't recognize test type %s\n",
-                      test_str));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "I don't recognize test type %s\n",
+                        test_str));
+          }
         break;
 
       case 'd':
@@ -153,7 +173,7 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Driver::run ()
 {
-  int error_count = 0;
+  int error_count {};
 
   switch (this->test_type_)
     {

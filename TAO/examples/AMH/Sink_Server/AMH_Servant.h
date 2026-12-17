@@ -36,7 +36,7 @@ public:
 
 protected:
   ACE_Reactor *reactor_ {};
-  int sleep_time_;
+  int sleep_time_ {};
 };
 
 #include /**/ "ace/post.h"

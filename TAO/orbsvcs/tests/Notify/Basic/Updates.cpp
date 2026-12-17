@@ -14,7 +14,9 @@ Updates_StructuredPushConsumer::offer_change (
         CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer::offer_change invoked:\n"));
+  }
   this->test_client_->types_changed (added, removed);
 }
 
@@ -31,7 +33,9 @@ Updates_StructuredPushSupplier::subscription_change (
     CosNotification::EventTypeSeq const &removed)
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "StructuredPushSupplier::subscription_change invoked:\n"));
+  }
   this->test_client_->types_changed (added, removed);
 }
 
@@ -164,7 +168,9 @@ Updates::run_test ()
   this->test_subscription_change ();
 
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Finished testing subscription_change!\n"));
+  }
 
   this->test_offer_change ();
 

@@ -16,9 +16,13 @@ void dump_utf16 (ACEXML_UTF16 const *data, size_t len)
         break;
 
       if (ptr % 4 == 0)
-        ACE_DEBUG ((LM_DEBUG, "\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "\n"));
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG, "  "));
+      }
     }
   ACE_DEBUG ((LM_DEBUG, "\n"));
   return;
@@ -37,7 +41,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACEXML_UCS4 temp = 1;
 
   ACE_OS::memset (org, 0, sizeof org);
-  size_t x;
+  size_t x {};
 
   for (x = 0; temp < 0x10000; x++, temp <<= 1)
     {

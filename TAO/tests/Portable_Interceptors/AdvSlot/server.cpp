@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 //
-PortableInterceptor::SlotId slot_id;
+PortableInterceptor::SlotId slot_id {};
 
 
 //
@@ -120,13 +120,17 @@ public:
   void send_reply (ServerRequestInfo_ptr ri) override
   {
     Any_var const state (ri->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state >>= n;
 
     if (n == 5)
-      ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      {
+        ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      }
     else
+    {
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
+    }
   }
 
   void send_exception (ServerRequestInfo_ptr) override

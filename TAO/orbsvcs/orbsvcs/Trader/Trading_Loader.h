@@ -74,7 +74,7 @@ protected:
   CORBA::String_var ior_;
 
   /// Flag indicating whether this trader should join the federation.
-  CORBA::Boolean federate_;
+  CORBA::Boolean federate_ {};
 
   /// File to output the Naming Service IOR.
   FILE *ior_output_file_;
@@ -87,7 +87,7 @@ protected:
   TAO_IOR_Multicast ior_multicast_;
 
   /// Flag indicating whether we're the trader others are bootstrapping to.
-  CORBA::Boolean bootstrapper_;
+  CORBA::Boolean bootstrapper_ {};
 };
 
 ACE_FACTORY_DECLARE (TAO_Trading_Serv, TAO_Trading_Loader)

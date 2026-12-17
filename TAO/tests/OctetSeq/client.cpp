@@ -61,7 +61,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -112,14 +114,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   CORBA::ULong r = ACE_OS::rand_r (&seed);
                   CORBA::ULong l = r % maxsize;
                   elements[j].length (l);
-                  CORBA::Double token = 0;
+                  CORBA::Double token {};
                   for (CORBA::ULong k = 0; k != l; ++k)
                     {
                       r = ACE_OS::rand_r (&seed);
                       elements[j][k] = (r % 128);
                       token += r;
                     }
-                  CORBA::Double returned_token;
+                  CORBA::Double returned_token {};
                   server->set (Test::Index (j),
                                elements[j],
                                token,

@@ -43,7 +43,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
@@ -69,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::ULong number = 0;
+      CORBA::ULong number {};
       for (int i = 1; i <= 25; ++i)
         {
           ACE_DEBUG ((LM_INFO,

@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Let's say that the execution time for event 1 is 2
       // milliseconds...
       ACE_Time_Value tv (0, 2000);
-      TimeBase::TimeT time;
+      TimeBase::TimeT time {};
       ORBSVCS_Time::Time_Value_to_TimeT (time, tv);
       scheduler->set (consumer_rt_info1,
                       RtecScheduler::VERY_HIGH_CRITICALITY,
@@ -175,7 +175,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // lie to the scheduler to obtain right priorities; but we
       // don't care if the set is schedulable.
       tv.set (0, 10000);
-      TimeBase::TimeT tmp;
+      TimeBase::TimeT tmp {};
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
       RtecScheduler::Period_t rate = ACE_U64_TO_U32(tmp);
 

@@ -36,7 +36,7 @@ public:
 
 private:
   /// Set to true after init is called.
-  bool initialized_ {false};
+  bool initialized_ {};
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_RTCORBA, TAO_RT_ORB_Loader)

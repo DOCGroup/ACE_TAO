@@ -110,7 +110,7 @@ protected:
   ACE_SOCK_Acceptor acceptor_;
 
   /// Keep track whether we debug or not.
-  bool debug_;
+  bool debug_ {};
 
   /// The signal used to trigger reconfiguration.
   int signum_;

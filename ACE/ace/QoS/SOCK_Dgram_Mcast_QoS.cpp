@@ -98,12 +98,14 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (net_if == nullptr)
     {
       ACE_INET_Addr *if_addrs = nullptr;
-      size_t if_cnt;
+      size_t if_cnt {};
 
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
-        return -1;
+        {
+          return -1;
+        }
 
-      size_t nr_subscribed = 0;
+      size_t nr_subscribed {};
 
       if (if_cnt < 2)
         {
@@ -229,15 +231,19 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
         {
           // Subscribe to the QoS session.
           if (this->qos_manager_.join_qos_session (qos_session) == -1)
-            ACELIB_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Unable to join QoS Session\n")),
-                              -1);
+            {
+              ACELIB_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Unable to join QoS Session\n")),
+                                -1);
+            }
         }
       else
         {
           if (this->close () != 0)
-            ACELIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Unable to close socket\n")));
+            {
+              ACELIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Unable to close socket\n")));
+            }
             ACELIB_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Dest Addr in the QoS Session does")
                                ACE_TEXT (" not match the address passed into")
@@ -245,7 +251,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
                               -1);
         }
 
-      ip_mreq ret_mreq;
+      ip_mreq ret_mreq {};
       this->make_multicast_ifaddr (std::addressof (ret_mreq), mcast_addr, net_if);
 
       // XX This is windows stuff only. fredk

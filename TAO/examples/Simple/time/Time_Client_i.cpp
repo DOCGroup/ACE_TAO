@@ -48,7 +48,9 @@ Time_Client_i::run (char const *name,
                   ascii_timedate));
 
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
     }
   catch (CORBA::Exception const &ex)
     {

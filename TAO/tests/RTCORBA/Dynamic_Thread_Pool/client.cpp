@@ -105,7 +105,9 @@ Task::svc ()
 
           // Each 2 iterations sleep 5 seconds
           if (i % 2 == 0)
+          {
             ACE_OS::sleep (5);
+          }
 
           ACE_ASSERT (r == i);
           // Assert disappears on with optimizations on.

@@ -1364,7 +1364,7 @@ ACE_DynScheduler::relate_task_entries ()
   // traversal of the graph during schedule sorting.  One useful side effect
   // of this traversal is that is produces a topological ordering of dependencies
   // in the traversal finishing times, which can be used to detect call cycles.
-  long time = 0;
+  long time {};
 
   for (u_int i = 0; i < tasks (); ++i)
   {
@@ -1809,7 +1809,7 @@ ACE_DynScheduler::create_timeline ()
 
     // Schedule additional dispatches of the entry
     // over the total frame size into the timeline.
-    u_long current_frame_offset = 0;
+    u_long current_frame_offset {};
     u_long task_period =
       ordered_dispatch_entries_[i]->task_entry ().effective_period ();
     for (current_frame_offset = task_period;
@@ -1902,7 +1902,7 @@ ACE_DynScheduler::output_dispatch_priorities (char const *filename)
 ACE_DynScheduler::status_t
 ACE_DynScheduler::output_dispatch_priorities (FILE *file)
 {
-  u_long dispatch_count = 0;
+  u_long dispatch_count {};
   u_long i = 0;
   for (i = 0; i < dispatch_entry_count_; ++i)
   {

@@ -29,7 +29,9 @@ ACEXML_INLINE int
 ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref, ACEXML_Char*& systemId, ACEXML_Char*& publicId)
 {
   if (!this->entities_)
-    return 0;
+    {
+      return 0;
+    }
 
   publicId = systemId = nullptr;
   ACEXML_ENTITY_ENTRY_ITERATOR iter (*this->entities_, ref);
@@ -40,7 +42,9 @@ ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref, ACEXML_Char*& sys
       systemId = const_cast<ACEXML_Char*> ((*iter).int_id_.c_str());
       ++iter;
       if (iter != end)
-        publicId = const_cast<ACEXML_Char*> ((*iter).int_id_.c_str());
+        {
+          publicId = const_cast<ACEXML_Char*> ((*iter).int_id_.c_str());
+        }
       return 0;
     }
   return -1;
@@ -58,6 +62,8 @@ ACEXML_INLINE size_t
 ACEXML_Entity_Manager::size () const
 {
   if (!this->entities_)
-    return 0;
+    {
+      return 0;
+    }
   return this->entities_->current_size();
 }

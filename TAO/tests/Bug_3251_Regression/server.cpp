@@ -16,7 +16,7 @@ static void shutdown_func (int)
 int
 ACE_TMAIN (int, ACE_TCHAR **argv)
 {
-  int result = 0;
+  int result {};
 #if !defined (ACE_LACKS_FORK)
   ACE_Sig_Action const sigUSR2 (ACE_SignalHandler (shutdown_func), SIGUSR2);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) SIGUSR2 shutdown handler installed\n")));
@@ -40,7 +40,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) parent using ACE_Service_Config, pid=%d\n"), pid));
     ACE_Service_Config serviceConfig;
 
-    ACE_TCHAR signum[64];
+    ACE_TCHAR signum[64] {};
     ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
       ACE_ARGV args;

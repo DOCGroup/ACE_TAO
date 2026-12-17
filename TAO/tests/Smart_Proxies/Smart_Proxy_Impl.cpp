@@ -15,7 +15,9 @@ Smart_Test_Factory::create_proxy (Test_ptr proxy)
                "create_smart_proxy\n"));
 
    if (CORBA::is_nil (proxy) == 0)
+   {
        ACE_NEW_RETURN (proxy, Smart_Test_Proxy (proxy), nullptr);
+   }
 
    return proxy;
  }
@@ -46,7 +48,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
   ACE_DEBUG ((LM_DEBUG,
               "Yahoo, I am smart\n"));
 
-  CORBA::Short retval = 0;
+  CORBA::Short retval {};
   try
     {
       retval = TAO_Test_Smart_Proxy_Base::method (boo);

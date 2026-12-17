@@ -107,7 +107,7 @@ public:
     {
       try
         {
-          u_long work_from_this_thread = 0;
+          u_long work_from_this_thread {};
           ACE_Time_Value sleep_for_this_thread;
 
           {
@@ -153,13 +153,13 @@ private:
   test_var test_;
 
   // Work counter.
-  u_long work_so_far_;
+  u_long work_so_far_ {};
 
   // Lock for work counter.
   TAO_SYNCH_MUTEX lock_;
 
   // Small pause to avoid overrunning the server.
-  long sleep_;
+  long sleep_ {};
 };
 
 class Event_Loop_Task : public ACE_Task_Base
@@ -179,7 +179,7 @@ public:
     {
       try
         {
-          u_long event_loop_timeout_for_this_thread = 0;
+          u_long event_loop_timeout_for_this_thread {};
 
           {
             ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
@@ -213,7 +213,7 @@ private:
   CORBA::ORB_var orb_;
 
   // Event loop timeout counter.
-  u_long event_loop_timeout_so_far_;
+  u_long event_loop_timeout_so_far_ {};
 
   // Lock for event loop timeout counter.
   TAO_SYNCH_MUTEX lock_;

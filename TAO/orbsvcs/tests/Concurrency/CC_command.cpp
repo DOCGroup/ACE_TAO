@@ -51,7 +51,9 @@ CC_Command::GetLockSet (char const* lock_set_name)
               throw CORBA::UNKNOWN ();
             }
           else
+          {
             ccls_ret = cc_lockset_.in ();
+          }
         }
     }
   catch (CORBA::Exception const &)
@@ -281,9 +283,11 @@ int CC_TryLock_Cmd::execute()
                       CC_TestUtils::get_lock_mode_name (mode_)));
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "%C lock held\n",
-                    CC_TestUtils::get_lock_mode_name (mode_)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%C lock held\n",
+                      CC_TestUtils::get_lock_mode_name (mode_)));
+        }
     }
   catch (CORBA::Exception const & ex)
     {

@@ -25,7 +25,7 @@ public:
   /// Thread entry point
   int svc () override;
 
-  int result_;
+  int result_ {};
 private:
   CORBA::ORB_var corb_;
 

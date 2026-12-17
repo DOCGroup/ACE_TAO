@@ -92,7 +92,7 @@ private:
   ACE_QoS_Session *qos_session_ {};
 
   /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_;
+  ACE_QoS_Decorator_Base *decorator_base_ {};
 };
 
 /**

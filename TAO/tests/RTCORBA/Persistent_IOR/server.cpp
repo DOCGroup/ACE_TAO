@@ -128,10 +128,12 @@ write_iors_to_file (CORBA::Object_ptr object,
     orb->object_to_string (object);
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "%s: %C\n",
-                filename,
-                ior.in ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%s: %C\n",
+                  filename,
+                  ior.in ()));
+    }
 
   u_int result = 0;
   result =

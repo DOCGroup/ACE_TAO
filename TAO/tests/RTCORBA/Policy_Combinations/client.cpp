@@ -45,9 +45,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (ior == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "An IOR must be specified\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "An IOR must be specified\n"),
+                        -1);
+    }
 
   return 0;
 }

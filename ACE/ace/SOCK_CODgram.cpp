@@ -35,7 +35,9 @@ ACE_SOCK_CODgram::ACE_SOCK_CODgram (ACE_Addr const &remote,
                   protocol_family,
                   protocol,
                   reuse_addr) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("ACE_SOCK_CODgram")));
+  }
 }
 
 /* This is the general-purpose open routine.  Note that it performs
@@ -118,7 +120,9 @@ ACE_SOCK_CODgram::open (ACE_Addr const &remote, ACE_Addr const &local,
           if (ACE_OS::bind (this->get_handle (),
                             static_cast<sockaddr *> (local.get_addr ()),
                             local.get_size ()) == -1)
+          {
             error = true;
+          }
         }
       // We are connecting to the remote address.
       else if (local == ACE_Addr::sap_any && remote != ACE_Addr::sap_any)
@@ -126,7 +130,9 @@ ACE_SOCK_CODgram::open (ACE_Addr const &remote, ACE_Addr const &local,
           if (ACE_OS::connect (this->get_handle (),
                                static_cast<sockaddr *> (remote.get_addr ()),
                                remote.get_size ()) == -1)
+          {
             error = true;
+          }
         }
       // We are binding to the local address and connecting to the
       // remote addresses.
@@ -138,7 +144,9 @@ ACE_SOCK_CODgram::open (ACE_Addr const &remote, ACE_Addr const &local,
               || ACE_OS::connect (this->get_handle (),
                                   static_cast<sockaddr *> (remote.get_addr ()),
                                   remote.get_size ()) == -1)
+          {
             error = true;
+          }
         }
       if (error)
         {

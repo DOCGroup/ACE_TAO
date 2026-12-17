@@ -39,9 +39,11 @@ test (ACE_Configuration *config,
   else if (0 == config->get_string_value (testsection,
                                           ACE_TEXT ("stvalue"),
                                           stvalue))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("test:remove_value didn't remove\n")),
                       -4);
+  }
 
   else if (config->set_string_value (testsection,
                                      ACE_TEXT ("stvalue"),
@@ -52,9 +54,11 @@ test (ACE_Configuration *config,
   else if (config->set_string_value (testsection,
                                      ACE_TEXT ("stvalue"),
                                      ACE_TEXT ("second stvaluetest")))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("test:set_string_value twice failed\n")),
                       -3);
+  }
 
   else if (config->set_integer_value (testsection,
                                       ACE_TEXT ("intvalue"),
@@ -236,25 +240,31 @@ test (ACE_Configuration *config,
       if (name == ACE_TEXT ("test2"))
         {
           if (found[0] != 0)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("enumerate_sections, dupl test2\n")),
                               -19);
+          }
           found[0] = 1;
         }
       else if (name == ACE_TEXT ("test3"))
         {
           if (found[1] != 0)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("enumerate_sections, dupl test3\n")),
                               -19);
+          }
           found[1] = 1;
         }
       else if (name == ACE_TEXT ("test4"))
         {
           if (found[2] != 0)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("enumerate_sections, dupl test4\n")),
                               -19);
+          }
           found[2] = 1;
         }
       index++;
@@ -269,10 +279,12 @@ test (ACE_Configuration *config,
   if (config->remove_section (testsection,
                               ACE_TEXT ("test2"),
                               false))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p (%d)\n"),
                        ACE_TEXT ("remove_section test2"),
                        ACE_OS::last_error ()),
                       -20);
+  }
 
   // Try to remove it again
   if (!config->remove_section (testsection,
@@ -402,9 +414,11 @@ run_tests ()
     // Test import of a legit INI format from a previously-existing file.
     ACE_Configuration_Heap cf;
     if ((status = cf.open ()) != 0)
+    {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("ACE_Configuration_Heap::open returned %d\n"),
                   status));
+    }
     ACE_Ini_ImpExp import (cf);
     // This one should work...
     ACE_TCHAR import_file_name [MAXPATHLEN];
@@ -446,14 +460,18 @@ run_tests ()
                       sect_name.c_str ()));
           if (sect_name == ACE_TEXT ("SectionOne")) {
             if (section1_seen)
+            {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("Saw %s multiple times!\n"),
                           sect_name.c_str ()));
+            }
             section1_seen = 1;
             // Check for values in this section.
             ACE_Configuration_Section_Key sect1;
             if (cf.open_section (root, sect_name.c_str (), false, sect1) != 0)
+            {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("Failed to open section: %s\n"),
                           sect_name.c_str ()));
+            }
             else {
               int val_index = 0, val_status;
               ACE_TString val_name, value;
@@ -466,24 +484,32 @@ run_tests ()
                             val_name.c_str (),
                             val_type));
                 if (val_type != ACE_Configuration::STRING)
+                {
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected %s to be STRING, but %d\n"),
                               val_name.c_str (),
                               val_type));
+                }
                 if (val_name == ACE_TEXT ("SomeKey")) {
                   if (somekey_seen)
+                  {
                     ACE_ERROR ((LM_ERROR,
                                 ACE_TEXT ("Saw %s more than once\n"),
                                 val_name.c_str ()));
+                  }
                   somekey_seen = 1;
                 }
                 else
+                {
                   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected key %s\n"),
                               val_name.c_str ()));
+                }
                 if ((val_status = cf.get_string_value
                                      (sect1, val_name.c_str (), value)) != 0)
+                {
                   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Can't get value of %s\n"),
                               val_name.c_str ()));
+                }
                 else {
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s value: %s\n"),
                               val_name.c_str (), value.c_str ()));
@@ -501,23 +527,29 @@ run_tests ()
                               index));
               }
               else
+              {
                 ACE_ERROR ((LM_ERROR,
                             ACE_TEXT ("Error enumerating %s; status %d\n"),
                             sect_name.c_str (), val_status));
+              }
             }
           }
           else if (sect_name == ACE_TEXT ("SectionTwo")) {
             if (section2_seen)
+            {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("Saw %s multiple times!\n"),
                           sect_name.c_str ()));
+            }
             section2_seen = 1;
             // Check for values in this section.
             ACE_Configuration_Section_Key sect2;
             if (cf.open_section (root, sect_name.c_str (), false, sect2) != 0)
+            {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("Failed to open section: %s\n"),
                           sect_name.c_str ()));
+            }
             else {
               int val_index = 0, val_status;
               ACE_TString val_name, value;
@@ -529,22 +561,30 @@ run_tests ()
                             val_name.c_str (),
                             val_type));
                 if (val_type != ACE_Configuration::STRING)
+                {
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected %s to be STRING, but %d\n"),
                               val_name.c_str (), val_type));
+                }
                 if (val_name == ACE_TEXT ("SomeOtherKey")) {
                   if (someotherkey_seen)
+                  {
                     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Saw %s more than once\n"),
                                 val_name.c_str ()));
+                  }
                   someotherkey_seen = 1;
                 }
                 else
+                {
                   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected key %s\n"),
                               val_name.c_str ()));
+                }
                 if ((val_status = cf.get_string_value
                                      (sect2, val_name.c_str (), value)) != 0)
+                {
                   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Can't get value of %s\n"),
                               val_name.c_str ()));
+                }
                 else {
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s value: %s\n"),
                               val_name.c_str (), value.c_str ()));
@@ -562,9 +602,11 @@ run_tests ()
                               index));
               }
               else
+              {
                 ACE_ERROR ((LM_ERROR,
                             ACE_TEXT ("Error enumerating %s; status %d\n"),
                             sect_name.c_str (), val_status));
+              }
             }
           }
           else {
@@ -575,13 +617,17 @@ run_tests ()
       }
       if (status == 1) {    // Ran out of sections
         if (index != 2)
+        {
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("Saw %d sections; expected 2\n"),
                       index));
+        }
       }
       else
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Error enumerating sections; status %d\n"),
                     status));
+      }
     }
   }
 
@@ -590,34 +636,42 @@ run_tests ()
     ACE_Configuration_Win32Registry RegConfig (HKEY_CURRENT_USER);
     int const result = test_subkey_path (std::addressof (RegConfig));
     if (result)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Win32Registry test HKEY_CURRENT_USER")
-                         ACE_TEXT (" failed (%d)\n"), result),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Win32Registry test HKEY_CURRENT_USER")
+                           ACE_TEXT (" failed (%d)\n"), result),
+                          -1);
+      }
   }
   // test win32 registry implementation.
   HKEY const root = ACE_Configuration_Win32Registry::resolve_key (HKEY_CURRENT_USER,
                                                   ACE_TEXT ("Software\\ACETEST\\test"));
   if (!root)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("resolve_key is broken\n")), -2);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("resolve_key is broken\n")), -2);
+    }
 
   // test resolving of forward slashes
   HKEY const root_fs = ACE_Configuration_Win32Registry::resolve_key (HKEY_CURRENT_USER,
                                                   ACE_TEXT ("Software/ACETEST/test"), 0);
   if (!root_fs)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("resolve_key resolving slashes is broken\n")),
-                      -2);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("resolve_key resolving slashes is broken\n")),
+                        -2);
+    }
 
   ACE_Configuration_Win32Registry RegConfig (root);
   {
     int const result = test (std::addressof (RegConfig));
     if (result)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Win32 registry test root failed (%d)\n"),
-                         result),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Win32 registry test root failed (%d)\n"),
+                           result),
+                          -1);
+      }
   }
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_REGISTRY */
@@ -626,10 +680,12 @@ run_tests ()
   ACE_Configuration_Heap heap_config;
 
   if (heap_config.open () != 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Cannot open %p\n"),
                        ACE_TEXT ("local-heap config")),
                       -1);
+  }
   if (heap_config.open () == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -647,19 +703,23 @@ run_tests ()
   {
     int const result = test_subkey_path (std::addressof(heap_config));
     if (result)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Heap Config subkey test failed (%d)\n"),
                          result),
                         -1);
+    }
   }
 
   {
     int const result = test (std::addressof(heap_config));
     if (result)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Heap Configuration test failed (%d)\n"),
                          result),
                         -1);
+    }
   }
 
 #if !defined (ACE_LACKS_MMAP)
@@ -668,10 +728,12 @@ run_tests ()
   ACE_Configuration_Heap pers_config;
 
   if (pers_config.open (ACE_TEXT ("test.reg")))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Cannot open %p\n"),
                        ACE_TEXT ("test.reg")),
                       -1);
+  }
   if (pers_config.open (ACE_TEXT ("test.reg")) == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -704,10 +766,12 @@ run_tests ()
   {
     int const result = test (std::addressof(pers_config));
     if (result)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Persistent Heap Config test failed (%d)\n"),
                          result),
                         -1);
+    }
   }
 #endif /* !ACE_LACKS_MMAP */
 
@@ -818,7 +882,9 @@ build_config_object (ACE_Configuration& cfg)
   u_char data[80];
 
   for (int i = 0; i < 80; i++)
+  {
     data[i] = i + 128;
+  }
 
   if (cfg.set_binary_value (BinarySection,
                             ACE_TEXT ("data"),
@@ -881,9 +947,11 @@ Config_Test::testEquality ()
   // populate them equally
   if (build_config_object (heap1) != 0 ||
       build_config_object (heap2) != 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("could not build config object\n")),
                       -1);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should equal...\n")));
@@ -906,25 +974,33 @@ Config_Test::testEquality ()
                           ACE_TEXT ("NewSection"),
                           true,
                           NewSection))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding section to heap1\n")),
                       -1);
+  }
   else if (heap1.set_integer_value (NewSection,
                                     ACE_TEXT ("TestIntValue"),
                                     100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding value to heap1\n")),
                       -2);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should NOT equal...\n")));
   if (heap1 == heap2)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("They Do :-(\noperator== Failed ")
                        ACE_TEXT ("when lhs contains data not in rhs\n")),
                       -1);
+  }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("And they do not ;-)\n")));
+  }
 
   //
   // add same section to heap2
@@ -935,49 +1011,65 @@ Config_Test::testEquality ()
                           ACE_TEXT ("NewSection"),
                           true,
                           NewSection2))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding section to heap2\n")),
                       -1);
+  }
   else if (heap2.set_integer_value (NewSection2,
                                     ACE_TEXT ("TestIntValue"),
                                     100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding value to heap2\n")),
                       -2);
+  }
   else if (heap2.set_integer_value (NewSection2,
                                     ACE_TEXT ("TestIntValue2"),
                                     100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding second value to heap2\n")),
                       -2);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should NOT equal...\n")));
   if (heap1 == heap2)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("And They Do :-(\noperator== Failed ")
                        ACE_TEXT ("when rhs contains value not in lhs\n")),
                       -1);
+  }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("And they do not ;-)\n")));
+  }
 
   // add new value in heap 1
   if (heap1.set_integer_value (NewSection,
                                ACE_TEXT ("TestIntValue2"),
                                100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding second value to heap1\n")),
                       -2);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should be equal...\n")));
   if (heap1 == heap2)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("And they are ;-)\n")));
+  }
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("And they are not :-(\n")
                        ACE_TEXT ("operator== Failed\n")),
                       -1);
+  }
 
   // Add a new section to heap2
   ACE_Configuration_Section_Key AnotherNewSection2;
@@ -985,26 +1077,34 @@ Config_Test::testEquality ()
                           ACE_TEXT ("AnotherNewSection"),
                           true,
                           AnotherNewSection2))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding second section to heap2\n")),
                       -1);
+  }
   else if (heap2.set_integer_value (AnotherNewSection2,
                                     ACE_TEXT ("TestIntValue"),
                                     100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding value in second section")
                        ACE_TEXT (" to heap2\n")),
                       -2);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should NOT equal...\n")));
   if (heap1 == heap2)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("And they do :-(\noperator== Failed ")
                        ACE_TEXT ("when rhs contains data not in lhs\n")),
                       -1);
+  }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("And they do not :-)\n")));
+  }
 
   // add section back to heap1
   ACE_Configuration_Section_Key AnotherNewSection1;
@@ -1012,26 +1112,34 @@ Config_Test::testEquality ()
                           ACE_TEXT ("AnotherNewSection"),
                           true,
                           AnotherNewSection1))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding second section to heap1\n")),
                       -1);
+  }
   else if (heap1.set_integer_value (AnotherNewSection1,
                                     ACE_TEXT ("TestIntValue"),
                                     100))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding second value to second ")
                        ACE_TEXT ("section in heap1\n")),
                       -2);
+  }
 
   // test equality
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The objects should be equal...\n")));
   if (heap1 == heap2)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("And they are ;-)\n")));
+  }
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("And they are not :-(\n")
                        ACE_TEXT ("operator== Failed\n")),
                       -1);
+  }
 
   this->equality_tested_ = 1;
   return 0;
@@ -1201,7 +1309,9 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                               valueIndex,
                                               valueName,
                                               originalType)))
+          {
             valueIndex++;
+          }
 
           // having a value indicates a mismatch
           rc = valueIndex == 0;
@@ -1285,26 +1395,32 @@ Config_Test::testIniFormat ()
       rc = build_config_object (original);
       //  2. Calls build_config_object to populate
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Error populating original config ")
                            ACE_TEXT ("object (%d)\n"),
                            rc),
                           -1);
+      }
       //  3. Export
       ACE_Ini_ImpExp importExport (original);
 
       rc = importExport.export_config (ACE_TEXT ("testConfig.ini"));
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Error Exporting (%d)\n"),
                            rc),
                           -1);
+      }
     }
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Could not open original object (%d)\n"),
                        rc),
                       -1);
+  }
 
   // At this point we've successfully created, populated and written
   // the configuration object
@@ -1317,10 +1433,12 @@ Config_Test::testIniFormat ()
 
       rc = importExport.import_config (ACE_TEXT ("testConfig.ini"));
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Error Exporting (%d)\n"),
                            rc),
                           -1);
+      }
 
       //  7. Compares to original.
       // This is a special compare since files imported using the
@@ -1329,17 +1447,21 @@ Config_Test::testIniFormat ()
       // NOTE: After this call the original object will be invalid!!!
       //
       if (!iniCompare (fromFile, original))
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Object read from file does not ")
                            ACE_TEXT ("equal original (%d)\n"),
                            rc),
                           -1);
+      }
     }// end if heap could not be opened.
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Could not open fromFile object (%d)\n"),
                        rc),
                       -1);
+  }
 
   //  8. Calls old "read_config" methods on the new object
 
@@ -1433,7 +1555,9 @@ Config_Test::testIniFormat ()
     }// end of "logger" section
 
   if (!rc)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("INI Format Import/Export Works ;-)\n")));
+  }
   return rc;
 }
 
@@ -1465,26 +1589,32 @@ Config_Test::testRegFormat ()
       //  2. Calls build_config_object to populate
       rc = build_config_object (original);
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Error populating original config ")
                            ACE_TEXT ("object (%d)\n"),
                            rc),
                           -1);
+      }
       //  3. Export
       ACE_Registry_ImpExp importExport (original);
 
       rc = importExport.export_config (ACE_TEXT ("testConfig.ini"));
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Error Exporting (%d)\n"),
                            rc),
                           -1);
+      }
     }
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Could not open original object (%d)\n"),
                        rc),
                       -1);
+  }
 
   // At this point we've successfully created, populated and written
   // the configuration object
@@ -1497,18 +1627,22 @@ Config_Test::testRegFormat ()
 
       rc = importExport.import_config (ACE_TEXT ("testConfig.ini"));
       if (rc != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("Error Exporting (%d)\n"),
                            rc),
                           -1);
+      }
 
       //  7. Compares to original.
       if (fromFile != original)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Object read from file does not ")
                            ACE_TEXT ("equal original (%d)\n"),
                            rc),
                           -1);
+      }
 
       // 7.1 Change a value and test NOT equal case
       change_one (original, 101);
@@ -1532,14 +1666,18 @@ Config_Test::testRegFormat ()
 
     }// end if heap could not be opened.
   else
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Could not open fromFile object (%d)\n"),
                        rc),
                       -1);
+  }
 
   if (!rc)
+  {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Registry Format Import/Export Works ;-)\n")));
+  }
   return rc;
 }
 
@@ -1657,16 +1795,24 @@ run_main (int, ACE_TCHAR *[])
   Config_Test manager;
 
   if ((errors += manager.testEquality ()) != 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed the equality Test\n")));
+  }
 
   if ((errors += manager.testRegFormat ()) != 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed the REG Format Test\n")));
+  }
 
   if ((errors += manager.testIniFormat ()) != 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed the INI Format Test\n")));
+  }
 
   if ((errors += run_tests ()) != 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed in run_tests\n")));
+  }
 
   ACE_END_TEST;
   return errors == 0 ? 0 : 1;

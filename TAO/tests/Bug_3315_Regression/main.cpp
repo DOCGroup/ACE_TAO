@@ -10,7 +10,7 @@ main_orb (void *)
 {
   try
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
@@ -28,7 +28,7 @@ main_orb (void *)
 int
 ACE_TMAIN (int, ACE_TCHAR * [])
 {
-  ACE_hthread_t thread1;
+  ACE_hthread_t thread1 {};
 # if defined (ACE_HAS_PTHREADS)
   pthread_create (&thread1, nullptr, main_orb, nullptr);
 #else

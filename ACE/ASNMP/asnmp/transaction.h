@@ -26,7 +26,7 @@
  */
 class ASNMP_Export transaction : public ACE_Event_Handler
 {
-  int retry_counter_;
+  int retry_counter_ {};
   transaction_result * result_ {};
 
 public:
@@ -72,7 +72,7 @@ private:
   ACE_INET_Addr addr_;
   /// I/O object.
   ACE_SOCK_Dgram session_;
-  iovec receive_iovec_;         // receive buffer
+  iovec receive_iovec_ {};         // receive buffer
   ACE_INET_Addr receive_addr_;  // from address
 };
 

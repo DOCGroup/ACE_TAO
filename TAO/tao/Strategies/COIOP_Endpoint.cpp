@@ -37,7 +37,9 @@ TAO_COIOP_Endpoint::addr_to_string (char *buffer, size_t length)
     str->length ();
 
   if (length < actual_len)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::sprintf (buffer, "%s",
                    str->c_str());

@@ -44,7 +44,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Wrong arguments\n"), -1);
+      }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references("RootPOA");
@@ -62,9 +64,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             PortableGroup::GOA::_narrow (poa_object.in ());
 
           if (CORBA::is_nil (root_poa.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) Panic: nil RootPOA\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 " (%P|%t) Panic: nil RootPOA\n"),
+                                1);
+            }
 
           PortableServer::POAManager_var poa_manager =
             root_poa->the_POAManager ();
@@ -92,9 +96,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             PortableServer::POA::_narrow (poa_object.in ());
 
           if (CORBA::is_nil (root_poa.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) Panic: nil RootPOA\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 " (%P|%t) Panic: nil RootPOA\n"),
+                                1);
+            }
 
           PortableServer::POAManager_var poa_manager =
             root_poa->the_POAManager ();

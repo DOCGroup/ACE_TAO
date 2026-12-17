@@ -25,8 +25,10 @@ void
 UDP_i::setResponseHandler (UDP_ptr udpHandler)
 {
   if (CORBA::is_nil (udpHandler))
-    ACE_DEBUG ((LM_DEBUG,
-                "response handler is nil\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "response handler is nil\n"));
+    }
 
   this->responseHandler_ = UDP::_duplicate (udpHandler);
 }
@@ -45,7 +47,7 @@ UDP_i::invoke (char const *client_name, CORBA::Long request_id)
 
       ++messages_count_;
 
-      CORBA::Long last_request_id = 0;
+      CORBA::Long last_request_id {};
       if (request_id_table_.find (client_name,
                                   last_request_id) != -1)
         {

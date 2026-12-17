@@ -37,11 +37,9 @@ class Foo_i : public virtual POA_Foo
     void test_bounded_string_arg (
         char const * message) override;
 
-    virtual void test_fixed_array_arg (
-        ::Fixed_Array const message);
+    void test_fixed_array_arg (::Fixed_Array const message) override;
 
-    virtual void test_var_array_arg (
-        ::Var_Array const messages);
+    void test_var_array_arg (::Var_Array const messages) override;
 
     void test_bounded_var_size_arg (
         ::Bounded_Var_Size const & message) override;

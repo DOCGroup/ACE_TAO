@@ -50,16 +50,16 @@ class FactoryDriver
   char const* child_poa_name_;
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The factory servant.
   TAO_CosEventChannelFactory_i *factory_servant_;
 
   /// Reference to the root poa.
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
   /// The corba object after activation.
-  CosEventChannelFactory::ChannelFactory_var factory_;
+  CosEventChannelFactory::ChannelFactory_var factory_ {};
 
   /// Use a naming client.
   TAO_Naming_Client naming_client_;

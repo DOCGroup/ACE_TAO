@@ -49,7 +49,9 @@ ACE_Bounded_Stack<T>::ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s)
   ACE_TRACE ("ACE_Bounded_Stack<T>::ACE_Bounded_Stack");
 
   for (size_t i = 0; i < this->top_; i++)
-    this->stack_[i] = s.stack_[i];
+    {
+      this->stack_[i] = s.stack_[i];
+    }
 }
 
 template<class T> void
@@ -69,7 +71,9 @@ ACE_Bounded_Stack<T>::operator= (ACE_Bounded_Stack<T> const &s)
       this->top_ = s.top_;
 
       for (size_t i = 0; i < this->top_; i++)
-        this->stack_[i] = s.stack_[i];
+        {
+          this->stack_[i] = s.stack_[i];
+        }
     }
 }
 
@@ -105,7 +109,9 @@ ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack (ACE_Fixed_Stack<T, ACE_SIZE> cons
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack");
   for (size_t i = 0; i < this->top_; i++)
-    this->stack_[i] = s.stack_[i];
+    {
+      this->stack_[i] = s.stack_[i];
+    }
 }
 
 template<class T, size_t ACE_SIZE> void
@@ -118,7 +124,9 @@ ACE_Fixed_Stack<T, ACE_SIZE>::operator= (ACE_Fixed_Stack<T, ACE_SIZE> const &s)
       this->top_ = s.top_;
 
       for (size_t i = 0; i < this->top_; i++)
-        this->stack_[i] = s.stack_[i];
+        {
+          this->stack_[i] = s.stack_[i];
+        }
     }
 }
 
@@ -776,7 +784,9 @@ ACE_Double_Linked_List<T>::get (T *&item, size_t slot)
   for (size_t i = 0;
        i < slot && !iter.done ();
        i++)
-    iter.advance ();
+    {
+      iter.advance ();
+    }
 
   item = iter.next ();
   return item ? 0 : -1;
@@ -911,7 +921,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 
   for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
     if (fs.search_structure_[i].is_free_ == 0)
-      this->search_structure_[j++] = fs.search_structure_[i];
+      {
+        this->search_structure_[j++] = fs.search_structure_[i];
+      }
 }
 
 template <class T, size_t ACE_SIZE> void
@@ -925,7 +937,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::operator= (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 
       for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
         if (fs.search_structure_[i].is_free_ == 0)
-          this->search_structure_[j++] = fs.search_structure_[i];
+          {
+            this->search_structure_[j++] = fs.search_structure_[i];
+          }
     }
 }
 
@@ -978,7 +992,9 @@ ACE_Fixed_Set<T, ACE_SIZE>::insert (T const &item)
           }
       }
     else
-      first_free = static_cast<ssize_t> (i);
+      {
+        first_free = static_cast<ssize_t> (i);
+      }
 
   // If we found a free spot let's reuse it.
 
@@ -1151,7 +1167,9 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::operator* ()
   T *retv {};
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
-    retv = std::addressof (this->s_.search_structure_[this->next_].item_);
+    {
+      retv = std::addressof (this->s_.search_structure_[this->next_].item_);
+    }
 
   ACE_ASSERT (retv != 0);
 
@@ -1189,7 +1207,9 @@ ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::operator* () const
   T const *retv {};
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
-    retv = std::addressof (this->s_.search_structure_[this->next_].item_);
+    {
+      retv = std::addressof (this->s_.search_structure_[this->next_].item_);
+    }
 
   ACE_ASSERT (retv != 0);
 
@@ -1245,7 +1265,9 @@ ACE_Bounded_Set<T>::ACE_Bounded_Set (ACE_Bounded_Set<T> const &bs)
            typename ACE_Bounded_Set<T>::Search_Structure[this->max_size_]);
 
   for (size_t i = 0; i < this->cur_size_; i++)
-    this->search_structure_[i] = bs.search_structure_[i];
+    {
+      this->search_structure_[i] = bs.search_structure_[i];
+    }
 }
 
 template <class T> void
@@ -1266,7 +1288,9 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
       this->cur_size_ = bs.cur_size_;
 
       for (size_t i = 0; i < this->cur_size_; i++)
-        this->search_structure_[i] = bs.search_structure_[i];
+        {
+          this->search_structure_[i] = bs.search_structure_[i];
+        }
     }
 }
 
@@ -1291,7 +1315,9 @@ ACE_Bounded_Set<T>::find (T const &item) const
   for (size_t i = 0; i < this->cur_size_; i++)
     if (this->search_structure_[i].item_ == item
         && this->search_structure_[i].is_free_ == 0)
-      return 0;
+      {
+        return 0;
+      }
 
   return -1;
 }
@@ -1308,7 +1334,9 @@ ACE_Bounded_Set<T>::insert (T const &item)
 
     if (this->search_structure_[i].item_ == item
         && this->search_structure_[i].is_free_ == 0)
-      return 1;
+      {
+        return 1;
+      }
     else if (this->search_structure_[i].is_free_ && first_free == -1)
       {
         first_free = static_cast<int> (i);

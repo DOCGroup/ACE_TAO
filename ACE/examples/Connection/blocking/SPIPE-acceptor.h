@@ -70,7 +70,7 @@ private:
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
   // Meeting place for pipe.
 
-  int shutdown_;
+  int shutdown_ {};
   // Keeps track of when we shut down due to receipt of the SIGINT
   // signal.
 

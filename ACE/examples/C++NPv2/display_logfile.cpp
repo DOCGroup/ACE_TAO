@@ -90,7 +90,10 @@ public:
       for (;;) {
         size_t name_len = ACE_OS::strnlen
                              (mblk.rd_ptr (), mblk.length ());
-        if (name_len == mblk.length ()) break;
+        if (name_len == mblk.length ())
+        {
+          break;
+        }
 
         char *name_p = mblk.rd_ptr ();
         ACE_Message_Block *rec, *head, *temp;
@@ -111,7 +114,7 @@ public:
         // on rec, we release it upon return to prevent leaks.
         // The cdr 'read' methods return 0 on failure, 1 on success.
         ACE_InputCDR cdr (rec); rec->release ();
-        ACE_CDR::Boolean byte_order;
+        ACE_CDR::Boolean byte_order {};
         if (!cdr.read_boolean (byte_order)) {
           head->release (); rec->release (); break;
         }
@@ -119,7 +122,7 @@ public:
 
         // Now read the length of the record. From there, we'll know
         // if rec contains the complete record or not.
-        ACE_CDR::ULong length;
+        ACE_CDR::ULong length {};
         if (!cdr.read_ulong (length)) {
           head->release (); mblk.rd_ptr (name_p); break;
         }
@@ -170,7 +173,7 @@ public:
 
         // Demarshal the length of the message text, then demarshal
         // the text into the block.
-        ACE_CDR::ULong text_len;
+        ACE_CDR::ULong text_len {};
         cdr >> text_len;
         cdr.read_char_array (temp->wr_ptr (), text_len);
         temp->wr_ptr (text_len);
@@ -228,9 +231,13 @@ public:
     int stop = 0;
     for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
-        stop = 1;
+        {
+          stop = 1;
+        }
       else
+      {
         ACE::write_n (ACE_STDOUT, mb);
+      }
       put_next (mb);
     }
     return 0;
@@ -351,9 +358,11 @@ LOGREC_MODULE (Logrec_Separator);
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "usage: %s logfile\n", argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "usage: %s logfile\n", argv[0]),
+                        1);
+    }
   ACE_TString logfile (argv[1]);
   ACE_Stream<ACE_SYNCH> stream;
 

@@ -71,10 +71,12 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    "w");
 
   if (output_file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file for writing IOR: %s",
+                         filename),
+                        -1);
+    }
 
   ACE_OS::fprintf (output_file,
                    "%s",
@@ -205,10 +207,10 @@ Task::svc ()
 
       poa_manager->activate ();
 
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong stacksize {};
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
 
       RTCORBA::ThreadpoolId threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,
@@ -222,7 +224,7 @@ Task::svc ()
       CORBA::Policy_var threadpool_policy_1 =
         rt_orb->create_threadpool_policy (threadpool_id_1);
 
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean allow_borrowing {};
       RTCORBA::ThreadpoolLanes lanes (2);
       lanes.length (2);
 

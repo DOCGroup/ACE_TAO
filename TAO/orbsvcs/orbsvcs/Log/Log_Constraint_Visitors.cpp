@@ -46,7 +46,7 @@ TAO_Log_Constraint_Visitor::TAO_Log_Constraint_Visitor (DsLogAdmin::LogRecord co
 CORBA::Boolean
 TAO_Log_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   this->queue_.reset ();
 
   // Evaluate the constraint in root_;
@@ -219,7 +219,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                   tc->member_count ();
 
                 const char *member_name = nullptr;
-                CORBA::ULong i = 0;
+                CORBA::ULong i {};
 
                 for (i = 0; i < count; ++i)
                   {
@@ -283,7 +283,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
       CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
       DynamicAny::DynAny_var member;
-      CORBA::Boolean success = 0;
+      CORBA::Boolean success {};
       CORBA::ULong const slot = static_cast<CORBA::ULong> (*pos->integer ());
 
       switch (kind)
@@ -404,7 +404,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
       CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
       DynamicAny::DynAny_var member;
-      CORBA::Boolean success = 0;
+      CORBA::Boolean success {};
       CORBA::ULong const slot = static_cast<CORBA::ULong> (*array->integer ());
 
       switch (kind)
@@ -660,7 +660,7 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
   if (subexpr->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint subexpr_result;
-      CORBA::Boolean result = false;
+      CORBA::Boolean result {};
       int const op_type = unary_expr->type ();
 
       switch (op_type)
@@ -730,7 +730,7 @@ TAO_Log_Constraint_Visitor::visit_or (
     ETCL_Binary_Expr *binary)
 {
   int return_value = -1;
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   ETCL_Constraint *lhs = binary->lhs ();
 
   if (lhs->accept (this) == 0)
@@ -771,7 +771,7 @@ TAO_Log_Constraint_Visitor::visit_and (
     ETCL_Binary_Expr *binary)
 {
   int return_value = -1;
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   ETCL_Constraint *lhs = binary->lhs ();
 
   if (lhs->accept (this) == 0)
@@ -814,7 +814,7 @@ TAO_Log_Constraint_Visitor::visit_binary_op (
 {
   int return_value = -1;
   ETCL_Constraint *lhs = binary->lhs ();
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
 
   // Evaluate the constraint
   // Perform an operation on the results of evaluating the left and
@@ -950,7 +950,7 @@ TAO_Log_Constraint_Visitor::visit_in (
                   return return_value;
                 }
 
-              CORBA::Boolean result = 0;
+              CORBA::Boolean result {};
 
               switch (kind)
               {

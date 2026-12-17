@@ -39,7 +39,7 @@ class POA_Holder
   /// @{
   ACE_CString POA_name_;
   RTCORBA::PriorityModel priority_model_;
-  RTCORBA::Priority server_priority_;
+  RTCORBA::Priority server_priority_ {};
   RTCORBA::ThreadpoolLanes lanes_;
   RTCORBA::PriorityBands bands_;
   /// @}

@@ -114,7 +114,7 @@ TAO_DynFixed_i::init (CORBA::Any const& any)
     {
       throw DynamicAny::DynAny::InvalidValue ();
     }
-  bool decoded = false;
+  bool decoded {};
 
   if (impl->encoded ())
     {

@@ -71,7 +71,7 @@ protected:
 
 private:
   /// IORInterceptor successfully called and executed.
-  bool success_;
+  bool success_ {};
 };
 
 #if defined(_MSC_VER)

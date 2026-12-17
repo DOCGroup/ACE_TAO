@@ -52,7 +52,7 @@ MT_Requestor::svc ()
 }
 
 const ACE_TCHAR *ior = ACE_TEXT("file://middle.ior");
-bool do_shutdown = false;
+bool do_shutdown {};
 CORBA::Short sec = 2;
 int num_threads = 1;
 
@@ -101,7 +101,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);

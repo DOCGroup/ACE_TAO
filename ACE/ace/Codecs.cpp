@@ -41,7 +41,9 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
   ACE_Byte* result {};
 
@@ -54,10 +56,10 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
   ACE_NEW_RETURN (result, ACE_Byte[length], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
-  int cols = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
+  int cols {};
 
   for (size_t i = 0; i < input_len; ++i)
     {
@@ -127,7 +129,9 @@ ACE_Base64::length (ACE_Byte const *input)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
+    {
+      ++ptr;
+    }
   size_t len = ptr - input;
   len = ((len + 3) / 4) * 3 + 1 ;
   return len;
@@ -140,7 +144,9 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
   size_t result_len = ACE_Base64::length (input);
   ACE_Byte* result {};
@@ -155,14 +161,16 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
+    {
+      ++ptr;
+    }
   size_t input_len = ptr - input;
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
 
-  size_t i = 0;
+  size_t i {};
   for (; i < input_len; ++i)
     {
       if (input[i] == pad)

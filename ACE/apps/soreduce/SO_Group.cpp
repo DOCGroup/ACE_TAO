@@ -35,7 +35,7 @@ SO_Group::add_executable (char const *path)
   ACE_Process proc;
   ACE_Process_Options opts;
 
-  ACE_HANDLE pipe[2];
+  ACE_HANDLE pipe[2] {};
   ACE_Pipe const io(pipe);
 
   opts.set_handles (ACE_STDIN,pipe[1]);
@@ -48,11 +48,13 @@ SO_Group::add_executable (char const *path)
 
   proc.spawn (opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   opts.release_handles();
 
   const int max_line_length = 1000;
-  char line[max_line_length];
+  char line[max_line_length] {};
 
   while (true)
   {

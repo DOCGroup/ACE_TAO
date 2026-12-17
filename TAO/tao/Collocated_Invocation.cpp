@@ -78,7 +78,7 @@ namespace TAO
           }
         else
           {
-            bool is_forwarded = false;
+            bool is_forwarded {};
 
             this->effective_target ()->_servant()->_collocated_dispatch (
                            this->effective_target (),
@@ -127,7 +127,9 @@ namespace TAO
       {
         // Ignore CORBA exceptions for oneways
         if (this->response_expected_ == false)
+        {
           return TAO_INVOKE_SUCCESS;
+        }
 
 #if TAO_HAS_INTERCEPTORS == 1
         PortableInterceptor::ReplyStatus const status =
@@ -158,7 +160,9 @@ namespace TAO
       {
         // Ignore CORBA exceptions for oneways
         if (this->response_expected_ == false)
+        {
           return TAO_INVOKE_SUCCESS;
+        }
 
 #if TAO_HAS_INTERCEPTORS == 1
         PortableInterceptor::ReplyStatus const status =

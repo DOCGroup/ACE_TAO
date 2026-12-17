@@ -113,7 +113,7 @@ private:
   PEER_MAP peer_map_;
   // Map used to keep track of active peers.
 
-  int reference_count_;
+  int reference_count_ {};
   // Keep track of when we can delete ourselves.
 
   /// Private to ensure dynamic allocation.

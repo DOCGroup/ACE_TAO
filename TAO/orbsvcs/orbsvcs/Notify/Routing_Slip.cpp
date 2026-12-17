@@ -360,23 +360,27 @@ Routing_Slip::dispatch (
       TAO_Notify_Method_Request_Dispatch_No_Copy method (request, ps, filter);
       guard.release ();
       if (DEBUG_LEVEL > 8)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     "(%P|%t) Routing Slip #%d: dispatching Delivery_Request %B to "
                     "proxy supplier %d\n",
                     this->sequence_,
                     request_id,
                     ps->id()));
+      }
       ps->execute_task (method);
     }
   else
     {
       if (DEBUG_LEVEL > 5)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     "(%P|%t) Routing Slip #%d: not dispatching Delivery_Request %B to "
                     "proxy supplier %d; already shut down\n",
                     this->sequence_,
                     request_id,
                     ps->id()));
+      }
     }
 }
 
@@ -847,11 +851,11 @@ Routing_Slip::marshal (TAO_OutputCDR & cdr)
 bool
 Routing_Slip::unmarshal (TAO_Notify_EventChannelFactory &ecf, TAO_InputCDR & cdr)
 {
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   cdr.read_ulong (count);
   for (size_t nreq = 0; nreq < count; ++nreq)
   {
-    ACE_CDR::Octet code = 0;
+    ACE_CDR::Octet code {};
     while (cdr.read_octet(code))
     {
       try

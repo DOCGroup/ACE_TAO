@@ -77,37 +77,49 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   u_short logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : 0;
   const char *logger_host =
     argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST;
-  int result;
+  int result {};
 
   ACE_INET_Addr server_addr;
 
   if (logger_port != 0)
+  {
     result = server_addr.set (logger_port, logger_host);
+  }
   else
+  {
     result = server_addr.set ("ace_logger", logger_host);
+  }
   if (result == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "lookup %s, %p\n",
                        logger_port == 0 ? "ace_logger" : argv[1],
                        logger_host), 1);
+  }
 
   ACE_SOCK_Connector connector;
   Logging_Client logging_client;
 
   if (connector.connect (logging_client.peer (), server_addr) < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "connect()"), 1);
+  }
 
 #if defined (ACE_WIN32) && defined (ACE_USES_OLD_IOSTREAMS)
   for (;;) {
     char user_input[ACE_Log_Record::MAXLOGMSGLEN];
     if (!gets (user_input))
-      break;
+      {
+        break;
+      }
 
     ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
     log_record.msg_data (user_input);
     if (logging_client.send (log_record) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n", "logging_client.send()"), 1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "%p\n", "logging_client.send()"), 1);
+      }
   }
 #else
   // Limit the number of characters read on each record
@@ -117,14 +129,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::string user_input;
     std::getline (cin, user_input, '\n');
 
-    if (!cin || cin.eof ()) break;
+    if (!cin || cin.eof ())
+    {
+      break;
+    }
 
     ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
     log_record.msg_data (user_input.c_str ());
     if (logging_client.send (log_record) == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n", "logging_client.send()"), 1);
+    }
   }
 #endif
 

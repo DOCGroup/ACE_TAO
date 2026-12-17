@@ -82,7 +82,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   bool operator < (TAO_RT_Info_Tuple const &t);
   // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
-  u_long rate_index;
+  u_long rate_index {};
   // Index of the tuple in the operation's ordered available rates
 };
 
@@ -336,25 +336,25 @@ private:
 
   /// Effective execution time for corresponding RT_Info and its
   /// disjunctively executed dependants.
-  RtecScheduler::Time aggregate_exec_time_;
+  RtecScheduler::Time aggregate_exec_time_ {};
 
   /// Sum of periods for tuples directly associated with the entry.  It
   /// can be used to compute the mean rate for the entry.
-  RtecScheduler::Period_t orig_tuple_period_sum_;
+  RtecScheduler::Period_t orig_tuple_period_sum_ {};
 
   /**
    * The sum of periods for tuples propagated via dependencies on
    * other entries.  It can be used to compute the mean rate for the
    * entry.
    */
-  RtecScheduler::Period_t prop_tuple_period_sum_;
+  RtecScheduler::Period_t prop_tuple_period_sum_ {};
 
   /// The number of tuples directly associated with the entry.
-  u_int orig_tuple_count_;
+  u_int orig_tuple_count_ {};
 
   /// The number of tuples propagated via dependencies on other
   /// entries.
-  u_int prop_tuple_count_;
+  u_int prop_tuple_count_ {};
 
   /// The set of tuples directly associated with the entry.
   TUPLE_SET orig_tuple_subset_;

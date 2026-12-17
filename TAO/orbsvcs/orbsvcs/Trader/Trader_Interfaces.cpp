@@ -341,7 +341,7 @@ fill_receptacles (char const */* type */,
 
   CORBA::ULong return_card = policies.return_card ();
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CORBA::ULong size = static_cast<CORBA::ULong> (pref_inter.num_offers ());
   CORBA::ULong offers_in_sequence = (how_many < size) ? how_many : size;
   CORBA::ULong offers_in_iterator = size - offers_in_sequence;
@@ -453,7 +453,7 @@ retrieve_links (TAO_Policies& policies,
                 CORBA::ULong offers_returned,
                 CosTrading::LinkNameSeq_out links)
 {
-  CORBA::Boolean should_follow = false;
+  CORBA::Boolean should_follow {};
   CosTrading::FollowOption follow_rule = policies.link_follow_rule ();
 
   // Determine whether or not a federated query is warranted. A query
@@ -587,7 +587,7 @@ federated_query (CosTrading::LinkNameSeq const& links,
                                 CosTrading::OfferIterator_out (out_offer_iter),
                                 CosTrading::PolicyNameSeq_out (out_limits));
 
-          CORBA::ULong j = 0;
+          CORBA::ULong j {};
           CosTrading::OfferSeq_var out_offers_var (out_offers);
           CosTrading::PolicyNameSeq_var out_limits_var (out_limits);
 
@@ -636,7 +636,7 @@ TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 order_merged_sequence (TAO_Preference_Interpreter& pref_inter,
                        CosTrading::OfferSeq& offers)
 {
-  CORBA::ULong j = 0;
+  CORBA::ULong j {};
   CORBA::ULong length = offers.length ();
 
   // Grab ownership of the offers already in the target sequence.
@@ -739,7 +739,7 @@ TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 seen_request_id (TAO_Policies& policies,
                  CosTrading::Admin::OctetSeq const*& seq)
 {
-  CORBA::Boolean return_value = false;
+  CORBA::Boolean return_value {};
 
   seq = policies.request_id ();
 
@@ -1012,7 +1012,9 @@ withdraw_using_constraint (char const *type,
         }
     }
   else
-    throw CosTrading::Register::NoMatchingOffers (constr);
+    {
+      throw CosTrading::Register::NoMatchingOffers (constr);
+    }
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
@@ -1138,7 +1140,7 @@ TAO_Admin (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader)
   // generate pseudo random numbers.
 
   // Ok, then, Carlos, we'll do it a different way: ip addr + pid.
-  ACE_UINT32 ip_addr = 0;
+  ACE_UINT32 ip_addr {};
   ACE_TCHAR host_name[BUFSIZ];
 
   if (ACE_OS::hostname (host_name,
@@ -1587,7 +1589,7 @@ TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::list_links ()
 {
   // Allocate space for the link names.
   size_t size = this->links_.current_size ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   CosTrading::LinkName* link_seq =
     CosTrading::LinkNameSeq::allocbuf (static_cast<CORBA::ULong> (size));
 

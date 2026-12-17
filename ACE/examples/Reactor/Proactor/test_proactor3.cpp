@@ -256,13 +256,17 @@ Receiver::open (ACE_HANDLE handle,
   this->handle_ = handle;
 
   if (this->ws_.open (*this, this->handle_) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "ACE_Asynch_Write_Stream::open"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "ACE_Asynch_Write_Stream::open"));
+    }
   else if (this->rs_.open (*this, this->handle_) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "ACE_Asynch_Read_Stream::open"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "ACE_Asynch_Read_Stream::open"));
+    }
   else
     {
       initiate_read_stream ();
@@ -504,17 +508,21 @@ int Sender::open (ACE_TCHAR const *host, u_short port)
 
   // Open ACE_Asynch_Write_Stream
   if (this->ws_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Write_Stream::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Write_Stream::open"),
+                        -1);
+    }
 
   // Open ACE_Asynch_Read_Stream
   if (this->rs_.open (*this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Asynch_Read_Stream::open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Asynch_Read_Stream::open"),
+                        -1);
+    }
 
   // Start an asynchronous transmit file
   if (this->initiate_write_stream () == -1)
@@ -543,10 +551,12 @@ Sender::initiate_write_stream ()
 
   if (this->ws_.write (welcome_message_,
                        welcome_message_.length ()) == -1)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      "%p\n",
-                      "ACE_Asynch_Write_Stream::write"),
-                     -1);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        "%p\n",
+                        "ACE_Asynch_Write_Stream::write"),
+                       -1);
+    }
   io_count_++;
   return 0;
 }
@@ -760,10 +770,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   MyTask task1;
 
   if (task1.activate (THR_NEW_LWP, threads) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p.\n",
-                       "main"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p.\n",
+                         "main"),
+                        -1);
+    }
 
   // wait for creation of Proactor
   task1.waitready ();
@@ -780,7 +792,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Simplify, initial read with  zero size
       if (acceptor.open (ACE_INET_Addr (port),0,1) == 0)
-        rc = 1;
+        {
+          rc = 1;
+        }
     }
   else
     {
@@ -791,7 +805,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (i = 0; i < senders; ++i)
         if (send_list[i]->open (host, port) == 0)
+        {
           rc++;
+        }
     }
 
   if (rc > 0)
@@ -836,18 +852,24 @@ disable_signal (int sigmin, int sigmax)
 
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                "Error:(%P | %t):%p\n",
-                "sigemptyset failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Error:(%P | %t):%p\n",
+                  "sigemptyset failed"));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
-    ACE_OS::sigaddset (&signal_set, i);
+    {
+      ACE_OS::sigaddset (&signal_set, i);
+    }
 
   //  Put the <signal_set>.
   if (ACE_OS::pthread_sigmask (SIG_BLOCK, &signal_set, 0) != 0)
-    ACE_ERROR ((LM_ERROR,
-                "Error:(%P | %t):%p\n",
-                "pthread_sigmask failed"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Error:(%P | %t):%p\n",
+                  "pthread_sigmask failed"));
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);

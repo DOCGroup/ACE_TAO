@@ -153,15 +153,19 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::open (void *)
   ACE_PEER_STREAM_ADDR client_addr;
 
   if (this->peer_.get_remote_addr (client_addr) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_remote_addr")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_remote_addr")),
+                        -1);
+    }
   else if (client_addr.addr_to_string (buf, sizeof buf) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("can't obtain peer's address")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("can't obtain peer's address")),
+                        -1);
+    }
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("connected to %s on fd %H\n"),
               buf,
@@ -171,10 +175,12 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::open (void *)
       && this->reactor ()->register_handler
       (this,
        ACE_Event_Handler::READ_MASK) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("unable to register client handler")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("unable to register client handler")),
+                        -1);
+    }
   return 0;
 }
 
@@ -437,7 +443,9 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::put (ACE_Message_Block *mb,
 
   // Enqueue <mb> onto the message queue.
   if (this->putq (mb, tv) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       // Update the current number of bytes on the queue.
@@ -478,11 +486,15 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
   // Get the first <ACE_Message_Block> so that we can write everything
   // out via the <send_n>.
   if (iterator.next (mblk) != 0)
-    result = this->peer ().send_n (mblk);
+    {
+      result = this->peer ().send_n (mblk);
+    }
 
   // This method assumes the caller holds the queue's lock!
   if (result != -1)
-    this->msg_queue ()->flush_i ();
+    {
+      this->msg_queue ()->flush_i ();
+    }
 
   if (this->timeoutp_ != nullptr)
     // Update the next timeout period by adding the interval.
@@ -507,10 +519,12 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump () const
               "current_buffer_size_ = %d\n",
               this->current_buffer_size_));
   if (this->timeoutp_ != 0)
-    ACELIB_DEBUG ((LM_DEBUG,
-                "next_timeout_.sec = %d, next_timeout_.usec = %d\n",
-                this->next_timeout_.sec (),
-                this->next_timeout_.usec ()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  "next_timeout_.sec = %d, next_timeout_.usec = %d\n",
+                  this->next_timeout_.sec (),
+                  this->next_timeout_.usec ()));
+    }
 #endif /* ACE_HAS_DUMP */
 }
 

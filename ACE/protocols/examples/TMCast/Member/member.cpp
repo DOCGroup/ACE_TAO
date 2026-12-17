@@ -16,7 +16,7 @@ class Args {};
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
   try
   {
     if (argc < 4) throw Args ();
@@ -27,7 +27,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     else if (argv[1][0] == 's') receiver = false;
     else throw Args ();
 
-    if (!receiver) ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
+    if (!receiver)
+    {
+      ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
+    }
 
     ACE_INET_Addr const address (argv[3]);
 
@@ -44,7 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
     else
     {
-      char buffer[256];
+      char buffer[256] {};
 
       for (unsigned long i = 0; i < 1000; i++)
       {

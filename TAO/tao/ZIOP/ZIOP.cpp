@@ -229,12 +229,14 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
 
               if (mb.copy ((char*)myout.get_buffer (false),
                            static_cast<size_t> (data.original_length)) != 0)
-                TAOLIB_ERROR_RETURN((LM_ERROR,
-                                  ACE_TEXT ("ZIOP (%P|%t) ")
-                                  ACE_TEXT ("TAO_ZIOP_Loader::decompress, ")
-                                  ACE_TEXT ("failed to copy decompressed data, ")
-                                  ACE_TEXT ("Buffer too small\n")),
-                                  false);
+                {
+                  TAOLIB_ERROR_RETURN((LM_ERROR,
+                                    ACE_TEXT ("ZIOP (%P|%t) ")
+                                    ACE_TEXT ("TAO_ZIOP_Loader::decompress, ")
+                                    ACE_TEXT ("failed to copy decompressed data, ")
+                                    ACE_TEXT ("Buffer too small\n")),
+                                    false);
+                }
               // change it into a GIOP message..
               mb.base ()[0] = 0x47;
               ACE_CDR::mb_align (std::addressof (mb));
@@ -278,7 +280,7 @@ CORBA::ULong
 TAO_ZIOP_Loader::compression_low_value (CORBA::Policy_ptr policy) const
 {
   // Default if no policy specified (No minimum, i.e. policy ignored).
-  CORBA::ULong result = 0u;
+  CORBA::ULong result {};
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   if (!CORBA::is_nil (policy))
@@ -434,7 +436,7 @@ TAO_ZIOP_Loader::get_compression_details(
                         Compression::CompressorId &compressor_id,
                         Compression::CompressionLevel &compression_level)
 {
-  bool use_ziop = false;
+  bool use_ziop {};
   if (!CORBA::is_nil (compression_enabling_policy))
     {
       ZIOP::CompressionEnablingPolicy_var srp =

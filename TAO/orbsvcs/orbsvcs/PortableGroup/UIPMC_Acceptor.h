@@ -125,7 +125,7 @@ protected:
 
   /// The number of host names cached in the hosts_ array (equivalent
   /// to the number of endpoints opened by this Acceptor).
-  CORBA::ULong endpoint_count_;
+  CORBA::ULong endpoint_count_ {};
 
   /**
    * The GIOP version for this endpoint
@@ -138,7 +138,7 @@ protected:
   TAO_ORB_Core *orb_core_ {};
 
 private:
-  bool listen_on_all_;
+  bool listen_on_all_ {};
   ACE_CString listener_interfaces_;
 };
 

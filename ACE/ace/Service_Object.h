@@ -148,7 +148,7 @@ private:
   bool active_;
 
   /// true if @c fini on @c type_ has already been called, otherwise false.
-  bool fini_already_called_;
+  bool fini_already_called_ {};
 };
 
 /**

@@ -85,7 +85,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint_based_on_client_protocol_po
     RTCORBA::ProtocolList &client_protocols,
     ACE_Time_Value *val)
 {
-  CORBA::Boolean valid_profile_found = false;
+  CORBA::Boolean valid_profile_found {};
 
   // Even though cycling through all the protocols is the correct
   // things to do to find a match, starting from the start of the
@@ -168,12 +168,12 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
     TAO_RT_Endpoint_Utils::policy (
       TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION, r);
 
-  bool all_endpoints_are_valid = false;
-  bool match_priority = false;
-  bool match_bands = false;
-  CORBA::Short client_thread_priority = 0;
-  CORBA::Short min_priority = 0;
-  CORBA::Short max_priority = 0;
+  bool all_endpoints_are_valid {};
+  bool match_priority {};
+  bool match_bands {};
+  CORBA::Short client_thread_priority {};
+  CORBA::Short min_priority {};
+  CORBA::Short max_priority {};
 
   // If the priority model policy is not set.
   if (CORBA::is_nil (priority_model_policy.in ()))
@@ -204,8 +204,8 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
 
       if (protocol_hooks != nullptr)
         {
-          CORBA::Short server_priority = 0;
-          CORBA::Boolean is_client_propagated = false;
+          CORBA::Short server_priority {};
+          CORBA::Boolean is_client_propagated {};
 
           // Check the priority model policy to see if it is client
           // propagated.
@@ -231,9 +231,11 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
               else
                 {
                   if (TAO_debug_level > 0)
-                    TAOLIB_DEBUG ((LM_DEBUG, "ERROR: TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile. "
-                                "Unable to access RT CORBA Priority in client thread "
-                                "accessing object with CLIENT_PROPAGATED priority model.\n"));
+                    {
+                      TAOLIB_DEBUG ((LM_DEBUG, "ERROR: TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile. "
+                                  "Unable to access RT CORBA Priority in client thread "
+                                  "accessing object with CLIENT_PROPAGATED priority model.\n"));
+                    }
                   throw CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
                 }
 
@@ -248,7 +250,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
               else
                 {
                   // Check which band range we fall in.
-                  bool in_range = false;
+                  bool in_range {};
                   protocol_hooks->get_selector_bands_policy_hook (
                     bands_policy.in (),
                     client_thread_priority,

@@ -71,7 +71,7 @@ public:
   /// Declare the dynamic allocation hooks.
   //ACE_ALLOC_HOOK_DECLARE;
 
-  int lock_; // A dummy lock.
+  int lock_ {}; // A dummy lock.
 
   ACE_ALLOC_HOOK_DECLARE;
 };

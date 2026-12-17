@@ -12,7 +12,7 @@ namespace
   template <typename T>
   void read_cdr (TAO::Storable_Base & stream, T & corba_data)
   {
-    int size;
+    int size {};
     stream >> size;
 
     char *tmp {};
@@ -245,7 +245,7 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
-  bool stream_exists = false;
+  bool stream_exists {};
   {
     std::unique_ptr<TAO::Storable_Base> stream (this->create_stream ("r"));
 
@@ -285,7 +285,7 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
 {
   // Create a temporary stream to simply to check if a readable
   // version already exists.
-  bool stream_exists = false;
+  bool stream_exists {};
   {
     std::unique_ptr<TAO::Storable_Base> stream (this->create_stream ("r"));
 
@@ -489,13 +489,17 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
   PG_Object_Group::set_properties_dynamically (properties);
 
   ///// members_ /////
-  int num_members;
+  int num_members {};
   stream >> num_members;
 
   if (num_members == 0)
-    this->empty_ = 1;
+    {
+      this->empty_ = 1;
+    }
   else
-    this->empty_ = 0;
+    {
+      this->empty_ = 0;
+    }
 
   this->clear_members_map ();
 
@@ -538,7 +542,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
       read_cdr (stream, factory_id);
 
       ///// is_primary /////
-      int is_primary;
+      int is_primary {};
       stream >> is_primary;
 
       MemberInfo * info {};

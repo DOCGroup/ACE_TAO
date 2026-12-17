@@ -48,7 +48,10 @@ int Logging_Server::open (u_short logger_port)
   else
     result = server_addr.set ("ace_logger",
                               static_cast<ACE_UINT32> (INADDR_ANY));
-  if (result == -1) return -1;
+  if (result == -1)
+  {
+    return -1;
+  }
 
   // Start listening, enable reuse of listen address for quick restarts.
   return acceptor_.open (server_addr, 1);

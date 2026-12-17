@@ -44,9 +44,11 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
         {
           int const tmp = ACE_OS::atoi (get_opt.opt_arg ());
           if (tmp <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d is not a valid value for iteration\n",
-                               tmp), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%d is not a valid value for iteration\n",
+                                 tmp), -1);
+            }
           else
             {
               this->iteration_ = static_cast<size_t> (tmp);
@@ -81,9 +83,13 @@ void
 Baseline_Test_Base::yield ()
 {
   if (this->yield_method_ == Baseline_Test_Options::USE_SLEEP_ZERO)
-    ACE_OS::sleep (0);
+    {
+      ACE_OS::sleep (0);
+    }
   else
+  {
     ACE_OS::thr_yield ();
+  }
 }
 
 Baseline_Test_Options::Baseline_Test_Options ()
@@ -136,8 +142,8 @@ Baseline_Test_Options::reset_params (size_t iteration,
 void
 Baseline_Test_Options::print_result ()
 {
-  ACE_Time_Value tv;
-  ACE_hrtime_t nsec;
+  ACE_Time_Value tv {};
+  ACE_hrtime_t nsec {};
 
   this->timer.elapsed_time_incr (tv);
   this->timer.elapsed_time_incr (nsec);

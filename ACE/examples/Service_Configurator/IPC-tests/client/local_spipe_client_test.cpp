@@ -48,9 +48,11 @@ parse_arguments (int argc, ACE_TCHAR *argv[])
       break;
   }
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("rendezvous_spipe = %s\n"),
-                rendezvous_spipe));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("rendezvous_spipe = %s\n"),
+                  rendezvous_spipe));
+    }
 }
 
 int
@@ -63,12 +65,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (con.connect (spipe,
                    ACE_SPIPE_Addr (rendezvous_spipe)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Cannot open %s for requesting a new ")
-                       ACE_TEXT ("communication channel in %p\n"),
-                       rendezvous_spipe,
-                       ACE_TEXT ("local_spipe_client_test")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Cannot open %s for requesting a new ")
+                         ACE_TEXT ("communication channel in %p\n"),
+                         rendezvous_spipe,
+                         ACE_TEXT ("local_spipe_client_test")),
+                        -1);
+    }
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Mem_Map mmap (file_name);
@@ -86,10 +90,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Str_Buf msg (cp, int (mmap.size ()));
 
   if (spipe.send ((ACE_Str_Buf *) 0, &msg) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send")),
+                        -1);
+    }
   return 0;
 }
 #else

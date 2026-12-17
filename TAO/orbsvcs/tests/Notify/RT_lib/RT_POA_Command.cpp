@@ -71,7 +71,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   lanes_.length (lanecount);
                   arg_shifter.consume_arg ();
 
-                  int l_index = 0;
+                  int l_index {};
                   //parse lane values ...
                   while (arg_shifter.is_anything_left ())
                     {
@@ -92,8 +92,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
-                                        lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
+                                          lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            }
                           l_index++;
                         }
                       else
@@ -111,7 +113,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   bands_.length (bandcount);
                   arg_shifter.consume_arg ();
 
-                  int b_index = 0;
+                  int b_index {};
                   //parse band values ...
                   while (arg_shifter.is_anything_left ())
                     {
@@ -128,8 +130,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
-                                        bands_[b_index].low, bands_[b_index].high));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
+                                          bands_[b_index].low, bands_[b_index].high));
+                            }
                           b_index++;
                         }
                       else
@@ -157,8 +161,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   arg_shifter.consume_arg ();
 
                   if (TAO_debug_level > 0)
-                    ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
-                                this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
+                                  this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    }
 
                   continue;
                 } /* ThreadPool */
@@ -255,11 +261,11 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   if (lanes_.length () != 0)
     {
       // Create a thread-pool.
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::ULong stacksize {};
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
+      CORBA::Boolean allow_borrowing {};
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;
 
@@ -278,13 +284,13 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
     }
   else if (thread_pool_static_threads_ > 0)
     {
-      CORBA::ULong stacksize = 0;
+      CORBA::ULong stacksize {};
       CORBA::ULong static_threads = this->thread_pool_static_threads_;
-      CORBA::ULong dynamic_threads = 0;
+      CORBA::ULong dynamic_threads {};
       RTCORBA::Priority default_priority = this->thread_pool_default_priority_;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
 
        // Create the thread-pool.
       RTCORBA::ThreadpoolId threadpool_id =
@@ -357,7 +363,9 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   poa_policy_list[act_index] = activation_policy;
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "creating POA %C\n", POA_name_.c_str ()));
+  }
 
   // Get the POA Manager.
   PortableServer::POAManager_var poa_manager =

@@ -185,15 +185,19 @@ Options::shared_client_test (u_short port,
 
   if (con.connect (cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("connection failed")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("connection failed")),
+                        0);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
-                remote_addr.get_host_name (),
-                remote_addr.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) connected to %C at port %d\n"),
+                  remote_addr.get_host_name (),
+                  remote_addr.get_port_number ()));
+    }
 
   char *buf;
   ACE_NEW_RETURN (buf,
@@ -240,7 +244,9 @@ Options::oneway_client_test ()
     if (ACE_OS::memcmp (request,
                         this->quit_string (),
                         std::strlen (this->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -292,7 +298,9 @@ Options::twoway_client_test ()
     if (ACE_OS::memcmp (request,
                         this->quit_string (),
                         std::strlen (this->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
 
     // Transmit <request> to the server.
       else

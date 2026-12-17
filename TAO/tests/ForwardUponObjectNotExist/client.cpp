@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 1;
 bool do_shutdown = 0;
 static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
-bool expected_object_not_exist = false;
+bool expected_object_not_exist {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -45,7 +45,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::strncmp (ior,
                         corbaloc_prefix,
                         ACE_OS::strlen (corbaloc_prefix)) != 0)
+  {
     return 1;
+  }
 
   // Indicates successful parsing of the command line
   return 0;
@@ -69,7 +71,7 @@ public:
   bool got_object_not_exist () const;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The ORB reference
   bool got_object_not_exist_;
 };
@@ -83,7 +85,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Worker worker (orb.in ());
 
@@ -94,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
 
       int timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout && worker.got_object_not_exist () != expected_object_not_exist)
       {
         now += 5;
@@ -184,9 +188,11 @@ Worker::run_test ()
     server->test_is_a ("IDL:Foo:1.0");
 
   if (r != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) unexpected result = %d\n",
-                r));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) unexpected result = %d\n",
+                  r));
+    }
 }
 
 bool

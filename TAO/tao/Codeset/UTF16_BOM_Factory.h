@@ -51,7 +51,7 @@ private:
 private:
   TAO_UTF16_BOM_Translator *translator_ {};
   /// Force big endian wchar, warray, & wstring
-  bool forceBE_ {false};
+  bool forceBE_ {};
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_Codeset, TAO_UTF16_BOM_Factory)

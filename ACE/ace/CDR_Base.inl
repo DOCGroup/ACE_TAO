@@ -225,7 +225,9 @@ ACE_CDR::next_size (size_t minsize)
         // integer.
         newsize <<= 1;
       else
-        newsize += ACE_CDR::LINEAR_GROWTH_CHUNK;
+        {
+          newsize += ACE_CDR::LINEAR_GROWTH_CHUNK;
+        }
     }
 
   return newsize;

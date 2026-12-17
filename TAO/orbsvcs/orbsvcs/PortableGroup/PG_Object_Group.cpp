@@ -106,9 +106,11 @@ TAO::PG_Object_Group::PG_Object_Group (
 TAO::PG_Object_Group::~PG_Object_Group ()
 {
   if (TAO_debug_level > 3)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
-                this->group_name_));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
+                  this->group_name_));
+    }
 
   CORBA::string_free (this->group_name_);
   CORBA::string_free (this->type_id_._retn());
@@ -343,7 +345,7 @@ TAO::PG_Object_Group::set_primary_member (
   MemberInfo * info {};
   if (this->members_.find (the_location, info) == 0)
     {
-      int cleared = 0;
+      int cleared {};
       this->primary_location_ = the_location;
       for (MemberMap_Iterator it = this->members_.begin ();
            !cleared && it != this->members_.end ();
@@ -494,7 +496,7 @@ int
 TAO::PG_Object_Group::increment_version ()
 {
   // assume internals is locked
-  int result = 0;
+  int result {};
   this->tagged_component_.object_group_ref_version += 1;
   if (TAO_debug_level > 3)
     {
@@ -600,7 +602,7 @@ TAO::PG_Object_Group::locations_of_members ()
 
   result->length (count);
 
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   for (MemberMap_Iterator it = this->members_.begin();
       it != this->members_.end();
       ++it)
@@ -776,7 +778,7 @@ TAO::PG_Object_Group::create_members (size_t count)
   CORBA::ULong const factory_count = factories->length ();
   if (factory_count > 0)
     {
-      CORBA::ULong factory_pos = 0;
+      CORBA::ULong factory_pos {};
       while (members_.current_size () < count && factory_pos < factory_count)
         {
           PortableGroup::FactoryInfo const & factory_info =

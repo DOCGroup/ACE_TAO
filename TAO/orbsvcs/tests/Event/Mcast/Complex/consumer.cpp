@@ -31,9 +31,9 @@ private:
 
   /// Number of events of different types pushed to us by EC.
   //@{
-  size_t a_events_;
-  size_t b_events_;
-  size_t c_events_;
+  size_t a_events_ {};
+  size_t b_events_ {};
+  size_t c_events_ {};
   //@}
 
   /// Cache these pointers for cleanup.
@@ -114,10 +114,12 @@ int
 check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%s> is nil\n",
-                       message),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%s> is nil\n",
+                         message),
+                        -1);
+    }
   else
   {
     return 0;

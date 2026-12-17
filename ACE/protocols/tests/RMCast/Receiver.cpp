@@ -18,7 +18,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {
-    if (argc < 2) throw args ();
+    if (argc < 2)
+    {
+      throw args ();
+    }
 
     ACE_INET_Addr addr (argv[1]);
 
@@ -57,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
 
-    Message msg;
+    Message msg {};
 
     while (true)
     {
@@ -104,7 +107,10 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
       }
 
-      if (msg.sn + 1 == message_count) break;
+      if (msg.sn + 1 == message_count)
+      {
+        break;
+      }
     }
 
     unsigned long lost_count (0), damaged_count (0), duplicate_count (0);
@@ -166,7 +172,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         i.next (e);
 
         if (*e == 0)
+        {
           ++count;
+        }
         else
           break; // Seen first ok message.
       }

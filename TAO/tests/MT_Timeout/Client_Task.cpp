@@ -14,9 +14,9 @@ Client_Task::Client_Task (CORBA::ORB_ptr orb,
   , iterations_ (iterations)
   , sleep_time_ (sleep_time)
   , timeout_ (timeout)
-  , successful_calls_ (0)
-  , timed_out_calls_ (0)
-  , too_big_difference_ (0)
+  , successful_calls_ {}
+  , timed_out_calls_ {}
+  , too_big_difference_ {}
 {
 }
 
@@ -72,7 +72,9 @@ Client_Task::svc ()
           int const retval = this->one_iteration ();
 
           if (retval == 1)
-            ++successful_calls;
+            {
+              ++successful_calls;
+            }
           else if (retval == 0)
             ++timed_out_calls;
 

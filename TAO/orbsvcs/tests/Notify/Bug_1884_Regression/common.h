@@ -8,7 +8,7 @@ get_event_channel(CORBA::ORB_ptr orb)
 
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
   CosNotification::QoSProperties init_qos (0);
   CosNotification::AdminProperties init_admin (0);
 

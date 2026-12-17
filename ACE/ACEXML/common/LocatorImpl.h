@@ -130,7 +130,7 @@ private:
   ACEXML_Char *publicId_;
   ACEXML_Char *systemId_;
   int lineNumber_;
-  int columnNumber_;
+  int columnNumber_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

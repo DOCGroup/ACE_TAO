@@ -34,7 +34,7 @@ TAO_Service_Context_Registry::generate_service_context (
   TAO_Target_Specification &spec,
   TAO_OutputCDR &msg)
 {
-  int result = 0;
+  int result {};
   for (Table::iterator x = this->registry_.begin ();
        x != this->registry_.end ();
        ++x)

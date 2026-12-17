@@ -59,7 +59,7 @@ int
 Identity_Server::init (int argc,
                        ACE_TCHAR* argv[])
 {
-  int result;
+  int result {};
 
   try
     {
@@ -86,10 +86,12 @@ Identity_Server::init (int argc,
         Load_Balancer::Object_Group_Factory::_narrow (obj.in ());
 
       if (CORBA::is_nil (factory.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Identity_Server::init: "
-                           "problems using the factory ior\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Identity_Server::init: "
+                             "problems using the factory ior\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Identity_Server: Requesting new Random Object "
@@ -183,7 +185,7 @@ Identity_Server::~Identity_Server ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Identity_Server server;
 
   if (server.init (argc, argv) == -1)

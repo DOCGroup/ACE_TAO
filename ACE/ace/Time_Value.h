@@ -447,9 +447,9 @@ private:
   // Must be mutable as the zero and max static members are const, but are modified
   // in the timeval operations, having it not mutable will cause an access violation
   // with some compilers as they put these in the const section.
-  mutable timeval ext_tv_;
+  mutable timeval ext_tv_ {};
 #else
-  timeval tv_;
+  timeval tv_ {};
 #endif /* ACE_HAS_TIME_T_LONG_MISMATCH */
 };
 

@@ -207,7 +207,10 @@ TAO_FlowSpec_Entry::set_protocol ()
             {
               this->protocol_ = TAO_AV_Core::TAO_AV_SFP_UDP;
             }
-          else this->protocol_ = TAO_AV_Core::TAO_AV_USERDEFINED_UDP;
+          else
+          {
+            this->protocol_ = TAO_AV_Core::TAO_AV_USERDEFINED_UDP;
+          }
         }
       else
         {
@@ -219,12 +222,16 @@ TAO_FlowSpec_Entry::set_protocol ()
   if (this->address_ != nullptr)
     {
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::set_protocol address is not 0\n"));
+      }
       ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr*> (this->address_);
       ACE_TCHAR buf[BUFSIZ];
       inet_addr->addr_to_string (buf,BUFSIZ);
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,"TAO_FlowSpec_Entry::set_protocol:%s %x\n",buf, inet_addr->get_ip_address ()));
+      }
       if (IN_CLASSD (inet_addr->get_ip_address ()))
         {
           this->is_multicast_ = 1;
@@ -255,14 +262,18 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                                    TAO_AV_Core::Flow_Component flow_comp)
 {
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address [%C]\n", address));
+  }
 
   if (address == nullptr)
   {
     return 0;
   }
   if (ACE_OS::strcmp (address,"") == 0)
+  {
     return 0;
+  }
   TAO_Tokenizer protocol_tokenizer (address,'=');
 
   this->carrier_protocol_ = protocol_tokenizer[0];
@@ -305,7 +316,10 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                   num_local_sec_addrs_ = addr_token.num_tokens () - 1;
                 }
             }
-          else addr += protocol_tokenizer[1];
+          else
+          {
+            addr += protocol_tokenizer[1];
+          }
 
 
           switch (this->protocol_)
@@ -340,7 +354,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                 if (IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
+                    {
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
+                    }
 
                     this->is_multicast_ = 1;
                     switch (this->protocol_)
@@ -447,7 +463,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                 if (IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
+                    {
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
+                    }
 
                     this->is_multicast_ = 1;
                     switch (this->protocol_)
@@ -556,9 +574,11 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
   this->flowname_ = tokenizer [TAO_AV_FLOWNAME];
 
   if (TAO_debug_level > 0)
+    {
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "TAO_Forward_FlowSpec_Entry::parse [%C]\n",
                   flowSpec_entry));
+    }
 
   if (tokenizer [TAO_AV_DIRECTION] != nullptr)
   {
@@ -838,7 +858,9 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
                    "No peer address specified\n"));
 
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,"Forward entry_to_string: entry = %C\n",this->entry_.c_str()));
+  }
 
   return this->entry_.c_str();
 }
@@ -910,9 +932,11 @@ TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
   this->flowname_ = tokenizer [TAO_AV_FLOWNAME];
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_Reverse_FlowSpec_Entry::parse [%C]\n",
-                flowSpec_entry));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_Reverse_FlowSpec_Entry::parse [%C]\n",
+                  flowSpec_entry));
+    }
 
   if (tokenizer[TAO_AV_ADDRESS] != nullptr)
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
@@ -1018,7 +1042,10 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
   this->entry_ += "\\";
   this->entry_ += this->flow_protocol_;
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"Reverse entry_to_string: entry = %C\n",this->entry_.c_str() ));
+  if (TAO_debug_level > 0)
+  {
+    ORBSVCS_DEBUG ((LM_DEBUG,"Reverse entry_to_string: entry = %C\n",this->entry_.c_str() ));
+  }
   return this->entry_.c_str();
 }
 

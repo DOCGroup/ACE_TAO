@@ -59,7 +59,7 @@ ACE_Reactive_MEM_IO::get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf)
       return -1;
     }
 
-  ssize_t retv = 0;
+  ssize_t retv {};
 
   ACE_SEH_TRY
     {
@@ -92,7 +92,9 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   ACE_TRACE ("ACE_MEM_IO::fetch_recv_buf");
 
   if (this->deliver_strategy_ == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // This method can only be called when <buf_size_> == <cur_offset_>.
   ACE_ASSERT (this->buf_size_ == this->cur_offset_);
@@ -109,9 +111,13 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   if ((retv = this->deliver_strategy_->recv_buf (this->recv_buffer_,
                                                  flag,
                                                  timeout)) > 0)
-    this->buf_size_ = retv;
+    {
+      this->buf_size_ = retv;
+    }
   else
-    this->buf_size_ = 0;
+    {
+      this->buf_size_ = 0;
+    }
 
   return retv;
 }
@@ -163,7 +169,7 @@ ACE_MEM_IO::recv (void *buf,
 {
   ACE_TRACE ("ACE_MEM_IO::recv");
 
-  size_t count = 0;
+  size_t count {};
 
   size_t buf_len = this->buf_size_ - this->cur_offset_;
 

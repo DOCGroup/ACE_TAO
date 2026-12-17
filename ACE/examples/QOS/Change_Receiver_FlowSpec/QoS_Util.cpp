@@ -33,7 +33,7 @@ int
 QoS_Util::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("m:n:p:P:c"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -56,9 +56,11 @@ QoS_Util::parse_args ()
               this->protocol_ = IPPROTO_UDP;
             }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        "Unknown protocol specified\n"
-                        "UDP assumed\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Unknown protocol specified\n"
+                          "UDP assumed\n"));
+            }
         break;
       case 'P': // sender source port.
         this->source_port_ = ACE_OS::atoi (get_opts.opt_arg ());

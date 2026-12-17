@@ -246,7 +246,7 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
       c = err+1;
     }
   size_t cs = this->cur_size();
-  int rtn = 0;
+  int rtn {};
   if (!this->header_parsed_)
     {
       this->header_parsed_ = this->parse_header();
@@ -468,7 +468,9 @@ GIOP_Buffer::parse_header ()
   this->payload_start_ = this->cdr_->rd_ptr();
   ACE_CDR::ULong len_ulong;
   if (!(*this->cdr_ >> len_ulong))
+  {
       return false;
+  }
   this->msg_size_ = len_ulong;
 
   if (this->ver_minor_ < 2)

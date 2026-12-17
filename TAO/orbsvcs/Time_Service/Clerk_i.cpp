@@ -113,10 +113,12 @@ Clerk_i::parse_args (int argc,
         result = this->read_ior (get_opts.opt_arg ());
 
         if (result < 0)
+        {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT("[CLERK] Process/Thread Id : (%P/%t) Unable to read ior from %s : %p\n"),
                              get_opts.opt_arg ()),
                             -1);
+        }
         break;
 
      case 'o':  // output the Clerk IOR to a file.
@@ -124,9 +126,11 @@ Clerk_i::parse_args (int argc,
          ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT("w"));
 
        if (this->ior_output_file_ == nullptr)
+       {
          ORBSVCS_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t)Unable to open %s for writing: %\n"),
                             get_opts.opt_arg ()), -1);
+       }
        break;
 
       case '?':  // display help for use of the server.
@@ -161,8 +165,8 @@ Clerk_i::get_first_IOR ()
 
       ACE_OS::hostname (host_name,
                         MAXHOSTNAMELEN);
-      CosNaming::BindingList_var bindings_list;
-      CosNaming::BindingIterator_var iter;
+      CosNaming::BindingList_var bindings_list {};
+      CosNaming::BindingIterator_var iter {};
 
       // Construct the server context name.
       CosNaming::Name server_context_name;
@@ -178,9 +182,11 @@ Clerk_i::get_first_IOR ()
         CosNaming::NamingContext::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (server_context.in ()))
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     ACE_TEXT("TAO_Time_Service_Clerk::get_server_IORs:")
                     ACE_TEXT("No Active Servers in the Network\n")));
+      }
 
       // Get the first element and an iterator over the other
       // elements.
@@ -198,10 +204,12 @@ Clerk_i::get_first_IOR ()
         CosTime::TimeService::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (obj.in ()))
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("[CLERK] Process/Thread Id : (%P/%t) Unable to Resolve ")
                            ACE_TEXT("Server Reference\n")),
                           -1);
+      }
 
       // Insert the first server IOR into the unbounded set of server
       // IORs.
@@ -211,9 +219,11 @@ Clerk_i::get_first_IOR ()
       // Iterate over the server context to get the next N IORs.
       if (this->next_n_IORs (iter,
                               server_context) != 0)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("[CLERK] Process/Thread Id : (%P/%t) Unable to get next N IORs ")),
                           -1);
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -234,7 +244,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
 {
   try
     {
-      CosNaming::Binding_var binding;
+      CosNaming::Binding_var binding {};
 
       if (!CORBA::is_nil (iter.in ()))
         {
@@ -352,7 +362,7 @@ Clerk_i::register_clerk ()
           // OK, naming context already exists.
         }
 
-      char host_name[MAXHOSTNAMELEN];
+      char host_name[MAXHOSTNAMELEN] {};
       char clerk_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 
@@ -400,10 +410,12 @@ Clerk_i::init (int argc,
       if (this->orb_manager_.init_child_poa (command.get_argc(),
                                              command.get_TCHAR_argv(),
                                              "child_poa") == -1)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("%p\n"),
                            ACE_TEXT("init_child_poa")),
                           -1);
+      }
 
       // Get the ORB.
       this->orb_ = this->orb_manager_.orb ();
@@ -472,9 +484,11 @@ Clerk_i::run ()
       int const r = this->orb_manager_.run ();
 
       if (r == -1)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")),
                           -1);
+      }
     }
   catch (CORBA::Exception const &ex)
     {

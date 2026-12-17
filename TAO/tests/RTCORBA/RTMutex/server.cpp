@@ -48,10 +48,12 @@ static int
 check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%C> is nil\n",
-                       msg),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%C> is nil\n",
+                         msg),
+                        -1);
+    }
   else
   {
     return 0;
@@ -99,7 +101,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
     {
       RTCORBA::Mutex_var larry_mutex1;
       RTCORBA::Mutex_var moe_mutex1;
-      CORBA::Boolean created_flag;
+      CORBA::Boolean created_flag {};
 
       larry_mutex1 = rt_orb->create_named_mutex ("larry",
                                                  created_flag);
@@ -296,11 +298,11 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
   // that repeatedly content for a lock.  This code is based on the
   // tests/Thread_Mutex_Test code.
 
-  Mutex_Test_Data test_data;
+  Mutex_Test_Data test_data {};
 
   const u_int n_threads = MAX_THREADS;
-  int shared_var = 0;
-  int error_flag = 0;
+  int shared_var {};
+  int error_flag {};
 
   try
     {
@@ -340,7 +342,7 @@ mutex_test_try_lock_thread (void *args)
   Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
-  CORBA::Boolean result;
+  CORBA::Boolean result {};
 
   try
     {
@@ -375,7 +377,7 @@ mutex_test_try_lock_thread (void *args)
               *data->error_flag = 1;
             }
 
-          ACE_Time_Value measured;
+          ACE_Time_Value measured {};
           timer.elapsed_time (measured);
           ACE_DEBUG ((LM_DEBUG,
                       "try_lock returned after %u secs, %u usecs\n",
@@ -406,11 +408,11 @@ mutex_test_try_lock_thread (void *args)
 static int
 test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
 {
-  Mutex_Test_Data test_data;
-  CORBA::Boolean result;
+  Mutex_Test_Data test_data {};
+  CORBA::Boolean result {};
 
-  int shared_var = 0;
-  int error_flag = 0;
+  int shared_var {};
+  int error_flag {};
 
   try
     {
@@ -420,9 +422,11 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
       // can test out try_lock failure cases
       result = mutex->try_lock (0u);
       if (!result)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "try_lock failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "try_lock failed\n"),
+                            -1);
+        }
 
       test_data.mutex = mutex;
       test_data.shared_var = &shared_var;
@@ -483,9 +487,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "Running RTCORBA Mutex unit tests\n"));
 
       if (test_mutex_simple (rt_orb.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "test_mutex_simple failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "test_mutex_simple failed\n"),
+                            -1);
+        }
 
 #if (TAO_HAS_NAMED_RT_MUTEXES == 1)
       if (test_named_mutex_simple (rt_orb.in ()) != 0)
@@ -506,13 +512,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_HAS_THREADS)
 
       if (test_mutex_threads (rt_orb.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "test_mutex_threads failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "test_mutex_threads failed\n"),
+                            -1);
+        }
       else if (test_mutex_try_lock (rt_orb.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "test_mutex_try_lock failed\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "test_mutex_try_lock failed\n"),
+                            -1);
+        }
 
 #endif /* ACE_HAS_THREADS */
 

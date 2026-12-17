@@ -121,7 +121,7 @@ FilterClient::resolve_Notify_factory ()
 void
 FilterClient::create_EC ()
 {
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec_ = notify_factory_->create_channel (initial_qos_,
                                          initial_admin_,
@@ -237,7 +237,7 @@ void
 FilterClient::send_events ()
 {
   // operations:
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   // EventHeader
 
@@ -337,7 +337,7 @@ Filter_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const
 void
 Filter_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
-    CORBA::Long val;
+    CORBA::Long val {};
 
     notification.remainder_of_body >>= val;
 

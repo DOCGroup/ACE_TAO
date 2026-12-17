@@ -63,7 +63,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             size = maximum * 1024;
           }
       else
-        seen_max = (size == (maximum * 1024));
+        {
+          seen_max = (size == (maximum * 1024));
+        }
 
       ACE_OS::sprintf (filename, "file%011ld.html", i);
       FILE *fp = ACE_OS::fopen (filename, "w+b");

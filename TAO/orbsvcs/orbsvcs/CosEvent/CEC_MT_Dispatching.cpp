@@ -25,7 +25,9 @@ TAO_CEC_MT_Dispatching::activate ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (this->active_ != 0)
+  {
     return;
+  }
 
   this->active_ = 1;
 
@@ -37,8 +39,10 @@ TAO_CEC_MT_Dispatching::activate ()
       if (this->force_activate_ != 0)
         {
           if (this->task_.activate (THR_BOUND, this->nthreads_) == -1)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate dispatching queue"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          "EC (%P|%t) cannot activate dispatching queue"));
+            }
         }
     }
 }
@@ -49,7 +53,9 @@ TAO_CEC_MT_Dispatching::shutdown ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (this->active_ == 0)
+  {
     return;
+  }
 
   if (wait_for_shutdown_thread_completion_)
     {
@@ -78,7 +84,9 @@ TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier *proxy, CORBA::An
 {
   // Double checked locking....
   if (this->active_ == 0)
+  {
     this->activate ();
+  }
 
   this->task_.push (proxy, event);
 }
@@ -96,7 +104,9 @@ TAO_CEC_MT_Dispatching::invoke_nocopy (TAO_CEC_ProxyPushSupplier *proxy, TAO_CEC
 {
   // Double checked locking....
   if (this->active_ == 0)
+  {
     this->activate ();
+  }
 
   this->task_.invoke (proxy, typed_event);
 }

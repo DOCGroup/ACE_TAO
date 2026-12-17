@@ -718,10 +718,14 @@ YY_DECL
       (yy_start) = 1;  /* first start state */
 
     if ( ! yyin )
+    {
       yyin = stdin;
+    }
 
     if ( ! yyout )
+    {
       yyout = stdout;
+    }
 
     if ( ! YY_CURRENT_BUFFER ) {
       yyensure_buffer_stack ();
@@ -1052,7 +1056,9 @@ case YY_STATE_EOF(INITIAL):
         else
           {
           if ( ! (yy_did_buffer_switch_on_eof) )
+          {
             YY_NEW_FILE;
+          }
           }
         break;
         }
@@ -1222,7 +1228,9 @@ static int yy_get_next_buffer ()
     YY_CURRENT_BUFFER_LVALUE->yy_ch_buf = (char *) yyrealloc(
       (void *) YY_CURRENT_BUFFER_LVALUE->yy_ch_buf, (yy_size_t) new_size  );
     if ( ! YY_CURRENT_BUFFER_LVALUE->yy_ch_buf )
+    {
       YY_FATAL_ERROR( "out of dynamic memory in yy_get_next_buffer()" );
+    }
     /* "- 2" to take care of EOB's */
     YY_CURRENT_BUFFER_LVALUE->yy_buf_size = (int) (new_size - 2);
   }
@@ -1442,7 +1450,9 @@ static int yy_get_next_buffer ()
      */
   yyensure_buffer_stack ();
   if ( YY_CURRENT_BUFFER == new_buffer )
+  {
     return;
+  }
 
   if ( YY_CURRENT_BUFFER )
     {
@@ -1483,7 +1493,9 @@ static void yy_load_buffer_state  ()
 
   b = (YY_BUFFER_STATE) yyalloc( sizeof( struct yy_buffer_state )  );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_create_buffer()" );
+  }
 
   b->yy_buf_size = size;
 
@@ -1492,7 +1504,9 @@ static void yy_load_buffer_state  ()
    */
   b->yy_ch_buf = (char *) yyalloc( (yy_size_t) (b->yy_buf_size + 2)  );
   if ( ! b->yy_ch_buf )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_create_buffer()" );
+  }
 
   b->yy_is_our_buffer = 1;
 
@@ -1508,13 +1522,17 @@ static void yy_load_buffer_state  ()
     void yy_delete_buffer (YY_BUFFER_STATE  b )
 {
   if ( ! b )
+  {
     return;
+  }
 
   if ( b == YY_CURRENT_BUFFER ) /* Not sure if we should pop here. */
     YY_CURRENT_BUFFER_LVALUE = (YY_BUFFER_STATE) 0;
 
   if ( b->yy_is_our_buffer )
+  {
     yyfree( (void *) b->yy_ch_buf  );
+  }
 
   yyfree( (void *) b  );
 }
@@ -1571,7 +1589,9 @@ static void yy_load_buffer_state  ()
   b->yy_buffer_status = YY_BUFFER_NEW;
 
   if ( b == YY_CURRENT_BUFFER )
+  {
     yy_load_buffer_state(  );
+  }
 }
 
 /** Pushes the new state onto the stack. The new state becomes
@@ -1598,7 +1618,9 @@ void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
 
   /* Only push if top exists. Otherwise, replace top. */
   if (YY_CURRENT_BUFFER)
+  {
     (yy_buffer_stack_top)++;
+  }
   YY_CURRENT_BUFFER_LVALUE = new_buffer;
 
   /* copied from yy_switch_to_buffer. */
@@ -1618,7 +1640,9 @@ void yypop_buffer_state ()
   yy_delete_buffer(YY_CURRENT_BUFFER );
   YY_CURRENT_BUFFER_LVALUE = 0;
   if ((yy_buffer_stack_top) > 0)
+  {
     --(yy_buffer_stack_top);
+  }
 
   if (YY_CURRENT_BUFFER) {
     yy_load_buffer_state(  );
@@ -1643,7 +1667,9 @@ static void yyensure_buffer_stack ()
                 (num_to_alloc * sizeof(struct yy_buffer_state*)
                 );
     if ( ! (yy_buffer_stack) )
+    {
       YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
+    }
 
 
     memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct yy_buffer_state*));
@@ -1663,7 +1689,9 @@ static void yyensure_buffer_stack ()
                 num_to_alloc * sizeof(struct yy_buffer_state*)
                 );
     if ( ! (yy_buffer_stack) )
+    {
       YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
+    }
 
     /* zero only the new slots.*/
     memset((yy_buffer_stack) + (yy_buffer_stack_max), 0, grow_size * sizeof(struct yy_buffer_state*));
@@ -1689,7 +1717,9 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
 
   b = (YY_BUFFER_STATE) yyalloc( sizeof( struct yy_buffer_state )  );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_scan_buffer()" );
+  }
 
   b->yy_buf_size = (int) (size - 2);  /* "- 2" to take care of EOB's */
   b->yy_buf_pos = b->yy_ch_buf = base;
@@ -1737,7 +1767,9 @@ YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
   n = (yy_size_t) (_yybytes_len + 2);
   buf = (char *) yyalloc( n  );
   if ( ! buf )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_scan_bytes()" );
+  }
 
   for ( i = 0; i < _yybytes_len; ++i )
     buf[i] = yybytes[i];
@@ -1746,7 +1778,9 @@ YY_BUFFER_STATE yy_scan_bytes  (const char * yybytes, int  _yybytes_len )
 
   b = yy_scan_buffer( buf, n );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "bad buffer in yy_scan_bytes()" );
+  }
 
   /* It's okay to grow etc. this buffer, and we should throw it
    * away when we're done.
@@ -2065,7 +2099,7 @@ CORBA::LongLong
 trader_strtoll(const char* s, unsigned int base)
 {
   // Check for the negative sign
-  bool negative = false;
+  bool negative {};
   if (*s == '-')
     {
       negative = true;

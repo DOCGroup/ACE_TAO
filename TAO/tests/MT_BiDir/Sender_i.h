@@ -21,7 +21,7 @@ public:
   ~Sender_i () override;
 
   // = The skeleton methods
-  virtual CORBA::Long receiver_object (Receiver *recv);
+  CORBA::Long receiver_object (Receiver *recv) override;
 
   /// Public method defined locally
   void send_message ();
@@ -40,7 +40,7 @@ private:
   CORBA::ULong no_clients_;
 
   /// Receiver index
-  CORBA::ULong last_index_;
+  CORBA::ULong last_index_ {};
 
   /// Payload that is being sent
   Receiver::Payload payload_;

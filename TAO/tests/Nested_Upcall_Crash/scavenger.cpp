@@ -43,7 +43,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0]->destroy ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);

@@ -37,7 +37,7 @@ Basic_Content_Tester::characters (ACEXML_Char const *ch,
                                   size_t start,
                                   size_t length)
 {
-  static bool already_called = false;
+  static bool already_called {};
   static ACEXML_Char const *expect =
     ACE_TEXT ("Example\nd'internationalisation");
 
@@ -63,7 +63,7 @@ Basic_Content_Tester::characters (ACEXML_Char const *ch,
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  int status = 0;
+  int status {};
   Basic_Content_Tester tester;
   ACEXML_StrCharStream *test_stream = 0;
   ACE_NEW_RETURN (test_stream, ACEXML_StrCharStream, -1);

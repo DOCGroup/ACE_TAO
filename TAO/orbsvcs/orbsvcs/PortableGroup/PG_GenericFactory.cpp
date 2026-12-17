@@ -74,7 +74,7 @@ TAO_PG_GenericFactory::create_object (
                           initial_number_members,
                           minimum_number_members);
 
-  CORBA::ULong fcid = 0;
+  CORBA::ULong fcid {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -97,7 +97,9 @@ TAO_PG_GenericFactory::create_object (
         // that over 4 billion object groups are being managed by this
         // generic factory!
         if (this->next_fcid_ == fcid)
+        {
           throw PortableGroup::ObjectNotCreated ();
+        }
       }
 
     // Just in case this->next_fcid_ was modified in the above search,
@@ -132,7 +134,9 @@ TAO_PG_GenericFactory::create_object (
                                        factory_set);
 
           if (this->factory_map_.bind (fcid, factory_set) != 0)
+          {
             throw PortableGroup::ObjectNotCreated ();
+          }
         }
 
       // Allocate a new FactoryCreationId for use as an "out" parameter.
@@ -176,7 +180,7 @@ TAO_PG_GenericFactory::create_object (
 void
 TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
-  CORBA::ULong fcid = 0;
+  CORBA::ULong fcid {};
 
   if (factory_creation_id >>= fcid) // Extract the actual FactoryCreationId.
     {
@@ -196,7 +200,9 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
                                  0  /* Do not ignore exceptions */);
 
           if (this->factory_map_.unbind (fcid) != 0)
+          {
             throw CORBA::INTERNAL ();
+          }
         }
     }
   else
@@ -247,7 +253,9 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::
           // members have been destroyed, and minimize the number of
           // object group members that have not been destroyed.
           if (!ignore_exceptions)
+          {
             throw;
+          }
         }
 
       // Since GenericFactory::delete_object() can throw an exception,
@@ -408,7 +416,7 @@ TAO_PG_GenericFactory::get_ObjectId (
   //                + 1 for good luck. :-)
   constexpr size_t MAX_OID_LEN = 14;
 
-  char oid_str[MAX_OID_LEN] = { 0 };
+  char oid_str[MAX_OID_LEN] {};
   ACE_OS::sprintf (oid_str,
                    "%ul",
                    fcid);
@@ -437,7 +445,7 @@ TAO_PG_GenericFactory::process_criteria (
                               // method.
 
   // Unmet criteria count.
-  CORBA::ULong uc = 0;
+  CORBA::ULong uc {};
 
   PortableGroup::Name name (1);
   name.length (1);
@@ -556,7 +564,9 @@ TAO_PG_GenericFactory::check_minimum_number_members (
   // used.
   TAO_PG_Factory_Map::ENTRY *entry {};
   if (this->factory_map_.find (group_id, entry) != 0)
+  {
     return;
+  }
 
   TAO_PG_Factory_Set & factory_set = entry->int_id_;
 
@@ -587,12 +597,14 @@ TAO_PG_GenericFactory::check_minimum_number_members (
         this->object_group_manager_.member_count (object_group);
 
       if (count >= static_cast<CORBA::ULong> (minimum_number_members))
+      {
         return;
+      }
 
       CORBA::ULong const gap =
         static_cast<CORBA::ULong> (minimum_number_members) - count;
 
-      CORBA::ULong creation_count = 0;
+      CORBA::ULong creation_count {};
 
       size_t const len = factory_set.size ();
 
@@ -609,7 +621,9 @@ TAO_PG_GenericFactory::check_minimum_number_members (
           // Check if the application supplied GenericFactory was
           // already invoked.
           if (tmp_fcid != nil_fcid)
+          {
             continue;
+          }
 
           try
             {
@@ -626,7 +640,9 @@ TAO_PG_GenericFactory::check_minimum_number_members (
               // Check if the MinimumNumberMembers threshold gap has
               // been filled.
               if (gap == creation_count)
+              {
                 return;
+              }
             }
           catch (PortableGroup::MemberAlreadyPresent const &)
             {

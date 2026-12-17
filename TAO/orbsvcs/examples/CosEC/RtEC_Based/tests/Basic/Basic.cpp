@@ -55,8 +55,10 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
     this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
-    ACE_ERROR ((LM_ERROR,
-                " (%P|%t) Unable to initialize the POA.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  " (%P|%t) Unable to initialize the POA.\n"));
+    }
 
   root_poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
@@ -101,7 +103,7 @@ void
 Basic::run ()
 {
   // Create an Any type to pass to the Cos EC.
-  CORBA::Any any;
+  CORBA::Any any {};
   any <<= static_cast<CORBA::Long> (50);
 
   this->consumer_.open (this->cos_ec_.in (),

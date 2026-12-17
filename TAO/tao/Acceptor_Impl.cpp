@@ -63,9 +63,11 @@ TAO_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *sh,
 
   // Indicate that this transport was opened in the server role
   if (TAO_debug_level > 6)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO (%P|%t) - Concurrency_Strategy::activate_svc_handler, "
-                "opened as TAO_SERVER_ROLE\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO (%P|%t) - Concurrency_Strategy::activate_svc_handler, "
+                  "opened as TAO_SERVER_ROLE\n"));
+    }
 
   // Here the service handler has been created and the new connection
   // has been accepted.  #REFCOUNT# is one at this point.
@@ -106,7 +108,7 @@ TAO_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *sh,
   // point.
   TAO_Server_Strategy_Factory *f = this->orb_core_->server_factory ();
 
-  int result = 0;
+  int result {};
 
   // Do we need to create threads?
   if (f->activate_server_connections ())

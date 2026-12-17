@@ -28,7 +28,7 @@ struct Objref_Traits<fwd_mock_reference>
 {
   static fwd_mock_reference_ptr duplicate (fwd_mock_reference_ptr);
   static void release (fwd_mock_reference_ptr);
-  static fwd_mock_reference_ptr nil (void);
+  static fwd_mock_reference_ptr nil ();
   static CORBA::Boolean marshal (const fwd_mock_reference_ptr p, TAO_OutputCDR & cdr);
 };
 }

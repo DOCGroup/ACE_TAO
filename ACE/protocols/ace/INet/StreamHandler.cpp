@@ -34,7 +34,9 @@ namespace ACE
         unsigned long opt = synch_options[ACE_Synch_Options::USE_REACTOR] ?
                               ACE_Synch_Options::USE_REACTOR : 0;
         if (synch_options[ACE_Synch_Options::USE_TIMEOUT])
-          opt |= ACE_Synch_Options::USE_TIMEOUT;
+          {
+            opt |= ACE_Synch_Options::USE_TIMEOUT;
+          }
         this->sync_opt_.set (opt,
                              synch_options.timeout (),
                              synch_options.arg ());
@@ -131,7 +133,9 @@ namespace ACE
             return this->handle_output_i (std::addressof (to));
           }
         else
-          return this->handle_output_i (nullptr);
+          {
+            return this->handle_output_i (nullptr);
+          }
       }
 
     template <ACE_PEER_STREAM_1, ACE_SYNCH_DECL>
@@ -265,7 +269,9 @@ namespace ACE
                   }
 
                 if (result == -1)
-                  return result;
+                  {
+                    return result;
+                  }
 
                 result = this->process_input (&wptr[recv_char_count],
                                               char_length,
@@ -274,7 +280,9 @@ namespace ACE
                                                         std::addressof (max_wait_time) : nullptr);
 
                 if (result == -1)
-                  return result;
+                  {
+                    return result;
+                  }
 
                 recv_char_count += result;
 
@@ -329,7 +337,7 @@ namespace ACE
         size_t recv_char_count = 0;
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
-            ACE_Message_Block *mb = 0;
+            ACE_Message_Block *mb {};
             if (this->getq (mb, std::addressof (wait)) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)
@@ -400,7 +408,9 @@ namespace ACE
                 mb_remain = mb;
               }
             else
-              mb->release ();
+              {
+                mb->release ();
+              }
           }
 
         if (mb_remain)

@@ -29,7 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 check_logging ()
 {
-  ACE_TCHAR buf[1024];
+  ACE_TCHAR buf[1024] {};
   FILE *fp = ACE_OS::fopen (log_file_,
                             ACE_TEXT ("r"));
 
@@ -197,11 +197,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   result += check_logging ();
 
   if (result == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Test passed!")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Test passed!")));
+    }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Test failed. Result: %d\n"),
-                result));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Test failed. Result: %d\n"),
+                  result));
+    }
   return result;
 }

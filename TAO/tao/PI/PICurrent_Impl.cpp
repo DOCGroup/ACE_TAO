@@ -27,7 +27,9 @@ TAO::PICurrent_Impl::get_slot (PortableInterceptor::SlotId identifier)
       && (std::addressof (this->lazy_copy_->current_slot_table ()) == std::addressof (this->slot_table_)))
   {
     if (TAO_debug_level > 0)
-      TAOLIB_DEBUG ((LM_DEBUG, ACE_TEXT ("TAO (%P|%t) Lazy copy of self detected at %N,%l\n")));
+      {
+        TAOLIB_DEBUG ((LM_DEBUG, ACE_TEXT ("TAO (%P|%t) Lazy copy of self detected at %N,%l\n")));
+      }
     throw ::CORBA::INTERNAL ();
   }
 
@@ -71,7 +73,9 @@ TAO::PICurrent_Impl::set_slot (PortableInterceptor::SlotId identifier, CORBA::An
   // Break any existing ties that another PICurrent has with our table
   // since our table is changing.
   if (nullptr != this->impending_change_callback_)
-    this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+    {
+      this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+    }
 
   // Ensure that we have a real physical copy of the table before
   // making any changes to it.
@@ -82,7 +86,9 @@ TAO::PICurrent_Impl::set_slot (PortableInterceptor::SlotId identifier, CORBA::An
   // slots for the reason stated above.
   if (identifier >= this->slot_table_.size ()
       && this->slot_table_.size (identifier + 1) != 0)
-    throw ::CORBA::INTERNAL ();
+    {
+      throw ::CORBA::INTERNAL ();
+    }
 
   this->slot_table_[identifier] = CORBA::Any (data);
 }
@@ -101,13 +107,17 @@ TAO::PICurrent_Impl::take_lazy_copy (
       // Break any existing ties that another PICurrent has with our table
       // since our table is changing.
       if (nullptr != this->impending_change_callback_)
-        this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+        {
+          this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+        }
 
       // If we have previously logically copied another table, ensure it is
       // told that we are no longer interested in it so that it will not
       // call our conver_from_lazy_to_real_copy() when it changes/destructs.
       if (nullptr != this->lazy_copy_)
-        this->lazy_copy_->set_callback_for_impending_change (nullptr);
+        {
+          this->lazy_copy_->set_callback_for_impending_change (nullptr);
+        }
 
       // Are we being asked to copy ourself (or nothing)
       if ((nullptr == p) || (this == p))
@@ -147,13 +157,17 @@ TAO::PICurrent_Impl::~PICurrent_Impl ()
   // Break any existing ties that another PICurrent has with our table
   // since our table will no longer exists once this destructor completes.
   if (nullptr != this->impending_change_callback_)
-    this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+    {
+      this->impending_change_callback_->convert_from_lazy_to_real_copy ();
+    }
 
   // If we have logically copied another table, ensure it is told about our
   // demise so that it will not call our non-existent
   // convert_from_lazy_to_real_copy() when it changes/destructs.
   if (nullptr != this->lazy_copy_)
-    this->lazy_copy_->set_callback_for_impending_change (nullptr);
+    {
+      this->lazy_copy_->set_callback_for_impending_change (nullptr);
+    }
 
   if (this->pop_)
     {

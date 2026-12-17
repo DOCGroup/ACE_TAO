@@ -37,10 +37,10 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The poa
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 #if defined(__ACE_INLINE__)

@@ -49,12 +49,16 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   // Win2K example.
 
   if (this->qos_session_->update_qos () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in updating QoS\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in updating QoS\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " Updating QOS succeeds.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " Updating QOS succeeds.\n"));
+    }
 
   // Now proactively query the QoS object for QoS.
   ACE_QoS const ace_get_qos = this->qos_session_->qos ();
@@ -109,7 +113,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   iov[0].iov_len =
     ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
 
-  size_t bytes_sent = 0;
+  size_t bytes_sent {};
 
   // Send "Hello" to the QoS session address to which the receiver has
   // subscribed.
@@ -120,12 +124,16 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
                                    this->qos_session_->dest_addr (),
                                    nullptr,
                                    nullptr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in dgram_mcast.send ()\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in dgram_mcast.send ()\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Using ACE_OS::sendto () : Bytes sent : %d",
-                bytes_sent));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Using ACE_OS::sendto () : Bytes sent : %d",
+                  bytes_sent));
+    }
   return 0;
 }

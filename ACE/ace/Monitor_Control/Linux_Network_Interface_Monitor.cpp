@@ -23,7 +23,7 @@ namespace ACE
     void
     Linux_Network_Interface_Monitor::update_i ()
     {
-      char buf[1024];
+      char buf[1024] {};
       FILE* fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
                                 ACE_TEXT ("r"));
 
@@ -42,9 +42,9 @@ namespace ACE
       dummy = ACE_OS::fgets (buf, sizeof (buf), fp);
       ACE_UNUSED_ARG (dummy);
 
-      unsigned long iface_value = 0UL;
-      ACE_UINT32 iface_index = 0UL;
-      ACE_UINT64 total_value = 0UL;
+      unsigned long iface_value {};
+      ACE_UINT32 iface_index {};
+      ACE_UINT64 total_value {};
 
       while (ACE_OS::fgets (buf, sizeof (buf), fp) != nullptr)
         {
@@ -82,7 +82,7 @@ namespace ACE
       /// Read the file once to get a base value that we can subtract
       /// from subsequent readings to get bytes sent since we started
       /// monitoring.
-      char buf[1024];
+      char buf[1024] {};
       FILE* fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
                                 ACE_TEXT ("r"));
 
@@ -101,7 +101,7 @@ namespace ACE
       dummy = ACE_OS::fgets (buf, sizeof (buf), fp);
       ACE_UNUSED_ARG (dummy);
 
-      unsigned long iface_value = 0UL;
+      unsigned long iface_value {};
       ACE_UINT32 iface_index = 0UL;
 
       while (ACE_OS::fgets (buf, sizeof (buf), fp) != nullptr)

@@ -25,7 +25,7 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
 {
   for (unsigned i = 0; i < this->num_servants_; i++)
     {
-      ACE_TCHAR buf[32];
+      ACE_TCHAR buf[32] {};
       ACE_OS::sprintf(buf, ACE_TEXT("%02d"), i + 1);
       ACE_TString servant_name = this->prefix_ + ACE_TEXT("_") + buf;
 

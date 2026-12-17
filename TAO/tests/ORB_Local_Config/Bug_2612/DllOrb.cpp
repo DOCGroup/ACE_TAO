@@ -44,11 +44,15 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
           {
             int num = ACE_OS::atoi (currentArg);
             if (num >= 1)
+            {
               threadCnt = num;
+            }
             as.consume_arg ();
           }
         else
+        {
           as.ignore_arg ();
+        }
       }
 
     if (m_failPrePostInit < 3)
@@ -66,7 +70,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
         // (dangling) references to instances of objects created by this
         // module and destroyed by this object when it is dynamically
         // unloaded.
-        int register_with_object_manager = 0;
+        int register_with_object_manager {};
         TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
         result = p_tsm->init (register_with_object_manager);
 
@@ -77,17 +81,23 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
     // Initialize the ORB
     mv_orb = CORBA::ORB_init (argc, argv);
     if (CORBA::is_nil (mv_orb.in ()))
+    {
       return -1;
+    }
 
     CORBA::Object_var v_poa = mv_orb->resolve_initial_references ("RootPOA");
 
     mv_rootPOA = PortableServer::POA::_narrow (v_poa.in ());
     if (CORBA::is_nil (mv_rootPOA.in ()))
+    {
       return -1;
+    }
 
     mv_poaManager = mv_rootPOA->the_POAManager ();
     if (CORBA::is_nil (mv_poaManager.in ()))
+    {
       return -1;
+    }
 
     mv_poaManager->activate ();
   }
@@ -177,9 +187,11 @@ int DllOrb::fini ()
       TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance();
       result = p_tsm->fini();
       if (result == -1 && m_failPrePostInit == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) fini failed to destroy TAO_Singleton_Manager\n")),
+                            -1);
+        }
     } /* end of if */
 
   return 0;
@@ -200,9 +212,11 @@ int DllOrb::svc ()
       CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
       CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;
       if (VMCID != CORBA::OMGVMCID || minorCode != 4)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) svc exits (-1)\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) svc exits (-1)\n")),
+                            -1);
+        }
     }
   catch(CORBA::Exception& ex)
   {

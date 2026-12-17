@@ -49,7 +49,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
 {
   ACE_TCHAR const * config_file {};
   ACE_TCHAR const * persist_file {};
-  unsigned proxy_port = 0;
+  unsigned proxy_port {};
   ACE_TCHAR const * proxy_host {};
 
   ACE_stat statbuf;
@@ -80,13 +80,17 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-inside")) == 0)
         {
           if (++i < argc)
-            this->inside_ = ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i]));
+            {
+              this->inside_ = ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i]));
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_port")) == 0)
         {
           if (++i < argc)
-            proxy_port = static_cast<unsigned>
-              (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i])));
+            {
+              proxy_port = static_cast<unsigned>
+                (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i])));
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_host")) == 0)
         {

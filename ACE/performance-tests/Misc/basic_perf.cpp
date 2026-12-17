@@ -78,7 +78,7 @@ public:
   void print_iteration_time (const char *message);
 
 protected:
-  ACE_hrtime_t elapsed_time_;
+  ACE_hrtime_t elapsed_time_ {};
 
   void start_timing ()
   {
@@ -459,9 +459,13 @@ Virtual_Member_Call_Test::run ()
   Foo_v *fv;
 
   if (iterations < 2)
-    fv = new Foo_v;
+    {
+      fv = new Foo_v;
+    }
   else
-    fv = new Foo_d_v;
+    {
+      fv = new Foo_d_v;
+    }
 
   this->start_timing ();
 
@@ -496,7 +500,9 @@ get_options (int argc, ACE_TCHAR *argv [])
           {
             int const temp = ACE_OS::atoi (get_opt.opt_arg ());
             if (temp > 0)
-              iterations = static_cast<u_int> (temp);
+              {
+                iterations = static_cast<u_int> (temp);
+              }
             else
               {
                 ACE_DEBUG ((LM_ERROR, "%s: number of iterations must be > 0\n",
@@ -543,11 +549,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get_options (argc, argv))
     ACE_OS::exit (-1);
 
-  ACE_utsname name;
+  ACE_utsname name {};
 
   if (ACE_OS::uname (std::addressof (name)) != -1)
-    ACE_DEBUG ((LM_INFO, "%s (%s), %s %s at %T\n",
-                name.nodename, name.machine, name.sysname, name.release));
+    {
+      ACE_DEBUG ((LM_INFO, "%s (%s), %s %s at %T\n",
+                  name.nodename, name.machine, name.sysname, name.release));
+    }
 
   ACE_DEBUG ((LM_INFO, "%u iterations\n", iterations));
 
@@ -556,7 +564,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Calculate the time for an "empty iteration", and subtract it
   // from each test time.
-  ACE_hrtime_t iteration_time;
+  ACE_hrtime_t iteration_time {};
 
   Empty_Iteration_Test empty_iteration_test (timer);
   empty_iteration_test.run ();

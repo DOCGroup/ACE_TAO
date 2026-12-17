@@ -72,7 +72,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Worker worker (orb.in ());
 
@@ -145,8 +147,10 @@ Worker::run_test ()
       CORBA::Boolean is_simple_server =
         object->_is_a ("IDL:Simple_Server:1.0");
       if (!is_simple_server)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) unexpected result from _is_a()\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%P|%t) unexpected result from _is_a()\n"));
+        }
     }
 
   CORBA::Object_var object =
@@ -169,8 +173,10 @@ Worker::run_test ()
         server->test_is_a ("IDL:Foo:1.0");
 
       if (r != 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) unexpected result = %d\n",
-                    r));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%P|%t) unexpected result = %d\n",
+                      r));
+        }
     }
 }

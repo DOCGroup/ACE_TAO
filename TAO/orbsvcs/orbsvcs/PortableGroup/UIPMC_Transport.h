@@ -96,11 +96,11 @@ private:
   TAO_UIPMC_Connection_Handler *connection_handler_;
 
   /// This UUID used by client for making unique MIOP IDs.
-  u_long uuid_hash_;
+  u_long uuid_hash_ {};
 
   /// On the client side the total amount of outstanding data being
   /// transmitted and the time when this was last updated.
-  u_long total_bytes_outstanding_;
+  u_long total_bytes_outstanding_ {};
   ACE_Time_Value time_last_sent_;
 };
 

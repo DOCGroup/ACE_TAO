@@ -166,10 +166,12 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
   if (this->mem_map_.open (file.get_path_name (),
                           O_RDWR | O_CREAT | O_APPEND,
                           ACE_DEFAULT_FILE_PERMS) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open"),
+                        -1);
+    }
   // Make sure to unlink this right away so that if this process
   // crashes these files will be removed automatically.
 #if 0
@@ -202,9 +204,11 @@ Mem_Map_Stream::grow_file_and_remap ()
   if (n == -1)
     {
       if (OPTIONS::instance ()->debug ())
+      {
         ACE_ERROR ((LM_ERROR,
                     "%p\n",
                     "recv"));
+      }
       return -1;
     }
   else if (n == 0)
@@ -212,20 +216,24 @@ Mem_Map_Stream::grow_file_and_remap ()
       return -1;
     }
   else if (ACE::write_n (this->mem_map_.handle (), buf, n) != n)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "write_n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "write_n"),
+                        -1);
+    }
 
   // Grow the memory-mapping to encompass the entire temporary file.
   if (this->mem_map_.map (static_cast<size_t> (-1),
                           PROT_RDWR,
                           ACE_MAP_PRIVATE | ACE_MAP_FIXED,
                           ACE_DEFAULT_BASE_ADDR) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "map"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "map"),
+                        -1);
+    }
   // MAP_FAILED is used as a "first time in" flag.
   if (this->recv_pos_ == MAP_FAILED)
     {

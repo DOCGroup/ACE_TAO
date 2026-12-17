@@ -128,12 +128,12 @@ listener ()
 
       TAO_InputCDR cdr (buffer, n);
 
-      CORBA::OctetSeq object_id;
-      PortableInterceptor::AdapterName adapter_name;
+      CORBA::OctetSeq object_id {};
+      PortableInterceptor::AdapterName adapter_name {};
       CORBA::String_var client_id;
-      CORBA::Long retention_id;
-      CORBA::OctetSeq reply;
-      CORBA::Any state;
+      CORBA::Long retention_id {};
+      CORBA::OctetSeq reply {};
+      CORBA::Any state {};
 
       cdr >> object_id;
       cdr >> adapter_name;
@@ -328,7 +328,10 @@ ReplicaController::send_reply (
       {
         CORBA::Any_var tmp = target->get_state ();
 
-        if (tmp.ptr () != nullptr) state = tmp._retn ();
+        if (tmp.ptr () != nullptr)
+        {
+          state = tmp._retn ();
+        }
       }
     }
 
@@ -414,7 +417,7 @@ namespace
     TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
     {

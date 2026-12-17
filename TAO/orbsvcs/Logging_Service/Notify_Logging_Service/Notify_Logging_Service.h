@@ -92,7 +92,7 @@ protected:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
-  int nthreads_;
+  int nthreads_ {};
   // Number of worker threads.
 };
 #endif /* NOTIFY_LOGGING_SERVICE_H */

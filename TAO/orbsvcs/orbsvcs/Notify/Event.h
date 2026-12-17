@@ -128,7 +128,7 @@ private:
   void release () override;
 
   mutable Ptr clone_;
-  bool        is_on_heap_;
+  bool        is_on_heap_ {};
   ACE_Time_Value time_;
 };
 

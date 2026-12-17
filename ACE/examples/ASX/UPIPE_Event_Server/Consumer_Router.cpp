@@ -43,7 +43,9 @@ Consumer_Router::open (void *)
   argv[2] = nullptr;
 
   if (this->init (1, &argv[1]) == -1)
+  {
     return -1;
+  }
 
   // Make this an active object.
   //   return this->activate (options.t_flags ());
@@ -71,13 +73,17 @@ Consumer_Router::svc ()
   ACE_ASSERT (this->is_reader ());
 
   if (options.debug ())
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) starting svc in %s\n"),
                 this->name ()));
+  }
 
   while (this->getq (mb) > 0)
     if (this->put_next (mb) == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) put_next failed in %s\n"),
                          this->name ()), -1);
+    }
 
   return 0;
   // Note the implicit ACE_OS::thr_exit() via destructor.
@@ -129,7 +135,9 @@ Consumer_Router::info (ACE_TCHAR **strp, size_t length) const
     return -1;
   }
   else
+  {
     ACE_OS::strncpy (*strp, module_name, length);
+  }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

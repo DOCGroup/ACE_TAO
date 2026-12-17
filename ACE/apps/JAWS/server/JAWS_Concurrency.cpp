@@ -55,7 +55,9 @@ JAWS_Thread_Pool_Task::JAWS_Thread_Pool_Task (long flags,
     maxthreads_ (maxthreads)
 {
   if (this->activate (flags, nthreads) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"));
+  }
 }
 
 JAWS_Thread_Per_Task::JAWS_Thread_Per_Task (long flags, int maxthreads)
@@ -71,8 +73,10 @@ JAWS_Thread_Per_Task::put (ACE_Message_Block *mb, ACE_Time_Value *tv)
   const int nthreads = 1;
 
   if (this->activate (this->flags_, nthreads, force_active) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
+                        -1);
+    }
 
   this->putq (mb, tv);
 

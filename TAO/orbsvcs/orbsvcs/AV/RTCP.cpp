@@ -100,9 +100,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                               std::addressof (more));
 
             if (!rr.is_valid (first_rtcp_packet))
+            {
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
+            }
 
             if (this->inputs_.find (rr.ssrc (), c) == -1)
               {
@@ -127,9 +129,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                                    std::addressof (more));
 
             if (!sdes.is_valid (first_rtcp_packet))
+            {
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
+            }
 
             if (TAO_debug_level > 0)
             {
@@ -143,9 +147,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                                  std::addressof (more));
 
             if (!bye.is_valid (first_rtcp_packet))
+            {
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "TAO_AV_RTCP_Callback::receive_control_frame - "
                           "warning invalid rtcp packet\n"));
+            }
 
             // Inform the listener that a source(s) has left the session
             ACE_UINT32 *ssrc_list;
@@ -190,9 +196,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
     }
 
     if (more != 0)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_RTCP_Callback::receive_control_frame - "
-                  "Error in overall packet length\n"));
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                    "TAO_AV_RTCP_Callback::receive_control_frame - "
+                    "Error in overall packet length\n"));
+      }
     return 0;
 }
 
@@ -350,7 +358,9 @@ int
 TAO_AV_RTCP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"RTCP",4) == 0)
+  {
       return 1;
+  }
 
   return 0;
 }
@@ -398,13 +408,17 @@ TAO_AV_RTCP_Object::handle_input ()
   if (n == 0)
     {
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_ERROR, "TAO_AV_RTCP::handle_input:connection closed\n"));
+      }
       return -1;
     }
   if (n < 0)
     {
       if (TAO_debug_level > 0)
+      {
         ORBSVCS_DEBUG ((LM_ERROR,"TAO_AV_RTCP::handle_input:recv error\n"));
+      }
       return -1;
     }
   data.wr_ptr (n);
@@ -745,7 +759,9 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
   iter = this->inputs_.begin();
 
   if (this->output_.active ())
+  {
     senders++;
+  }
 
   // determine the number of senders and members of this session
   while (iter != this->inputs_.end ())
@@ -753,7 +769,9 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
       if ((*iter).int_id_->active ())
         {
           if ((*iter).int_id_->sender ())
+          {
             senders++;
+          }
           members++;
         }
       iter++;

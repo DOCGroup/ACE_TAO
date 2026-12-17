@@ -59,8 +59,8 @@ private:
     ACE_TString mc_orb_name_;
   };
 
-  bool run_;
-  bool initialized_;
+  bool run_ {};
+  bool initialized_ {};
   ORBTask task_;
 };
 

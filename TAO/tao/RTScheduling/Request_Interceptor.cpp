@@ -19,8 +19,10 @@ void
 Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "Client_Interceptor::send_request\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "Client_Interceptor::send_request\n"));
+    }
 
   // Temporary current.
   TAO_RTScheduler_Current_i *new_current {};
@@ -50,10 +52,12 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
                           guid.length ());
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        "The Guid is %d %d\n",
-                        id,
-                        TAO_RTScheduler_Current::guid_counter.load ()));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          "The Guid is %d %d\n",
+                          id,
+                          TAO_RTScheduler_Current::guid_counter.load ()));
+            }
 
           // Create new DT.
           RTScheduling::DistributableThread_var dt =
@@ -185,9 +189,11 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
       char const *id = type->id ();
 
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "Received Exception %C\n",
-                    id));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "Received Exception %C\n",
+                      id));
+        }
 
       // If the remote host threw a THREAD_CANCELLED
       // exception, make sure to take the appropriate
@@ -278,14 +284,18 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   catch (const ::CORBA::Exception&)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "Invalid Service Request\n"));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "Invalid Service Request\n"));
+        }
       return;
     }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "Request from Distributable Thread\n"));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "Request from Distributable Thread\n"));
+    }
 
   RTScheduling::Current::IdType_var guid_var;
   char *name = nullptr;
@@ -331,9 +341,11 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
                   guid.length ());
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "The Guid is %d\n",
-                id));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "The Guid is %d\n",
+                  id));
+    }
 
   // Create new DT.
   RTScheduling::DistributableThread_var const dt = TAO_DistributableThread_Factory::create_DT ();

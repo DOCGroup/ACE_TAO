@@ -48,9 +48,11 @@ TAO_DIOP_Transport::send (iovec *iov, int iovcnt,
 {
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
 
-  ssize_t bytes_to_send = 0;
+  ssize_t bytes_to_send {};
   for (int i = 0; i < iovcnt; i++)
-     bytes_to_send += iov[i].iov_len;
+    {
+      bytes_to_send += iov[i].iov_len;
+    }
 
   this->connection_handler_->peer ().send (iov, iovcnt, addr);
 
@@ -172,7 +174,7 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
 
   // Make a node of the message block..
   TAO_Queued_Data qd (&message_block);
-  size_t mesg_length = 0;
+  size_t mesg_length {};
 
   // Parse the incoming message for validity. The check needs to be
   // performed by the messaging objects.
@@ -268,11 +270,13 @@ TAO_DIOP_Transport::send_message (TAO_OutputCDR &stream,
   if (n == -1)
     {
       if (TAO_debug_level)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
-                    ACE_TEXT ("closing transport %B after fault %p\n"),
-                    this->id (),
-                    ACE_TEXT ("send_message ()\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
+                      ACE_TEXT ("closing transport %B after fault %p\n"),
+                      this->id (),
+                      ACE_TEXT ("send_message ()\n")));
+        }
 
       return -1;
     }

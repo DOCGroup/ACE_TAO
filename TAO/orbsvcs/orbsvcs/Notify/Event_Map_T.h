@@ -83,7 +83,7 @@ protected:
   ACE_LOCK lock_;
 
   /// Count of proxys connected.
-  int proxy_count_;
+  int proxy_count_ {};
 
   /// The default broadcast list for EventType::special.
   ENTRY broadcast_entry_;

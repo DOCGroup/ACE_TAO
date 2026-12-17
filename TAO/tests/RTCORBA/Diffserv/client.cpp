@@ -168,7 +168,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Initialize and obtain reference to the Test object.
       CORBA::Object_var client_object =

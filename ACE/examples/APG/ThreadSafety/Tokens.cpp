@@ -45,7 +45,7 @@ public:
 private:
   Device *devices_[N_DEVICES];
   ACE_Local_Mutex *tokens_[N_DEVICES];
-  unsigned int seed_;
+  unsigned int seed_ {};
 };
 // Listing 1
 
@@ -74,7 +74,9 @@ public:
   int svc () override
   {
     for (int i = 0; i < HA_Device_Repository::N_DEVICES; i++)
-      rep_.update_device (i, "");
+      {
+        rep_.update_device (i, "");
+      }
     return 0;
   }
 

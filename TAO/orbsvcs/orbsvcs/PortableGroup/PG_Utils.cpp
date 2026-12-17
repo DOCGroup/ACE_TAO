@@ -18,7 +18,9 @@ namespace TAO
       PortableGroup::TagGroupTaggedComponent &tg)
   {
     if (ior->_stubobj () == nullptr)
+    {
       return 0;
+    }
 
     // We need to apply the property for every profile in the IOR
     TAO_MProfile &tmp_pfiles =
@@ -36,7 +38,9 @@ namespace TAO
                                    tg);
 
     if (retval == 0)
+    {
       return retval;
+    }
 
     // Get the length of the CDR stream
     CORBA::ULong length = static_cast<CORBA::ULong> (cdr.total_length ());
@@ -83,7 +87,9 @@ namespace TAO
       PortableGroup::TagGroupTaggedComponent &tg)
   {
     if (ior->_stubobj () == nullptr)
+    {
       return false;
+    }
 
     TAO_MProfile &mprofile =
       ior->_stubobj ()->base_profiles ();
@@ -109,7 +115,7 @@ namespace TAO
             TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
               tc.component_data.length ());
 
-            CORBA::Boolean byte_order;
+            CORBA::Boolean byte_order {};
 
             cdr >> ACE_InputCDR::to_boolean (byte_order);
 

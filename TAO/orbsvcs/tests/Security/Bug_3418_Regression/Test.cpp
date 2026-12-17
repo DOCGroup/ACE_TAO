@@ -11,7 +11,7 @@ const ACE_TCHAR argStrM[] = ACE_TEXT("MMM -ORBGestalt LOCAL -ORBId ORB-M -ORBSvc
 int
 ACE_TMAIN (int, ACE_TCHAR **)
 {
-  int error = 0;
+  int error {};
 
   try
     {
@@ -21,9 +21,11 @@ ACE_TMAIN (int, ACE_TCHAR **)
         CORBA::ORB_init (n, argM.argv ());
 
       if (CORBA::is_nil (ORBM.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 
       // SSLIOP
       ACE_ARGV argB (argStrB);
@@ -32,9 +34,11 @@ ACE_TMAIN (int, ACE_TCHAR **)
         CORBA::ORB_init (n, argB.argv ());
 
       if (CORBA::is_nil (ORBB.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 
       // Since each svc conf file causes the ORB to load the services in
       // its own service space no services are reachable through the

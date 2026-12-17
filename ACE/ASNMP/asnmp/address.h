@@ -163,8 +163,8 @@ public:
 protected:
   /// state of constructed object (1/0)
   /// addr internal representation
-  int valid_flag;
-  unsigned char address_buffer[MAX_ADDR_SZ];
+  int valid_flag {};
+  unsigned char address_buffer[MAX_ADDR_SZ] {};
 
   /// parse the address string
   /// redefined for each specific address subclass
@@ -245,13 +245,13 @@ public:
   void to_octet(OctetStr& octet) const override;
 
 protected:
-  char output_buffer[MAX_DISPLAY_SZ];           // output buffer
+  char output_buffer[MAX_DISPLAY_SZ] {};           // output buffer
 
   /// friendly name storage
-  char iv_friendly_name_[MAX_DISPLAY_SZ];
+  char iv_friendly_name_[MAX_DISPLAY_SZ] {};
 
   /// did resolver call work? some addrs won't resolve
-  int  iv_friendly_name_status_;
+  int  iv_friendly_name_status_ {};
 
   /// redefined parse address
   /// specific to IP addresses
@@ -303,7 +303,7 @@ public:
 private:
   Address_Iter(const Address_Iter&);
   int valid_;                  // ctor status
-  int count_;                   // number of addresses
+  int count_ {};                   // number of addresses
   char **entry_;                // ptr to current address
   struct hostent lookupResult_;
   ACE_HOSTENT_DATA buffer_;
@@ -363,7 +363,7 @@ public:
 
 protected:
   /// output buffer
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// redefined parse address
   /// specific to IP addresses
@@ -422,7 +422,7 @@ public:
 
 protected:
   /// output buffer containing string representation of object
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// redefined parse address for macs
   int parse_address( char const *inaddr) override;
@@ -478,7 +478,7 @@ public:
 
 protected:
   void InitNBAddr(char const *inaddr);
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// output buffer to hold string representation
   void format_output() override;
@@ -526,7 +526,7 @@ protected:
   int parse_address( char const *inaddr) override;
   addr_type get_type() const override;
   void format_output() override;
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 };
 /**
  * @class AppleTalkAddress
@@ -581,7 +581,7 @@ private:
   int parse_address( char const *inaddr) override;
   addr_type get_type() const override;
   void format_output() override;
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 };
 /**
  * @class IpxAddress
@@ -634,7 +634,7 @@ protected:
   char separator;
 
   /// output buffer to hold string representation
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// redefined parse address for ipx strings
   int parse_address( char const  *inaddr) override;
@@ -694,7 +694,7 @@ public:
 
 protected:
   /// output buffer to hold string representation of object
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// redefined parse address for ipx strings
   int parse_address( char const  *inaddr) override;
@@ -751,7 +751,7 @@ protected:
   Address *address;
 
   /// output buffer of objects value
-  char output_buffer[MAX_DISPLAY_SZ];
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// redefined parse address for macs
   int parse_address (char const *addr) override;

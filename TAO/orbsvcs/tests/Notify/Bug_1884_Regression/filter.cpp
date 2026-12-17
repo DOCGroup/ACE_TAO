@@ -10,7 +10,7 @@ CosNotifyChannelAdmin::EventChannel_var
 get_event_channel (CORBA::ORB_ptr orb)
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
   CosNotification::QoSProperties init_qos (0);
   CosNotification::AdminProperties init_admin (0);
 
@@ -182,7 +182,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "Test CosNotifyFilter::Filter::match_structured" << std::endl;
 
     //Constructing a test event
-    CosNotification::StructuredEvent event;
+    CosNotification::StructuredEvent event {};
 
     event.header.fixed_header.event_type.domain_name =
       CORBA::string_dup("Test_domain");
@@ -203,7 +203,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyFilter::Filter_var filter = dff->create_filter("EXTENDED_TCL");
     update_constraints (filter, "DomainA", "TypeA", "DomainB", "TypeB");
 
-    bool expected_result = false;
+    bool expected_result {};
     match_structure_test (filter, event, expected_result);
 
     update_constraints (filter, "*", "%ALL", "DomainB", "TypeB");

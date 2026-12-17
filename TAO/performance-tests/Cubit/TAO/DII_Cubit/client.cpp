@@ -102,7 +102,7 @@ private:
   static char const *stats_messages_[];
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};
@@ -114,7 +114,7 @@ private:
   int shutdown_;
 
   /// Storage of the ORB reference.
-  CORBA::ORB_var orb_var_;
+  CORBA::ORB_var orb_var_ {};
 
   /// Storage of the Cubit_factory objref
   CORBA::Object_var factory_var_;
@@ -123,10 +123,10 @@ private:
   CORBA::Object_var obj_var_;
 
   /// # of calls made to functions.
-  CORBA::ULong call_count_;
+  CORBA::ULong call_count_ {};
 
   /// # of errors incurred in the lifetime of the application.
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
 
   /// IOR of the factory used to make a Cubit object.
   ACE_CString factory_IOR_;
@@ -199,10 +199,12 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "DII_Cubit_Client::parse_args failed"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "DII_Cubit_Client::parse_args failed"),
+                            -1);
+        }
 
       // Get a factory object reference from the factory IOR.
       this->factory_var_ =
@@ -227,9 +229,11 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
       mc_req->return_value () >>= CORBA::Any::to_object (this->obj_var_.out ());
 
       if (CORBA::is_nil (this->obj_var_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " could not obtain Cubit object from Cubit factory <%s>\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " could not obtain Cubit object from Cubit factory <%s>\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -264,10 +268,12 @@ DII_Cubit_Client::parse_args ()
       case 'f':   // Read the IOR from the file.
         result = this->read_ior (opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               opts.opt_arg ()),
+                              -1);
+          }
         break;
       case 'x':   // Shut down server after test run.
         this->shutdown_ = 1;
@@ -345,9 +351,11 @@ DII_Cubit_Client::print_stats (char const *call_name,
                   calls_per_sec < 0.0 ? 0.0 : calls_per_sec));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                "\tNo time stats printed.  "
-                "Call count zero or error occurred.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "\tNo time stats printed.  "
+                  "Call count zero or error occurred.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "\t%d calls, %d errors\n",
@@ -364,7 +372,7 @@ DII_Cubit_Client::cube_short_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_short"));
 
 
-      CORBA::Short ret_short = 0;
+      CORBA::Short ret_short {};
       CORBA::Short const arg_short = -3;
 
       // Add the short to the request arg list.
@@ -403,7 +411,7 @@ DII_Cubit_Client::cube_long_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_long"));
 
 
-      CORBA::Long ret_long = 0;
+      CORBA::Long ret_long {};
       CORBA::Long const arg_long = -7;
 
       // Add the long to the request arg list.
@@ -442,7 +450,7 @@ DII_Cubit_Client::cube_octet_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet"));
 
 
-      CORBA::Octet ret_octet = 0;
+      CORBA::Octet ret_octet {};
       CORBA::Octet const arg_octet = 5;
 
       // Add the octet to the request arg list.
@@ -739,7 +747,9 @@ DII_Cubit_Client::run ()
       dii_timer.start ();
 
       for (i = 0; i < this->loop_count_; i++)
-        (this->*op_array_[j]) ();
+        {
+          (this->*op_array_[j]) ();
+        }
 
       dii_timer.stop ();
 

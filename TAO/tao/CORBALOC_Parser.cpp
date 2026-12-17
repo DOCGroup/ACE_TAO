@@ -110,7 +110,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 
   //  First check for rir
   if (ACE_OS::strncmp (ior,rir_token,rir_token_len) == 0)
-    return this->parse_string_rir_helper (ior,orb);
+    {
+      return this->parse_string_rir_helper (ior,orb);
+    }
 
   // set up space for parsed endpoints. there will be at least 1, and
   // most likely commas will separate endpoints, although they could be
@@ -131,10 +133,10 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     orb->orb_core ()->connector_registry();
 
   while (1) { // will loop on comma only.
-    size_t len = 0;
+    size_t len {};
     size_t ndx = endpoints.size();
     endpoints.size(ndx+1);
-    bool uiop_compatible = false;
+    bool uiop_compatible {};
     TAO_ConnectorSetIterator conn_iter = nullptr;
     for (conn_iter = conn_reg->begin();
          conn_iter != conn_reg->end() &&
@@ -157,10 +159,12 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     if (endpoints[ndx].profile_ == nullptr)
       {
         if (TAO_debug_level)
-          TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                      ACE_TEXT("could not parse from %C\n"),
-                      ior));
+          {
+            TAOLIB_ERROR ((LM_ERROR,
+                        ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                        ACE_TEXT("could not parse from %C\n"),
+                        ior));
+          }
         throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
       }
     if (*ior == ',') // more endpoints follow
@@ -187,10 +191,12 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 
     // anything else is a violation.
     if (TAO_debug_level)
-      TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                  ACE_TEXT("could not parse from <%C>\n"),
-                  ior));
+      {
+        TAOLIB_ERROR ((LM_ERROR,
+                    ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                    ACE_TEXT("could not parse from <%C>\n"),
+                    ior));
+      }
     throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
   } // end of while
 
@@ -221,10 +227,12 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
           // insufficient heap to allocate the mprofile, hence the
           // mprofile's size is 0, and give_profile fails.
           if (TAO_debug_level)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                        ACE_TEXT("mprofile.give_profile failed for i = %d\n"),
-                        i));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                          ACE_TEXT("mprofile.give_profile failed for i = %d\n"),
+                          i));
+            }
           throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
         }
     }
@@ -309,7 +317,9 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
     {
       // we must default port #
       if (addr_base < addr_tail)
-        raw_host.set (addr_base, (addr_tail - addr_base),1);
+        {
+          raw_host.set (addr_base, (addr_tail - addr_base),1);
+        }
       raw_port.set (":2809");
     }
 
@@ -328,9 +338,11 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
           // initialized.  Just throw an exception.
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - ")
-                        ACE_TEXT ("Cannot determine hostname.\n")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - ")
+                          ACE_TEXT ("Cannot determine hostname.\n")));
+            }
 
           throw ::CORBA::INV_OBJREF
                      (CORBA::SystemException::_tao_minor_code

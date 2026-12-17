@@ -57,7 +57,7 @@ protected:
       }
   }
 
-  mutable bool dismissed_;
+  mutable bool dismissed_ {};
 public:
   ScopeGuardImplBase() noexcept : dismissed_(false)
   {

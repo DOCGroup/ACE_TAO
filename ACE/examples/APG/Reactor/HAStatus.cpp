@@ -29,7 +29,7 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 protected:
-  ACE_SOCK_Acceptor acceptor_;
+  ACE_SOCK_Acceptor acceptor_ {};
 };
 // Listing 1
 
@@ -63,8 +63,8 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
 protected:
-  ACE_SOCK_Stream sock_;
-  ACE_Message_Queue<ACE_NULL_SYNCH> output_queue_;
+  ACE_SOCK_Stream sock_ {};
+  ACE_Message_Queue<ACE_NULL_SYNCH> output_queue_ {};
 };
 // Listing 6
 
@@ -80,10 +80,12 @@ int
 ClientAcceptor::open (ACE_INET_Addr const &listen_addr)
 {
   if (this->acceptor_.open (listen_addr, 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("acceptor.open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("acceptor.open")),
+                        -1);
+    }
   return this->reactor ()->register_handler
     (this, ACE_Event_Handler::ACCEPT_MASK);
 }
@@ -98,11 +100,13 @@ ClientAcceptor::handle_input (ACE_HANDLE)
   std::unique_ptr<ClientService> p (client);
 
   if (this->acceptor_.accept (client->peer ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("Failed to accept ")
-                       ACE_TEXT ("client connection")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("Failed to accept ")
+                         ACE_TEXT ("client connection")),
+                        -1);
+    }
   p.release ();
   client->reactor (this->reactor ());
   if (client->open () == -1)
@@ -130,13 +134,15 @@ ClientAcceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 ClientService::open ()
 {
-  ACE_TCHAR peer_name[MAXHOSTNAMELEN];
-  ACE_INET_Addr peer_addr;
+  ACE_TCHAR peer_name[MAXHOSTNAMELEN] {};
+  ACE_INET_Addr peer_addr {};
   if (this->sock_.get_remote_addr (peer_addr) == 0 &&
       peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN) == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) Connection from %s\n"),
-                peer_name));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) Connection from %s\n"),
+                  peer_name));
+    }
   return this->reactor ()->register_handler
     (this, ACE_Event_Handler::READ_MASK);
 }
@@ -147,7 +153,7 @@ int
 ClientService::handle_input (ACE_HANDLE)
 {
   constexpr size_t INPUT_SIZE = 4096;
-  char buffer[INPUT_SIZE];
+  char buffer[INPUT_SIZE] {};
   ssize_t recv_cnt, send_cnt;
 
   if ((recv_cnt = this->sock_.recv (buffer, sizeof(buffer))) <= 0)
@@ -164,10 +170,12 @@ ClientService::handle_input (ACE_HANDLE)
     return 0;
   }
   if (send_cnt == -1 && ACE_OS::last_error () != EWOULDBLOCK)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("send")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("send")),
+                        0);
+    }
   if (send_cnt == -1)
   {
     send_cnt = 0;
@@ -208,11 +216,15 @@ ClientService::handle_output (ACE_HANDLE)
       ssize_t send_cnt =
         this->sock_.send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send")));
+        }
       else
+      {
         mb->rd_ptr (static_cast<size_t> (send_cnt));
+      }
       if (mb->length () > 0)
         {
           this->output_queue_.enqueue_head (mb);
@@ -293,7 +305,7 @@ private:
 
   int on_sig_;       // Signal to turn logging on
   int off_sig_;      // Signal to turn logging off
-  int on_off_;       // 1 == turn on, 0 == turn off
+  int on_off_ {};       // 1 == turn on, 0 == turn off
 };
 
 LogSwitcher::LogSwitcher (int on_sig, int off_sig)
@@ -324,9 +336,13 @@ int
 LogSwitcher::handle_exception (ACE_HANDLE)
 {
   if (this->on_off_)
-    ACE_LOG_MSG->clr_flags (ACE_Log_Msg::SILENT);
+    {
+      ACE_LOG_MSG->clr_flags (ACE_Log_Msg::SILENT);
+    }
   else
-    ACE_LOG_MSG->set_flags (ACE_Log_Msg::SILENT);
+    {
+      ACE_LOG_MSG->set_flags (ACE_Log_Msg::SILENT);
+    }
   return 0;
 }
 // Listing 15

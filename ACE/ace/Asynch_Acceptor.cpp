@@ -67,10 +67,12 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
   // Create the listener socket
   this->listen_handle_ = ACE_OS::socket (address.get_type (), SOCK_STREAM, 0);
   if (this->listen_handle_ == ACE_INVALID_HANDLE)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_OS::socket")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_OS::socket")),
+                        -1);
+    }
   // Initialize the ACE_Asynch_Accept
   if (this->asynch_accept_.open (*this,
                                  this->listen_handle_,
@@ -186,10 +188,12 @@ ACE_Asynch_Acceptor<HANDLER>::set_handle (ACE_HANDLE listen_handle)
                                  this->listen_handle_,
                                  nullptr,
                                  this->proactor ()) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_Asynch_Accept::open")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Asynch_Accept::open")),
+                        -1);
+    }
   return 0;
 }
 
@@ -243,7 +247,7 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
   ACE_TRACE ("ACE_Asynch_Acceptor<>::handle_accept");
 
   // Variable for error tracking
-  bool error = false;
+  bool error {};
 
   // If the asynchronous accept fails.
   if (!result.success () || result.accept_handle () == ACE_INVALID_HANDLE)
@@ -331,7 +335,9 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
   // On failure, no choice but to close the socket
   if (error &&
       result.accept_handle() != ACE_INVALID_HANDLE )
-    ACE_OS::closesocket (result.accept_handle ());
+    {
+      ACE_OS::closesocket (result.accept_handle ());
+    }
 
   // Delete the dynamically allocated message_block
   result.message_block ().release ();
@@ -398,8 +404,8 @@ ACE_Asynch_Acceptor<HANDLER>::parse_address (const
 
   sockaddr *local_addr {};
   sockaddr *remote_addr {};
-  int local_size = 0;
-  int remote_size = 0;
+  int local_size {};
+  int remote_size {};
   // This matches setup in accept().
   size_t addr_size = sizeof (sockaddr_in) + 16;
 #if defined (ACE_HAS_IPV6)

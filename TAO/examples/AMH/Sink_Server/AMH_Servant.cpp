@@ -30,7 +30,7 @@ AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:"));
   int c;
 
-  int count_argv = 0;
+  int count_argv {};
   while ((c = get_opts ()) != -1)
     {
       ++count_argv;

@@ -166,19 +166,19 @@ public:
 
 private:
   /// This client is waiting for a token.
-  int waiting_;
+  int waiting_ {};
 
   /// Proxy.
   ACE_Token_Proxy *proxy_ {};
 
   /// Nesting level.
-  int nesting_level_;
+  int nesting_level_ {};
 
   /// Arg.
   void *arg_ {};
 
   /// Client id.
-  ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN];
+  ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN] {};
 
   /// Sleep hook.
   void (*sleep_hook_)(void *);
@@ -324,7 +324,7 @@ protected:
   ACE_TPQ_Entry *tail_ {};
 
   /// Size.
-  int size_;
+  int size_ {};
 };
 
 // 5..
@@ -445,10 +445,10 @@ public:
 
 protected:
   /// For the deadlock detection algorithm.
-  int visited_;
+  int visited_ {};
 
   /// Reference count.
-  int reference_count_;
+  int reference_count_ {};
 
   /// List of client's owning and waiting the token.
   ACE_Token_Proxy_Queue waiters_;
@@ -643,7 +643,7 @@ public:
 
 protected:
   /// The number of waiting writers.
-  int num_writers_;
+  int num_writers_ {};
 
   /// ACE_Mutex_Token used to lock internal data structures.
   ACE_TOKEN_CONST::MUTEX lock_;
@@ -851,10 +851,10 @@ protected:
   ACE_Token_Proxy (ACE_Token_Proxy const &);
 
   /// If this is set, we ignore deadlock.
-  int ignore_deadlock_;
+  int ignore_deadlock_ {};
 
   /// Print a bunch of debug messages.
-  int debug_;
+  int debug_ {};
 
   /// Reference to the actual logical token.  Many ACE_Local_Mutex
   /// proxies can reference the same ACE_Mutex_Token.

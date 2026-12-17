@@ -44,8 +44,8 @@ do_parent (ACE_TCHAR const fifo_name[],
            ACE_TCHAR input_filename[])
 {
   ACE_FIFO_Send fifo_sender (fifo_name, O_WRONLY | O_CREAT);
-  ssize_t len;
-  char buf[BUFSIZ];
+  ssize_t len {};
+  char buf[BUFSIZ] {};
 
   if (fifo_sender.get_handle () == ACE_INVALID_HANDLE)
   {
@@ -70,7 +70,9 @@ do_parent (ACE_TCHAR const fifo_name[],
     return -1;
 
   if (fifo_sender.remove () == -1)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -126,10 +128,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // wait for child to ACE_OS::exit.
       if (ACE_OS::waitpid (child_pid, (ACE_exitcode *) nullptr, 0) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%n: %p\n%a"),
                     ACE_TEXT ("waitpid"),
                     1));
+      }
     }
 
   return 0;

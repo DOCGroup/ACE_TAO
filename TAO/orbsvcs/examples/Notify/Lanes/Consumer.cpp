@@ -54,7 +54,7 @@ TAO_Notify_Lanes_Consumer::connect ()
 
   // Call subscription_change to inform the supplier that this consumer is available.
   CosNotification::EventTypeSeq added (1);
-  CosNotification::EventTypeSeq removed;
+  CosNotification::EventTypeSeq removed {};
 
   added.length (1);
   added[0].domain_name = CORBA::string_dup ("TEST_DOMAIN");
@@ -103,7 +103,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
 
       // The current thread priority and the event priority must match.
       if (event_priority != thread_priority)
-        ACE_DEBUG ((LM_DEBUG, "(%P, %t) Error: Event priority and thread priority are different.\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "(%P, %t) Error: Event priority and thread priority are different.\n"));
+        }
 
       // Disconnect from the EC
       this->disconnect ();

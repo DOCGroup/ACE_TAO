@@ -83,7 +83,7 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_;
 
   /// The proxy_supplier id.
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   /// The Consumer Admin.
   CosNotifyChannelAdmin::ConsumerAdmin_var admin_;
@@ -92,24 +92,24 @@ protected:
   ACE_CString event_type_;
 
   /// ProxySupplier thread count.
-  int proxy_supplier_thread_count_;
+  int proxy_supplier_thread_count_ {};
 
   /// Max events to receive
   int max_events_;
 
   /// Count the number of events received.
-  int events_received_count_;
+  int events_received_count_ {};
 
   /// Time when the first sample was received.
   //ACE_UINT64 t_first_;
-  ACE_hrtime_t t_first_;
+  ACE_hrtime_t t_first_ {};
 
   /// Time when the last sample was received.
   //ACE_UINT64 t_last_;
-  ACE_hrtime_t t_last_;
+  ACE_hrtime_t t_last_ {};
 
   /// Delay: Sec of wait in each push.
-  ACE_Time_Value delay_;
+  ACE_Time_Value delay_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -97,14 +97,20 @@ TAO_UIPMC_Acceptor::open (
     }
 
   if (address == nullptr)
+  {
     return -1;
+  }
 
   if (major >= 0 && minor >= 0)
-    this->version_.set_version (static_cast<CORBA::Octet> (major),
-                                static_cast<CORBA::Octet> (minor));
+    {
+      this->version_.set_version (static_cast<CORBA::Octet> (major),
+                                  static_cast<CORBA::Octet> (minor));
+    }
   // Parse options
   if (this->parse_options (options) == -1)
+  {
     return -1;
+  }
 
   ACE_INET_Addr addr;
 
@@ -138,7 +144,9 @@ TAO_UIPMC_Acceptor::open (
           if (cp_pos[1] == ':')    // Look for a port
             port_separator_loc = cp_pos + 1;
           else
-            port_separator_loc = nullptr;
+            {
+              port_separator_loc = nullptr;
+            }
           // Extract out just the host part of the address.
           size_t const len = cp_pos - (address + 1);
           ACE_OS::memcpy (tmp_host, address + 1, len);
@@ -164,7 +172,9 @@ TAO_UIPMC_Acceptor::open (
     }
 
   if (addr.set (address) != 0)
+  {
     return -1;
+  }
 
   specified_hostname = tmp_host;
 
@@ -198,12 +208,16 @@ TAO_UIPMC_Acceptor::open (
                       addr,
                       this->hosts_[0],
                       specified_hostname) != 0)
+  {
     return -1;
+  }
 
   // Copy the addr.  The port is (re)set in
   // TAO_UIPMC_Acceptor::open_i().
   if (this->addrs_[0].set (addr) != 0)
+  {
     return -1;
+  }
 
   return this->open_i (addr,
                        reactor);
@@ -351,10 +365,12 @@ TAO_UIPMC_Acceptor::dotted_decimal_address (
   if (!addr.get_host_addr (tmp, sizeof tmp))
     {
       if (TAO_debug_level)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - UIPMC_Acceptor::")
-                    ACE_TEXT ("dotted_decimal_address, cannot determine ")
-                    ACE_TEXT ("hostname (Errno: '%m')\n")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) - UIPMC_Acceptor::")
+                      ACE_TEXT ("dotted_decimal_address, cannot determine ")
+                      ACE_TEXT ("hostname (Errno: '%m')\n")));
+        }
       return -1;
     }
 
@@ -400,7 +416,9 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
   // before the object key.
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
+    {
       ++option_count;
+    }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -416,16 +434,22 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
   for (CORBA::ULong j = 0u; j < option_count;)
     {
       if (j < option_count - 1)
-        end = options.find (option_delimiter, begin);
+        {
+          end = options.find (option_delimiter, begin);
+        }
       else
+      {
         end = len;
+      }
 
       ++j;  // In this way we fight MS VS warning about unreachable code.
 
       if (end == begin)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("TAO (%P|%t) Zero length UIPMC option.\n")),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("TAO (%P|%t) Zero length UIPMC option.\n")),
+                            -1);
+        }
       else if (end != ACE_CString::npos)
         {
           ACE_CString opt = options.substring (begin, end);
@@ -446,10 +470,12 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
           begin = end + 1;
 
           if (name.length () == 0)
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Zero length UIPMC ")
-                               ACE_TEXT ("option name.\n")),
-                              -1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Zero length UIPMC ")
+                                 ACE_TEXT ("option name.\n")),
+                                -1);
+            }
 
           if (name == "priority")
             {
@@ -460,10 +486,12 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
                                 -1);
             }
           else
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Invalid UIPMC option: <%s>\n"),
-                               name.c_str ()),
-                              -1);
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Invalid UIPMC option: <%s>\n"),
+                                 name.c_str ()),
+                                -1);
+            }
         }
       else
         break;  // No other options.

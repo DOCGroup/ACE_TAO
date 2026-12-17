@@ -21,16 +21,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       server_host);
 
   if (connector.connect (server, addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open"),
+                        -1);
+    }
 
   // Buffer up some things to send to the server.
   server << "1 2.3 testing" << endl;
 
-  int i;
-  float f;
+  int i {};
+  float f {};
 
   ACE_IOStream_String s1;
   ACE_IOStream_String s2;
@@ -43,10 +45,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   cerr << s2 << endl;
 
   if (server.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "close"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "close"),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);

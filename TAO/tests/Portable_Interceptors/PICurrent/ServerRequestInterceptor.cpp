@@ -38,7 +38,7 @@ ServerRequestInterceptor::receive_request_service_contexts (
 
       CORBA::Long number = 62;
 
-      CORBA::Any data;
+      CORBA::Any data {};
       data <<= number;
 
       ri->set_slot (this->slot_id_, data);
@@ -66,7 +66,7 @@ ServerRequestInterceptor::receive_request (
 {
   try
     {
-      CORBA::Any new_data;
+      CORBA::Any new_data {};
       CORBA::Long number = 19;
       new_data <<= number;
 
@@ -79,7 +79,7 @@ ServerRequestInterceptor::receive_request (
       CORBA::Any_var data2 =
         this->pi_current_->get_slot (this->slot_id_);
 
-      CORBA::Long number2 = 0;
+      CORBA::Long number2 {};
       if ((data2.in () >>= number2)
           && number == number2)
         {
@@ -148,7 +148,7 @@ ServerRequestInterceptor::send_reply (
       // Now verify that the RSC is truly independent of the TSC.  In
       // particular, modifying the TSC at this point should not cause
       // the RSC to be modified.
-      CORBA::Any new_data;
+      CORBA::Any new_data {};
       CORBA::Long number = 19;
 
       new_data <<= number;

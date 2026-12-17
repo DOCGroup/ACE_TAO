@@ -68,7 +68,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
 
   ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;
-  CORBA::Long id = 0;
+  CORBA::Long id {};
   v >>= id;
 
   // Force the notify service to queue events
@@ -88,18 +88,22 @@ Notify_Structured_Push_Consumer::push_structured_event (
   //v = event.header.variable_header[1].value;
   //CORBA::Long priority = 0;
   //v >>= priority;
-  CORBA::Long expected = 0;
+  CORBA::Long expected {};
   if (discard_policy_ == CosNotification::PriorityOrder)
   {
     expected = sent_ - max_events_per_consumer_ + count_;
     if (first_ != sent_ - max_events_per_consumer_ + 1)
+    {
       --expected;
+    }
   }
   else if (discard_policy_ == CosNotification::FifoOrder)
   {
     expected = sent_ - max_events_per_consumer_ + count_;
     if (first_ != sent_ - max_events_per_consumer_ + 1)
+    {
       --expected;
+    }
   }
   else if (discard_policy_ == CosNotification::LifoOrder)
   {
