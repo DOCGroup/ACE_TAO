@@ -43,7 +43,7 @@ test_i::deactivate_self ()
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {
@@ -75,7 +75,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {
@@ -94,7 +94,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   poa->deactivate_object (id);
 
   // Reset flag
-  expected_exception_raised = 0;
+  expected_exception_raised = false;
 
   try
     {
@@ -103,7 +103,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {

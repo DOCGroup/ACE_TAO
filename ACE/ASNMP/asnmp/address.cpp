@@ -296,7 +296,7 @@ int IpAddress::is_loopback() const
    u_long *pl = (u_long *)&address_buffer;
    return (*pl == INADDR_LOOPBACK);
  }
-  return 0;
+  return false;
 }
 
 int IpAddress::is_multicast() const
@@ -305,7 +305,7 @@ int IpAddress::is_multicast() const
    u_long *pl = (u_long *)&address_buffer;
    return (IN_MULTICAST(*pl));
  }
-  return 0;
+  return false;
 }
 
 // Private addressess not are not assignable in the Internet, they are
@@ -321,19 +321,19 @@ int IpAddress::is_private() const
  if (valid()) {
    if (address_buffer[0] == 10)
    {
-     return 1;
+     return true;
    }
    if (address_buffer[0] == 172 && address_buffer[1] == 16)
    {
-     return 1;
+     return true;
    }
    if (address_buffer[0] == 192 && address_buffer[1] == 168  &&
       address_buffer[2] == 0)
    {
-     return 1;
+     return true;
    }
  }
-  return 0;
+  return false;
 }
 
 // convert address into octet string format in network byte order
@@ -349,7 +349,7 @@ int IpAddress::is_broadcast() const
    u_long *pl = (u_long *)&address_buffer;
    return ( (*pl) & INADDR_BROADCAST);
  }
-  return 0;
+  return false;
 }
 
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)

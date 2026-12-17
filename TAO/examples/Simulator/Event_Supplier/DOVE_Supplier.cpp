@@ -97,7 +97,7 @@ DOVE_Supplier::init ()
     return -1;
   }
 
-  initialized_ = 1;
+  initialized_ = true;
   return 0;
 }
 
@@ -216,7 +216,7 @@ DOVE_Supplier::connected ()
       // Code to do post-connection-establishment
       // one-time logic goes here.
 
-      connected_ = 1;
+      connected_ = true;
     }
 }
 

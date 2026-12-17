@@ -34,7 +34,7 @@ namespace FTRTEC {
       return 0;
     }
 
-    initialized = 1;
+    initialized = true;
 
     Fault_Detector* detector {};
 

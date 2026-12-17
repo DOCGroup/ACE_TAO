@@ -63,7 +63,7 @@ test_i::method (CORBA::ULong work, char const *iteration)
       ACE_ERROR ((LM_ERROR, "ERROR: %d != %d and %d != %d\n",
                             current_priority, this->low_priority_,
                             current_priority, this->high_priority_));
-      ACE_ASSERT (0);
+      ACE_ASSERT (false);
     }
 
   ACE_DEBUG ((LM_DEBUG,

@@ -2034,7 +2034,7 @@ unmap_dependency_i (RtecScheduler::handle_t key,
                 {
                   // we found the dependency to delete: set our
                   // found flag to true and compact the array
-                  found = 1;
+                  found = true;
                   for (int j = i+1; j < prev_length; ++j)
                     {
                       (*dependency_set) [j - 1].rt_info = (*dependency_set) [j].rt_info;
@@ -2099,7 +2099,7 @@ map_dependency_enable_state_i (RtecScheduler::handle_t key,
                   &&  (*dependency_set) [i].dependency_type == dependency_type)
                 {
                   // we found the dependency to update
-                  found = 1;
+                  found = true;
                   (*dependency_set) [i].enabled = enabled;
                   break;
                 }
@@ -2186,7 +2186,7 @@ detect_cycles_i ()
   for (int i = 0; i < this->rt_info_count_; ++i)
     {
       // Each new top level entry marks a potential new cycle.
-      scc_visitor.in_a_cycle (0);
+      scc_visitor.in_a_cycle (false);
 
       if (scc_visitor.visit (* (entry_ptr_array_ [i])) < 0)
         {

@@ -77,7 +77,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
         case ACE_ES_BITMASK_DESIGNATOR:
         case ACE_ES_MASKED_TYPE_DESIGNATOR:
         case ACE_ES_NULL_DESIGNATOR:
-          establish_final_consumer_dependency = 1;
+          establish_final_consumer_dependency = true;
           continue;
 
         case ACE_ES_GLOBAL_DESIGNATOR:
@@ -88,7 +88,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
 
         default:
           npos = i;
-          found = 1;
+          found = true;
           break;
         }
     }

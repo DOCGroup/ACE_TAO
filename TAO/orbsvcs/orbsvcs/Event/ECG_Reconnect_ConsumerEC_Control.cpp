@@ -55,7 +55,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::reconnect ()
 {
   try
     {
-      is_consumer_ec_connected_ = 1;
+      is_consumer_ec_connected_ = true;
 
       gateway_->reconnect_consumer_ec();
     }
@@ -213,7 +213,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::event_channel_not_exist (
       //ORBSVCS_DEBUG ((LM_DEBUG,
       //            "ECG_Reconnect_ConsumerControl(%P|%t) - "
       //            "channel %x does not exists\n"));
-      is_consumer_ec_connected_ = 0;
+      is_consumer_ec_connected_ = false;
 
       gateway->suspend_supplier_ec ();
 
@@ -247,7 +247,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::system_exception (
       //ORBSVCS_DEBUG ((LM_DEBUG,
       //            "ECG_Reconnect_ConsumerControl(%P|%t) - "
       //            "channel %x does not exists system except\n"));
-      is_consumer_ec_connected_ = 0;
+      is_consumer_ec_connected_ = false;
 
       gateway->suspend_supplier_ec ();
 

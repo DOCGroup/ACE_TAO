@@ -285,7 +285,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
                                                       lanes[i]->resources ().acceptor_registry ());
         }
 
-      ACE_ASSERT (0);
+      ACE_ASSERT (false);
     }
 
   // If this POA has the CLIENT_PROPAGATED policy, create the IOR with
@@ -429,7 +429,7 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
         }
     }
 
-  return 0;
+  return false;
 }
 
 CORBA::PolicyList *

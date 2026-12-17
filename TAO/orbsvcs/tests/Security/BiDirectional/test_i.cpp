@@ -72,7 +72,7 @@ Simple_Server_i::call_client ()
         }
 
       this->callback_->shutdown ();
-      this->flag_ = 0;
+      this->flag_ = false;
 
       return 1;
     }

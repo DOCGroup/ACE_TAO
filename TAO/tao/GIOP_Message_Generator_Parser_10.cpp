@@ -97,7 +97,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
       req_principal.replace (username_size + 1,
                              username_size + 1,
                              buffer,
-                             1);
+                             true);
     }
 
 #else
@@ -356,7 +356,7 @@ TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
   request.response_expected ((response_flags != 0));
 
   // This is not supported now in GIOP 1.1
-  request.sync_with_server (0);
+  request.sync_with_server (false);
 
   // We use ad-hoc demarshalling here: there is no need to increase
   // the reference count on the CDR message block, because this key
@@ -385,7 +385,7 @@ TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
       // here!
       request.operation (input.rd_ptr (),
                          length - 1,
-                         0 /* TAO_ServerRequest does NOT own string */);
+                         false /* TAO_ServerRequest does NOT own string */);
       hdr_status = input.skip_bytes (length);
     }
 

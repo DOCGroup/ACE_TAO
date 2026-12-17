@@ -135,11 +135,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->dispatching_ = 0;
+                  this->dispatching_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("mt")) == 0)
                 {
-                  this->dispatching_ = 1;
+                  this->dispatching_ = true;
                 }
               else
                 {
@@ -287,11 +287,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
-                  this->consumer_control_ = 0;
+                  this->consumer_control_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->consumer_control_ = 1;
+                  this->consumer_control_ = true;
                 }
               else
                 {
@@ -313,11 +313,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
-                  this->supplier_control_ = 0;
+                  this->supplier_control_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->supplier_control_ = 1;
+                  this->supplier_control_ = true;
                 }
               else
                 {

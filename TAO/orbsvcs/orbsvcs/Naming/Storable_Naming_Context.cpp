@@ -304,7 +304,7 @@ File_Open_Lock_and_Check::~File_Open_Lock_and_Check ()
   if (context_->write_occurred_ == 1)
     {
       // clear first to avoid potential nested upcalls
-      context_->write_occurred_ = 0;
+      context_->write_occurred_ = false;
       context_->context_written ();
     }
 }

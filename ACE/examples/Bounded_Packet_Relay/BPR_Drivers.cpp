@@ -62,7 +62,7 @@ Input_Device_Wrapper_Base::request_stop ()
 {
   if (is_active_)
     {
-      is_active_ = 0;
+      is_active_ = false;
       return 1;
     }
 
@@ -78,7 +78,7 @@ Input_Device_Wrapper_Base::svc ()
   ACE_Message_Block *message;
 
   // Set a flag to indicate we're active.
-  is_active_ = 1;
+  is_active_ = true;
 
   // Start with the total count of messages to send.
   for (current_count_ = send_count_;
@@ -92,7 +92,7 @@ Input_Device_Wrapper_Base::svc ()
         {
           if (is_active_)
             {
-              is_active_ = 0;
+              is_active_ = false;
               ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                                  "Failed to create input message object"),
                                  -1);
@@ -107,7 +107,7 @@ Input_Device_Wrapper_Base::svc ()
           delete message;
           if (is_active_)
             {
-              is_active_ = 0;
+              is_active_ = false;
               ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                                  "send message command object not instantiated"),
                                 -1);
@@ -122,7 +122,7 @@ Input_Device_Wrapper_Base::svc ()
           delete message;
           if (is_active_)
             {
-              is_active_ = 0;
+              is_active_ = false;
               ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                                  "Failed executing send message command object"),
                                 -1);
@@ -143,7 +143,7 @@ Input_Device_Wrapper_Base::svc ()
       reactor_.run_event_loop (timeout);
     }
 
-  is_active_ = 0;
+  is_active_ = false;
 
   return 0;
 }
@@ -267,7 +267,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
   }
 
   // Set transmission in progress flag true.
-  is_active_ = 1;
+  is_active_ = true;
 
   // Update statistics for a new transmission.
   ++transmission_number_;
@@ -289,7 +289,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
-      is_active_ = 0;
+      is_active_ = false;
       ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                          "failed to initialize output device object"),
                         -1);
@@ -299,7 +299,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
-      is_active_ = 0;
+      is_active_ = false;
       ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                          "failed to initialize output device object"),
                         -1);
@@ -308,7 +308,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
-      is_active_ = 0;
+      is_active_ = false;
       ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                          "failed to initialize input device object"),
                         -1);
@@ -317,7 +317,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
-      is_active_ = 0;
+      is_active_ = false;
       ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                          "failed to initialize input device object"),
                         -1);
@@ -327,7 +327,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
-      is_active_ = 0;
+      is_active_ = false;
       ACE_ERROR_RETURN ((LM_ERROR, "%t %p\n",
                          "failed to activate input device object"),
                         -1);
@@ -356,7 +356,7 @@ Bounded_Packet_Relay::end_transmission (Transmission_Status status)
   }
 
   // Set transmission in progress flag false.
-  is_active_ = 0;
+  is_active_ = false;
 
   // Ask the the input thread to stop.
   if (input_wrapper_->request_stop () < 0)

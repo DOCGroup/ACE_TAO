@@ -502,7 +502,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       // Acquire the mutex for the ready mutex, blocking any supplier
       // that may start after this point.
       ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, this->ready_mtx_, 1);
-      this->ready_ = 1;
+      this->ready_ = true;
       this->test_start_ = ACE_OS::gethrtime ();
       this->ready_cnd_.broadcast ();
       ready_mon.release ();
@@ -1071,7 +1071,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'x':
-          this->short_circuit_ = 1;
+          this->short_circuit_ = true;
           break;
 
         case 'i':

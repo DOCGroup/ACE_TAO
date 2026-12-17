@@ -43,7 +43,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       ACE_CDR::Octet len;
       if (!this->read_1 (cdr, &len))
       {
-        return 0;
+        return false;
       }
 
       if (len == 2) // no BOM present
@@ -53,7 +53,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           if (!this->read_array (cdr,
                                  reinterpret_cast<char *> (&sx), 1, 1, 2))
           {
-            return 0;
+            return false;
           }
 
 #if defined (ACE_LITTLE_ENDIAN)
@@ -64,7 +64,7 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
 #else
           x = static_cast<ACE_CDR::WChar> (sx);
 #endif // ACE_LITTLE_ENDIAN
-          return 1;
+          return true;
         }
 
       ACE_UTF16_T buf[2];
@@ -89,20 +89,20 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           {
             x = static_cast<ACE_CDR::WChar> (buf[1]);
           }
-          return 1;
+          return true;
         }
       // What do we do here? The length is > 2 but the first word
       // is not a BOM. Just return an error I suppose
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T sx;
   if (this->read_2 (cdr, &sx))
     {
       x = static_cast<ACE_CDR::WChar> (sx);
-      return 1;
+      return true;
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -112,7 +112,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
   ACE_CDR::ULong len;
   if (!this->read_4 (cdr, &len))
   {
-    return 0;
+    return false;
   }
 
   // A check for the length being too great is done later in the
@@ -160,7 +160,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
       return 1;
     }
   x = nullptr;
-  return 0;
+  return false;
 }
 
 #if !defined(ACE_LACKS_STD_WSTRING)
@@ -246,12 +246,12 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
       if (*sb == ACE_UNICODE_BOM_CORRECT || *sb == ACE_UNICODE_BOM_SWAPPED)
         {
           must_swap = (*sb == ACE_UNICODE_BOM_SWAPPED);
-          has_bom = 1;
+          has_bom = true;
         }
       else
         {
 #if defined (ACE_LITTLE_ENDIAN)
-          must_swap = 1;
+          must_swap = true;
 #endif // ACE_LITTLE_ENDIAN
         }
 
@@ -286,9 +286,9 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
         {
           cdr.adjust (ACE_UTF16_CODEPOINT_SIZE, align, buf);
         }
-      return 1;
+      return true;
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -298,7 +298,7 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
 {
   if (length == 0)
     {
-      return 1;
+      return true;
     }
 
   if (static_cast<ACE_CDR::Short> (this->major_version (cdr)) == 1
@@ -310,7 +310,7 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
             return 0;
           }
 
-      return 1;
+      return true;
     }
   else
   {
@@ -380,7 +380,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
         }
       else
       {
-        return 0;
+        return false;
       }
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version (cdr)) != 0)
@@ -392,7 +392,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
   else
     { // wchar is not allowed with GIOP 1.0.
       errno = EINVAL;
-      return 0;
+      return false;
     }
 }
 
@@ -453,7 +453,7 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
         }
     }
 
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -468,7 +468,7 @@ TAO_UTF16_BOM_Translator::write_wchar_array (ACE_OutputCDR & cdr,
         if (this->write_wchar_i (cdr, x[i], false) == 0)
           return 0;
 
-      return 1;
+      return true;
     }
 
   return this->write_wchar_array_i (cdr, x, length);
@@ -481,14 +481,14 @@ TAO_UTF16_BOM_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
   char* buf;
   static constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
@@ -497,7 +497,7 @@ TAO_UTF16_BOM_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
     {
       sb[i] = static_cast<ACE_UTF16_T> (x[i]);
     }
-  return 1;
+  return true;
 }
 
 ACE_CDR::Boolean
@@ -507,14 +507,14 @@ TAO_UTF16_BOM_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
   char* buf;
   static constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
@@ -524,7 +524,7 @@ TAO_UTF16_BOM_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
       ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x[i]),
                        reinterpret_cast<char *> (&sb[i]));
     }
-  return 1;
+  return true;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

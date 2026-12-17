@@ -173,7 +173,7 @@ Peer_Handler::transmit_stdin ()
   // reset first_time_ to true, which will register_stdin_handler again.
   if (result == -1)
     {
-      first_time_ = 1;
+      first_time_ = true;
     }
 
   return result;
@@ -565,7 +565,7 @@ Peer_Handler::await_connection_id ()
 
       // Next time in await_connection_id(), I'll don't call
       // register_stdin_handler().
-      first_time_ = 0;
+      first_time_ = false;
     }
   return 0;
 }

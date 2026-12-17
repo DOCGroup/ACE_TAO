@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -170,8 +170,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ami_test_var->shutdown ();
         }
 
-      poa_var->destroy (1,  // ethernalize objects
-                        0); // wait for completion
+      poa_var->destroy (true,  // ethernalize objects
+                        false); // wait for completion
 
       orb->destroy ();
     }

@@ -261,7 +261,7 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
           {
             call_failed (ex);
           }
-          had_comm_failure = 1;
+          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
@@ -323,7 +323,7 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
           {
             call_failed (ex);
           }
-          had_comm_failure = 1;
+          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
@@ -409,7 +409,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
           {
             call_failed (ex);
           }
-          had_transient = 1;
+          had_transient = true;
         }
       catch (CORBA::SystemException const &ex)
         {

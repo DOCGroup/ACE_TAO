@@ -41,7 +41,7 @@ Identity_Client::parse_args (int argc, ACE_TCHAR *argv[])
       case 'r': // flag signifying to obtain references to <Identity>
                 // objects from the random <Object_Group> rather than
                 // from the round robin one.
-        this->use_random_ = 1;
+        this->use_random_ = true;
         break;
       case '?':
       default:

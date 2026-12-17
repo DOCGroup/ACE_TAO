@@ -75,7 +75,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-win32_reg")) == 0)
         {
-          use_registry = 1;
+          use_registry = true;
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-inside")) == 0)
         {

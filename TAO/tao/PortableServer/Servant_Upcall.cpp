@@ -37,7 +37,7 @@ namespace TAO
       char const *operation,
       CORBA::Object_out forward_to)
     {
-      while (1)
+      while (true)
         {
           bool wait_occurred_restart_call {};
 

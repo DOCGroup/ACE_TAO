@@ -57,7 +57,7 @@ get_gmt ()
   tod.minute = time_p->tm_min;
   tod.second = time_p->tm_sec;
 
-  done = 1;
+  done = true;
 
   return tod;
 }

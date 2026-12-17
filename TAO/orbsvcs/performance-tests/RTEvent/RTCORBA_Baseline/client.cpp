@@ -116,7 +116,7 @@ public:
   void stop ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
-    this->stopped_ = 1;
+    this->stopped_ = true;
   }
 
   void run_test () override

@@ -113,7 +113,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
         }
       else if (c == term)
         {
-          done = 1;
+          done = true;
         }
 
       // Check for possible substitutions.

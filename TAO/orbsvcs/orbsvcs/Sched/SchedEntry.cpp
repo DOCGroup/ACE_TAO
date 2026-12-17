@@ -206,7 +206,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved remote dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_remote_dependencies (1);
+              this->has_unresolved_remote_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
@@ -229,7 +229,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved local dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_local_dependencies (1);
+              this->has_unresolved_local_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
@@ -307,7 +307,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved remote dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_remote_dependencies (1);
+              this->has_unresolved_remote_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
@@ -330,7 +330,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
             {
               // Propagate the unresolved local dependency flag, and
               // issue a debug scheduler warning.
-              this->has_unresolved_local_dependencies (1);
+              this->has_unresolved_local_dependencies (true);
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
@@ -466,7 +466,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
 
           if ((*proxy_iter)->done ())
           {
-            more_dispatches = 0;
+            more_dispatches = false;
           }
         }
 

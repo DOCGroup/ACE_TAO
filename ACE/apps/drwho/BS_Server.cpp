@@ -95,14 +95,14 @@ BS_Server::insert (char const *key_name, int max_len)
       if (!(cmp == 0
             || ACE_OS::strncmp (key_name, buffer[--mid]->get_login (), max_len) == 0))
         {
-          result = 0;
+          result = false;
           return nullptr;
         }
     }
 
   // If we get here we've located a friend.
 
-  result = 1;
+  result = true;
   return buffer[mid];
 }
 

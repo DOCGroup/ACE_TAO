@@ -13,5 +13,5 @@ corbaloc_Status_i::print_status ()
   ACE_DEBUG ((LM_DEBUG,
               "Invoking print_status() method for servant with name: %s\nregistered in Naming Service\n",
               server_name_.c_str ()));
-  return 0;
+  return false;
 }

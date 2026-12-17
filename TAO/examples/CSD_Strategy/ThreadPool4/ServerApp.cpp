@@ -218,7 +218,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
       {
         case 's':
-          this->synch_with_server_ = 1;
+          this->synch_with_server_ = true;
           break;
 
         case '?':

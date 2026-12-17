@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior = get_opts.opt_arg ();
         break;
       case 'x':
-        kill_server = 1;
+        kill_server = true;
         break;
       case 't':
         sanity_timeout = true;

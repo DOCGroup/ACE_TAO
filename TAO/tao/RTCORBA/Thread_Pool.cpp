@@ -505,7 +505,7 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
   : manager_ (manager),
     id_ (id),
     stack_size_ (stack_size),
-    allow_borrowing_ (0),
+    allow_borrowing_ (false),
     allow_request_buffering_ (allow_request_buffering),
     max_buffered_requests_ (max_buffered_requests),
     max_request_buffer_size_ (max_request_buffer_size),
@@ -658,7 +658,7 @@ TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -764,7 +764,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 RTCORBA::ThreadpoolId

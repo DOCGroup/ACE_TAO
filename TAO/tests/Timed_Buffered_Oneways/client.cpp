@@ -53,7 +53,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'e':
-        eager_buffering = 1;
+        eager_buffering = true;
         break;
 
       case 'k':
@@ -81,7 +81,7 @@ parse_args (int argc, ACE_TCHAR **argv)
         break;
 
       case 'x':
-        shutdown_server = 1;
+        shutdown_server = true;
         break;
 
       case '?':

@@ -38,7 +38,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
 DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                          int sched_scope)
   :DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>(sched_policy, sched_scope),
-   sched_queue_modified_ (0),
+   sched_queue_modified_ (false),
    sched_queue_modified_cond_ (sched_queue_modified_cond_lock_)
 {
   //Run scheduler thread at highest priority
@@ -124,7 +124,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): sched thread done waiting on cv\n"));
 #endif
 
-      sched_queue_modified_ = 0;
+      sched_queue_modified_ = false;
 
       ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX,
                         synch_lock_mon,
@@ -256,7 +256,7 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
               "(%t|%T):schedule_i after acquiring cond lock\n"));
 #endif
 
-  this->sched_queue_modified_ = 1;
+  this->sched_queue_modified_ = true;
   this->sched_queue_modified_cond_.signal ();
 
 #ifdef KOKYU_DSRT_LOGGING
@@ -349,7 +349,7 @@ cancel_schedule_i (Guid_t guid)
 
   ACE_GUARD_RETURN (cond_lock_t,
                     mon, this->sched_queue_modified_cond_lock_, 0);
-  this->sched_queue_modified_ = 1;
+  this->sched_queue_modified_ = true;
   this->sched_queue_modified_cond_.signal ();
   return 0;
 }

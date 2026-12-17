@@ -585,7 +585,7 @@ ACE_OutputCDR::write_16 (ACE_CDR::LongDouble const *x)
     {
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
       *reinterpret_cast<ACE_CDR::LongDouble*> (buf) = *x;
-      return 1;
+      return true;
 #else
       if (!this->do_byte_swap_)
         {

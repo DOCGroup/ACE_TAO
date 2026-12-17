@@ -120,7 +120,7 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
       if (fwd == 'x' && !xmldecl_defined)
         {
           this->parse_xml_decl ();
-          xmldecl_defined = 1;
+          xmldecl_defined = true;
         }
     }
   // We need a XMLDecl in a Valid XML document
@@ -150,7 +150,7 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
           case '?':
             this->get();
             this->parse_processing_instruction ();
-            xmldecl_defined = 1;
+            xmldecl_defined = true;
             break;
           case '!':
             this->get();
@@ -159,10 +159,10 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
               {
                 // This will also take care of the trailing MISC block if any.
                 this->parse_doctypedecl ();
-                doctype_defined = 1;
+                doctype_defined = true;
                 // Now that we have a DOCTYPE Decl defined, we shouldn't
                 // accept XML Decl any longer
-                xmldecl_defined = 1;
+                xmldecl_defined = true;
               }
             else if (fwd == 'D')
               {
@@ -174,14 +174,14 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
                   {
                     this->fatal_error(ACE_TEXT ("Invalid comment in document"));
                   }
-                xmldecl_defined = 1;
+                xmldecl_defined = true;
               }
             break;
           case 0:
             this->fatal_error (ACE_TEXT ("Unexpected end-of-file"));
             break;
           default:                // Root element begins
-            prolog_done = 1;
+            prolog_done = true;
             break;
         }
     }
@@ -192,7 +192,7 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
     }
 
   // Now parse root element.
-  this->parse_element (1);
+  this->parse_element (true);
 
   this->content_handler_->endDocument ();
 
@@ -229,7 +229,7 @@ ACEXML_Parser::parse_doctypedecl ()
           this->fatal_error(ACE_TEXT ("Expecting a space between DOCTYPE")
                             ACE_TEXT ("keyword and name"));
         }
-      this->external_dtd_ = 1;
+      this->external_dtd_ = true;
       this->parse_external_dtd ();
     }
 
@@ -284,7 +284,7 @@ ACEXML_Parser::parse_internal_dtd ()
             }
           break;
         case '%':
-          this->has_pe_refs_ = 1;
+          this->has_pe_refs_ = true;
           this->parse_PE_reference ();
           break;
         case ']':                 // End of internal definitions.
@@ -293,13 +293,13 @@ ACEXML_Parser::parse_internal_dtd ()
           this->fatal_error (ACE_TEXT ("Invalid Reference in internal DTD"));
           break;
         case 0:
-          this->pop_context (0);
+          this->pop_context (false);
           break;
         default:
           this->fatal_error (ACE_TEXT ("Invalid content in internal subset"));
       };
     nextch = this->skip_whitespace ();
-  } while (1);
+  } while (true);
 
   ACE_NOTREACHED (return -1);
 }
@@ -353,7 +353,7 @@ int
 ACEXML_Parser::parse_external_subset ()
 {
   this->ref_state_ = ACEXML_ParserInt::IN_EXT_DTD;
-  this->external_subset_ = 1;
+  this->external_subset_ = true;
   size_t nrelems {};
   ACEXML_Char nextch = this->skip_whitespace();
   do {
@@ -393,7 +393,7 @@ ACEXML_Parser::parse_external_subset ()
           this->parse_PE_reference ();
           break;
         case 0:
-          nrelems = this->pop_context (0);
+          nrelems = this->pop_context (false);
           if (nrelems == 1)
           {
             return 0;
@@ -403,7 +403,7 @@ ACEXML_Parser::parse_external_subset ()
           this->fatal_error (ACE_TEXT ("Invalid content in external DTD"));
       }
     nextch = this->skip_whitespace();
-  } while (1);
+  } while (true);
 }
 
 int
@@ -432,7 +432,7 @@ ACEXML_Parser::parse_conditional_section ()
                 this->fatal_error (ACE_TEXT ("Expecting keyword INCLUDE in ")
                                    ACE_TEXT ("conditionalSect"));
               }
-            include = 1;
+            include = true;
             break;
           case 'G':
             if (this->parse_token (ACE_TEXT ("GNORE")) < 0)
@@ -440,7 +440,7 @@ ACEXML_Parser::parse_conditional_section ()
                 this->fatal_error (ACE_TEXT ("Expecting keyword IGNORE in ")
                                    ACE_TEXT ("conditionalSect"));
               }
-            include = 0;
+            include = false;
             break;
           default:
             this->fatal_error (ACE_TEXT ("Invalid conditionalSect"));
@@ -450,7 +450,7 @@ ACEXML_Parser::parse_conditional_section ()
       if (fwd == 0)
         {
           this->get(); // Consume the 0
-          this->pop_context (0);
+          this->pop_context (false);
         }
     }
   else
@@ -504,7 +504,7 @@ ACEXML_Parser::parse_ignoresect ()
                       --count;
                       break;
                     }
-                  done = 1;
+                  done = true;
                 }
             }
           break;
@@ -522,7 +522,7 @@ ACEXML_Parser::parse_ignoresect ()
       break;
     }
     nextch = this->get();
-  } while (1);
+  } while (true);
 
   return 0;
 }
@@ -579,7 +579,7 @@ ACEXML_Parser::parse_includesect ()
           this->fatal_error (ACE_TEXT ("Invalid includeSect"));
       }
     nextch = this->skip_whitespace();
-  } while (1);
+  } while (true);
 }
 
 int
@@ -760,14 +760,14 @@ ACEXML_Parser::parse_element (int is_root)
                 return;
               }
             this->xml_namespace_.processName(startname, ns_uri,
-                                             ns_lname, 0);
+                                             ns_lname, false);
             this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
-                                  ns_uri, 1);
+                                  ns_uri, true);
             this->content_handler_->startElement(ns_uri, ns_lname,
                                                  startname, &attributes);
             this->content_handler_->endElement (ns_uri, ns_lname, startname);
             this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
-                                  ns_uri, 0);
+                                  ns_uri, false);
             if (ns_flag)
               {
                 this->xml_namespace_.popContext ();
@@ -776,12 +776,12 @@ ACEXML_Parser::parse_element (int is_root)
             return;
           case '>':
             this->xml_namespace_.processName (startname, ns_uri,
-                                              ns_lname, 0);
+                                              ns_lname, false);
             this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
-                                  ns_uri, 1);
+                                  ns_uri, true);
             this->content_handler_->startElement(ns_uri, ns_lname, startname,
                                                  &attributes);
-            start_element_done = 1;
+            start_element_done = true;
             break;
           default:
             ACEXML_Char *attvalue {};
@@ -846,7 +846,7 @@ ACEXML_Parser::parse_element (int is_root)
             else
               {
                 ACEXML_Char const *uri, *lName;
-                this->xml_namespace_.processName (attname, uri, lName, 1);
+                this->xml_namespace_.processName (attname, uri, lName, true);
                 if (attributes.addAttribute (uri, lName, attname,
                                              default_attribute_type,
                                              attvalue) == -1)
@@ -874,13 +874,13 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
   size_t cdata_length {};
 
   // Parse element contents.
-  while (1)
+  while (true)
     {
       ACEXML_Char ch = this->get ();
       switch (ch)
         {
           case 0:
-            this->pop_context (1);
+            this->pop_context (true);
             break;
           case '<':
             // Push out old 'characters' event.
@@ -950,7 +950,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                     return 0;
                   }
                 default:              // a new nested element?
-                  this->parse_element (0);
+                  this->parse_element (false);
                   break;
               }
             break;
@@ -1041,7 +1041,7 @@ ACEXML_Parser::parse_cdata ()
   ACEXML_Char ch {};
   int datalen {};
   ACEXML_Char *cdata {};
-  while (1)
+  while (true)
     {
       ch = this->get ();
       // Anything goes except the sequence "]]>".
@@ -1081,7 +1081,7 @@ ACEXML_Parser::parse_entity_decl ()
   int is_GEDecl = 1;
   if (nextch == '%')            // This is a PEDecl.
     {
-      is_GEDecl = 0;
+      is_GEDecl = false;
       this->get ();             // consume the '%'
       if (this->skip_whitespace_count (&nextch) == 0)
         {
@@ -1281,7 +1281,7 @@ ACEXML_Parser::check_for_PE_reference ()
   if (fwd == 0)
     {
       this->get(); // Consume the 0
-      this->pop_context (0);
+      this->pop_context (false);
       fwd = this->peek();
     }
   if (fwd == '%')
@@ -1792,7 +1792,7 @@ ACEXML_Parser::parse_child (int skip_open_paren)
       {
         case '(':
           this->check_for_PE_reference ();
-          this->parse_child (0);
+          this->parse_child (false);
           break;
         default:
           this->check_for_PE_reference ();
@@ -1907,7 +1907,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
   ch = this->peek();
   if (ch == 'x')
     {
-      hex = 1;
+      hex = true;
       this->get ();
     }
   size_t i {};
@@ -1987,7 +1987,7 @@ ACEXML_Parser::parse_attvalue (ACEXML_Char *&str)
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   ACEXML_Char ch = this->get ();
-  while (1)
+  while (true)
     {
       if (ch == quote)
         {
@@ -2047,7 +2047,7 @@ ACEXML_Parser::parse_attvalue (ACEXML_Char *&str)
             this->fatal_error (ACE_TEXT ("Illegal '<' in AttValue"));
             break;
           case 0:
-            this->pop_context (1);
+            this->pop_context (true);
             break;
           default:
             this->obstack_.grow (ch);
@@ -2310,7 +2310,7 @@ ACEXML_Parser::parse_entity_value (ACEXML_Char *&str)
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   ACEXML_Char ch = this->get ();
-  while (1)
+  while (true)
     {
       if (ch == quote)
         {
@@ -2353,7 +2353,7 @@ ACEXML_Parser::parse_entity_value (ACEXML_Char *&str)
             this->obstack_.grow (ch);
             break;
           case 0:
-            this->pop_context (0);
+            this->pop_context (false);
             break;
           default:
             this->obstack_.grow (ch);
@@ -2887,7 +2887,7 @@ ACEXML_Parser::parse_xml_decl ()
             {
               if (ACE_OS::strcmp (astring, ACE_TEXT ("yes")) == 0)
               {
-                this->standalone_ = 1;
+                this->standalone_ = true;
               }
               fwd = this->skip_whitespace();
             }
@@ -3013,11 +3013,11 @@ ACEXML_Parser::reset ()
   this->external_PE_.reset();
   this->notations_.reset();
   this->ref_state_ = ACEXML_ParserInt::INVALID;
-  this->external_subset_ = 0;
+  this->external_subset_ = false;
   this->external_entity_ = 0;
-  this->has_pe_refs_ = 0;
-  this->standalone_ = 0;
-  this->external_dtd_ = 0;
-  this->internal_dtd_ = 0;
+  this->has_pe_refs_ = false;
+  this->standalone_ = false;
+  this->external_dtd_ = false;
+  this->internal_dtd_ = false;
 }
 

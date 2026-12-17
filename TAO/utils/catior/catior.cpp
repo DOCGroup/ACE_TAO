@@ -30,7 +30,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
       while ((opt = get_opt ()) != EOF)
         {
           // some arguments have been supplied
-          have_argument = 1;
+          have_argument = true;
           switch (opt)
             {
             case 'n':
@@ -191,7 +191,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!ifstr.eof ())
                       {
@@ -229,7 +229,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!feof (ifstr))
                       {
@@ -319,7 +319,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!cin.eof ())
                       {
@@ -356,7 +356,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!feof (ifstr))
                       {

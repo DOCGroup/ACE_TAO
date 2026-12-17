@@ -108,7 +108,7 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies ()
   // In case we are still pushing, don't cleanup the proxies
   if (this->busy_count_ != 0)
     {
-      this->cleanup_posted_ = 1;
+      this->cleanup_posted_ = true;
       return;
     }
 
@@ -180,7 +180,7 @@ TAO_EC_Gateway_IIOP::reconnect_consumer_ec()
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -201,7 +201,7 @@ TAO_EC_Gateway_IIOP::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -520,13 +520,13 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
 
     if (this->busy_count_ == 0 && this->cleanup_posted_ != 0)
       {
-        this->cleanup_posted_ = 0;
+        this->cleanup_posted_ = false;
         this->cleanup_consumer_proxies_i ();
       }
 
     if (this->busy_count_ == 0 && this->update_posted_ != 0)
       {
-        this->update_posted_ = 0;
+        this->update_posted_ = false;
         this->update_consumer_i (this->c_qos_);
       }
   }

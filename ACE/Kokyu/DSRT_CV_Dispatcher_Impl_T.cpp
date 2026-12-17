@@ -278,7 +278,7 @@ template <class DSRT_Scheduler_Traits> int
 DSRT_CV_Dispatcher_Impl<DSRT_Scheduler_Traits>::
 shutdown_i ()
 {
-  this->shutdown_flagged_ = 1;
+  this->shutdown_flagged_ = true;
   return 0;
 }
 

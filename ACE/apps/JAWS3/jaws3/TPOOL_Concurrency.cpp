@@ -11,8 +11,8 @@
 
 JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
   : number_of_threads_ (5)
-  , shutdown_task_ (0)
-  , error_ (0)
+  , shutdown_task_ (false)
+  , error_ (false)
 {
   char const *value = JAWS_Options::instance ()->getenv ("JAWS_TPOOL_THREADS");
   if (value != nullptr)
@@ -35,8 +35,8 @@ JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
   if (r < 0)
     {
       // ACE_ERROR
-      this->error_ = 1;
-      this->shutdown_task_ = 1;
+      this->error_ = true;
+      this->shutdown_task_ = true;
     }
 }
 
@@ -75,7 +75,7 @@ JAWS_TPOOL_Concurrency::getq (JAWS_Protocol_Handler *&ph)
       if (ph == nullptr)
         {
           // Shutdown this task;
-          this->shutdown_task_ = 1;
+          this->shutdown_task_ = true;
           if (this->number_of_threads_ && this->number_of_threads_-- > 1)
             {
               task->putq (mb);

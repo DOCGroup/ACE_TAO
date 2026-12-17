@@ -428,7 +428,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
     }
     catch (...) {
-        assert (0);  // Unexpected exception, dump core
+        assert (false);  // Unexpected exception, dump core
     }
     return 0;
 }

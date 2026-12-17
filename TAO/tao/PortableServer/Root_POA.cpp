@@ -1114,7 +1114,7 @@ TAO_Root_POA::activate_object_i (PortableServer::Servant servant,
 PortableServer::ObjectId *
 TAO_Root_POA::activate_object (PortableServer::Servant servant)
 {
-  while (1)
+  while (true)
     {
       bool wait_occurred_restart_call {};
 
@@ -1144,7 +1144,7 @@ void
 TAO_Root_POA::activate_object_with_id (PortableServer::ObjectId const &id,
                                        PortableServer::Servant servant)
 {
-  while (1)
+  while (true)
     {
       bool wait_occurred_restart_call {};
 
@@ -1219,7 +1219,7 @@ TAO_Root_POA::check_for_valid_wait_for_completions (TAO_ORB_Core const &orb_core
         static_cast <TAO::Portable_Server::POA_Current_Impl *>
                     (TAO_TSS_Resources::instance ()->poa_current_impl_);
 
-      while (1)
+      while (true)
         {
           // If wait_for_completion is TRUE and the current thread is
           // in an invocation context dispatched from some POA
@@ -1676,7 +1676,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
       poa_system_name.replace (poa_name_size,
                                poa_name_size,
                                (CORBA::Octet *) key_data + starting_at,
-                               0);
+                               false);
 
       starting_at += poa_name_size;
     }
@@ -1721,7 +1721,7 @@ TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
                   TAO::ObjectKey (buffer_size,
                                   buffer_size,
                                   buffer,
-                                  1),
+                                  true),
                   nullptr);
 
   return key;
@@ -1842,7 +1842,7 @@ TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return 1;
+  return true;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }

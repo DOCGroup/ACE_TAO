@@ -42,7 +42,7 @@ Server<Servant>::parse_args ()
         this->ior_output_file_ = get_opts.opt_arg ();
         break;
       case 'n': //Use naming service
-        this->naming_ = 1;
+        this->naming_ = true;
         break;
       case 'i': // For Testing the InterOperable Naming Service.
         this->ins_ = get_opts.opt_arg ();
@@ -304,7 +304,7 @@ Client<ServerInterface>::parse_args ()
         this->ior_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
         break;
       case 'n': // Use naming service
-        this->naming_ = 1;
+        this->naming_ = true;
         break;
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
@@ -316,7 +316,7 @@ Client<ServerInterface>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->do_shutdown_ = 1;
+        this->do_shutdown_ = true;
         break;
       case 'h':  // display help for use of the client.
         ACE_ERROR_RETURN ((LM_ERROR,

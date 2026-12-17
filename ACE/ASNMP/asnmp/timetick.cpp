@@ -87,7 +87,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_INT32:           // implied cast int -> uint
           this->smival.value.uNumber =
                 ((TimeTicks &)in_val).smival.value.uNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }

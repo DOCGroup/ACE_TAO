@@ -66,7 +66,7 @@ TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
   // be collocated, but we still need to send the request out on
   // the network to see if there are any other servants in the
   // group.
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int

@@ -253,7 +253,7 @@ TAO::SSLIOP::Connector::make_secure_profile ()
   TAO_Profile *profile {};
   ACE_NEW_THROW_EX (profile,
                     TAO_SSLIOP_Profile (this->orb_core (),
-                                          1), // SSL component
+                                          true), // SSL component
                     CORBA::NO_MEMORY (
                       CORBA::SystemException::_tao_minor_code (
                         TAO::VMCID,
@@ -269,7 +269,7 @@ TAO::SSLIOP::Connector::corbaloc_scan (char const *endpoint, size_t &len)
    int ssl_only = 0;
    if (this->check_prefix (endpoint) == 0)
    {
-       ssl_only = 1;
+       ssl_only = true;
    }
    else
    {

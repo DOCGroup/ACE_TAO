@@ -157,7 +157,7 @@ int TAO::FT_FaultNotifier_i::parse_args (int argc, ACE_TCHAR * argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = 1;
+        this->quit_on_idle_ = true;
         break;
       }
       case '?':
@@ -197,7 +197,7 @@ void TAO::FT_FaultNotifier_i::_remove_ref ()
   ORBSVCS_ERROR ((LM_ERROR,
     "FaultNotifier (%P|%t) _remove_ref setting gone\n"
   ));
-  this->gone_ = 1;
+  this->gone_ = true;
 }
 
 int TAO::FT_FaultNotifier_i::fini ()
@@ -231,7 +231,7 @@ int TAO::FT_FaultNotifier_i::fini ()
       // RM may be down.
     }
 
-    this->registered_ = 0;
+    this->registered_ = false;
   }
   return 0;
 }
@@ -374,7 +374,7 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
           ORBSVCS_DEBUG ((LM_DEBUG,
             "FaultNotifier registered with ReplicationManager.\n"
             ));
-          this->registered_ = 1;
+          this->registered_ = true;
         }
         else
         {
@@ -657,7 +657,7 @@ void TAO::FT_FaultNotifier_i::disconnect_consumer (FT::FaultNotifier::ConsumerId
         static_cast<unsigned int> (this->consumer_disconnects_)
         ));
       this->poa_->deactivate_object (this->object_id_.in ());
-      this->quitting_ = 1;
+      this->quitting_ = true;
     }
   }
 

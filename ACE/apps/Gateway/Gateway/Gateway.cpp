@@ -211,7 +211,7 @@ Gateway::parse_connection_config_file ()
        connection_file.read_entry (pci, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       // First time in check.
       if (previous_connection_id == 0)
@@ -302,7 +302,7 @@ Gateway::parse_consumer_config_file ()
        consumer_file.read_entry (cci_entry, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       if (Options::instance ()->enabled (Options::DEBUGGING))
         {

@@ -356,14 +356,14 @@ Controller_impl::
     std::ofstream afile (m_asset_file.in ());
     if (!afile) {
         std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-        assert (0);
+        assert (false);
     }
     AssetMap::iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++) {
         afile << i->first << std::endl;
         if (!afile) {
             std::cerr << "Cannot update " << m_asset_file.in () << std::endl;
-            assert (0);
+            assert (false);
         }
         delete i->second;
     }
@@ -747,7 +747,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
     }
     catch (...) {
-        assert (0);  // Uncaught exception, dump core
+        assert (false);  // Uncaught exception, dump core
     }
     return 0;
 }

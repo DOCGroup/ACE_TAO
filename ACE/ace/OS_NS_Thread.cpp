@@ -281,9 +281,9 @@ ACE_TSS_Emulation::is_key (ACE_thread_key_t key)
   if (tss_keys_used_ != 0 &&
       tss_keys_used_->is_set (key) == 1)
   {
-    return 1;
+    return true;
   }
-  return 0;
+  return false;
 }
 
 void *

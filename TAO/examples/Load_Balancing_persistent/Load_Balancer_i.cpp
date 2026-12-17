@@ -75,7 +75,7 @@ Object_Group_Factory_i::make_round_robin (char const *id)
         }
     }
 
-  return this->make_group (0,
+  return this->make_group (false,
                            id);
 }
 
@@ -160,7 +160,7 @@ Object_Group_Factory_i::make_random (char const *id)
         }
     }
 
-  return this->make_group (1,
+  return this->make_group (true,
                            id);
 }
 
@@ -469,13 +469,13 @@ Object_Group_Factory_i::list_groups (int random)
 Load_Balancer::Group_List *
 Object_Group_Factory_i::round_robin_groups ()
 {
-  return list_groups (0);
+  return list_groups (false);
 }
 
 Load_Balancer::Group_List *
 Object_Group_Factory_i::random_groups ()
 {
-  return list_groups (1);
+  return list_groups (true);
 }
 
 void

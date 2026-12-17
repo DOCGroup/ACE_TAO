@@ -154,7 +154,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
     else
       {
         // Last or only identifier
-        done = 1;
+        done = true;
       }
   }
   while (!done);

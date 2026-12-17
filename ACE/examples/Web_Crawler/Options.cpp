@@ -17,11 +17,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   this->hostname_ = ACE_TEXT ("www.cs.wustl.edu");
   this->uri_ = ACE_TEXT ("index.html");
-  this->recurse_ = 0;
-  this->debug_ = 0;
+  this->recurse_ = false;
+  this->debug_ = false;
   this->timeout_.sec (ACE_DEFAULT_TIMEOUT);
   this->url_filter_ = nullptr;
-  this->verbose_ = 0;
+  this->verbose_ = false;
   this->order_ = ACE_TEXT ("FIFO");
   this->port_no_ = ACE_DEFAULT_HTTP_PORT;
 

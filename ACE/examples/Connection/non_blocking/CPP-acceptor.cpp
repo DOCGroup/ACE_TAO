@@ -232,7 +232,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
       if (this->accept (&sh,
                         nullptr,
                         this->options_,
-                        0) == -1)
+                        false) == -1)
         {
           if (errno == EWOULDBLOCK
               && this->reactor ())

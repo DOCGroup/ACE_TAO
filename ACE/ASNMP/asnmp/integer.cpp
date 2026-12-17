@@ -30,7 +30,7 @@ SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber = i;
   smival.syntax = sNMP_SYNTAX_UINT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 // copy constructor
@@ -63,7 +63,7 @@ int SnmpUInt32::valid() const
 SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
 {
   smival.value.uNumber = i;
-  valid_flag = 1;
+  valid_flag = true;
   return *this;
 }
 
@@ -87,7 +87,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_INT32:           // implied cast int -> uint
           this->smival.value.uNumber =
               ((SnmpUInt32 &)in_val).smival.value.uNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }
@@ -126,7 +126,7 @@ SnmpInt32::SnmpInt32 (long const i)
 {
   smival.value.sNumber = i;
   smival.syntax = sNMP_SYNTAX_INT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 // constructor with value
@@ -167,7 +167,7 @@ SnmpInt32 &SnmpInt32::operator= (long const i)
 SnmpInt32 &SnmpInt32::operator= (SnmpInt32 const &uli)
 {
   this->smival.value.sNumber = uli.smival.value.sNumber;
-  valid_flag = 1;
+  valid_flag = true;
   return *this;
 }
 
@@ -191,7 +191,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_TIMETICKS:       // implied cast uint -> int
           this->smival.value.sNumber =
                 ((SnmpInt32 &)in_val).smival.value.sNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }

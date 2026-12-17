@@ -757,7 +757,7 @@ Client::svc ()
 
   if (thr_mgr ())
     {
-      thr_mgr ()->exit (status, 1);
+      thr_mgr ()->exit (status, true);
     }
   else
   {

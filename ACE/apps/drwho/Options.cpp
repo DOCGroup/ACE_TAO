@@ -112,11 +112,11 @@ Options::set_options (int argc, char *argv[])
                           Options::program_name,
                           1));
             }
-          add_default_hosts = 0;
+          add_default_hosts = false;
           break;
         case 'H':
           Multicast_Manager::add_host (getopt.opt_arg ());
-          add_default_hosts = 0;
+          add_default_hosts = false;
           break;
         case 'h':
           Options::print_usage_and_die (1);

@@ -1345,7 +1345,7 @@ ACE_Bounded_Set<T>::insert (T const &item)
   if (first_free > -1)   // If we found a free spot let's reuse it.
     {
       this->search_structure_[first_free].item_ = item;
-      this->search_structure_[first_free].is_free_ = 0;
+      this->search_structure_[first_free].is_free_ = false;
       return 0;
     }
   else if (i < this->max_size_) // Insert at the end of the active portion.

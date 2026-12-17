@@ -268,7 +268,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::bind (
   ACE_TRACE ("ACE_Local_Name_Space::bind");
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
-  return this->shared_bind (name, value, type, 0);
+  return this->shared_bind (name, value, type, false);
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
@@ -280,7 +280,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::rebind (
   ACE_TRACE ("ACE_Local_Name_Space::rebind");
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
-  return this->shared_bind (name, value, type, 1);
+  return this->shared_bind (name, value, type, true);
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int

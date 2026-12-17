@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // has not been installed yet, this call should fail.
       find_non_existant_POA (root_poa.in (),
                              "firstPOA",
-                             1);
+                             true);
 
       // Get a TAO_Adapter_Activator reference
       Adapter_Activator activator (poa_manager.in ());
@@ -91,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // the activate (if not found) flag is 0.
       find_non_existant_POA (root_poa.in (),
                              "thirdPOA",
-                             0);
+                             false);
 
       // Get the names of all the POAs
       CORBA::String_var root_poa_name =

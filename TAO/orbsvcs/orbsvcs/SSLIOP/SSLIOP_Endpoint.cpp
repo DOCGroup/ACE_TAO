@@ -78,8 +78,8 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   // Invalidate the Addr until the first attempt to use it is made.
   this->object_addr_.set_type (-1);
 
-  this->trust_.trust_in_target = 1;
-  this->trust_.trust_in_client = 1;
+  this->trust_.trust_in_target = true;
+  this->trust_.trust_in_client = true;
 }
 
 TAO_SSLIOP_Endpoint &
@@ -303,7 +303,7 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->qop_ = q;
   this->trust_ = t;
   this->credentials_ = TAO::SSLIOP::OwnCredentials::_duplicate (c);
-  this->credentials_set_ = 1;
+  this->credentials_set_ = true;
 
   // reset the hash value to force a recomputation.
   this->hash_val_ = 0;
@@ -336,7 +336,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
 
   if (endpoint == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if ((this->ssl_component ().port != 0
@@ -344,7 +344,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
        && this->ssl_component ().port != endpoint->ssl_component ().port)
        || this->qop () < endpoint->qop ())
   {
-    return 0;
+    return false;
   }
 
   // Comparing the underlying iiop endpoints is wrong, as their port
@@ -353,15 +353,15 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
   // comments in the hash() method
   if (this->iiop_endpoint() == nullptr || endpoint->iiop_endpoint() == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if ((std::strcmp (this->iiop_endpoint()->host (), endpoint->iiop_endpoint()->host ()) != 0))
   {
-    return 0;
+    return false;
   }
 
-  return 1;
+  return true;
 }
 
 TAO_Endpoint *

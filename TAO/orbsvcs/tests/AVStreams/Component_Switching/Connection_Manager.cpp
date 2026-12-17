@@ -113,7 +113,7 @@ Connection_Manager::find_receivers ()
 
   if (!CORBA::is_nil (iterator.in ()))
     {
-      CORBA::Boolean more = 1;
+      CORBA::Boolean more = true;
 
       // Check to see if there are more receivers listed.
       while (more)
@@ -249,7 +249,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
       // We reach here if there was no exception raised in <resolve>.
       // Therefore, there must be a valid sender context available.
       //
-      sender_context_exists = 1;
+      sender_context_exists = true;
 
       this->sender_context_ =
         CosNaming::NamingContext::_narrow (object.in ());

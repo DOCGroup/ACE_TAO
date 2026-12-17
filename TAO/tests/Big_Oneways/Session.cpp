@@ -70,7 +70,7 @@ Session::svc ()
             return 0;
           }
       }
-      this->terminate (1);
+      this->terminate (true);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -155,7 +155,7 @@ Session::start (Test::Session_List const &other_sessions)
 
   /// None of the threads are running, this session is useless at
   /// this point, report the problem and destroy the local objects
-  this->terminate (0);
+  this->terminate (false);
 }
 
 void
@@ -186,7 +186,7 @@ Session::receive_payload (Test::Payload const &the_payload)
     if (this->expected_messages_ < 100)
       verbose = (this->expected_messages_ % 10 == 0);
     if (this->expected_messages_ < 5)
-      verbose = 1;
+      verbose = true;
 
     if (verbose)
       {
@@ -202,7 +202,7 @@ Session::receive_payload (Test::Payload const &the_payload)
       return;
     }
   }
-  this->terminate (1);
+  this->terminate (true);
 }
 
 void
@@ -225,7 +225,7 @@ Session::more_work () const
       || this->running_ == 0)
     return 1;
 
-  return 0;
+  return false;
 }
 
 void

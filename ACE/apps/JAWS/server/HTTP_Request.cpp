@@ -143,7 +143,7 @@ HTTP_Request::parse_request_line (char *const request_line)
   char *lasts {}; // for strtok_r
 
   // Get the request type.
-  this->got_request_line_ = 1;
+  this->got_request_line_ = true;
 
   if (this->method (ACE_OS::strtok_r (buf, " \t", &lasts))
       && this->uri (ACE_OS::strtok_r (nullptr, " \t", &lasts)))
@@ -584,7 +584,7 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
           extra_path_info = ACE_OS::strstr (extra_path_info, ".cgi");
           continue;
         }
-      this->cgi_ = 1;
+      this->cgi_ = true;
       break;
     }
 

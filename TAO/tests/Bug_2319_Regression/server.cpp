@@ -197,7 +197,7 @@ void ST_AMH_Server::run_event_loop ()
   try
     {
       ACE_Time_Value period (1, 0);
-      while (1)
+      while (true)
         {
           this->orb_->perform_work (std::addressof (period));
 

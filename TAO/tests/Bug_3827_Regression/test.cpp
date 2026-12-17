@@ -73,7 +73,7 @@ public:
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("ERROR: Unexpected exception.\n")));
-        status = 1;
+        status = true;
       }
     return 0;
   }

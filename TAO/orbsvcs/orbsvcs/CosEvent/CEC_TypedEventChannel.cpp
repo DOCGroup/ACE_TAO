@@ -34,7 +34,7 @@ TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr, TAO
     {
       this->factory_ =
         ACE_Dynamic_Service<TAO_CEC_Factory>::instance ("CEC_Factory");
-      this->own_factory_ = 0;
+      this->own_factory_ = false;
       ACE_ASSERT (this->factory_ != nullptr);
     }
 
@@ -532,7 +532,7 @@ TAO_CEC_TypedEventChannel::destroy ()
 {
   if (!destroyed_)
     {
-      destroyed_ = 1;
+      destroyed_ = true;
       this->shutdown ();
     }
 }

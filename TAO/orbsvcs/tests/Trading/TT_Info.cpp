@@ -275,13 +275,13 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
           ACE_OS::strcmp (current_arg, ACE_TEXT("-federate")) == 0)
         {
           arg_shifter.consume_arg ();
-          this->federated_ = 1;
+          this->federated_ = true;
         }
       else if (ACE_OS::strcmp (current_arg, ACE_TEXT("-q")) == 0 ||
                ACE_OS::strcmp (current_arg, ACE_TEXT("-quiet")) == 0)
         {
           arg_shifter.consume_arg ();
-          this->quiet_ = 1;
+          this->quiet_ = true;
         }
       else if (ACE_OS::strcmp (current_arg, ACE_TEXT("-i")) == 0 ||
                ACE_OS::strcmp (current_arg, ACE_TEXT("-iorfile")) == 0)

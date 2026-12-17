@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              server->shutdown_now (0);
+              server->shutdown_now (false);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
@@ -147,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              server->shutdown_now (1);
+              server->shutdown_now (true);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
@@ -156,7 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (do_suicide)
         {
-          (void) server->test_method (1, 0, callback.in ());
+          (void) server->test_method (true, false, callback.in ());
           // The shutdown callback could arrive after this twoway invocation
           // returned. Wait for it shutdown callback and abort,
           // otherwise it will timeout (in run_test.pl).
@@ -164,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (do_self_shutdown)
         {
-          (void) server->test_method (1, 1, callback.in ());
+          (void) server->test_method (true, true, callback.in ());
         }
 
       if (do_shutdown)

@@ -143,7 +143,7 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
 
   ACE_CString ior;
 
-  ior.set (string, std::strlen (string), 1);
+  ior.set (string, std::strlen (string), true);
 
   // Find out where the protocol ends
   ACE_CString::size_type ior_index = ior.find ("://");

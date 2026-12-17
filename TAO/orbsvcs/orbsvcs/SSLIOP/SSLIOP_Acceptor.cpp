@@ -358,7 +358,7 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
@@ -368,11 +368,11 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       if (iiop->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -547,7 +547,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
                                         0, 0, 0, 1,
                                         this->reuse_addr_) != -1)
             {
-              found_a_port = 1;
+              found_a_port = true;
               break;
             }
         }

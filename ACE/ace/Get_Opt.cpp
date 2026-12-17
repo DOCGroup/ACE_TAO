@@ -148,11 +148,11 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
           this->ordering_ = RETURN_IN_ORDER;
           break;
         case ':':
-          this->has_colon_ = 1;
+          this->has_colon_ = true;
           break;
         default:
           // Quit as soon as we see something else...
-          done = 1;
+          done = true;
           break;
         }
     }

@@ -234,7 +234,7 @@ TAO_FlowSpec_Entry::set_protocol ()
       }
       if (IN_CLASSD (inet_addr->get_ip_address ()))
         {
-          this->is_multicast_ = 1;
+          this->is_multicast_ = true;
           switch (this->protocol_)
             {
             case TAO_AV_Core::TAO_AV_UDP:
@@ -358,7 +358,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
                     }
 
-                    this->is_multicast_ = 1;
+                    this->is_multicast_ = true;
                     switch (this->protocol_)
                       {
                       case TAO_AV_Core::TAO_AV_UDP:
@@ -467,7 +467,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
                     }
 
-                    this->is_multicast_ = 1;
+                    this->is_multicast_ = true;
                     switch (this->protocol_)
                       {
                       case TAO_AV_Core::TAO_AV_UDP:

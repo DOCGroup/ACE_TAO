@@ -833,7 +833,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
           FILE* output_stream = ACE_OS::fopen (file_name, ACE_TEXT ("a"));
 
-          ACE_LOG_MSG->msg_ostream (output_stream, 1);
+          ACE_LOG_MSG->msg_ostream (output_stream, true);
 
 #else /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
@@ -857,7 +857,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
           if (!output_stream->bad ())
             {
-              ACE_LOG_MSG->msg_ostream (output_stream, 1);
+              ACE_LOG_MSG->msg_ostream (output_stream, true);
             }
 
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
@@ -1549,7 +1549,7 @@ TAO_ORB_Core::fini ()
   try
     {
       // Shutdown the ORB and block until the shutdown is complete.
-      this->shutdown (1);
+      this->shutdown (true);
     }
   catch (const ::CORBA::Exception& ex)
     {
@@ -2158,7 +2158,7 @@ TAO_ORB_Core::create_object (TAO_Stub *stub)
       // The constructor sets the proxy broker as the
       // Remote one.
       ACE_NEW_RETURN (x,
-                      CORBA::Object (stub, 0),
+                      CORBA::Object (stub, false),
                       nullptr);
     }
 

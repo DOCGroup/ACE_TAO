@@ -1259,7 +1259,7 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
   //
   if (this->nested_processing_ == 0)
     {
-      this->nested_processing_ = 1;
+      this->nested_processing_ = true;
 
       CORBA::ULong value_tag {};
 

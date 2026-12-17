@@ -673,7 +673,7 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
   // If there is no owner, or <id> is the owner, return false.
   if ((this->owner () == nullptr) || this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
@@ -685,11 +685,11 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -700,11 +700,11 @@ ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
   if ((this->owner () != nullptr) &&
       this->owner ()->equal_client_id (id))
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -1076,7 +1076,7 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   if ((this->owner () == nullptr) ||
       this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
@@ -1088,11 +1088,11 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -1102,7 +1102,7 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
   // If there is no owner, return false.
   if (this->owner () == nullptr)
     {
-      return 0;
+      return false;
     }
 
   // A writer owns us.
@@ -1125,11 +1125,11 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 void

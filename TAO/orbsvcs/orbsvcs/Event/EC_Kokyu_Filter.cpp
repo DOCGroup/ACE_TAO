@@ -23,7 +23,7 @@ TAO_EC_Kokyu_Filter::
   this->adopt_child (this->body_);
 
 #if 1 //by VS
-this->rt_info_computed_ = 1;
+this->rt_info_computed_ = true;
 #endif
 }
 
@@ -276,5 +276,5 @@ TAO_EC_Kokyu_Filter::init_rt_info ()
               info->entry_point.in ()));
 #endif /* 0 */
 
-  this->rt_info_computed_ = 1;
+  this->rt_info_computed_ = true;
 }

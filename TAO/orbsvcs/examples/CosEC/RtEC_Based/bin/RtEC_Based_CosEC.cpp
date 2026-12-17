@@ -51,7 +51,7 @@ RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'r':
-          this->remote_rtec_ = 1;
+          this->remote_rtec_ = true;
           break;
 
         case 'e':

@@ -7,13 +7,13 @@ Startup_Callback::Startup_Callback ()
 int
 Startup_Callback::process_has_started (Test::Process_out the_process)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, 0);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, false);
   if (!CORBA::is_nil (this->process_.in ()))
     {
       the_process = Test::Process::_duplicate (this->process_.in ());
-      return 1;
+      return true;
     }
-  return 0;
+  return false;
 }
 
 void

@@ -31,11 +31,11 @@ TP_Logging_Handler::handle_close (ACE_HANDLE handle,
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
     if (queued_count_ == 0)
       {
-        close_now = 1;
+        close_now = true;
       }
     else
     {
-      deferred_close_ = 1;
+      deferred_close_ = true;
     }
   } else {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);

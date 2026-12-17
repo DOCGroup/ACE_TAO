@@ -41,7 +41,7 @@ Headers::parse_header_line (char * const header_line)
 
   if (ptr == header_line)
     {
-      this->done_ = 1;
+      this->done_ = true;
       return;
     }
 

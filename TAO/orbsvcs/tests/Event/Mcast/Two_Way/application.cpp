@@ -260,7 +260,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
       throw CORBA::INTERNAL ();
     }
 
-  this->initialized_ = 1;
+  this->initialized_ = true;
 }
 
 int
@@ -469,7 +469,7 @@ Heartbeat_Application::shutdown ()
     return;
   }
 
-  this->initialized_ = 0;
+  this->initialized_ = false;
 
   // Deregister from Reactor.
   this->stop_timeouts ();
@@ -549,7 +549,7 @@ parse_args (int argc, ACE_TCHAR ** argv)
       switch (opt)
         {
         case 'd':
-          destroy_ec_flag = 1;
+          destroy_ec_flag = true;
           break;
 
         case '?':

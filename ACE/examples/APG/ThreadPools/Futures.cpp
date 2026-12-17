@@ -292,7 +292,7 @@ Manager::shut_down ()
     }
   while (iter.advance ());
 
-  shutdown_ = 1;
+  shutdown_ = true;
 
   return 0;
 }

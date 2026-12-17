@@ -18,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'x':
-        do_shutdown = 1;
+        do_shutdown = true;
         break;
 
       case '?':

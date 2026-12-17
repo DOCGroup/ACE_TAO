@@ -310,8 +310,8 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   if (separator != nullptr && separator < addr_tail)
     {
       // we have a port number
-      raw_host.set (addr_base, (separator - addr_base), 1);
-      raw_port.set (separator, (addr_tail - separator), 1);
+      raw_host.set (addr_base, (separator - addr_base), true);
+      raw_port.set (separator, (addr_tail - separator), true);
     }
   else
     {

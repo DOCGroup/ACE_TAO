@@ -63,7 +63,7 @@ parse_args (int argc, ACE_TCHAR * argv[])
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        do_shutdown = true;
         break;
 
       case 'k':

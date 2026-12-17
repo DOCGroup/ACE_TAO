@@ -23,7 +23,7 @@ Server_Task::svc ()
         }
       catch (CORBA::Exception const &)
         {
-          stop_loop = 1;
+          stop_loop = true;
         }
     }
   return 0;

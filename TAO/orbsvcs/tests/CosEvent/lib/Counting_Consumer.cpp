@@ -144,7 +144,7 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
 {
   if (CORBA::is_nil (this->supplier_proxy_.in ()))
     {
-      has_event = 0;
+      has_event = false;
       return nullptr;
     }
 
@@ -215,7 +215,7 @@ void
 CEC_Counting_Consumer_Task::stop ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->stop_flag_ = 1;
+  this->stop_flag_ = true;
 }
 
 CORBA::ULong

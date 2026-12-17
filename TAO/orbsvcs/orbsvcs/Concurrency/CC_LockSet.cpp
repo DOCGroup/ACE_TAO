@@ -70,7 +70,7 @@ CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr)
       if (this->compatible_[i][mr] == 0)
         return 0;
 
-  return 1;
+  return true;
 }
 
 // Locks the lock in the desired mode. Blocks until success.
@@ -208,7 +208,7 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
 int
 CC_LockSet::lock_i (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
   // If the lock is not compatible with the locks we hold allready or
   // there is lock requests in the queue we cannot grant the lock and
   // thus we queue the request. Otherwise update the lock count.
@@ -217,7 +217,7 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
       // Put the lock mode in the queue
       lock_queue_.enqueue_tail (lm);
       this->dump ();
-      return 1; // Lock the semaphore.
+      return true; // Lock the semaphore.
     }
   else
   {
@@ -225,19 +225,19 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
   }
 
   this->dump ();
-  return 0;
+  return false;
 }
 
 int
 CC_LockSet::try_lock_i (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
   // If the lock we try is compatible with the locks we hold we just
   // opdates the count. Otherwise we return false.
   if (compatible (lm) == 0)
     {
       this->dump ();
-      return 0;
+      return false;
     }
   else
   {
@@ -245,14 +245,14 @@ CC_LockSet::try_lock_i (CC_LockModeEnum lm)
   }
 
   this->dump ();
-  return 1;
+  return true;
 }
 
 int
 CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
                           CC_LockModeEnum lm_new)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
   // If the new mode is compatible with the modes we hold we change
   // the counts for the two locks. If not we must queue the new
   // request. We can decrement the count for the old mode without
@@ -265,14 +265,14 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
     {
       lock_[lm_new]++;
       this->dump ();
-      return 0;
+      return false;
     }
   else
     {
       lock_[lm_held]++;
       lock_queue_.enqueue_tail (lm_new);
       this->dump ();
-      return 1;
+      return true;
     }
 }
 

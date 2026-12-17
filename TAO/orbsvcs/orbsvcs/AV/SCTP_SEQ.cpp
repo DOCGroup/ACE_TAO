@@ -500,7 +500,7 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
   ACE_Multihomed_INET_Addr remote_multi_addr;
   remote_multi_addr.set (inet_addr->get_port_number (),
                          inet_addr->get_ip_address (),
-                         1,
+                         true,
                          nullptr,
                          0);
 
@@ -541,7 +541,7 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
     {
       local_addr.set (addr->get_port_number (),
                       addr->get_ip_address (),
-                      1,
+                      true,
                       nullptr,
                       entry->num_peer_sec_addrs ());
     }
@@ -762,7 +762,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
           // DSCP value can only be 6 bits wide
           if(!((dscp >= 0) && (dscp <= 63)))
             {
-              dscp_flag = 0;
+              dscp_flag = false;
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               return -1;
             }

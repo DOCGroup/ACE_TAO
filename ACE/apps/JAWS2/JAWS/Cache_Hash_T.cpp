@@ -25,7 +25,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::isprime (size_t number) const
       d += 2;
     }
 
-  return 1;
+  return true;
 }
 
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> int

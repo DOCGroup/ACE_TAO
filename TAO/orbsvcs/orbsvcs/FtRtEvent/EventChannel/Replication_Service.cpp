@@ -42,7 +42,7 @@ namespace FTRTEC
       return 0;
     }
 
-    initialized = 1;
+    initialized = true;
     bool ami {};
 
     // Parse any service configurator parameters.

@@ -53,7 +53,7 @@ public:
   TP_Logging_Handler (ACE_Reactor *reactor)
     : Logging_Event_Handler (reactor),
       queued_count_ (0),
-      deferred_close_ (0) {}
+      deferred_close_ (false) {}
   TP_Logging_Handler (TP_Logging_Handler const &) = delete;
   TP_Logging_Handler (TP_Logging_Handler &&) = delete;
   TP_Logging_Handler &operator= (TP_Logging_Handler const &) = delete;

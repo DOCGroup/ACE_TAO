@@ -36,7 +36,7 @@ TAO_PG_GenericFactory::~TAO_PG_GenericFactory ()
       try
         {
           this->delete_object_i (factory_set,
-                                 1 /* Ignore exceptions */);
+                                 true /* Ignore exceptions */);
         }
       catch (CORBA::Exception const &)
         {
@@ -156,7 +156,7 @@ TAO_PG_GenericFactory::create_object (
   catch (CORBA::Exception const &)
     {
       this->delete_object_i (factory_set,
-                             1 /* Ignore exceptions */);
+                             true /* Ignore exceptions */);
 
       this->object_group_manager_.destroy_object_group (oid.in ());
 
@@ -197,7 +197,7 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
           TAO_PG_Factory_Set & factory_set = entry->int_id_;
 
           this->delete_object_i (factory_set,
-                                 0  /* Do not ignore exceptions */);
+                                 false  /* Do not ignore exceptions */);
 
           if (this->factory_map_.unbind (fcid) != 0)
           {
@@ -376,7 +376,7 @@ TAO_PG_GenericFactory::populate_object_group (
 
           // Do not allow the PortableGroup::MemberAlreadyPresent
           // exception to be propagated to this scope.
-          CORBA::Boolean const propagate_member_already_present = 0;
+          CORBA::Boolean const propagate_member_already_present = false;
 
           factory_node.factory_creation_id =
             this->create_member (object_group,
@@ -627,7 +627,7 @@ TAO_PG_GenericFactory::check_minimum_number_members (
 
           try
             {
-              CORBA::Boolean const propagate_member_already_present = 1;
+              CORBA::Boolean const propagate_member_already_present = true;
 
               node.factory_creation_id =
                 this->create_member (object_group,

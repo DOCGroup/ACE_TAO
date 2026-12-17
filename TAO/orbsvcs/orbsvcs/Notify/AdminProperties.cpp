@@ -74,7 +74,7 @@ TAO_Notify_AdminProperties::init ()
 CORBA::Boolean
 TAO_Notify_AdminProperties::queue_full ()
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->global_queue_lock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->global_queue_lock_, true);
 
   if (this->max_global_queue_length () == 0)
     {
@@ -84,7 +84,7 @@ TAO_Notify_AdminProperties::queue_full ()
     if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
       return 1;
 
-  return 0;
+  return false;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -118,7 +118,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->consumer_port (ACE_OS::atoi (get_opt.opt_arg ()));
         break;
       case 'd':
-        this->debugging_ = 1;
+        this->debugging_ = true;
         break;
       case 'H':
         this->high_water_mark (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -157,7 +157,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->thr_count (ACE_OS::atoi (get_opt.opt_arg ()));
         break;
       case 'v':
-        this->verbosity_ = 1;
+        this->verbosity_ = true;
         break;
       default:
         ACE_OS::fprintf (stderr, "%s\n"

@@ -66,7 +66,7 @@ ETCL_Interpreter::is_empty_string (char const *str)
 
       if (str[i] == '\0')
         {
-          return_value = 1;
+          return_value = true;
         }
     }
 

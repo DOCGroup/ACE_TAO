@@ -51,7 +51,7 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       ACE_CDR::Octet len {};
       if (! this->read_1 (cdr, &len))
       {
-        return 0;
+        return false;
       }
 
       ACE_ASSERT (len == 2); // no BOM present
@@ -60,7 +60,7 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           if (!this->read_array (cdr,
                                  reinterpret_cast<char *> (&sx),1,1,2))
           {
-            return 0;
+            return false;
           }
 
 #if defined (ACE_LITTLE_ENDIAN)
@@ -71,7 +71,7 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
 #else
           x = static_cast<ACE_CDR::WChar> (sx);
 #endif // ACE_LITTLE_ENDIAN
-          return 1;
+          return true;
     }
   else
     {
@@ -79,10 +79,10 @@ UTF16_UCS2_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       if (this->read_2 (cdr, &sx))
         {
           x = static_cast<ACE_CDR::WChar> (sx);
-          return 1;
+          return true;
         }
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -92,7 +92,7 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
   ACE_CDR::ULong len {};
   if (!this->read_4 (cdr, &len))
   {
-    return 0;
+    return false;
   }
 
   // A check for the length being too great is done later in the
@@ -156,7 +156,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
     {
       ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
 #if defined (ACE_LITTLE_ENDIAN)
-          must_swap = 1;
+          must_swap = true;
 #endif // ACE_LITTLE_ENDIAN
 
       for (size_t i = 0; i < length; ++i)
@@ -175,9 +175,9 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
         }
 #endif /* ACE_DISABLE_SWAP_ON_READ */
 
-      return 1;
+      return true;
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -187,7 +187,7 @@ UTF16_UCS2_Translator::read_wchar_array (ACE_InputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
 
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
@@ -196,10 +196,10 @@ UTF16_UCS2_Translator::read_wchar_array (ACE_InputCDR & cdr,
       for (size_t i = 0; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
         {
-          return 0;
+          return false;
         }
 
-      return 1;
+      return true;
     }
   else
   {
@@ -233,7 +233,7 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
         }
       else
       {
-        return 0;
+        return false;
       }
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) != 0)
@@ -245,7 +245,7 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
   else
     { // wchar is not allowed with GIOP 1.0.
       errno = EINVAL;
-      return 0;
+      return false;
     }
 }
 
@@ -295,7 +295,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
         }
     }
 
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -310,7 +310,7 @@ UTF16_UCS2_Translator::write_wchar_array (ACE_OutputCDR & cdr,
         if (this->write_wchar_i (cdr, x[i]) == 0)
           return 0;
 
-      return 1;
+      return true;
     }
 
   return this->write_wchar_array_i (cdr, x, length);
@@ -323,14 +323,14 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
   char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
@@ -339,7 +339,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
     {
       sb[i] = static_cast<ACE_UTF16_T> (x[i]);
     }
-  return 1;
+  return true;
 }
 
 ACE_CDR::Boolean
@@ -349,14 +349,14 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
   char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
       != 0)
     {
-      return 0;
+      return false;
     }
 
   ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
@@ -366,5 +366,5 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
       ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x[i]),
                        reinterpret_cast<char *> (&sb[i]));
     }
-  return 1;
+  return true;
 }

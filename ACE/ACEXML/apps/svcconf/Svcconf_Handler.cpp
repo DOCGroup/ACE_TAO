@@ -235,7 +235,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("module")) == 0)
     {
-      this->in_module_ = 0;
+      this->in_module_ = false;
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("streamdef")) == 0)
     {
@@ -337,13 +337,13 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("streamdef")) == 0)
     {
-      this->in_stream_def_ = 1;
+      this->in_stream_def_ = true;
       // @@ Set up stream service object
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("module")) == 0)
     {
-      this->in_stream_def_ = 0;
-      this->in_module_ = 1;
+      this->in_stream_def_ = false;
+      this->in_module_ = true;
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("resume")) == 0)
     {
@@ -618,11 +618,11 @@ ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
             {
               if (ACE_OS::strcmp (alist->getValue (i), ACE_TEXT ("inactive")) == 0)
                 {
-                  info->active (0);
+                  info->active (false);
                 }
               else if (ACE_OS::strcmp (alist->getValue (i), ACE_TEXT ("active")) == 0)
                 {
-                  info->active (1);
+                  info->active (true);
                 }
               else
                 {

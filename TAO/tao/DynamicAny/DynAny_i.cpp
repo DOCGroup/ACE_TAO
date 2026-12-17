@@ -106,7 +106,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
       this->any_ <<= static_cast<CORBA::ULongLong> (0);
       break;
     case CORBA::tk_boolean:
-      this->any_ <<= CORBA::Any::from_boolean (0);
+      this->any_ <<= CORBA::Any::from_boolean (false);
       break;
     case CORBA::tk_octet:
       this->any_ <<= CORBA::Any::from_octet (0);
@@ -437,7 +437,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
             if ((rstatus && lstatus) == 0)
               {
-                return 0;
+                return false;
               }
           }
         else
@@ -447,7 +447,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
             if ((rstatus && lstatus) == 0)
               {
-                return 0;
+                return false;
               }
           }
 
@@ -471,7 +471,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
             if ((rstatus && lstatus) == 0)
               {
-                return 0;
+                return false;
               }
           }
         else
@@ -483,7 +483,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
             if ((rstatus && lstatus) == 0)
               {
-                return 0;
+                return false;
               }
           }
 
@@ -506,14 +506,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                     {
-                      return 0;
+                      return false;
                     }
                   }
                 return 1; // If we get to here, all was equal
@@ -527,14 +527,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -548,14 +548,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -569,14 +569,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -590,14 +590,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -611,14 +611,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -632,14 +632,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -653,14 +653,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -674,14 +674,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -695,14 +695,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -716,14 +716,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -737,14 +737,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -758,14 +758,14 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
                 return 1; // If we get to here, all was equal
@@ -783,7 +783,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       break; // Cannot happen...
     }
 
-  return 0;
+  return false;
 }
 
 void

@@ -201,7 +201,7 @@ TAO_CEC_ProxyPullSupplier::cleanup_i ()
 {
   this->consumer_ =
     CosEventComm::PullConsumer::_nil ();
-  this->connected_ = 0;
+  this->connected_ = false;
 }
 
 CORBA::ULong
@@ -249,7 +249,7 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
         this->cleanup_i ();
 
         this->consumer_ = apply_policy (pull_consumer);
-        this->connected_ = 1;
+        this->connected_ = true;
 
         TAO_CEC_Unlock reverse_lock (*this->lock_);
 
@@ -265,7 +265,7 @@ TAO_CEC_ProxyPullSupplier::connect_pull_consumer (
       }
 
     this->consumer_ = apply_policy (pull_consumer);
-    this->connected_ = 1;
+    this->connected_ = true;
   }
 
   // Notify the event channel...

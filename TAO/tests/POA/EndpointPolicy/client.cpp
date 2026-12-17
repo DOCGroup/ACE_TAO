@@ -18,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'b':
-        bad_ior = 1;
+        bad_ior = true;
         break;
 
       case '?':

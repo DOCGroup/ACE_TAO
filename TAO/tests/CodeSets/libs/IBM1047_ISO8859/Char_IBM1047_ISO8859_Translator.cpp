@@ -26,7 +26,7 @@ IBM1047_ISO8859::read_char (ACE_InputCDR &in,
       x = to_IBM1047[(int) x];
       return 1;
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -68,10 +68,10 @@ IBM1047_ISO8859::read_char_array (ACE_InputCDR &in, ACE_CDR::Char *x, ACE_CDR::U
           x[i] = (unsigned char)to_IBM1047[static_cast<unsigned char> (x[i])];
         }
 
-      return 1;
+      return true;
     }
 
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -89,7 +89,7 @@ IBM1047_ISO8859::write_string (ACE_OutputCDR &out, ACE_CDR::ULong len, ACE_CDR::
       return this->write_char_array (out, x, len + 1);
     }
 
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -109,7 +109,7 @@ IBM1047_ISO8859::write_char_array (ACE_OutputCDR &out, ACE_CDR::Char const *x, A
       return true;
     }
 
-  this->good_bit(out, 0);
+  this->good_bit(out, false);
   return false;
 }
 

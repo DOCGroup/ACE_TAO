@@ -276,11 +276,11 @@ TAO_Codeset_Manager_i::isElementOf (CONV_FRAME::CodeSetId id,
     {
       if (id == cs_comp.conversion_code_sets[i])
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 /// Find the Intersection of Client and Server CCS's

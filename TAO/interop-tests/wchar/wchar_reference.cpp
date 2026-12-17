@@ -129,10 +129,10 @@ wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
         }
       if (wchar_reference::ref_warray[key][i] != test[i])
         {
-          return 0;
+          return false;
         }
     }
-  return 1;
+  return true;
 }
 
 int
@@ -185,25 +185,25 @@ wchar_reference::assign_warray (short ,
 const ACE_OS::WChar *
 wchar_reference::get_except (short )
 {
-  return 0;
+  return false;
 }
 
 int
 wchar_reference::match_wchar (short , ACE_OS::WChar )
 {
-  return 0;
+  return false;
 }
 
 int
 wchar_reference::match_wstring (short , ACE_OS::WChar const *)
 {
-  return 0;
+  return false;
 }
 
 int
 wchar_reference::match_warray (short , ACE_OS::WChar const *)
 {
-  return 0;
+  return false;
 }
 
 #endif // ACE_HAS_WCHAR

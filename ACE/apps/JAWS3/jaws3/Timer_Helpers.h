@@ -18,7 +18,7 @@ public:
     : completer_ (completer)
     , act_ (act)
     , interval_ (interval)
-    , expired_ (0)
+    , expired_ (false)
   {
   }
 

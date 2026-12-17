@@ -85,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           switch (opt)
             {
             case 't':
-              tss = 1;
+              tss = true;
               break;
             case 'n':
               iterations = ACE_OS::atoi (get_opt.opt_arg ());
@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               max_argument_size = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'q':
-              quiet = 1;
+              quiet = true;
               break;
             case '?':
             default:

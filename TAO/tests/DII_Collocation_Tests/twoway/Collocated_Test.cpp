@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         client_orb.set ("client_orb");
         break;
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case '?':
       default:

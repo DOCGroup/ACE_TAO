@@ -37,7 +37,7 @@ Persistent_Client_i::parse_args (int argc,
         this->height_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'r':
-        this->remove_ = 1;
+        this->remove_ = true;
         break;
       }
     }

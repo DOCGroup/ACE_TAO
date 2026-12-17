@@ -23,7 +23,7 @@ PM_Client::insert_protocol_info (Protocol_Record &protocol_record)
   if (np->get_active_count () < current_node->get_active_count ())
     {
       np->set_active_count (current_node->get_active_count ());
-      prp->is_active_ = 1;
+      prp->is_active_ = true;
     }
 
   if (np->get_inactive_count () < current_node->get_inactive_count())

@@ -228,7 +228,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
         {
-          return 1;
+          return true;
         }
 
       // Skip puntuaction char if neccesary.
@@ -243,7 +243,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
           break;
         }
     }
-  return 0;
+  return false;
 }
 
 int
@@ -251,7 +251,7 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
 {
   int ch;
 
-  line.set (nullptr, 0);
+  line.set (nullptr, false);
 
   while ((ch = ACE_OS::fgetc (fp)) != EOF && ch != ACE_TEXT ('\n'))
     {

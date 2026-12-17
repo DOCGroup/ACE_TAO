@@ -92,7 +92,7 @@ Input_Handler::cancel_timer (void *argument)
 int
 Input_Handler::shutdown_timer (void *)
 {
-  this->done_ = 1;
+  this->done_ = true;
   ACE_DEBUG ((LM_DEBUG,
               "Shutting down event loop\n"));
   return -1;

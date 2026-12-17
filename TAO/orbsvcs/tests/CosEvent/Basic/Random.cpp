@@ -105,8 +105,8 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
                                                   poa.in ());
-      attributes.consumer_reconnect = 1;
-      attributes.supplier_reconnect = 1;
+      attributes.consumer_reconnect = true;
+      attributes.supplier_reconnect = true;
 
       TAO_CEC_EventChannel ec_impl (attributes);
       ec_impl.activate ();

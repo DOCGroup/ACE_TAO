@@ -258,16 +258,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 's':
-        opt_select_reactor = 1;
+        opt_select_reactor = true;
         break;
       case 'w':
-        opt_wfmo_reactor = 1;
+        opt_wfmo_reactor = true;
         break;
       case 'm':
-        write_to_pipe_in_main = 1;
+        write_to_pipe_in_main = true;
         break;
       case 'c':
-        cancel_reads = 1;
+        cancel_reads = true;
         break;
       }
 

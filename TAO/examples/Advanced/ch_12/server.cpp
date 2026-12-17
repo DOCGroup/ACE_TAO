@@ -312,7 +312,7 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
   AssetMap::iterator i;
 
@@ -322,7 +322,7 @@ Controller_impl::
       if  (!afile)
         {
           std::cerr << "Cannot update " << m_asset_file.in () << std::endl;
-          assert (0);
+          assert (false);
         }
       delete i->second;
     }
@@ -330,7 +330,7 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot close " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
 }
 

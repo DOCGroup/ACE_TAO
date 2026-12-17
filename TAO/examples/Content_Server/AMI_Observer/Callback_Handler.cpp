@@ -81,7 +81,7 @@ void
 Callback_Handler::next_chunk_excep
   (::Messaging::ExceptionHolder *excep_holder)
 {
-  this->last_chunk_ = 1;
+  this->last_chunk_ = true;
 
   try
     {

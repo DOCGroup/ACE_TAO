@@ -161,7 +161,7 @@ CC_Client::run ()
       {
         ACE_DEBUG((LM_DEBUG, "Basic tests did not succeed\n"));
       }
-      tests_run = 1;
+      tests_run = true;
     }
 
   if (this->run_extended_tests_ && success == CC_SUCCESS)
@@ -171,7 +171,7 @@ CC_Client::run ()
       {
         ACE_DEBUG((LM_DEBUG, "Extended tests did not succeed\n"));
       }
-      tests_run = 1;
+      tests_run = true;
     }
 
   if(this->use_script_file_ && success == CC_SUCCESS)

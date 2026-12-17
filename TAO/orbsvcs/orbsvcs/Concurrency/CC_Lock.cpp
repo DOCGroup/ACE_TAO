@@ -67,7 +67,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  return 1;
+  return true;
 }
 
 void

@@ -220,7 +220,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
         }
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

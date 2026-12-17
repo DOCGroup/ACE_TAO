@@ -51,7 +51,7 @@ test_i::method ()
 
   if (this->called_self_ == 0)
     {
-      this->called_self_ = 1;
+      this->called_self_ = true;
 
       ACE_DEBUG ((LM_DEBUG,
                   "Calling self from %t\n"));

@@ -97,7 +97,7 @@ void AIO_Output_Handler::open
   reader_.read (*mb, 1);
   ACE_Sig_Action no_sigpipe ((ACE_SignalHandler) SIG_IGN);
   no_sigpipe.register_action (SIGPIPE, nullptr);
-  can_write_ = 1;
+  can_write_ = true;
   start_write (nullptr);
 }
 
@@ -107,7 +107,7 @@ void AIO_Output_Handler::start_write (ACE_Message_Block *mblk) {
     getq (mblk, &nonblock);
   }
   if (mblk != nullptr) {
-    can_write_ = 0;
+    can_write_ = false;
     if (writer_.write (*mblk, mblk->length ()) == -1)
     {
       ungetq (mblk);
@@ -121,7 +121,7 @@ void AIO_Output_Handler::handle_read_stream
   writer_.cancel ();
   ACE_OS::closesocket (result.handle ());
   handle (ACE_INVALID_HANDLE);
-  can_write_ = 0;
+  can_write_ = false;
   CLD_CONNECTOR::instance ()->reconnect ();
 }
 

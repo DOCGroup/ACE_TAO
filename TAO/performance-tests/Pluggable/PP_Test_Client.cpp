@@ -61,8 +61,8 @@ PP_Test_Client::PP_Test_Client (int shutdown)
     error_count_ (0),
     factory_ior_file_ (0),
     f_handle_ (ACE_INVALID_HANDLE),
-    only_void_ (0),
-    only_oneway_ (0)
+    only_void_ (false),
+    only_oneway_ (false)
 {
 }
 

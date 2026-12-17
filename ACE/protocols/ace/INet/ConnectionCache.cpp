@@ -172,7 +172,7 @@ namespace ACE
       {
         INET_TRACE ("ConnectionCache::claim_connection");
 
-        while (1)
+        while (true)
           {
             bool create_connection {};
             ConnectionCacheValue::State state = ConnectionCacheValue::CST_NONE;
@@ -223,7 +223,7 @@ namespace ACE
                                              ACE_TEXT ("awoken and retrying to claim connection\n")));
                   }
               }
-            while (0);
+            while (false);
 
             if (create_connection)
               {

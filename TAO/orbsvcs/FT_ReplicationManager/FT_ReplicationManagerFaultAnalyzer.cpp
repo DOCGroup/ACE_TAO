@@ -88,13 +88,13 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   if ((result == 0) && (item_count == 2))
   {
     // All objects at location failed.
-    fault_event_desc.all_at_location_failed = 1;
+    fault_event_desc.all_at_location_failed = true;
   }
 
   if ((result == 0) && (item_count == 3))
   {
     // All objects of type at location failed.
-    fault_event_desc.all_of_type_at_location_failed = 1;
+    fault_event_desc.all_of_type_at_location_failed = true;
     result = this->get_type_id (
       filterable[2].value, fault_event_desc.type_id.out());
   }
@@ -102,7 +102,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   if ((result == 0) && (item_count == 4))
   {
     // An object (replica) at a location failed.
-    fault_event_desc.object_at_location_failed = 1;
+    fault_event_desc.object_at_location_failed = true;
     result = this->get_type_id (
       filterable[2].value, fault_event_desc.type_id.out());
     if (result == 0)
@@ -365,7 +365,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
   // those of the primary.  If they match, it was a primary fault.
 
   int result {};
-  object_is_primary = 0;
+  object_is_primary = false;
 
   try
   {
@@ -415,7 +415,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
           failed_obj.in());
         if (equiv)
         {
-          object_is_primary = 1;
+          object_is_primary = true;
           result = 0;
         }
       }

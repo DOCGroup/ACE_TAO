@@ -19,7 +19,7 @@ namespace TAO
   {
     if (ior->_stubobj () == nullptr)
     {
-      return 0;
+      return false;
     }
 
     // We need to apply the property for every profile in the IOR
@@ -78,7 +78,7 @@ namespace TAO
       }
 
     // Success
-    return 1;
+    return true;
   }
 
   /*static*/ CORBA::Boolean

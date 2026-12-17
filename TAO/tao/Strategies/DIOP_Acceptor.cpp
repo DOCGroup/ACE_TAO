@@ -228,7 +228,7 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
@@ -244,7 +244,7 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         return 1;  // Collocated
     }
 
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int

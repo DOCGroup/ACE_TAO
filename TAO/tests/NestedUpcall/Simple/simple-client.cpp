@@ -75,11 +75,11 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'q':
-        quiet = 1;
+        quiet = true;
         break;
 
       case 'x':
-        shutdown_server = 1;
+        shutdown_server = true;
         break;
 
       case 'n':

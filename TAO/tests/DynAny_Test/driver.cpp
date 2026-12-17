@@ -152,7 +152,7 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'd':
-        this->debug_ = 1;
+        this->debug_ = true;
         break;
 
       case '?':

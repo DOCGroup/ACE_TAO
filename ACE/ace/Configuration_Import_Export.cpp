@@ -428,7 +428,7 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
         sub_section += ACE_TEXT ("\\");
       }
       sub_section += name;
-      if (config_.open_section (section, name.fast_rep (), 0, sub_key))
+      if (config_.open_section (section, name.fast_rep (), false, sub_key))
       {
         return -5;
       }
@@ -532,7 +532,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
           if (config_.expand_path (config_.root_section (),
                                    line + 1,
                                    section,
-                                   1))
+                                   true))
             {
               ACE_OS::fclose (in);
               return -3;
@@ -736,7 +736,7 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
         sub_section += ACE_TEXT ("\\");
       }
       sub_section += name;
-      if (config_.open_section (section, name.fast_rep (), 0, sub_key))
+      if (config_.open_section (section, name.fast_rep (), false, sub_key))
       {
         return -5;
       }
