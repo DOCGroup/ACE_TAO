@@ -229,11 +229,24 @@ namespace ACE_Utils
   template<typename TO, typename FROM>
   constexpr TO truncate_cast (FROM val)
   {
-    // If the size of FROM is less than the size of TO, "val" will
-    // never be greater than the maximum "TO" value, so there is no
-    // need to attempt to truncate.
-    using truncator = std::conditional_t<(sizeof (FROM) < sizeof (TO)), Noop_Truncator<FROM, TO>, Truncator<FROM, TO>>;
-    return truncator () (val);
+    if constexpr (std::is_integral_v<FROM> && std::is_integral_v<TO>)
+      {
+        if constexpr (std::numeric_limits<FROM>::digits > std::numeric_limits<TO>::digits)
+          {
+            constexpr TO maximum = (std::numeric_limits<TO>::max) ();
+            if (val > static_cast<FROM> (maximum))
+              {
+                return maximum;
+              }
+          }
+        return static_cast<TO> (val);
+      }
+    else
+      {
+        using truncator = std::conditional_t<(sizeof (FROM) < sizeof (TO)),
+                                             Noop_Truncator<FROM, TO>, Truncator<FROM, TO>>;
+        return truncator () (val);
+      }
   }
 
 } // namespace ACE_Utils

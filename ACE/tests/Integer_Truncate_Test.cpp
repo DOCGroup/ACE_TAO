@@ -14,6 +14,9 @@
 
 using namespace ACE_Utils;
 
+static_assert (truncate_cast<unsigned char> (-1) == static_cast<unsigned char> (-1));
+static_assert (truncate_cast<signed char> ((std::numeric_limits<unsigned char>::max) ()) ==
+               (std::numeric_limits<signed char>::max) ());
 static_assert (truncate_cast<int> (-1) == -1);
 static_assert (truncate_cast<int> (short {-1}) == -1);
 static_assert (truncate_cast<unsigned int> (-1) == static_cast<unsigned int> (-1));
