@@ -148,18 +148,11 @@ public:
   {
     if (rhs.release_)
       {
-        maximum_ = rhs.maximum_;
-        length_ = rhs.length_;
-        buffer_ = rhs.buffer_;
-        release_ = true;
-        rhs.maximum_ = allocation_traits::default_maximum ();
-        rhs.length_ = 0;
-        rhs.buffer_ = nullptr;
-        rhs.release_ = false;
+        this->swap (rhs);
       }
     else
       {
-        generic_sequence tmp (static_cast<generic_sequence const &> (rhs));
+        generic_sequence tmp (rhs);
         this->swap (tmp);
       }
   }

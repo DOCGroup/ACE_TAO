@@ -293,20 +293,11 @@ public:
   {
     if (rhs.release_ || rhs.mb_ != nullptr)
       {
-        maximum_ = rhs.maximum_;
-        length_ = rhs.length_;
-        buffer_ = rhs.buffer_;
-        release_ = rhs.release_;
-        mb_ = rhs.mb_;
-        rhs.maximum_ = 0;
-        rhs.length_ = 0;
-        rhs.buffer_ = nullptr;
-        rhs.release_ = false;
-        rhs.mb_ = nullptr;
+        this->swap (rhs);
       }
     else
       {
-        unbounded_value_sequence tmp (static_cast<unbounded_value_sequence const &> (rhs));
+        unbounded_value_sequence tmp (rhs);
         this->swap (tmp);
       }
   }
