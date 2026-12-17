@@ -33,12 +33,10 @@ namespace TAO
 class TAO_RTCORBA_Export TAO_RT_Endpoint_Utils
 {
 public:
+  TAO_RT_Endpoint_Utils () = delete;
   static
   CORBA::Policy_ptr policy (TAO_Cached_Policy_Type type,
                             TAO::Profile_Transport_Resolver &r);
-
-private:
-  TAO_RT_Endpoint_Utils () = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

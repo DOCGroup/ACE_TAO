@@ -59,12 +59,16 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Operation_Details
 {
 public:
+  TAO_Operation_Details (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details const &) = delete;
+  TAO_Operation_Details (TAO_Operation_Details &&) = delete;
+  TAO_Operation_Details &operator= (TAO_Operation_Details &&) = delete;
+  TAO_Operation_Details () = delete;
   /// Declare FW_Server_Request_Wrapper a friend
   /// This friendship makes the FW_Server_Request_Wrapper be able to
   /// clone the TAO_Operation_Details data member in TAO_ServerRequest.
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
-  /// Constructor
   TAO_Operation_Details (char const *name,
                          const CORBA::ULong len,
                          TAO::Argument **args = nullptr,

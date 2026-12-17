@@ -68,6 +68,8 @@ public:
     c_memory_pool->release();
     delete c_memory_pool;
   };
+  ShmemMan (ShmemMan const &) = delete;
+  ShmemMan &operator= (ShmemMan const &) = delete;
 
   static ShmemMan* getInstance(bool no_crash)
   {

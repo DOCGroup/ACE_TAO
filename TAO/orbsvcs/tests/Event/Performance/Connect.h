@@ -32,8 +32,11 @@
 class EC_Connect : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Connect ();
+  EC_Connect (EC_Connect const &) = delete;
+  EC_Connect (EC_Connect&&) = delete;
+  EC_Connect& operator= (EC_Connect const &) = delete;
+  EC_Connect& operator= (EC_Connect&&) = delete;
 
   // = The EC_Driver methods
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;
@@ -75,6 +78,10 @@ class ECC_Consumer : public EC_Consumer
 {
 public:
   ECC_Consumer (EC_Driver *driver, void* cookie);
+  ECC_Consumer (ECC_Consumer const &) = delete;
+  ECC_Consumer (ECC_Consumer&&) = delete;
+  ECC_Consumer& operator= (ECC_Consumer const &) = delete;
+  ECC_Consumer& operator= (ECC_Consumer&&) = delete;
 
   void connect (
       RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
@@ -92,6 +99,10 @@ class ECC_Supplier : public EC_Supplier
 {
 public:
   ECC_Supplier (EC_Driver *driver, void* cookie);
+  ECC_Supplier (ECC_Supplier const &) = delete;
+  ECC_Supplier (ECC_Supplier&&) = delete;
+  ECC_Supplier& operator= (ECC_Supplier const &) = delete;
+  ECC_Supplier& operator= (ECC_Supplier&&) = delete;
 
   void connect (
       RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,

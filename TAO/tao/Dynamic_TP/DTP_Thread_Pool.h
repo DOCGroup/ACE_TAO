@@ -43,7 +43,11 @@ class TAO_Dynamic_TP_Export TAO_DTP_New_Leader_Generator
   : public TAO_New_Leader_Generator
 {
 public:
-  /// Constructor.
+  TAO_DTP_New_Leader_Generator () = delete;
+  TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator const &) = delete;
+  TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator const &) = delete;
+  TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator &&) = delete;
+  TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator &&) = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
 
   /// Leader/Follower class uses this method to notify the system that
@@ -51,12 +55,6 @@ public:
   bool no_leaders_available () override;
 
 private:
-  TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator const &) = delete;
-  TAO_DTP_New_Leader_Generator &operator= (
-    TAO_DTP_New_Leader_Generator const &) = delete;
-  TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator &&) = delete;
-  TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator &&) = delete;
-
   /// Pool associated with this leader generator.
   TAO_DTP_Thread_Pool &pool_;
 };
@@ -72,7 +70,11 @@ private:
 class TAO_DTP_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
-  /// Constructor.
+  TAO_DTP_Thread_Pool_Threads () = delete;
+  TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads const &) = delete;
+  TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads const &) = delete;
+  TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads &&) = delete;
+  TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
@@ -87,13 +89,6 @@ protected:
 
   /// Pool to which this thread belongs to.
   TAO_DTP_Thread_Pool &pool_;
-
- private:
-  TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads const &) = delete;
-  TAO_DTP_Thread_Pool_Threads &operator= (
-    TAO_DTP_Thread_Pool_Threads const &) = delete;
-  TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads &&) = delete;
-  TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
 };
 
 /**
@@ -106,7 +101,11 @@ protected:
 class TAO_DTP_Termination_Waiter : public ACE_Task_Base
 {
 public:
-  /// Constructor.
+  TAO_DTP_Termination_Waiter () = delete;
+  TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter const &) = delete;
+  TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter const &) = delete;
+  TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
+  TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
@@ -115,13 +114,6 @@ public:
 protected:
   /// Pool to which this thread belongs to.
   TAO_DTP_Thread_Pool &pool_;
-
- private:
-  TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter const &) = delete;
-  TAO_DTP_Termination_Waiter &operator= (
-    TAO_DTP_Termination_Waiter const &) = delete;
-  TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
-  TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
 };
 
 /**
@@ -136,14 +128,17 @@ protected:
 class TAO_Dynamic_TP_Export TAO_DTP_Thread_Pool
 {
 public:
+  TAO_DTP_Thread_Pool () = delete;
+  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool const &) = delete;
+  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool const &) = delete;
+  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool &&) = delete;
+  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool &&) = delete;
   friend class TAO_DTP_Thread_Pool_Threads;
   friend class TAO_DTP_Termination_Waiter;
 
   TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool_Manager &manager,
                        CORBA::ULong id,
                        TAO_DTP_Definition &definition);
-
-  /// Destructor.
   ~TAO_DTP_Thread_Pool ();
 
   /// Open the pool.
@@ -187,11 +182,6 @@ public:
   /// @}
 
 private:
-  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool const &) = delete;
-  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool const &) = delete;
-  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool &&) = delete;
-  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool &&) = delete;
-
   int create_threads_i (size_t count);
 
   TAO_DTP_Thread_Pool_Manager &manager_;
@@ -233,9 +223,12 @@ private:
 class TAO_Dynamic_TP_Export TAO_DTP_Thread_Pool_Manager
 {
 public:
-  /// Constructor.
+  TAO_DTP_Thread_Pool_Manager () = delete;
+  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager const &) = delete;
+  TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager const &) = delete;
+  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
+  TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_DTP_Thread_Pool_Manager ();
 
   /// Wait for threads to exit.
@@ -257,12 +250,6 @@ public:
   /// @}
 
 private:
-  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager const &) = delete;
-  TAO_DTP_Thread_Pool_Manager &operator= (
-    TAO_DTP_Thread_Pool_Manager const &) = delete;
-  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
-  TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
-
   /// @name Helpers
   /// @{
   CORBA::ULong

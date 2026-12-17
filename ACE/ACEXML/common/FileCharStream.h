@@ -25,9 +25,11 @@ class ACEXML_Export ACEXML_FileCharStream : public ACEXML_CharStream
 {
 public:
   ACEXML_FileCharStream ();
-
-  /// Destructor
   ~ACEXML_FileCharStream () override;
+  ACEXML_FileCharStream (ACEXML_FileCharStream const&) = delete;
+  ACEXML_FileCharStream (ACEXML_FileCharStream&&) = delete;
+  ACEXML_FileCharStream& operator= (ACEXML_FileCharStream const&) = delete;
+  ACEXML_FileCharStream& operator= (ACEXML_FileCharStream&&) = delete;
 
   /// Open a file.
   int open (ACEXML_Char const *name);

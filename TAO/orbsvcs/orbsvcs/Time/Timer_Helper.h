@@ -42,12 +42,12 @@ class TAO_Time_Service_Clerk;
 class TAO_Time_Serv_Export Timer_Helper : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
+  Timer_Helper (Timer_Helper const &) = delete;
+  Timer_Helper (Timer_Helper &&) = delete;
+  Timer_Helper &operator= (Timer_Helper const &) = delete;
+  Timer_Helper &operator= (Timer_Helper &&) = delete;
   Timer_Helper ();
-
-  /// Destructor.
   ~Timer_Helper () override;
-
   /// Constructor that sets the clerk.
   Timer_Helper (TAO_Time_Service_Clerk * clerk);
 
@@ -57,11 +57,6 @@ public:
                       void const * arg) override;
 
 protected:
-  Timer_Helper (Timer_Helper const &) = delete;
-  Timer_Helper (Timer_Helper &&) = delete;
-  Timer_Helper &operator= (Timer_Helper const &) = delete;
-  Timer_Helper &operator= (Timer_Helper &&) = delete;
-
   /// Clerk's instance that this class helps to update time.
   TAO_Time_Service_Clerk *clerk_ {};
 

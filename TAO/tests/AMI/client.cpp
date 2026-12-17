@@ -164,6 +164,10 @@ public:
   ~Handler () override
   {
   };
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   void inout_arg_test (char const *) override
   {

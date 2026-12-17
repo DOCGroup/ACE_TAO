@@ -8,9 +8,12 @@ class  MessengerHandler : public virtual POA_AMI_MessengerHandler
 public:
   //Constructor
   MessengerHandler (CORBA::ORB_ptr orb);
-
   //Destructor
   ~MessengerHandler () override;
+  MessengerHandler (MessengerHandler const &) = delete;
+  MessengerHandler (MessengerHandler &&) = delete;
+  MessengerHandler &operator= (MessengerHandler const &) = delete;
+  MessengerHandler &operator= (MessengerHandler &&) = delete;
 
   void send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time) override;
 

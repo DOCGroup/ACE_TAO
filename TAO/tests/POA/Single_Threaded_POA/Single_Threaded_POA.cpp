@@ -18,6 +18,10 @@ class test_i : public virtual POA_test
 {
 public:
   test_i (PortableServer::POA_ptr poa);
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   void method () override;
 
@@ -73,6 +77,10 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (test_ptr t);
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
   int svc () override;
 
 private:

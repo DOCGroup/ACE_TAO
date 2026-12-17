@@ -42,9 +42,12 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Muxed_TMS : public TAO_Transport_Mux_Strategy
 {
 public:
-  /// Constructor.
+  TAO_Muxed_TMS () = delete;
+  TAO_Muxed_TMS (TAO_Muxed_TMS &&) = delete;
+  TAO_Muxed_TMS &operator= (TAO_Muxed_TMS &&) = delete;
+  TAO_Muxed_TMS (TAO_Muxed_TMS const &) = delete;
+  TAO_Muxed_TMS &operator= (TAO_Muxed_TMS const &) = delete;
   TAO_Muxed_TMS (TAO_Transport *transport);
-
   ~TAO_Muxed_TMS () override;
 
   /// Generate and return an unique request id for the current
@@ -63,10 +66,6 @@ public:
   bool idle_after_reply () override;
   void connection_closed () override;
   bool has_request () override;
-
-private:
-  TAO_Muxed_TMS (TAO_Muxed_TMS const &) = delete;
-  TAO_Muxed_TMS &operator= (TAO_Muxed_TMS const &) = delete;
 
 private:
   /// Lock to protect the state of the object

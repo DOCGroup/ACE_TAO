@@ -15,9 +15,12 @@ class Client
 public:
   /// ctor
   Client (CORBA::ORB_ptr orb);
-
   ///Dtor..
   ~Client ();
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// The callbacks
   static void start_callback (Widget w,

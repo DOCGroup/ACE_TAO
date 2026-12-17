@@ -28,8 +28,11 @@ class Supplier
 public:
   Supplier ();
   // Constructor
-
   ~Supplier ();
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
+  Supplier &operator= (Supplier const &) = delete;
+  Supplier &operator= (Supplier &&) = delete;
   // Destructor.
 
   int run (int argc, ACE_TCHAR *argv[]);
@@ -62,6 +65,10 @@ class Filter_StructuredPushSupplier
 {
  public:
   Filter_StructuredPushSupplier ();
+  Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
+  Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
+  Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
+  Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
   // Constructor.
 
   void connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);

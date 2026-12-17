@@ -28,9 +28,11 @@ class TAO_Connector;
 class TAO_Strategies_Export TAO_UIOP_Protocol_Factory : public TAO_Protocol_Factory
 {
 public:
+  TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory const &) = delete;
+  TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory const &) = delete;
+  TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory &&) = delete;
+  TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory &&) = delete;
   TAO_UIOP_Protocol_Factory ();
-
-  /// Destructor.
   ~TAO_UIOP_Protocol_Factory () override;
 
   /// Dynamic linking hook
@@ -56,12 +58,6 @@ public:
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;
   /// @}
-
-private:
-  TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory const &) = delete;
-  TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory const &) = delete;
-  TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory &&) = delete;
-  TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory &&) = delete;
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_UIOP_Protocol_Factory)

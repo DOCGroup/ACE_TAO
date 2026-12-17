@@ -31,7 +31,11 @@ public:
         QoSDescriptor const &qos_info,
         ACE_Data_Block *data_block,
         int flags,
-        ACE_Allocator* mb_allocator = nullptr);
+        ACE_Allocator* mb_allocator =nullptr);
+  Dispatch_Queue_Item (Dispatch_Queue_Item const &) = delete;
+  Dispatch_Queue_Item (Dispatch_Queue_Item &&) = delete;
+  Dispatch_Queue_Item &operator= (Dispatch_Queue_Item const &) = delete;
+  Dispatch_Queue_Item &operator= (Dispatch_Queue_Item &&) = delete;
 
   Dispatch_Command *command ();
 
@@ -52,13 +56,14 @@ private:
 class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  /// Constructor
   Dispatcher_Task (ConfigInfo const& config_info,
                    ACE_Thread_Manager* thr_manager = nullptr);
-
-
   ~Dispatcher_Task () override;
-  int initialize ();
+  Dispatcher_Task (Dispatcher_Task const &) = delete;
+  Dispatcher_Task (Dispatcher_Task &&) = delete;
+  Dispatcher_Task &operator= (Dispatcher_Task const &) = delete;
+  Dispatcher_Task &operator= (Dispatcher_Task &&) = delete;
+  int initialize();
 
   int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 

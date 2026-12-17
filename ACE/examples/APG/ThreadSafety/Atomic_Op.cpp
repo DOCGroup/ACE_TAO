@@ -25,6 +25,10 @@ public:
   Producer (int *buf, SafeUInt &in, SafeUInt &out)
     : buf_(buf), in_(in), out_(out)
   { }
+  Producer (Producer const &) = delete;
+  Producer (Producer &&) = delete;
+  Producer &operator= (Producer const &) = delete;
+  Producer &operator= (Producer &&) = delete;
 
   int svc () override
   {
@@ -67,6 +71,10 @@ public:
   Consumer (int *buf, SafeUInt &in, SafeUInt& out)
     : buf_(buf), in_(in), out_(out)
   { }
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   int svc () override
   {

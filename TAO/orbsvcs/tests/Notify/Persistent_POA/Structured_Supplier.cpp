@@ -25,6 +25,11 @@ static ACE_TCHAR const *notify2ior = ACE_TEXT ("notify2.ior");
 class sig_i : public POA_sig
 {
 public:
+  sig_i () = delete;
+  sig_i (sig_i const&) = delete;
+  sig_i (sig_i&&) = delete;
+  sig_i& operator= (sig_i const&) = delete;
+  sig_i& operator= (sig_i&&) = delete;
   sig_i(CORBA::ORB_ptr orb)
     : orb_(orb)
     , started_(false)

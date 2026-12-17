@@ -19,8 +19,11 @@ public:
   /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
   // Initialize name options and naming context
-
   ~Dump_Restore ();
+  Dump_Restore (Dump_Restore const &) = delete;
+  Dump_Restore (Dump_Restore &&) = delete;
+  Dump_Restore &operator= (Dump_Restore const &) = delete;
+  Dump_Restore &operator= (Dump_Restore &&) = delete;
 
   int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands

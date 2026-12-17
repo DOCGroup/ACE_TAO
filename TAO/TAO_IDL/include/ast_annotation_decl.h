@@ -13,8 +13,8 @@
 class TAO_IDL_FE_Export AST_Annotation_Decl : public virtual AST_Structure
 {
 public:
+  AST_Annotation_Decl () = delete;
   explicit AST_Annotation_Decl (UTL_ScopedName *name);
-
   ~AST_Annotation_Decl () override;
 
   /// AST Dumping

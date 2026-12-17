@@ -14,6 +14,10 @@ class Test_DynStruct
 public:
   Test_DynStruct (CORBA::ORB_var orb, int debug);
   ~Test_DynStruct ();
+  Test_DynStruct (Test_DynStruct const&) = delete;
+  Test_DynStruct (Test_DynStruct&&) = delete;
+  Test_DynStruct& operator= (Test_DynStruct const&) = delete;
+  Test_DynStruct& operator= (Test_DynStruct&&) = delete;
 
   char const* test_name () const;
 

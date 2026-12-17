@@ -47,11 +47,13 @@ namespace TAO
     {
     public:
       Completion_Handler (ACE_Thread_Manager* t = nullptr);
-      /// Constructor.
       Completion_Handler (TAO_ORB_Core *orb_core,
                           CORBA::Boolean = false);
-
       ~Completion_Handler () override;
+      Completion_Handler (Completion_Handler const&) = delete;
+      Completion_Handler (Completion_Handler&&) = delete;
+      Completion_Handler& operator= (Completion_Handler const&) = delete;
+      Completion_Handler& operator= (Completion_Handler&&) = delete;
 
       /// Called by @c Strategy_Acceptor when the handler is completely
       /// connected. Argument is unused.

@@ -46,12 +46,12 @@ public:
 
   using StateWorker = ProxyConsumerStateWorker;
 
-  /// constructor...
   TAO_FTEC_SupplierAdmin (TAO_EC_Event_Channel_Base* event_channel);
-
-  /// destructor...
   ~TAO_FTEC_SupplierAdmin () override;
-
+  TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin const&) = delete;
+  TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin&&) = delete;
+  TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin const&) = delete;
+  TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin&&) = delete;
 
   /// @name RtecEventChannelAdmin::SupplierAdmin methods
   /// @{

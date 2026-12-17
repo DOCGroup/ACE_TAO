@@ -35,8 +35,11 @@ class TAO_Strategies_Export TAO_Advanced_Resource_Factory :
   public TAO_Default_Resource_Factory
 {
 public:
+  TAO_Advanced_Resource_Factory (TAO_Advanced_Resource_Factory const &) = delete;
+  TAO_Advanced_Resource_Factory &operator= (TAO_Advanced_Resource_Factory const &) = delete;
+  TAO_Advanced_Resource_Factory (TAO_Advanced_Resource_Factory &&) = delete;
+  TAO_Advanced_Resource_Factory &operator= (TAO_Advanced_Resource_Factory &&) = delete;
   TAO_Advanced_Resource_Factory ();
-
   ~TAO_Advanced_Resource_Factory () override;
 
   /// Dynamic linking hook
@@ -122,12 +125,6 @@ protected:
   Allocator_Lock_Type ami_response_handler_allocator_lock_type_;
 
   int load_default_protocols () override;
-
-private:
-  TAO_Advanced_Resource_Factory (TAO_Advanced_Resource_Factory const &) = delete;
-  TAO_Advanced_Resource_Factory &operator= (TAO_Advanced_Resource_Factory const &) = delete;
-  TAO_Advanced_Resource_Factory (TAO_Advanced_Resource_Factory &&) = delete;
-  TAO_Advanced_Resource_Factory &operator= (TAO_Advanced_Resource_Factory &&) = delete;
 };
 
 static TAO_Resource_Factory_Changer TAO_changer;

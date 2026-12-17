@@ -64,6 +64,10 @@ namespace TAO
       };
 
       virtual ~Strategy_Base ();
+      Strategy_Base (Strategy_Base const &) = delete;
+      Strategy_Base &operator= (Strategy_Base const &) = delete;
+      Strategy_Base (Strategy_Base &&) = delete;
+      Strategy_Base &operator= (Strategy_Base &&) = delete;
 
       /// This method is invoked to "attach" this strategy object to
       /// the supplied POA.  Returns true for success, and false for failure.

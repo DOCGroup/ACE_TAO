@@ -16,6 +16,10 @@ class Peer_Handler_i : public POA_AMI_PeerHandler
 public:
   /// The peer
   Peer_Handler_i (Peer_i *peer);
+  Peer_Handler_i (Peer_Handler_i const &) = delete;
+  Peer_Handler_i &operator= (Peer_Handler_i const &) = delete;
+  Peer_Handler_i (Peer_Handler_i &&) = delete;
+  Peer_Handler_i &operator= (Peer_Handler_i &&) = delete;
 
   void request (CORBA::Long retval) override;
 
@@ -34,9 +38,11 @@ class Peer_i : public POA_Peer
 {
 public:
   Peer_i ();
-
-  /// Destructor
   ~Peer_i () override;
+  Peer_i (Peer_i const &) = delete;
+  Peer_i &operator= (Peer_i const &) = delete;
+  Peer_i (Peer_i &&) = delete;
+  Peer_i &operator= (Peer_i &&) = delete;
 
   void init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay);
 
@@ -85,6 +91,10 @@ public:
              Progress_ptr progress,
              AMI_PeerHandler_ptr handler,
              CORBA::Long id);
+  Peer_Task (Peer_Task const &) = delete;
+  Peer_Task &operator= (Peer_Task const &) = delete;
+  Peer_Task (Peer_Task &&) = delete;
+  Peer_Task &operator= (Peer_Task &&) = delete;
 
   /// The thread entry point
   int svc () override;

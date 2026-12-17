@@ -39,8 +39,11 @@ class TAO_MMAP_Allocator
   : public TAO_MMAP_Allocator_Base
 {
 public:
+  TAO_MMAP_Allocator (TAO_MMAP_Allocator const &) = delete;
+  TAO_MMAP_Allocator &operator= (TAO_MMAP_Allocator const &) = delete;
+  TAO_MMAP_Allocator (TAO_MMAP_Allocator &&) = delete;
+  TAO_MMAP_Allocator &operator= (TAO_MMAP_Allocator &&) = delete;
   TAO_MMAP_Allocator ();
-
   ~TAO_MMAP_Allocator () override;
 
   /// Return backing store handle.
@@ -49,12 +52,6 @@ public:
   /// Return offset in backing store file for memory address @a p. If @a p
   /// is not coming from this allocator -1 is returned.
   off_t offset (void * p);
-
-private:
-  TAO_MMAP_Allocator (TAO_MMAP_Allocator const &) = delete;
-  TAO_MMAP_Allocator &operator= (TAO_MMAP_Allocator const &) = delete;
-  TAO_MMAP_Allocator (TAO_MMAP_Allocator &&) = delete;
-  TAO_MMAP_Allocator &operator= (TAO_MMAP_Allocator &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

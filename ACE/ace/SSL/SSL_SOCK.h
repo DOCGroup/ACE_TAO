@@ -33,6 +33,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_SSL_Export ACE_SSL_SOCK : public ACE_SOCK
 {
 public:
+  ACE_SSL_SOCK (ACE_SSL_SOCK const &) = delete;
+  ACE_SSL_SOCK &operator= (ACE_SSL_SOCK const &) = delete;
+  ACE_SSL_SOCK (ACE_SSL_SOCK &&) = delete;
+  ACE_SSL_SOCK &operator= (ACE_SSL_SOCK &&) = delete;
   /**
    * Override ACE_SOCK base class implementations with these SSL
    * specific ones.
@@ -54,15 +58,9 @@ public:
   /// @}
 
 protected:
-  ACE_SSL_SOCK (ACE_SSL_SOCK const &) = delete;
-  ACE_SSL_SOCK &operator= (ACE_SSL_SOCK const &) = delete;
-  ACE_SSL_SOCK (ACE_SSL_SOCK &&) = delete;
-  ACE_SSL_SOCK &operator= (ACE_SSL_SOCK &&) = delete;
-
   /// Default constructor is private to prevent instances of this class
   /// from being defined.
   ACE_SSL_SOCK ();
-
   /**
    * Not a virtual destructor.  Protected destructor to prevent
    * operator delete() from being called through a base class

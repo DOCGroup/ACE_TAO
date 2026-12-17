@@ -14,8 +14,11 @@ class Roundtrip
   : public virtual POA_Test::AMH_Roundtrip
 {
 public:
-  /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
+  Roundtrip (const Roundtrip &) = delete;
+  Roundtrip (Roundtrip &&) = delete;
+  Roundtrip &operator= (const Roundtrip &) = delete;
+  Roundtrip &operator= (Roundtrip &&) = delete;
 
   /// The skeleton methods
   void test_octet_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,

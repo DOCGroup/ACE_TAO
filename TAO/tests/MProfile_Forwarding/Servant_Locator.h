@@ -24,10 +24,12 @@ class Servant_Locator : public PortableServer::ServantLocator
 {
 public:
   Servant_Locator (CORBA::ORB_ptr orb_ptr);
-
   // constructor
-
   ~Servant_Locator () override;
+  Servant_Locator (Servant_Locator const &) = delete;
+  Servant_Locator (Servant_Locator &&) = delete;
+  Servant_Locator &operator= (Servant_Locator const &) = delete;
+  Servant_Locator &operator= (Servant_Locator &&) = delete;
 
   /// This method is invoked by a POA whenever it receives a request
   /// for MyFoo object that is not currently active.

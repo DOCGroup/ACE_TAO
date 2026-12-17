@@ -32,6 +32,10 @@ namespace TAO
   class TAO_TkResource_Export TkResource_Factory : public GUIResource_Factory
   {
   public:
+    TkResource_Factory (TkResource_Factory const &) = delete;
+    TkResource_Factory &operator= (TkResource_Factory const &) = delete;
+    TkResource_Factory (TkResource_Factory &&) = delete;
+    TkResource_Factory &operator= (TkResource_Factory &&) = delete;
     TkResource_Factory ();
 
   protected:
@@ -39,11 +43,6 @@ namespace TAO
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    TkResource_Factory (TkResource_Factory const &) = delete;
-    TkResource_Factory &operator= (TkResource_Factory const &) = delete;
-    TkResource_Factory (TkResource_Factory &&) = delete;
-    TkResource_Factory &operator= (TkResource_Factory &&) = delete;
-
     /// Reactor created by this factory.
     ACE_TkReactor *reactor_impl_ {};
   };

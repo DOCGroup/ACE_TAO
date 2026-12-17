@@ -65,6 +65,10 @@ namespace TAO
   class TAO_AnyTypeCode_Export True_RefCount_Policy
   {
   public:
+    True_RefCount_Policy (True_RefCount_Policy const &) = delete;
+    True_RefCount_Policy (True_RefCount_Policy &&) = delete;
+    True_RefCount_Policy &operator= (True_RefCount_Policy const &) = delete;
+    True_RefCount_Policy &operator= (True_RefCount_Policy &&) = delete;
     /// Increase the reference count on this object.
     void add_ref ();
 
@@ -82,7 +86,6 @@ namespace TAO
      *       instantiated/used as a standalone object.
      */
     True_RefCount_Policy () = default;
-
     /**
      * @note The destructor must be virtual to ensure that subclass
      *       destructors are called when the reference count drops to

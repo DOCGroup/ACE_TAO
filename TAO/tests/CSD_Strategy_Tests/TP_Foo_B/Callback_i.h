@@ -10,8 +10,11 @@ class CSD_TP_Foo_B_Export Callback_i
 {
   public:
     Callback_i();
-
     ~Callback_i() override;
+    Callback_i (Callback_i const &) = delete;
+    Callback_i (Callback_i &&) = delete;
+    Callback_i & operator= (Callback_i const &) = delete;
+    Callback_i & operator= (Callback_i &&) = delete;
 
     void test_method() override;
 

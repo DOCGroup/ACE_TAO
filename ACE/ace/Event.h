@@ -33,6 +33,8 @@ template <class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Event_T : public ACE_Event_Base
 {
 public:
+  ACE_Event_T (const ACE_Event_T<TIME_POLICY>& event) = delete;
+  const ACE_Event_T &operator= (const ACE_Event_T<TIME_POLICY> &rhs) = delete;
   /// Constructor that creates event.
   ACE_Event_T (int manual_reset = 0,
                int initial_state = 0,
@@ -40,7 +42,6 @@ public:
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr,
                LPSECURITY_ATTRIBUTES sa = 0);
-
   /// Implicitly destroy the event variable.
   ~ACE_Event_T () override = default;
 
@@ -58,10 +59,6 @@ public:
 protected:
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;
-
-private:
-  ACE_Event_T (const ACE_Event_T<TIME_POLICY>& event) = delete;
-  const ACE_Event_T &operator= (const ACE_Event_T<TIME_POLICY> &rhs) = delete;
 };
 
 using ACE_Event = ACE_Event_T<ACE_System_Time_Policy>;

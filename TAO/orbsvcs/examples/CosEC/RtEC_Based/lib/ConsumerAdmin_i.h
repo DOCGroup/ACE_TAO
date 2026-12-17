@@ -23,9 +23,11 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ConsumerAdmin_i :
 {
 public:
   TAO_CosEC_ConsumerAdmin_i ();
-
-  /// Destructor.
   ~TAO_CosEC_ConsumerAdmin_i () override = default;
+  TAO_CosEC_ConsumerAdmin_i (TAO_CosEC_ConsumerAdmin_i const &) = delete;
+  TAO_CosEC_ConsumerAdmin_i (TAO_CosEC_ConsumerAdmin_i &&) = delete;
+  TAO_CosEC_ConsumerAdmin_i &operator= (TAO_CosEC_ConsumerAdmin_i const &) = delete;
+  TAO_CosEC_ConsumerAdmin_i &operator= (TAO_CosEC_ConsumerAdmin_i &&) = delete;
 
   int init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
             RtecEventChannelAdmin::ConsumerAdmin_ptr rtec_consumeradmin);

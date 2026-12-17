@@ -21,11 +21,12 @@
 class Basic
 {
 public:
-  /// Constructor.
   Basic ();
-
-  /// Destructor.
   ~Basic ();
+  Basic (Basic const &) = delete;
+  Basic (Basic &&) = delete;
+  Basic &operator= (Basic const &) = delete;
+  Basic &operator= (Basic &&) = delete;
 
   /// Starts up an ORB and the CosEC.
   /// Returns 0 on success, -1 on error.

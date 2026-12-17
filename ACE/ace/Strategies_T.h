@@ -135,6 +135,10 @@ public:
   int open (SVC_HANDLER *,
             ACE_Thread_Manager * = nullptr);
   ~ACE_Singleton_Strategy () override;
+  ACE_Singleton_Strategy (ACE_Singleton_Strategy const &) = delete;
+  ACE_Singleton_Strategy &operator= (ACE_Singleton_Strategy const &) = delete;
+  ACE_Singleton_Strategy (ACE_Singleton_Strategy &&) = delete;
+  ACE_Singleton_Strategy &operator= (ACE_Singleton_Strategy &&) = delete;
 
   /// Create a Singleton SVC_HANDLER by always returning the same
   /// SVC_HANDLER.  Returns -1 on failure, else 0.
@@ -290,7 +294,6 @@ public:
                     ACE_Reactor_Mask = ACE_Event_Handler::READ_MASK,
                     int flags = 0);
 
-  /// Destructor.
   ~ACE_Reactive_Strategy () override;
 
   // = Factory method.
@@ -595,7 +598,6 @@ public:
   using stream_type = typename SVC_HANDLER::stream_type;
 
   ACE_Scheduling_Strategy (SVC_HANDLER * = nullptr);
-
   virtual ~ACE_Scheduling_Strategy ();
 
   /// @name Scheduling methods
@@ -630,7 +632,6 @@ public:
   /// Useful STL-style traits.
   using base_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
 
-  /// Constructor
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
   // = Scheduling methods
@@ -666,7 +667,6 @@ public:
   /// Useful STL-style traits.
   using base_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
 
-  /// Constructor
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
   // = Scheduling methods
@@ -742,7 +742,6 @@ public:
   ACE_Refcounted_Hash_Recyclable (T const &t,
                                   long refcount = 0,
                                   ACE_Recyclable_State state = ACE_RECYCLABLE_UNKNOWN);
-
   ~ACE_Refcounted_Hash_Recyclable () override;
 
   /// Compares two instances.
@@ -794,8 +793,11 @@ public:
                                ACE_Recycling_Strategy<SVC_HANDLER> *rec_s = nullptr,
                                MUTEX *mutex = nullptr,
                                bool delete_lock = false);
-
   ~ACE_Cached_Connect_Strategy () override;
+  ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy const &) = delete;
+  ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy const &) = delete;
+  ACE_Cached_Connect_Strategy (ACE_Cached_Connect_Strategy &&) = delete;
+  ACE_Cached_Connect_Strategy &operator= (ACE_Cached_Connect_Strategy &&) = delete;
 
   /// This methods allow you to change the strategies used by the
   /// cached connector.

@@ -25,6 +25,10 @@
 class TAO_LB_Monitor_Signal_Handler : public TAO_LB_Signal_Handler
 {
 public:
+  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler const &) = delete;
+  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler &&) = delete;
+  TAO_LB_Monitor_Signal_Handler & operator= (TAO_LB_Monitor_Signal_Handler const &) = delete;
+  TAO_LB_Monitor_Signal_Handler & operator= (TAO_LB_Monitor_Signal_Handler &&) = delete;
   TAO_LB_Monitor_Signal_Handler (
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,
@@ -36,11 +40,6 @@ protected:
   int perform_cleanup (int signum) override;
 
 private:
-  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler const &) = delete;
-  TAO_LB_Monitor_Signal_Handler (TAO_LB_Monitor_Signal_Handler &&) = delete;
-  TAO_LB_Monitor_Signal_Handler & operator= (TAO_LB_Monitor_Signal_Handler const &) = delete;
-  TAO_LB_Monitor_Signal_Handler & operator= (TAO_LB_Monitor_Signal_Handler &&) = delete;
-
   /// Reference to the LoadManager with which the LoadMonitor is
   /// registered.
   CosLoadBalancing::LoadManager_var load_manager_;

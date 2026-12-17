@@ -11,8 +11,11 @@ class Roundtrip_Handler
   : public virtual POA_Test::AMI_RoundtripHandler
 {
 public:
-  /// Constructor
   Roundtrip_Handler (int expected_callbacks);
+  Roundtrip_Handler (Roundtrip_Handler const &) = delete;
+  Roundtrip_Handler (Roundtrip_Handler &&) = delete;
+  Roundtrip_Handler &operator= (Roundtrip_Handler const &) = delete;
+  Roundtrip_Handler &operator= (Roundtrip_Handler &&) = delete;
 
   /// Return the number of pending callbacks
   int pending_callbacks () const;

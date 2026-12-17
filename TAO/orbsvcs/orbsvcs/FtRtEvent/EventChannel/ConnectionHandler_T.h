@@ -20,6 +20,10 @@ template <ACE_PEER_STREAM_1>
 class ConnectionAcceptHandler : public ACE_Svc_Handler <ACE_PEER_STREAM_2, ACE_NULL_SYNCH>
 {
 public:
+  ConnectionAcceptHandler(ConnectionAcceptHandler const&) = delete;
+  ConnectionAcceptHandler(ConnectionAcceptHandler&&) = delete;
+  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler const&) = delete;
+  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler&&) = delete;
   ConnectionAcceptHandler() = default;
 
   int open (void *) override;
@@ -30,12 +34,8 @@ protected:
   int handle_close (ACE_HANDLE,
                     ACE_Reactor_Mask) override;
   ~ConnectionAcceptHandler() override = default;
-private:
-  ConnectionAcceptHandler(ConnectionAcceptHandler const&) = delete;
-  ConnectionAcceptHandler(ConnectionAcceptHandler&&) = delete;
-  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler const&) = delete;
-  ConnectionAcceptHandler& operator=(ConnectionAcceptHandler&&) = delete;
 
+private:
   ACE_Reactor* reactor_ {};
 };
 
@@ -49,6 +49,10 @@ template <ACE_PEER_STREAM_1>
 class ConnectionDetectHandler : public ACE_Svc_Handler <ACE_PEER_STREAM_2, ACE_NULL_SYNCH>
 {
 public:
+  ConnectionDetectHandler(ConnectionDetectHandler const&) = delete;
+  ConnectionDetectHandler(ConnectionDetectHandler&&) = delete;
+  ConnectionDetectHandler& operator=(ConnectionDetectHandler const&) = delete;
+  ConnectionDetectHandler& operator=(ConnectionDetectHandler&&) = delete;
   ConnectionDetectHandler(TAO_FTEC_Fault_Listener* listener = nullptr)
     : listener_(listener) {}
   ~ConnectionDetectHandler() override = default;
@@ -57,12 +61,8 @@ public:
 
   int handle_close (ACE_HANDLE,
                     ACE_Reactor_Mask) override;
-private:
-  ConnectionDetectHandler(ConnectionDetectHandler const&) = delete;
-  ConnectionDetectHandler(ConnectionDetectHandler&&) = delete;
-  ConnectionDetectHandler& operator=(ConnectionDetectHandler const&) = delete;
-  ConnectionDetectHandler& operator=(ConnectionDetectHandler&&) = delete;
 
+private:
   TAO_FTEC_Fault_Listener* listener_;
 };
 

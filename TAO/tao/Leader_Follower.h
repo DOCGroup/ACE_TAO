@@ -42,9 +42,13 @@ class TAO_ORB_Core_TSS_Resources;
 class TAO_Export TAO_Leader_Follower
 {
 public:
+  TAO_Leader_Follower () = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower &&) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower &&) = delete;
   TAO_Leader_Follower (TAO_ORB_Core *orb_core,
                        TAO_New_Leader_Generator *new_leader_generator = nullptr);
-
   ~TAO_Leader_Follower ();
 
   /// The current thread has become a server thread (i.e. called
@@ -282,6 +286,11 @@ private:
   : public ACE_Intrusive_List_Node<Deferred_Event>
   {
   public:
+    Deferred_Event (Deferred_Event const &) = delete;
+    Deferred_Event &operator= (Deferred_Event const &) = delete;
+    Deferred_Event (Deferred_Event &&) = delete;
+    Deferred_Event &operator= (Deferred_Event &&) = delete;
+    Deferred_Event () = delete;
     Deferred_Event (ACE_Event_Handler* h);
 
     ACE_Event_Handler* handler () const;
@@ -297,9 +306,12 @@ private:
 class TAO_Export TAO_LF_Client_Thread_Helper
 {
 public:
-  /// Constructor
+  TAO_LF_Client_Thread_Helper () = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -310,9 +322,12 @@ private:
 class TAO_Export TAO_LF_Client_Leader_Thread_Helper
 {
 public:
-  /// Constructor
+  TAO_LF_Client_Leader_Thread_Helper () = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
-
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:

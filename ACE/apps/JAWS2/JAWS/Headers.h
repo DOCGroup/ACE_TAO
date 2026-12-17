@@ -27,6 +27,10 @@ public:
   JAWS_Header_Data (char const *name, char const *value = nullptr, int type = 0);
   JAWS_Header_Data (char const *name, int type, char const *value = nullptr);
   ~JAWS_Header_Data ();
+  JAWS_Header_Data (JAWS_Header_Data const &) = delete;
+  JAWS_Header_Data (JAWS_Header_Data &&) = delete;
+  JAWS_Header_Data &operator= (JAWS_Header_Data const &) = delete;
+  JAWS_Header_Data &operator= (JAWS_Header_Data &&) = delete;
 
   char const * header_name () const;
   char const * header_value () const;

@@ -28,9 +28,10 @@ public:
     CCS::LocType location () override;
     void location (char const *loc) override;
 
-    // Constructor and destructor
-    Thermometer_impl (CCS::AssetType anum, char const *location);
-    ~Thermometer_impl () override;
+    Thermometer_impl(CCS::AssetType anum, char const * location);
+    ~Thermometer_impl() override;
+    Thermometer_impl (Thermometer_impl&&) = delete;
+    Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
     /// Controller for this example.
     static Controller_impl *    m_ctrl;
@@ -54,6 +55,8 @@ class Thermostat_impl :
     public virtual POA_CCS::Thermostat,
     public virtual Thermometer_impl {
 public:
+    Thermostat_impl (Thermostat_impl&&) = delete;
+    Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     // CORBA operations
     CCS::TempType get_nominal () override;
     CCS::TempType set_nominal (CCS::TempType new_temp) override;
@@ -82,9 +85,10 @@ public:
     void find (CCS::Controller::SearchSeq& slist) override;
     void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
 
-    // Constructor and destructor
     Controller_impl() {}
     ~Controller_impl() override {}
+    Controller_impl (Controller_impl&&) = delete;
+    Controller_impl& operator= (Controller_impl&&) = delete;
 
     // Helper functions to allow thermometers and
     // thermostats to add themselves to the m_assets map

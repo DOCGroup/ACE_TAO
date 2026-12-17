@@ -21,8 +21,11 @@
 class Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor
   Consumer ();
+  Consumer (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);

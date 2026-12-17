@@ -37,12 +37,13 @@ class TAO_Notify_Serv_Export TAO_Notify_ConsumerAdmin :
                              public virtual TAO_Notify_Admin
 {
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_ConsumerAdmin>;
-  /// Constructor
+  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_ConsumerAdmin >;
   TAO_Notify_ConsumerAdmin ();
-
-  /// Destructor
   ~TAO_Notify_ConsumerAdmin () override;
+  TAO_Notify_ConsumerAdmin (TAO_Notify_ConsumerAdmin const &) = delete;
+  TAO_Notify_ConsumerAdmin (TAO_Notify_ConsumerAdmin &&) = delete;
+  TAO_Notify_ConsumerAdmin &operator= (TAO_Notify_ConsumerAdmin const &) = delete;
+  TAO_Notify_ConsumerAdmin &operator= (TAO_Notify_ConsumerAdmin &&) = delete;
 
   /// Init
   void init (TAO_Notify_EventChannel *ec);

@@ -47,7 +47,11 @@ namespace CORBA
 class TAO_Export TAO_Profile
 {
 public:
-  /// Constructor
+  TAO_Profile () = delete;
+  TAO_Profile (TAO_Profile const &) = delete;
+  TAO_Profile &operator= (TAO_Profile const &) = delete;
+  TAO_Profile (TAO_Profile &&) = delete;
+  TAO_Profile &operator= (TAO_Profile &&) = delete;
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
                TAO_GIOP_Message_Version const &version);
@@ -332,12 +336,6 @@ private:
   /// i.e. is not a GIOP 1.0 profile.
   void verify_profile_version ();
 
-  // Profiles should not be copied or assigned!
-  TAO_Profile (TAO_Profile const &) = delete;
-  TAO_Profile &operator= (TAO_Profile const &) = delete;
-  TAO_Profile (TAO_Profile &&) = delete;
-  TAO_Profile &operator= (TAO_Profile &&) = delete;
-
 protected:
   /// IIOP version number.
   TAO_GIOP_Message_Version version_;
@@ -408,6 +406,7 @@ operator>> (TAO_InputCDR &, TAO_opaque &);
 class TAO_Export TAO_Unknown_Profile : public TAO_Profile
 {
 public:
+  TAO_Unknown_Profile () = delete;
   /// Create the profile
   TAO_Unknown_Profile (CORBA::ULong tag,
                        TAO_ORB_Core *orb_core);
