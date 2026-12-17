@@ -116,7 +116,7 @@ public:
   /// @name Accessors
   /// @{
 
-  /// Return a borrowed pointer to this index's owned allocator.
+  /// Return allocator.
   ACE_Allocator *allocator ();
 
   /// Return orb pointer.

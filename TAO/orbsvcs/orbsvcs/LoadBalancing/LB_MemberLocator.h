@@ -69,7 +69,7 @@ public:
   /// @}
 
 private:
-  /// Borrowed manager; its lifetime must exceed that of this POA-owned locator.
+  /// The load balancer/manager implementation.
   TAO_LB_LoadManager * load_manager_;
 };
 

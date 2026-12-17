@@ -49,7 +49,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ClientORBInitializer,
                       -1);
 
-      // The _var takes ownership of the newly allocated initializer.
       orb_initializer = temp_orb_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());

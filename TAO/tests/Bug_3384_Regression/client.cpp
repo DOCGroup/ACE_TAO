@@ -137,7 +137,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test starting . . .\n"));
 
-      // The RootPOA borrows this servant until it is destroyed.
       Client client_impl;
 
       PortableServer::ObjectId_var id =

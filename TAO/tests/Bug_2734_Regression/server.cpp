@@ -61,7 +61,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      // The POA borrows this stack servant; its lifetime covers the event loop.
       Simple_Server_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =

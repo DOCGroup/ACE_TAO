@@ -29,7 +29,7 @@ public:
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
 private:
-  /// Borrowed session; its creator retains ownership.
+  /// Session to be gracefully shutdown.
   ACE_QoS_Session *qos_session_;
 };
 

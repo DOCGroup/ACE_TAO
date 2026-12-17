@@ -89,7 +89,7 @@ public:
   void is_registered (bool flag);
 
 protected:
-  /// Non-owning transport; the transport owns this strategy.
+  /// Transport object.
   TAO_Transport *transport_;
 
   /// Flag to indicate whether the service handler that created the

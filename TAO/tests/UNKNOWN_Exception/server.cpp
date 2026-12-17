@@ -129,7 +129,6 @@ test_factory_i::test_factory_i (CORBA::ORB_ptr orb)
 test_ptr
 test_factory_i::create_test ()
 {
-  // The servant var below takes ownership of this newly allocated servant.
   test_i *servant =
     new test_i (this->orb_.in ());
 
@@ -214,7 +213,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         test_factory_i *servant = new test_factory_i (orb.in ());
 
-        // Transfer local reference ownership to the servant var while the POA registers it.
         PortableServer::ServantBase_var safe_servant (servant);
         ACE_UNUSED_ARG (safe_servant);
 

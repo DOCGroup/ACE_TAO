@@ -124,7 +124,6 @@ public:
   // modes".
 
 private:
-  /// Property sets created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySet*> propertyset_products_;
   // The PropertySet objects new'ed and given to the client. Let us
   // keep track all of them so that we can delete them at the end.
@@ -160,7 +159,6 @@ public:
   // initial properties.
 
 private:
-  /// Property-set definitions created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySetDef*> propertysetdef_products_;
   // The PropertySet objects new'ed and given to the client. Let us
   // keep track all of them so that we can delete them at the end.

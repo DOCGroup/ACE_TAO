@@ -113,7 +113,6 @@ protected:
   CosNaming::NamingContextExt_ptr naming_;
 
   /// The Priority Mapping helper.
-  /// Borrowed from the priority mapping manager.
   RTCORBA::PriorityMapping *priority_mapping_ {};
 
   /// Count the number of periodic tasks active.

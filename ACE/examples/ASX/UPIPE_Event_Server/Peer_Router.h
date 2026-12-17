@@ -38,7 +38,6 @@ public:
   // Initialize the acceptor when it's linked dynamically.
 
 private:
-  /// Non-owning back-reference; the router owns this factory.
   Peer_Router<PEER_HANDLER, KEY> *pr_ {};
 };
 
@@ -64,7 +63,6 @@ public:
   // Send output to a peer.
 
 protected:
-  /// Non-owning pointer to the router task.
   ROUTER *router_task_ {};
   // Pointer to write task..
 

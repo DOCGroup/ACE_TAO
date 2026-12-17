@@ -75,7 +75,7 @@ public:
                                         AVStreams::MMDevice_var,
                                         ACE_Null_Mutex>;
 
-  /// Map of borrowed protocol objects from AVStreams endpoints.
+  // Map of protocol objects.
   using Protocol_Objects = ACE_Hash_Map_Manager<ACE_CString,
                                                 TAO_AV_Protocol_Object *,
                                                 ACE_Null_Mutex>;
@@ -92,7 +92,6 @@ public:
 
   /// Access the retained receiver devices.
   Receivers &receivers ();
-  /// Access borrowed endpoint protocol objects.
   Protocol_Objects &protocol_objects ();
   /// Access retained stream controllers.
   StreamCtrls &streamctrls ();
@@ -110,7 +109,6 @@ protected:
 
   /// Receiver device references indexed by flow name.
   Receivers receivers_;
-  /// Borrowed protocol objects indexed by flow name.
   Protocol_Objects protocol_objects_;
   /// Stream controller references indexed by flow name.
   StreamCtrls streamctrls_;

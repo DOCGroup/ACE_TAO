@@ -60,7 +60,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),
                       1);
-      // ServantBase_var takes ownership of the raw servant pointer.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var id =

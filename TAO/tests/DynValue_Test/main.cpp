@@ -71,7 +71,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       analyzer.analyze (dany_boxed.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-null\n"));
-      // Borrowed interface pointer; the owning DynAny_var remains in scope.
       DynamicAny::DynValueCommon *dvc =
         dynamic_cast<DynamicAny::DynValueCommon *> (dany_boxed.in ());
       if (!dvc)

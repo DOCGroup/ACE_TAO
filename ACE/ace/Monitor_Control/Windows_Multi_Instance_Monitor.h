@@ -47,8 +47,6 @@ namespace ACE
       double value_ {};
 
     private:
-      // The queue stores raw pointers because ACE_Unbounded_Queue requires
-      // copyable values; this class owns and deletes each monitor instance.
       using INSTANCES = ACE_Unbounded_Queue<Windows_Monitor *>;
       using INSTANCES_ITERATOR = ACE_Unbounded_Queue_Const_Iterator<Windows_Monitor *>;
 

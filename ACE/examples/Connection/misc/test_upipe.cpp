@@ -53,11 +53,9 @@ public:
     }
 
 private:
-  /// Refers to the reactor owned by main.
   ACE_Reactor *reactor_;
   // Our instance of the reactor.
 
-  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 
   ACE_Thread_Strategy<Server_Service> thr_strategy_;
@@ -88,7 +86,6 @@ public:
 
     ACE_UPIPE_Addr remote_addr (r_addr);
 
-    // ACE_Connector owns the handler and may destroy it through close() on failure.
     Client_Service *cs {};
 
     ACE_NEW_RETURN (cs, Client_Service (this->thr_mgr_), -1);
@@ -97,7 +94,6 @@ public:
   }
 
 private:
-  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 };
 

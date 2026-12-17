@@ -89,7 +89,6 @@ private:
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  /// Borrowed from the application owner.
   FXApp *fxapp {};
 
   /// Deny access since member-wise won't work...

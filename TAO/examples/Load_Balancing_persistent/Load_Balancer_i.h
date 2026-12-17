@@ -125,10 +125,10 @@ private:
   void update_objects ();
   /// @}
 
-  /// Raw pointer to persistent map storage owned by the memory pool.
+  /// Map containing all random <Object_Group>s created by this factory.
   HASH_MAP *random_groups_ {};
 
-  /// Raw pointer to persistent map storage owned by the memory pool.
+  /// Map containing all round robin <Object_Group>s created by this factory.
   HASH_MAP *rr_groups_ {};
 
   /// Memory pool that will have the data

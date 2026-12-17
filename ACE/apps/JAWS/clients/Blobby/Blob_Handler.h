@@ -63,7 +63,6 @@ protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
-  /// Borrowed from the caller.
   ACE_Message_Block *mb_ {};
   size_t length_ {};
   size_t offset_ {};

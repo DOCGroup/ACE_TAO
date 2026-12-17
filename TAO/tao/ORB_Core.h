@@ -1221,10 +1221,10 @@ protected:
    */
   CORBA::Object_ptr pi_current_;
 
-  /// Owned client interceptor adapter created by its configured factory.
+  /// The adapter for handling client request interceptors
   TAO::ClientRequestInterceptor_Adapter *client_request_interceptor_adapter_ {};
 
-  /// Owned server interceptor adapter created by its configured factory.
+  /// The adapter for handling server request interceptors
   TAO::ServerRequestInterceptor_Adapter *server_request_interceptor_adapter_ {};
 
 #endif /* TAO_HAS_INTERCEPTORS */

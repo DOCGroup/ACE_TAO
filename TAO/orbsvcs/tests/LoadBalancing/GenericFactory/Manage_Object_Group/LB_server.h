@@ -92,7 +92,7 @@ private:
   /// ORB pointer
   CORBA::ORB_var orb_;
 
-  /// Borrowed from main; the argument storage must outlive this object.
+  /// command line arguments
   int argc_;
   ACE_TCHAR **argv_;
 

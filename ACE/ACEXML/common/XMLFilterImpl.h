@@ -243,9 +243,8 @@ protected:
   // Returns -1 if no valid parent is set.
 
 private:
-  /// Non-owning pointer to the parent reader.
   ACEXML_XMLReader *parent_ {};
-  /// Non-owning event handlers installed on the parent reader.
+  // ACEXML_Locator *locator_;
   ACEXML_EntityResolver *entityResolver_ {};
   ACEXML_DTDHandler *dtdHandler_ {};
   ACEXML_ContentHandler *contentHandler_ {};

@@ -182,7 +182,6 @@ test_ami (CORBA::ORB_ptr orb,
           Test::Echo_ptr echo)
 {
   Test::AMI_EchoHandler_var echo_handler;
-  // Keep the servant pointer for _this and replies while the var owns it.
   Echo_Handler *const echo_handler_impl = new Echo_Handler;
 
   PortableServer::ServantBase_var safe_echo_handler = echo_handler_impl;

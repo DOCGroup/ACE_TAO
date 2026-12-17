@@ -43,7 +43,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Server_ORBInitializer *temp_initializer {};
-      // The ORB initializer var assumes ownership of the ACE_NEW allocation.
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!

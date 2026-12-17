@@ -92,7 +92,6 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   ACE_DEBUG ((LM_DEBUG, "Running test SEED = %d\n", seed));
 
-  // These are non-owning links into the intrusive queue.
   TAO_Queued_Message *head {};
   TAO_Queued_Message *tail {};
 

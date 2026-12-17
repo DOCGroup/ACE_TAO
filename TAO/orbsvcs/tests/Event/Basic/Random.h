@@ -146,15 +146,12 @@ private:
   int nsuppliers_;
 
   /// The suppliers
-  // The servants are reference-counted by PortableServer; this array stores
-  // the raw servant pointers until they are deactivated and _remove_ref()'d.
   RND_Supplier **suppliers_ {};
 
   /// Number of consumers
   int nconsumers_;
 
   /// The consumers
-  // See suppliers_: the array does not own the reference-counted servants.
   RND_Consumer **consumers_ {};
 
   /// Maximum recursion

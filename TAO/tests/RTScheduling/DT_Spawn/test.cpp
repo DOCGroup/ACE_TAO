@@ -89,7 +89,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Spawning a new DT...\n"));
       RTScheduling::DistributableThread_var dt =
         current->spawn (&thread_action,
-                        // Borrowed by the worker until wait() returns below.
                         &spawn_data,
                         "Chamber of Secrets",
                         sched_param,

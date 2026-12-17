@@ -231,7 +231,6 @@ protected:
   TAO_GIOP_Message_Version version_;
 
   /// ORB Core.
-  /// Borrowed from the owning ORB.
   TAO_ORB_Core *orb_core_ {};
 
   /// Enable socket option SO_REUSEADDR to be set

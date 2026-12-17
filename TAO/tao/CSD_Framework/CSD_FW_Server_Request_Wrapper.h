@@ -103,7 +103,7 @@ namespace TAO
       /// is already cloned.
       bool is_clone_ {};
 
-      /// Borrowed until clone(); then owns the cloned TAO_ServerRequest.
+      /// Pointer to the underlying TAO_ServerRequest object.
       TAO_ServerRequest* request_ {};
     };
   }

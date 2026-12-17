@@ -79,7 +79,6 @@ TAO_Advanced_Resource_Factory::TAO_Advanced_Resource_Factory ()
 
 TAO_Advanced_Resource_Factory::~TAO_Advanced_Resource_Factory ()
 {
-  // The resource factory owns the protocol factories registered in this set.
   TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =

@@ -65,7 +65,6 @@ int
 Dgram_Endpoint::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   this->endpoint_.close ();
-  // The registered handler's lifetime is transferred to this close callback.
   delete this;
   return 0;
 }

@@ -98,7 +98,6 @@ Ping_Pong::get_handle () const
 int
 Ping_Pong::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
-  // This handler is self-owned and deletes itself when the reactor closes it.
   delete this; // Cleanup when we're removed from the reactor.
   return 0;
 }

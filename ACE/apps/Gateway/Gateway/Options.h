@@ -70,8 +70,7 @@ public:
   ACE_Lock_Adapter<ACE_SYNCH_MUTEX> *locking_strategy () const;
 
   /// Set the locking strategy used for serializing access to the
-  /// reference count in @c ACE_Message_Block.
-  /// Takes ownership of the supplied strategy.
+  /// reference count in <ACE_Message_Block>.
   void locking_strategy (ACE_Lock_Adapter<ACE_SYNCH_MUTEX> *);
 
   /// Number of seconds after connection establishment to report

@@ -64,7 +64,6 @@ public:
   // Find all types that match pattern
 
 private:
-  /// Borrowed from the dynamically loaded ACE_Naming_Context.
   ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 

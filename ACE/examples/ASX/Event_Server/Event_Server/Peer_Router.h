@@ -48,7 +48,6 @@ public:
   // $ACE_ROOT/apps/Gateway/Gateway application.
 
 protected:
-  /// Non-owning router context; reference counting keeps it alive.
   Peer_Router_Context *peer_router_context_ {};
   // Pointer to router context.  This maintains the state that is
   // shared by both Tasks in a <Peer_Router> Module.
@@ -101,7 +100,6 @@ public:
   void duplicate ();
 
 private:
-  /// Non-owning pointer to the router that this context accepts connections for.
   Peer_Router *peer_router_ {};
   // Pointer to the <Peer_Router> that we are accepting for.
 
@@ -157,7 +155,6 @@ protected:
   using inherited = ACE_Task<ACE_SYNCH>;
 
 private:
-  /// Non-owning context shared by the module's reader and writer.
   Peer_Router_Context *peer_router_context_ {};
   // Reference to the context shared by the writer and reader Tasks,
   // e.g., in the <Consumer_Router> and <Supplier_Router> Modules.

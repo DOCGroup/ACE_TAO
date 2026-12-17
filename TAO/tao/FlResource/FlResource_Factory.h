@@ -45,8 +45,7 @@ namespace TAO
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    /// Reactor created here; ownership transfers to the ACE_Reactor
-    /// returned by get_reactor().
+    /// Reactor created by this factory.
     ACE_FlReactor *reactor_impl_ {};
   };
 }

@@ -43,7 +43,7 @@ public:
   void shutdown ();
 
 private:
-  /// Non-owning pointer to the service-configured command builder.
+  /// The command builder
   TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 };
 
@@ -99,7 +99,7 @@ protected:
   /// Parse command line parameters.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  /// Non-owning pointer to the service-configured command builder.
+  /// The command builder
   TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 
   /// Manage activation of periodic suppliers and consumers.

@@ -50,10 +50,10 @@ public:
   void execute ();
 
 protected:
-  /// Non-owning pointer to the first command in the builder-owned chain.
+  /// The starting command. each command executes the next one when done.
   TAO_Notify_Tests_Command* start_command_ {};
 
-  /// Non-owning pointer to the last command in the builder-owned chain.
+  /// Last command initialized.
   TAO_Notify_Tests_Command* last_command_ {};
 
   /// The factory map.

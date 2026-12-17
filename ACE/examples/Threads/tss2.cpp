@@ -62,7 +62,6 @@ Test_Task::~Test_Task ()
 void *
 Test_Task::svc (void *arg)
 {
-  // The task array in main retains ownership until all worker threads finish.
   // When the thread exits this thread-specific object will be deleted
   // automatically.
   ACE_TSS<TSS_Obj> tss (new TSS_Obj);

@@ -42,7 +42,8 @@ private:
   /// Keep track of the number of events received.
   CORBA::ULong event_count_ {};
 
-  /// Borrowed from the local ORB_var in run(); used only while run() is active.
+  /// The orb, just a pointer because the ORB does not outlive the
+  /// run() method...
   CORBA::ORB_ptr orb_ {};
 };
 

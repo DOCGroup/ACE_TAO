@@ -51,7 +51,6 @@ Server_Task::svc ()
       ACE_NEW_RETURN (server_impl,
                       Bug1495_i (sorb_.in ()),
                       0);
-      // The var owns the servant's initial reference; server_impl is a borrowed pointer.
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       PortableServer::ObjectId_var id =

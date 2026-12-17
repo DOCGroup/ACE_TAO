@@ -149,7 +149,6 @@ public:
   // we test the performance of try lock.
 
 private:
-  /// The service repository owns the test object; this pointer is non-owning.
   Baseline_Test_Base *current_test_ {};
   ACE_Barrier get_lock_;
   ACE_Barrier let_go_lock_;

@@ -57,7 +57,6 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
 int
 Server_Timer::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
-  // The reactor owns the timer handler and invokes this as its final callback.
   delete this;
   return 0;
 }

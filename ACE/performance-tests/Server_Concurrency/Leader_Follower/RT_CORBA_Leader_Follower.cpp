@@ -286,9 +286,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_High_Res_Timer::calibrate ();
 
   // Leader Followers.
-  // Keep task ownership explicit: failed activation can leave workers waiting
-  // at the fixed-size startup barrier, so this path returns without deleting
-  // task objects still referenced by those workers.
   Leader_Follower_Task **leader_followers {};
   ACE_NEW_RETURN (leader_followers,
                   Leader_Follower_Task *[number_of_threads],

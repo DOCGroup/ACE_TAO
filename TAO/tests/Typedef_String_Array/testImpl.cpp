@@ -26,7 +26,6 @@ TestImpl::TestImpl (CORBA::ORB_ptr orb)
 void
 TestImpl::get_strings (ArrayOfString_out strings)
 {
-  // The output parameter takes ownership of this IDL array.
   ACE_NEW (strings, ArrayOfString);
 
   for (CORBA::ULong i = 0; i < maxd; i++)

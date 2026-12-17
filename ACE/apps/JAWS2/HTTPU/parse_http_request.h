@@ -44,7 +44,6 @@ private:
   int minor_version_;
   char *version_;
   char *url_;
-  /// Owns the buffer; url_ and version_ point into it.
   char *request_;
   int error_;
 };

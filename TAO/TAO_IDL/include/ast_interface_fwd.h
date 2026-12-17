@@ -128,7 +128,6 @@ private:
   AST_Interface *pd_full_definition;
   // The interface this is a forward declaration of.
 
-  /// The dummy interface while this forward declaration owns it.
   std::unique_ptr<AST_Interface> owned_full_definition_;
 
   /// The full-definition pointer alone does not indicate completeness.

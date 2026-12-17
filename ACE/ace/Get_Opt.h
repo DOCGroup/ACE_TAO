@@ -387,7 +387,6 @@ private:
     bool operator < (ACE_Get_Opt_Long_Option const &rhs);
 
     /// Long option name.
-    /// Owned string allocated with ACE::strnew and released with matching allocator semantics.
     ACE_TCHAR const *name_;
 
     /// Contains value for @c OPTION_ARG_MODE.
@@ -467,7 +466,6 @@ private:
   ACE_Get_Opt_Long_Option *long_option_ {};
 
   /// Array of long options.
-  /// Owns each option object; ACE_Array retains raw pointers to preserve its allocation behavior.
   ACE_Array<ACE_Get_Opt_Long_Option*> long_opts_;
 
   /// Declare the dynamic allocation hooks.

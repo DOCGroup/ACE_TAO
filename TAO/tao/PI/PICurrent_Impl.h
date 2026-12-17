@@ -91,7 +91,7 @@ namespace TAO
     Table &current_slot_table ();
 
   private:
-    /// Borrowed ORB core used to integrate this entry with the TSS stack.
+    /// Allow for stack of PICurrent_Impl as required.
     TAO_ORB_Core *orb_core_;
     size_t tss_slot_;
     PICurrent_Impl *pop_;
@@ -100,11 +100,11 @@ namespace TAO
     /// CORBA::Any values in the underlying "slot table."
     Table slot_table_;
 
-    /// Non-owning access to a logical copy from a PICurrent_Impl in another
+    /// Access to logical copy from a PICurrent_Impl in another
     /// scope, i.e. either the request scope or the thread scope.
     PICurrent_Impl *lazy_copy_ {};
 
-    /// Non-owning PICurrent_Impl object that will be notified of this object's
+    /// PICurrent_Impl object that will be notified of this object's
     /// impending destruction or change to its slot_table_. This is
     /// the PICurrent_Impl that has access to our slot_table_ via its
     /// lazy_copy_ pointer. As necessary this allows that object's

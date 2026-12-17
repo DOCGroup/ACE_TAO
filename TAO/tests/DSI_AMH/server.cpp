@@ -58,7 +58,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // The POA activation API uses this borrowed pointer; owner_transfer owns the servant.
       Roundtrip *roundtrip_impl {};
       ACE_NEW_RETURN (roundtrip_impl,
                       Roundtrip (orb.in ()),

@@ -68,7 +68,7 @@ private:
   void deactivate ();
 
 private:
-  /// Non-owning reference to the POA-managed servant, kept until metadata arrives.
+  /// The servant that accepts data pushed from the content server.
   Callback_i *callback_servant_ {};
 
   /// Reference to the callback object the server sends data to.

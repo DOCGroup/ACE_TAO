@@ -50,19 +50,19 @@ class Builder : public ACE_Service_Object
   /// Number of POA's declared
   int poa_count_;
 
-  /// Owns the POA_Holder objects.
+  /// The list of POA's.
   POA_LIST poa_list_;
 
   /// Number of Tasks's declared
   int task_count_;
 
-  /// Owns the task objects.
+  /// The list of Tasks.
   TASK_LIST task_list_;
 
   /// Number of Jobs's declared
   int job_count_;
 
-  /// Borrowed job pointers; servants are activated and owned by their POAs.
+  /// The list of Jobs
   JOB_LIST job_list_;
 };
 

@@ -52,7 +52,7 @@ private:
   /// Name of the pool
   ACE_TCHAR *pool_name_ {};
 
-  /// Borrowed pointer to the latest pool wrapper, used by cleanup().
+  /// Hold the pool of name pool_name_
   pool_t *pool_t_ {};
 
   void operator= (const Grid_Factory_i &);
@@ -116,7 +116,7 @@ private:
   /// Keep this representation because it is persisted in the memory pool.
   CORBA::Long **array_ {};
 
-  /// Borrowed pointer to a pool wrapper kept alive by Grid_Factory_i.
+  ///Pointer to the memory pool..
   pool_t *pool_t_ {};
 };
 

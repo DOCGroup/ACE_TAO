@@ -101,7 +101,6 @@ public:
   int perform (ACE_Method_Request *req)
   {
     ACE_TRACE ("Worker::perform");
-    // The caller retains ownership of the request until it has been processed.
     return this->queue_.enqueue (req);
   }
 
@@ -116,7 +115,7 @@ public:
           return -1;
         }
 
-        // Requests are borrowed; the caller keeps them alive until processing finishes.
+        // Invoke the request
         int const result = request->call ();
         if (result == -1)
         {
@@ -163,7 +162,6 @@ public:
   int perform (ACE_Method_Request *req)
   {
     ACE_TRACE ("perform");
-    // Requests remain caller-owned while they pass through both queues.
     return this->queue_.enqueue (req);
   }
 

@@ -125,7 +125,7 @@ private:
   /// Endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
 
-  /// Non-owning pointer to the POA-managed sender MMDevice servant.
+  //// The sender MMDevice.
   TAO_MMDevice *sender_mmdevice_ {};
 
   //// Number of frames sent.

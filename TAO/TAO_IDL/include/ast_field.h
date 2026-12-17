@@ -150,7 +150,6 @@ protected:
   Visibility visibility_;
   // Used with valuetype and eventtype fields.
 
-  /// Whether this field owns its anonymous array or sequence type.
   bool owns_base_type_ {};
 };
 

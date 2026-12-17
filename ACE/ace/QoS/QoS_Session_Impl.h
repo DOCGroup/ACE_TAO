@@ -102,10 +102,10 @@ public:
   /// Set the source port for this session.
   void source_port (const u_short &source_port) override;
 
-  /// Returns the borrowed source address, or nullptr if none is set.
+  //Set the source host
   ACE_INET_Addr *source_addr () const override;
 
-  /// Takes ownership of source_addr.
+  /// Set the source port for this session.
   void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// RAPI version. Returned value = 100 * major-version + minor-version.
@@ -204,10 +204,10 @@ public:
   /// Set the source port for this session.
   void source_port (const u_short &source_port) override;
 
-  /// Returns the borrowed source address, or nullptr if none is set.
+  //Set the source host
   ACE_INET_Addr *source_addr () const override;
 
-  /// Takes ownership of source_addr.
+  /// Set the source port for this session.
   void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// Get the GQoS session id.

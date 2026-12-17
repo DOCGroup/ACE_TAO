@@ -55,7 +55,6 @@ public :
   static const enum ACE_QoS_Session_Type ACE_DEFAULT_QOS_SESSION;
 
   /// Create a QoS session of the given type (RAPI or GQoS).
-  /// The caller owns the returned pointer and must delete it.
   ACE_QoS_Session * create_session (ACE_QoS_Session_Type qos_session_type = ACE_DEFAULT_QOS_SESSION );
 
   /// Remove a QoS session from the factory's set. This does not delete it.

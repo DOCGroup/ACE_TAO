@@ -71,7 +71,6 @@ protected:
   TAO_Notify_Event * copy () const override;
 
   /// Structured Event
-  /// Borrowed event; the copying derived type redirects this pointer to its owned copy.
   CosNotification::StructuredEvent const *notification_;
 
   /// Our type.

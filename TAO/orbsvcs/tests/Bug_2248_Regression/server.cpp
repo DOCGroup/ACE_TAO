@@ -56,7 +56,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       -1);  // No exceptions yet!
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
-      // orb_initializer owns the initializer; temp_initializer is a borrowed pointer below.
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 

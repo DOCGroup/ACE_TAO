@@ -92,7 +92,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer2,
                       -1);  // No exceptions yet!
-      // Keep this non-owning alias for set_server_iogr; the var owns the initializer.
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 

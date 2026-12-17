@@ -54,7 +54,8 @@ TAO_CORBALOC_Parser::make_stub_from_mprofile (CORBA::ORB_ptr orb,
 
   if (!CORBA::is_nil (obj.in ()))
     {
-      // The object now owns the stub; release the guard.
+      /// All is well, so release the stub object from its
+      /// auto_ptr.
       (void) safe_data.release ();
 
       // Return the object reference to the application.

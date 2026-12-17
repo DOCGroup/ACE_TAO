@@ -154,7 +154,6 @@ public:
   /// get the policies for the protocol object.
   virtual TAO_AV_PolicyList get_policies ();
 protected:
-  /// Non-owning protocol object and flow handler assigned by open().
   TAO_AV_Protocol_Object *protocol_object_ {};
   TAO_AV_Flow_Handler *handler_ {};
 };

@@ -80,7 +80,6 @@ private:
   FILE *infile_;
   // input file
 
-  /// Borrowed from ns_context_.
   ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 };

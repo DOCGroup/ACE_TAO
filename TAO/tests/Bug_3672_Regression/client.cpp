@@ -185,7 +185,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (handler,
                       Handler,
                       1);
-      // ServantBase_var takes ownership of the allocated callback servant.
       PortableServer::ServantBase_var owner_transfer (handler);
 
       PortableServer::ObjectId_var id =

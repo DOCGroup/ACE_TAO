@@ -40,8 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // The ORB registry retains the initializer; this raw pointer is borrowed
-      // to access the interceptor created during ORB initialization.
+      // Create the ORB initializer.
       Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,

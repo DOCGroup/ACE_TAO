@@ -29,7 +29,6 @@ class Param_Test_Client
 public:
   using TEST_OBJECT = T;
 
-  /// Takes ownership of the test object.
   Param_Test_Client (CORBA::ORB_ptr orb,
                      Param_Test_ptr objref,
                      T *);

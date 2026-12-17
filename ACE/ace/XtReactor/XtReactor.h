@@ -36,7 +36,7 @@ public:
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
-  /// Non-owning link to the next node; ACE_XtReactor deletes list nodes.
+  /// Pointer to next node in the linked list.
   ACE_XtReactorID *next_ {};
 };
 
@@ -115,7 +115,6 @@ protected:
                                        ACE_Select_Reactor_Handle_Set &,
                                        ACE_Time_Value *);
 
-  /// Context borrowed from the X toolkit application.
   XtAppContext context_ {};
   /// Head of the manually managed linked list.
   ACE_XtReactorID *ids_ {};

@@ -98,7 +98,6 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
                  this->nr_msgs_rcvd_));
     }
 
-  // The acceptor's service-handler lifecycle owns this and calls handle_close once.
   this->destroy ();
   return 0;
 }

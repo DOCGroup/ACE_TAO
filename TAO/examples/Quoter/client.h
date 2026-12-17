@@ -109,7 +109,6 @@ public:
 private:
   Quoter_Client quoter_client;
   int argc_ {};
-  /// Borrowed from main; the client threads finish before main returns.
   ACE_TCHAR **argv_ {};
 };
 

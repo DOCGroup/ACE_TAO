@@ -186,7 +186,6 @@ protected:
     MAP exception_notifier_;
 
     /// The timer class that would provide timer-signals & single-shot timers
-    /// Owned timer, recreated when the next timeout changes.
     QTimer *qtime_ {};
 
 private:

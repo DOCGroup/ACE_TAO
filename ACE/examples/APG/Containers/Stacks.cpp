@@ -117,7 +117,7 @@ int StackExample::runUnboundedStack ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
-      // Both ACE stacks hold borrowed raw pointers; this example owns each element.
+      // Push the element on both stacks.
       ustack.push (elem);
       privateStack_.push (elem);
     }

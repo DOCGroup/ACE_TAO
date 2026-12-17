@@ -39,7 +39,6 @@ Server_Task::svc ()
 
      Visual_i *vi {};
      ACE_NEW_RETURN (vi, Visual_i (sorb_.in ()), 1);
-     // The servant var assumes ownership of the ACE_NEW allocation.
      PortableServer::ServantBase_var const server_impl = vi;
 
      PortableServer::ObjectId_var id =

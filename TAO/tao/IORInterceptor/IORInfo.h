@@ -107,7 +107,7 @@ protected:
   void check_validity ();
 
 private:
-  /// Non-owning POA pointer; invalidated when the interceptor callbacks end.
+  /// Pointer to POA
   TAO_Root_POA * poa_ {};
 
   /// True if the IORInterceptor::components_established()

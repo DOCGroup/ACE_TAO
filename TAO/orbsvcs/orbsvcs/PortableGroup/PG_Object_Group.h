@@ -330,8 +330,7 @@ namespace TAO
      */
     char* group_name_;
 
-    /// The map stores raw pointers; PG_Object_Group owns and deletes each
-    /// MemberInfo when a member is removed or the group is destroyed.
+    // group members
     MemberMap members_;
 
     PortableGroup::Location primary_location_;

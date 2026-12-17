@@ -64,5 +64,4 @@ TEST_SINGLETON_DECLARE (ACE_Singleton, test_class, ACE_Null_Mutex)
 
 using TEST_SINGLETON = ACE_Singleton<test_class, ACE_Null_Mutex>;
 
-// The returned singleton pointer is owned by ACE_Singleton.
 Test_Export test_class *get_dll_singleton ();

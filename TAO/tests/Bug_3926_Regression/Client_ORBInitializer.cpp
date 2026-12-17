@@ -45,7 +45,6 @@ Client_ORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  // The var takes ownership of the interceptor's initial reference.
   PortableInterceptor::ClientRequestInterceptor_var
     client_interceptor = interceptor;
 

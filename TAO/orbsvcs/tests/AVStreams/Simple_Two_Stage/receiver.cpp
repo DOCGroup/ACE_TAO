@@ -3,7 +3,6 @@
 #include "ace/High_Res_Timer.h"
 #include <memory>
 
-// Borrowed from the receiver's unique_ptr for the lifetime of the ORB loop.
 static FILE *output_file {};
 // File handle of the file into which received data is written.
 

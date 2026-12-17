@@ -123,7 +123,6 @@ int Worker::close (u_long)
 
 int Worker::put (ACE_Message_Block * mblk, ACE_Time_Value * tv)
 {
-  // On success the queue owns mblk; process_cmd releases each command after execution.
   return this->putq (mblk, tv);
 }
 

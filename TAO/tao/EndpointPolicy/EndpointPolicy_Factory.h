@@ -44,7 +44,6 @@ public:
   CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const& value) override;
 
 private:
-  /// Non-owning pointer; the ORB core outlives the registered policy factory.
   TAO_ORB_Core * orb_core_;
 };
 

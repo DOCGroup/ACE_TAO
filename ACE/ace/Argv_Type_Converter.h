@@ -78,11 +78,11 @@ private:
   /// Original number of input parameter, same as 'argc'.
   int &saved_argc_;
 
-  /// Borrows the original char argv or owns its converted copy, depending on original_type_.
+  /// Data member pointer that contains converted argv in ACE_ANTI_TCHAR.
   char** char_argv_ {};
 
 #if defined (ACE_USES_WCHAR)
-  /// Borrows the original wide argv or owns its converted copy, depending on original_type_.
+  /// Data member pointer that contains converted argv in ACE_TCHAR.
   wchar_t** wchar_argv_ {};
 
   /// argc value before any argv has been passed.

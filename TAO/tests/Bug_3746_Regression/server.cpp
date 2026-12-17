@@ -60,7 +60,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // The servant pointer is transferred to the reference-counted owner below.
       BoundSequences *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       BoundSequences (orb.in ()),

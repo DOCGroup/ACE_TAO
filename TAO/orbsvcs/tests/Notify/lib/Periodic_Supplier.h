@@ -62,7 +62,7 @@ protected:
   /// Send Prologue
   void send_prologue ();
 
-  /// Non-owning barrier supplied by the activation manager.
+  /// All tasks synch at this barrier.
   ACE_Barrier* barrier_ {};
 
   /// The event to send.
@@ -97,7 +97,7 @@ protected:
   /// Stats house keeping
   Task_Stats stats_;
 
-  /// Non-owning callback supplied by the activation manager.
+  /// Client
   TAO_Notify_Tests_Task_Callback* client_ {};
 };
 

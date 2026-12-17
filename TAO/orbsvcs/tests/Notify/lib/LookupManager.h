@@ -81,10 +81,10 @@ public:
   /// @}
 
 protected:
-  /// Non-owning registered application starter.
+  /// Application Starter
   TAO_Notify_Tests_Driver_Base* app_ {};
 
-  /// Non-owning registered activation manager.
+  /// Activation Manager
   TAO_Notify_Tests_Activation_Manager* activation_manager_ {};
 
   /// Resolve to CORBA::Object

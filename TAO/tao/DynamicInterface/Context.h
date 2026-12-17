@@ -148,7 +148,7 @@ namespace CORBA
     /// Duplicate a string and add it to the list.
     void add (char *ctx);
 
-    /// Transfer ownership of a string to the list.
+    /// Add and consume a string to the list.
     void add_consume (char *ctx);
 
     /// Return the typecode at slot i. Raises the "Bounds" exception.
@@ -170,7 +170,7 @@ namespace CORBA
     /// Reference counter.
     std::atomic<uint32_t> refcount_ { 1 };
 
-    /// Owns strings duplicated by add() or transferred by add_consume().
+    /// Internal list of typecodes.
     ACE_Unbounded_Queue<char *> ctx_list_;
   };
 } // End CORBA namespace.

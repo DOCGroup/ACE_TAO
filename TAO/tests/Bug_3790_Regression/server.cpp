@@ -58,7 +58,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // Transfer the servant pointer to its reference-counted owner below.
       Simple_Test_i *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       Simple_Test_i (orb.in ()),

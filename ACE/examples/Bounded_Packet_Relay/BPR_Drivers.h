@@ -186,7 +186,8 @@ public:
   Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base const &) = delete;
   Input_Device_Wrapper_Base &operator= (Input_Device_Wrapper_Base &&) = delete;
 
-  /// Sets a borrowed command in the input device driver object.
+  /// Sets send input message command in the input device driver
+  /// object.
   int set_send_input_msg_cmd (ACE_Command_Base *send_input_msg_cmd);
 
   /// Sets period (in usecs) between when inputs are created.

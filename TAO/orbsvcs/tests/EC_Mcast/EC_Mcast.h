@@ -166,7 +166,6 @@ public:
   void disconnect_push_supplier () override;
 
 private:
-  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// ID generated from the supplier name.
@@ -210,7 +209,6 @@ public:
   void disconnect_push_consumer () override;
 
 private:
-  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// Proxy used to receive events from the Event Channel.
@@ -282,11 +280,9 @@ public:
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
 
 private:
-  /// Borrowed; ECM_Driver owns the federation description.
   ECM_Federation* federation_;
   // The description of the events we send and receive.
 
-  /// Borrowed; ECM_Driver owns this local federation.
   ECM_Driver *driver_;
 
   /// Supplier and consumer helpers that forward events to the federation.

@@ -61,9 +61,8 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// The ior of the @c Object_Group_Factory object we shall use to
-  /// create @c Object_Groups to load balance our @c Identity objects.
-  /// Borrowed from the command-line arguments.
+  /// The ior of the <Object_Group_Factory> object we shall use to
+  /// create <Object_Group>s to load balance our <Identity> objects.
   ACE_TCHAR const *group_factory_ior_ {};
 
   /// Number of <Identity> objects to create for registering with

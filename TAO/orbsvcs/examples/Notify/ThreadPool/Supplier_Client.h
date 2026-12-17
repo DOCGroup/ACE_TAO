@@ -50,7 +50,7 @@ protected:
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
 
-  /// The POA retains ownership of this servant after implicit activation.
+  /// Supplier that sends events.
   TAO_Notify_ThreadPool_Supplier* supplier_ {};
 
   /// The Number of consumers that we expect to send an event to.

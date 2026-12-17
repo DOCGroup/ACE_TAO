@@ -69,7 +69,7 @@ public:
   /// Number of command line arguments.
   int argc_ {};
 
-  /// Borrowed command-line argument vector, kept alive by main().
+  /// The command line arguments.
   ACE_TCHAR **argv_ {};
 };
 
@@ -123,7 +123,7 @@ protected:
   /// # of arguments on the command line.
   int argc_ {};
 
-  /// Borrowed command-line argument vector, kept alive by main().
+  /// arguments from command line.
   ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.

@@ -59,7 +59,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Echo_i *echo_impl {};
-      // ServantBase_var takes ownership of this reference-counted TAO servant.
       ACE_NEW_RETURN (echo_impl,
                       Echo_i (orb.in ()),
                       1);

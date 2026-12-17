@@ -95,7 +95,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Simple_Server_i *server_impl {};
 
-      // ServantBase_var takes ownership through the servant reference count.
       ACE_NEW_THROW_EX (server_impl,
                         Simple_Server_i (orb.in (),
                                          no_iterations),

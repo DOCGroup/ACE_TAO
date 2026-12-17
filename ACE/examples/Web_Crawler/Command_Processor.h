@@ -71,8 +71,7 @@ class Command_Processor
 public:
   Command_Processor ();
 
-  /// Insert a new @c Command into the queue. On success, ownership transfers
-  /// to this Command_Processor; on failure, the caller retains ownership.
+  /// Insert a new <Command> into the <Command_Processor>'s queue.
   int insert (Command *);
 
   /// Execute all the @c Commands in the queue.

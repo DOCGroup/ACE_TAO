@@ -23,7 +23,7 @@ using LOG_MAP = ACE_Hash_Map_Manager<ACE_HANDLE, ACE_FILE_IO *, ACE_Null_Mutex>;
 class Reactive_Logging_Server_Ex : public Logging_Server
 {
 protected:
-  /// ACE_FILE_IO values are manually owned by the map after a successful bind.
+  // Associate an active handle to an <ACE_FILE_IO> pointer.
   LOG_MAP log_map_;
 
   /// Keep track of acceptor socket and all the connected

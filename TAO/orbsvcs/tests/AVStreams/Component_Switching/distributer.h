@@ -201,10 +201,10 @@ protected:
   /// Receiver endpoint strategy.
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
-  /// Non-owning pointer to the POA-managed receiver MMDevice servant.
+  //// The distributer receiver multimedia device
   TAO_MMDevice *distributer_receiver_mmdevice_ {};
 
-  /// Non-owning pointer to the POA-managed sender MMDevice servant.
+  //// The distributer receiver multimedia device
   TAO_MMDevice *distributer_sender_mmdevice_ {};
 
   //// The name of the sender to connect to.

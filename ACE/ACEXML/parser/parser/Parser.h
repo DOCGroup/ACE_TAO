@@ -691,13 +691,13 @@ private:
   ACEXML_ContentHandler *content_handler_ {};
   ACEXML_ErrorHandler *error_handler_ {};
 
-  /// Non-owning pointer into obstack_ used to validate the root element.
+  /// Document Type
   ACEXML_Char *doctype_ {};
 
-  /// Non-owning alias to the context at the top of ctx_stack_.
+  /// Current parser context
   ACEXML_Parser_Context* current_ {};
 
-  /// Owns contexts pushed here; pop_context() and reset() delete removed contexts.
+  /// Stack used to hold the Parser_Context
   ACE_Unbounded_Stack<ACEXML_Parser_Context*> ctx_stack_;
 
   /*
@@ -707,10 +707,10 @@ private:
    * both fall under different namespaces.
    *
    */
-  /// Non-owning references into alt_stack_ for active general entities.
+  /// Set used to hold the general entity references that are active.
   ACE_Unbounded_Stack<ACEXML_Char*> GE_reference_;
 
-  /// Non-owning references into alt_stack_ for active parameter entities.
+  /// Set used to hold the parameter entity references that are active.
   ACE_Unbounded_Stack<ACEXML_Char*> PE_reference_;
 
   /// Obstack used by the parser to hold all the strings parsed

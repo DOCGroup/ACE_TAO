@@ -29,7 +29,8 @@ Input_Device_Wrapper_Base::~Input_Device_Wrapper_Base () = default;
 int
 Input_Device_Wrapper_Base::set_send_input_msg_cmd (ACE_Command_Base *send_input_msg_cmd)
 {
-  // The input device borrows this command. Its owner must outlive the device.
+  // Set the new command.  Input device is not responsible
+  // for deleting the old command, if any.
   send_input_msg_cmd_ = send_input_msg_cmd;
   return 0;
 }

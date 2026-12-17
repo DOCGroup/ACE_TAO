@@ -126,8 +126,7 @@ namespace CORBA
     /// parameter mode flags
     Flags flags_ {};
 
-    /// Optional IDL name; this object owns the string and frees it on
-    /// destruction.
+    /// optional IDL name of the parameter
     char *name_ {};
   };
 
@@ -261,7 +260,7 @@ namespace CORBA
     void evaluate ();
 
   private:
-    /// Owns NamedValue objects; the ACE queue owns only its internal nodes.
+    /// Internal list of parameters stored as NamedValues
     ACE_Unbounded_Queue<NamedValue_ptr> values_;
 
     /// Maximum length of list

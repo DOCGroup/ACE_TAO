@@ -77,7 +77,7 @@ private:
   /// The size of the queue
   CORBA::ULong size_ {};
 
-  /// Non-owning pointer to the ORB Core.
+  /// Copy of our ORB Core
   TAO_ORB_Core *orb_core_;
 };
 

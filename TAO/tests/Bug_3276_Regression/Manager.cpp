@@ -200,7 +200,6 @@ Manager::activate_servant ()
                     Servant_Locator,
                     CORBA::NO_MEMORY ());
 
-  // The CORBA var takes ownership of the ACE_NEW_THROW_EX allocation.
   this->servant_locator_ = tmp;
 
   // Set ServantLocator object as the servant Manager of

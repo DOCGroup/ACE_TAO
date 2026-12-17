@@ -20,7 +20,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
           ACE_throw_bad_alloc;
         }
 
-      // auto_clean owns the newly-created gestalt until it is no longer in use.
       ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> auto_clean (gestalt);
 
       // Without the following line, the application will crash while ACE

@@ -44,7 +44,7 @@ namespace TAO
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    /// Non-owning cache; ACE_Reactor owns the implementation after wrapping it.
+    /// Reactor created by this factory.
     ACE_FoxReactor *reactor_impl_ {};
 
     FXApp *fxapp_;

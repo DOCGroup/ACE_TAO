@@ -111,7 +111,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
     CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxysupplier.in ());
   this->proxy_->connect_structured_push_consumer (objref.in ());
 
-  // The POA owns the activated servant.
+  // give ownership to POA
   this->_remove_ref ();
 }
 

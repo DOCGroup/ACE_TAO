@@ -51,7 +51,6 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA *poa)
                           ENOMEM),
                        CORBA::COMPLETED_NO));
 
-  // The var owns the reference; tao_info remains a non-owning typed alias.
   PortableInterceptor::IORInfo_var const info = tao_info;
 
   // Release the POA during IORInterceptor calls to avoid potential

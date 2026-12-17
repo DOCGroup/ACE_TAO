@@ -14,7 +14,6 @@ Hello::get_any (CORBA::Any const &the_any)
                     CORBA::Any (the_any),
                     CORBA::NO_MEMORY ());
 
-  // The operation return value transfers ownership of this allocated Any to TAO.
   return retval;
 }
 

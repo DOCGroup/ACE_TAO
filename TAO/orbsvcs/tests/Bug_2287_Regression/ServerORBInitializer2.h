@@ -38,7 +38,7 @@ private:
   /// Register the necessary interceptors.
   void register_server_request_interceptors (PortableInterceptor::ORBInitInfo_ptr info);
 
-  /// Non-owning; ORBInitInfo and the local interceptor var manage the references.
+  // Private temporary pointer
   TAO249_ServerRequest_Interceptor2 *sri_ {};
 };
 

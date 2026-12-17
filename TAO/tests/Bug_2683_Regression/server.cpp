@@ -126,7 +126,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (servant,
                       test_i (std::addressof (killer)),
                       1);
-      // The ServantBase_var takes ownership of the allocated servant.
       PortableServer::ServantBase_var owner_transfer (servant);
 
       PortableServer::ObjectId_var id =

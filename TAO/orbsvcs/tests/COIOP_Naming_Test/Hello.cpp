@@ -33,7 +33,6 @@ Hello::get_string ()
       else if (this->orb_->orb_core ()->optimize_collocation_objects ()
                && !this->orb_->orb_core ()->use_global_collocation ())
         {
-          // The ORB table is a process-wide singleton; this pointer is borrowed.
           TAO::ORB_Table * const orb_table =
             TAO::ORB_Table::instance ();
 

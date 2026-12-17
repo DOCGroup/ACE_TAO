@@ -97,10 +97,10 @@ namespace TAO
       /// the prev_ and next_ (private) data members.
       friend class TP_Queue;
 
-      /// Non-owning link to the previous queued TP_Request object.
+      /// The previous TP_Request object (in the queue).
       TP_Request* prev_ {};
 
-      /// Non-owning link to the next queued TP_Request object.
+      /// The next TP_Request object (in the queue).
       TP_Request* next_ {};
 
       /// Reference to the servant object.

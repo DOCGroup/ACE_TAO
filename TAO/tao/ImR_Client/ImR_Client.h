@@ -61,7 +61,7 @@ namespace TAO
                                             char const *type_id) const override;
 
     private:
-      /// Non-owning pointer to the servant registered with the root POA.
+      /// Implementation Repository Server Object
       ServerObject_i *server_object_ {};
     };
 

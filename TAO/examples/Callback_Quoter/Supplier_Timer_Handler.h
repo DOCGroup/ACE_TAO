@@ -46,10 +46,10 @@ private:
   /// The values of the stock and its rate are got from the file.
   int get_stock_information ();
 
-  /// Borrowed from Supplier, which owns this handler and outlives its timer.
+  /// The supplier instance.
   Supplier *supplier_obj_ {};
 
-  /// Borrowed singleton reactor.
+  /// Reactor used by the supplier.
   ACE_Reactor *reactor_ {};
 
   /// The file handle of the file from where the stock input is obtained.

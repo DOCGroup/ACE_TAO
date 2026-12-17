@@ -18,7 +18,6 @@
 # pragma warning (disable : 4250)
 #endif /* _MSC_VER */
 
-// Test servants are owned by ServantBase_var; raw locals below are borrowed for POA calls.
 class My_Test_Object :
   public virtual POA_Test_Object
 {

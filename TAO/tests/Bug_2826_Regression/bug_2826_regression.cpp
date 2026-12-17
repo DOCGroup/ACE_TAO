@@ -98,7 +98,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policies[i]->destroy ();
         }
 
-      // The POA borrows this stack servant until it is explicitly deactivated.
       Foo_i servant;
       PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 

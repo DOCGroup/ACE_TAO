@@ -136,7 +136,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int c_depth   = 4;
   int o_breadth = 4;
 
-  // These IOR arguments borrow their storage from argv.
   ACE_TCHAR *ns1ref {};
   ACE_TCHAR *ns2ref {};
 

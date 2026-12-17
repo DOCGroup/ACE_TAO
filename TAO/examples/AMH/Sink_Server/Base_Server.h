@@ -71,7 +71,6 @@ public:
 
 protected:
   int &argc_;
-  /// Borrowed from the process entry point; valid for this server's lifetime.
   ACE_TCHAR **argv_;
   const ACE_TCHAR *ior_output_file_;
   CORBA::ORB_var orb_;

@@ -25,7 +25,6 @@ enum DEBUGGING_RANGE
 
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
-// Shared refcounted storage stays alive until all queued message blocks drain.
 static ACE_Data_Block *data_block {};
 
 class Message_Block : public ACE_Message_Block
@@ -297,8 +296,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Message_Queue<ACE_SYNCH> message_queue;
 
   // Workers.
-  // Keep manual worker ownership: task creation is in the timed section, and
-  // already activated workers still refer to their task on early returns.
   Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],

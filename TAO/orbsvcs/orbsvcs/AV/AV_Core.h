@@ -141,10 +141,10 @@ protected:
   /// loaded protocol.
   TAO_AV_Acceptor_Registry *acceptor_registry_;
 
-  /// Owned transport items; each item's factory pointer follows its ref_count.
+  /// Pointer to the list of transports loaded into this AV_Core instance.
   TAO_AV_TransportFactorySet transport_factories_;
 
-  /// Owned flow protocol items; each item's factory pointer follows its ref_count.
+  /// Pointer to the list of flow protocol loaded into this AV_Core instance.
   TAO_AV_Flow_ProtocolFactorySet flow_protocol_factories_;
 
   ACE_Reactor *reactor_ {};

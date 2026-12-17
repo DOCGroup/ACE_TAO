@@ -81,7 +81,6 @@ public:
 
     ACE_MEM_SAP_Node *read ();
   private:
-    /// Queue and allocator are owned by the shared-memory delivery strategy.
     MQ_Struct *mq_ {};
     ACE_MEM_SAP::MALLOC_TYPE *malloc_ {};
   };

@@ -64,7 +64,6 @@ namespace Test
         }
 
         test_i *test_impl {};
-        // ServantBase_var takes ownership of this reference-counted TAO servant.
         ACE_NEW_RETURN (test_impl,
                         test_i (),
                         1);

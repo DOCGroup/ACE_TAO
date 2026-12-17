@@ -110,7 +110,6 @@ Task::svc ()
       RTCORBA::PriorityMappingManager_var mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      // The mapping manager owns this mapping; this pointer is borrowed.
       RTCORBA::PriorityMapping *pm =
         mapping_manager->mapping ();
 

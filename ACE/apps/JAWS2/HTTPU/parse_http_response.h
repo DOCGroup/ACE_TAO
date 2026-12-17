@@ -40,7 +40,6 @@ private:
   int major_version_;
   int minor_version_;
   char *version_;
-  /// Owns the buffer; code_str_ and version_ point into it.
   char *response_;
   int error_;
 };

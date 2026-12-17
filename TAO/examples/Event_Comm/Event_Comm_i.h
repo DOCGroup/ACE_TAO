@@ -113,8 +113,6 @@ private:
   using MAP_ENTRY = ACE_Map_Entry <Event_Comm::Consumer_ptr, Consumer_Entry *>;
 
   /// Table that maps a <Event_Comm::Consumer *> to a <Consumer_Entry *>.
-  /// The map stores entry pointers; Notifier_i owns each bound entry and
-  /// deletes it when it is unsubscribed or disconnected.
   MAP_MANAGER map_;
 };
 

@@ -77,7 +77,7 @@ Object_Group_Factory_i::make_group (int random,
                           CORBA::NO_MEMORY ());
       }
 
-      // Temporarily keep ownership of the servant in a unique_ptr.
+      // Temporarily put the servant into the auto_ptr.
       std::unique_ptr<Object_Group_i> temp (group_servant);
 
       // Register with the poa, begin using ref. counting.

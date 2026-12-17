@@ -70,8 +70,6 @@ public:
   // Adds <new_item> to the head of the list.
   // Returns the new item that was inserted.
 
-  /// Remove and return the first item, or nullptr if empty. The caller owns
-  /// the returned node and must free it.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *pop ();
 
   /// Delete all items and reset the stack to empty.

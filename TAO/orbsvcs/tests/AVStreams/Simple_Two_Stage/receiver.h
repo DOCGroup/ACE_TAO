@@ -96,6 +96,6 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
-  /// Receiver servant reference borrowed from the POA after activation.
+  /// Receiver MMDevice.
   TAO_MMDevice *mmdevice_ {};
 };

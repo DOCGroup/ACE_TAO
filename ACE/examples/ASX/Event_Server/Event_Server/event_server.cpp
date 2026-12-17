@@ -117,14 +117,13 @@ Event_Server::configure_stream ()
   Peer_Router_Context *src {};
   // Create the <Supplier_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Supplier_Router> Module; the router tasks manage its lifetime through
-  // the context's explicit reference count.
+  // <Supplier_Router> Module.
   ACE_NEW_RETURN (src,
                   Peer_Router_Context (Options::instance ()->supplier_port ()),
                   -1);
 
   MT_Module *srm {};
-  // ACE_Module owns both tasks with its default M_DELETE policy.
+  // Create the <Supplier_Router> module.
   ACE_NEW_RETURN (srm,
                   MT_Module
                   (ACE_TEXT ("Supplier_Router"),
@@ -144,8 +143,7 @@ Event_Server::configure_stream ()
   Peer_Router_Context *crc {};
   // Create the <Consumer_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Consumer_Router> Module; the router tasks manage its lifetime through
-  // the context's explicit reference count.
+  // <Consumer_Router> Module.
   ACE_NEW_RETURN (crc,
                   Peer_Router_Context (Options::instance ()->consumer_port ()),
                   -1);

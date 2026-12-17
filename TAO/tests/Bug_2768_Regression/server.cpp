@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var oid =
       PortableServer::string_to_ObjectId ("Messenger");
 
-      // The POA borrows this stack servant for the lifetime of the event loop.
+      //activate the object for the given id
       Messenger_i messenger (orb.in ());
       poa->activate_object_with_id (oid.in (), std::addressof (messenger));
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());

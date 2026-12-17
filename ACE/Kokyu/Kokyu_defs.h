@@ -74,8 +74,8 @@ namespace Kokyu
     // type of dispatching queue
     Dispatching_Type_t dispatching_type_;
 
-    /// Borrowed allocator for dynamic memory; it must outlive tasks using this configuration.
-    /// A separate allocator per thread can reduce contention.
+    //allocator to be used for dynamic memory allocation. If each
+    //thread gets its own memory pool, contention will be less
     ACE_Allocator *allocator_ {};
 
     Reordering_Queue_Attributes reordering_flags_;

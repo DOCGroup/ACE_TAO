@@ -208,10 +208,10 @@ private:
   /// How many microseconds are in a second.
   const int usecs_;
 
-  /// Borrowed bounded packet relay.
+  /// The bounded packet relay.
   Bounded_Packet_Relay *relay_ {};
 
-  /// Borrowed timer queue implementation.
+  /// The timer queue implementation.
   Thread_Timer_Queue *queue_ {};
 
   /// The thread timer queue test driver.

@@ -5,7 +5,6 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-/// Non-owning handle; ACE_TMAIN owns the file for all callbacks.
 static FILE *output_file {};
 /// File handle of the file into which received data is written.
 

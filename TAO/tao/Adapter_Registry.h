@@ -66,7 +66,7 @@ public:
    */
   void check_close (int wait_for_completion);
 
-  /// Insert an adapter; ownership transfers to the registry after successful insertion.
+  /// Insert a new adapter into the registry.
   void insert (TAO_Adapter *adapter);
 
   /**

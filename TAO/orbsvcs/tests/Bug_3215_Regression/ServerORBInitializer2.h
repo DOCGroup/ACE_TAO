@@ -38,7 +38,7 @@ private:
   /// Register the necessary interceptors.
   void register_server_request_interceptors (PortableInterceptor::ORBInitInfo_ptr info);
 
-  /// Non-owning; the ORB keeps the registered interceptor alive.
+  // Private temporary pointer
   TAO249_ServerRequest_Interceptor2 *sri_ {};
 };
 

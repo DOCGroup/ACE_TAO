@@ -82,7 +82,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // Transfer the servant pointer to its reference-counted owner below.
       TestServer *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       TestServer (),

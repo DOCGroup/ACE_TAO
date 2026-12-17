@@ -92,7 +92,7 @@ namespace TAO
 
     using CONDITION = TAO_Condition<TAO_SYNCH_MUTEX>;
 
-    /// Constructor; ownership of the purge strategy transfers to the cache manager.
+    // == Public methods
     Transport_Cache_Manager_T (
       ACE_Reactor &reactor,
       int percent,

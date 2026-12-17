@@ -69,7 +69,6 @@ public:
   RtecEventComm::EventSourceID supplier_id () const;
 
 private:
-  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this supplier in callbacks.
@@ -125,7 +124,6 @@ public:
   void disconnect_push_consumer () override;
 
 private:
-  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this consumer in callbacks.

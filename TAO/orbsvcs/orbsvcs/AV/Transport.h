@@ -58,7 +58,7 @@ private:
   /// Transport factory name.
   ACE_CString name_;
 
-  /// Non-owning pointer; AV_Core conditionally deletes the factory by ref_count.
+  /// Pointer to factory object.
   TAO_AV_Transport_Factory *factory_ {};
 };
 
@@ -93,7 +93,7 @@ private:
   /// Flow_Protocol factory name.
   ACE_CString name_;
 
-  /// Non-owning pointer; AV_Core conditionally deletes the factory by ref_count.
+  /// pointer to factory object.
   TAO_AV_Flow_Protocol_Factory *factory_ {};
 };
 

@@ -24,7 +24,7 @@ public:
   int svc () override;
 
 private:
-  /// Non-owning pointer to the Session that runs this task.
+  /// Reference to the test interface
   Session *session_;
 };
 

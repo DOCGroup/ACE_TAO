@@ -49,7 +49,6 @@ public:
 private:
   HostProcess *find_host_i (const Endpoint &endpoint, bool server);
 
-  /// Processes owns HostProcess pointers; procs_by_name_ is a non-owning index.
   Processes processes_;
   Procs_By_Name procs_by_name_;
   ACE_CString base_dir_;

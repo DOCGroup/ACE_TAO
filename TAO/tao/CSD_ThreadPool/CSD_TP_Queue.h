@@ -70,10 +70,10 @@ namespace TAO
       void accept_visitor(TP_Queue_Visitor& visitor);
 
     private:
-      /// Non-owning front link; put() adds a reference for each queued request.
+      /// The request at the front of the queue.
       TP_Request* head_ {};
 
-      /// Non-owning tail link to a request whose queue reference is held by put().
+      /// The request at the end of the queue.
       TP_Request* tail_ {};
     };
   }

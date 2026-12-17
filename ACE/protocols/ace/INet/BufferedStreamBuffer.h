@@ -82,7 +82,6 @@ namespace ACE
               std::streamsize bufsize_;
               std::unique_ptr<char_type[]> buffer_;
               typename std::basic_ios<ACE_CHAR_T, TR>::openmode mode_;
-              /// Non-owning interceptor configured by set_interceptor().
               interceptor_type* interceptor_;
 
               BasicBufferedStreamBuffer(const BasicBufferedStreamBuffer&);

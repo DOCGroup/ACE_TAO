@@ -51,7 +51,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (process_impl,
                       Process (orb.in ()),
                       1);
-      // The servant var owns the implementation while the POA uses it.
       PortableServer::ServantBase_var owner_transfer (process_impl);
 
       PortableServer::ObjectId_var id =

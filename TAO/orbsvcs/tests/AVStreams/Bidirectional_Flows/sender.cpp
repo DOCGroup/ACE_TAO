@@ -7,7 +7,6 @@
 using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 // Create a singleton instance of the Sender.
 
-// Borrowed by the callback; ACE_TMAIN owns the file for its duration.
 static FILE *output_file {};
 // File handle of the file into which received data is written.
 

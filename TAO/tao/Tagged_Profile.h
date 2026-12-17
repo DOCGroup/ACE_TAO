@@ -95,7 +95,6 @@ private:
 
 private:
   /// Our ORB Core
-  /// Borrowed ORB core pointer, also copied directly by the CSD wrapper.
   TAO_ORB_Core *orb_core_ {};
 
   /// Keep track of which kind of target profile that was extracted.

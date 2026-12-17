@@ -48,7 +48,7 @@ public:
             ACE_SCANDIR_COMPARATOR comparator = nullptr);
 
 protected:
-  /// Owns the scandir namelist and entries, released with ACE_OS allocator semantics in close().
+  /// Ptr to the namelist array.
   ACE_DIRENT **namelist_ {};
 
   /// Number of entries in the array.

@@ -92,13 +92,11 @@ private:
   size_t expected_size_;
   char   expected_type_;
   size_t buffer_size_;
-  /// Non-owning cursor into octets_.
   char * wr_pos_;
   char * octets_;
   Invocation *owner_;
   bool buffer_lost_;
   bool sending_;
-  /// Non-owning pointers into octets_ and cdr_.
   char * oid_;
   size_t oid_len_;
   char * opname_;

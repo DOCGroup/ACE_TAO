@@ -111,7 +111,6 @@ int AcceptHandler::handle_close(ACE_HANDLE, ACE_Reactor_Mask) {
     // no need to distinguish between error during close and normal close
     // since ACE does not evaluate the return value of handle_close()
 
-    // The accept handler owns itself until the reactor closes it.
     delete this;
     return 0;
 }

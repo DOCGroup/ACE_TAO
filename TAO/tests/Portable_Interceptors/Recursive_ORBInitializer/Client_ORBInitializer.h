@@ -36,7 +36,6 @@ public:
   int pre_init_called {};
   int post_init_called {};
 private:
-  // Borrowed until it is registered; the client-side ORBInitializer_var owns it.
   Client_ORBInitializer *second_ {};
 };
 

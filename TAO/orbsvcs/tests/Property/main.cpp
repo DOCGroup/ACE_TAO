@@ -199,7 +199,6 @@ TAO_PropertySet_Tester::test_get_property_value ()
   ACE_DEBUG ((LM_DEBUG,
               "\nChecking get_property_value\n"));
 
-  // The property set owns the returned Any; this pointer is only borrowed.
   CORBA::Any_ptr anyptr = property_set_.get_property_value ("short_property");
 
   // Get the short value.

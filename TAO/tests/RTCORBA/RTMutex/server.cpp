@@ -220,7 +220,6 @@ const size_t MAX_THREADS=4;
 
 struct Mutex_Test_Data
 {
-  // These pointers are borrowed for the duration of the joined test threads.
   RTCORBA::Mutex_ptr mutex {};
   int *shared_var {};
   int *error_flag {};

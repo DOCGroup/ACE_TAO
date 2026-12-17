@@ -31,7 +31,7 @@ public:
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
-  /// Non-owning link to the next node; ACE_TkReactor deletes list nodes.
+  /// Pointer to next node in the linked list.
   ACE_TkReactorID *next_ {};
 };
 

@@ -4,7 +4,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
-// Borrowed by the callback; ACE_TMAIN owns the file for its duration.
 static FILE *output_file {};
 // File handle of the file into which received data is written.
 

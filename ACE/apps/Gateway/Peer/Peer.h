@@ -100,7 +100,7 @@ public:
 protected:
   using inherited = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
-  /// Take ownership of @a mb and transmit it to the gatewayd.
+  /// Transmit <mb> to the gatewayd.
   int transmit (ACE_Message_Block *mb,
                 size_t n,
                 int event_type);

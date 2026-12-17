@@ -68,7 +68,7 @@ namespace Kokyu
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
 
-    /// Takes ownership of the implementation.
+    /// Supply this interface with an appripriate implementation.
     void implementation (Dispatcher_Impl *);
 
     int activate ();
@@ -76,7 +76,8 @@ namespace Kokyu
     /// @note This class is not intended to be used as a base class.
     ~Dispatcher ();
   private:
-    /// Owns the implementation created for this dispatcher.
+    /// Auto ptr to the implementation. Implementation will be created on the
+    /// heap and deleted automatically when the dispatcher object is destructed.
     std::unique_ptr<Dispatcher_Impl> dispatcher_impl_;
   };
 

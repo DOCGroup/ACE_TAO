@@ -62,7 +62,6 @@ private:
 
   CORBA::ORB_var orb_;
   int argc_;
-  /// Borrowed from main for ORB_init.
   ACE_TCHAR **argv_;
   PortableServer::POA_var root_poa_;
   const ACE_TCHAR *ior_output_file_;

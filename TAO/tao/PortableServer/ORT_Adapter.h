@@ -51,7 +51,7 @@ namespace TAO
     : public ACE_Service_Object
   {
   public:
-    /// Take ownership of @a adapter_name and return zero on successful activation.
+    /// Activate the ORT library
     virtual int activate (char const *server_id,
                           char const *orb_id,
                           PortableInterceptor::AdapterName *,

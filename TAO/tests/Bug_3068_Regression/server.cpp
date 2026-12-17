@@ -91,7 +91,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // The POA borrows this stack servant until root_poa->destroy() completes.
       Simple_Server_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =

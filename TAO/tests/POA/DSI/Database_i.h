@@ -133,8 +133,7 @@ public:
     /// Employee ID.
     CORBA::Long id_;
 
-    /// Employee name. Allocated from the database memory pool, so std::string
-    /// cannot own it.
+    // Employee name.
     char *name_ {};
   };
 };

@@ -317,7 +317,7 @@ protected:
   /// its call to init ()).
   OS_Priority maximum_priority_;
 
-  /// Owns the Task_Entry array for the current schedule.
+  /// Collection of known tasks.
   Task_Entry *task_entries_ {};
 
   /**
@@ -328,24 +328,26 @@ protected:
    */
   Task_Entry **ordered_task_entries_ {};
 
-  /// Owns the set container; its dispatch-entry pointers are non-owning.
+    /// identifies dispatch entries whose underlying
+    /// Task Entries delineate threads
   ACE_Unbounded_Set <Dispatch_Entry *> *thread_delineators_ {};
 
-  /// Owns an array of non-owning pointers into thread_delineators_.
-  /// The derived schedule_threads implementation sorts this array.
+  /// An array of pointers to task entries which initiate call chains.
+  /// It is sorted by the schedule_threads method defined in the derived class.
   Dispatch_Entry **ordered_thread_dispatch_entries_ {};
 
-  /// Owns the set container and the Dispatch_Entry objects it contains.
+    /// the set of dispatch entries
   ACE_Unbounded_Set <Dispatch_Entry *> *dispatch_entries_ {};
 
-  /// Owns the set container and the Config_Info objects it contains.
+  /// Collection of dispatch configuration entries.
   ACE_Unbounded_Set <Config_Info *> *config_info_entries_ {};
 
-  /// Owns the set container and entries produced by expanding sub-frames.
+    /// expanded set of dispatch entries (all dispatch entries produced by
+    /// expanding sub-frames to the total frame size during timeline creation)
   ACE_Unbounded_Set <Dispatch_Entry *> *expanded_dispatches_ {};
 
-  /// Owns an array of non-owning pointers into dispatch_entries_.
-  /// The schedule_dispatches method sorts this array.
+  /// An array of pointers to  dispatch entries. It is
+  /// sorted by the schedule_dispatches method.
   Dispatch_Entry **ordered_dispatch_entries_ {};
 
   /// the number of dispatch entries in the schedule
@@ -354,7 +356,7 @@ protected:
   /// the number of dispatch entries in the schedule
   u_int threads_ {};
 
-  /// Owns the timeline set; reset() separately deletes each linked TimeLine_Entry.
+  /// Ordered MultiSet of timeline entries.
   ACE_Ordered_MultiSet <TimeLine_Entry_Link> *timeline_ {};
 
 private:

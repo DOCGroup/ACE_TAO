@@ -90,7 +90,6 @@ namespace ACE
               openmode        mode_;
               /// Stream retained with the handler's ACE reference count.
               STREAM_HANDLER *stream_;
-              /// Non-owning interceptor configured by set_interceptor().
               interceptor_type* interceptor_;
 
               BasicBidirStreamBuffer(const BasicBidirStreamBuffer&);

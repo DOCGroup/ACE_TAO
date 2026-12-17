@@ -51,7 +51,6 @@ public:
 private:
   TAO_Bind_Dispatcher_Status status_;
   CORBA::ULong request_id_;
-  /// Non-owning mux strategy that owns the bound dispatcher entry.
   TAO_Transport_Mux_Strategy *tms_;
 };
 

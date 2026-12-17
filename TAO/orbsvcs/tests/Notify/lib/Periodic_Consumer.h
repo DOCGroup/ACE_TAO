@@ -73,7 +73,7 @@ protected:
   /// Stats house keeping
   Task_Stats stats_;
 
-  /// Non-owning callback supplied by the activation manager.
+  /// Client
   TAO_Notify_Tests_Task_Callback* client_ {};
 
   /// Flag to indicate if we want to check the expected priority.
