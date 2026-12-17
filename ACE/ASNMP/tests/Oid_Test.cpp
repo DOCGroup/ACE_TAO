@@ -179,6 +179,14 @@ static void OidTest()
   ACE_TEST_ASSERT(d1[2] == ll);
   ACE_TEST_ASSERT(d1[3] == 0UL);
 
+  Oid slice ("1.3.6.1");
+  slice.set_data (slice.oidval ()->ptr + 1, 3);
+  ACE_TEST_ASSERT (slice == Oid ("3.6.1"));
+  slice.set_data (slice.to_string () + 2);
+  ACE_TEST_ASSERT (slice == Oid ("6.1"));
+  slice.set_data (nullptr);
+  ACE_TEST_ASSERT (!slice.valid ());
+
   Oid d8 ("1.2");
   d8 += d8;
   ACE_TEST_ASSERT (d8.valid () == 1);

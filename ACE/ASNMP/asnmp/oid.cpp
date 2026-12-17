@@ -92,20 +92,9 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
 }
 
 /// Copy an OID.
-Oid::Oid ( Oid const &oid)
-  : SnmpSyntax (oid)
+Oid::Oid (Oid const &oid)
+  : Oid (oid.smival.value.oid.ptr, oid.smival.value.oid.len)
 {
-  set_null();
-
-  // allocate some memory for the oid
-  // in this case the size to allocate is the same
-  // size as the source oid
-  if (oid.smival.value.oid.len) {
-    ACE_NEW(smival.value.oid.ptr, SmiUINT32[ oid.smival.value.oid.len]);
-    size_t byte_counter;
-    OidCopy( (SmiLPOID) &(oid.smival.value.oid),(SmiLPOID)
-              &smival.value.oid, byte_counter);
-  }
 }
 
 Oid::Oid (Oid &&oid) noexcept
@@ -121,17 +110,10 @@ Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
 {
   set_null();
 
-  smival.syntax = sNMP_SYNTAX_OID;
-  set_invalid();
-
-  if (raw_oid && oid_len > 0) {
-    ACE_NEW(smival.value.oid.ptr, SmiUINT32[ oid_len]);
-    smival.value.oid.len = oid_len;
-    for (size_t i=0; i < oid_len; ++i)
-      {
-        smival.value.oid.ptr[i] = raw_oid[i];
-      }
-  }
+  if (raw_oid && oid_len != 0)
+    {
+      this->set_data (raw_oid, oid_len);
+    }
 }
 
 /// Release the descriptor storage.
@@ -142,17 +124,14 @@ Oid::~Oid()
 
 void Oid::set_data( char const *dotted_oid_string)
 {
-  // delete the old value
-  if ( smival.value.oid.ptr ) {
-    set_invalid();
-  }
-
-  // assign the new value
-  size_t byte_counter;
-  if (StrToOid (dotted_oid_string, &smival.value.oid, byte_counter) < 0)
-  {
-    set_invalid();
-  }
+  if (dotted_oid_string)
+    {
+      *this = dotted_oid_string;
+    }
+  else
+    {
+      this->set_invalid ();
+    }
 }
 
 /// Assign from another OID.
@@ -165,17 +144,7 @@ Oid& Oid::operator=( Oid const &oid)
     return *this;
   }
 
-  set_invalid();
-
-  // check for zero len on source
-  if ( oid.smival.value.oid.len == 0)
-  {
-    return *this;
-  }
-
-  const SmiLPOID srcOid = (SmiLPOID) &(oid.smival.value.oid);
-  init_value(srcOid, oid.smival.value.oid.len);
-  return *this;
+  return *this = Oid (oid);
 }
 
 Oid &Oid::operator= (Oid &&oid) noexcept
@@ -194,27 +163,6 @@ Oid &Oid::operator= (Oid &&oid) noexcept
 Oid& Oid::operator= (char const *dotted_oid_string)
 {
   return *this = Oid (dotted_oid_string);
-}
-
-/// Initialize this OID from another raw OID value.
-void Oid::init_value(const SmiLPOID srcOid, size_t len)
-{
-  // allocate some memory for the oid
-  ACE_NEW(smival.value.oid.ptr, SmiUINT32[ len]);
-  size_t byte_counter;
-  OidCopy (srcOid, std::addressof (smival.value.oid), byte_counter);
-}
-
-void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
-{
-  if (smival.value.oid.ptr)
-  {
-    delete [] smival.value.oid.ptr;
-  }
-
-  ACE_NEW(smival.value.oid.ptr, SmiUINT32[ oid_len]);
-  std::memcpy (smival.value.oid.ptr, raw_oid, oid_len * sizeof (SmiUINT32));
-  smival.value.oid.len = oid_len;
 }
 
 /// Append a dotted string to this OID.
@@ -371,12 +319,27 @@ SmiLPOID Oid::oidval()
 /// Set this OID from raw integer values.
 void Oid::set_data( unsigned long const *raw_oid, size_t const oid_len)
 {
-  if (smival.value.oid.len < oid_len) {
-    if ( smival.value.oid.ptr) {
-      set_invalid();
+  if (!raw_oid && oid_len != 0)
+    {
+      this->set_invalid ();
+      return;
     }
-  }
-  init_value(raw_oid, oid_len);
+
+  std::unique_ptr<SmiUINT32[]> components (new (std::nothrow) SmiUINT32[oid_len]);
+  if (!components)
+    {
+      this->set_invalid ();
+      errno = ENOMEM;
+      return;
+    }
+
+  if (oid_len != 0)
+    {
+      std::memcpy (components.get (), raw_oid, oid_len * sizeof (SmiUINT32));
+    }
+  this->set_invalid ();
+  smival.value.oid.ptr = components.release ();
+  smival.value.oid.len = oid_len;
 }
 
 /// Return the number of sub-identifiers.
