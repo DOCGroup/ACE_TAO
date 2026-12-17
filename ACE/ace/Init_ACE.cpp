@@ -29,15 +29,15 @@ ACE::fini ()
           return ACE_Object_Manager::instance ()->fini ();
         }
       else
-        // Wait for remaining fini () calls.
         {
+          // Wait for remaining fini () calls.
           return 1;
         }
     }
   else
-    // More ACE::fini () calls than ACE::init () calls.  Bad
-    // application!
     {
+      // More ACE::fini () calls than ACE::init () calls.  Bad
+      // application!
       return -1;
     }
 }

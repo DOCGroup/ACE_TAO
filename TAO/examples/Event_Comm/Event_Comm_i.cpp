@@ -10,7 +10,6 @@ class Consumer_Entry
 public:
   Consumer_Entry (Event_Comm::Consumer *consumer,
                   char const *filtering_criteria);
-  // Constructor.
   ~Consumer_Entry ();
   Consumer_Entry (Consumer_Entry const &) = delete;
   Consumer_Entry &operator= (Consumer_Entry const &) = delete;
@@ -37,6 +36,7 @@ private:
   // Compiled representation of the regular expression (see
   // regexpr(3g)).
 
+  /// Object reference for the consumer.
   Event_Comm::Consumer_ptr consumer_ {};
   // Object reference for the <Event_Comm::Consumer>.
 };

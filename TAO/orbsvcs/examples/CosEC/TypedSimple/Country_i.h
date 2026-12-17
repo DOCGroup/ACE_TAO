@@ -11,9 +11,7 @@
 class Country_i : public virtual POA_Country
 {
 public:
-  //Constructor
   Country_i (CORBA::ORB_ptr orb);
-  //Destructor
   virtual ~Country_i ();
   Country_i (Country_i const &) = delete;
   Country_i (Country_i &&) = delete;

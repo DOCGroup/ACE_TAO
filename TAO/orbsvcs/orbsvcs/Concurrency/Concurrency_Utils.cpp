@@ -12,7 +12,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Default constructor
 TAO_Concurrency_Server::TAO_Concurrency_Server ()
 {
 }

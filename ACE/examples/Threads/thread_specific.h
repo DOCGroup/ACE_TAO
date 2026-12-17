@@ -36,8 +36,7 @@ public:
   }
 
 private:
-  // = errno_ and lineno_ will be thread-specific data so they don't
-  // need a lock.
+  // Thread-specific values that do not need a lock.
   int errno_ {};
   int lineno_ {};
 

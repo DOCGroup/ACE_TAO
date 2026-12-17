@@ -249,7 +249,7 @@ private:
   /// accept completes.
   int reissue_accept_;
 
-  /// Bytes to be read with the <accept> call.
+  /// Bytes to be read with the @c accept call.
   size_t bytes_to_read_ {};
 };
 

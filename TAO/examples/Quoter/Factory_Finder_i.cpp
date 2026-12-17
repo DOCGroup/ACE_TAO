@@ -20,7 +20,6 @@ Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
   // Nothing
 }
 
-// Destructor.
 Quoter_Factory_Finder_i::~Quoter_Factory_Finder_i ()
 {
 }

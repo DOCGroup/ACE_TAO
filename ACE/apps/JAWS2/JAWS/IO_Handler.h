@@ -252,7 +252,6 @@ using JAWS_Synch_IO_Handler_Factory_Singleton = ACE_Singleton<JAWS_Synch_IO_Hand
 class JAWS_Export JAWS_Asynch_IO_Handler_Factory : public JAWS_IO_Handler_Factory
 {
 public:
-  /// Destructor
   ~JAWS_Asynch_IO_Handler_Factory () override;
 
   /// This creates a new JAWS_IO_Handler

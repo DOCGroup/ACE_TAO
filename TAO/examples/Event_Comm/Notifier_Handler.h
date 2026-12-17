@@ -56,7 +56,7 @@ private:
   /// Remember our orb.
   CORBA::ORB_var orb_ {};
 
-  /// Pointer to an <Event_Comm::Notifier> object.
+  /// Pointer to an @c Event_Comm::Notifier object.
   Event_Comm::Notifier *notifier_ {};
 
   /// An instance of the name client used for resolving the factory

@@ -30,10 +30,7 @@ public:
     DEFAULT_SERVER_COUNT = 8
   };
 
-  /// Constructor.
   Clerk_i ();
-
-  /// Destructor.
   ~Clerk_i ();
 
   Clerk_i (Clerk_i const &) = delete;

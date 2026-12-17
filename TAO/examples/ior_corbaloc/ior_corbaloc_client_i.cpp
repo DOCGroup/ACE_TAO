@@ -12,7 +12,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 
-// Constructor
 IOR_corbaloc_Client_i::IOR_corbaloc_Client_i ()
 {
 }

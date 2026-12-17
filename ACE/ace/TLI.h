@@ -79,7 +79,6 @@ public:
 
 protected:
   // = Ensure we are an abstract class.
-  /// Default constructor.
   ACE_TLI ();
 
   ~ACE_TLI ();

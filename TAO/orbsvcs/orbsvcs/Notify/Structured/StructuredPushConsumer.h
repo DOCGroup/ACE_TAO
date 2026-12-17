@@ -45,7 +45,7 @@ public:
   /// Push <event> to this consumer.
   void push (CORBA::Any const &event) override;
 
-  /// Push <event> to this consumer.
+  /// Push @a event to this consumer.
   void push (CosNotification::StructuredEvent const &event) override;
 
   /// Push a batch of events to this consumer.

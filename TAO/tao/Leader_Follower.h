@@ -257,7 +257,8 @@ private:
   /// to deactivate the reactor
   int clients_ {};
 
-  /// The reactor
+  /// Returned to the factory that supplied it: the GUI resource factory
+  /// when configured, otherwise the regular resource factory.
   ACE_Reactor *reactor_ {};
 
   /// Flag to indicate that it is preferable to start a new thread, if possible

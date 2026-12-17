@@ -19,7 +19,6 @@ Server<Servant>::Server ()
   this->servant_ = tmp;
 }
 
-// Destructor.
 template <class Servant>
 Server<Servant>::~Server ()
 {
@@ -174,7 +173,6 @@ Server<Servant>::run ()
   return 0;
 }
 
-// Constructor.
 template <class ServerInterface>
 Client<ServerInterface>::Client ()
   : ior_ ("")

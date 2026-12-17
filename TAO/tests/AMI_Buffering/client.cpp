@@ -405,6 +405,7 @@ run_message_count (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
+  // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
   ACE_NEW_RETURN (reply_handler_impl,
                   Reply_Handler,
@@ -518,6 +519,7 @@ run_timeout (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
+  // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
   ACE_NEW_RETURN (reply_handler_impl,
                   Reply_Handler,
@@ -640,6 +642,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
+  // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
   ACE_NEW_RETURN (reply_handler_impl,
                   Reply_Handler,
@@ -761,6 +764,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
 
+  // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
   ACE_NEW_RETURN (reply_handler_impl,
                   Reply_Handler,

@@ -33,6 +33,7 @@ public:
   Acceptor_Factory &operator= (Acceptor_Factory &&) = delete;
   Peer_Router<PEER_HANDLER, KEY> *router ();
 
+  /// Initialize the acceptor when it is linked dynamically.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the acceptor when it's linked dynamically.
 
@@ -51,6 +52,7 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Called by ACE_Acceptor::handle_input() to activate this object.
   int open (void * = nullptr) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
@@ -65,7 +67,7 @@ protected:
   // Pointer to write task..
 
 private:
-  // Don't need this method here...
+  /// Receive messages from the peer on the handler thread.
   int svc () override;
 };
 
