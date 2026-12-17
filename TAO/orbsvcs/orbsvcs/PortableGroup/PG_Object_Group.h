@@ -299,7 +299,7 @@ namespace TAO
     int distribute_;
 
     /// boolean true if empty group
-    bool empty_ {true};
+    int empty_;
 
     ACE_CString role_;
 

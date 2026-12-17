@@ -195,7 +195,7 @@ namespace TAO
     /**
      * Quit on idle flag.
      */
-    bool quit_on_idle_ {};
+    int quit_on_idle_;
 
     /**
      * State of the quit process
