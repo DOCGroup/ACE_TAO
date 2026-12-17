@@ -233,6 +233,15 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (ACE_Time_Value::max_time.sec () != 0);
   ACE_TEST_ASSERT (ACE_Time_Value::max_time.usec () != -1);
 
+  constexpr suseconds_t min_usec = (std::numeric_limits<suseconds_t>::min) ();
+  if constexpr (std::is_signed_v<time_t> &&
+                std::numeric_limits<time_t>::digits >= std::numeric_limits<suseconds_t>::digits)
+    {
+      ACE_Time_Value const normalized (0, min_usec);
+      ACE_TEST_ASSERT (normalized.sec () == static_cast<time_t> (min_usec / ACE_ONE_SECOND_IN_USECS));
+      ACE_TEST_ASSERT (normalized.usec () == min_usec % ACE_ONE_SECOND_IN_USECS);
+    }
+
   // Test performance of normalize()
   ACE_Time_Value v1((std::numeric_limits<time_t>::max) (),
                     (std::numeric_limits<suseconds_t>::max) ());

@@ -13,7 +13,6 @@
 #include "ace/OS_NS_math.h"
 #include "ace/Time_Policy.h"
 #include <iomanip>
-#include <cstdlib>
 #include <cmath>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -171,8 +170,8 @@ ACE_Time_Value::normalize (bool saturate)
   if (this->tv_.tv_usec >= ACE_ONE_SECOND_IN_USECS ||
       this->tv_.tv_usec <= -ACE_ONE_SECOND_IN_USECS)
     {
-      time_t const sec = std::abs (this->tv_.tv_usec) / ACE_ONE_SECOND_IN_USECS * (this->tv_.tv_usec > 0 ? 1 : -1);
-      suseconds_t const usec = static_cast<suseconds_t> (this->tv_.tv_usec - sec * ACE_ONE_SECOND_IN_USECS);
+      time_t const sec = this->tv_.tv_usec / ACE_ONE_SECOND_IN_USECS;
+      suseconds_t const usec = this->tv_.tv_usec % ACE_ONE_SECOND_IN_USECS;
 
       if (saturate && this->tv_.tv_sec > 0 && sec > 0 &&
           (std::numeric_limits<time_t>::max) () - this->tv_.tv_sec < sec)
