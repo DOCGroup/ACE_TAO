@@ -200,7 +200,7 @@ TAO_UnionDef_i::members_i ()
                                              "count",
                                              count);
 
-    for (u_int i {}; i < count; ++i)
+  for (u_int i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
@@ -247,7 +247,7 @@ TAO_UnionDef_i::members_i ()
   // Store to replace below.
   ACE_Configuration_Section_Key key_holder = this->section_key_;
 
-    for (CORBA::ULong k {}; k < size; ++k)
+  for (CORBA::ULong k {}; k < size; ++k)
     {
       next_key = key_queue.front ();
       key_queue.pop_front ();
@@ -319,7 +319,7 @@ TAO_UnionDef_i::members_i (CORBA::UnionMemberSeq const &members)
                                              count);
   // Create a section for each member. We store the member
   // name, its label value, and the path to its database entry.
-    for (CORBA::ULong i {}; i < count; ++i)
+  for (CORBA::ULong i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);

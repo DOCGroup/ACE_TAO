@@ -59,7 +59,7 @@ AST_ValueType::AST_ValueType (UTL_ScopedName *n,
   // to iterate over pd_inherits.
   // Also check for illegal template module scope reference,
   // as long as we're iterating.
-    for (size_t i {}; i < n_supports; ++i)
+  for (size_t i {}; i < n_supports; ++i)
     {
       if (supports[i]->node_type () == AST_Decl::NT_param_holder)
         {
@@ -267,7 +267,7 @@ AST_ValueType::look_in_supported (UTL_ScopedName *e,
   // (Don't leave the inheritance hierarchy, no module or global ...)
   // Find all and report ambiguous results as error.
 
-    for (size_t j {}; j < supported.size (); ++j)
+  for (size_t j {}; j < supported.size (); ++j)
     {
       if (supported[j]->node_type () == AST_Decl::NT_param_holder)
         {
@@ -424,7 +424,7 @@ AST_ValueType::dump (ACE_OSTREAM_TYPE &o)
     {
       this->dump_i (o, ": ");
 
-            for (long i {}; i < this->pd_n_inherits; ++i)
+      for (long i {}; i < this->pd_n_inherits; ++i)
         {
           this->pd_inherits[i]->local_name ()->dump (o);
 
@@ -441,7 +441,7 @@ AST_ValueType::dump (ACE_OSTREAM_TYPE &o)
     {
       this->dump_i (o, "supports ");
 
-            for (size_t i {}; i < this->pd_supports.size (); ++i)
+      for (size_t i {}; i < this->pd_supports.size (); ++i)
         {
           this->pd_supports[i]->local_name ()->dump (o);
 
@@ -501,7 +501,7 @@ AST_ValueType::derived_from_primary_key_base (AST_ValueType const *node,
 
   AST_Type_List const& inherited = node->inherits ();
 
-    for (size_t i {}; i < inherited.size (); ++i)
+  for (size_t i {}; i < inherited.size (); ++i)
     {
       AST_ValueType *tmp = dynamic_cast<AST_ValueType*> (inherited[i]);
 
