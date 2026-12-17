@@ -24,7 +24,11 @@
 #endif /* ! ACE_HAS_MINIMAL_ACE_OS */
 
 #include "ace/Basic_Types.h"
+#include "ace/Numeric_Limits.h"
 #include "ace/OS_NS_unistd.h"
+
+static_assert ((ACE_Numeric_Limits<int>::min) () == (std::numeric_limits<int>::min) ());
+static_assert ((ACE_Numeric_Limits<unsigned int>::max) () == (std::numeric_limits<unsigned int>::max) ());
 
 using a_function_pointer = void *(*)(void *);
 
