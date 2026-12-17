@@ -311,7 +311,7 @@ TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const &event_
                 this->push_consumer_->_stubobj()->orb_core()->orbid()));
   }
   //--cj end
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push_structured_events (event_batch);
 }
 

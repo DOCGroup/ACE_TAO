@@ -14,12 +14,12 @@
 #include "ace/Thread_Hook.h"
 
 #if defined (ACE_HAS_THREADS)
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Barrier.h"
 
 // Make sure that only one thread sees the "time to clean up" condition
 // in Barrier_Task::close()
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> close_cleanups (0);
+static std::atomic<int> close_cleanups (0);
 
 class My_Thread_Hook : public ACE_Thread_Hook
 {
@@ -136,7 +136,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%d threads saw cleanup indication; ")
                   ACE_TEXT ("should be 1\n"),
-                  close_cleanups.value ()));
+                  close_cleanups.load ()));
     }
 
   // Cleanup the thread hook so it doesn't leak.

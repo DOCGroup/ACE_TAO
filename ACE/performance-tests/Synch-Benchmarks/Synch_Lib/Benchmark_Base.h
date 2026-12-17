@@ -11,7 +11,7 @@
 
 # include "ace/Service_Repository.h"
 # include "ace/Service_Types.h"
-# include "ace/Atomic_Op.h"
+#include <atomic>
 # include "export_mac.h"
 # include "ace/TSS_T.h"
 
@@ -19,7 +19,7 @@
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
 
-using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using MT_INT = std::atomic<int>;
 
 /// Provides a thread-specific value to compensate for POSIX Pthreads.
 class Thr_ID

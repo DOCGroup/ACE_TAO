@@ -10,7 +10,7 @@
  */
 
 #include "test_config.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Task.h"
 
 #if defined (ACE_HAS_THREADS)
@@ -58,7 +58,7 @@ public:
 
   unsigned long total_threads()
     {
-      return this->total_activated_threads_.value();
+      return this->total_activated_threads_.load ();
     }
 
   /// Number of threads to spawn.
@@ -77,7 +77,7 @@ private:
   int close (u_long) override;
 
   /// Total number of threads activated through this thread pool ever.
-  ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> total_activated_threads_;
+  std::atomic<unsigned long> total_activated_threads_;
 
   /// Flag set only in worker threads to indicate whether they should print
   /// debug messages.
@@ -161,7 +161,7 @@ Thread_Pool::open (void *)
                   this->n_threads_));
     }
 
-  if (this->total_activated_threads_ >= (65534 - this->n_threads_))
+  if (this->total_activated_threads_.load () >= static_cast<unsigned long> (65534 - this->n_threads_))
     {
       no_op ();
     }

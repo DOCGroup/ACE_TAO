@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #include <memory>
 
@@ -44,7 +44,7 @@ static int n_iterations = 10;
 static size_t n_workers = 10;
 
 // Number of timeouts.
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> timeouts {0};
+static std::atomic<size_t> timeouts {0};
 
 // Number of times to call test_timeout ().
 static size_t test_timeout_count = 3;
@@ -228,7 +228,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->wait ();
 
-  size_t const percent = (timeouts.value () * 100) / (n_workers * n_iterations);
+  size_t const percent = (timeouts.load () * 100) / (n_workers * n_iterations);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Worker threads timed out %B percent of the time\n"),

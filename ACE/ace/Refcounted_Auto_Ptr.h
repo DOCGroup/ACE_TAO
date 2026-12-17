@@ -8,7 +8,9 @@
 
 #include /**/ "ace/pre.h"
 
-#include "ace/Atomic_Op.h"
+#include "ace/config-all.h"
+
+#include <atomic>
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -115,8 +117,8 @@ protected:
  * @class ACE_Refcounted_Auto_Ptr_Rep
  *
  * @brief An ACE_Refcounted_Auto_Ptr_Rep object encapsulates a pointer
- * to an object of type X. It uses a lock object of type ACE_LOCK to protect
- * access to the reference count.
+ * to an object of type X. The reference count is a @c std::atomic<long>;
+ * @a ACE_LOCK is retained for source compatibility.
  *
  * @internal ACE_Refcounted_Auto_Ptr_Rep is used internally by the
  * ACE_Refcounted_Auto_Ptr class and is only accessible through it.
@@ -164,7 +166,7 @@ private:
   std::unique_ptr<X> ptr_;
 
   /// Reference count.
-  mutable ACE_Atomic_Op<ACE_LOCK, long> ref_count_;
+  mutable std::atomic<long> ref_count_;
 
 private:
   ACE_Refcounted_Auto_Ptr_Rep (X *p = nullptr);

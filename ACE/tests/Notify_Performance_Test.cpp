@@ -19,7 +19,7 @@
 #include "ace/WFMO_Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/Dev_Poll_Reactor.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -63,7 +63,7 @@ static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   // Number of client (user) threads
-  static ACE_Atomic_Op<ACE_Thread_Mutex, long> thread_counter;
+  static std::atomic<long> thread_counter;
   thread_counter = opt_nthreads;
 
   // To pass or not to pass is the question

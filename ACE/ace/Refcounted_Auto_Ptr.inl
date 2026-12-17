@@ -6,7 +6,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class X, class ACE_LOCK> inline long
 ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::count () const
 {
-  return this->ref_count_.value();
+  return this->ref_count_.load ();
 }
 
 template <class X, class ACE_LOCK> inline long

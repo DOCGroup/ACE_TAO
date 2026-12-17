@@ -16,7 +16,6 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/Thread_Mutex.h"
-#include "ace/Atomic_Op.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once

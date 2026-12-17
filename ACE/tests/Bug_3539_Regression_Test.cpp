@@ -12,9 +12,9 @@
 #include <memory>
 #include "ace/TSS_T.h"
 #include "ace/Thread_Manager.h"
-#include "ace/Atomic_Op_T.h"
+#include <atomic>
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> status;
+std::atomic<int> status;
 
 #if defined (ACE_HAS_THREADS)
 
@@ -116,5 +116,5 @@ run_main (int, ACE_TCHAR *[])
 #endif /* ACE_HAS_THREADS */
 
   ACE_END_TEST;
-  return status.value ();
+  return status.load ();
 }

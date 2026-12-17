@@ -18,7 +18,7 @@
 #include "tao/Basic_Types.h"
 #include "tao/GIOPC.h"
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Intrusive_Auto_Ptr.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

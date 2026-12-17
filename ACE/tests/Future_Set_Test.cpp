@@ -22,12 +22,12 @@
 #include "ace/Method_Request.h"
 #include "ace/Activation_Queue.h"
 #include <memory>
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Null_Mutex.h"
 
 #if defined (ACE_HAS_THREADS)
 
-using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using ATOMIC_INT = std::atomic<int>;
 
 // A counter for the tasks..
 static ATOMIC_INT task_count (0);
@@ -567,7 +567,7 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d\n"),
-              task_count.value () ));
+              task_count.load () ));
 
   // Close things down.
   andres->end ();
@@ -578,7 +578,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_Thread_Manager::instance ()->wait ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d\n"),
-              task_count.value () ));
+              task_count.load () ));
 
   delete andres;
   delete peter;

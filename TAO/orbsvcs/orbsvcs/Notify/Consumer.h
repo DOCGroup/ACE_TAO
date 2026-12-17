@@ -21,7 +21,6 @@
 #include "orbsvcs/Notify/Event.h"
 #include "orbsvcs/Notify/Timer.h"
 #include "ace/Event_Handler.h"
-#include "ace/Atomic_Op.h"
 #include "ace/Unbounded_Queue.h"
 
 #include <memory>
@@ -162,6 +161,12 @@ protected:
   /// Get the shared Proxy Lock
   TAO_SYNCH_MUTEX* proxy_lock ();
 
+  /// Time of the last push or connection validation.
+  ACE_Time_Value last_ping () const;
+
+  /// Record the time of a push or connection validation.
+  void last_ping (ACE_Time_Value const &tv);
+
 protected:
   int handle_timeout (ACE_Time_Value const &current_time, void const *act = nullptr) override;
 
@@ -199,8 +204,11 @@ protected:
   TAO_Notify_Timer::Ptr timer_;
 
   /// Last time either push an event or validate connection
-  /// via _non_exist call.
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, ACE_Time_Value> last_ping_;
+  /// via _non_exist call. Guarded by last_ping_lock_.
+  ACE_Time_Value last_ping_;
+
+  /// Protects last_ping_.
+  mutable TAO_SYNCH_MUTEX last_ping_lock_;
   /// @}
 
 private:

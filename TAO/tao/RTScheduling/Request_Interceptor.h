@@ -3,7 +3,7 @@
 
 #include "tao/RTScheduling/rtscheduler_export.h"
 #include "tao/RTScheduling/RTScheduler.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "tao/RTScheduling/Current.h"
 #include "tao/LocalObject.h"
 

@@ -9,7 +9,7 @@
  */
 
 #include "test_config.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -17,7 +17,7 @@
 
 const int MAX_GROUP_THREADS = ACE_MAX_THREADS * 2;
 
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> run_count (0);
+static std::atomic<int> run_count (0);
 
 class Waiter_Task : public ACE_Task_Base
 {

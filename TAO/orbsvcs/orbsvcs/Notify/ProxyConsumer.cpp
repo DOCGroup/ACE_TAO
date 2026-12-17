@@ -6,7 +6,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "tao/debug.h"
-#include "ace/Atomic_Op.h"
 #include "orbsvcs/Notify/Supplier.h"
 #include "orbsvcs/Notify/AdminProperties.h"
 #include "orbsvcs/Notify/Property.h"
@@ -107,7 +106,7 @@ TAO_Notify_ProxyConsumer::connect (TAO_Notify_Supplier *supplier)
 void
 TAO_Notify_ProxyConsumer::push_i (TAO_Notify_Event * event)
 {
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   if (this->supports_reliable_events ())
     {
@@ -187,12 +186,14 @@ TAO_Notify_ProxyConsumer::destroy ()
 ACE_Time_Value
 TAO_Notify_ProxyConsumer::last_ping() const
 {
-  return this->last_ping_.value ();
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_, ACE_Time_Value::zero);
+  return this->last_ping_;
 }
 
 void
 TAO_Notify_ProxyConsumer::last_ping(ACE_Time_Value const& tv)
 {
+  ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_);
   this->last_ping_ = tv;
 }
 

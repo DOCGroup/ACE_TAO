@@ -18,10 +18,11 @@
 #include "ace/Activation_Queue.h"
 #include "ace/Refcounted_Auto_Ptr.h"
 #include "Refcounted_Auto_Ptr_Test.h"
+#include <atomic>
 #include <memory>
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, unsigned int> Printer::current_instance_ (0);
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> Printer::instance_count_ (0);
+std::atomic<unsigned int> Printer::current_instance_ (0);
+std::atomic<long> Printer::instance_count_ (0);
 
 Printer::Printer (char const *message)
   : message_ (message)
@@ -496,7 +497,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Printer instance count %d; expecting 0\n"),
-                  Printer::instance_count_.value ()));
+                  Printer::instance_count_.load ()));
       ++test_errors;
     }
 
@@ -554,7 +555,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Printer instance count %d; expecting 0\n"),
-                  Printer::instance_count_.value ()));
+                  Printer::instance_count_.load ()));
       ++test_errors;
     }
 

@@ -99,7 +99,7 @@ TAO_Notify_PushConsumer::push (CORBA::Any const &payload)
   }
   //--cj end
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push (payload);
 }
 
@@ -110,7 +110,7 @@ TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const &event)
 
   TAO_Notify_Event::translate (event, any);
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push (any);
 }
 

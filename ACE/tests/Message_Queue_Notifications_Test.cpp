@@ -28,7 +28,7 @@
 #include "ace/Reactor.h"
 #include "ace/Task.h"
 #include "ace/Reactor_Notification_Strategy.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Barrier.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Condition.h"
@@ -93,7 +93,7 @@ private:
   size_t const len_;
   size_t const hwm_;
   size_t const lwm_;
-  ACE_Atomic_Op <ACE_SYNCH_MUTEX, int> role_;
+  std::atomic<int> role_;
 #if defined (ACE_HAS_THREADS)
   ACE_Barrier mq_full_;
   ACE_Barrier mq_low_water_mark_hit_;

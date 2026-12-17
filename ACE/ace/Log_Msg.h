@@ -176,7 +176,6 @@ class ACE_Log_Msg_Backend;
 class ACE_Thread_Descriptor;
 class ACE_Log_Record;
 class ACE_Log_Category_TSS;
-template<typename M, typename T> class ACE_Atomic_Op;
 class ACE_Log_Formatter;
 
 /**

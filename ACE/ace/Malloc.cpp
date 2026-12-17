@@ -153,9 +153,9 @@ ACE_Malloc_Stats::dump () const
   ACE_TRACE ("ACE_Malloc_Stats::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  int const nblocks = this->nblocks_.value ();
-  int const ninuse  = this->ninuse_.value ();
-  int const nchunks = this->nchunks_.value ();
+  int const nblocks = this->nblocks_.load ();
+  int const ninuse  = this->ninuse_.load ();
+  int const nchunks = this->nchunks_.load ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("nblocks = %d"), nblocks));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\nninuse = %d"), ninuse));

@@ -6,7 +6,6 @@
 #include "ace/Service_Object.h"
 #include "ace/Task.h"
 #include "ace/ARGV.h"
-#include "ace/Atomic_Op.h"
 #include "ace/Barrier.h"
 #include "ace/Service_Config.h"
 

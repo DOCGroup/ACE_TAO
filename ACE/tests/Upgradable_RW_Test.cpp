@@ -12,7 +12,7 @@
 #include "Upgradable_RW_Test.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #include <memory>
 
@@ -59,8 +59,8 @@ static ACE_Thread_Mutex mutex;
 #endif /* RW_MUTEX */
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_writers;
+static std::atomic<int> current_readers;
+static std::atomic<int> current_writers;
 
 static Linked_List *linked_list_ptr;
 

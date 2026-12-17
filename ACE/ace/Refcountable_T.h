@@ -13,20 +13,39 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Atomic_Op.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Mutex.h"
 
+#include <atomic>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/**
+ * @class ACE_Refcountable_T
+ *
+ * @brief Base class providing an atomic reference count.
+ *
+ * The count is a @c std::atomic<long>; @a ACE_LOCK is retained for
+ * source compatibility and no longer affects synchronization.
+ */
 template <class ACE_LOCK>
 class ACE_Refcountable_T
 {
 public:
   virtual ~ACE_Refcountable_T () = default;
 
-  ACE_Refcountable_T (ACE_Refcountable_T const &) = default;
-  ACE_Refcountable_T &operator= (ACE_Refcountable_T const &) = default;
+  /// Copy the current reference count.
+  ACE_Refcountable_T (ACE_Refcountable_T const &rhs)
+    : refcount_ (rhs.refcount_.load ())
+  {
+  }
+
+  /// Copy the current reference count.
+  ACE_Refcountable_T &operator= (ACE_Refcountable_T const &rhs)
+  {
+    this->refcount_.store (rhs.refcount_.load ());
+    return *this;
+  }
 
   /// Increment refcount
   long increment ();
@@ -42,7 +61,7 @@ protected:
   explicit ACE_Refcountable_T (long refcount);
 
   /// Current refcount.
-  ACE_Atomic_Op <ACE_LOCK, long> refcount_;
+  std::atomic<long> refcount_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

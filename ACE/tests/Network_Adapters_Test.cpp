@@ -15,7 +15,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Signal.h"
 #include "ace/High_Res_Timer.h"
-#include "ace/Atomic_Op.h"
 #include "ace/Sched_Params.h"
 #include "ace/Reactor.h"
 #include "ace/Timer_Queue.h"
@@ -565,7 +564,7 @@ Echo_Handler::does_echo_test_successful ()
 }
 
 Stop_Handler::Stop_Handler (ACE_Reactor * const reactor)
-  : counter_ ((counter_sig) 1)
+  : counter_ (1)
 {
   this->reactor (reactor);
   ACE_OS::memset (this->handlers_to_stop_,

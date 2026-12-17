@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #include <memory>
 
@@ -32,8 +32,8 @@ static ACE_Manual_Event evt ((unsigned int) 0);
 static long n_workers = 10;
 
 // Number of wakeups.
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long>   n_awoken;
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long>   n_awoken2;
+static std::atomic<long>   n_awoken;
+static std::atomic<long>   n_awoken2;
 
 // Explain usage and exit.
 static void

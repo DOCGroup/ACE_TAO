@@ -15,7 +15,6 @@
 #include "tao/orbconf.h"
 #include /**/ "tao/Intrusive_Ref_Count_Base_T.h"
 
-#include "ace/Atomic_Op.h"
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

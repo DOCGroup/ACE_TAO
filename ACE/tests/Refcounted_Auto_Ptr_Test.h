@@ -10,7 +10,7 @@
 #ifndef ACE_TESTS_REFCOUNTED_AUTO_PTR_TEST_H
 #define ACE_TESTS_REFCOUNTED_AUTO_PTR_TEST_H
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Synch.h"
 
 struct Printer
@@ -22,8 +22,8 @@ struct Printer
 
   char const *message_;
   unsigned int which_;
-  static ACE_Atomic_Op<ACE_SYNCH_MUTEX, unsigned int> current_instance_;
-  static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> instance_count_;
+  static std::atomic<unsigned int> current_instance_;
+  static std::atomic<long> instance_count_;
 };
 
 #endif /* ACE_TESTS_REFCOUNTED_AUTO_PTR_TEST_H */

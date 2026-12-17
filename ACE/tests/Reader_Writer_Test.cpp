@@ -12,7 +12,7 @@
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Get_Opt.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Guard_T.h"
 #include "ace/RW_Thread_Mutex.h"
@@ -49,8 +49,8 @@ static ACE_thread_t shared_data;
 static ACE_RW_Thread_Mutex rw_mutex;
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_writers;
+static std::atomic<long> current_readers;
+static std::atomic<long> current_writers;
 
 // Explain usage and exit.
 static void

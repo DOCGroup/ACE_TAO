@@ -8,7 +8,7 @@
 #include "test_config.h"
 #include "ace/Token.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Auto_IncDec_T.h"
 #include "ace/Stats.h"
 #include "ace/ACE.h"
@@ -54,13 +54,13 @@ private:
 
   // This keeps a count of the number of threads who have the token--should always
   // be 0 or 1;
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> counter_;
+  std::atomic<int> counter_ {};
 
   // Number of active threads in svc() method.
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> active_;
+  std::atomic<int> active_ {};
 
   // Errors count, set in svc() and returned from open().
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> errors_;
+  std::atomic<int> errors_ {};
 };
 
 Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy, int threads, int invocations)
@@ -97,14 +97,14 @@ Token_Strategy_Test::open (void *)
 
   // Wait for all the threads to exit.
   this->thr_mgr ()->wait ();
-  return this->errors_.value ();
+  return this->errors_.load ();
 }
 
 int
 Token_Strategy_Test::svc ()
 {
-  int const current = this->active_.value ();
-  ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int>> active_counter (this->active_);
+  int const current = this->active_.load ();
+  ACE_Auto_IncDec<std::atomic<int>> active_counter (this->active_);
   this->barrier_.wait ();
 
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
@@ -112,7 +112,7 @@ Token_Strategy_Test::svc ()
     {
       ACE_GUARD_RETURN (ACE_Token, lock, this->token_, -1);
       ++this->vec_token_count_[current];
-      ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int>> token_count_counter (this->counter_);
+      ACE_Auto_IncDec<std::atomic<int>> token_count_counter (this->counter_);
 
       // Turn this on to watch each thread grab the token.  LIFO has the interesting
       // behavior that two thread seem to take turns while all the other threads wait.
@@ -120,7 +120,7 @@ Token_Strategy_Test::svc ()
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) token count = %d, ")
                                 ACE_TEXT ("waiters = %d, loop: %d/%d\n"),
-                      this->counter_.value (),
+                      this->counter_.load (),
                       this->token_.waiters (), i + 1,
                       this->invocations_));
         }

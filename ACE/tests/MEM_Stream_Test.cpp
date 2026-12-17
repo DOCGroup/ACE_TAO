@@ -18,7 +18,7 @@
 #include "ace/Acceptor.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Singleton.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 #if (defined (ACE_HAS_THREADS) || defined (ACE_HAS_PROCESS_SPAWN)) && \
@@ -47,7 +47,7 @@
 
 static ACE_MEM_IO::Signal_Strategy client_strategy = ACE_MEM_IO::Reactive;
 
-using WaitingCounter = ACE_Atomic_Op<ACE_MT_SYNCH::MUTEX, u_short>;
+using WaitingCounter = std::atomic<u_short>;
 using Waiting = ACE_Singleton<WaitingCounter, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
 
 // Number of connections that are currently open
@@ -557,9 +557,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 }
 
-#define ACE_Atomic_Op_type \
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, u_short>
-ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, ACE_Atomic_Op_type, ACE_SYNCH_RECURSIVE_MUTEX);
+ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, WaitingCounter, ACE_SYNCH_RECURSIVE_MUTEX);
 
 #else
 int

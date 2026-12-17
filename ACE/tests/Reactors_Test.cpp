@@ -10,7 +10,7 @@
 #include "test_config.h"
 #include "ace/Task.h"
 #include "ace/Reactor.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Recursive_Thread_Mutex.h"
 
 #include <memory>
@@ -58,7 +58,7 @@ private:
 // Static data member initialization.
 int Test_Task::task_count_ = 0;
 
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> done_count {MAX_TASKS * 2};
+static std::atomic<int> done_count {MAX_TASKS * 2};
 static ACE_Recursive_Thread_Mutex recursive_lock;
 
 Test_Task::Test_Task ()
@@ -160,7 +160,7 @@ Test_Task::handle_input (ACE_HANDLE)
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) handle_input, handled_ = %B, done_count = %d\n"),
                   this->handled_,
-                  done_count.value ()));
+                  done_count.load ()));
     }
 
   ACE_OS::thr_yield ();

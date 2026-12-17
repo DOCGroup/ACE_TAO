@@ -100,7 +100,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
     this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (notification);
 }
@@ -133,7 +133,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const 
     this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (event);
 }

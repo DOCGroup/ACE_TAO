@@ -17,7 +17,7 @@
 #include "tao/LocalObject.h"
 #include "ace/Hash_Map_Manager_T.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

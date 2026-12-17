@@ -748,6 +748,20 @@ TAO_Notify_Consumer::proxy_lock ()
   return std::addressof (this->proxy_->lock_);
 }
 
+ACE_Time_Value
+TAO_Notify_Consumer::last_ping () const
+{
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_, ACE_Time_Value::zero);
+  return this->last_ping_;
+}
+
+void
+TAO_Notify_Consumer::last_ping (ACE_Time_Value const &tv)
+{
+  ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_);
+  this->last_ping_ = tv;
+}
+
 TAO_Notify_ProxySupplier*
 TAO_Notify_Consumer::proxy_supplier ()
 {
@@ -836,14 +850,15 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
             policy_list[i]->destroy ();
           }
 
+        ACE_Time_Value const previous_ping = this->last_ping ();
         do_liveliness_check
-          = (last_ping_ == ACE_Time_Value::zero ? true
-          : now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
+          = (previous_ping == ACE_Time_Value::zero ? true
+          : now - previous_ping >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
       }
       else
         {
           do_liveliness_check =
-            now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+            now - this->last_ping () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
         }
 
       if (CORBA::is_nil (rtt_obj_.in ()))
@@ -852,7 +867,7 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
         }
       else if (do_liveliness_check || allow_nil_consumer)
         {
-          last_ping_ = now;
+          this->last_ping (now);
           status = !rtt_obj_->_non_existent ();
         }
       else

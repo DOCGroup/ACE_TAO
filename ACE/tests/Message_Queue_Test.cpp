@@ -18,7 +18,7 @@
  */
 
 #include "test_config.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Thread_Manager.h"
 #include "ace/Message_Queue.h"
 #include "ace/Message_Queue_NT.h"
@@ -80,8 +80,8 @@ public:
     : ACE_Task<ACE_MT_SYNCH> (nullptr, queue), sequence_ (0), produced_ (0) {}
   int svc () override;
 
-  ACE_Atomic_Op<ACE_Thread_Mutex, long> sequence_;
-  ACE_Atomic_Op<ACE_Thread_Mutex, long> produced_;
+  std::atomic<long> sequence_;
+  std::atomic<long> produced_;
 };
 
 class Counting_Test_Consumer : public ACE_Task<ACE_MT_SYNCH>
@@ -91,7 +91,7 @@ public:
     : ACE_Task<ACE_MT_SYNCH> (nullptr, queue), consumed_ (0) {}
   int svc () override;
 
-  ACE_Atomic_Op<ACE_Thread_Mutex, long> consumed_;
+  std::atomic<long> consumed_;
 };
 
 int
@@ -292,11 +292,11 @@ counting_test ()
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("message_count and flushed should be equal!\n")));
     }
-  long const expected = p.produced_.value () - c.consumed_.value ();
+  long const expected = p.produced_.load () - c.consumed_.load ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Produced %b, consumed %b; diff %b\n"),
-              (ssize_t)p.produced_.value (),
-              (ssize_t)c.consumed_.value (),
+              (ssize_t)p.produced_.load (),
+              (ssize_t)c.consumed_.load (),
               (ssize_t)expected));
   if (expected != remaining)
     {

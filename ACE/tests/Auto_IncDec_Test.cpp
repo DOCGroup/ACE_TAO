@@ -10,7 +10,7 @@
 #include "test_config.h"
 #include "ace/Auto_IncDec_T.h"
 #include "ace/Thread_Manager.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/OS_NS_unistd.h"
 
 #if defined (ACE_HAS_THREADS)
@@ -18,7 +18,7 @@
 // Default number of threads.
 static size_t n_threads = 15;
 
-using INTERLOCKED_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using INTERLOCKED_INT = std::atomic<int>;
 static INTERLOCKED_INT current_threads_in_first_section;
 static INTERLOCKED_INT current_threads_in_second_section;
 
@@ -33,7 +33,7 @@ worker (void *)
       (current_threads_in_first_section);
 
     // Wait according to the number of threads...
-    ACE_Time_Value const pause (current_threads_in_first_section.value (),
+    ACE_Time_Value const pause (current_threads_in_first_section.load (),
                                 0);
     ACE_OS::sleep (pause);
   }
@@ -44,7 +44,7 @@ worker (void *)
 
     // Wait according to the number of threads inside the previous
     // section...
-    ACE_Time_Value const pause (current_threads_in_first_section.value (),
+    ACE_Time_Value const pause (current_threads_in_first_section.load (),
                                 0);
     ACE_OS::sleep (pause);
   }
@@ -89,8 +89,8 @@ run_main (int, ACE_TCHAR *[])
       // wait according to the number of threads...
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT (" %d in first section, %d in second section, %d total\n"),
-                  current_threads_in_first_section.value (),
-                  current_threads_in_second_section.value (),
+                  current_threads_in_first_section.load (),
+                  current_threads_in_second_section.load (),
                   ACE_Thread_Manager::instance ()->count_threads ()));
 
       ACE_Time_Value const pause (1, 0);
@@ -99,8 +99,8 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_Thread_Manager::instance ()->wait ();
 
-  ACE_TEST_ASSERT (current_threads_in_first_section.value () == 0
-              && current_threads_in_second_section.value () == 0);
+  ACE_TEST_ASSERT (current_threads_in_first_section.load () == 0
+              && current_threads_in_second_section.load () == 0);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) exiting main thread\n")));

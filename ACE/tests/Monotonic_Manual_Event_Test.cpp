@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 #if defined (ACE_HAS_MONOTONIC_TIME_POLICY) && defined (ACE_HAS_MONOTONIC_CONDITIONS)
@@ -45,8 +45,8 @@ static ACE_Time_Value *initial_timeout;
 
 // Number of wakeups.
 #    if defined (ACE_HAS_BUILTIN_ATOMIC_OP)
-static ACE_Atomic_Op<ACE_Thread_Mutex, long>   n_awoken;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long>   n_awoken2;
+static std::atomic<long>   n_awoken;
+static std::atomic<long>   n_awoken2;
 #    else
 static long                                    n_awoken;
 static long                                    n_awoken2;

@@ -6,7 +6,6 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/High_Res_Timer.h"
-#include "ace/Atomic_Op.h"
 
 Thread_Task::Thread_Task ()
  : start_time_ (0),

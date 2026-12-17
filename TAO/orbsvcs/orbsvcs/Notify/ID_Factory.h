@@ -14,7 +14,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Atomic_Op.h"
 
 #include "orbsvcs/Notify/Object.h"
 
