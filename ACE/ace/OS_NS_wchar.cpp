@@ -1,4 +1,5 @@
 #include "ace/OS_NS_wchar.h"
+#include <algorithm>
 #include <limits>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
@@ -178,31 +179,27 @@ ACE_OS::wcsncat_emulation (ACE_WCHAR_T *destination,
                            ACE_WCHAR_T const *source,
                            size_t count)
 {
-  if (count != 0)
+  if (count == 0)
     {
-      ACE_WCHAR_T *d = destination;
-      ACE_WCHAR_T const *s = source;
-
-      while (*d != 0)
-        ++d;
-
-      do
-        {
-          *d = *s++;
-          if (*d == 0)
-            {
-              break;
-            }
-
-          ++d;
-        } while (--count != 0);
-
-      *d = 0;
+      return destination;
     }
+
+  ACE_WCHAR_T *out = destination;
+  while (*out != 0)
+    {
+      ++out;
+    }
+
+  while (count != 0 && *source != 0)
+    {
+      *out++ = *source++;
+      --count;
+    }
+  *out = 0;
 
   return destination;
 }
-#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCAT */
+#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSNCAT */
 
 #if !defined (ACE_HAS_WCHAR) || defined (ACE_LACKS_WCSNCMP)
 int
@@ -235,24 +232,13 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
                            ACE_WCHAR_T const *source,
                            size_t len)
 {
-  if (len != 0)
+  ACE_WCHAR_T *out = destination;
+  while (len != 0 && *source != 0)
     {
-      ACE_WCHAR_T *d = destination;
-      ACE_WCHAR_T const *s = source;
-
-      do
-        {
-          ACE_WCHAR_T const value = *s++;
-          *d++ = value;
-          if (value == 0)
-            {
-              // NUL pad the remaining n-1 bytes
-              while (--len != 0)
-                *d++ = 0;
-              break;
-            }
-        } while (--len != 0);
+      *out++ = *source++;
+      --len;
     }
+  std::fill_n (out, len, ACE_WCHAR_T {});
 
   return destination;
 }
