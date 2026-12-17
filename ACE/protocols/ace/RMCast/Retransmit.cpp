@@ -140,12 +140,16 @@ namespace ACE_RMCast
           if (errno != ETIME)
             ACE_OS::abort ();
           else
-            break;
+            {
+              break;
+            }
         }
       }
 
       if (stop_)
-        break;
+        {
+          break;
+        }
     }
   }
 }

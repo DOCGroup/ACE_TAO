@@ -106,7 +106,9 @@ test_sargument_initialization ()
 
   if (test_boolean_holder<Boolean_Traits::ret_val> () != 0 ||
       test_boolean_holder<Boolean_Traits::out_arg_val> () != 0)
+  {
     return 1;
+  }
 
   return 0;
 }
@@ -298,10 +300,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (test_std_string_bounds () != 0)
+      {
         return 1;
+      }
 
       if (test_sargument_initialization () != 0)
+      {
         return 1;
+      }
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:"));
       int opt;

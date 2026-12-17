@@ -34,7 +34,9 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
               "ACE_Naming_Context::open returned %d\n",
               result));
   if (result != 0)
+  {
     return result;
+  }
   else
     {
       char key[128];

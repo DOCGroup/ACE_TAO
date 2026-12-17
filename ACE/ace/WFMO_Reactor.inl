@@ -296,27 +296,39 @@ ACE_WFMO_Reactor_Handler_Repository::handles () const
   // <owner_> thread get to expire timers and handle event on the
   // notify pipe.
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
-    return this->current_handles_;
+    {
+      return this->current_handles_;
+    }
   else
-    return this->current_handles_ + 1;
+    {
+      return this->current_handles_ + 1;
+    }
 }
 
 ACE_INLINE ACE_WFMO_Reactor_Handler_Repository::Current_Info *
 ACE_WFMO_Reactor_Handler_Repository::current_info () const
 {
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
-    return this->current_info_;
+    {
+      return this->current_info_;
+    }
   else
-    return this->current_info_ + 1;
+    {
+      return this->current_info_ + 1;
+    }
 }
 
 ACE_INLINE DWORD
 ACE_WFMO_Reactor_Handler_Repository::max_handlep1 () const
 {
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
-    return this->max_handlep1_;
+    {
+      return this->max_handlep1_;
+    }
   else
-    return this->max_handlep1_ - 1;
+    {
+      return this->max_handlep1_ - 1;
+    }
 }
 
 ACE_INLINE int
@@ -340,7 +352,9 @@ ACE_WFMO_Reactor_Handler_Repository::invalid_handle (ACE_HANDLE handle) const
       return 1;
     }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE bool
@@ -379,7 +393,9 @@ ACE_WFMO_Reactor_Handler_Repository::unbind (ACE_HANDLE handle,
                                              ACE_Reactor_Mask mask)
 {
   if (this->invalid_handle (handle))
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->wfmo_reactor_.lock_, -1);
 
@@ -451,7 +467,9 @@ ACE_WFMO_Reactor::cancel_timer (ACE_Event_Handler *handler,
 {
   ACE_TRACE ("ACE_WFMO_Reactor::cancel_timer");
   if ((0 != this->timer_queue_) && (0 != handler))
-    return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    {
+      return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    }
   return 0;
 }
 
@@ -462,7 +480,9 @@ ACE_WFMO_Reactor::cancel_timer (long timer_id,
 {
   ACE_TRACE ("ACE_WFMO_Reactor::cancel_timer");
   if (0 != this->timer_queue_)
-    return this->timer_queue_->cancel (timer_id, arg, dont_call_handle_close);
+    {
+      return this->timer_queue_->cancel (timer_id, arg, dont_call_handle_close);
+    }
   return 0;
 }
 
@@ -696,7 +716,9 @@ ACE_WFMO_Reactor::suspend_handlers ()
         this->handler_rep_.suspend_handler_i (this->handler_rep_.current_handles_[i],
                                               changes_required);
       if (result == -1)
-        error = true;
+        {
+          error = true;
+        }
     }
 
   // Then suspend all to_be_added_handles
@@ -717,7 +739,9 @@ ACE_WFMO_Reactor::suspend_handlers ()
                                                   changes_required);
         }
       if (result == -1)
-        error = true;
+        {
+          error = true;
+        }
     }
 
   // Wake up all threads in WaitForMultipleObjects so that they can
@@ -761,7 +785,9 @@ ACE_WFMO_Reactor::resume_handler (ACE_Handle_Set const &handles)
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->handler_rep_.resume_handler_i (h, changes_required) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   // Wake up all threads in WaitForMultipleObjects so that they can
   // reconsult the handle set
@@ -786,7 +812,9 @@ ACE_WFMO_Reactor::resume_handlers ()
         this->handler_rep_.resume_handler_i (this->handler_rep_.current_suspended_info_[i].event_handle_,
                                              changes_required);
       if (result == -1)
-        error = true;
+        {
+          error = true;
+        }
     }
 
   // Then resume all to_be_added_handles
@@ -807,7 +835,9 @@ ACE_WFMO_Reactor::resume_handlers ()
                                                 changes_required);
         }
       if (result == -1)
-        error = true;
+        {
+          error = true;
+        }
     }
 
   // Wake up all threads in WaitForMultipleObjects so that they can
@@ -883,7 +913,9 @@ ACE_WFMO_Reactor::owner (ACE_thread_t new_owner, ACE_thread_t *old_owner)
   this->new_owner_ = new_owner;
 
   if (old_owner != nullptr)
-    *old_owner = this->owner_i ();
+    {
+      *old_owner = this->owner_i ();
+    }
 
   // Wake up all threads in WaitForMultipleObjects so that they can
   // reconsult the new owner responsibilities
@@ -1012,9 +1044,13 @@ ACE_WFMO_Reactor::handler (int signum, ACE_Event_Handler **eh)
   ACE_Event_Handler *handler = this->signal_handler_->handler (signum);
 
   if (handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else if (eh != nullptr)
-    *eh = handler;
+    {
+      *eh = handler;
+    }
   return 0;
 }
 

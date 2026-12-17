@@ -119,8 +119,10 @@ test_timed_wait (int nesting_level,
 {
   // Make sure that we're inside of a recursive level.
   if (nesting_level == 0)
-    test_timed_wait (nesting_level + 1,
-                     rm);
+    {
+      test_timed_wait (nesting_level + 1,
+                       rm);
+    }
   else
     {
       u_int seed = (u_int) ACE_OS::time (nullptr);

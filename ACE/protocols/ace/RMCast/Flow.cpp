@@ -110,7 +110,9 @@ namespace ACE_RMCast
         nak_time_ = nak_time;
 
         if (ACE::is_equal (cap_tput_, 0.0))
+        {
           cap_tput_ = current_tput_;
+        }
 
         if (!ACE::is_equal (cap_tput_, 0.0))
         {

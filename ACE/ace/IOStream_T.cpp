@@ -70,7 +70,9 @@ ACE_Streambuf_T<STREAM>::recv (char *buf,
   errno = ESUCCESS;
   ssize_t rval = peer_->recv (buf, len, flags, tv);
   if (errno == ETIME)
-    this->timeout_ = 1;
+    {
+      this->timeout_ = 1;
+    }
   return rval;
 }
 
@@ -84,7 +86,9 @@ ACE_Streambuf_T<STREAM>::recv_n (char *buf,
   errno = ESUCCESS;
   ssize_t rval = peer_->recv_n (buf, len, flags, tv);
   if (errno == ETIME)
-    this->timeout_ = 1;
+    {
+      this->timeout_ = 1;
+    }
   return rval;
 }
 
@@ -211,7 +215,9 @@ operator>> (STREAM &stream,
         {
           stream.get (c);
           if (c != '"')
-            str += '\\';
+            {
+              str += '\\';
+            }
         }
 
   return stream;
@@ -226,7 +232,9 @@ operator<< (STREAM &stream,
   for (u_int i = 0; i < str.length (); ++i)
     {
       if (str[i] == '"')
-        stream.put ('\\');
+        {
+          stream.put ('\\');
+        }
       stream.put (str[i]);
     }
 

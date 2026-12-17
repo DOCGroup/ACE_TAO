@@ -89,10 +89,14 @@ EC_Driver::run_init (int &argc, ACE_TCHAR* argv[])
   this->initialize_orb_and_poa (argc, argv);
 
   if (this->parse_args (argc, argv))
+  {
     throw CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_NO);
+  }
 
   if (this->verbose ())
+  {
     this->print_args ();
+  }
 
   if (this->pid_file_name_ != 0)
     {
@@ -106,15 +110,21 @@ EC_Driver::run_init (int &argc, ACE_TCHAR* argv[])
     }
 
   if (this->move_to_rt_class () == -1)
+  {
     throw CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_NO);
+  }
 
   this->initialize_ec_impl ();
 
   if (this->allocate_consumers () == -1)
+  {
     throw CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO);
+  }
 
   if (this->allocate_suppliers () == -1)
+  {
     throw CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO);
+  }
 
   this->connect_clients ();
 }
@@ -313,7 +323,9 @@ EC_Driver::deactivate_ec ()
 {
 #if !defined(EC_DISABLE_REMOTE_EC)
   if (this->use_remote_ec_ == 1)
-    return;
+    {
+      return;
+    }
 #endif
 
   {
@@ -342,8 +354,10 @@ EC_Driver::allocate_consumers ()
                   EC_Consumer*[this->n_consumers_],
                   -1);
   for (int i = 0; i < this->n_consumers_; ++i)
-    this->consumers_[i] =
-      this->allocate_consumer (i);
+    {
+      this->consumers_[i] =
+        this->allocate_consumer (i);
+    }
   return 0;
 }
 
@@ -354,8 +368,10 @@ EC_Driver::allocate_suppliers ()
                   EC_Supplier*[this->n_suppliers_],
                   -1);
   for (int i = 0; i < this->n_suppliers_; ++i)
-    this->suppliers_[i] =
-      this->allocate_supplier (i);
+    {
+      this->suppliers_[i] =
+        this->allocate_supplier (i);
+    }
   return 0;
 }
 
@@ -444,7 +460,9 @@ EC_Driver::build_consumer_qos (
   qos_factory.insert_type (shutdown_event_type, rt_info);
 
   for (int j = 0; j != this->consumer_type_count_; ++j)
-    qos_factory.insert_type (type_start + j, rt_info);
+    {
+      qos_factory.insert_type (type_start + j, rt_info);
+    }
 
   qos = qos_factory.get_ConsumerQOS ();
 }
@@ -492,9 +510,11 @@ EC_Driver::build_supplier_qos (
 
   ACE_SupplierQOS_Factory qos_factory;
   for (int j = 0; j != this->supplier_type_count_; ++j)
-    qos_factory.insert (supplier_id,
-                        type_start + j,
-                        rt_info, 1);
+    {
+      qos_factory.insert (supplier_id,
+                          type_start + j,
+                          rt_info, 1);
+    }
 
   qos_factory.insert (supplier_id,
                       shutdown_event_type,
@@ -507,7 +527,9 @@ void
 EC_Driver::execute_test ()
 {
   if (this->allocate_tasks () == -1)
+  {
     return;
+  }
 
   this->activate_tasks ();
 
@@ -528,15 +550,19 @@ int
 EC_Driver::allocate_tasks ()
 {
   if (this->tasks_ != 0)
+  {
     return 0;
+  }
 
   ACE_NEW_RETURN (this->tasks_,
                   ACE_Task_Base*[this->n_suppliers_],
                   -1);
 
   for (int i = 0; i < this->n_suppliers_; ++i)
-    this->tasks_[i] =
-      this->allocate_task (i);
+    {
+      this->tasks_[i] =
+        this->allocate_task (i);
+    }
   return 0;
 }
 
@@ -584,7 +610,9 @@ void
 EC_Driver::disconnect_suppliers ()
 {
   if (this->suppliers_ == 0)
+  {
     return;
+  }
   for (int i = 0; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
@@ -597,7 +625,9 @@ void
 EC_Driver::disconnect_consumers ()
 {
   if (this->consumers_ == 0)
+  {
     return;
+  }
   for (int i = 0; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
@@ -610,7 +640,9 @@ void
 EC_Driver::shutdown_suppliers ()
 {
   if (this->suppliers_ == 0)
+  {
     return;
+  }
   for (int i = 0; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->shutdown ();
@@ -623,7 +655,9 @@ void
 EC_Driver::shutdown_consumers ()
 {
   if (this->consumers_ == 0)
+  {
     return;
+  }
   for (int i = 0; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->shutdown ();

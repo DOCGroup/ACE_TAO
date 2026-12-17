@@ -72,7 +72,9 @@ add_type (char const *name,
   // Check if the service type already exists.
   CORBA::String_var type_name (name);
   if (this->type_map_.find (type_name) == 0)
+  {
     throw CosTradingRepos::ServiceTypeRepository::ServiceTypeExists ();
+  }
 
   // Make sure all property names are valid and appear only once.
   this->validate_properties (prop_map,
@@ -92,7 +94,9 @@ add_type (char const *name,
   // Instead, we do this:
   //
   if (if_name == nullptr)
+  {
     throw CosTradingRepos::ServiceTypeRepository::InterfaceTypeMismatch ();
+  }
 
   // Collect and make sure that properties of all supertypes and this
   // type are compatible.  We can use prop_map and super_types_map for
@@ -134,12 +138,16 @@ TAO_Service_Type_Repository::remove_type (char const *name)
   Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (name,
                             type_entry) == -1)
+  {
     throw CosTrading::UnknownServiceType (name);
+  }
 
   // Check if it has any subtypes.
   Type_Info *type_info = type_entry->int_id_;
   if (type_info->has_subtypes_)
+  {
     throw CosTradingRepos::ServiceTypeRepository::HasSubTypes (name, "");
+  }
 
   // Remove the type from the map.
   this->type_map_.unbind (type_entry);
@@ -166,7 +174,9 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
 
   CosTradingRepos::ServiceTypeRepository::IncarnationNumber num {};
   if (!all)
+  {
     num = which_types.incarnation ();
+  }
 
   for (Service_Type_Map_Iterator itr (this->type_map_);
        itr.done () == 0;
@@ -207,7 +217,9 @@ describe_type (char const *name)
   Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) == -1)
+  {
     throw CosTrading::UnknownServiceType (name);
+  }
 
   // Return appropriate information about the type.
   CosTradingRepos::ServiceTypeRepository::TypeStruct* descr {};
@@ -245,7 +257,9 @@ fully_describe_type (char const *name)
   Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) == -1)
+  {
     throw CosTrading::UnknownServiceType (name);
+  }
 
   // Return appropriate information about the type.
   CosTradingRepos::ServiceTypeRepository::TypeStruct* descr {};
@@ -284,7 +298,9 @@ mask_type (char const *name)
   Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
+  {
     throw CosTrading::UnknownServiceType (name);
+  }
 
   // Make sure the type is unmasked.
   CORBA::Boolean &mask =
@@ -309,7 +325,9 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
   Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
+  {
     throw CosTrading::UnknownServiceType (name);
+  }
 
   // Make sure the type is masked.
   CORBA::Boolean &mask = type_entry->int_id_->type_struct_.masked;
@@ -469,13 +487,17 @@ validate_supertypes (Service_Type_Map &super_map,
 
           if (this->type_map_.find (hash_type,
                                     type_entry) == -1)
-            throw CosTrading::UnknownServiceType (type);
+            {
+              throw CosTrading::UnknownServiceType (type);
+            }
           else
             {
               if (super_map.bind (hash_type,
                                   type_entry->int_id_) == 1)
-                throw CosTradingRepos::ServiceTypeRepository::DuplicateServiceTypeName (
-                  type);
+                {
+                  throw CosTradingRepos::ServiceTypeRepository::DuplicateServiceTypeName (
+                    type);
+                }
             }
         }
     }
@@ -501,11 +523,15 @@ validate_inheritance (Prop_Map &prop_map,
 
       // Super_type_entry should never be zero.
       if (super_type_entry != nullptr)
-        this->fully_describe_type_i (super_type_entry->int_id_->type_struct_,
-                                     super_props,
-                                     place_holder);
+        {
+          this->fully_describe_type_i (super_type_entry->int_id_->type_struct_,
+                                       super_props,
+                                       place_holder);
+        }
       else
-        continue;
+        {
+          continue;
+        }
 
       CORBA::ULong num_props = super_props.length ();
 
@@ -544,11 +570,13 @@ validate_inheritance (Prop_Map &prop_map,
 
               if (compare == 0
                   || super_props[j].mode > property_in_map.mode)
-                throw CosTradingRepos::ServiceTypeRepository::ValueTypeRedefinition(
-                  super_props[j].name,
-                  super_props[j],
-                  property_in_map.name,
-                  property_in_map);
+                {
+                  throw CosTradingRepos::ServiceTypeRepository::ValueTypeRedefinition(
+                    super_props[j].name,
+                    super_props[j],
+                    property_in_map.name,
+                    property_in_map);
+                }
             }
         }
     }

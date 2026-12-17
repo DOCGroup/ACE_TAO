@@ -95,7 +95,9 @@ ACE_WIN32_Proactor::close ()
              0);  // poll
 
           if (overlapped == nullptr || res == FALSE)
-            break;
+            {
+              break;
+            }
 
           ACE_WIN32_Asynch_Result *asynch_result =
             (ACE_WIN32_Asynch_Result *) overlapped;
@@ -513,7 +515,9 @@ ACE_WIN32_Proactor::handle_signal (int, siginfo_t *, ucontext_t *)
       result = this->handle_events (timeout);
 
       if (result != 1)
-        break;
+        {
+          break;
+        }
     }
 
   // If our handle_events failed, we'll report a failure to the
@@ -535,9 +539,13 @@ ACE_HANDLE
 ACE_WIN32_Proactor::get_handle () const
 {
   if (this->used_with_reactor_event_loop_)
-    return this->event_.handle ();
+    {
+      return this->event_.handle ();
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -600,7 +608,9 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
       if (result == FALSE)
         ACE_OS::set_errno_to_last_error ();
       else
-        errno = 0;
+        {
+          errno = 0;
+        }
 
       u_long result_err = asynch_result->error ();
 
@@ -619,7 +629,9 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
       //     to the application_specific_code ()
 
       if (result_err == 0)
-        result_err = errno ;
+        {
+          result_err = errno ;
+        }
 
       this->application_specific_code (asynch_result,
                                        static_cast<size_t> (bytes_transferred),
@@ -714,7 +726,9 @@ ACE_WIN32_Proactor::post_wakeup_completions (int how_many)
          -1);
 
       if (wakeup_completion->post_completion (this) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -766,7 +780,9 @@ ACE_WIN32_Asynch_Timer::complete (size_t,
 {
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
   if (handler != nullptr)
-    handler->handle_time_out (this->time_, this->act ());
+    {
+      handler->handle_time_out (this->time_, this->act ());
+    }
 }
 
 ACE_WIN32_Wakeup_Completion::ACE_WIN32_Wakeup_Completion
@@ -791,7 +807,9 @@ ACE_WIN32_Wakeup_Completion::complete (size_t       /* bytes_transferred */,
 {
   ACE_Handler *handler = this->handler_proxy_.get ()->handler ();
   if (handler != nullptr)
-    handler->handle_wakeup ();
+    {
+      handler->handle_wakeup ();
+    }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

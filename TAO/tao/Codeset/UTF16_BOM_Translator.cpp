@@ -80,7 +80,9 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
               x = static_cast<ACE_CDR::WChar> (ux);
             }
           else
+          {
             x = static_cast<ACE_CDR::WChar> (buf[1]);
+          }
           return 1;
         }
       // What do we do here? The length is > 2 but the first word
@@ -249,7 +251,9 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
           ++sb;
 
           if (adjust_len)
+          {
             length -= 1;
+          }
         }
 
       for (size_t i = 0; i < length; ++i)
@@ -295,7 +299,9 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
       return 1;
     }
   else
+  {
     return this->read_wchar_array_i (cdr, x, length);
+  }
 }
 
 ACE_CDR::Boolean
@@ -344,14 +350,18 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
             ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
                              reinterpret_cast<char *> (buffer));
           else
+          {
             buffer[0] = static_cast<ACE_CDR::Short> (x);
+          }
         }
 
       unsigned char tcsize =
         static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
 
       if (this->write_1 (cdr, &tcsize))
-        return this->write_array (cdr, &buffer, tcsize, 1, 1);
+        {
+          return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        }
       else
         return 0;
     }
@@ -381,7 +391,9 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
     {
       if (len == 0) // for zero length strings, only write a length of
                     // zero. The BOM is not needed in this case.
-        return this->write_4 (cdr, &len);
+        {
+          return this->write_4(cdr, &len);
+        }
 
       if (this->forceBE_ && cdr.byte_order ())
         {
@@ -389,7 +401,9 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
           if (this->write_4 (cdr, &l) &&
               this->write_2 (cdr, &ACE_UNICODE_BOM_SWAPPED) &&
               x != nullptr)
+          {
             return this->write_swapped_wchar_array_i (cdr, x, len);
+          }
         }
       else
         {
@@ -397,7 +411,9 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
           if (this->write_4 (cdr, &l) &&
               this->write_2 (cdr, &ACE_UNICODE_BOM_CORRECT) &&
               x != nullptr)
+          {
             return this->write_wchar_array_i (cdr, x, len);
+          }
         }
     }
   else

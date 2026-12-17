@@ -388,7 +388,9 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
         {
           if (result.message_block ().length ()
               == result.message_block ().size ())
-            code = ACE_Filecache_Handle::ACE_SUCCESS;
+            {
+              code = ACE_Filecache_Handle::ACE_SUCCESS;
+            }
           else
             {
               ACE_Asynch_Read_Stream ar;
@@ -397,18 +399,28 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
                               result.message_block ().size ()
                               - result.message_block ().length (),
                               result.act ()) == -1)
-                code = -1;
+                {
+                  code = -1;
+                }
               else
-                return;
+                {
+                  return;
+                }
             }
         }
       else
+      {
         code = -1;
+      }
 
       if (code == ACE_Filecache_Handle::ACE_SUCCESS)
-        this->handler ()->receive_file_complete ();
+        {
+          this->handler ()->receive_file_complete ();
+        }
       else
+      {
         this->handler ()->receive_file_error (code);
+      }
 
       result.message_block ().release ();
       delete (ACE_Filecache_Handle *) result.act ();
@@ -420,9 +432,13 @@ JAWS_Asynch_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result
 
       if (result.success ()
           && result.bytes_transferred () != 0)
-        this->handler ()->read_complete (&result.message_block ());
+        {
+          this->handler ()->read_complete (&result.message_block ());
+        }
       else
+      {
         this->handler ()->read_error ();
+      }
     }
 }
 
@@ -448,9 +464,13 @@ JAWS_Asynch_Handler::handle_transmit_file (const
   this->dispatch_handler ();
 
   if (result.success ())
-    this->handler ()->transmit_file_complete ();
+    {
+      this->handler ()->transmit_file_complete ();
+    }
   else
+  {
     this->handler ()->transmit_file_error (-1);
+  }
 
   result.header_and_trailer ()->header ()->release ();
   result.header_and_trailer ()->trailer ()->release ();
@@ -470,7 +490,9 @@ JAWS_Asynch_Handler::handle_accept (ACE_Asynch_Accept::Result const &result)
       this->handler ()->accept_complete (result.accept_handle ());
     }
   else
+  {
     this->handler ()->accept_error ();
+  }
 }
 
 void

@@ -12,11 +12,17 @@ ACE_INLINE int
 Handle_L_CODgram::open (ACE_UNIX_Addr const &suad, int async)
 {
   if (this->ACE_LSOCK_CODgram::open (ACE_Addr::sap_any, suad) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && this->ACE_LSOCK_CODgram::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -26,7 +32,9 @@ Handle_L_CODgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_UNIX_Addr sa;
 
   if (ACE_LSOCK_CODgram::get_local_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::strcpy (buf, ACE_TEXT_CHAR_TO_TCHAR (sa.get_path_name ()));
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local connected datagram\n"));
@@ -87,7 +95,9 @@ Handle_L_CODgram::handle_input (ACE_HANDLE)
   char buf[BUFSIZ];
 
   if (this->recv_handle (handle) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("received handle (%H)\n"), handle));
 
@@ -98,7 +108,9 @@ Handle_L_CODgram::handle_input (ACE_HANDLE)
       ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
 
       if (n <= 0)
-        break;
+        {
+          break;
+        }
 
       ACE_OS::write (ACE_STDOUT, buf, n);
     }
@@ -106,7 +118,9 @@ Handle_L_CODgram::handle_input (ACE_HANDLE)
   ACE_OS::puts ("----------------------------------------");
 
   if (ACE_OS::close (handle) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

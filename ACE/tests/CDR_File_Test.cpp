@@ -138,17 +138,29 @@ CDR_Test::operator == (CDR_Test const &rhs) const
   // @@ Workaround bug in egcs-1.1.1 using a single && expression
   // results in UMR errors in purify.
   if (this->char_ != rhs.char_)
+  {
     return false;
+  }
   if (this->word2_ != rhs.word2_)
+  {
     return false;
+  }
   if (this->word4_ != rhs.word4_)
+  {
     return false;
+  }
   if (this->word8_ != rhs.word8_)
+  {
     return false;
+  }
   if (!ACE::is_equal (this->fpoint_, rhs.fpoint_))
+  {
     return false;
+  }
   if (!ACE::is_equal (this->dprec_, rhs.dprec_))
+  {
     return false;
+  }
   return true;
 }
 
@@ -329,15 +341,21 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   if ((!reading || !writing) && fn == nullptr)
+  {
     usage (ACE_TEXT("CDR_File_Test"));
+  }
 
   if (!reading && !writing)
+  {
     usage (ACE_TEXT("CDR_File_Test"));
+  }
 
   // Create a temporary filename.
   ACE_FILE_Addr filename (ACE_sap_any_cast (ACE_FILE_Addr &));
   if (fn != nullptr)
+  {
     filename.set (fn);
+  }
 
 
   ACE_FILE_Connector connector;

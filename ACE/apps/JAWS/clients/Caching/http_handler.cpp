@@ -84,15 +84,21 @@ HTTP_Handler::svc ()
           done = std::strcmp (buf + count - 4, "\n\n") == 0;
 
           if (done)
-            break;
+            {
+              break;
+            }
 
           if (count < 4)
-            continue;
+            {
+              continue;
+            }
 
           done = std::strcmp (buf + count - 4, "\r\n\r\n") == 0;
 
           if (done)
-            break;
+            {
+              break;
+            }
         }
 
       if (!done)

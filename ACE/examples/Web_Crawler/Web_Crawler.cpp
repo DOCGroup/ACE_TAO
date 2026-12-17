@@ -17,7 +17,9 @@ int
 Web_Crawler::open (int argc, ACE_TCHAR *argv[])
 {
   if (OPTIONS::instance ()->parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
   // @@ Put the ACE_Service_Config::open() stuff here somewhere...
   else
     {

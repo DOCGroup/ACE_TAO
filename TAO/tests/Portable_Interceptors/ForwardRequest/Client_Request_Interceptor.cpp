@@ -34,7 +34,9 @@ Client_Request_Interceptor::send_request (
     ri->response_expected ();
 
   if (!response_expected)
-    return;
+    {
+      return;
+    }
 
   // Request 1 -- non-forwarded
   // Request 2 -- forwarded by this interception point.
@@ -94,13 +96,17 @@ Client_Request_Interceptor::receive_other (
 
   // Oneway
   if (!response_expected)
+  {
     return;
+  }
 
   PortableInterceptor::ReplyStatus reply_status =
     ri->reply_status ();
 
   if (reply_status == PortableInterceptor::TRANSPORT_RETRY)
+  {
     return;
+  }
 
   // If we get this far then we should have received a
   // LOCATION_FORWARD reply, either from another client request
@@ -112,7 +118,9 @@ Client_Request_Interceptor::receive_other (
   CORBA::Object_var forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "CLIENT (%P|%t) Received LOCATION_FORWARD reply.\n"));

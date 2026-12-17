@@ -67,8 +67,10 @@ Gauge32& Gauge32::operator=( const unsigned long int i)
 // TODO: this is broken if not inherited from UInt32 (see UInt32 code).
 SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 {
-  if (this == std::addressof (in_val))        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
+    {
       return *this;
+    }
 
   valid_flag = 0;               // will get set true if really valid
   if (in_val.valid())

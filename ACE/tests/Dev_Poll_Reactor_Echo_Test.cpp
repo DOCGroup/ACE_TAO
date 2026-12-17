@@ -128,7 +128,9 @@ Client::handle_output (ACE_HANDLE handle)
   if (bytes_sent == -1)
     {
       if (errno == EWOULDBLOCK)
-        return 0;  // Flow control kicked in.
+        {
+          return 0;  // Flow control kicked in.
+        }
       else if (errno == EPIPE || errno == ECONNRESET)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -144,9 +146,13 @@ Client::handle_output (ACE_HANDLE handle)
                           -1);
     }
   else if (bytes_sent == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    this->sent.append (buffer.substr (0, bytes_sent));
+    {
+      this->sent.append (buffer.substr (0, bytes_sent));
+    }
 
   return -1;
 }
@@ -259,7 +265,9 @@ Server::handle_input (ACE_HANDLE handle)
       else
         {
           if (send_i (buffer, bytes_read) == -1)
+          {
             return -1;
+          }
         }
     }
 }
@@ -305,7 +313,9 @@ Server::handle_output (ACE_HANDLE handle)
       if (bytes_sent == -1)
         {
           if (errno == EWOULDBLOCK)
-            return 0;
+            {
+              return 0;
+            }
           else if (errno == EPIPE || errno == ECONNRESET)
             {
               ACE_DEBUG ((LM_DEBUG,
@@ -321,7 +331,9 @@ Server::handle_output (ACE_HANDLE handle)
                               -1);
         }
       else if (bytes_sent == 0)
-        return -1;
+        {
+          return -1;
+        }
       else
         {
           if (bytes_sent == static_cast<ssize_t> (bytes_to_send))
@@ -401,7 +413,9 @@ public:
                                                              perms);
 
     if (result != 0)
+    {
       return result;
+    }
 
     ACE_TCHAR hostname[MAXHOSTNAMELEN];
     if (remote_addr.get_host_name (hostname,

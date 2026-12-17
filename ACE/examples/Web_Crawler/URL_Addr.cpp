@@ -28,7 +28,9 @@ ACE_URL_Addr::addr_to_string (ACE_TCHAR *s,
     + sizeof ('\0'); // For trailing '\0'.
 
   if (size < total_len)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_OS::sprintf (s, ACE_TEXT ("%s:%d/%s"),
@@ -144,7 +146,9 @@ ACE_URL_Addr::set (ACE_URL_Addr const &addr)
   ACE_OS::free (reinterpret_cast<void *> (const_cast<ACE_TCHAR *>
                                                       (this->addr_string_)));
   if (this->ACE_INET_Addr::set (addr) == -1)
+  {
     return -1;
+  }
   else
     {
       if (addr.path_name_)

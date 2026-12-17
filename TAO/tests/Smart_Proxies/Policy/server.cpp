@@ -37,7 +37,9 @@ Test_i :: method (CORBA::Short boo)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Test_i::method () invoked\n")));
   if (boo == 5)
+  {
     throw Test::Oops ("Invalid boo\n");
+  }
 
   return 0;
 }

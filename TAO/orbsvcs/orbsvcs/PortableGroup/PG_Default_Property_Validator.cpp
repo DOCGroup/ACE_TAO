@@ -30,21 +30,27 @@ TAO_PG_Default_Property_Validator::validate_property (
           if (!(property.val >>= membership)
               || (membership != PortableGroup::MEMB_APP_CTRL
                   && membership != PortableGroup::MEMB_INF_CTRL))
+          {
             throw PortableGroup::InvalidProperty (property.nam, property.val);
+          }
         }
       else if (property.nam == this->factories_)
         {
           PortableGroup::FactoriesValue const * factories {};
           if (!(property.val >>= factories))
-            throw PortableGroup::InvalidProperty (property.nam, property.val);
+            {
+              throw PortableGroup::InvalidProperty (property.nam, property.val);
+            }
           else
             {
               CORBA::ULong const flen = factories->length ();
 
               if (flen == 0)
-                throw PortableGroup::InvalidProperty (
-                  property.nam,
-                  property.val);
+                {
+                  throw PortableGroup::InvalidProperty (
+                    property.nam,
+                    property.val);
+                }
 
               for (CORBA::ULong j = 0; j < flen; ++j)
                 {
@@ -53,9 +59,11 @@ TAO_PG_Default_Property_Validator::validate_property (
 
                   if (CORBA::is_nil (factory_info.the_factory.in ())
                       || factory_info.the_location.length () == 0)
-                    throw PortableGroup::InvalidProperty (
-                      property.nam,
-                      property.val);
+                    {
+                      throw PortableGroup::InvalidProperty (
+                        property.nam,
+                        property.val);
+                    }
                 }
             }
         }
@@ -86,19 +94,25 @@ TAO_PG_Default_Property_Validator::validate_criteria (
           if (!(property.val >>= membership)
               || (membership != PortableGroup::MEMB_APP_CTRL
                   && membership != PortableGroup::MEMB_INF_CTRL))
+          {
             invalid_criteria[p++] = property;
+          }
         }
       else if (property.nam == this->factories_)
         {
           PortableGroup::FactoriesValue const* factories {};
           if (!(property.val >>= factories))
-            invalid_criteria[p++] = property;
+            {
+              invalid_criteria[p++] = property;
+            }
           else
             {
               CORBA::ULong const flen = factories->length ();
 
               if (flen == 0)
-                invalid_criteria[p++] = property;
+                {
+                  invalid_criteria[p++] = property;
+                }
               else
                 {
                   for (CORBA::ULong j = 0; j < flen; ++j)

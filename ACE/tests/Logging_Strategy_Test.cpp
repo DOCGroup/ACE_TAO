@@ -142,7 +142,9 @@ count_files ()
 
       stream = ACE_OS::fopen (backup_ct, ACE_TEXT ("r"));
       if (stream == nullptr)
-        error = 1;
+        {
+          error = 1;
+        }
       else
         {
           i++;
@@ -219,7 +221,9 @@ order ()
   if (num_files <= 2)
     {
       if (num_files == 1)
+      {
         get_statistics (file_name);
+      }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("      Ordering...OK! - ")
                   ACE_TEXT (" Only %d file (s) was (were) generated"),
@@ -294,7 +298,9 @@ remove_files ()
                        file_name,
                        i);
       if (ACE_OS::unlink (backup) != 0)
+      {
         error = 1;
+      }
     }
   while (error != 1);
 

@@ -199,7 +199,9 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->object_key_ == 0)
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -277,8 +279,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int threads = 1;
 
       for (i = 0; i < argc; i++)
-        if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-n")) == 0)
-          threads = ACE_OS::atoi (argv[i + 1]);
+        if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
+        {
+          threads = ACE_OS::atoi(argv[i + 1]);
+        }
 
       // create a separate server thread
       ACE_Thread_Manager server_thr_mgr;

@@ -55,7 +55,9 @@ public:
     ACE_FILE_Addr name (filename_.c_str ());
     ACE_FILE_Connector connector;
     if (connector.connect (logfile_, name) == -1)
+    {
       return -1;
+    }
     return activate ();
   }
 
@@ -68,7 +70,9 @@ public:
       ssize_t bytes_read = logfile_.recv (mblk.wr_ptr (),
                                           mblk.space ());
       if (bytes_read <= 0)
+      {
         break;
+      }
       mblk.wr_ptr (static_cast<size_t> (bytes_read));
 
       // We have a bunch of data from the log file. The data is
@@ -361,7 +365,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       (new Logrec_Formatter_Module (ACE_TEXT ("Formatter"))) != -1
       && stream.push
       (new Logrec_Reader_Module (logfile)) != -1)
+  {
     return ACE_Thread_Manager::instance ()->wait () == 0 ? 0 : 1;
+  }
   return 1;
 }
 

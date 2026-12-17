@@ -150,7 +150,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                 duplicate_count));
 
     if (damaged_count != 0 || duplicate_count != 0)
+    {
       return 1;
+    }
 
     if (lost_count != 0)
     {
@@ -170,7 +172,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
 
       if (lost_count != count)
+      {
         return 1;
+      }
     }
 
     return 0;

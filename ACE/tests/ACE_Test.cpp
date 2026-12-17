@@ -89,7 +89,9 @@ execname_test ()
       ++error_count;
     }
   else
-    delete [] const_cast<ACE_TCHAR *> (newname);
+    {
+      delete [] const_cast<ACE_TCHAR *> (newname);
+    }
 #endif /* ACE_WIN32 */
 
   return error_count;
@@ -104,10 +106,14 @@ run_main (int, ACE_TCHAR *[])
   int result;
 
   if ((result = execname_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = log2_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = ace_debug_test ()) != 0)
       status = result;

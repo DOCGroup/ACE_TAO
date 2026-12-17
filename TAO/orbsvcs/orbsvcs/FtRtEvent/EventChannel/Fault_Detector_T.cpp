@@ -43,7 +43,9 @@ int
 Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::connect(FTRT::Location const& location)
 {
     if (location.length() == 0)
-      return -1;
+      {
+        return -1;
+      }
 
     typename CONNECTOR::PEER_ADDR prev_addr(location[0].id);
 
@@ -56,9 +58,13 @@ Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::connect(FTRT::Location
     int result = connector_.connect(handler->peer(), prev_addr);
 
     if (result == 0)
-      handler->open(this);
+      {
+        handler->open(this);
+      }
     else
-      handler->close();
+      {
+        handler->close();
+      }
 
     return result ;
 }

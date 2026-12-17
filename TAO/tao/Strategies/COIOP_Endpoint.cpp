@@ -70,7 +70,9 @@ TAO_COIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 
   TAO_COIOP_Endpoint *endpoint = dynamic_cast<TAO_COIOP_Endpoint *> (endpt);
   if (endpoint == nullptr)
-    return false;
+    {
+      return false;
+    }
 
   return (this->uuid_ == endpoint->uuid_);
 }
@@ -79,7 +81,9 @@ CORBA::ULong
 TAO_COIOP_Endpoint::hash ()
 {
   if (this->hash_val_ != 0)
-    return this->hash_val_;
+    {
+      return this->hash_val_;
+    }
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -88,7 +92,9 @@ TAO_COIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
-      return this->hash_val_;
+      {
+        return this->hash_val_;
+      }
 
     ACE_CString const *stringval = this->uuid_.to_string ();
     this->hash_val_ =

@@ -330,11 +330,15 @@ Peer_Handler::open (void *)
 
   int result = this->rd_stream_.open (*this);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   result = this->wr_stream_.open (*this);
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   result = this->rd_stream_.read (this->mb_,
                                   this->mb_.size ());

@@ -25,11 +25,17 @@ ACE_INLINE int
 Handle_R_Stream::open (ACE_INET_Addr const &sia, int async)
 {
   if (this->ACE_SOCK_Acceptor::open (sia) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && this->ACE_SOCK_Acceptor::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -129,7 +135,9 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   ACE_INET_Addr sa;
 
   if (this->new_remote_stream.get_remote_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_DEBUG ((LM_INFO,
               "accepted from host %s at port %d\n",
@@ -151,10 +159,14 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
                                     ACE_OS::strlen (Handle_R_Stream::login_name),
                                     cs,
                                     ACE_OS::strlen (cs)) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (this->new_remote_stream.close () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

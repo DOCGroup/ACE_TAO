@@ -96,7 +96,9 @@ TAO_LB_CPU_Utilization_Monitor::TAO_LB_CPU_Utilization_Monitor (char const * loc
       this->location_[0].id = CORBA::string_dup (location_id);
 
       if (location_kind != nullptr)
+      {
         this->location_[0].kind = CORBA::string_dup (location_kind);
+      }
     }
 }
 

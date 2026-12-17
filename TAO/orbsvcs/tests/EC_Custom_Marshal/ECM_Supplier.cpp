@@ -47,7 +47,9 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
         root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -121,9 +123,13 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       RtecEventChannelAdmin::EventChannel_var channel;
       if (CORBA::is_nil (ec_obj.in ()))
-        channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        {
+          channel = RtecEventChannelAdmin::EventChannel::_nil ();
+        }
       else
+      {
         channel = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+      }
 
       poa_manager->activate ();
 
@@ -200,7 +206,9 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       // The typecode name standard, the encode method is not (in
       // general the CDR interface is not specified).
       if (!(cdr << info))
+      {
         throw CORBA::MARSHAL ();
+      }
 
       // Here we marshall a non-IDL type.
       cdr << other;
@@ -224,11 +232,17 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time, t);
 
           if (i == static_cast<CORBA::Long> (this->event_count_) - 1)
-            event[0].header.type = ACE_ES_EVENT_SHUTDOWN;
+            {
+              event[0].header.type = ACE_ES_EVENT_SHUTDOWN;
+            }
           else if (i % 2 == 0)
-            event[0].header.type = this->event_a_;
+            {
+              event[0].header.type = this->event_a_;
+            }
           else
+          {
             event[0].header.type = this->event_b_;
+          }
 
           // We use replace to minimize the copies, this should result
           // in just one memory allocation;
@@ -432,7 +446,9 @@ void
 Test_Supplier::disconnect ()
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return;
+  }
 
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy =
     this->consumer_proxy_._retn ();

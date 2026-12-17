@@ -11,7 +11,9 @@ Parse_HTTP_Request::Parse_HTTP_Request (char const *request)
     error_ (0)
 {
   if (request != nullptr)
+  {
     this->init (request);
+  }
 }
 
 Parse_HTTP_Request::~Parse_HTTP_Request ()
@@ -91,15 +93,25 @@ Parse_HTTP_Request::init (char const *request)
         }
 
       if (std::strcmp (method, "GET") == 0)
-        this->method_ = &GET;
+        {
+          this->method_ = &GET;
+        }
       else if (std::strcmp (method, "HEAD") == 0)
-        this->method_ = &HEAD;
+        {
+          this->method_ = &HEAD;
+        }
       else if (std::strcmp (method, "POST") == 0)
-        this->method_ = &POST;
+        {
+          this->method_ = &POST;
+        }
       else if (std::strcmp (method, "PUT") == 0)
-        this->method_ = &PUT;
+        {
+          this->method_ = &PUT;
+        }
       else if (std::strcmp (method, "QUIT") == 0)
-        this->method_ = &QUIT;
+        {
+          this->method_ = &QUIT;
+        }
       else
         {
           this->method_ = &DUNNO;
@@ -107,7 +119,9 @@ Parse_HTTP_Request::init (char const *request)
         }
     }
   else
+  {
     this->error_ = BAD_REQUEST;
+  }
 }
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
