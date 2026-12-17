@@ -36,8 +36,6 @@ public:
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Printer :
@@ -49,8 +47,6 @@ public:
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Plotter :
@@ -62,8 +58,6 @@ public:
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export File_System :
@@ -75,8 +69,6 @@ public:
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export PostScript_Printer :
@@ -88,8 +80,6 @@ public:
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
   ///@}
 
