@@ -89,7 +89,7 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
   samples_per_usec = samples_per_sec/1000000.0;
 
   // Calculate the current timestamp.
-  arrival = (ACE_UINT32)((current_time.sec () -
+  arrival = static_cast<ACE_UINT32> ((current_time.sec () -
                 this->init_local_time_.sec ()) * samples_per_sec +
             ((double)(current_time.usec () -
                 (double)this->init_local_time_.usec ()) * samples_per_usec)  +
@@ -119,8 +119,7 @@ RTCP_Channel_In::updateStatistics(RTCP_SR_Packet *sr)
 {
   // calculate the last SR time in 1/65536 sec.
   ACE_Time_Value now = ACE_OS::gettimeofday ();
-  this->last_sr_time_ = (ACE_UINT32)
-                        (now.sec () * 65536 +
+  this->last_sr_time_ = static_cast<ACE_UINT32> (now.sec () * 65536 +
                          now.usec () * 0.065536);
 
   this->ntp_ts_msw_ = sr->ntp_ts_msw ();
@@ -298,7 +297,7 @@ RTCP_Channel_In::getRRBlock()
   local_block_ptr->last_seq_ = extended_max;
 
   // taken from RFC 1889 App A.8
-  local_block_ptr->jitter_ = (ACE_UINT32)this->jitter_;
+  local_block_ptr->jitter_ = static_cast<ACE_UINT32> (this->jitter_);
 
   // calculate the last SR timestamp (lsr)
   local_block_ptr->lsr_ = ((this->ntp_ts_msw_ & 0xFFFF) << 16) |
@@ -306,8 +305,7 @@ RTCP_Channel_In::getRRBlock()
 
   // calculate the delay since last SR (dlsr)
   ACE_Time_Value now = ACE_OS::gettimeofday ();
-  ACE_UINT32 now32 = (ACE_UINT32)
-                     (now.sec () * 65536 +
+  ACE_UINT32 now32 = static_cast<ACE_UINT32> (now.sec () * 65536 +
                       now.usec () * 0.065536);
 
   local_block_ptr->dlsr_ = now32 - this->last_sr_time_;

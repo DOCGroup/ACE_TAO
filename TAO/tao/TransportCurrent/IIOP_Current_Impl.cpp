@@ -63,7 +63,13 @@ namespace TAO
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
       // Need to use cast to pacify windows compilers complaining
       // about the implicit HANDLE -> CORBA::Long conversion.
-      return ACE_Utils::truncate_cast<CORBA::Long> ((intptr_t)this->handler ()->get_handle ());
+      ACE_HANDLE const handle = this->handler ()->get_handle ();
+#if defined (ACE_WIN32)
+      intptr_t const integer_handle = reinterpret_cast<intptr_t> (handle);
+#else
+      intptr_t const integer_handle = static_cast<intptr_t> (handle);
+#endif
+      return ACE_Utils::truncate_cast<CORBA::Long> (integer_handle);
 #else
       throw ::CORBA::NO_IMPLEMENT ();
 #endif

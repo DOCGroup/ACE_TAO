@@ -80,19 +80,19 @@ TestGuage ()
    delete g8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g1(\"\") [%u]\n",
-    (unsigned long)g1));
+    static_cast<unsigned long> (g1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g2(\"%u\") [%u]\n",
-    l, (unsigned long)g2));
+    l, static_cast<unsigned long> (g2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g3(\"%u\") [%u]\n",
-    nl, (unsigned long)g3));
+    nl, static_cast<unsigned long> (g3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g4(\"%u\") [%u]\n",
-    ul, (unsigned long)g4));
+    ul, static_cast<unsigned long> (g4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g5(\"%u\") [%u]\n",
-    i, (unsigned long)g5));
+    i, static_cast<unsigned long> (g5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g6(\"%u\") [%u]\n",
-    ni, (unsigned long)g6));
+    ni, static_cast<unsigned long> (g6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) g7(\"%u\") [%u]\n",
-    ui, (unsigned long)g7));
+    ui, static_cast<unsigned long> (g7)));
 
   // assignent
   g1 = g2;  // obj

@@ -114,7 +114,7 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
       return result;
     }
 
-  result = (void *)((char *) this->local_cb_.mapped_base_
+  result = (void *)(static_cast<char *> (this->local_cb_.mapped_base_)
                     + this->shared_cb_->sh_.free_offset_);
   this->shared_cb_->sh_.free_offset_ += rounded_bytes;
   this->shared_cb_->sh_.free_size_ -= rounded_bytes;
@@ -141,20 +141,19 @@ ACE_Pagefile_Memory_Pool::init_acquire (size_t nbytes,
     return this->acquire (nbytes, rounded_bytes);
   else
     // We just mapped the memory and return the base address
-    return (void *)((char *) this->local_cb_.mapped_base_
+    return (void *)(static_cast<char *> (this->local_cb_.mapped_base_)
                     + ACE_Pagefile_Memory_Pool::round_to_page_size
-                    ((int) sizeof (Control_Block)));
+                    (static_cast<int> (sizeof (Control_Block))));
 }
 
 int
 ACE_Pagefile_Memory_Pool::seh_selector (void *ep)
 {
-  DWORD ecode = ((EXCEPTION_POINTERS *) ep)->ExceptionRecord->ExceptionCode;
+  DWORD ecode = (static_cast<EXCEPTION_POINTERS *> (ep))->ExceptionRecord->ExceptionCode;
 
   if (ecode == EXCEPTION_ACCESS_VIOLATION)
     {
-      void * fault_addr = (void *)
-        ((EXCEPTION_POINTERS *) ep)->ExceptionRecord->ExceptionInformation[1];
+      void * fault_addr = reinterpret_cast<void *> ((static_cast<EXCEPTION_POINTERS *> (ep))->ExceptionRecord->ExceptionInformation[1]);
 
       if (this->remap (fault_addr) == 0)
         {
@@ -173,7 +172,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
   // return.
   if (this->shared_cb_ == 0
       || addr < this->local_cb_.mapped_base_
-      || addr >= (void *)((char *) this->local_cb_.mapped_base_
+      || addr >= static_cast<void *> (static_cast<char *> (this->local_cb_.mapped_base_)
                           + this->shared_cb_->sh_.mapped_size_))
     return -1;
 
@@ -346,7 +345,7 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
         + ACE_Pagefile_Memory_Pool::round_to_chunk_size
         (append_bytes);
 
-      map_addr = (void *)((char *) this->shared_cb_ +
+      map_addr = (void *)(reinterpret_cast<char *> (this->shared_cb_) +
                           this->local_cb_.sh_.mapped_size_);
 
       if (::VirtualAlloc (map_addr,

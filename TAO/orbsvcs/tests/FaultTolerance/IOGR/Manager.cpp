@@ -153,8 +153,8 @@ Manager::set_properties ()
   // Property values
 
   // Major and Minor revision numbers
-  ft_tag_component.component_version.major = (CORBA::Octet) 1;
-  ft_tag_component.component_version.minor = (CORBA::Octet) 0;
+  ft_tag_component.component_version.major = static_cast<CORBA::Octet> (1);
+  ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
   char const* id = "iogr_testing";
@@ -162,11 +162,11 @@ Manager::set_properties ()
 
   // Object group id
   ft_tag_component.object_group_id =
-    (CORBA::ULongLong) 10;
+    static_cast<CORBA::ULongLong> (10);
 
   // Version
   ft_tag_component.object_group_ref_version =
-    (CORBA::ULong) 5;
+    static_cast<CORBA::ULong> (5);
 
   // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);

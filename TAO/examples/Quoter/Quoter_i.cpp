@@ -208,7 +208,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
         ACE_DEBUG ((LM_DEBUG, "Quoter copied\n"));
 
       lifeCycleObject_ptr =
-        CosLifeCycle::LifeCycleObject::_duplicate ((CosLifeCycle::LifeCycleObject_ptr) quoter_var.in());
+        CosLifeCycle::LifeCycleObject::_duplicate (static_cast<CosLifeCycle::LifeCycleObject_ptr> (quoter_var.in()));
     }
   catch (CORBA::Exception const &ex)
     {

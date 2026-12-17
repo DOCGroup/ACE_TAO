@@ -53,8 +53,8 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   // Property values
 
   // Major and Minor revision numbers
-  ft_tag_component.component_version.major = (CORBA::Octet) 1;
-  ft_tag_component.component_version.minor = (CORBA::Octet) 0;
+  ft_tag_component.component_version.major = static_cast<CORBA::Octet> (1);
+  ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
   ft_tag_component.group_domain_id = domain_id;

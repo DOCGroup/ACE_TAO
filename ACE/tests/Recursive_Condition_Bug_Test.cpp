@@ -107,7 +107,7 @@ public:
                            ACE_Message_Block (sizeof (*this),    // size
                                               ACE_Message_Block::MB_DATA, // type
                                               nullptr,       // cont
-                                              (char *) this,     // data
+                                              reinterpret_cast<char *> (this),     // data
                                               nullptr,
                                               nullptr,
                                               ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
@@ -148,7 +148,7 @@ run_main (int, ACE_TCHAR *[])
                          ACE_Message_Block (sizeof (handler),    // size
                                             ACE_Message_Block::MB_DATA, // type
                                             nullptr,       // cont
-                                            (char *) &handler,
+                                            reinterpret_cast<char *> (&handler),
                                             nullptr,
                                             nullptr,
                                             ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,

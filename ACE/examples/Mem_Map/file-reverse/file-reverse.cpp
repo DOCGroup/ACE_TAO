@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                        "mmap"),
                       -1);
 
-  print_array_in_reverse ((char *) mmap.addr (),
+  print_array_in_reverse (static_cast<char *> (mmap.addr ()),
                           ACE_Utils::truncate_cast<int> (mmap.size ()));
   return 0;
 }

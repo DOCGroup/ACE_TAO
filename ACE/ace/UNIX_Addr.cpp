@@ -32,7 +32,7 @@ ACE_UNIX_Addr::set_addr (void const *addr, int len)
 void *
 ACE_UNIX_Addr::get_addr () const
 {
-  return (void *) std::addressof (this->unix_addr_);
+  return const_cast<void *> (static_cast<void const *> (std::addressof (this->unix_addr_)));
 }
 
 // Transform the string into the current addressing format.

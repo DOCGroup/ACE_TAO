@@ -24,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior_output_file = get_opts.opt_arg ();
         break;
       case 'n':
-        my_id_number = (CORBA::ULong) ACE_OS::atoi (get_opts.opt_arg ());
+        my_id_number = static_cast<CORBA::ULong> (ACE_OS::atoi (get_opts.opt_arg ()));
         ior_file += get_opts.opt_arg ();
         ior_file += ACE_TEXT (".ior");
         ior_output_file = ACE_OS::strdup (ior_file.c_str ());

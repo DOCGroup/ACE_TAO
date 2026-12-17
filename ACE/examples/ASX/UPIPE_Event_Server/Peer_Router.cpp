@@ -214,7 +214,7 @@ Peer_Router<PH, PK>::fini ()
 template <class PH, class PK> int
 Peer_Router<PH, PK>::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg *ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())
@@ -238,7 +238,7 @@ Peer_Router<PH, PK>::unbind_peer (PK key)
 template <class PH, class PK> int
 Peer_Router<PH, PK>::bind_peer (PK key, Peer_Handler<Peer_Router<PH, PK>, PK> *ph)
 {
-  PH *peer_handler = (PH *) ph;
+  PH *peer_handler = static_cast<PH *> (ph);
   return this->peer_map_.bind (key, peer_handler);
 }
 

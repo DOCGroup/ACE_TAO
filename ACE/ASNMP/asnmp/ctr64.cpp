@@ -42,8 +42,8 @@ Counter64::Counter64 (unsigned long hiparm, unsigned long loparm)
 Counter64::Counter64 (ACE_UINT64 llw)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
-  smival.value.hNumber.hipart = (unsigned long) (llw >> 32);
-  smival.value.hNumber.lopart = (unsigned long) llw & 0xffffffff;
+  smival.value.hNumber.hipart = static_cast<unsigned long> (llw >> 32);
+  smival.value.hNumber.lopart = static_cast<unsigned long> (llw) & 0xffffffff;
 }
 
 //------------------[ copy constructor ]---------------------------------
@@ -100,9 +100,9 @@ long double Counter64::to_long_double () const
 Counter64 &Counter64::assign (long double ld)
 {
    smival.syntax = sNMP_SYNTAX_CNTR64;
-   unsigned long h = smival.value.hNumber.hipart = (unsigned long)(ld / MAX32);
-   smival.value.hNumber.lopart = (unsigned long)(ld - h);
-   return *this;
+   unsigned long h = smival.value.hNumber.hipart = static_cast<unsigned long> (ld / MAX32);
+   smival.value.hNumber.lopart = static_cast<unsigned long> (ld - h);
+   return  *this;
 }
 
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
@@ -141,8 +141,8 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 /// Overloaded assignment.
 Counter64& Counter64::operator=( const ACE_UINT64 rhs)
 {
-   smival.value.hNumber.hipart =  (unsigned long) (rhs >> 32);
-   smival.value.hNumber.lopart = (unsigned long) rhs;
+   smival.value.hNumber.hipart =  static_cast<unsigned long> (rhs >> 32);
+   smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
    return *this;
 }
 
@@ -180,7 +180,7 @@ char const *Counter64::to_string ()
 {
   if ( high() != 0 )
     ACE_OS::sprintf(output_buffer, "0x%X%08X",
-                    (unsigned int)high(), (unsigned int)low());
+                    static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
   else
     ACE_OS::sprintf(output_buffer, "%d", (int) low());
   return output_buffer;

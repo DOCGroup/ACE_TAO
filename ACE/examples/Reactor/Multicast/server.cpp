@@ -103,7 +103,7 @@ Server_Events::Server_Events (u_short port,
       // Point to NULL so that we block in the beginning.
       this->how_long_ = 0;
 
-      this->log_record_ = (Log_Wrapper::Log_Record *) &buf_;
+      this->log_record_ = reinterpret_cast<Log_Wrapper::Log_Record *> (&buf_);
       this->message_ = &buf_[sizeof (Log_Wrapper::Log_Record)];
     }
 }

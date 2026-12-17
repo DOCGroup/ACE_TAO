@@ -329,7 +329,7 @@ u_char * asn1::parse_string( u_char     *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)string, (char *)bufp,  (int)asn_length);
+  ACE_OS::memcpy((char *)string, (char *)bufp,  static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -809,7 +809,7 @@ u_char *asn1::parse_bitstring( u_char *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)string,(char *)bufp,  (int)asn_length);
+  ACE_OS::memcpy((char *)string,(char *)bufp,  static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -1107,7 +1107,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->val_len = (int) smival->value.string.len;
         ACE_OS::memcpy( (u_char *) vars->val.string,
                        (u_char *) smival->value.string.ptr,
-                       (unsigned) smival->value.string.len);
+                       static_cast<unsigned> (smival->value.string.len));
       }
       break;
 
@@ -1119,7 +1119,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.objid, oid[(unsigned)vars->val_len]);
         ACE_OS::memcpy((u_long *)vars->val.objid,
                        (u_long *)smival->value.oid.ptr,
-                       (unsigned) vars->val_len);
+                       static_cast<unsigned> (vars->val_len));
       }
       break;
 
@@ -1249,7 +1249,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
   // based on the type...
   switch(var_val_type) {
   case ASN_INTEGER:
-    data = asn1::build_int( data, listlength, var_val_type, (long *)var_val,
+    data = asn1::build_int( data, listlength, var_val_type, reinterpret_cast<long *> (var_val),
                          var_val_len);
     break;
 
@@ -1260,7 +1260,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
     data = asn1::build_unsigned_int( data,
                                   listlength,
                                   var_val_type,
-                                  (u_long *)var_val,
+                                  reinterpret_cast<u_long *> (var_val),
                                   var_val_len);
     break;
 
@@ -1282,7 +1282,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
 
   case ASN_OBJECT_ID:
     data = asn1::build_objid(data, listlength, var_val_type,
-                           (oid *)var_val, var_val_len / sizeof(oid));
+                           reinterpret_cast<oid *> (var_val), var_val_len / sizeof(oid));
     break;
 
   case ASN_NULL:

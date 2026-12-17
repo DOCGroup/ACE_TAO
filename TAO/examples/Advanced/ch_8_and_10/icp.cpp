@@ -213,11 +213,11 @@ ICP_get (unsigned long   id, char const *    attr, void *          value, size_t
 
     // Depending on the attribute, return the
     // corresponding piece of state.
-    if (std::strcmp (attr, "model") == 0) {
-        ACE_OS::strncpy((char *)value, pos->second.model, len);
-    } else if (std::strcmp (attr, "location") == 0) {
-        ACE_OS::strncpy((char *)value, pos->second.location.c_str(), len);
-    } else if (std::strcmp (attr, "nominal_temp") == 0) {
+    if (std::strcmp(attr, "model") == 0) {
+        ACE_OS::strncpy(static_cast<char *> (value), pos->second.model, len);
+    } else if (std::strcmp(attr, "location") == 0) {
+        ACE_OS::strncpy(static_cast<char *> (value), pos->second.location.c_str(), len);
+    } else if (std::strcmp(attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
         ACE_OS::memcpy(
@@ -258,7 +258,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     // Change either location or nominal temp, depending on attr.
     if (std::strcmp (attr, "location") == 0) {
         pos->second.location.assign(
-            (char const *)value, MAXSTR - 1
+            static_cast<char const *> (value), MAXSTR - 1
         );
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
