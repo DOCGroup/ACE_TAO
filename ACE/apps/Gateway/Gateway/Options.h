@@ -25,7 +25,7 @@
 class ACE_Svc_Export Options
 {
 public:
-  // = Options that can be enabled/disabled.
+  /// Options that can be enabled or disabled.
   enum
   {
     /// Threading strategies.

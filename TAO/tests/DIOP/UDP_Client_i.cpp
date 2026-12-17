@@ -17,7 +17,6 @@ UDP_Client_i::UDP_Client_i (CORBA::ORB_ptr orb,
 {
 }
 
-//Destructor.
 UDP_Client_i::~UDP_Client_i ()
 {
   //no-op

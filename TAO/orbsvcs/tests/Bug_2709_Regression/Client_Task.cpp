@@ -6,7 +6,6 @@
 
 ACE_TString file_prefix(ACE_TEXT("file://"));
 
-/// Constructor
 Client_Task::Client_Task (CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr,
                           ACE_TString const &collocated_ior_file,

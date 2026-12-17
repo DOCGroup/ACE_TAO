@@ -34,7 +34,7 @@
 #include <memory>
 
 
-// Port used to receive for dgrams.
+/// Port used to receive datagrams.
 static u_short port1 {};
 
 class Dgram_Endpoint : public ACE_Event_Handler
@@ -56,6 +56,7 @@ public:
                     ACE_Reactor_Mask close_mask) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Send the @a buf to the peer.
   int send (char const *buf, size_t len);
   // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS

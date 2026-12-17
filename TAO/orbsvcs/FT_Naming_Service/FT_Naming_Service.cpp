@@ -8,7 +8,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Task.h"
 
-// Default Constructor.
 TAO_FT_Naming_Service::TAO_FT_Naming_Service ()
   : time_ (0),
     num_threads_ (1)
@@ -209,5 +208,4 @@ TAO_FT_Naming_Service::fini ()
   return 0;
 }
 
-// Destructor.
 TAO_FT_Naming_Service::~TAO_FT_Naming_Service () = default;

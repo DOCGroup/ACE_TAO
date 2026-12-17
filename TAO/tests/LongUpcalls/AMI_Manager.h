@@ -13,7 +13,6 @@ public:
   AMI_Manager (AMI_Manager &&) = delete;
   AMI_Manager &operator= (AMI_Manager const &) = delete;
   AMI_Manager &operator= (AMI_Manager &&) = delete;
-  // Constructor
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,
@@ -38,6 +37,7 @@ public:
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
 
+  /// Run the worker thread.
   int svc () override;
   // The service method
 

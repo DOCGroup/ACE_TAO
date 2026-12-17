@@ -17,7 +17,6 @@ public:
   Consumer &operator= (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer &&) = delete;
-  // Destructor.
 
   int initialize (int argc, ACE_TCHAR *argv[]);
   // Initialization method.

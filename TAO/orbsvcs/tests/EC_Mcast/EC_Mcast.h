@@ -63,8 +63,8 @@ public:
   ECM_Federation (ECM_Federation&&) = delete;
   ECM_Federation& operator= (ECM_Federation const&) = delete;
   ECM_Federation& operator= (ECM_Federation&&) = delete;
-  // Dtor
 
+  /// Returns the federation name.
   char const* name () const;
   // The name of the federation....
 
@@ -143,6 +143,7 @@ public:
   ECM_Supplier& operator= (ECM_Supplier const&) = delete;
   ECM_Supplier& operator= (ECM_Supplier&&) = delete;
 
+  /// Connects the supplier to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
@@ -190,6 +191,7 @@ public:
   ECM_Consumer& operator= (ECM_Consumer const&) = delete;
   ECM_Consumer& operator= (ECM_Consumer&&) = delete;
 
+  /// Connects the consumer to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel,
              unsigned int *seed);
@@ -221,13 +223,11 @@ class ECM_Local_Federation
 public:
   ECM_Local_Federation (ECM_Federation *federation,
                         ECM_Driver *driver);
-  // Constructor.
   ~ECM_Local_Federation ();
   ECM_Local_Federation (ECM_Local_Federation const&) = delete;
   ECM_Local_Federation (ECM_Local_Federation&&) = delete;
   ECM_Local_Federation& operator= (ECM_Local_Federation const&) = delete;
   ECM_Local_Federation& operator= (ECM_Local_Federation&&) = delete;
-  // Destructor
 
   /// Connects the supplier and consumer.
   void open (int event_count,

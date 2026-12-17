@@ -85,7 +85,7 @@ public:
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
-  /// Send an @a n byte @a buf to the datagram socket (uses <WSASentTo>).
+  /// Send @a n bytes from @a buf to the datagram socket (uses @c WSASendTo()).
   ssize_t send (void const *buf,
                 size_t n,
                 ACE_Addr const &addr,

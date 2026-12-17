@@ -23,7 +23,6 @@ Quoter_Task::svc ()
     }
 }
 
-// Constructor.
 Quoter_Client::Quoter_Client ()
   : quoter_factory_key_ (0),
     quoter_key_ (ACE_OS::strdup ("key0")),

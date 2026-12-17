@@ -3,7 +3,6 @@
 corbaloc_Status_i::corbaloc_Status_i ()
   : server_name_()
 {
-  // Constructor
 }
 
 CORBA::Boolean

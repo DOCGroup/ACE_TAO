@@ -17,7 +17,6 @@ class Client : public ACE_Task_Base
 {
 public:
   Client ();
-  // ctor
 
   /// Sets the test attributes.
   void set (int niterations,
@@ -43,16 +42,16 @@ private:
   /// Server reference used for invocations.
   Test_var server_;
 
+  /// Number of iterations for each client thread.
   int niterations_ {};
-  // The number of iterations on each client thread.
 
+  /// Identifier for this client thread.
   int id_ {};
-  // The application ID for this thread...
 
   /// Per-thread throughput statistics.
   ACE_Throughput_Stats throughput_;
-  // Keep throughput statistics on a per-thread basis
 
+  // Barriers for coordinating connection setup.
   ACE_Barrier *before_connection_ {};
   ACE_Barrier *after_connection_ {};
 };

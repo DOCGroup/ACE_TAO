@@ -11,15 +11,12 @@
 # include "ace/OS_NS_unistd.h"
 # include "ace/OS_NS_string.h"
 
-// Constructor.
-
 template <class Servant>
 Server<Servant>::Server ()
     : ior_output_file_ (0)
 {
 }
 
-// Destructor.
 template <class Servant>
 Server<Servant>::~Server ()
 {
@@ -147,8 +144,6 @@ Server<Servant>::register_name ()
 {
   return -1;
 }
-
-// Constructor.
 
 template <class InterfaceObj, class Var>
 Client<InterfaceObj, Var>::Client ()

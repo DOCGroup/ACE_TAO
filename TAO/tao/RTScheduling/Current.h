@@ -303,6 +303,7 @@ public:
   int svc () override;
 
 private:
+  /// The ORB outlives a spawned scheduling task.
   TAO_ORB_Core* orb_ {};
   TAO_RTScheduler_Current_i* current_ {};
   RTScheduling::ThreadAction_var start_;

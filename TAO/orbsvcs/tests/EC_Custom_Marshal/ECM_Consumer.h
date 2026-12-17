@@ -37,6 +37,7 @@ public:
 
   /// Forward received event batches to the driver.
   void push (RtecEventComm::EventSet const& events) override;
+  /// Handle disconnection by the event-channel proxy.
   void disconnect_push_consumer () override;
 
 private:

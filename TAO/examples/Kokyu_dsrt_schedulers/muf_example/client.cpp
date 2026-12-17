@@ -34,7 +34,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker &&) = delete;
     //          int sleep_time);
-  // ctor
 
   int svc () override;
   // The thread entry point.

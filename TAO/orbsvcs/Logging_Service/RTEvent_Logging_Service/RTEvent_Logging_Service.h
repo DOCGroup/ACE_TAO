@@ -21,11 +21,7 @@ class RTEvent_Logging_Service
 
 public:
   RTEvent_Logging_Service ();
-  // Constructor.
-
   ~RTEvent_Logging_Service () override;
-  // Destructor.
-
   RTEvent_Logging_Service (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service (RTEvent_Logging_Service &&) = delete;
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service const &) = delete;

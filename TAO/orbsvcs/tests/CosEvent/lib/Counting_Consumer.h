@@ -43,7 +43,6 @@ public:
   /// @name CosEventComm::PushConsumer operations
   /// @{
 
-  /// The skeleton methods.
   void push (CORBA::Any const &events) override;
   void disconnect_push_consumer () override;
   /// @}
@@ -91,7 +90,6 @@ public:
 
   /// @name CosEventComm::PullConsumer operations
   /// @{
-  /// The skeleton methods.
   void disconnect_pull_consumer () override;
   /// @}
 

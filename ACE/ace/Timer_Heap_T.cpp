@@ -153,7 +153,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
           this->preallocated_nodes_[j - 1].set_next (std::addressof (this->preallocated_nodes_[j]));
         }
 
-      // NULL-terminate the freelist.
+      // Null-terminate the freelist.
       this->preallocated_nodes_[size - 1].set_next (nullptr);
 
       // Assign the freelist pointer to the front of the list.
@@ -529,8 +529,8 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reheap_down (
           child = ACE_HEAP_LCHILD (child);
         }
       else
-        // We've found our location in the heap.
         {
+          // We've found our location in the heap.
           break;
         }
     }
@@ -665,7 +665,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
           this->preallocated_nodes_[k - 1].set_next (std::addressof (this->preallocated_nodes_[k]));
         }
 
-      // NULL-terminate the new list.
+      // Null-terminate the new list.
       this->preallocated_nodes_[this->max_size_ - 1].set_next (nullptr);
 
       // Link new array to the end of the existling list.

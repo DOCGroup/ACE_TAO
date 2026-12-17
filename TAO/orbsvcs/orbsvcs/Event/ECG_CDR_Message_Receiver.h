@@ -275,7 +275,7 @@ private:
   /// and processed) for a range of request ids.
   TAO_ECG_UDP_Request_Entry** fragmented_requests_;
 
-  /// Size of <fragmented_requests_> array.
+  /// Size of @c fragmented_requests_ array.
   size_t size_ {};
 
   /// The range of request ids, currently represented in

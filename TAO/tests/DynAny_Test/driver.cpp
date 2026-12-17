@@ -52,14 +52,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return error_count;
 }
 
-// constructor
 Driver::Driver ()
   : test_type_ (NO_TEST),
     debug_ (0)
 {
 }
 
-// destructor
 Driver::~Driver ()
 {
   if (this->orb_.in () != 0)

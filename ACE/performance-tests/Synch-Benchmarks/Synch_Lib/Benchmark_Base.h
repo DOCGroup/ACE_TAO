@@ -81,6 +81,7 @@ protected:
   // Store the RTTI info of this module.
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
+  /// Tracks this thread's virtual benchmark identifier.
   ACE_TSS<Thr_ID> id_;
   // Keeps track of our "virtual" thread id...
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */

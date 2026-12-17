@@ -51,7 +51,6 @@ public:
   /// Pointer to a member function of ACE_Name_Handler returning ACE_Name_Request
   using REQUEST = ACE_Name_Request (ACE_Name_Handler::*) (ACE_NS_WString *);
 
-  /// Default constructor.
   ACE_Name_Handler (ACE_Thread_Manager * = nullptr);
 
   /// Activate this instance of @c ACE_Name_Handler (called by the
@@ -82,8 +81,7 @@ protected:
   /// Special kind of reply
   virtual int send_request (ACE_Name_Request &);
 
-  // = Demultiplexing hooks.
-  /// Return the underlying <ACE_HANDLE>.
+  /// Return the underlying @c ACE_HANDLE.
   ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the @c ACE_Reactor when client events

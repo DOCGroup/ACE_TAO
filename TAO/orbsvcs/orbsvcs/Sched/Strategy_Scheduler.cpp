@@ -21,8 +21,6 @@ using COMP_FUNC = int (*) (void const*, void const*);
 // class ACE_Strategy_Scheduler member functions //
 ///////////////////////////////////////////////////
 
-// = Constructor.
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy)
@@ -30,9 +28,6 @@ ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy
     strategy_ (strategy)
 {
 }
-
-
-// = Virtual destructor.
 
 ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler ()
 {
@@ -737,9 +732,6 @@ ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor.
-
 ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy ()
 {
 }
@@ -890,9 +882,6 @@ ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor.
-
 ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy ()
 {
 }
@@ -998,9 +987,6 @@ ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (0)
 {
 }
-
-
-// = Virtual destructor
 
 ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy ()
 {
@@ -1124,9 +1110,6 @@ ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (0)
 {
 }
-
-
-// = Virtual destructor.
 
 ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy ()
 {
@@ -1261,9 +1244,6 @@ ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (minimum_critical_priority)
 {
 }
-
-
-// = Virtual destructor.
 
 ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy ()
 {

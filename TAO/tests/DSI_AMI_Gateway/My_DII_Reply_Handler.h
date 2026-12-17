@@ -19,7 +19,7 @@ public:
   My_DII_Reply_Handler &operator= (My_DII_Reply_Handler const &) = delete;
   My_DII_Reply_Handler &operator= (My_DII_Reply_Handler &&) = delete;
 
-  // Callback method for deferred synchronous requests.
+  /// Callback method for deferred synchronous requests.
   void handle_response (TAO_InputCDR &incoming) override;
   void handle_excep (TAO_InputCDR &incoming,
                      CORBA::ULong reply_status) override;

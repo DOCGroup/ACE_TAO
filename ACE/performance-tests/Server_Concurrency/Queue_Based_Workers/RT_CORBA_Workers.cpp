@@ -453,6 +453,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Synchronisers synch;
 
   // Workers.
+  // Keep the task array manual: workers are activated into a fixed-size
+  // synchronization barrier and can still reference their task on failures.
   Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],

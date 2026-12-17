@@ -60,7 +60,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                   any_val,
                                                   CosPropertyService::fixed_readonly);
 
-      // Create PropertySet factory and then register.
+      // Create and register the PropertySet factory.
       TAO_PropertySetFactory *propset_factory_impl {};
       ACE_NEW_RETURN (propset_factory_impl,
                       TAO_PropertySetFactory,

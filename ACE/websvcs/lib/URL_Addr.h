@@ -32,8 +32,6 @@ public:
   ACE_URL_Addr (const ACE_URL_Addr& address);
 
   ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
-
-  /// destructor
   ~ACE_URL_Addr () override;
 
   /// Get the original URL
@@ -167,7 +165,6 @@ public:
   /// Essentially the copy constructor.
   int set (const ACE_HTTP_Addr &addr);
 
-  /// Destructor
   ~ACE_HTTP_Addr () override;
 
   /**
@@ -266,7 +263,6 @@ public:
   /// Essentially the copy constructor.
   int set (const ACE_FTP_Addr &addr);
 
-  /// Destructor
   ~ACE_FTP_Addr () override;
 
   /// Get the host name component in the URL
@@ -341,7 +337,6 @@ public:
   /// Essentially the copy constructor.
   int set (const ACE_Mailto_Addr &addr);
 
-  /// Destructor
   ~ACE_Mailto_Addr () override;
 
   /// Get the username component in the URL
