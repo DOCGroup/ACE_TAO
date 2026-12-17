@@ -219,7 +219,9 @@ Task::svc ()
                     priorities,
                     debug);
       if (result != 0)
+      {
         return result;
+      }
 
       CORBA::PolicyList policies;
 
@@ -230,7 +232,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       policy_manager->set_policy_overrides (policies,
                                             CORBA::SET_OVERRIDE);

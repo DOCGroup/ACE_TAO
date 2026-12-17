@@ -18,7 +18,9 @@ CM_Server::open (short port_number)
   this->sokfd_ = ACE_OS::socket (PF_INET, SOCK_DGRAM, 0);
 
   if (this->sokfd_ < 0)
+  {
     return -1;
+  }
 
   ACE_OS::memset (&this->sin_, 0, sizeof this->sin_);
   this->sin_.sin_family = AF_INET;
@@ -51,7 +53,9 @@ CM_Server::receive (int)
   int sin_len = sizeof this->sin_;
 
   if (Options::get_opt (Options::DEBUGGING) != 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "waiting for client to send...\n"));
+  }
 
   int n = ACE_OS::recvfrom (this->sokfd_,
                             this->recv_packet_,
@@ -65,9 +69,11 @@ CM_Server::receive (int)
   }
 
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "receiving from client host %s\n",
-                ACE_OS::inet_ntoa (this->sin_.sin_addr)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "receiving from client host %s\n",
+                  ACE_OS::inet_ntoa (this->sin_.sin_addr)));
+    }
 
   if (this->demux (this->recv_packet_, n) < 0)
   {
@@ -89,9 +95,11 @@ CM_Server::send ()
   }
 
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "sending to client host %s\n",
-                ACE_OS::inet_ntoa (this->sin_.sin_addr)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "sending to client host %s\n",
+                  ACE_OS::inet_ntoa (this->sin_.sin_addr)));
+    }
 
   if (ACE_OS::sendto (this->sokfd_,
                       this->send_packet_,
@@ -113,8 +121,10 @@ CM_Server::CM_Server ()
 CM_Server::~CM_Server ()
 {
   if (Options::get_opt (Options::DEBUGGING))
-    ACE_DEBUG ((LM_DEBUG,
-                "CM_Server\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "CM_Server\n"));
+    }
 
   ACE_OS::closesocket (this->sokfd_);
 }

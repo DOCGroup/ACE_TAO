@@ -20,7 +20,9 @@ testCompatibility (int, ACE_TCHAR *[])
   // Use the "old" interface
   if (0 != ACE_Service_Config::process_directive
       (ace_svc_desc_TAO_CORBANAME_Parser))
-    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Failed to process %s\n"), ace_svc_desc_TAO_CORBANAME_Parser), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Failed to process %s\n"), ace_svc_desc_TAO_CORBANAME_Parser), -1);
+    }
 
   if(0 != ACE_Service_Config::process_directive
      (ace_svc_desc_TAO_CORBALOC_Parser))
@@ -95,11 +97,13 @@ testCommandLineDirectives (int, ACE_TCHAR *[])
               g.command_line_directives_count ()));
 
   if (2 != g.command_line_directives_count ())
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       ACE_TEXT("Expected %d, but found %d command line directives\n"),
-                       2,
-                       g.command_line_directives_count ()),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         ACE_TEXT("Expected %d, but found %d command line directives\n"),
+                         2,
+                         g.command_line_directives_count ()),
+                        -1);
+    }
 
   return 0;
 }
@@ -120,7 +124,9 @@ testTSSGestalt (int, ACE_TCHAR *[])
 
   // Sanity check
   if (global_instance == &one)
+  {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Invalid global gestalt\n")), -1);
+  }
 
   {
     // Make one be the ACE_Service_Config::instance () ...
@@ -129,19 +135,27 @@ testTSSGestalt (int, ACE_TCHAR *[])
     ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> global_instance2 = ACE_Service_Config::instance ();
 
     if (global_instance == global_instance2)
+    {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected to see a different global from before\n")), -1);
+    }
 
     if (global_instance2 != &one)
+    {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected one to be the global gestalt instance\n")), -1);
+    }
 
     // The guard is dead! Long live the global gestalt that was previously global!
   }
 
   if (global_instance != ACE_Service_Config::instance ())
+  {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected the original global gestalt\n")), -1);
+  }
 
   if (global_instance == &one)
+  {
       ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Found the wrong instance is still being global\n")), -1);
+  }
 
   return 0;
 }

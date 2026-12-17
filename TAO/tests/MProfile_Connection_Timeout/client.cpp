@@ -59,7 +59,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Primary server
       CORBA::Object_var object_primary =
@@ -126,8 +128,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         run_test (server.in ());
 
       if (freq != 919263)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) ERROR in the test\n")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) ERROR in the test\n")));
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Shutting server down\n")));

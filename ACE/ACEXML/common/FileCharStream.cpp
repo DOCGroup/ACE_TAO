@@ -50,7 +50,9 @@ int
 ACEXML_FileCharStream::use_stream (FILE* open_file, ACEXML_Char const *name)
 {
   if (open_file != nullptr)
+  {
     ACE_OS::rewind(open_file);
+  }
 
   this->close_infile_ = false;
   return use_stream_i(open_file, name);
@@ -88,7 +90,9 @@ ACEXML_FileCharStream::determine_encoding ()
 
   ACEXML_Char const * temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       delete [] this->encoding_;

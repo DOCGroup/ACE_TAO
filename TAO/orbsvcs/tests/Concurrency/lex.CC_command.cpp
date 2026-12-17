@@ -946,8 +946,10 @@ static int ace_cc_yy_get_next_buffer()
   int ret_val;
 
   if ( ace_cc_yy_c_buf_p > &ace_cc_yy_current_buffer->ace_cc_yy_ch_buf[ace_cc_yy_n_chars + 1] )
-    ACE_CC_YY_FATAL_ERROR(
-    "fatal flex scanner internal error--end of buffer missed" );
+    {
+      ACE_CC_YY_FATAL_ERROR(
+      "fatal flex scanner internal error--end of buffer missed" );
+    }
 
   if ( ace_cc_yy_current_buffer->ace_cc_yy_fill_buffer == 0 )
     { /* Don't try to fill the buffer, so this is an EOF. */
@@ -1023,8 +1025,10 @@ static int ace_cc_yy_get_next_buffer()
         b->ace_cc_yy_ch_buf = 0;
 
       if ( ! b->ace_cc_yy_ch_buf )
-        ACE_CC_YY_FATAL_ERROR(
-        "fatal error - scanner input buffer overflow" );
+        {
+          ACE_CC_YY_FATAL_ERROR(
+          "fatal error - scanner input buffer overflow" );
+        }
 
       ace_cc_yy_c_buf_p = &b->ace_cc_yy_ch_buf[ace_cc_yy_c_buf_p_offset];
 
@@ -1269,7 +1273,9 @@ FILE *input_file;
 #endif
   {
   if ( ! ace_cc_yy_current_buffer )
+  {
     ace_cc_yy_current_buffer = ace_cc_yy_create_buffer( ace_cc_yyin, ACE_CC_YY_BUF_SIZE );
+  }
 
   ace_cc_yy_init_buffer( ace_cc_yy_current_buffer, input_file );
   ace_cc_yy_load_buffer_state();
@@ -1283,7 +1289,9 @@ ACE_CC_YY_BUFFER_STATE new_buffer;
 #endif
   {
   if ( ace_cc_yy_current_buffer == new_buffer )
+  {
     return;
+  }
 
   if ( ace_cc_yy_current_buffer )
     {
@@ -1330,7 +1338,9 @@ int size;
 
   b = (ACE_CC_YY_BUFFER_STATE) ace_cc_yy_flex_alloc( sizeof( struct ace_cc_yy_buffer_state ) );
   if ( ! b )
+  {
     ACE_CC_YY_FATAL_ERROR( "out of dynamic memory in ace_cc_yy_create_buffer()" );
+  }
 
   b->ace_cc_yy_buf_size = size;
 
@@ -1339,7 +1349,9 @@ int size;
    */
   b->ace_cc_yy_ch_buf = (char *) ace_cc_yy_flex_alloc( b->ace_cc_yy_buf_size + 2 );
   if ( ! b->ace_cc_yy_ch_buf )
+  {
     ACE_CC_YY_FATAL_ERROR( "out of dynamic memory in ace_cc_yy_create_buffer()" );
+  }
 
   b->ace_cc_yy_is_our_buffer = 1;
 
@@ -1356,13 +1368,19 @@ ACE_CC_YY_BUFFER_STATE b;
 #endif
   {
   if ( ! b )
+  {
     return;
+  }
 
   if ( b == ace_cc_yy_current_buffer )
+  {
     ace_cc_yy_current_buffer = (ACE_CC_YY_BUFFER_STATE) 0;
+  }
 
   if ( b->ace_cc_yy_is_our_buffer )
+  {
     ace_cc_yy_flex_free( (void *) b->ace_cc_yy_ch_buf );
+  }
 
   ace_cc_yy_flex_free( (void *) b );
   }
@@ -1401,7 +1419,9 @@ ACE_CC_YY_BUFFER_STATE b;
 
   {
   if ( ! b )
+  {
     return;
+  }
 
   b->ace_cc_yy_n_chars = 0;
 
@@ -1418,7 +1438,9 @@ ACE_CC_YY_BUFFER_STATE b;
   b->ace_cc_yy_buffer_status = ACE_CC_YY_BUFFER_NEW;
 
   if ( b == ace_cc_yy_current_buffer )
+  {
     ace_cc_yy_load_buffer_state();
+  }
   }
 
 
@@ -1441,7 +1463,9 @@ ace_cc_yy_size_t size;
 
   b = (ACE_CC_YY_BUFFER_STATE) ace_cc_yy_flex_alloc( sizeof( struct ace_cc_yy_buffer_state ) );
   if ( ! b )
+  {
     ACE_CC_YY_FATAL_ERROR( "out of dynamic memory in ace_cc_yy_scan_buffer()" );
+  }
 
   b->ace_cc_yy_buf_size = size - 2; /* "- 2" to take care of EOB's */
   b->ace_cc_yy_buf_pos = b->ace_cc_yy_ch_buf = base;
@@ -1493,16 +1517,22 @@ int len;
   n = len + 2;
   buf = (char *) ace_cc_yy_flex_alloc( n );
   if ( ! buf )
+  {
     ACE_CC_YY_FATAL_ERROR( "out of dynamic memory in ace_cc_yy_scan_bytes()" );
+  }
 
   for ( i = 0; i < len; ++i )
-    buf[i] = bytes[i];
+    {
+      buf[i] = bytes[i];
+    }
 
   buf[len] = buf[len+1] = ACE_CC_YY_END_OF_BUFFER_CHAR;
 
   b = ace_cc_yy_scan_buffer( buf, n );
   if ( ! b )
+  {
     ACE_CC_YY_FATAL_ERROR( "bad buffer in ace_cc_yy_scan_bytes()" );
+  }
 
   /* It's okay to grow etc. this buffer, and we should throw it
    * away when we're done.

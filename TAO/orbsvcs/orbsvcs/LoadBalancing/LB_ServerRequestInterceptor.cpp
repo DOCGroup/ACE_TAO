@@ -142,9 +142,11 @@ TAO_LB_ServerRequestInterceptor::send_other (
         ri->reply_status ();
 
       if (status == PortableInterceptor::LOCATION_FORWARD)
-        ORBSVCS_DEBUG ((LM_INFO,
-                    ACE_TEXT ("TAO_LB_ServerRequestInterceptor -- ")
-                    ACE_TEXT ("LOCATION FORWARDED\n")));
+        {
+          ORBSVCS_DEBUG ((LM_INFO,
+                      ACE_TEXT ("TAO_LB_ServerRequestInterceptor -- ")
+                      ACE_TEXT ("LOCATION FORWARDED\n")));
+        }
     }
 }
 

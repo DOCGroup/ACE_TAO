@@ -46,11 +46,13 @@ ACE::HTBP::Notifier::handle_input(ACE_HANDLE )
                                       ACE_Event_Handler::READ_MASK);
             }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
-                        ACE_TEXT ("Notifier cannot notify, session has no ")
-                        ACE_TEXT ("handler (%@), or reactor (%@)\n"),
-                        static_cast<void *> (h), static_cast<void *> (this->reactor ())));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
+                          ACE_TEXT ("Notifier cannot notify, session has no ")
+                          ACE_TEXT ("handler (%@), or reactor (%@)\n"),
+                          static_cast<void *> (h), static_cast<void *> (this->reactor ())));
+            }
         }
       else
       {
@@ -58,9 +60,11 @@ ACE::HTBP::Notifier::handle_input(ACE_HANDLE )
       }
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
-                ACE_TEXT ("Notifier has no session to notify!\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
+                  ACE_TEXT ("Notifier has no session to notify!\n")));
+    }
   return 0;
 }
 

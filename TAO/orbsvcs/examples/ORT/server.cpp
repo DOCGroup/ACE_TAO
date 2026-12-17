@@ -61,7 +61,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             "server_sum_orb");
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Resolve reference to RootPOA
       CORBA::Object_var obj =
@@ -73,9 +75,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Check for nil references
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain RootPOA reference.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to obtain RootPOA reference.\n"),
+                            -1);
+        }
 
       // Get poa_manager reference
       PortableServer::POAManager_var poa_manager =
@@ -96,10 +100,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Check for nil reference
       if (CORBA::is_nil (sum_server.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain reference to ORT::sum_server "
-                           "object.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to obtain reference to ORT::sum_server "
+                             "object.\n"),
+                            -1);
+        }
 
       // Convert the object reference to a string format.
       CORBA::String_var ior =

@@ -38,19 +38,23 @@ Web_Crawler::run ()
   Auto_Destroyer<URL_Visitor> visitor (this->url_visitor_factory_->make_visitor ());
 
   if (*visitor == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "make_visitor"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "make_visitor"),
+                        -1);
+    }
 
   // Make the appropriate <Command_Processor>.
   Auto_Destroyer<Command_Processor> cp (this->url_visitor_factory_->make_command_processor ());
 
   if (*cp == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "make_command_processor"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "make_command_processor"),
+                        -1);
+    }
 
   // Set the <Command_Processor> in the <Options> to make it visible.
   OPTIONS::instance ()->command_processor (*cp);
@@ -81,14 +85,18 @@ Web_Crawler::run ()
   // Auto_Destroyer<URL_Command> url_command_ptr (url_command);
 
   if (cp->insert (url_command) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n", "insert"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n", "insert"),
+                        -1);
+    }
 
  if (cp->execute () != 0)
-   ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n", "execute"),
-                      -1);
+   {
+     ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n", "execute"),
+                        -1);
+   }
   return 0;
 }
 

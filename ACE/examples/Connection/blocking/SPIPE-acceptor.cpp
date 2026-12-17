@@ -96,9 +96,11 @@ IPC_Server::init (int argc, ACE_TCHAR *argv[])
 
   // Initialize named pipe listener.
   if (this->open (ACE_SPIPE_Addr (rendezvous_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")), 1);
+    }
 
   // Register to receive shutdowns using this handler.
   else if (ACE_Reactor::instance ()->register_handler
@@ -175,10 +177,12 @@ IPC_Server::svc ()
       // its open() method (note no automatic restart if errno ==
       // EINTR).
       if (this->accept (&sh, nullptr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("accept")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("accept")),
+                            1);
+        }
 
       // SH's destructor closes the stream implicitly but the
       // listening endpoint stays open.
@@ -186,7 +190,9 @@ IPC_Server::svc ()
         {
           // Run single-threaded.
           if (n_threads_ <= 1)
-            run_reactor_event_loop (nullptr);
+            {
+              run_reactor_event_loop (nullptr);
+            }
           else
             {
               if (ACE_Thread_Manager::instance ()->spawn_n
@@ -194,10 +200,12 @@ IPC_Server::svc ()
                     run_reactor_event_loop,
                     nullptr,
                     THR_NEW_LWP) == -1)
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   ACE_TEXT ("%p\n"),
-                                   ACE_TEXT ("spawn_n")),
-                                  1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("%p\n"),
+                                     ACE_TEXT ("spawn_n")),
+                                    1);
+                }
 
               ACE_Thread_Manager::instance ()->wait ();
             }

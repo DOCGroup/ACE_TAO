@@ -40,7 +40,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Parse the arguments
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Convert the ior string to an object reference.
       // The object reference obtained is a reference to the factory

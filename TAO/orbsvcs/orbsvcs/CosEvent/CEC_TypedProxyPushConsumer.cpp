@@ -149,7 +149,9 @@ TAO_CEC_TypedProxyPushConsumer::shutdown ()
   this->deactivate ();
 
   if (CORBA::is_nil (supplier.in ()))
+  {
     return;
+  }
 
   try
     {
@@ -184,7 +186,9 @@ TAO_CEC_TypedProxyPushConsumer::_decr_refcnt ()
     ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
     this->refcount_--;
     if (this->refcount_ != 0)
+    {
       return this->refcount_;
+    }
   }
 
   // Notify the event channel
@@ -205,7 +209,9 @@ TAO_CEC_TypedProxyPushConsumer::connect_push_supplier (
     if (this->is_connected_i ())
       {
         if (this->typed_event_channel_->supplier_reconnect () == 0)
+        {
           throw CosEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed, go ahead and disconnect the
         // consumer...
@@ -226,7 +232,9 @@ TAO_CEC_TypedProxyPushConsumer::connect_push_supplier (
 
         // What if a second thread connected us after this?
         if (this->is_connected_i ())
+        {
           return;
+        }
       }
     this->typed_supplier_ = apply_policy (push_supplier);
     this->connected_ = 1;
@@ -240,7 +248,10 @@ CosEventComm::PushSupplier_ptr
 TAO_CEC_TypedProxyPushConsumer::apply_policy
   (CosEventComm::PushSupplier_ptr pre)
 {
-  if (CORBA::is_nil(pre)) return pre;
+  if (CORBA::is_nil(pre))
+  {
+    return pre;
+  }
   this->nopolicy_typed_supplier_ =
     CosEventComm::PushSupplier::_duplicate (pre);
   CosEventComm::PushSupplier_var post =
@@ -343,7 +354,9 @@ TAO_CEC_TypedProxyPushConsumer::invoke (TAO_CEC_TypedEvent const &typed_event)
                                                 this->typed_event_channel_,
                                                 this);
   if (!ace_mon.locked ())
+  {
     return;
+  }
 
   this->typed_event_channel_->typed_consumer_admin ()->invoke (typed_event);
 }
@@ -368,7 +381,9 @@ TAO_CEC_TypedProxyPushConsumer_Guard::
   // logged though!
 
   if (!proxy->is_connected_i ())
+  {
     return;
+  }
 
   this->locked_ = 1;
   ++this->refcount_;
@@ -380,7 +395,9 @@ TAO_CEC_TypedProxyPushConsumer_Guard::
   // This access is safe because guard objects are created on the
   // stack, only one thread has access to them
   if (!this->locked_)
+  {
     return;
+  }
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
@@ -393,7 +410,9 @@ TAO_CEC_TypedProxyPushConsumer_Guard::
 
     --this->refcount_;
     if (this->refcount_ != 0)
+    {
       return;
+    }
   }
   this->typed_event_channel_->destroy_proxy (this->proxy_);
 }

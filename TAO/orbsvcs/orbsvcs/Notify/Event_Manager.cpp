@@ -172,7 +172,9 @@ TAO_Notify_Event_Manager::subscribe (TAO_Notify_ProxySupplier* proxy_supplier, T
       int result = this->consumer_map().insert (proxy_supplier, *event_type);
 
       if (result == 1)
+      {
         new_seq.insert (*event_type);
+      }
     }
 }
 
@@ -188,7 +190,9 @@ TAO_Notify_Event_Manager::un_subscribe (TAO_Notify_ProxySupplier* proxy_supplier
       int result = this->consumer_map().remove (proxy_supplier, *event_type);
 
       if (result == 1)
+      {
         last_seq.insert (*event_type);
+      }
     }
 }
 
@@ -204,7 +208,9 @@ TAO_Notify_Event_Manager::publish (TAO_Notify_ProxyConsumer* proxy_consumer, TAO
       int result = supplier_map().insert (proxy_consumer, *event_type);
 
       if (result == 1)
+      {
         new_seq.insert (*event_type);
+      }
     }
 }
 
@@ -220,7 +226,9 @@ TAO_Notify_Event_Manager::un_publish (TAO_Notify_ProxyConsumer* proxy_consumer, 
       int result = supplier_map().remove (proxy_consumer, *event_type);
 
       if (result == 1)
+      {
         last_seq.insert (*event_type);
+      }
     }
 }
 

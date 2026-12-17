@@ -78,7 +78,9 @@ void
 TAO_Notify_Tests_Periodic_Consumer::handle_start_event (CosNotification::PropertySeq const & prop_seq)
 {
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)Consumer %s received inital (-1)th event\n", this->name_.c_str ()));
+  }
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
@@ -155,14 +157,18 @@ TAO_Notify_Tests_Periodic_Consumer::check_priority (CosNotification::PropertySeq
       priority_mapping->to_CORBA (native_priority, corba_priority);
 
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Periodic Consumer expected priority = %d, received priority = %d/%d (native/corba)\n",
-                    event_priority, native_priority, corba_priority));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Periodic Consumer expected priority = %d, received priority = %d/%d (native/corba)\n",
+                      event_priority, native_priority, corba_priority));
+        }
 
       if (corba_priority != event_priority)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Error: Periodic Consumer expected priority = %d, received priority = %d\n",
-                    event_priority, corba_priority));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Error: Periodic Consumer expected priority = %d, received priority = %d\n",
+                      event_priority, corba_priority));
+        }
     }
 }
 
@@ -234,9 +240,11 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
   (void)ACE::gcd (prime_number, prime_number/2 -1);
 
   for (CORBA::ULong load = this->load_; load != 0; --load)
-    ACE::is_prime (prime_number,
-                   2,
-                   prime_number / 2);
+    {
+      ACE::is_prime (prime_number,
+                     2,
+                     prime_number / 2);
+    }
 
   // ---
 
@@ -250,7 +258,9 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
       }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P, %t)Consumer %s done\n", this->name_.c_str ()));
+      }
     }
 }
 

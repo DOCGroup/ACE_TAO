@@ -120,7 +120,9 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                                        TAO_EC_QOS_Info& qos_info)
 {
     if (this->dispatcher_.get () == nullptr)
+    {
         this->setup_lanes ();
+    }
 
     void* buf =
       this->allocator_->malloc (sizeof (TAO_EC_Kokyu_Push_Command ));

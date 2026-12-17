@@ -51,7 +51,9 @@ ACEXML_ZipCharStream::determine_encoding ()
     }
   ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       if (this->encoding_)
@@ -240,7 +242,9 @@ int
 ACEXML_ZipCharStream::get_i (ACEXML_Char &ch)
 {
   if (ACE_OS::strcmp (this->encoding_, ACE_TEXT ("UTF-8")) == 0)
-    return this->getchar_i (ch);
+    {
+      return this->getchar_i (ch);
+    }
 
   int BE = (ACE_OS::strcmp (this->encoding_,
                             ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
@@ -262,7 +266,9 @@ ACEXML_ZipCharStream::peek_i ()
 {
   // If we are reading a UTF-8 encoded file, just use the plain unget.
   if (ACE_OS::strcmp (this->encoding_, ACE_TEXT ("UTF-8")) == 0)
-    return this->peekchar_i();
+    {
+      return this->peekchar_i();
+    }
 
   // Peek into the stream. This reads two characters off the stream, keeps
   // it in peek_.

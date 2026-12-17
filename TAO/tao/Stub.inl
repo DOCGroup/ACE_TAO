@@ -383,7 +383,9 @@ TAO_Stub::transport_queueing_strategy ()
   this->orb_core_->call_sync_scope_hook (this, has_synchronization, scope);
 
   if (has_synchronization == true)
-    return this->orb_core_->get_transport_queueing_strategy  (this, scope);
+    {
+      return this->orb_core_->get_transport_queueing_strategy  (this, scope);
+    }
 #endif /* TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1 */
 
   // No queueing strategy, let the transport use its default

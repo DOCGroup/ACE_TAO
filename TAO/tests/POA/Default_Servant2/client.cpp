@@ -51,8 +51,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
 
   if (iorfile == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Please specify the IOR for the servant"), -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -76,16 +78,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Read the file, and get the IOR
       ACE_HANDLE input_file = ACE_OS::open (iorfile, 0);
       if (input_file == ACE_INVALID_HANDLE)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open input file %s for reading IOR\n",
-                           iorfile),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open input file %s for reading IOR\n",
+                             iorfile),
+                            -1);
+        }
       ACE_Read_Buffer ior_buffer (input_file);
       char *data = ior_buffer.read ();
       if (data == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to read ior\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to read ior\n"),
+                            -1);
+        }
 
       ACE_CString ior = data;
       ior_buffer.alloc ()->free (data);

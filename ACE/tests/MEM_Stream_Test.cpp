@@ -97,9 +97,11 @@ Echo_Handler::handle_input (ACE_HANDLE)
   len = this->peer ().recv (buf, MAXPATHLEN * sizeof (ACE_TCHAR));
 
   if (len == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error receiving from MEM_Stream\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error receiving from MEM_Stream\n")),
+                        -1);
+    }
   else if (len == 0)            // Connection closed.
     {
       ACE_DEBUG ((LM_INFO,
@@ -114,9 +116,11 @@ Echo_Handler::handle_input (ACE_HANDLE)
   len = (ACE_OS::strlen (return_buf) + 1) * sizeof (ACE_TCHAR);
 
   if (this->peer ().send (return_buf, len) != len)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error sending from MEM_Stream\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error sending from MEM_Stream\n")),
+                        -1);
+    }
 
   return 0;
 }
@@ -172,11 +176,13 @@ run_client (u_short port,
   //  connector.preferred_strategy (ACE_MEM_IO::MT);
 
   if (connector.connect (stream, to_server.get_remote_addr ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Failed to connect to <%C> %p\n"),
-                       to_server.get_host_name (),
-                       ACE_TEXT ("connector.connect()")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to connect to <%C> %p\n"),
+                         to_server.get_host_name (),
+                         ACE_TEXT ("connector.connect()")),
+                        -1);
+    }
 
   ACE_TCHAR buf[MAXPATHLEN];
 
@@ -263,15 +269,19 @@ test_reactive (ACE_TCHAR const *prog,
                      &create_strategy,
                      &accept_strategy,
                      &reactive_strategy) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("MEM_Acceptor::accept\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("MEM_Acceptor::accept\n")), 1);
+    }
   acceptor.acceptor ().mmap_prefix (ACE_TEXT ("MEM_Acceptor_"));
 
   ACE_MEM_Addr local_addr;
   if (acceptor.acceptor ().get_local_addr (local_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("MEM_Acceptor::get_local_addr\n")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("MEM_Acceptor::get_local_addr\n")),
+                        1);
+    }
 
   u_short sport = local_addr.get_port_number ();
 
@@ -285,7 +295,9 @@ test_reactive (ACE_TCHAR const *prog,
   opts.command_line (ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" -p%d -r"), prog, sport);
   if (ACE_Process_Manager::instance ()->spawn_n (NUMBER_OF_REACTIVE_CONNECTIONS,
                                                  opts) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n ()")));
+  }
 #endif /* _TEST_USES_THREADS */
 
   ACE_Time_Value tv (60, 0);
@@ -298,14 +310,20 @@ test_reactive (ACE_TCHAR const *prog,
       status = 1;
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, "Reactor::run_event_loop finished\n"));
+  }
 
 #if defined (_TEST_USES_THREADS)
   if (ACE_Thread_Manager::instance ()->wait () == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+    }
 #else
   if (ACE_Process_Manager::instance ()->wait () == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+  }
 #endif /* _TEST_USES_THREADS */
 
   if (acceptor.close () == -1)
@@ -342,8 +360,10 @@ test_concurrent (ACE_TCHAR const *prog,
                      &create_strategy,
                      &accept_strategy,
                      &act_strategy) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("MEM_Acceptor::accept\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("MEM_Acceptor::accept\n")), 1);
+    }
 
   // Make sure the MEM_Stream created by the underlying MEM_Acceptor
   // is capable of passing messages of 1MB.
@@ -353,9 +373,11 @@ test_concurrent (ACE_TCHAR const *prog,
 
   ACE_MEM_Addr local_addr;
   if (acceptor.acceptor ().get_local_addr (local_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("MEM_Acceptor::get_local_addr\n")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("MEM_Acceptor::get_local_addr\n")),
+                        1);
+    }
 
   u_short sport = local_addr.get_port_number ();
 
@@ -371,7 +393,9 @@ test_concurrent (ACE_TCHAR const *prog,
   opts.command_line (ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" -p%d -m"), prog, sport);
   if (ACE_Process_Manager::instance ()->spawn_n (NUMBER_OF_MT_CONNECTIONS,
                                                  opts) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn_n()")));
+  }
 #endif /* _TEST_USES_THREADS */
 
   ACE_Time_Value tv (60, 0);
@@ -384,14 +408,20 @@ test_concurrent (ACE_TCHAR const *prog,
       status = 1;
     }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, "Reactor::run_event_loop finished\n"));
+  }
 
 #if defined (_TEST_USES_THREADS)
   if (ACE_Thread_Manager::instance ()->wait () == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+    }
 #else
   if (ACE_Process_Manager::instance ()->wait () == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("wait ()")));
+  }
 #endif /* _TEST_USES_THREADS */
 
   if (acceptor.close () == -1)

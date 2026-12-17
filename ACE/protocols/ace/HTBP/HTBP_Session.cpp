@@ -166,7 +166,9 @@ ACE::HTBP::Session::outbound () const
     this->reconnect();
   }
   if ( this->outbound_ == nullptr)
+  {
     return 0;
+  }
   ACE::HTBP::Channel::State s =this->outbound_->state();
   return s == ACE::HTBP::Channel::Init || s == ACE::HTBP::Channel::Ready ? this->outbound_ : nullptr;
 }
@@ -194,7 +196,9 @@ ACE::HTBP::Session::reconnect_i (ACE::HTBP::Channel *s) const
                                                (void *) &no_delay,
                                                sizeof (no_delay));
       if (result == -1)
+      {
         ACE_DEBUG ((LM_DEBUG, "HTBP::Session::reconnect_i, %p\n", "set_option" ));
+      }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
     }
@@ -229,9 +233,11 @@ ACE::HTBP::Session::detach (ACE::HTBP::Channel *ch)
       this->outbound_ = nullptr;
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT("ACE::HTBP::Session::detach ")
-                ACE_TEXT("called with unknown channel\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT("ACE::HTBP::Session::detach ")
+                  ACE_TEXT("called with unknown channel\n")));
+    }
 }
 
 void

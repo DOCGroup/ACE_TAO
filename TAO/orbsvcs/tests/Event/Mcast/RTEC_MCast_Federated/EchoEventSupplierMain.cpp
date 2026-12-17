@@ -56,7 +56,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ecname = argv[++i];
               }
             else
+            {
               ACE_ERROR_RETURN ((LM_ERROR,  "Missing Event channel name\n"),0);
+            }
           }
         else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-address")) == 0)
           {
@@ -65,7 +67,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 address = argv[++i];
               }
             else
+            {
               ACE_ERROR_RETURN ((LM_ERROR, "Missing address\n"),0);
+            }
           }
         else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-port")) == 0)
           {
@@ -74,7 +78,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 port = ACE_OS::atoi(argv[++i]);
               }
             else
+            {
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"),0);
+            }
           }
         else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-listenport")) == 0)
           {
@@ -83,7 +89,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 listenport = ACE_OS::atoi(argv[++i]);
               }
             else
+            {
               ACE_ERROR_RETURN ((LM_ERROR, "Missing port\n"), 0);
+            }
           }
         else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-iorfile")) == 0)
           {
@@ -92,7 +100,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 iorfile = argv[++i];
               }
              else
-              ACE_ERROR_RETURN ((LM_ERROR, "Missing ior file\n"), 0);
+             {
+               ACE_ERROR_RETURN ((LM_ERROR, "Missing ior file\n"), 0);
+             }
           }
         else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT ("-udp")) == 0)
           mcast = 0;
@@ -214,7 +224,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       udp_eh->reactor (orb->orb_core ()->reactor ());
       ACE_INET_Addr local_addr (listenport);
       if (udp_eh->open (local_addr) == -1)
+      {
         ACE_ERROR ((LM_ERROR,"Cannot open EH\n"));
+      }
 
       eh.reset(udp_eh.release());
     }

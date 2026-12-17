@@ -72,7 +72,9 @@ MQX_Filesystem::reset_state ()
 {
   update_fs (_io_get_first_valid_fs ());
   if (current_fs_ != 0)
-    chdir ("\\");
+    {
+      chdir ("\\");
+    }
   return current_fs_ == 0;
 }
 
@@ -90,7 +92,9 @@ MQX_Filesystem::update_fs (MQX_FILE_PTR fs)
       invalid = true;
     }
   else
-    current_fs_name_len_ = strlen (current_fs_name_);
+    {
+      current_fs_name_len_ = strlen (current_fs_name_);
+    }
 
   if (invalid)
     {
@@ -103,7 +107,10 @@ MQX_Filesystem::update_fs (MQX_FILE_PTR fs)
 int
 MQX_Filesystem::open (char const *path, int mode)
 {
-  if (check_state ()) return -1;
+  if (check_state ())
+    {
+      return -1;
+    }
 
   // Convert open mode to fopen mode
   bool r = ACE_BIT_DISABLED (mode, O_RDONLY);
@@ -224,7 +231,10 @@ MQX_Filesystem::lseek (int fd, long offset, int whence)
 char*
 MQX_Filesystem::getcwd (char *buf, size_t size)
 {
-  if (check_state ()) return nullptr;
+  if (check_state ())
+    {
+      return nullptr;
+    }
   if (buf == nullptr)
     {
       errno = EINVAL;
@@ -251,7 +261,10 @@ MQX_Filesystem::getcwd (char *buf, size_t size)
 MQX_FILE_PTR
 MQX_Filesystem::resolve_fs (char const *path, int *fs_name_len)
 {
-  if (check_state ()) return 0;
+  if (check_state ())
+    {
+      return 0;
+    }
 
   if (fs_name_len == 0 || path == 0 || path[0] == '\0')
     {
@@ -302,7 +315,10 @@ MQX_Filesystem::chdir (char const *path)
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
   if (fs == 0) return -1;
-  if (fs != current_fs_) update_fs(fs);
+  if (fs != current_fs_)
+    {
+      update_fs(fs);
+    }
   int mqx_error = _io_ioctl (fs, IO_IOCTL_CHANGE_CURRENT_DIR,
     reinterpret_cast<uint32_t *> (path + fs_name_len));
   if (mqx_error != MQX_OK)
@@ -353,7 +369,10 @@ MQX_Filesystem::rename (char const *oldpath, char const *newpath)
   MQX_FILE_PTR fs = resolve_fs (oldpath, &old_fs_name_len);
   int new_fs_name_len;
   MQX_FILE_PTR other_fs = resolve_fs (newpath, &new_fs_name_len);
-  if (fs == 0 || other_fs == 0) return -1;
+  if (fs == 0 || other_fs == 0)
+    {
+      return -1;
+    }
   if (fs != other_fs)
     {
       errno = EXDEV;
@@ -431,7 +450,10 @@ MQX_Filesystem::get_new_file ()
             last_fd_ = fd;
             return file;
           }
-        if (fd == max_fd_) fd = 0;
+        if (fd == max_fd_)
+          {
+            fd = 0;
+          }
       }
     }
   errno = ENFILE;

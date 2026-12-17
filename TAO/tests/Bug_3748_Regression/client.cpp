@@ -37,7 +37,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
@@ -72,8 +74,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (encountered_failures == 0)
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: No expected exceptions occurred.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: No expected exceptions occurred.\n"));
+        }
 
       // By this time the server should accept the connection and
       // must handle shutdown gracefully.

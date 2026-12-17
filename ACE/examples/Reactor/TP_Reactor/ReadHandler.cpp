@@ -41,8 +41,10 @@ ReadHandler::~ReadHandler() {
     ACE_TRACE("ReadHandler::~ReadHandler()");
 
     if (mStream.close() == -1)
-      ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to close socket. ")
-                 ACE_TEXT ("(errno = %i: %m)\n"), ACE_ERRNO_GET));
+      {
+        ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to close socket. ")
+                   ACE_TEXT ("(errno = %i: %m)\n"), ACE_ERRNO_GET));
+      }
 
     delete[] mData;
 }
@@ -92,10 +94,14 @@ int ReadHandler::handle_input(ACE_HANDLE) {
         if (mDataSize > 0) {
             mData = new (std::nothrow) char[mDataSize];
             if (mData == nullptr)
-              ACE_DEBUG((LM_DEBUG, ACE_TEXT("%N:%l: Failed to allocate ")
-                         ACE_TEXT ("data buffer.\n")));
+              {
+                ACE_DEBUG((LM_DEBUG, ACE_TEXT("%N:%l: Failed to allocate ")
+                           ACE_TEXT ("data buffer.\n")));
+              }
             else
+            {
                 response = 'K';
+            }
         }
 
         // send the response to the client (which is still 0, if the

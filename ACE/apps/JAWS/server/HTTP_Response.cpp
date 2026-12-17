@@ -211,13 +211,17 @@ HTTP_Response::normal_response ()
           if (mmapfile.map (ACE_TEXT ("jaws.auth")) != -1
               && auth != nullptr
               && ACE_OS::strstr(static_cast<char const *> (mmapfile.addr ()), auth) != 0)
-            this->io_.receive_file (this->request_.path (),
-                                    this->request_.data (),
-                                    this->request_.data_length (),
-                                    this->request_.content_length ());
+            {
+              this->io_.receive_file (this->request_.path (),
+                                      this->request_.data (),
+                                      this->request_.data_length (),
+                                      this->request_.content_length ());
+            }
           else
-            this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
-                                  "Invalid authorization attempt");
+            {
+              this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
+                                    "Invalid authorization attempt");
+            }
           delete [] buf;
         }
       break;
@@ -280,9 +284,11 @@ HTTP_Response::cgi_response ()
 
   if (this->request_.cgi_env ())
     for (size_t i = 0; this->request_.cgi_env ()[i]; i += 2)
-      cgi_options.setenv (ACE_TEXT_CHAR_TO_TCHAR (this->request_.cgi_env ()[i]),
-                          ACE_TEXT ("%s"),
-                          ACE_TEXT_CHAR_TO_TCHAR (this->request_.cgi_env ()[i+1]));
+      {
+        cgi_options.setenv (ACE_TEXT_CHAR_TO_TCHAR (this->request_.cgi_env ()[i]),
+                            ACE_TEXT ("%s"),
+                            ACE_TEXT_CHAR_TO_TCHAR (this->request_.cgi_env ()[i+1]));
+      }
 
   ACE_TCHAR buf[BUFSIZ];
   ACE_TCHAR *p = 0, *q = 0;
@@ -391,10 +397,14 @@ HTTP_Response::build_headers ()
       }
 #else
       if (! this->request_.cgi ())
-        HTTP_HEADER = "HTTP/1.0 200 OK\r\n"
-          "Content-type: text/html\r\n\r\n";
+        {
+          HTTP_HEADER = "HTTP/1.0 200 OK\r\n"
+            "Content-type: text/html\r\n\r\n";
+        }
       else
+      {
         HTTP_HEADER = "HTTP/1.0 200 OK\r\n";
+      }
 
       HTTP_HEADER_LENGTH = std::strlen (HTTP_HEADER);
 

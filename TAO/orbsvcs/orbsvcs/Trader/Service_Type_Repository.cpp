@@ -12,8 +12,10 @@ TAO_Service_Type_Repository::TAO_Service_Type_Repository (ACE_Lock* lock)
   // If a lock wasn't provided, let's assume the user doesn't want any
   // kind of lock at all.
   if (this->lock_ == nullptr)
+  {
     ACE_NEW (this->lock_,
              ACE_Lock_Adapter<ACE_Null_Mutex>);
+  }
 }
 
 TAO_Service_Type_Repository::~TAO_Service_Type_Repository ()
@@ -67,7 +69,9 @@ add_type (char const *name,
 
   // Make sure Type name is valid.
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  {
     throw CosTrading::IllegalServiceType (name);
+  }
 
   // Check if the service type already exists.
   CORBA::String_var type_name (name);
@@ -121,7 +125,9 @@ add_type (char const *name,
 
   // If we wrapped around in lows...
   if (this->incarnation_.low == 0)
+  {
     this->incarnation_.high++;
+  }
 
   return return_value;
 }
@@ -130,7 +136,9 @@ void
 TAO_Service_Type_Repository::remove_type (char const *name)
 {
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  {
     throw CosTrading::IllegalServiceType (name);
+  }
 
   ACE_WRITE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
@@ -248,7 +256,9 @@ TAO_Service_Type_Repository::
 fully_describe_type (char const *name)
 {
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  {
     throw CosTrading::IllegalServiceType (name);
+  }
 
   ACE_READ_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
@@ -289,7 +299,9 @@ TAO_Service_Type_Repository::
 mask_type (char const *name)
 {
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  {
     throw CosTrading::IllegalServiceType (name);
+  }
 
   ACE_WRITE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
@@ -307,16 +319,22 @@ mask_type (char const *name)
     type_entry->int_id_->type_struct_.masked;
 
   if (mask == 1)
-    throw CosTradingRepos::ServiceTypeRepository::AlreadyMasked (name);
+    {
+      throw CosTradingRepos::ServiceTypeRepository::AlreadyMasked (name);
+    }
   else
-    mask = 1;
+    {
+      mask = 1;
+    }
 }
 
 void
 TAO_Service_Type_Repository::unmask_type (char const *name)
 {
   if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  {
     throw CosTrading::IllegalServiceType (name);
+  }
 
   ACE_WRITE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
@@ -333,9 +351,13 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
   CORBA::Boolean &mask = type_entry->int_id_->type_struct_.masked;
 
   if (mask == 0)
-    throw CosTradingRepos::ServiceTypeRepository::NotMasked (name);
+    {
+      throw CosTradingRepos::ServiceTypeRepository::NotMasked (name);
+    }
   else
-    mask = 0;
+    {
+      mask = 0;
+    }
 }
 
 void
@@ -452,7 +474,9 @@ validate_properties (Prop_Map &prop_map,
     {
       char const *n = props[i].name;
       if (TAO_Trader_Base::is_valid_property_name (n) == 0)
-        throw CosTrading::IllegalPropertyName (n);
+        {
+          throw CosTrading::IllegalPropertyName (n);
+        }
       else
         {
           CORBA::String_var prop_name (n);
@@ -461,7 +485,9 @@ validate_properties (Prop_Map &prop_map,
 
           if (prop_map.bind (prop_name,
                              prop_val) == 1)
+          {
             throw CosTrading::DuplicatePropertyName (n);
+          }
         }
     }
 }
@@ -479,7 +505,9 @@ validate_supertypes (Service_Type_Map &super_map,
         super_types[i];
 
       if (TAO_Trader_Base::is_valid_identifier_name (type) == 0)
-        throw CosTrading::IllegalServiceType (type);
+        {
+          throw CosTrading::IllegalServiceType (type);
+        }
       else
         {
           CORBA::String_var hash_type (type);

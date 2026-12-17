@@ -19,8 +19,10 @@ int send_unicast (ACE_INET_Addr const &to)
                            to);
   udp.close ();
   if (sent == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send")), -1);
+    }
   return 0;
 }
 // Listing 1
@@ -35,7 +37,9 @@ void echo_dgram ()
   size_t buflen = sizeof (buff);
   ssize_t recv_cnt = udp.recv (buff, buflen, your_addr);
   if (recv_cnt > 0)
+  {
     udp.send (buff, static_cast<size_t> (buflen), your_addr);
+  }
   udp.close ();
   return;
 }
@@ -53,12 +57,16 @@ static void show_codgram ()
   ACE_INET_Addr peer_addr (peer);
   ACE_SOCK_CODgram udp;
   if (0 != udp.open (peer_addr))
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), peer));
+  }
 
   // ...
 
   if (-1 == udp.send (buff, buflen))
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send")));
+  }
   // Listing 3
 }
 

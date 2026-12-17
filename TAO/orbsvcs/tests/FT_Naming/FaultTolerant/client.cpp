@@ -2035,10 +2035,12 @@ do_equivalence_name_test (
     // expect exception since the context was deleted.
     // Make sure the right exception reason is provided.
     if (ex.why != CosNaming::NamingContext::missing_node)
-      ACE_ERROR_RETURN (( LM_ERROR,
-                          ACE_TEXT ("ERROR: Wrong exception returned during ")
-                          ACE_TEXT ("resolve.\n")),
-                          RC_ERROR);
+      {
+        ACE_ERROR_RETURN (( LM_ERROR,
+                            ACE_TEXT ("ERROR: Wrong exception returned during ")
+                            ACE_TEXT ("resolve.\n")),
+                            RC_ERROR);
+      }
   }
   catch (CORBA::Exception const & ex)
     {

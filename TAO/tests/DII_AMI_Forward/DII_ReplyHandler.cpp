@@ -22,9 +22,13 @@ DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)
   try
     {
       if (incoming >> result.inout ())
-        ACE_DEBUG ((LM_DEBUG,"Got response: %C\n",result.in()));
+        {
+          ACE_DEBUG ((LM_DEBUG,"Got response: %C\n",result.in()));
+        }
       else
-        ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
+        }
     }
   catch (CORBA::SystemException const &ex)
     {

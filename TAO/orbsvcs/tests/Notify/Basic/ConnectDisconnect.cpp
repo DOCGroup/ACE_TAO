@@ -64,9 +64,11 @@ ConnectDisconnect::on_entity_destroyed ()
   this->result_count_++;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "result_count = %d\n",
-                this->result_count_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "result_count = %d\n",
+                  this->result_count_.value ()));
+    }
 }
 
 int

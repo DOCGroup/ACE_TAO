@@ -16,9 +16,11 @@ SequencePushConsumer::push_structured_events (
   this->test_client_->events_received_ += batch.length ();
 
   if (batch.length () > this->test_client_->consumer_batch_size_)
+    {
       ACE_DEBUG ((LM_ERROR,
                   "Error: Received more than max event batch %d\n",
                   batch.length ()));
+    }
 
   this->test_client_->on_event_received ();
 
@@ -192,9 +194,11 @@ void
 Sequence::on_event_received ()
 {
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Events received = %d\n",
-                this->events_received_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Events received = %d\n",
+                  this->events_received_.value ()));
+    }
 
   if (this->events_received_.value () == this->event_count_)
     {
@@ -261,7 +265,9 @@ Sequence::run_test ()
           batch.length (batch_index); // set the correct length
 
           if (TAO_debug_level)
+          {
             ACE_DEBUG ((LM_DEBUG, "Sending batch with %d events\n", batch.length ()));
+          }
 
           this->supplier_->send_events (batch);
 

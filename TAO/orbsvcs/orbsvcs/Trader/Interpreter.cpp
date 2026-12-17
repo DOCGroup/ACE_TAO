@@ -31,7 +31,9 @@ TAO_Interpreter::build_tree (char const *constraints)
   return_value = ::yyparse ();
 
   if (return_value == 0 && yyval.constraint_ != nullptr)
-    this->root_ = yyval.constraint_;
+    {
+      this->root_ = yyval.constraint_;
+    }
   else
     {
       while (yylex () > 0)
@@ -61,7 +63,9 @@ TAO_Interpreter::is_empty_string (char const *str)
         }
 
       if (str[i] == '\0')
-        return_value = 1;
+        {
+          return_value = 1;
+        }
     }
 
   return return_value;

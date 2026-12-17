@@ -16,7 +16,9 @@ CORBA::Environment::Environment (CORBA::Environment const &rhs)
   , previous_ (nullptr)
 {
   if (rhs.exception_)
+  {
     this->exception_ = rhs.exception_->_tao_duplicate ();
+  }
 }
 
 CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
@@ -148,9 +150,13 @@ CORBA::Environment::exception_type () const
        && ACE_OS::strncmp (id + sizeof sysex_prefix - 1,
                            typecode_extra,
                            sizeof typecode_extra - 1) != 0))
-    return CORBA::SYSTEM_EXCEPTION;
+    {
+      return CORBA::SYSTEM_EXCEPTION;
+    }
   else
-    return CORBA::USER_EXCEPTION;
+    {
+      return CORBA::USER_EXCEPTION;
+    }
 }
 
 char const *
@@ -195,8 +201,10 @@ CORBA::Environment::print_exception (char const *info,
                     id));
     }
   else
-    TAOLIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+    }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -77,7 +77,9 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
          this->connectors_[this->size_++] = connector.release ();
         }
       else
+      {
         return -1;
+      }
     }
 
   return 0;

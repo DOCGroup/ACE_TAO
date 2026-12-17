@@ -93,7 +93,9 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 
 #endif /* ACE_WIN32 */
   if (test_dir == nullptr)
+  {
     test_dir = ACE_DEFAULT_TEST_DIR;
+  }
 
   // This could be done with ACE_OS::sprintf() but it requires different
   // format strings for wide-char POSIX vs. narrow-char POSIX and Windows.

@@ -62,7 +62,9 @@ JAWS_IO_Synch_Acceptor::open (ACE_HANDLE const &socket)
   }
 
   if (handle != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->acceptor_.get_handle ());
+  }
   this->acceptor_.set_handle (socket);
 
   return 0;
@@ -142,7 +144,9 @@ JAWS_IO_Asynch_Acceptor::open (ACE_HANDLE const &socket)
   }
 
   if (handle != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (handle);
+  }
   this->handle_ = socket;
 
   return 0;

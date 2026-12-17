@@ -125,7 +125,9 @@ File_Parser<ENTRY>::readword (char buf[])
       // if the EOLINE is just a delimiter, don't return EOLINE
       // so that the word gets processed
       if (wordlength > 0)
-        ACE_OS::ungetc (c, this->infile_);
+        {
+          ACE_OS::ungetc (c, this->infile_);
+        }
       else
         {
           return FPRT::RT_EOLINE;

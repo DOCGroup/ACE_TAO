@@ -105,9 +105,11 @@ LB_server::start_orb_and_poa ()
         this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                            -1);
+        }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -118,10 +120,12 @@ LB_server::start_orb_and_poa ()
 
       ACE_Time_Value timeout (10);
       if (name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT ("LB_server: Could not connect to naming ")
-                           ACE_TEXT ("service.\n")),
-                           -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT ("LB_server: Could not connect to naming ")
+                             ACE_TEXT ("service.\n")),
+                             -1);
+        }
 
       CORBA::Object_var obj =
         this->orb_->resolve_initial_references ("NamingManager");
@@ -130,10 +134,12 @@ LB_server::start_orb_and_poa ()
         FT_Naming::NamingManager::_narrow (obj.in ());
 
       if (CORBA::is_nil (this->naming_manager_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT (" (%P|%t) Unable to get Naming ")
-                           ACE_TEXT ("Manager Reference\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT (" (%P|%t) Unable to get Naming ")
+                             ACE_TEXT ("Manager Reference\n")),
+                            -1);
+        }
     }
   catch (CORBA::Exception const & ex)
     {

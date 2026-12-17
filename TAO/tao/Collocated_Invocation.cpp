@@ -127,7 +127,9 @@ namespace TAO
       {
         // Ignore CORBA exceptions for oneways
         if (this->response_expected_ == false)
+        {
           return TAO_INVOKE_SUCCESS;
+        }
 
 #if TAO_HAS_INTERCEPTORS == 1
         PortableInterceptor::ReplyStatus const status =
@@ -158,7 +160,9 @@ namespace TAO
       {
         // Ignore CORBA exceptions for oneways
         if (this->response_expected_ == false)
+        {
           return TAO_INVOKE_SUCCESS;
+        }
 
 #if TAO_HAS_INTERCEPTORS == 1
         PortableInterceptor::ReplyStatus const status =

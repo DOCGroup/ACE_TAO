@@ -73,10 +73,12 @@ Server<Servant>::init (char const *servant_name,
   if (this->orb_manager_.init_child_poa (argc,
                                          argv,
                                          "child_poa") == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "init_child_poa"),
+                        -1);
+    }
 
 
   this->argc_ = argc;
@@ -131,9 +133,11 @@ Server<Servant>::run ()
 {
   // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Server_i::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Server_i::run"),
+                        -1);
+    }
 
   return 0;
 }
@@ -252,16 +256,20 @@ Client<InterfaceObj, Var>::init (char const *name,
 
 
           if (CORBA::is_nil (server_object.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid ior <%s>\n",
-                               this->ior_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "invalid ior <%s>\n",
+                                 this->ior_),
+                                -1);
+            }
           this->server_ = InterfaceObj::_narrow (server_object.in ());
         }
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "no ior or naming options  specified\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "no ior or naming options  specified\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
