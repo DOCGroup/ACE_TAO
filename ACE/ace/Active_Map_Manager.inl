@@ -76,18 +76,14 @@ ACE_INLINE void
 ACE_Active_Map_Manager_Key::decode (void const *data)
 {
   // Copy the information from the user buffer into the key.
-  std::memcpy (std::addressof (this->key_data_),
-                  data,
-                  sizeof this->key_data_);
+  std::memcpy (std::addressof (this->key_data_), data, sizeof this->key_data_);
 }
 
 ACE_INLINE void
 ACE_Active_Map_Manager_Key::encode (void *data) const
 {
   // Copy the key data to the user buffer.
-  std::memcpy (data,
-                  std::addressof (this->key_data_),
-                  sizeof this->key_data_);
+  std::memcpy (data, std::addressof (this->key_data_), sizeof this->key_data_);
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
