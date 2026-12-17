@@ -65,13 +65,16 @@ ACE_OS::wcscat_emulation (wchar_t *destination,
 wchar_t *
 ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
 {
-  for (;*string ; ++string)
-    if (*string == c)
-      {
-        return const_cast<wchar_t *> (string);
-      }
+  while (*string != c)
+    {
+      if (*string == L'\0')
+        {
+          return nullptr;
+        }
+      ++string;
+    }
 
-  return nullptr;
+  return const_cast<wchar_t *> (string);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCHR */
 

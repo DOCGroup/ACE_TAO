@@ -403,6 +403,9 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('h'))
                 == strchr1 + 7);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('1')) == nullptr);
+    ACE_TEST_ASSERT (ACE_OS::strchr (strchr1, L'\0') == strchr1 + ACE_OS::strlen (strchr1));
+    wchar_t empty[] = L"";
+    ACE_TEST_ASSERT (ACE_OS::strchr (empty, L'\0') == empty);
 
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strstr (wchar_t version)
