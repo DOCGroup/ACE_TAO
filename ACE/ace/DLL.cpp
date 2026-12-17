@@ -77,9 +77,11 @@ ACE_DLL::ACE_DLL (ACE_TCHAR const *dll_name,
 
   if (this->open (dll_name, this->open_mode_, close_handle_on_destruction) != 0
       && ACE::debug ())
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_DLL::open: error calling open: %s\n"),
-                this->error ()));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_DLL::open: error calling open: %s\n"),
+                  this->error ()));
+    }
 }
 
 // The library is closed before the class gets destroyed depending on
@@ -138,10 +140,12 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
   if (!dll_filename)
     {
       if (ACE::debug ())
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_DLL::open_i: dll_name is %s\n"),
-                    this->dll_name_ == nullptr ? ACE_TEXT ("(null)")
-        : this->dll_name_));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("ACE_DLL::open_i: dll_name is %s\n"),
+                      this->dll_name_ == nullptr ? ACE_TEXT ("(null)")
+          : this->dll_name_));
+        }
       return -1;
     }
 
@@ -207,7 +211,9 @@ ACE_DLL::symbol (ACE_TCHAR const *sym_name, int ignore_errors)
   }
 
   if (!sym)
+  {
     this->error_ = 1;
+  }
 
   return sym;
 }
@@ -226,7 +232,9 @@ ACE_DLL::close ()
       && this->close_handle_on_destruction_
       && this->dll_name_
       && (retval = ACE_DLL_Manager::instance ()->close_dll (this->dll_name_)) != 0)
+  {
     this->error_ = 1;
+  }
 
   // Even if close_dll() failed, go ahead and cleanup.
   this->dll_handle_ = nullptr;

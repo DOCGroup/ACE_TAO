@@ -142,12 +142,16 @@ int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
    raw_pdu->specific_type = (int) trapid[(int) (trapid.length() - 1)];
    trapid.trim(1);
    if ( trapid[(int)(trapid.length() - 1)] == 0 )
+   {
      trapid.trim(1);
+   }
    enterprise = trapid;
   }
 
   if ( raw_pdu->trap_type != V1_ENT_SPECIFIC)
+  {
     pdu.get_notify_enterprise( enterprise);
+  }
   if ( enterprise.length() > 0) {
     // note!!  To the contrary, enterprise OID val is
     // copied here and raw_pdu->enterprise is freed in free_pdu
@@ -233,7 +237,9 @@ int wpdu::load_vbs (snmp_pdu *raw_pdu, Pdu const &pdu)
       // what are we trying to convert here (vb oid part or value part)
       status = convert_vb_to_smival( tempvb, &smival );
       if ( status != SNMP_CLASS_SUCCESS)
+      {
          return status;
+      }
 
       // add the var to the raw pdu
       cmu_snmp::add_var(raw_pdu, smioid->ptr, (int) smioid->len, &smival);
@@ -248,7 +254,9 @@ int wpdu::load_vbs (snmp_pdu *raw_pdu, Pdu const &pdu)
 void wpdu::copy_iovec (iovec &dest, iovec const &src)
 {
   if (std::addressof (dest) == std::addressof (src))
+  {
     return;
+  }
 
    ACE_OS::memmove( dest.iov_base, src.iov_base, src.iov_len);
    dest.iov_len = src.iov_len;
@@ -320,7 +328,9 @@ int wpdu::convert_vb_to_smival (Vb &tempvb, SmiVALUE *smival)
                 SmiBYTE [smival->value.string.len], 1);
         if ( smival->value.string.ptr )  {
           for (int i=0; i<(int) smival->value.string.len ; i++)
-            smival->value.string.ptr[i] = os[i];
+            {
+              smival->value.string.ptr[i] = os[i];
+            }
         }
         else   {
           smival->syntax = sNMP_SYNTAX_NULL;  // invalidate the smival
@@ -384,7 +394,9 @@ int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
                      community_name, comm_len,
                      version, iovec_.iov_len);
   if (status != 0)
+  {
     return SNMP_CLASS_INTERNAL_ERROR;
+  }
 
   community_name[comm_len] = 0; // set null based on returned length
   set_request_id( &pdu, raw_pdu->reqid);

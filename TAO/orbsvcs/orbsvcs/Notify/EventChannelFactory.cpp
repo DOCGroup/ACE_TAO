@@ -234,7 +234,9 @@ TAO_Notify_EventChannelFactory::load_topology ()
   else
   {
     if (TAO_debug_level > 0)
+    {
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Topology persistence disabled.\n")));
+    }
   }
   this->loading_topology_ = false;
 }

@@ -30,17 +30,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int i;
 
   if (con.connect (cli_stream, ACE_SPIPE_Addr (rendezvous)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), -1);
+    }
 
   for (i = 0; i < size; i++)
-    buf[i] = 'a';
+    {
+      buf[i] = 'a';
+    }
 
   for (i = 0; i < iterations; i++)
     if (cli_stream.send (buf, size) != size)
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "putmsg"), -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "putmsg"), -1);
+      }
 
   if (cli_stream.close () == -1)
+    {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), -1);
+    }
 
   return 0;
 }

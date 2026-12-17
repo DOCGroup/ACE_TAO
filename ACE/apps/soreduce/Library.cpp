@@ -43,7 +43,9 @@ MPC_Generator::write_prolog (ACE_CString const &path)
   ACE_DEBUG ((LM_DEBUG, "writing file %s\n",fname.c_str()));
   mpcfile_.open(fname.c_str());
   if (!mpcfile_)
+  {
     ACE_DEBUG ((LM_DEBUG,"mpc file open failed\n"));
+  }
 
   mpcfile_
     << "// Generated mpc file for producing a subset of the "
@@ -166,9 +168,13 @@ Library::Library (char const *name)
     mpcfile_(0)
 {
   if (name_ == "ACE")
-    mpcfile_ = new MPC_Generator(name_);
+    {
+      mpcfile_ = new MPC_Generator(name_);
+    }
   else if (name_.find ("ACE_") == 0)
-    mpcfile_ = new MPC_ACE_Dep_Lib (name_);
+    {
+      mpcfile_ = new MPC_ACE_Dep_Lib (name_);
+    }
   else if (name_ == "TAO")
     mpcfile_ = new MPC_TAO_Lib (name_);
   else
@@ -263,7 +269,9 @@ void
 Library::resolve (Sig_List &undefs)
 {
   if (num_modules_ < 1)
+  {
     return;
+  }
 
   for (Signature const *uname = undefs.first ();
        undefs.hasmore ();
@@ -282,7 +290,9 @@ Library::resolve (Sig_List &undefs)
                  modules_[i]->imports ().hasmore ();
                  needed = modules_[i]->imports ().next ())
               if (exported_.index_of(needed) == -1)
-                undefs.add (needed->name ());
+                {
+                  undefs.add (needed->name ());
+                }
             modules_[i]->add_extref ();
             num_extrefs_++;
             break;
@@ -294,7 +304,9 @@ void
 Library::write_export_list (int show_ref_counts)
 {
   if (num_modules_ < 1)
+  {
     return;
+  }
 
   ACE_CString excludedfilename = path_ + "/excluded_modules";
   ACE_CString rcpath = path_ + "/usage_metrics";
@@ -308,7 +320,9 @@ Library::write_export_list (int show_ref_counts)
     ACE_DEBUG ((LM_DEBUG, "Making directory %s\n",rcpath.c_str()));
     if (ACE_OS::mkdir (ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str())) == -1 &&
         errno != EEXIST)
+    {
       ACE_ERROR ((LM_ERROR, "%p\n", "mkdir"));
+    }
   }
 
   ACE_DEBUG ((LM_DEBUG,"%s: %d out of %d modules required\n",

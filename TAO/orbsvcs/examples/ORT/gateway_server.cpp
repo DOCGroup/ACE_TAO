@@ -42,7 +42,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             "gateway_server_orb");
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       /// Resolve reference to RootPOA
       CORBA::Object_var obj =
@@ -54,9 +56,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /// Check for nil references
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to obtain RootPOA reference.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to obtain RootPOA reference.\n"),
+                            -1);
+        }
 
       /// Get poa_manager reference
       PortableServer::POAManager_var poa_manager =

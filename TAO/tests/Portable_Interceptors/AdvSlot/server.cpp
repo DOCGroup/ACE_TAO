@@ -124,9 +124,13 @@ public:
     state >>= n;
 
     if (n == 5)
-      ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      {
+        ACE_DEBUG ((LM_DEBUG, "State value is correctly %d.\n", n));
+      }
     else
+    {
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
+    }
   }
 
   void send_exception (ServerRequestInfo_ptr) override

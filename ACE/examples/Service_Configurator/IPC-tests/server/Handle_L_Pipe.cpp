@@ -38,10 +38,12 @@ Handle_L_Pipe::handle_input (ACE_HANDLE)
       return -1;
     }
   else
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("received file descriptors %H and %H\n"),
-                fd1,
-                fd2));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("received file descriptors %H and %H\n"),
+                  fd1,
+                  fd2));
+    }
 
   if ((n = ACE_OS::read (fd1, buf, sizeof buf)) == -1)
     {

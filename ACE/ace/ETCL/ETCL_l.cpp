@@ -630,10 +630,14 @@ YY_DECL
       yy_start = 1; /* first start state */
 
     if ( ! yyin )
+    {
       yyin = stdin;
+    }
 
     if ( ! yyout )
+    {
       yyout = stdout;
+    }
 
     if ( ! yy_current_buffer )
       yy_current_buffer =
@@ -1032,7 +1036,9 @@ case YY_STATE_EOF(INITIAL):
         else
           {
           if ( ! yy_did_buffer_switch_on_eof )
+          {
             YY_NEW_FILE;
+          }
           }
         break;
         }
@@ -1406,7 +1412,9 @@ FILE *input_file;
 #endif
   {
   if ( ! yy_current_buffer )
+  {
     yy_current_buffer = yy_create_buffer( yyin, YY_BUF_SIZE );
+  }
 
   yy_init_buffer( yy_current_buffer, input_file );
   yy_load_buffer_state();
@@ -1420,7 +1428,9 @@ YY_BUFFER_STATE new_buffer;
 #endif
   {
   if ( yy_current_buffer == new_buffer )
+  {
     return;
+  }
 
   if ( yy_current_buffer )
     {
@@ -1465,7 +1475,9 @@ int size;
 
   b = (YY_BUFFER_STATE) yy_flex_alloc( sizeof( struct yy_buffer_state ) );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_create_buffer()" );
+  }
 
   b->yy_buf_size = size;
 
@@ -1474,7 +1486,9 @@ int size;
    */
   b->yy_ch_buf = (char *) yy_flex_alloc( b->yy_buf_size + 2 );
   if ( ! b->yy_ch_buf )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_create_buffer()" );
+  }
 
   b->yy_is_our_buffer = 1;
 
@@ -1491,13 +1505,19 @@ YY_BUFFER_STATE b;
 #endif
   {
   if ( ! b )
+  {
     return;
+  }
 
   if ( b == yy_current_buffer )
+  {
     yy_current_buffer = (YY_BUFFER_STATE) 0;
+  }
 
   if ( b->yy_is_our_buffer )
+  {
     yy_flex_free( (void *) b->yy_ch_buf );
+  }
 
   yy_flex_free( (void *) b );
   }
@@ -1528,7 +1548,9 @@ YY_BUFFER_STATE b;
 
   {
   if ( ! b )
+  {
     return;
+  }
 
   b->yy_n_chars = 0;
 
@@ -1545,7 +1567,9 @@ YY_BUFFER_STATE b;
   b->yy_buffer_status = YY_BUFFER_NEW;
 
   if ( b == yy_current_buffer )
+  {
     yy_load_buffer_state();
+  }
   }
 
 
@@ -1568,7 +1592,9 @@ yy_size_t size;
 
   b = (YY_BUFFER_STATE) yy_flex_alloc( sizeof( struct yy_buffer_state ) );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_scan_buffer()" );
+  }
 
   b->yy_buf_size = size - 2;  /* "- 2" to take care of EOB's */
   b->yy_buf_pos = b->yy_ch_buf = base;
@@ -1620,7 +1646,9 @@ int len;
   n = len + 2;
   buf = (char *) yy_flex_alloc( n );
   if ( ! buf )
+  {
     YY_FATAL_ERROR( "out of dynamic memory in yy_scan_bytes()" );
+  }
 
   for ( i = 0; i < len; ++i )
     buf[i] = bytes[i];
@@ -1629,7 +1657,9 @@ int len;
 
   b = yy_scan_buffer( buf, n );
   if ( ! b )
+  {
     YY_FATAL_ERROR( "bad buffer in yy_scan_bytes()" );
+  }
 
   /* It's okay to grow etc. this buffer, and we should throw it
    * away when we're done.
@@ -1811,7 +1841,9 @@ extract_string(char* str)
         {
           ++i;
           if (*i == 0)
-            return nullptr;
+            {
+              return nullptr;
+            }
           else if (*i == 't')
             *t = '\t';
           else if (*i == 'n')

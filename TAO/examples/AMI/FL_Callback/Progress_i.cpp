@@ -92,7 +92,9 @@ Progress_Window::sent_request (CORBA::Long id)
 
   int i = static_cast<int> (obj->value ());
   if (i % 100 == 0)
-    ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
+    }
 }
 
 void
@@ -109,7 +111,9 @@ Progress_Window::recv_reply (CORBA::Long id)
 
   int i = static_cast<int> (obj->value ());
   if (i % 100 == 0)
-    ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Progress (%t) - recv reply %d\n", i));
+    }
 }
 
 CORBA::Long
@@ -134,7 +138,9 @@ void
 Progress_Window::start ()
 {
   if (this->peers_.length () < CORBA::ULong (this->n_peers_))
-    return;
+    {
+      return;
+    }
 
   for (CORBA::ULong i = 0; i != this->peers_.length (); ++i)
     {

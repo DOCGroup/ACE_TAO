@@ -74,7 +74,9 @@ public:
   int svc () override
   {
     for (int i = 0; i < HA_Device_Repository::N_DEVICES; i++)
-      rep_.update_device (i, "");
+      {
+        rep_.update_device (i, "");
+      }
     return 0;
   }
 

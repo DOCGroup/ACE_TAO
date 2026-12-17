@@ -124,7 +124,9 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
           if (static_cast<ACE_UINT64> (length_request)
               + static_cast<ACE_UINT64> (offset)
               > static_cast<ACE_UINT64> (ACE_Numeric_Limits<ACE_OFF_T>::max ()))
-            return -1;
+            {
+              return -1;
+            }
 
           // File length implicitly requested by user
           requested_file_length = static_cast<ACE_OFF_T> (length_request) + offset;
@@ -281,9 +283,11 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_TCHAR const *file_name,
                  addr,
                  offset,
                  sa) < 0)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+    }
 }
 
 // Map a file from an open file descriptor HANDLE.  This function will
@@ -313,9 +317,11 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
                  addr,
                  offset,
                  sa) < 0)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+    }
 }
 
 // Close down and remove the file from the file system.

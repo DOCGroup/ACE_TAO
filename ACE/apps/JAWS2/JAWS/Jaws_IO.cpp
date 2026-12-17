@@ -60,7 +60,9 @@ JAWS_Synch_IO::JAWS_Synch_IO ()
 JAWS_Synch_IO::~JAWS_Synch_IO ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->handle_);
+  }
 }
 
 void
@@ -344,7 +346,9 @@ JAWS_Asynch_IO::JAWS_Asynch_IO ()
 JAWS_Asynch_IO::~JAWS_Asynch_IO ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->handle_);
+  }
 }
 
 void

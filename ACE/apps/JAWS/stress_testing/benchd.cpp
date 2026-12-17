@@ -69,7 +69,9 @@ Handle_Events::handle_input (ACE_HANDLE h)
           return 0;
         }
       else if (readresult == -1)
-        ACE_OS::perror ("can't read from STDIN");
+        {
+          ACE_OS::perror ("can't read from STDIN");
+        }
 
       return -1;
     }
@@ -100,9 +102,13 @@ int
 Handle_Events::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
 {
   if (h == 0)
-    ACE_DEBUG ((LM_DEBUG, "STDIN_Events handle removed from reactor.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "STDIN_Events handle removed from reactor.\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG, "Mcast_Events handle removed from reactor.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Mcast_Events handle removed from reactor.\n"));
+    }
   return 0;
 }
 
@@ -126,7 +132,9 @@ Handle_Events::Handle_Events (u_short udp_port,
   // subscribe to multicast group.
 
   if (this->mcast_.subscribe (sockmc_addr, 1, interface_) == -1)
-    ACE_OS::perror ("can't subscribe to multicast group"), ACE_OS::exit (1);
+    {
+      ACE_OS::perror ("can't subscribe to multicast group"), ACE_OS::exit (1);
+    }
 
   // Disable loopbacks.
   //  if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
@@ -141,7 +149,9 @@ Handle_Events::Handle_Events (u_short udp_port,
   if (reactor.register_handler (this->handle_set_,
                                 this,
                                 ACE_Event_Handler::READ_MASK) == -1)
-    ACE_OS::perror ("can't register events"), ACE_OS::exit (1);
+    {
+      ACE_OS::perror ("can't register events"), ACE_OS::exit (1);
+    }
 }
 
 // This method handles multicast requests..
@@ -168,7 +178,9 @@ Handle_Events::serve (char *buf)
       return 0;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 static void
@@ -216,7 +228,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   OUTPUT_FILE = ACE_OS::open (OUTPUT_FILE_NAME, O_CREAT | O_WRONLY, 0644);
   if (OUTPUT_FILE == 0)
-    return 1;
+    {
+      return 1;
+    }
 
   ACE_Reactor reactor;
   Handle_Events handle_events (UDP_PORT, MCAST_ADDR, INTERFACE, reactor);

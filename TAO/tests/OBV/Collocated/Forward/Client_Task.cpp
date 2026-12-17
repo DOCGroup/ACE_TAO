@@ -199,9 +199,13 @@ Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
       StringNode * sn2 = StringNode::_downcast (node2);
       if (sn1 && sn2)
         if (!std::strcmp (sn1->name (), sn2->name ()))
+        {
           ret_val = 1;
+        }
       if (!(sn1 || sn2))
+      {
         ret_val = 1;
+      }
       return (ret_val &&
               is_equal_node (node1->left (), node2->left ()) &&
               is_equal_node (node1->right (), node2->right ()));
@@ -213,7 +217,10 @@ Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
 void
 Client_Task::dump_node (BaseNode *bn, int indent)
 {
-  if (bn == nullptr) return;
+  if (bn == nullptr)
+    {
+      return;
+    }
 
   // This is ugly I know
   int i = indent;

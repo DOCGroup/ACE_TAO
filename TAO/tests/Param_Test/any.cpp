@@ -103,13 +103,17 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_SHORT:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_SHORT subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_SHORT subtest\n"));
+          }
         CORBA::Short s;
         s = gen->gen_short ();
 
         if (TAO_debug_level > 0)
+        {
           ACE_DEBUG ((LM_DEBUG, "setting short = %d\n", s));
+        }
         this->in_ <<= s;
         this->inout_ <<= s;
       }
@@ -118,12 +122,16 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_STRING:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_STRING subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_STRING subtest\n"));
+          }
         char *str = gen->gen_string ();
 
         if (TAO_debug_level > 0)
+        {
           ACE_DEBUG ((LM_DEBUG, "setting string = %C\n", str));
+        }
         this->in_ <<= str;
         this->inout_ <<= str;
         CORBA::string_free (str);
@@ -133,8 +141,10 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_OBJREF:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_OBJREF subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_OBJREF subtest\n"));
+          }
 
         // insert the coffee object into the Any
         this->in_ <<= this->cobj_.in ();
@@ -145,14 +155,18 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_ARRAY:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_ARRAY subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_ARRAY subtest\n"));
+          }
 
         Param_Test::Fixed_Array array;
         for (size_t i = 0; i < Param_Test::DIM1; i++)
           array[i] = i;
         if (TAO_debug_level > 0)
+        {
           ACE_DEBUG ((LM_DEBUG, "Setting Fixed_Array\n"));
+        }
         this->in_ <<= Param_Test::Fixed_Array_forany (array);
         this->inout_ <<= Param_Test::Fixed_Array_forany (array);
       }
@@ -161,8 +175,10 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_SHORT_SEQ:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_SHORT_SEQ subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_SHORT_SEQ subtest\n"));
+          }
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 16);
         for (size_t i = 0; i < seq.length (); i++)
@@ -175,8 +191,10 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_BD_SHORT_SEQ:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_BD_SHORT_SEQ subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_BD_SHORT_SEQ subtest\n"));
+          }
         Param_Test::Bounded_Short_Seq seq;
         seq.length (gen->gen_short () % seq.maximum ());
         for (size_t i = 0; i < seq.length (); i++)
@@ -189,8 +207,10 @@ Test_Any::reset_parameters ()
     case Test_Any::ANY_STRUCT:
       {
         if (TAO_debug_level > 0)
-          ACE_DEBUG ((LM_DEBUG,
-                      "Param_Test: ANY_STRUCT subtest\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Param_Test: ANY_STRUCT subtest\n"));
+          }
         Param_Test::Fixed_Struct structure;
         structure = gen->gen_fixed_struct ();
         this->in_ <<= structure;
@@ -336,7 +356,9 @@ Test_Any::check_validity ()
               array_out[i] != ii ||
               array_inout[i] != square ||
               array_ret[i] != square)
+          {
             return 0;
+          }
         }
       return 1;
     }
@@ -351,7 +373,9 @@ Test_Any::check_validity ()
           if ((*bdss_in)[i] != (*bdss_out)[i] ||
               (*bdss_inout)[i] != square ||
               (*bdss_inout)[i] != (*bdss_ret)[i])
+          {
             return 0;
+          }
         }
       return 1;
     }
@@ -366,7 +390,9 @@ Test_Any::check_validity ()
           if ((*ubss_in)[i] != (*ubss_out)[i] ||
               (*ubss_inout)[i] != square ||
               (*ubss_inout)[i] != (*ubss_ret)[i])
+          {
             return 0;
+          }
         }
       return 1;
     }
@@ -445,7 +471,9 @@ Test_Any::check_validity ()
       return 1;
     }
   else
+  {
     return 0;
+  }
 }
 
 CORBA::Boolean

@@ -1933,7 +1933,9 @@ ACE_InputCDR::read_array (void* x,
       ACE_OS::memcpy (x, buf, size*length);
 #else
       if (!this->do_byte_swap_ || size == 1)
-        ACE_OS::memcpy (x, buf, size*length);
+        {
+          ACE_OS::memcpy (x, buf, size*length);
+        }
       else
         {
           char *target = reinterpret_cast<char*> (x);
@@ -2064,7 +2066,9 @@ ACE_InputCDR::read_2 (ACE_CDR::UShort *x)
           *x = *reinterpret_cast<ACE_CDR::UShort*> (buf);
         }
       else
+      {
         ACE_CDR::swap_2 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::UShort*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2086,7 +2090,9 @@ ACE_InputCDR::read_4 (ACE_CDR::ULong *x)
           *x = *reinterpret_cast<ACE_CDR::ULong*> (buf);
         }
       else
+      {
         ACE_CDR::swap_4 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::ULong*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2109,7 +2115,9 @@ ACE_InputCDR::read_8 (ACE_CDR::ULongLong *x)
           *x = *reinterpret_cast<ACE_CDR::ULongLong *> (buf);
         }
       else
+      {
         ACE_CDR::swap_8 (buf, reinterpret_cast<char *> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::ULongLong *> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
@@ -2134,7 +2142,9 @@ ACE_InputCDR::read_16 (ACE_CDR::LongDouble *x)
           *x = *reinterpret_cast<ACE_CDR::LongDouble *> (buf);
         }
       else
+      {
         ACE_CDR::swap_16 (buf, reinterpret_cast<char*> (x));
+      }
 #else
       *x = *reinterpret_cast<ACE_CDR::LongDouble*> (buf);
 #endif /* ACE_DISABLE_SWAP_ON_READ */

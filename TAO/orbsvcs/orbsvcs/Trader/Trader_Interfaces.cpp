@@ -1012,7 +1012,9 @@ withdraw_using_constraint (char const *type,
         }
     }
   else
-    throw CosTrading::Register::NoMatchingOffers (constr);
+    {
+      throw CosTrading::Register::NoMatchingOffers (constr);
+    }
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>

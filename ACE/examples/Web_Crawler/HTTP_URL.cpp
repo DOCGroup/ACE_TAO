@@ -67,7 +67,9 @@ HTTP_URL::send_request ()
         return retval;
     }
   else
-    return -1;
+    {
+      return -1;
+    }
 }
 
 int

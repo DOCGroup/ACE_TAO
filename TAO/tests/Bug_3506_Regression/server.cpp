@@ -91,7 +91,9 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       CORBA::Object_var obj = m_ORB_p->resolve_initial_references ("RootPOA");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
 
@@ -114,10 +116,12 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing IOR: %s\n",
-                          ior_output_file),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                            "Cannot open output file for writing IOR: %s\n",
+                            ior_output_file),
+                            1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 

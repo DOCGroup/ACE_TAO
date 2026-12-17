@@ -76,9 +76,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -87,7 +89,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // create, activate and initialize AMI reply handler
       Test_Reply_i test_i_rh_srv(orb.in (),
@@ -136,7 +140,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       A::Test_var opponent;
       do {
         if (mode_flag == A::RM_SLAVE)
+        {
           ACE_OS::sleep (ACE_Time_Value (0, 100));
+        }
 
         // get object reference for opponent
         object = orb->string_to_object (input_ior);
@@ -157,7 +163,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // start the show
       if (mode_flag == A::RM_MASTER)
+      {
         test_i_rh_srv.test_handler ().start ();
+      }
 
       orb->run ();
 

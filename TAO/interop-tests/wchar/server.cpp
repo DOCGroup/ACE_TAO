@@ -55,11 +55,13 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
   // file that will never come.
   FILE *output_file = ACE_OS::fopen (ior_output_file, ACE_TEXT("w"));
   if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Cannot open output file ")
-                       ACE_TEXT("for writing IOR: %s"),
-                       ior_output_file),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("Cannot open output file ")
+                         ACE_TEXT("for writing IOR: %s"),
+                         ior_output_file),
+                        1);
+    }
   ACE_OS::fprintf (output_file, "no ior\n");
   ACE_OS::fclose (output_file);
   ACE_ERROR_RETURN ((LM_ERROR,"This test requires wchar support\n"),0);

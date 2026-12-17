@@ -32,12 +32,16 @@ namespace ACE
         SSL *ssl = new_stream.ssl ();
 
         if (SSL_is_init_finished (ssl))
+        {
           return 0;
+        }
 
         // Check if a connection is already pending for the given SSL
         // structure.
         if (!SSL_in_connect_init (ssl))
+        {
           ::SSL_set_connect_state (ssl);
+        }
 
         ACE_HANDLE handle = new_stream.get_handle ();
 
@@ -59,7 +63,9 @@ namespace ACE
             if (reset_blocking_mode
                     && ACE::set_flags (handle,
                                       ACE_NONBLOCK) == -1)
+            {
               return -1;
+            }
           }
 
         ACE_Time_Value t;
@@ -202,7 +208,9 @@ namespace ACE
         int result = this->ssl_connect (new_stream, timeout);
 
         if (result == -1)
+        {
           new_stream.close ();
+        }
 
         return result;
       }

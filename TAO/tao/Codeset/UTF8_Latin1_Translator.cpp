@@ -66,7 +66,9 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!cdr.read_ulong (len))
+  {
     return 0;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -108,7 +110,9 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!cdr.read_ulong (len))
+  {
     return false;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -153,11 +157,15 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
                                         ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
 
   for (size_t i = 0; i < length; ++i)
     if (!this->read_char(cdr,x[i]))
-      return 0;
+      {
+        return 0;
+      }
 
   return 1;
 }
@@ -212,7 +220,9 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
 {
   // we'll accept a null pointer but only for an empty string
   if (x == nullptr && len != 0)
+  {
     return 0;
+  }
 
   ACE_CDR::ULong l = len;
   // Compute the real buffer size by adding in multi-byte codepoints.
@@ -240,13 +250,17 @@ TAO_UTF8_Latin1_Translator::write_char_array (ACE_OutputCDR & cdr,
                                          ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return true;
+  }
 
   for (size_t i = 0; i < length; ++i)
     // We still have to write each char individually, as any translated
     // value may fail to fit in a single octet.
     if (this->write_char (cdr, x[i]) == 0)
-      return false;
+      {
+        return false;
+      }
 
   return true;
 }

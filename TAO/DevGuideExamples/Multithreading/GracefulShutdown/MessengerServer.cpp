@@ -153,7 +153,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Parse arguments to determine how we should shutdown.
     if (server->parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     //Get reference to the RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");

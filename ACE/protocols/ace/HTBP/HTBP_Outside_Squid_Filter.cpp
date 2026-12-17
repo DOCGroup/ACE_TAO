@@ -123,10 +123,12 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     {
       ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id), 0);
       if (ACE::HTBP::Session::add_session (session) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("ACE::HTBP::Outside_Squid_Filter::")
-                           ACE_TEXT("recv_data_header %p"),
-                           ACE_TEXT("add_session")),0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("ACE::HTBP::Outside_Squid_Filter::")
+                             ACE_TEXT("recv_data_header %p"),
+                             ACE_TEXT("add_session")),0);
+        }
     }
   ch->session(session);
 

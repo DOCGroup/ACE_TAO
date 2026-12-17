@@ -103,12 +103,16 @@ ACE_Codeset_Registry::is_compatible_i (ACE_CDR::ULong codeset_id,
     }
 
   if (lhs == nullptr || rhs == nullptr)
+  {
     return 0;
+  }
 
   for (ACE_CDR::UShort l = 0; l < lhs->num_sets_; l++)
     for (ACE_CDR::UShort r = 0; r < rhs->num_sets_; r++)
       if (rhs->char_sets_[r] == lhs->char_sets_[l])
-        return 1;
+        {
+          return 1;
+        }
   return 0;
 }
 

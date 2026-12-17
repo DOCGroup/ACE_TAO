@@ -77,11 +77,15 @@ int Client::handle_output (ACE_HANDLE)
       ssize_t send_cnt =
         this->peer ().send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send")));
+        }
       else
+      {
         mb->rd_ptr (static_cast<size_t> (send_cnt));
+      }
       if (mb->length () > 0)
         {
           this->ungetq (mb);
@@ -111,8 +115,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   Client client;
   Client *pc = &client;
   if (connector.connect (pc, port_to_connect) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")), 1);
+    }
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
   return (0);

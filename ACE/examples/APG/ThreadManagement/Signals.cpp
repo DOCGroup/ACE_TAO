@@ -36,9 +36,13 @@ public:
         tv += ACE_OS::time (nullptr);
         int result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)
-          continue;
+          {
+            continue;
+          }
         else
-          process_message (mb);
+          {
+            process_message (mb);
+          }
       }
 
     ACE_NOTREACHED (return 0);

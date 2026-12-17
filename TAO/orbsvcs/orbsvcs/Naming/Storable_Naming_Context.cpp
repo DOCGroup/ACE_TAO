@@ -427,8 +427,10 @@ TAO_Storable_Naming_Context::~TAO_Storable_Naming_Context ()
       if (fl.get())
         {
           if (TAO_debug_level > 5)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) NameService: removing file %s\n",
                         file_name.fast_rep()));
+          }
           fl->remove ();
         }
     }
@@ -1046,7 +1048,9 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
       hash_iter->advance ();
 
       if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
+      {
           throw CORBA::NO_MEMORY();
+      }
     }
 
   // Now we are done with the BindingsList, and we can follow up on

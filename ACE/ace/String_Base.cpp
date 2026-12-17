@@ -459,7 +459,9 @@ ACE_String_Base<ACE_CHAR_T>::find (
       return ACE_String_Base<ACE_CHAR_T>::npos;
     }
   else
-    return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    {
+      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
@@ -474,7 +476,9 @@ ACE_String_Base<ACE_CHAR_T>::find (
       return ACE_String_Base<ACE_CHAR_T>::npos;
     }
   else
-    return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    {
+      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+    }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type

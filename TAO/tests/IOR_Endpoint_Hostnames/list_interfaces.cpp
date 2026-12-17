@@ -60,7 +60,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   size_t lo_cnt = 0;  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
+    {
       ++lo_cnt;
+    }
 
 #if defined (ACE_HAS_IPV6)
   size_t ipv4_cnt = 0;
@@ -189,7 +191,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // non-loopback interfaces.
       if (ignore_lo &&
           if_addrs[i].is_loopback ())
+      {
         continue;
+      }
 #endif /* !ACE_HAS_IPV6 */
 
       // Print the address as a string.

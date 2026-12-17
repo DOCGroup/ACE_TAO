@@ -70,7 +70,9 @@ TAO_Codeset_Parameters::apply_to (TAO_Codeset_Descriptor_Base *csd)
   }
 
   if (this->native () != nullptr)
+  {
       csd->ncs (this->native ());
+  }
 
   ACE_TCHAR** element = nullptr;
   for (TAO_Codeset_Parameters::iterator i = this->translators ();
@@ -159,7 +161,9 @@ TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
   this->protocol_factories_.reset ();
 
   for (int i = 0; i < this->parser_names_count_; ++i)
-    CORBA::string_free (this->parser_names_[i]);
+    {
+      CORBA::string_free (this->parser_names_[i]);
+    }
 
   delete [] this->parser_names_;
 }
@@ -207,7 +211,9 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
         for (int i = 0;
              i < this->parser_names_count_;
              ++i)
-          this->parser_names_[i] = nullptr;
+          {
+            this->parser_names_[i] = nullptr;
+          }
 
         this->index_ = 0;
       }
@@ -250,10 +256,12 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
                             TAO_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])),
                             -1);
             if (pset->insert (item) == -1)
-              TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) Unable to add protocol factories ")
-                          ACE_TEXT ("for %s: %m\n"),
-                          argv[curarg]));
+              {
+                TAOLIB_ERROR ((LM_ERROR,
+                            ACE_TEXT ("(%P|%t) Unable to add protocol factories ")
+                            ACE_TEXT ("for %s: %m\n"),
+                            argv[curarg]));
+              }
           }
       }
 
@@ -263,7 +271,9 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       {
         ++curarg;
         if (curarg < argc)
+        {
             this->char_codeset_parameters_.native (argv[curarg]);
+        }
       }
 
     else if (ACE_OS::strcasecmp (argv[curarg],
@@ -271,7 +281,9 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       {
         ++curarg;
         if (curarg < argc)
+        {
             this->wchar_codeset_parameters_.native (argv[curarg]);
+        }
       }
 
     else if (ACE_OS::strcasecmp (argv[curarg],
@@ -279,7 +291,9 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       {
         ++curarg;
         if (curarg < argc)
+        {
             this->char_codeset_parameters_.add_translator (argv[curarg]);
+        }
       }
 
     /// CodeSet Translators
@@ -288,7 +302,9 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       {
         ++curarg;
         if (curarg < argc)
+        {
             this->wchar_codeset_parameters_.add_translator (argv[curarg]);
+        }
       }
     else if (ACE_OS::strcasecmp (argv[curarg],
                                  ACE_TEXT("-ORBConnectionPurgingStrategy")) == 0)
@@ -1103,13 +1119,17 @@ TAO_Default_Resource_Factory::create_cached_connection_lock ()
   ACE_Lock *the_lock {};
 
   if (this->cached_connection_lock_type_ == TAO_NULL_LOCK)
-    ACE_NEW_RETURN (the_lock,
-                    ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX>,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (the_lock,
+                      ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX>,
+                      nullptr);
+    }
   else
-    ACE_NEW_RETURN (the_lock,
-                    ACE_Lock_Adapter<TAO_SYNCH_MUTEX>,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (the_lock,
+                      ACE_Lock_Adapter<TAO_SYNCH_MUTEX>,
+                      nullptr);
+    }
 
   return the_lock;
 }
@@ -1130,17 +1150,23 @@ TAO_Default_Resource_Factory::create_flushing_strategy ()
 {
   TAO_Flushing_Strategy *strategy {};
   if (this->flushing_strategy_type_ == TAO_LEADER_FOLLOWER_FLUSHING)
-    ACE_NEW_RETURN (strategy,
-                    TAO_Leader_Follower_Flushing_Strategy,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (strategy,
+                      TAO_Leader_Follower_Flushing_Strategy,
+                      nullptr);
+    }
   else if (this->flushing_strategy_type_ == TAO_REACTIVE_FLUSHING)
-    ACE_NEW_RETURN (strategy,
-                    TAO_Reactive_Flushing_Strategy,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (strategy,
+                      TAO_Reactive_Flushing_Strategy,
+                      nullptr);
+    }
   else
-    ACE_NEW_RETURN (strategy,
-                    TAO_Block_Flushing_Strategy,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (strategy,
+                      TAO_Block_Flushing_Strategy,
+                      nullptr);
+    }
   return strategy;
 }
 
@@ -1249,9 +1275,11 @@ TAO_Default_Resource_Factory::codeset_manager()
   if (factory == nullptr)
     {
       if (TAO_debug_level >= 2)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
-                    ACE_TEXT (" - unable to find codeset manager factory.\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
+                      ACE_TEXT (" - unable to find codeset manager factory.\n")));
+        }
       return nullptr;
     }
 
@@ -1260,18 +1288,22 @@ TAO_Default_Resource_Factory::codeset_manager()
   if (mgr == nullptr)
     {
       if (TAO_debug_level >= 2)
-        TAOLIB_DEBUG ((LM_INFO,
-                    ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
-                    ACE_TEXT (" - unable to create codeset manager.\n")));
+        {
+          TAOLIB_DEBUG ((LM_INFO,
+                      ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
+                      ACE_TEXT (" - unable to create codeset manager.\n")));
+        }
       return nullptr;
     }
 
   std::unique_ptr<TAO_Codeset_Manager> safemgr (mgr);
 
   if (TAO_debug_level >= 1)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - codeset manager=%@\n"),
-                mgr));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - codeset manager=%@\n"),
+                  mgr));
+    }
 
   this->char_codeset_parameters_.apply_to (mgr->char_codeset_descriptor());
   this->wchar_codeset_parameters_.apply_to (mgr->wchar_codeset_descriptor());

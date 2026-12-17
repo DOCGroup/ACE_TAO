@@ -51,7 +51,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       char *targv[] = { ACE_TEXT_ALWAYS_CHAR (argv[0]) };
       window.show (1, targv);
@@ -103,7 +105,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (Fl::run () == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Fl::run"), -1);
+      }
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
   catch (CORBA::Exception const &ex)

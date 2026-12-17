@@ -100,7 +100,9 @@ Object_Group_Factory_i::unbind_round_robin (char const *id)
   // Throw an exception if not found in the HASH MAP
   if (this->rr_groups_->find (const_cast<char *> (id),
                               this->mem_pool_) < 0)
+  {
     throw Load_Balancer::no_such_group ();
+  }
 
   // Unbind the entry
   this->rr_groups_->unbind (const_cast<char *> (id),
@@ -183,7 +185,9 @@ Object_Group_Factory_i::unbind_random (char const *id)
   // Throw an exception if not found in the HASH MAP
   if (this->random_groups_->find (const_cast<char *> (id),
                                   this->mem_pool_) < 0)
+  {
     throw Load_Balancer::no_such_group ();
+  }
 
   // Unbind the entry
   this->random_groups_->unbind (const_cast<char *> (id),
@@ -227,26 +231,34 @@ Object_Group_Factory_i::make_group (int random, char const *id)
     {
       if (this->random_groups_->find (const_cast<char *> (id),
                                       this->mem_pool_) == 0)
+      {
         throw Load_Balancer::duplicate_group ();
+      }
     }
   else
     {
       if (this->rr_groups_->find (const_cast<char *> (id),
                                   this->mem_pool_) == 0)
+      {
         throw Load_Balancer::duplicate_group ();
+      }
     }
 
   // As we are sure that it is not in the list go ahead and insert it
   if (random)
-    ACE_NEW_THROW_EX (group_servant,
-                      Random_Object_Group (id,
-                                           this->poa_.in ()),
-                      CORBA::NO_MEMORY ());
+    {
+      ACE_NEW_THROW_EX (group_servant,
+                        Random_Object_Group (id,
+                                             this->poa_.in ()),
+                        CORBA::NO_MEMORY ());
+    }
   else
-    ACE_NEW_THROW_EX (group_servant,
-                      RR_Object_Group (id,
-                                       this->poa_.in ()),
-                      CORBA::NO_MEMORY ());
+    {
+      ACE_NEW_THROW_EX (group_servant,
+                        RR_Object_Group (id,
+                                         this->poa_.in ()),
+                        CORBA::NO_MEMORY ());
+    }
 
   // Register with the poa, begin using ref. counting.
   group = group_servant->_this ();
@@ -379,7 +391,9 @@ Object_Group_Factory_i::resolve (char const *id)
       && random_groups_->find (const_cast<char *> (id),
                                ior,
                                this->mem_pool_) == -1)
+  {
     throw Load_Balancer::no_such_group ();
+  }
 
   CORBA::Object_var objref =
     this->orb_->string_to_object (ior);
@@ -649,7 +663,9 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
   // Check whether the element already exists..
   if (this->members_->find (const_cast<char *> (static_cast<char const *> (member.id)),
                             this->allocator_) == 0)
+  {
     throw Load_Balancer::duplicate_member ();
+  }
 
   size_t id_len = std::strlen (member.id) + 1;
   size_t ref_len = std::strlen (member.obj) + 1;
@@ -657,7 +673,9 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
   char *mem_alloc = static_cast<char *> (this->allocator_->malloc (id_len + ref_len));
 
   if (mem_alloc == nullptr)
+  {
      throw CORBA::NO_MEMORY ();
+  }
 
   char **id_ptr = (char **)this->allocator_->malloc (sizeof (char *));
   *id_ptr = mem_alloc;
@@ -749,7 +767,9 @@ Object_Group_i::unbind (char const *id)
   // Check to make sure we have it.
   if (this->members_->find (const_cast<char *> (id),
                             this->allocator_) == -1)
+  {
     throw Load_Balancer::no_such_member ();
+  }
 
   // Remove all entries for this member.
   this->members_->unbind (const_cast<char *> (id),
@@ -775,7 +795,9 @@ Object_Group_i::unbind (char const *id)
   Object_Group_i::ITERATOR iter (*(this->member_id_list_));
 
   while (std::strcmp (id, *(iter.next ())))
-    iter.advance ();
+    {
+      iter.advance ();
+    }
 
   this->allocator_->free (static_cast<void *> (iter.next ()));
 
@@ -789,7 +811,9 @@ Object_Group_i::resolve_with_id (char const *id)
 
   if (this->members_->find (const_cast<char *> (id),
                       ior.out (), this->allocator_) == -1)
+  {
     throw Load_Balancer::no_such_member ();
+  }
 
   char *retn_ptr = CORBA::string_dup (ior.in ());
 
@@ -956,7 +980,9 @@ RR_Object_Group::resolve ()
   if (this->members_->find (*id,
                             objref,
                             this->allocator_) == -1)
+  {
     throw CORBA::INTERNAL ();
+  }
 
   char *retn_ptr = CORBA::string_dup (objref);
 
@@ -986,7 +1012,9 @@ RR_Object_Group::unbind (char const *id)
   // Check to make sure we have it.
   if (this->members_->find (const_cast<char *> (id),
                             this->allocator_) == -1)
+  {
     throw Load_Balancer::no_such_member ();
+  }
 
   // Remove all entries for this member.
   this->members_->unbind (const_cast<char *> (id),
@@ -1025,7 +1053,9 @@ RR_Object_Group::unbind (char const *id)
 
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
-    this->next_--;
+    {
+      this->next_--;
+    }
   else if (curr_size == 0)
     {
       this->next_ = 0;

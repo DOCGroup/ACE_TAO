@@ -386,10 +386,12 @@ TAO_ClientRequestInfo::request_id ()
   else
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    "(%P|%t) ClientRequestInfo::request_id() failed\n"
-                    "(%P|%t) since its request ID generator is not\n"
-                    "(%P|%t) supported on this platform.\n"));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      "(%P|%t) ClientRequestInfo::request_id() failed\n"
+                      "(%P|%t) since its request ID generator is not\n"
+                      "(%P|%t) supported on this platform.\n"));
+        }
 
       throw ::CORBA::INTERNAL ();
     }
@@ -417,7 +419,9 @@ TAO_ClientRequestInfo::arguments ()
   Dynamic::ParameterList_var safe_parameter_list = parameter_list;
 
   if (this->parameter_list (*parameter_list) == false)
+  {
     throw ::CORBA::MARSHAL ();
+  }
 
   return safe_parameter_list._retn ();
 }
@@ -458,7 +462,9 @@ TAO_ClientRequestInfo::exceptions ()
   Dynamic::ExceptionList_var safe_exception_list = exception_list;
 
   if (this->exception_list (*exception_list) == false)
+  {
     throw ::CORBA::MARSHAL ();
+  }
 
   return safe_exception_list._retn ();
 }
@@ -514,7 +520,9 @@ TAO_ClientRequestInfo::result ()
   CORBA::Any_var safe_result_any = result_any;
 
   if (this->result (result_any) == false)
+  {
     throw ::CORBA::MARSHAL ();
+  }
 
   return safe_result_any._retn ();
 }

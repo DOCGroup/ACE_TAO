@@ -122,7 +122,9 @@ Server_Task::svc ()
 
      int write_result = write_iors_to_file (first_test_ior.in ());
      if (write_result != 0)
+     {
         return write_result;
+     }
 
      // Set the poa_manager state to active, ready to process requests.
      poa_manager->activate ();

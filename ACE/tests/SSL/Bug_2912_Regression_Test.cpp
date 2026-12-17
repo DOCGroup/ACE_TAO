@@ -56,9 +56,11 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Error: (%P|%t):%p\n"),
-                ACE_TEXT ("sigemptyset failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("sigemptyset failed")));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
     ACE_OS::sigaddset (&signal_set, i);
@@ -651,7 +653,9 @@ Acceptor::accept (size_t bytes_to_read, const void *act)
   int rc = this->ACE_Asynch_Acceptor<Server_Service_Handler>::accept (
     bytes_to_read, act);
   if (rc != 0)
-    this->accept_cnt_--;
+    {
+      this->accept_cnt_--;
+    }
 
   return rc;
 }

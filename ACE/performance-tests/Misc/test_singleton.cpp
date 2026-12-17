@@ -103,7 +103,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     My_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -124,7 +126,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     DC_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -143,7 +147,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     Mutex_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 

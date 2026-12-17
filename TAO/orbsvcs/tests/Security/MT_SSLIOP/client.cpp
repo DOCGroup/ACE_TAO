@@ -59,7 +59,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       int len = ACE_OS::strlen(ior) + 1;
       another_ior = new ACE_TCHAR[len + 1];

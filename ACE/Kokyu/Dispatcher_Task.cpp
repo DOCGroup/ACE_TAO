@@ -130,7 +130,9 @@ Dispatcher_Task::svc ()
       ACE_Message_Block::release (mb);
 
       if (result == -1)
+      {
         done = 1;
+      }
     }
   return 0;
 }

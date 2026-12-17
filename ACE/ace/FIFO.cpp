@@ -54,7 +54,9 @@ ACE_FIFO::ACE_FIFO (ACE_TCHAR const *fifo_name,
 {
   ACE_TRACE ("ACE_FIFO::ACE_FIFO");
   if (this->open (fifo_name, flags, perms, sa) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_FIFO")));
+  }
 }
 
 ACE_FIFO::ACE_FIFO ()

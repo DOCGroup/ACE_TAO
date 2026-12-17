@@ -175,22 +175,32 @@ TAO::Storable_FlatFileStream::open()
   char const *fdmode {};
   if( ACE_OS::strchr(mode_.c_str(), 'r') )
     if( ACE_OS::strchr(mode_.c_str(), 'w') )
-      flags = O_RDWR, fdmode = "w+";
+      {
+        flags = O_RDWR, fdmode = "w+";
+      }
     else
-      flags = O_RDONLY, fdmode = "r";
+      {
+        flags = O_RDONLY, fdmode = "r";
+      }
   else
-    flags = O_WRONLY, fdmode = "w";
+    {
+      flags = O_WRONLY, fdmode = "w";
+    }
   if( ACE_OS::strchr(mode_.c_str(), 'c') )
-    flags |= O_CREAT;
+    {
+      flags |= O_CREAT;
+    }
 
 #ifndef ACE_WIN32
   if (ACE_OS::flock_init (std::addressof (filelock_), flags,
                           ACE_TEXT_CHAR_TO_TCHAR (file_.c_str()), 0666) != 0)
-    TAOLIB_ERROR_RETURN ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) Storable_FFS::open ")
-                          ACE_TEXT ("Cannot open file %s for mode %s: %p\n"),
-                          file_.c_str(), mode_.c_str(), ACE_TEXT ("ACE_OS::flock_init")),
-                         -1);
+    {
+      TAOLIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("(%P|%t) Storable_FFS::open ")
+                            ACE_TEXT ("Cannot open file %s for mode %s: %p\n"),
+                            file_.c_str(), mode_.c_str(), ACE_TEXT ("ACE_OS::flock_init")),
+                           -1);
+    }
 #else
   if( (filelock_.handle_= ACE_OS::open (file_.c_str(), flags, 0)) == ACE_INVALID_HANDLE )
     TAOLIB_ERROR_RETURN ((LM_ERROR,
@@ -364,7 +374,9 @@ TAO::Storable_FlatFileStream::last_changed ()
                                  file_.c_str (), filelock_.handle_, ACE_TEXT ("fstat")));
                 }
               if (errno != EBADF)
-                break;
+                {
+                  break;
+                }
             }
         }
     }

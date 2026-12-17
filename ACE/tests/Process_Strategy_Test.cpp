@@ -148,9 +148,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   // - 26 is for the "process_strategy_test_temp" that is appended
   if (ACE::get_temp_dir (this->filename_, MAXPATHLEN - 26) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Temporary path too long\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Temporary path too long\n")),
+                        -1);
+    }
 
   ACE_OS::strcat (this->filename_, ACE_TEXT ("process_strategy_test_temp"));
 
@@ -160,22 +162,30 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       case 'c':
         if (ACE_OS::strcmp (get_opt.opt_arg (),
                             ACE_TEXT ("REACTIVE")) == 0)
-          OPTIONS::instance ()->concurrency_type (Options::REACTIVE);
+          {
+            OPTIONS::instance ()->concurrency_type (Options::REACTIVE);
+          }
 #if !defined (ACE_LACKS_FORK)
         else if (ACE_OS::strcmp (get_opt.opt_arg (),
                                  ACE_TEXT ("PROCESS")) == 0)
-          OPTIONS::instance ()->concurrency_type (Options::PROCESS);
+          {
+            OPTIONS::instance ()->concurrency_type (Options::PROCESS);
+          }
 #endif /* !ACE_LACKS_FORK */
 #if defined (ACE_HAS_THREADS)
         else if (ACE_OS::strcmp (get_opt.opt_arg (),
                                  ACE_TEXT ("THREAD")) == 0)
-          OPTIONS::instance ()->concurrency_type (Options::THREAD);
+          {
+            OPTIONS::instance ()->concurrency_type (Options::THREAD);
+          }
 #endif /* ACE_HAS_THREADS */
         else
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("WARNING: concurrency strategy \"%s\" ")
-                      ACE_TEXT ("is not supported\n"),
-                      get_opt.opt_arg ()));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("WARNING: concurrency strategy \"%s\" ")
+                        ACE_TEXT ("is not supported\n"),
+                        get_opt.opt_arg ()));
+          }
         break;
       case 'f':
         ACE_OS::strcpy (this->filename_, get_opt.opt_arg ());
@@ -192,10 +202,12 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   if (this->file_lock_.open (this->filename_,
                              O_RDWR | O_CREAT,
                              ACE_DEFAULT_FILE_PERMS) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) opening %s on handle %H.\n"),
@@ -208,9 +220,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::write (this->file_lock_.get_handle (),
                      (const void *) &count,
                      sizeof count) != static_cast<ssize_t> (sizeof count))
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("write")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("write")));
+    }
 
   // Initialize the Concurrency strategy.
   switch (this->concurrency_type_)
@@ -286,10 +300,12 @@ Counting_Service::read ()
                      (void *) &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("read")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("read")),
+                        -1);
+    }
 
   char buf[BUFSIZ];
   int n = ACE_OS::snprintf (buf, BUFSIZ, "count = %d\n", count);
@@ -298,10 +314,12 @@ Counting_Service::read ()
               count));
 
   if (this->peer ().send_n (buf, n) != n)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("send_n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("send_n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -322,10 +340,12 @@ Counting_Service::inc ()
                      (void *) &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("read")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("read")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) incrementing count from %d to %d\n"),
@@ -337,10 +357,12 @@ Counting_Service::inc ()
                       (const void *) &count,
                       sizeof count,
                       0) != static_cast<ssize_t> (sizeof count))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("write")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("write")),
+                        -1);
+    }
   return 0;
 }
 
@@ -367,7 +389,9 @@ Counting_Service::handle_input (ACE_HANDLE)
   bytes = this->peer ().recv (buf, len);
 
   if (bytes <= 0 || buf[0] == static_cast<char> (EOF))
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       buf[bytes] = '\0';
@@ -380,13 +404,19 @@ Counting_Service::handle_input (ACE_HANDLE)
       if (ACE_OS::strncmp (buf,
                            "read",
                            4) == 0)
-        return this->read ();
+        {
+          return this->read ();
+        }
       // Increment the current value in the file.
       else if (ACE_OS::strncmp (buf, "inc", 3) == 0)
-        return this->inc ();
+        {
+          return this->inc ();
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) no match...\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) no match...\n")));
+        }
       return 0;
     }
 }
@@ -486,10 +516,12 @@ client (void *arg)
                   i));
       if (connector.connect (stream,
                              server_addr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("open")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("open")),
+                            0);
+        }
       command = "inc";
       command_len = std::strlen (command);
 
@@ -497,25 +529,31 @@ client (void *arg)
       if (stream.send (4,
                        &command_len, sizeof command_len,
                        command, command_len) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("send")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("send")),
+                            0);
+        }
       command = "read";
       command_len = std::strlen (command);
 
       if (stream.send (4,
                        &command_len, sizeof command_len,
                        command, command_len) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("send")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("send")),
+                            0);
+        }
       else if (stream.recv (buf, sizeof buf) <= 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("recv")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("recv")),
+                            0);
+        }
 #else
       ACE_UNUSED_ARG (command_len);
 #endif
@@ -524,10 +562,12 @@ client (void *arg)
       //             i, buf));
 
       if (stream.close () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("close")),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("close")),
+                            0);
+        }
     }
 
   command = "read";
@@ -535,24 +575,30 @@ client (void *arg)
   ssize_t bytes_read = 0;
 
   if (connector.connect (stream, server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        0);
+    }
 #ifndef ACE_LACKS_VA_FUNCTIONS
   else if (stream.send (4,
                         &command_len, sizeof command_len,
                         command, command_len) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send")),
+                        0);
+    }
 #endif
   else if ((bytes_read = stream.recv (buf, sizeof buf)) <= 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("recv")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("recv")),
+                        0);
+    }
   else
     {
       // Null terminate buf to avoid an uninitialized memory read in
@@ -576,10 +622,12 @@ client (void *arg)
     }
 
   if (stream.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("close")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("close")),
+                        0);
+    }
 
   // Remove the filename.
   ACE_OS::unlink (OPTIONS::instance ()->filename ());
@@ -618,10 +666,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Process_Strategy_Test"));
 
   if (OPTIONS::instance ()->parse_args (argc, argv) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("parse_args")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("parse_args")),
+                        -1);
+    }
 
 #ifndef ACE_LACKS_ACCEPT
 
@@ -637,10 +687,12 @@ run_main (int argc, ACE_TCHAR *argv[])
                      nullptr,
                      OPTIONS::instance ()->concurrency_strategy ()) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,

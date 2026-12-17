@@ -50,9 +50,13 @@ Invocation::init (const char * text, size_t offset, Thread *thread)
   }
 
   if( ACE_OS::strstr(text,"Request") == nullptr)
-    this->repl_octets_ = new GIOP_Buffer(text, offset, thread, this);
+    {
+      this->repl_octets_ = new GIOP_Buffer(text, offset, thread, this);
+    }
   else
+  {
     this->req_octets_  = new GIOP_Buffer(text, offset, thread, this);
+  }
   return true;
 }
 

@@ -98,7 +98,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::power2bits (int n,
 {
   int max = (1 << max_bits) - 1;
   if (n > max)
-    return max_bits;
+    {
+      return max_bits;
+    }
 
   // count the bits in n.
   int i = 0;
@@ -111,15 +113,21 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::power2bits (int n,
   while (tmp != 0);
 
   if (i <= min_bits)
-    return min_bits;
+    {
+      return min_bits;
+    }
 
   // Which is nearest?
   int a = (1 << i) - n;
   int b = (1 << (i - 1)) - n;
   if (b < 0)
-    b = -b;
+    {
+      b = -b;
+    }
   if (b < a)
-    return i - 1;
+    {
+      return i - 1;
+    }
   return i;
 }
 
@@ -217,7 +225,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_spoke_node
        n = n->get_next ())
     {
       if (n->get_timer_id () == timer_id)
-        return n;
+        {
+          return n;
+        }
     }
   return nullptr;
 }
@@ -229,14 +239,18 @@ ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_id) const
 {
   if (timer_id == -1)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // Search the spoke where timer_id was originally scheduled
   u_int spoke_mask = this->spoke_count_ - 1;
   u_int start = timer_id & spoke_mask;
   ACE_Timer_Node_T<TYPE> *n = this->find_spoke_node (start, timer_id);
   if (n != nullptr)
-    return n;
+    {
+      return n;
+    }
 
   //ACELIB_ERROR((LM_ERROR, "Node not found in original spoke.\n"));
 
@@ -247,7 +261,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_i
         { // already searched this one
           n = this->find_spoke_node (i, timer_id);
           if (n != nullptr)
-            return n;
+            {
+              return n;
+            }
         }
     }
 
@@ -276,7 +292,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::earliest_time () const
   ACE_TRACE ("ACE_Timer_Wheel_T::earliest_time");
   ACE_Timer_Node_T<TYPE> *n = this->get_first_i ();
   if (n != nullptr)
-    return n->get_timer_value ();
+    {
+      return n->get_timer_value ();
+    }
   return ACE_Time_Value::zero;
 }
 
@@ -306,7 +324,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
   ACE_Timer_Node_T<TYPE> *root = this->spokes_[spoke];
 
   if (root == root->get_next ())
-    root->set_act(nullptr);
+    {
+      root->set_act(nullptr);
+    }
 
   // This field is used as a counter instead of a timer_id.
   long cnt = root->get_timer_id ();
@@ -340,7 +360,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
       // starts over.
       long id = (cnt << this->spoke_bits_) | spoke;
       if (0 == this->find_spoke_node (spoke, id))
-        return id;
+        {
+          return id;
+        }
     }
 
   return -1; // We did our best, but the spoke is full.
@@ -417,7 +439,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
 {
   // See if we need to update the earliest time
   if (this->is_empty() || expire < this->earliest_time ())
-    this->earliest_spoke_ = spoke;
+    {
+      this->earliest_spoke_ = spoke;
+    }
 
   ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
   ACE_Timer_Node_T<TYPE>* last = root->get_prev ();
@@ -439,7 +463,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
   // scheduled for exactly the same time
   ACE_Timer_Node_T<TYPE> *p = root->get_prev ();
   while (p != root && p->get_timer_value () > expire)
-    p = p->get_prev ();
+    {
+      p = p->get_prev ();
+    }
 
   // insert after
   n->set_prev (p);
@@ -509,7 +535,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
                 {
                   ++num_canceled;
                   if (n == first)
-                    recalc = 1;
+                    {
+                      recalc = 1;
+                    }
 
                   ACE_Timer_Node_T<TYPE>* tmp = n;
                   n = n->get_next ();
@@ -524,7 +552,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
         }
 
       if (recalc)
-        this->recalc_earliest (last);
+        {
+          this->recalc_earliest (last);
+        }
     }
 
   // Call the close hooks.
@@ -600,7 +630,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
       this->cancel_i (n);
 
       if (recalc)
-        this->recalc_earliest (last);
+        {
+          this->recalc_earliest (last);
+        }
 
       return 1;
     }
@@ -627,7 +659,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
 {
   // This is possible because we use a count for is_empty()
   if (this->is_empty ())
-    return;
+    {
+      return;
+    }
 
   ACE_Time_Value et = ACE_Time_Value::zero;
   u_int es = 0;
@@ -653,7 +687,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
             }
         }
       if (++spoke >= this->spoke_count_)
-        spoke = 0;
+        {
+          spoke = 0;
+        }
     }
 
   this->earliest_spoke_ = es;
@@ -750,7 +786,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
   ACE_Timer_Node_T<TYPE>* root = this->spokes_[this->earliest_spoke_];
   ACE_Timer_Node_T<TYPE>* first = root->get_next ();
   if (first != root)
-    return first;
+    {
+      return first;
+    }
   return nullptr;
 }
 
@@ -872,14 +910,20 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
 ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::next ()
 {
   if (this->isdone())
-    return;
+    {
+      return;
+    }
 
   ACE_Timer_Node_T<TYPE>* n = this->current_node_->get_next ();
   ACE_Timer_Node_T<TYPE>* root = this->timer_wheel_.spokes_[this->spoke_];
   if (n == root)
-    this->goto_next (this->spoke_ + 1);
+    {
+      this->goto_next (this->spoke_ + 1);
+    }
   else
-    this->current_node_ = n;
+    {
+      this->current_node_ = n;
+    }
 }
 
 /// Helper class for common functionality of next() and first()

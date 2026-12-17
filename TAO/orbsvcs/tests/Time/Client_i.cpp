@@ -179,10 +179,12 @@ Client_i::read_ior (ACE_TCHAR *filename)
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
   char *data = ior_buffer.read ();
@@ -287,10 +289,12 @@ Client_i::obtain_initial_references ()
     {
       // Initialize the naming services.
       if (my_name_client_.init (orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "[CLIENT] Process/Thread Id : (%P/%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "[CLIENT] Process/Thread Id : (%P/%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "DONE\n"));
@@ -317,10 +321,12 @@ Client_i::obtain_initial_references ()
       clerk_ = CosTime::TimeService::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (clerk_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "[CLIENT] Process/Thread Id : (%P/%t) Unable to Resolve "
-                           "Clerk Reference\n"),
-                           -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "[CLIENT] Process/Thread Id : (%P/%t) Unable to Resolve "
+                             "Clerk Reference\n"),
+                             -1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -348,7 +354,9 @@ Client_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->ior_)
         {
@@ -359,10 +367,12 @@ Client_i::init (int argc, ACE_TCHAR **argv)
           this->orb_->string_to_object (this->ior_);
 
           if (CORBA::is_nil (server_object.in ()))
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid ior <%C>\n",
-                               this->ior_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "invalid ior <%C>\n",
+                                 this->ior_),
+                                -1);
+            }
           this->clerk_ =
             CosTime::TimeService::_narrow (server_object.in ());
 

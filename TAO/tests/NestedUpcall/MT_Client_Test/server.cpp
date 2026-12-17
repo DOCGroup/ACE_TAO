@@ -137,9 +137,11 @@ MT_Object_Server::run ()
   int result = this->orb_manager_.run ();
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "NestedUpCalls_Server::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "NestedUpCalls_Server::run"),
+                        -1);
+    }
   return 0;
 }
 

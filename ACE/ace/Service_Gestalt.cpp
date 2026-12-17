@@ -54,12 +54,14 @@ ACE_Service_Type_Dynamic_Guard::ACE_Service_Type_Dynamic_Guard
 #endif
 {
     if (ACE::debug ())
+    {
         ACELIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("ACE (%P|%t) STDG::<ctor>, repo=%@")
                     ACE_TEXT(", name=%s - beginning at [%d]\n"),
                     &this->repo_,
                     this->name_,
                     this->repo_begin_));
+    }
 
   ACE_ASSERT (this->name_ != nullptr); // No name?
 }
@@ -78,9 +80,11 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
   if ((ret < 0 && ret != -2) || tmp == nullptr)
     {
       if (ACE::debug ())
+      {
         ACELIB_ERROR ((LM_WARNING,
                     ACE_TEXT ("ACE (%P|%t) STDG::<dtor> - Failed (%d) to find %s -> %@\n"),
                     ret, this->name_, tmp));
+      }
       return;
     }
 
@@ -90,6 +94,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       // the same name as our dummy.
 
       if (ACE::debug ())
+      {
         ACELIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
                     ACE_TEXT ("name=%s - updating dependents [%d - %d)\n"),
@@ -98,6 +103,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
                     this->name_,
                     this->repo_begin_,
                     this->repo_.current_size ()));
+      }
 
       // Relocate any services inserted since we were created.
       // Any (static, i.e. DLL = 0) services registered in
@@ -106,6 +112,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       this->repo_.relocate_i (this->repo_begin_, this->repo_.current_size (), tmp->dll());
 
       if (ACE::debug ())
+      {
         ACELIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
                     ACE_TEXT ("name=%s - loaded (type=%@, impl=%@, object=%@, active=%d)\n"),
@@ -116,6 +123,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
                     tmp->type (),
                     tmp->type ()->object (),
                     tmp->active ()));
+      }
     }
 }
 
@@ -160,7 +168,10 @@ ACE_Service_Gestalt::intrusive_remove_ref (ACE_Service_Gestalt* g)
   if (g != nullptr)
     {
       long tmp = --g->refcnt_;
-      if (tmp <= 0)  delete g;
+      if (tmp <= 0)
+        {
+          delete g;
+        }
       ACE_ASSERT (tmp >= 0);
     }
 }
@@ -168,7 +179,9 @@ ACE_Service_Gestalt::intrusive_remove_ref (ACE_Service_Gestalt* g)
 ACE_Service_Gestalt::~ACE_Service_Gestalt ()
 {
   if (this->svc_repo_is_owned_)
-    delete this->repo_;
+    {
+      delete this->repo_;
+    }
 
   this->repo_ =nullptr;
 
@@ -178,9 +191,11 @@ ACE_Service_Gestalt::~ACE_Service_Gestalt ()
   // Delete the dynamically allocated static_svcs instance.
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::~SG - this=%@, pss = %@\n"),
                 this, this->processed_static_svcs_));
+  }
 #endif
 
   if (this->processed_static_svcs_ &&
@@ -224,9 +239,11 @@ ACE_Service_Gestalt::ACE_Service_Gestalt (size_t size,
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::ctor - this = %@, pss = %@\n"),
                 this, this->processed_static_svcs_));
+  }
 #endif
 }
 
@@ -255,7 +272,9 @@ ACE_Service_Gestalt::init_i ()
     }
 
   if (init_svc_conf_file_queue () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -278,7 +297,9 @@ ACE_Service_Gestalt::load_static_svcs ()
       ACE_Static_Svc_Descriptor *ssd = *ssdp;
 
       if (this->process_directive (*ssd, 1) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 } /* load_static_svcs () */
@@ -290,7 +311,9 @@ ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const * name, ACE_Sta
   ACE_TRACE ("ACE_Service_Gestalt::find_static_svc_descriptor");
 
   if (this->static_svcs_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_Static_Svc_Descriptor **ssdp {};
   for (ACE_STATIC_SVCS_ITERATOR iter ( *this->static_svcs_);
@@ -314,7 +337,9 @@ ACE_Static_Svc_Descriptor const*
 ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const * name)
 {
   if (this->processed_static_svcs_ == nullptr || name == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   Processed_Static_Svc **pss {};
   for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
@@ -322,7 +347,9 @@ ACE_Service_Gestalt::find_processed_static_svc (ACE_TCHAR const * name)
        iter.advance ())
     {
       if (ACE_OS::strcmp ((*pss)->name_, name) == 0)
-        return (*pss)->assd_;
+        {
+          return (*pss)->assd_;
+        }
     }
   return nullptr;
 }
@@ -353,8 +380,10 @@ ACE_Service_Gestalt::add_processed_static_svc
   /// employ some lookup strategy to find it elsewhere.
 
   if (this->processed_static_svcs_ == nullptr)
+  {
     ACE_NEW (this->processed_static_svcs_,
              ACE_PROCESSED_STATIC_SVCS);
+  }
 
   Processed_Static_Svc **pss {};
   for (ACE_PROCESSED_STATIC_SVCS_ITERATOR iter (*this->processed_static_svcs_);
@@ -372,11 +401,13 @@ ACE_Service_Gestalt::add_processed_static_svc
   this->processed_static_svcs_->insert(tmp);
 
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::add_processed_static_svc, ")
                 ACE_TEXT ("repo=%@ - %s\n"),
                 this->repo_,
                 assd->name_));
+  }
 }
 
 /// Queues a static service object descriptor which, during open()
@@ -388,9 +419,11 @@ int
 ACE_Service_Gestalt::insert (ACE_Static_Svc_Descriptor *stsd)
 {
   if (this->static_svcs_ == nullptr)
+  {
     ACE_NEW_RETURN (this->static_svcs_,
                     ACE_STATIC_SVCS,
                     -1);
+  }
 
   return this->static_svcs_->insert (stsd);
 }
@@ -444,11 +477,13 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
         }
     }
   if (srp == nullptr)
+  {
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("ACE (%P|%t) ERROR: SG::initialize - service \'%s\'")
                        ACE_TEXT (" was not located.\n"),
                        svc_name),
                       -1);
+  }
 
   /// If initialization fails ...
   if (srp->type ()->init (args.argc (),
@@ -477,11 +512,13 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::initialize - repo=%@, name=%s")
                 ACE_TEXT (" - looking up in the repo\n"),
                 this->repo_,
                 stf->name ()));
+  }
 #endif
 
   ACE_Service_Type *srp {};
@@ -494,11 +531,13 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
     {
 #ifndef ACE_NLOGGING
       if (ACE::debug ())
+      {
         ACELIB_DEBUG ((LM_WARNING,
                     ACE_TEXT ("ACE (%P|%t) SG::initialize - repo=%@,")
                     ACE_TEXT (" name=%s - removing a pre-existing namesake.\n"),
                     this->repo_,
                     stf->name ()));
+      }
 #endif
       this->repo_->remove (stf->name ());
     }
@@ -514,6 +553,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
   // DLL_Manager was re-entrant we would have entered an infinite
   // recursion here.
   if (retv == -2 && srp->type () == nullptr)
+  {
     ACELIB_ERROR_RETURN ((LM_WARNING,
                        ACE_TEXT ("ACE (%P|%t) SG::initialize - repo=%@,")
                        ACE_TEXT (" name=%s - forward-declared; ")
@@ -522,6 +562,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
                        this->repo_,
                        stf->name ()),
                       -1);
+  }
 
   // Reserve a spot for the dynamic service by inserting an incomplete
   // service declaration, i.e. one that can not produce a service
@@ -569,11 +610,13 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type const *sr,
   ACE_TRACE ("ACE_Service_Gestalt::initialize");
 
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::initialize - repo=%@, name=%s")
                 ACE_TEXT (" - looking up in the repo\n"),
                 this->repo_,
                 sr->name ()));
+  }
 
   ACE_Service_Type *srp {};
   if (this->repo_->find (sr->name (),
@@ -610,12 +653,14 @@ ACE_Service_Gestalt::initialize_i (ACE_Service_Type const *sr,
 #ifndef ACE_NLOGGING
       // Not using LM_ERROR here to avoid confusing the test harness
       if (ACE::debug ())
+      {
         ACELIB_ERROR_RETURN ((LM_WARNING,
                            ACE_TEXT ("ACE (%P|%t) SG::initialize_i -")
                            ACE_TEXT (" repo=%@, name=%s - remove failed: %m\n"),
                            this->repo_,
                            sr->name ()),
                           -1);
+      }
 #endif
       return -1;
     }
@@ -625,12 +670,14 @@ ACE_Service_Gestalt::initialize_i (ACE_Service_Type const *sr,
 #ifndef ACE_NLOGGING
       // Not using LM_ERROR here to avoid confusing the test harness
       if (ACE::debug ())
+      {
         ACELIB_ERROR_RETURN ((LM_WARNING,
                            ACE_TEXT ("ACE (%P|%t) SG::initialize_i -")
                            ACE_TEXT (" repo=%@, name=%s - insert failed: %m\n"),
                            this->repo_,
                            sr->name ()),
                           -1);
+      }
 #endif
         return -1;
     }
@@ -646,7 +693,9 @@ ACE_Service_Gestalt::remove (ACE_TCHAR const svc_name[])
 {
   ACE_TRACE ("ACE_Service_Gestalt::remove");
   if (this->repo_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->repo_->remove (svc_name);
 }
@@ -661,7 +710,9 @@ ACE_Service_Gestalt::suspend (ACE_TCHAR const svc_name[])
 {
   ACE_TRACE ("ACE_Service_Gestalt::suspend");
   if (this->repo_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->repo_->suspend (svc_name);
 }
@@ -674,7 +725,9 @@ ACE_Service_Gestalt::resume (ACE_TCHAR const svc_name[])
 {
   ACE_TRACE ("ACE_Service_Gestalt::resume");
   if (this->repo_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->repo_->resume (svc_name);
 }
@@ -696,7 +749,9 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
                                           bool force_replace)
 {
   if (this->repo_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (!force_replace)
     {
@@ -717,7 +772,9 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
                                                   ssd.flags_,
                                                   gobbler);
   if (stp == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Service_Type *service_type {};
 
@@ -736,6 +793,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::process_directive_i, ")
                 ACE_TEXT ("repo=%@ - %s, dll=%s, force=%d\n"),
@@ -743,6 +801,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
                 ssd.name_,
                 (tmp_dll.dll_name_ == nullptr) ? ACE_TEXT ("<null>") : tmp_dll.dll_name_,
                 force_replace));
+  }
 #endif
 
   return this->repo_->insert (service_type);
@@ -755,6 +814,7 @@ ACE_Service_Gestalt::process_directives_i (ACE_Svc_Conf_Param *param)
 {
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::process_directives_i, ")
                 ACE_TEXT ("repo=%@ - %s\n"),
@@ -762,6 +822,7 @@ ACE_Service_Gestalt::process_directives_i (ACE_Svc_Conf_Param *param)
                 (param->type == ACE_Svc_Conf_Param::SVC_CONF_FILE)
                 ? ACE_TEXT ("<from file>")
                 : param->source.directive));
+  }
 #endif
 
   // Were we called in the context of the current instance?
@@ -788,7 +849,9 @@ ACE_Service_Gestalt::process_directives_i (ACE_Svc_Conf_Param *param)
       return param->yyerrno;
     }
   else
+  {
     return 0;
+  }
 }
 
 #else
@@ -797,10 +860,12 @@ ACE_XML_Svc_Conf *
 ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
 {
   if (xmldll.open (ACE_TEXT ("ACEXML_XML_Svc_Conf_Parser")) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("ACE (%P|%t) Failure to open ACEXML_XML_Svc_Conf_Parser: %p\n"),
-                       ACE_TEXT("ACE_Service_Config::get_xml_svc_conf")),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("ACE (%P|%t) Failure to open ACEXML_XML_Svc_Conf_Parser: %p\n"),
+                         ACE_TEXT("ACE_Service_Config::get_xml_svc_conf")),
+                        0);
+    }
 
   void * foo = xmldll.symbol (ACE_TEXT ("_ACEXML_create_XML_Svc_Conf_Object"));
   intptr_t const temp_p = reinterpret_cast<intptr_t> (foo);
@@ -808,10 +873,12 @@ ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
   ACE_XML_Svc_Conf::Factory factory = reinterpret_cast<ACE_XML_Svc_Conf::Factory> (temp_p);
 
   if (factory == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("ACE (%P|%t) Unable to resolve factory: %p\n"),
-                       xmldll.error ()),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("ACE (%P|%t) Unable to resolve factory: %p\n"),
+                         xmldll.error ()),
+                        0);
+    }
 
   return factory ();
 }
@@ -855,9 +922,11 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
       // Invalid svc.conf file.  We'll report it here and break out of
       // the method.
       if (ACE::debug ())
+      {
         ACELIB_DEBUG ((LM_ERROR,
                     ACE_TEXT ("ACE (%P|%t): %p\n"),
                     file));
+      }
 
       // Use stat to find out if the file exists.  I didn't use access()
       // because stat is better supported on most non-unix platforms.
@@ -867,7 +936,9 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
         // must not have permission to read it.
         errno = EPERM;
       else
+      {
         errno = ENOENT;
+      }
       result = -1;
     }
   else
@@ -886,7 +957,9 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
   std::unique_ptr<ACE_XML_Svc_Conf> xml_svc_conf (this->get_xml_svc_conf (dll));
 
   if (xml_svc_conf.get () == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return xml_svc_conf->parse_file (file);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */
@@ -899,10 +972,12 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::process_directive, repo=%@ - %s\n"),
                 this->repo_,
                 directive));
+  }
 #endif
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
@@ -917,7 +992,9 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
   std::unique_ptr<ACE_XML_Svc_Conf> xml_svc_conf (this->get_xml_svc_conf (dll));
 
   if (xml_svc_conf.get () == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Temporarily (for the duration of this call) make sure that *any* static
   // service registrations will happen with this instance. Such registrations
@@ -946,10 +1023,12 @@ ACE_Service_Gestalt::init_svc_conf_file_queue ()
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::init_svc_conf_file_queue ")
                 ACE_TEXT ("- this=%@, repo=%@\n"),
                 this, this->repo_));
+  }
 #endif
 
   return 0;
@@ -977,26 +1056,34 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::open_i - this=%@, ")
                 ACE_TEXT ("opened=%d, loadstatics=%d\n"),
                 this, this->is_opened_, this->no_static_svcs_));
+  }
 #endif
 
   // Guard against reentrant processing. For example,
   // if the singleton gestalt (ubergestalt) was already open,
   // do not open it again...
   if (this->is_opened_++ != 0)
-    return 0;
+    {
+      return 0;
+    }
 
   if (this->init_i () != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   u_long flags = log_msg->flags ();
 
   // Only use STDERR if the caller hasn't already set the flags.
   if (flags == 0)
-    flags = (u_long) ACE_Log_Msg::STDERR;
+    {
+      flags = (u_long) ACE_Log_Msg::STDERR;
+    }
 
   ACE_TCHAR const *key = logger_key;
 
@@ -1015,14 +1102,18 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   if (log_msg->open (program_name,
                      flags,
                      key) == -1)
+  {
     return -1;
+  }
 
   if (!ignore_debug_flag)
     {
       // If -d was included as a startup parameter, the user wants debug
       // information printed during service initialization.
       if (ACE::debug ())
-        ACE_Log_Msg::enable_debug_messages ();
+        {
+          ACE_Log_Msg::enable_debug_messages ();
+        }
       else
         // The user has requested no debugging info.
         ACE_Log_Msg::disable_debug_messages ();
@@ -1051,9 +1142,13 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
             {
               FILE *fp = ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r"));
               if (fp != nullptr)
-                ACE_OS::fclose(fp);
+                {
+                  ACE_OS::fclose(fp);
+                }
               else
+              {
                 add_default = false;
+              }
             }
         }
 
@@ -1075,7 +1170,9 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   // See if we need to load the static services.
   if (this->no_static_svcs_ == 0
       && this->load_static_svcs () == -1)
-    result = -1;
+    {
+      result = -1;
+    }
   else
     {
       result = this->process_directives ();
@@ -1083,8 +1180,13 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
         {
           int temp = this->process_commandline_directives ();
           if (temp == -1)
-            result = -1;
-          else result += temp;
+            {
+              result = -1;
+            }
+          else
+          {
+            result += temp;
+          }
         }
     }
 
@@ -1158,7 +1260,9 @@ ACE_Service_Gestalt::parse_args_i (int argc,
                        1); // Start at argv[1].
 
   if (this->init_svc_conf_file_queue () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   for (int c; (argc != 0) && ((c = get_opt ()) != -1); )
     switch (c)
@@ -1168,10 +1272,12 @@ ACE_Service_Gestalt::parse_args_i (int argc,
         break;
       case 'f':
         if (this->svc_conf_file_queue_->enqueue_tail (ACE_TString (get_opt.opt_arg ())) == -1)
+        {
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p\n"),
                              ACE_TEXT ("enqueue_tail")),
                             -1);
+        }
         ignore_default_svc_conf_file = true;
         break;
       case 'k':
@@ -1196,16 +1302,20 @@ ACE_Service_Gestalt::parse_args_i (int argc,
           }
 
         if (this->svc_queue_->enqueue_tail (ACE_TString (get_opt.opt_arg ())) == -1)
+        {
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p\n"),
                              ACE_TEXT ("enqueue_tail")),
                             -1);
+        }
         break;
       default:
         if (ACE::debug ())
+        {
           ACELIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("ACE (%P|%t) %c is not a ACE_Service_Config option\n"),
                       c));
+        }
       }
 
   return 0;
@@ -1233,7 +1343,9 @@ ACE_Service_Gestalt::process_directives (bool )
     {
       int result = this->process_file (sptr->fast_rep ());
       if (result < 0)
-        return result;
+        {
+          return result;
+        }
       failed += result;
     }
 
@@ -1247,7 +1359,9 @@ ACE_Service_Gestalt::close ()
   ACE_TRACE ("ACE_Service_Gestalt::close");
 
   if (!this->is_opened_ || --this->is_opened_ != 0)
-    return 0;
+    {
+      return 0;
+    }
 
   // Delete the list fo svc.conf files
   delete this->svc_conf_file_queue_;
@@ -1269,13 +1383,17 @@ ACE_Service_Gestalt::close ()
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
+  {
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE (%P|%t) SG::close - complete this=%@, repo=%@, owned=%d\n"),
                 this, this->repo_, this->svc_repo_is_owned_));
+  }
 #endif
 
   if (this->svc_repo_is_owned_)
-    delete this->repo_;
+    {
+      delete this->repo_;
+    }
 
   this->repo_ = nullptr;
 

@@ -125,8 +125,10 @@ Client::Client (ACE_INET_Addr const &addr,
     {
       if (ACE_Reactor::instance ()->register_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "ACE_Reactor::register_handler: Client\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ACE_Reactor::register_handler: Client\n"));
+        }
     }
 }
 
@@ -149,9 +151,11 @@ Client::handle_input (ACE_HANDLE)
   ssize_t n = endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "handle_input"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "handle_input"));
+    }
   else
     ACE_DEBUG ((LM_DEBUG,
                 "(%P|%t) buf of size %d = %*s\n",
@@ -236,17 +240,23 @@ Client::run ()
     {
       timer.start ();
       if (this->send (sbuf, bufsz) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "send"), -1);
+      }
 
       if ((n = get_response (rbuf, bufsz)) <= 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "get_response"), -1);
+      }
 
       timer.stop ();
 
       if (n <= 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "\nTrouble receiving from socket!\n\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "\nTrouble receiving from socket!\n\n"),
+                            -1);
+        }
 
       timer.elapsed_time (sample);     // in nanoseconds.
 
@@ -370,9 +380,11 @@ Client::run ()
         }
       Dist[d] += 1;
       if (logfile)
-        ACE_OS::fprintf (sampfp,
-                         "%u\n",
-                         ACE_U64_TO_U32 (Samples[i]));
+        {
+          ACE_OS::fprintf (sampfp,
+                           "%u\n",
+                           ACE_U64_TO_U32 (Samples[i]));
+        }
     }
 
   if (logfile)
@@ -450,9 +462,11 @@ Client::shutdown ()
     {
       if (ACE_Reactor::instance ()->remove_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ACE_Reactor::remove_handler: Client\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ACE_Reactor::remove_handler: Client\n"),
+                            -1);
+        }
     }
 
   return n;
@@ -488,8 +502,10 @@ Server::Server (ACE_INET_Addr const &addr)
       if (ACE_Reactor::instance ()->register_handler
           (this,
            ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "ACE_Reactor::register_handler: Server\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ACE_Reactor::register_handler: Server\n"));
+        }
     }
 }
 
@@ -512,9 +528,11 @@ Server::handle_input (ACE_HANDLE)
   ssize_t n = endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
-    ACE_DEBUG ((LM_ERROR,
-                "%p\n",
-                "handle_input: recv"));
+    {
+      ACE_DEBUG ((LM_ERROR,
+                  "%p\n",
+                  "handle_input: recv"));
+    }
 
   // Send the message back as the response.
   if (endpoint_.send (buf, n, from_addr) == n)
@@ -525,9 +543,11 @@ Server::handle_input (ACE_HANDLE)
             {
               if (ACE_Reactor::instance ()->remove_handler
                   (this, ACE_Event_Handler::READ_MASK) == -1)
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   "ACE_Reactor::remove_handler: server\n"),
-                                  -1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     "ACE_Reactor::remove_handler: server\n"),
+                                    -1);
+                }
 
               ACE_Reactor::end_event_loop ();
             }
@@ -580,9 +600,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         case 'w':
           window = ACE_OS::atoi (getopt.opt_arg ());
           if (window < 2)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Invalid window!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Invalid window!\n\n"),
+                                1);
+            }
           break;
         case 'f':
           ACE_OS::strcpy (datafile, getopt.opt_arg ());
@@ -602,9 +624,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         case 'n':
           nsamples = ACE_OS::atoi (getopt.opt_arg ());
           if (nsamples <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nIterations must be greater than 0!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nIterations must be greater than 0!\n\n"),
+                                1);
+            }
           break;
         case 'a':
           use_reactor = 1;
@@ -613,26 +637,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           so_bufsz = ACE_OS::atoi (getopt.opt_arg ());
 
           if (so_bufsz <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nInvalid socket buffer size!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nInvalid socket buffer size!\n\n"),
+                                1);
+            }
           break;
         case 'I':
           usdelay = ACE_OS::atoi (getopt.opt_arg ());
 
           if (usdelay == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: bad usdelay: %s\n",
-                               argv[0],
-                               getopt.opt_arg ()),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: bad usdelay: %s\n",
+                                 argv[0],
+                                 getopt.opt_arg ()),
+                                1);
+            }
           break;
         case 'p':
           dstport = ACE_OS::atoi (getopt.opt_arg ());
           if (dstport <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nInvalid port number!\n\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nInvalid port number!\n\n"),
+                                1);
+            }
           break;
         case 't':
           server = 0;

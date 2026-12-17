@@ -164,9 +164,11 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
       int const resolve_result = ns_context.resolve (w_name, w_value, type_out);
       if (resolve_result != result)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Error, resolve result not equal to resutlt (%d != %d)\n"),
-                    resolve_result, result));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Error, resolve result not equal to resutlt (%d != %d)\n"),
+                      resolve_result, result));
+        }
 
       char *l_value = w_value.char_rep ();
 
@@ -176,12 +178,16 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
           if (ns_context.name_options ()->debug ())
             {
               if (type_out)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("Name: %C\tValue: %C\tType: %C\n"),
-                            name, l_value, type_out));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("Name: %C\tValue: %C\tType: %C\n"),
+                              name, l_value, type_out));
+                }
               else
-                ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Name: %C\tValue: %C\n"),
-                            name, l_value));
+                {
+                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Name: %C\tValue: %C\n"),
+                              name, l_value));
+                }
             }
 
           if (type_out)

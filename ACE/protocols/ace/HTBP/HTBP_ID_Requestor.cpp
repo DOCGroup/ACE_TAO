@@ -38,21 +38,25 @@ ACE::HTBP::ID_Requestor::connect_to_server (ACE_SOCK_Stream *cli_stream)
       int port_sep = 0;
       int sep = 0;
       if (host_start == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
-                           ACE_TEXT("connect_to_server: ")
-                           ACE_TEXT("invalid URL: \"%s\"\n"),
-                           url_.c_str()),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
+                             ACE_TEXT("connect_to_server: ")
+                             ACE_TEXT("invalid URL: \"%s\"\n"),
+                             url_.c_str()),
+                            -1);
+        }
       port_sep = url_.find (ACE_TEXT(":"),(size_t)host_start);
       sep = url_.find (ACE_TEXT("/"),(size_t)host_start);
       if (sep == -1 || sep == host_start +1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
-                           ACE_TEXT("connect_to_server: ")
-                           ACE_TEXT("invalid URL: \"%s\"\n"),
-                           url_.c_str()),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
+                             ACE_TEXT("connect_to_server: ")
+                             ACE_TEXT("invalid URL: \"%s\"\n"),
+                             url_.c_str()),
+                            -1);
+        }
       if (port_sep == -1)
         {
           port_sep = sep;
@@ -65,12 +69,14 @@ ACE::HTBP::ID_Requestor::connect_to_server (ACE_SOCK_Stream *cli_stream)
   ACE_SOCK_Connector con;
   if (con.connect (*cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
-                       ACE_TEXT("connect_to_server: ")
-                       ACE_TEXT("%p\n"),
-                       ACE_TEXT("socket connect")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
+                         ACE_TEXT("connect_to_server: ")
+                         ACE_TEXT("%p\n"),
+                         ACE_TEXT("socket connect")),
+                        -1);
+    }
   return 0;
 }
 
@@ -84,10 +90,12 @@ ACE::HTBP::ID_Requestor::send_request (ACE_SOCK_Stream *cli_stream)
                    ACE_TEXT_ALWAYS_CHAR(url_.c_str()));
   int result = cli_stream->send_n (buffer,ACE_OS::strlen(buffer));
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
-                       ACE_TEXT("send_request %p\n"),
-                       ACE_TEXT("socket send")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P|%t) ACE::HTBP::ID_Requestor::")
+                         ACE_TEXT("send_request %p\n"),
+                         ACE_TEXT("socket send")), -1);
+    }
   return 0;
 }
 
@@ -95,12 +103,16 @@ ACE_TCHAR *
 ACE::HTBP::ID_Requestor::get_HTID ()
 {
   if (ACE::HTBP::ID_Requestor::htid_.length() != 0)
+  {
     return ACE::HTBP::ID_Requestor::htid_.rep();
+  }
 
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, ACE::HTBP::ID_Requestor::htid_lock_, nullptr);
 
   if (ACE::HTBP::ID_Requestor::htid_.length() != 0)
+  {
     return ACE::HTBP::ID_Requestor::htid_.rep();
+  }
 
   ACE_SOCK_Stream cli_stream;
   ACE_TCHAR * htid {};
@@ -125,9 +137,13 @@ ACE::HTBP::ID_Requestor::get_HTID ()
       ACE_CString answer ((char *)recv_buf.iov_base,recv_buf.iov_len);
       ACE_CString::size_type start = answer.rfind (ACE_TEXT('\n'));
       if (start == ACE_CString::npos)
-        start = 0;
+        {
+          start = 0;
+        }
       else
-        start++;
+        {
+          start++;
+        }
       ACE::HTBP::ID_Requestor::htid_ = ACE_TEXT_CHAR_TO_TCHAR(answer.substr (start).c_str());
       htid = ACE::HTBP::ID_Requestor::htid_.rep();
     }

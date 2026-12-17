@@ -23,7 +23,9 @@ run_main (int, ACE_TCHAR *[])
   ACE_Arg_Shifter shifter1 (argl, args1);
 
   if (!shifter1.is_anything_left ())
+  {
     ACE_ERROR ((LM_ERROR, "is_anything_left() returned 0 at start.\n"));
+  }
 
   const int test_argc_size2 = 4;
   int arg2 = test_argc_size2;

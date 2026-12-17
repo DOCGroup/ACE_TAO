@@ -145,7 +145,9 @@ TestThread (void *arg)
           C_var b = C::_narrow (obj.in ());
           A_var tmp = b->makeA ();
           if (i % 50 == 0)
+          {
             ACE_DEBUG ((LM_INFO, "(%t) collocated call returned\n"));
+          }
         }
     }
   catch (CORBA::Exception const &ex)

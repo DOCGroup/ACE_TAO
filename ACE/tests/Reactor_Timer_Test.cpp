@@ -72,7 +72,9 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
 {
   long current_count = static_cast<long> (reinterpret_cast<size_t> (arg));
   if (current_count >= 0)
+  {
     ACE_TEST_ASSERT (current_count == the_count);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("[%@] Timer id %q with count #%d|%q timed out at %q!\n"),
@@ -96,8 +98,10 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
       int result = ACE_Reactor::instance ()->reset_timer_interval (this->timer_id (),
                                                                    std::chrono::seconds {the_count + 1});
       if (result == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Error resetting timer interval\n")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Error resetting timer interval\n")));
+        }
     }
   the_count += (1 + odd);
   return 0;
@@ -196,8 +200,10 @@ test_canceling_odd_timers ()
         int result =
           ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
         if (result == -1)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Error cancelling timer\n")));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("Error cancelling timer\n")));
+          }
       }
 
   while (!done)

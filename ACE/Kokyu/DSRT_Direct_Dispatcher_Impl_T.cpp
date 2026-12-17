@@ -48,8 +48,10 @@ DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                   "(%t|%T) cannot activate scheduler thread in RT mode."
                   "Trying in non RT mode\n"));
       if (this->activate (this->non_rt_thr_flags_) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t|%T) cannot activate scheduler thread\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t|%T) cannot activate scheduler thread\n"));
+        }
     }
 }
 

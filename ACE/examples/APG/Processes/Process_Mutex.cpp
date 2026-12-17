@@ -68,12 +68,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   pida, pidb));
 
       if (processa.wait () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("processa wait")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("processa wait")), -1);
+        }
 
       if (processb.wait () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("processb wait")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("processb wait")), -1);
+        }
     }
 
   return 0;

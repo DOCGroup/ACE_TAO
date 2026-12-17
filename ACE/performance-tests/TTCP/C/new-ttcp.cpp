@@ -425,7 +425,9 @@ main (int argc, char *argv[])
 
           if (acceptor_factory.accept (connection_stream,
                                       (ACE_Addr *) &remote_address) == -1)
-            perror ("acceptor accept"), exit (1);
+            {
+              perror ("acceptor accept"), exit (1);
+            }
 
           // set the window size
           if (sockbufsize)
@@ -523,7 +525,9 @@ main (int argc, char *argv[])
 
           cnt = recv_n (& (message_buf->data_), message_buf->size_);
           if (cnt != message_buf->size_)
-            ACE_ERROR_RETURN ((LM_ERROR, "recv data failed\n"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "recv data failed\n"), -1);
+            }
 
           numCalls++;
           nbytes += cnt;
@@ -571,7 +575,9 @@ main (int argc, char *argv[])
       ACE_OS::sprintf (filename, "%s.results", title);
       fd = fopen(filename, "a+");
       if (new_line)
-        fprintf(fd, "\n  -l %ldk \t", data_buf_len/1024);
+        {
+          fprintf(fd, "\n  -l %ldk \t", data_buf_len/1024);
+        }
       tmp = ((double) nbytes) / realt;
       fprintf(fd, "%.2f ", tmp * 8.0 / 1024.0 / 1024.0);
       fclose(fd);
@@ -619,7 +625,9 @@ send_n (const void *buf, int len)
   for (bytes_written = 0; bytes_written < len; bytes_written += n)
     if ((n = write (connection_descriptor, static_cast<char const *> (buf) + bytes_written,
          len - bytes_written)) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return bytes_written;
 }
@@ -633,7 +641,9 @@ recv_n (void *buf, int len)
   for (bytes_read = 0; bytes_read < len; bytes_read += n)
     if ((n = read (connection_descriptor, static_cast<char *> (buf) + bytes_read,
          len - bytes_read)) == -1)
-      return -1;
+      {
+        return -1;
+      }
     else if (n == 0)
       {
         break;

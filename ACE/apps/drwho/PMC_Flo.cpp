@@ -22,8 +22,10 @@ int
 PMC_Flo::encode (char *packet, int &packet_length)
 {
   if (Options::get_opt (Options::DEBUGGING) != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "in PMC_Flo::encode"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "in PMC_Flo::encode"));
+    }
 
   ACE_NEW_RETURN (this->ss,
                   BS_Client,

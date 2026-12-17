@@ -50,9 +50,11 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Unable to initialize the POA.\n")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Unable to initialize the POA.\n")),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -92,11 +94,13 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         {
           FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
           if (output_file == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Cannot open output file ")
-                               ACE_TEXT ("for writing IOR: %s"),
-                               ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file ")
+                                 ACE_TEXT ("for writing IOR: %s"),
+                                 ior_output_file),
+                                1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }

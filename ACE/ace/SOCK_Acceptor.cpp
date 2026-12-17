@@ -271,7 +271,9 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                     IPV6_V6ONLY,
                                     (char *)&setting,
                                     sizeof (setting)))
-        error = 1;
+        {
+          error = 1;
+        }
       else
         // We probably don't need a bind_port written here.
         // There are currently no supported OS's that define
@@ -318,7 +320,9 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
   else if (ACE_OS::bind (this->get_handle (),
                          static_cast<sockaddr *> (local_sap.get_addr ()),
                          local_sap.get_size ()) == -1)
-    error = 1;
+    {
+      error = 1;
+    }
 
   if (error != 0
       || ACE_OS::listen (this->get_handle (),
@@ -389,9 +393,11 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   backlog,
                   protocol,
                   ipv6_only) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_SOCK_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+    }
 }
 
 // General purpose routine for performing server ACE_SOCK creation.
@@ -451,9 +457,11 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   backlog,
                   protocol,
                   ipv6_only) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_SOCK_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+    }
 }
 
 int

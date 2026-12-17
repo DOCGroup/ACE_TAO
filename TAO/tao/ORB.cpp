@@ -833,7 +833,9 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
             ACE_OS::getenv (env_service_port[mcast_service_id]);
 
           if (port_number != nullptr)
-            port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+            {
+              port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+            }
           else
           {
             port = default_service_port[mcast_service_id];
@@ -1195,10 +1197,12 @@ namespace TAO
               return oc->configuration ();
 
           if (TAO_debug_level > 0)
+            {
               TAOLIB_ERROR ((LM_ERROR,
               ACE_TEXT ("ERROR: Unable to find ORB: %s. Invalid shared ")
               ACE_TEXT ("configuration argument \"%s\"\n"),
                 orbid.c_str (), arg));
+            }
 
           throw ::CORBA::BAD_PARAM
             (CORBA::SystemException::_tao_minor_code
@@ -1209,9 +1213,11 @@ namespace TAO
 
       // Unknown value
       if (TAO_debug_level > 0)
+        {
             TAOLIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("ERROR: -ORBGestalt unknown value <%s>\n"),
                         orbconfig_string.c_str()));
+        }
 
       throw ::CORBA::BAD_PARAM
           (CORBA::SystemException::_tao_minor_code
@@ -1518,10 +1524,12 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       if (CORBA::is_nil (obj) || obj->_stubobj () == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Nil object reference or TAO_Stub ")
-                        ACE_TEXT ("pointer is zero when converting\n")
-                        ACE_TEXT ("object reference to URL IOR.\n")));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Nil object reference or TAO_Stub ")
+                          ACE_TEXT ("pointer is zero when converting\n")
+                          ACE_TEXT ("object reference to URL IOR.\n")));
+            }
 
           throw ::CORBA::MARSHAL (
             CORBA::SystemException::_tao_minor_code (
@@ -1543,9 +1551,11 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
         }
 
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
-                    ACE_TEXT ("object. No or only unknown profiles.\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
+                      ACE_TEXT ("object. No or only unknown profiles.\n")));
+        }
 
       throw ::CORBA::MARSHAL (
         CORBA::SystemException::_tao_minor_code (
@@ -1582,9 +1592,13 @@ CORBA::ORB::string_to_object (char const *str)
     }
 
   if (ACE_OS::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
-    return this->ior_string_to_object (str + sizeof ior_prefix - 1);
+    {
+      return this->ior_string_to_object (str + sizeof ior_prefix - 1);
+    }
   else
+  {
     return this->url_ior_string_to_object (str);
+  }
 }
 
 #if defined (ACE_USES_WCHAR)

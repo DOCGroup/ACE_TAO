@@ -56,10 +56,12 @@ Quoter_Server::init (int argc,
       int result = this->orb_manager_.init (argc, argv);
 
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "init"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "init"),
+                            -1);
+        }
 
       // Copy them, because parse_args expects them there.
       this->argc_ = argc;
@@ -69,7 +71,9 @@ Quoter_Server::init (int argc,
       this->argv_ = new ACE_TCHAR *[argc];
 
       for (i = 0; i < argc; i++)
-        this->argv_[i] = argv[i];
+        {
+          this->argv_[i] = argv[i];
+        }
 
       this->parse_args ();
 
@@ -116,7 +120,9 @@ Quoter_Server::init (int argc,
 
       // Print the IOR.
       if (this->debug_level_ >= 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter Server: IOR is: <%C>\n", quoter_Factory_ior.in ()));
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -143,9 +149,11 @@ Quoter_Server::init_naming_service ()
         orb_ptr->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                                       " (%P|%t) Unable to resolve the Name Service.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                                         " (%P|%t) Unable to resolve the Name Service.\n"),
+                            -1);
+        }
 
       exception_message = "While narrowing naming context";
       namingContext_var_ =
@@ -186,8 +194,10 @@ int
 Quoter_Server::run ()
 {
   if (this->debug_level_ >= 1)
-    ACE_DEBUG ((LM_DEBUG,
-                "\nQuoter Example: Quoter_Server is running\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nQuoter Example: Quoter_Server is running\n"));
+    }
 
   orb_manager_.orb()->run ();
 
@@ -204,11 +214,15 @@ Quoter_Server::~Quoter_Server ()
       factory_name[0].id = CORBA::string_dup ("IDL_Quoter");
       factory_name[1].id = CORBA::string_dup ("Quoter_Factory");
       if (!CORBA::is_nil (this->namingContext_var_.in ()))
+      {
         this->namingContext_var_->unbind (factory_name);
+      }
 
       factory_name.length (1);
       if (!CORBA::is_nil (this->namingContext_var_.in ()))
+      {
         this->namingContext_var_->unbind (factory_name);
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -230,7 +244,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result = quoter_server.init (argc, argv);
 
       if (result == -1)
+      {
         return 1;
+      }
 
       quoter_server.run ();
     }

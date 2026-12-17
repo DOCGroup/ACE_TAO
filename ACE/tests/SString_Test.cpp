@@ -66,9 +66,11 @@ int testIterator()
     }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("advance () failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("advance () failed")),
+                         1);
+    }
 
   // Use the prefix operator to count number of characters.
   count = 0;
@@ -78,9 +80,11 @@ int testIterator()
     }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("++ operator failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("++ operator failed")),
+                         1);
+    }
 
   count = 0;
 
@@ -91,16 +95,20 @@ int testIterator()
   }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("end () failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("end () failed")),
+                         1);
+    }
 
   ACE_CString::iterator iter1 (s1);
 
   if (*iter1 != s1[0])
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("dereference operator failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("dereference operator failed")),
+                         1);
+    }
 
   return 0;
 }
@@ -117,9 +125,11 @@ int testConstIterator()
     }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("advance () failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("advance () failed")),
+                         1);
+    }
 
   // Use the prefix operator to count number of characters.
   count = 0;
@@ -129,9 +139,11 @@ int testConstIterator()
     }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("++ operator failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("++ operator failed")),
+                         1);
+    }
 
   count = 0;
 
@@ -142,16 +154,20 @@ int testConstIterator()
   }
 
   if (count != s1.length ())
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("end () failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("end () failed")),
+                         1);
+    }
 
   ACE_CString::const_iterator iter1 (s1);
 
   if (*iter1 != s1[0])
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("dereference operator failed")),
-                       1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("dereference operator failed")),
+                         1);
+    }
 
   return 0;
 }
@@ -212,7 +228,9 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString zero_size_string (s1.c_str (), 0, nullptr, true);
 
     if (ACE_CString::npos == 0)
+    {
       ACE_ERROR((LM_ERROR,"Set #1: npos is incorrect.\n"));
+    }
 
     // Not equal comparisons. Error if they are equal
     if (s1 == s2)
@@ -801,7 +819,9 @@ run_main (int, ACE_TCHAR *[])
 
     s11.fast_clear ();
     if (s11.length () != 0)
+    {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("fast_clear didn't yield 0 length\n")));
+    }
   }
 
   {
@@ -817,7 +837,9 @@ run_main (int, ACE_TCHAR *[])
       sstr.substring (2, 300);
 
     if (tmp.length () == 300)
+    {
       ACE_ERROR ((LM_ERROR, "SString substring\n"));
+    }
 
     // Constring an ACE_SString without a character pointer or from an
     // existing ACE_SString causes memory to be allocated that will not

@@ -88,9 +88,11 @@ Receiver::open (ACE_HANDLE handle,
 
   if (this->rs_.read (this->mb_,
                       read_size) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "Receiver::open: Failed to issue the read"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "Receiver::open: Failed to issue the read"));
+    }
 }
 
 void
@@ -129,9 +131,11 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 
       if (this->rs_.read (this->mb_,
                           read_size) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "Receiver::handle_read_stream: Failed to issue the read"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "Receiver::handle_read_stream: Failed to issue the read"));
+        }
 
       // Cancel the read.
 
@@ -140,9 +144,11 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 
       int ret_val = this->rs_.cancel ();
       if (ret_val == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "Receiver::handle_read_stream: Failed to cancel the read"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "Receiver::handle_read_stream: Failed to cancel the read"));
+        }
 
       ACE_DEBUG ((LM_DEBUG, "Asynch IO : Cancel : Result = %d\n",
                   ret_val));
@@ -206,9 +212,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (acceptor.open (ACE_INET_Addr (port),
                      read_size,
                      1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE:acceptor::open failed\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE:acceptor::open failed\n"),
+                        1);
+    }
 
   int success = 1;
 

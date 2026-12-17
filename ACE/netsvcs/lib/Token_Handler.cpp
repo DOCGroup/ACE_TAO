@@ -63,8 +63,10 @@ ACE_Token_Acceptor::init (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr server_addr;
 
   if (this->acceptor ().get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN
-      ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("get_remote_addr")), -1);
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("get_remote_addr")), -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("starting up Token Server at port %d on handle %H\n"),
@@ -104,9 +106,11 @@ ACE_Token_Handler::send_reply (ACE_UINT32 err)
   n = this->peer ().send (buf, len);
 
   if (n != (ssize_t) len)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p, expected len = %d, actual len = %d\n"),
-                       ACE_TEXT ("send failed"), len, n), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p, expected len = %d, actual len = %d\n"),
+                         ACE_TEXT ("send failed"), len, n), -1);
+    }
   else
     {
       return 0;
@@ -316,14 +320,18 @@ ACE_Token_Handler::get_proxy ()
 
       // Put the new_proxy in this client_id's collection.
       if (collection_.insert (*proxy) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("insert failed\n")), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("insert failed\n")), 0);
+        }
 
       // Delete our copy (one was created in the collection).
       delete proxy;
       proxy = collection_.is_member (token_request_.token_name ());
 
       if (proxy == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("is_member failed\n")), 0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("is_member failed\n")), 0);
+        }
 
       // Set the client_id (it was set to 1 since we're
       // single-threaded.
@@ -344,13 +352,17 @@ ACE_Token_Handler::create_proxy ()
     {
     case ACE_Tokens::RWLOCK:
       if (token_request_.proxy_type () == ACE_RW_Token::READER)
-        ACE_NEW_RETURN (proxy,
-                        ACE_TS_RLock (token_request_.token_name (), this),
-                        nullptr);
+        {
+          ACE_NEW_RETURN (proxy,
+                          ACE_TS_RLock (token_request_.token_name (), this),
+                          nullptr);
+        }
       else
-        ACE_NEW_RETURN (proxy,
-                        ACE_TS_WLock (token_request_.token_name (), this),
-                        nullptr);
+        {
+          ACE_NEW_RETURN (proxy,
+                          ACE_TS_WLock (token_request_.token_name (), this),
+                          nullptr);
+        }
       break;
     case ACE_Tokens::MUTEX:
       ACE_NEW_RETURN (proxy,

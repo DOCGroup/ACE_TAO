@@ -92,8 +92,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
-                                        lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
+                                          lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            }
                           l_index++;
                         }
                       else
@@ -128,8 +130,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
-                                        bands_[b_index].low, bands_[b_index].high));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
+                                          bands_[b_index].low, bands_[b_index].high));
+                            }
                           b_index++;
                         }
                       else
@@ -157,8 +161,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   arg_shifter.consume_arg ();
 
                   if (TAO_debug_level > 0)
-                    ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
-                                this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
+                                  this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    }
 
                   continue;
                 } /* ThreadPool */
@@ -357,7 +363,9 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   poa_policy_list[act_index] = activation_policy;
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "creating POA %C\n", POA_name_.c_str ()));
+  }
 
   // Get the POA Manager.
   PortableServer::POAManager_var poa_manager =

@@ -292,7 +292,9 @@ ACE_Registry_ImpExp::export_config (ACE_TCHAR const * filename)
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
       if (ACE_OS::fclose (out) < 0)
+      {
         result = -7;
+      }
     }
   return result;
 }
@@ -427,7 +429,9 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
       }
       sub_section += name;
       if (config_.open_section (section, name.fast_rep (), 0, sub_key))
+      {
         return -5;
+      }
       if (export_section (sub_key, sub_section.fast_rep (), out))
       {
         return -6;
@@ -609,7 +613,9 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
       if (ACE_OS::fclose (out) < 0)
+      {
         result = -7;
+      }
     }
   return result;
 }
@@ -731,7 +737,9 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
       }
       sub_section += name;
       if (config_.open_section (section, name.fast_rep (), 0, sub_key))
+      {
         return -5;
+      }
       if (export_section (sub_key, sub_section.fast_rep (), out))
       {
         return -6;

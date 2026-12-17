@@ -329,7 +329,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          location.in ());
 
       if (signal_handler.activate () != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // @@ There is a subtle race condition here.  If the signal
       //    handler thread shuts down the ORB before it is run, the

@@ -65,38 +65,50 @@ parse_args (int test_number,
   if (get_opt.long_option (ACE_TEXT ("flag"),
                            'f',
                            ACE_Get_Opt::NO_ARG) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option 'f'\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option 'f'\n")), 1);
+    }
 
   if (get_opt.long_option (ACE_TEXT ("requires_arg"),
                            'r',
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option 'r'\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option 'r'\n")), 1);
+    }
 
   if (get_opt.long_option (ACE_TEXT ("optional_arg"),
                            'o',
                            ACE_Get_Opt::ARG_OPTIONAL) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option 'o'\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option 'o'\n")), 1);
+    }
 
   if (get_opt.long_option (ACE_TEXT ("long_option"),
                            'l',
                            ACE_Get_Opt::ARG_OPTIONAL) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option 'l'\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option 'l'\n")), 1);
+    }
 
   if (get_opt.long_option (ACE_TEXT ("long_only"),
                            -11,
                            ACE_Get_Opt::ARG_REQUIRED) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option ")
-                       ACE_TEXT ("\"long_only\"\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option ")
+                         ACE_TEXT ("\"long_only\"\n")), 1);
+    }
 
   if (get_opt.long_option (ACE_TEXT ("long_no_arg")) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option ")
-                       ACE_TEXT ("\"long_no_arg\"\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option ")
+                         ACE_TEXT ("\"long_no_arg\"\n")), 1);
+    }
 
   // This is the special case of providing a non-alpha numeric corresponding
   // short option.  This lets you use the corresponding short option in a
@@ -105,9 +117,11 @@ parse_args (int test_number,
   if (get_opt.long_option (ACE_TEXT ("non_alpha-num_short"),
                            -10,
                            ACE_Get_Opt::ARG_OPTIONAL) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option ")
-                       ACE_TEXT ("\"non_alpha_short\"\n")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("  Unable to add long option ")
+                         ACE_TEXT ("\"non_alpha_short\"\n")), 1);
+    }
 
   // We print out the optstring here because adding long_options that
   // have corresponding short options that aren't yet present, are added.
@@ -124,7 +138,9 @@ parse_args (int test_number,
         case 0:
           // Long Option.
           if (!get_opt.long_option ())
+          {
             ACE_ERROR_RETURN ((LM_ERROR, "  Long option doesn't exist.\n"), 1);
+          }
 
           ACE_DEBUG ((LM_INFO, "   Found long option \"%s\" %s %s\n",
                       get_opt.long_option (),
@@ -202,8 +218,10 @@ parse_args (int test_number,
   // Print out the rest of the arguments left in the command line (if any).
   int index = 0;
   for (index = get_opt.opt_ind (); index < args.argc (); index++)
-    ACE_DEBUG ((LM_INFO, "   Found non-option argument \"%s\"\n",
-                args.argv ()[index]));
+    {
+      ACE_DEBUG ((LM_INFO, "   Found non-option argument \"%s\"\n",
+                  args.argv ()[index]));
+    }
 
   // Now print them all so we can examine the permuted cmd line.
   for (index = 0; index < args.argc (); index++)

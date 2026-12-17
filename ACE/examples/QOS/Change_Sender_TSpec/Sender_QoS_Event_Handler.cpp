@@ -50,12 +50,16 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   // Win2K example.
 
   if (this->qos_session_->update_qos () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in updating QoS\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in updating QoS\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " Updating QOS succeeds.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " Updating QOS succeeds.\n"));
+    }
 
   // Now proactively query the QoS object for QoS.
   ACE_QoS ace_get_qos = this->qos_session_->qos ();
@@ -120,13 +124,17 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
                                    this->qos_session_->dest_addr (),
                                    nullptr,
                                    nullptr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in dgram_mcast.send ()\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in dgram_mcast.send ()\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Using ACE_OS::sendto () : Bytes sent : %d",
-                bytes_sent));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Using ACE_OS::sendto () : Bytes sent : %d",
+                  bytes_sent));
+    }
 
   //
   // create a dynamic flow spec on each callback to test QoS retransmits
@@ -172,12 +180,16 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   ACE_QoS another_qos_sender;
   if (flow_spec_list.fill_simplex_sender_qos (another_qos_sender,
                                               flow_id) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to fill handler-simplex sender qos\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to fill handler-simplex sender qos\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Successfully built a new flowspec in handle_qos!\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Successfully built a new flowspec in handle_qos!\n"));
+    }
 
   //
   // change the qos for the current session
@@ -192,12 +204,16 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   if (this->qos_session_->qos (std::addressof (this->dgram_mcast_qos_),
                                std::addressof (qos_manager),
                                another_qos_sender) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to set QoS\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to set QoS\n"),
+                        -1);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Setting QOS succeeds.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Setting QOS succeeds.\n"));
+    }
 
 
   // ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;

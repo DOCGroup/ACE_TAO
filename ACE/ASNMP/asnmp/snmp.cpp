@@ -129,7 +129,9 @@ int Snmp::run_transaction (Pdu &pdu, UdpTarget &target)
       trans.result (pdu);
       // verify this is the pdu we are after
       if (pdu.get_request_id() == hold_req_id)
+      {
         done = 1 ;
+      }
     }
   }
   return 0;
@@ -138,7 +140,9 @@ int Snmp::run_transaction (Pdu &pdu, UdpTarget &target)
 int Snmp::run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
   if (!cb)
+  {
      return run_transaction (pdu, target);
+  }
 
   // 1. set unique id to match this packet on return
   hold_req_id_ = req_id_++;
@@ -176,11 +180,15 @@ int Snmp::validate_args (Pdu const &pdu, UdpTarget const &target) const
 {
   // 0. check object status
   if (construct_status_ != SNMP_CLASS_SUCCESS)
+  {
      return construct_status_;
+  }
 
   // 1. check args passed
   if ( !pdu.valid() || !target.valid() )
+  {
      return SNMP_INVALID_ARGS;
+  }
   return 0;
 }
 
@@ -190,7 +198,9 @@ int Snmp::get (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
    ACE_TRACE ("Snmp::get");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
+  {
      return rc;
+  }
 
   pdu.set_type (sNMP_PDU_GET);
   check_default_port (target);
@@ -202,7 +212,9 @@ int Snmp::get_next (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   ACE_TRACE ("Snmp::get_next");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
+  {
      return rc;
+  }
 
   pdu.set_type (sNMP_PDU_GETNEXT);
   check_default_port (target);
@@ -214,7 +226,9 @@ int Snmp::set (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   ACE_TRACE ("Snmp::set");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
+  {
      return rc;
+  }
 
    pdu.set_type (sNMP_PDU_SET);
    check_default_port (target);
@@ -227,7 +241,9 @@ int Snmp::trap (Pdu &pdu, UdpTarget &target)
   ACE_TRACE ("Snmp::trap");
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
+  {
      return rc;
+  }
 
   pdu.set_type (sNMP_PDU_V1TRAP);
   check_default_port (target, DEF_TRAP_PORT);

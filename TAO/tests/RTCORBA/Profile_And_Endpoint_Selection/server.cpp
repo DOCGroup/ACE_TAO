@@ -68,13 +68,17 @@ test_i::method ()
     if (debug)
       {
         if (lane)
-          ACE_DEBUG ((LM_DEBUG,
-                      "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
-                      lane->pool ().id (),
-                      lane->id ()));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
+                        lane->pool ().id (),
+                        lane->id ()));
+          }
         else
-          ACE_DEBUG ((LM_DEBUG,
-                      "test_i::method request in thread %t (default thread pool)\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "test_i::method request in thread %t (default thread pool)\n"));
+          }
       }
 }
 
@@ -82,8 +86,10 @@ void
 test_i::shutdown ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "test_i::shutdown\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "test_i::shutdown\n"));
+    }
 
   this->orb_->shutdown (false);
 }

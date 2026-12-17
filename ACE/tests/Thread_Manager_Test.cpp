@@ -170,7 +170,9 @@ ThrMgr_Task::svc ()
               this));
   ACE_thread_t me = ACE_Thread::self ();
   for (int i = 0; i < 30 && !this->thr_mgr ()->testcancel (me); ++i)
-    ACE_OS::sleep (1);
+    {
+      ACE_OS::sleep (1);
+    }
 
   if (this->thr_mgr ()->testcancel (me))
     {
@@ -201,10 +203,14 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
   // task_all_list() works.
   if (-1 == t1.activate (THR_JOINABLE, 2, 0,
                          ACE_DEFAULT_THREAD_PRIORITY, t1_grp))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("activate")), 1);
+  }
   if (-1 == t2.activate (THR_JOINABLE, 3, 0,
                          ACE_DEFAULT_THREAD_PRIORITY, t2_grp))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("activate")), 1);
+  }
 
   ACE_Task_Base *task_list[10];
   int num_tasks = mgr->task_all_list (task_list, 10);
@@ -220,18 +226,26 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
       if (((task_list[0] == std::addressof (t1) && task_list[1] == std::addressof (t2))
            || (task_list[1] == std::addressof (t1) && task_list[0] == std::addressof (t2)))
           && task_list[0] != task_list[1])
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Task IDs are correct\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Task IDs are correct\n")));
+        }
       else
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("But Task ID values are wrong!\n")));
+      }
     }
   ACE_DEBUG ((LM_DEBUG, "Canceling grp %d\n", t1_grp));
   if (-1 == mgr->cancel_grp (t1_grp))
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_grp")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_grp")),
+                        1);
+    }
   ACE_DEBUG ((LM_DEBUG, "Canceling grp %d\n", t2_grp));
   if (-1 == mgr->cancel_grp (t2_grp))
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_grp")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_grp")),
+                        1);
+    }
 
   mgr->wait ();
   if (ThrMgr_Task::errors > 0 && status == 0)
@@ -416,12 +430,16 @@ run_main (int, ACE_TCHAR *[])
   if (thr_mgr->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                               max_wait.msec ()));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                                 max_wait.msec ()));
+        }
       else
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"), ACE_TEXT ("wait")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"), ACE_TEXT ("wait")));
+        }
       status = -1;
     }
 

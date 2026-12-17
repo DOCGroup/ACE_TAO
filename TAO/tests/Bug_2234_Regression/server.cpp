@@ -525,28 +525,42 @@ public:
     {
       ACE_DEBUG( (LM_INFO, "MyVarStruct (") );
       if (vS)
-        ACE_DEBUG( (LM_INFO, vS->val.in()) );
+        {
+          ACE_DEBUG( (LM_INFO, vS->val.in()) );
+        }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= fS)
     {
       ACE_DEBUG( (LM_INFO, "MyNonVarStruct (") );
       if (fS)
-        ACE_DEBUG( (LM_INFO, "%d", fS->val) );
+        {
+          ACE_DEBUG( (LM_INFO, "%d", fS->val) );
+        }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= pString)
     {
       ACE_DEBUG( (LM_INFO, "String (") );
       if (pString)
-        ACE_DEBUG( (LM_INFO, pString) );
+        {
+          ACE_DEBUG( (LM_INFO, pString) );
+        }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= theLong)
-      ACE_DEBUG( (LM_INFO, "Long (%d", theLong) );
+      {
+        ACE_DEBUG( (LM_INFO, "Long (%d", theLong) );
+      }
     else if (arg >>= fU)
     {
       ACE_DEBUG( (LM_INFO, "MyNonVarUnion (") );
@@ -564,7 +578,9 @@ public:
         ACE_DEBUG( (LM_INFO, "*Unknown*") );
       }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= vU)
     {
@@ -583,7 +599,9 @@ public:
         ACE_DEBUG( (LM_INFO, "*Unknown*") );
       }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= sL)
     {
@@ -597,10 +615,14 @@ public:
           ACE_DEBUG( (LM_INFO, "%d", (*sL)[ sL->length() - 1u ]) );
         }
         else
+        {
           ACE_DEBUG( (LM_INFO, "*Empty*") );
+        }
       }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= holding)
     {
@@ -608,12 +630,18 @@ public:
       if (holding)
       {
         if (*holding >>= theLong)
-          ACE_DEBUG( (LM_INFO, "Long %d", theLong) );
+          {
+            ACE_DEBUG( (LM_INFO, "Long %d", theLong) );
+          }
         else
+        {
           ACE_DEBUG( (LM_INFO, "*Not Long*") );
+        }
       }
       else
+      {
         ACE_DEBUG( (LM_INFO, "*Null*") );
+      }
     }
     else if (arg >>= arr)
     {
@@ -629,7 +657,9 @@ public:
       ACE_DEBUG( (LM_INFO, "CORBA::Object (") );
     }
     else
+    {
       ACE_DEBUG( (LM_INFO, "Unknown (") );
+    }
     ACE_DEBUG( (LM_INFO, ") parameter\n") );
   }
 
@@ -747,7 +777,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       rootPOAMgr = rootPOA->the_POAManager( );
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     FooImpl
       phooey;

@@ -75,7 +75,9 @@ ACE_URL_Addr::addr_to_string (ACE_TCHAR *s,
                               int) const
 {
   if (size < ACE_OS::strlen (this->url_))
+  {
     return -1;
+  }
   ACE_OS::strcpy (s, this->url_);
   return 0;
 }
@@ -92,13 +94,21 @@ ACE_URL_Addr::create_address (const ACE_TCHAR *url)
 {
   ACE_URL_Addr* addr = 0;
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
-    ACE_NEW_RETURN (addr, ACE_HTTP_Addr (), 0);
+    {
+      ACE_NEW_RETURN (addr, ACE_HTTP_Addr (), 0);
+    }
   else if (ACE_OS::strncasecmp (ftp, url, ftp_size) == 0)
-    ACE_NEW_RETURN (addr, ACE_FTP_Addr (), 0);
+    {
+      ACE_NEW_RETURN (addr, ACE_FTP_Addr (), 0);
+    }
   else if (ACE_OS::strncasecmp (mailto, url, mailto_size) == 0)
-    ACE_NEW_RETURN (addr, ACE_Mailto_Addr (), 0);
+    {
+      ACE_NEW_RETURN (addr, ACE_Mailto_Addr (), 0);
+    }
   else
+  {
     ACE_NEW_RETURN (addr, ACE_URL_Addr (), 0);
+  }
 
   if (addr->string_to_addr (url) != 0)
     {
@@ -112,35 +122,65 @@ int
 ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
 {
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (ftp, url, ftp_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (mailto, url, mailto_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (file, url, file_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (afs, url, afs_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (news, url, news_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (nntp, url, nntp_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (cid, url, cid_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (mid, url, mid_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (wais, url, wais_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (prospero, url, prospero_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (telnet, url, telnet_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (rlogin, url, rlogin_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (tn3270, url, tn3270_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
   else if (ACE_OS::strncasecmp (gopher, url, gopher_size) == 0)
-    return 1;
+    {
+      return 1;
+    }
 
   return 0;
 }
@@ -236,7 +276,9 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
                         reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
                         -1);
   if (this->addr_to_string (buffer, size, 1) == -1)
+  {
     return -1;
+  }
   this->set_url (buffer);
   return 0;
 }
@@ -261,7 +303,9 @@ ACE_HTTP_Addr::set (const ACE_HTTP_Addr &addr)
   if (addr.query_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->query_, ACE_OS::strdup (addr.query_), -1);
   else
+  {
     this->query_ = 0;
+  }
   return 0;
 }
 
@@ -399,7 +443,9 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
             }
 
           if (p != buf)
+          {
             target = p;
+          }
         }
       else
         {
@@ -451,7 +497,9 @@ int
 ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
 {
   if (address == nullptr)
+  {
     return -1;
+  }
 
   if (ACE_OS::strncasecmp (http, address, http_size) != 0)
   {
@@ -465,7 +513,9 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
 
   // Save the original URL....
   if (this->ACE_URL_Addr::string_to_addr (address) != 0)
+  {
     return -1;
+  }
 
   const ACE_TCHAR *string = address;
   string += http_size;
@@ -623,7 +673,9 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
                         reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
                         -1);
   if (this->addr_to_string (buffer, size, 1) == -1)
+  {
     return -1;
+  }
   this->set_url (buffer);
   return 0;
 }
@@ -641,11 +693,15 @@ ACE_FTP_Addr::set (const ACE_FTP_Addr& addr)
   if (addr.user_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (addr.user_), -1);
   else
+  {
     this->user_ = 0;
+  }
   if (addr.password_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->password_, ACE_OS::strdup (addr.password_), -1);
   else
+  {
     this->password_ = 0;
+  }
   return 0;
 }
 
@@ -740,7 +796,9 @@ int
 ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
 {
   if (address == nullptr)
+  {
     return -1;
+  }
   if (ACE_OS::strncasecmp (ftp, address, ftp_size) != 0)
   {
     return -1;
@@ -858,7 +916,9 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
                         reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
                         -1);
   if (this->addr_to_string (buffer, size, 1) == -1)
+  {
     return -1;
+  }
   this->set_url (buffer);
   return 0;
 }
@@ -876,7 +936,9 @@ ACE_Mailto_Addr::set (const ACE_Mailto_Addr &addr)
   if (addr.headers_ != nullptr)
     ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (addr.headers_), -1);
   else
+  {
     this->headers_ = 0;
+  }
   return 0;
 }
 
@@ -950,7 +1012,9 @@ ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
 
   // Save the original URL....
   if (this->ACE_URL_Addr::string_to_addr (address) != 0)
+  {
     return -1;
+  }
 
   const ACE_TCHAR *string = address;
   string += mailto_size;

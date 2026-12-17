@@ -213,7 +213,9 @@ Task::svc ()
                            test.in ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       poa_manager->activate ();
 
@@ -261,7 +263,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         create_POA_and_register_servant (threadpool_policy_2.in (),
@@ -271,7 +275,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       this->orb_->run ();
 

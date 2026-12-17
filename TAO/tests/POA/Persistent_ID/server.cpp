@@ -177,9 +177,11 @@ write_ior_to_file (char const *ior)
     ACE_OS::fopen (ior_file, "w");
 
   if (output_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                       ior_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
+                         ior_file),
+                        -1);
+    }
 
   u_int result = 0;
 

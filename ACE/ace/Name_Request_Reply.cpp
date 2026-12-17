@@ -250,8 +250,10 @@ ACE_Name_Request::encode (void *&buf)
     / sizeof (ACE_WCHAR_T);
 
   for (size_t i = 0; i < nv_data_len; i++)
-    this->transfer_.data_[i] =
-      static_cast<ACE_WCHAR_T> (ACE_HTONS (this->transfer_.data_[i]));
+    {
+      this->transfer_.data_[i] =
+        static_cast<ACE_WCHAR_T> (ACE_HTONS (this->transfer_.data_[i]));
+    }
 
   buf = (void *) &this->transfer_;
   this->transfer_.block_forever_ = ACE_HTONL (this->transfer_.block_forever_);
@@ -294,8 +296,10 @@ ACE_Name_Request::decode ()
     / sizeof (ACE_WCHAR_T);
 
   for (size_t i = 0; i < nv_data_len; i++)
-    this->transfer_.data_[i] =
-      static_cast<ACE_WCHAR_T> (ACE_NTOHS (this->transfer_.data_[i]));
+    {
+      this->transfer_.data_[i] =
+        static_cast<ACE_WCHAR_T> (ACE_NTOHS (this->transfer_.data_[i]));
+    }
 
   this->name_ = this->transfer_.data_;
   this->value_ = &this->name_[this->transfer_.name_len_ / sizeof (ACE_WCHAR_T)];
@@ -369,8 +373,10 @@ ACE_Name_Request::dump () const
     }
 
   if (this->block_forever ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("blocking forever\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("blocking forever\n")));
+    }
   else
     {
 #if !defined (ACE_NLOGGING)

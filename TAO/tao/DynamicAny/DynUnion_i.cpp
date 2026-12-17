@@ -885,7 +885,9 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
               }
           }
         else
+        {
           other_any >>= other_val;
+        }
 
         return my_val == other_val;
       }

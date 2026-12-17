@@ -223,8 +223,10 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
                                 ACE_Addr const *peer_address)
 {
   if (*peer_address != *this->peer_address_)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "RTCP_Channel_In::recv_rtp_packet - possible loop/collision detected"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "RTCP_Channel_In::recv_rtp_packet - possible loop/collision detected"));
+    }
 
   RTP_Packet data_packet(mb->rd_ptr (), static_cast<int> (mb->length ()));
 
@@ -234,8 +236,10 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
       this->updateStatistics(std::addressof (data_packet));
     }
   else
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));
+    }
 }
 
 
@@ -249,7 +253,9 @@ RTCP_Channel_In::getRRBlock()
 
       // make the source inactive if significant time has passed since last report
       if (this->no_data_counter_ == 32)
+      {
         this->active_ = 0;
+      }
 
       return 0;
     }

@@ -55,7 +55,9 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
 
   if (this->reactor ()->register_handler (this,
                                           this->event_.handle ()) != 0)
-    ACE_ERROR ((LM_ERROR, "Registration with Reactor could not be done\n"));
+    {
+      ACE_ERROR ((LM_ERROR, "Registration with Reactor could not be done\n"));
+    }
 }
 
 Event_Handler::~Event_Handler ()
@@ -105,7 +107,9 @@ worker (Event_Handler *event_handler)
                                                            temp_context);
 
   if (result == -1)
-    ACE_ERROR ((LM_ERROR, "Error in creating %s: %p\n", temp_context_name, "bind_new_context"));
+    {
+      ACE_ERROR ((LM_ERROR, "Error in creating %s: %p\n", temp_context_name, "bind_new_context"));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) Thread sleeping\n"));

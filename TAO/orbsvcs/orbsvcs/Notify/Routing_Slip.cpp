@@ -360,23 +360,27 @@ Routing_Slip::dispatch (
       TAO_Notify_Method_Request_Dispatch_No_Copy method (request, ps, filter);
       guard.release ();
       if (DEBUG_LEVEL > 8)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     "(%P|%t) Routing Slip #%d: dispatching Delivery_Request %B to "
                     "proxy supplier %d\n",
                     this->sequence_,
                     request_id,
                     ps->id()));
+      }
       ps->execute_task (method);
     }
   else
     {
       if (DEBUG_LEVEL > 5)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     "(%P|%t) Routing Slip #%d: not dispatching Delivery_Request %B to "
                     "proxy supplier %d; already shut down\n",
                     this->sequence_,
                     request_id,
                     ps->id()));
+      }
     }
 }
 

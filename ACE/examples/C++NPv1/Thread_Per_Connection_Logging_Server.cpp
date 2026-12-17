@@ -82,7 +82,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Thread_Per_Connection_Logging_Server server;
 
   if (server.run (argc, argv) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+  }
 
   // Cooperative thread cancellation and barrier synchronization.
   ACE_Thread_Manager::instance ()->cancel_all ();

@@ -81,11 +81,13 @@ namespace {
             min_chunks = (*iter).second;
         }
       if ((max_chunks - min_chunks) > max_chunks / 10)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
-                           max_chunks,
-                           min_chunks),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Too much unfairness (max %u, min %u)\n"),
+                             max_chunks,
+                             min_chunks),
+                            1);
+        }
       return 0;
     }
   };
@@ -99,9 +101,11 @@ Read_Handler::handle_input (ACE_HANDLE h)
   char buf[BUFSIZ];
   ssize_t result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
   if (opt_debug)
-    ACE_DEBUG((LM_DEBUG,
-               ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
-               h, result));
+    {
+      ACE_DEBUG((LM_DEBUG,
+                 ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
+                 h, result));
+    }
   if (result > 0)
     {
       if (opt_debug)
@@ -133,7 +137,9 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else // result == 0
     {
       if (opt_debug)
+      {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
+      }
       // This will cause handle_close to get called.
       return -1;
     }
@@ -220,10 +226,12 @@ sender (void *arg)
         {
           ssize_t cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) h %H sent %b\n"),
-                        socks[i].get_handle(),
-                        cnt));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) h %H sent %b\n"),
+                          socks[i].get_handle(),
+                          cnt));
+            }
           if (cnt > 0)
             {
               sent_something = true;
@@ -250,7 +258,9 @@ sender (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Done sending.\n")));
   for (i = 0; i < opt_nconnections; i++)
-    socks[i].close ();
+    {
+      socks[i].close ();
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -265,9 +275,13 @@ reactor_loop (void *p)
     r->owner (ACE_Thread::self ());
   }
   if (r->run_reactor_event_loop () == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("reactor")));
+    }
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) reactor thread %d ending\n"), me));
+  }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 

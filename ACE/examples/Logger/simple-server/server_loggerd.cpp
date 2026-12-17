@@ -50,15 +50,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
   if (peer_acceptor->open (addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("open")),
                       -1);
+  }
   else if (REACTOR::instance ()->register_handler (peer_acceptor,
                                                    ACE_Event_Handler::ACCEPT_MASK) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("registering service with ACE_Reactor\n")),
                       -1);
+  }
 
   // Run forever, performing the logging service.
 
@@ -66,7 +70,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_TEXT ("(%P|%t) starting up server logging daemon\n")));
 
   while (!finished)
+  {
      REACTOR::instance ()->handle_events ();
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) shutting down server logging daemon\n")));

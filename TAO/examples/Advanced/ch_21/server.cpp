@@ -130,7 +130,9 @@ Thermometer_impl::
 ~Thermometer_impl ()
 {
     if (m_removed)
+      {
         assert (ICP_offline (m_anum) == 0);
+      }
 }
 
 void
@@ -147,7 +149,9 @@ Thermometer_impl::_remove_ref ()
     {
     ACE_GUARD (ACE_Mutex, ace_mon, m_count_mutex);
     if (--m_ref_count == 0)
+      {
         del = true;
+      }
     }
     if (del)
     delete this;
@@ -361,7 +365,9 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
     if (anum % 2 == 0)
         throw CORBA::BAD_PARAM ();   // Thermometers have odd numbers
     if (exists (anum))
+      {
         throw CCS::Controller::DuplicateAsset ();
+      }
 
     assert (ICP_online (anum) == 0);
     assert (ICP_set (anum, "location", loc) == 0);
@@ -382,7 +388,9 @@ create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType     
     if (anum % 2 != 0)
         throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
     if (exists (anum))
+      {
         throw CCS::Controller::DuplicateAsset ();
+      }
 
     assert (ICP_online (anum) == 0);
     assert (ICP_set (anum, "location", loc) == 0);
@@ -476,7 +484,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
+      {
         throw ec;
+      }
 }
 
 // IDL find operation
@@ -510,7 +520,9 @@ find (CCS::Controller::SearchSeq& slist)
                 }
             }
             if (make)
+              {
                 slist[i].device = make_dref (m_poa.in (), num);
+              }
         } else {
             // Search for model or location string.
             char const *search_str;
@@ -577,13 +589,17 @@ preinvoke (
     CCS::AssetType anum;
     istr >> anum;
     if (istr.fail ())
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
     ACE_GUARD (ACE_Mutex, ace_mon, m_ctrl->m_assets_mutex);
 
     // Check whether the device is known.
     if (!m_ctrl->exists (anum))
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
     // Look at the object map to find out whether
     // we have a servant in memory.
@@ -602,9 +618,13 @@ preinvoke (
         char buf[32];
         assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
         if (std::strcmp (buf, "Sens-A-Temp") == 0)
+          {
             servant = new Thermometer_impl (anum);
+          }
         else
+          {
             servant = new Thermostat_impl (anum);
+          }
     } else {
         // Servant already in memory.
         servant = *(servant_pos->second);   // Remember servant
@@ -613,7 +633,9 @@ preinvoke (
         // If operation is "remove", also remove entry from
         // active object map -- the object is about to be deleted.
         if (std::strcmp (operation, "remove") == 0)
+          {
             m_aom.erase (servant_pos);
+          }
     }
 
     // We found a servant, or just instantiated it.

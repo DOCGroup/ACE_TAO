@@ -45,16 +45,20 @@ Life_Cycle_Service_Server::init (int argc,
                                     command.get_TCHAR_argv ());
 
   if (retval == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("%p\n"),
-                       ACE_TEXT("init")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("%p\n"),
+                         ACE_TEXT("init")),
+                        -1);
+    }
 
   // Activate the POA manager
   retval = this->orb_manager_.activate_poa_manager ();
 
   if (retval == -1)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "%p\n", "activate_poa_manager"), -1);
+  }
 
 
   this->parse_args (command.get_argc(), command.get_TCHAR_argv());
@@ -68,34 +72,44 @@ Life_Cycle_Service_Server::init (int argc,
     this->orb_manager_.activate (this->life_Cycle_Service_i_ptr_);
 
   if (this->debug_level_ >= 2)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG, "LifeCycle_Service: IOR is: <%C>\n", str.in ()));
+  }
 
   // Register the LifeCycle Service with the Naming Service.
   try
     {
       if (this->debug_level_ >= 2)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("LifeCycle_Service: Trying to get a reference to the Naming Service.\n")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("LifeCycle_Service: Trying to get a reference to the Naming Service.\n")));
+        }
 
       // Get the Naming Service object reference.
       CORBA::Object_var namingObj_var =
         orb_manager_.orb()->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (namingObj_var.in ()))
-        ORBSVCS_ERROR ((LM_ERROR,
-                   " LifeCycle_Service: Unable get the Naming Service.\n"));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                     " LifeCycle_Service: Unable get the Naming Service.\n"));
+        }
 
       // Narrow the object reference to a Naming Context.
       namingContext_var_ = CosNaming::NamingContext::_narrow (namingObj_var.in ());
 
 
       if (CORBA::is_nil (namingContext_var_.in ()))
-        ORBSVCS_ERROR ((LM_ERROR,
-                   "LifeCycle_Service: Unable get the Naming Service.\n"));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                     "LifeCycle_Service: Unable get the Naming Service.\n"));
+        }
 
       if (this->debug_level_ >= 2)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("LifeCycle_Service: Have a proper reference to the Naming Service.\n")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("LifeCycle_Service: Have a proper reference to the Naming Service.\n")));
+        }
 
       CosNaming::Name life_Cycle_Service_Name (1);
       life_Cycle_Service_Name.length (1);
@@ -107,8 +121,10 @@ Life_Cycle_Service_Server::init (int argc,
                                 tmp);
 
       if (this->debug_level_ >= 2)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("LifeCycle_Service: Bound the LifeCycle Service to the Naming Context.\n")));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("LifeCycle_Service: Bound the LifeCycle Service to the Naming Context.\n")));
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -123,8 +139,10 @@ int
 Life_Cycle_Service_Server::run ()
 {
   if (this->debug_level_ >= 1)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT("\nLifeCycle Service: Life_Cycle_Service_Server is running\n")));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("\nLifeCycle Service: Life_Cycle_Service_Server is running\n")));
+    }
 
   orb_manager_.orb()->run ();
 

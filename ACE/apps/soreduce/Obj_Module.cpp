@@ -120,7 +120,9 @@ Obj_Module::add_source(char const *p, int imports_only)
 
   nmproc.spawn (nm_opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   nm_opts.release_handles();
 
   int import_lines = 0;
@@ -168,7 +170,9 @@ Obj_Module::add_source(char const *p, int imports_only)
 
   this->populate_sig_list (imports_,import_lines,&im_buffer);
   if (!imports_only)
+  {
     this->populate_sig_list (exports_,export_lines,&ex_buffer);
+  }
 }
 
 void

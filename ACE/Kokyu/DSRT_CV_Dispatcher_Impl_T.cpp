@@ -200,10 +200,14 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
 
 #ifdef KOKYU_DSRT_LOGGING
   if (found == 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d found in ready queue\n", thr_handle));
+    }
   else
+    {
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): %d not found in ready queue\n",
                   thr_handle));
+    }
 #endif
 
   if (found == 0 && flag == BLOCK)

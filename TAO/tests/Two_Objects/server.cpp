@@ -61,9 +61,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       // Get referencee to the POA manager
       PortableServer::POAManager_var poa_manager =
@@ -71,7 +73,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Parse the arguments
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       ACE_DEBUG(( LM_DEBUG, "ior file = %s\t#threads = %d\t"
                   "msglen = %d\n",
@@ -119,9 +123,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate server threads\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot activate server threads\n"),
+                            1);
+        }
 
       // Wait for all threads to get done
       worker.thr_mgr ()->wait ();

@@ -19,8 +19,10 @@ int send_broadcast (u_short to_port)
                            to_port);
   udp.close ();
   if (sent == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send")), -1);
+    }
   return 0;
 }
 // Listing 1

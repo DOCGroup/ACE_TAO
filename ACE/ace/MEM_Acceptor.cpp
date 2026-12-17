@@ -59,8 +59,10 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor (ACE_MEM_Addr const &remote_sap,
                   reuse_addr,
                   backlog,
                   protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
+    }
 }
 
 int
@@ -191,17 +193,21 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 #endif /* ACE_WIN32 || !_ACE_USE_SV_SEM */
   if (ACE::send (new_handle, &client_signaling,
                  sizeof (ACE_INT16)) == -1)
-    ACELIB_ERROR_RETURN ((LM_DEBUG,
-                       ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_DEBUG,
+                         ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
+                        -1);
+    }
 
   //   Now we get the signaling strategy the client support.
   if (ACE::recv (new_handle, &client_signaling,
                  sizeof (ACE_INT16)) == -1)
-    ACELIB_ERROR_RETURN ((LM_DEBUG,
-                       ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
-                       ACE_TEXT ("accept")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_DEBUG,
+                         ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
+                         ACE_TEXT ("accept")),
+                        -1);
+    }
 
   // Ensure minimum buffer size
   if (this->malloc_options_.minimum_bytes_ < ACE_MEM_STREAM_MIN_BUFFER)

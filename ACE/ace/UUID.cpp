@@ -41,7 +41,9 @@ namespace ACE_Utils
         if (nullptr != this->as_string_.get ())
           {
             if (nullptr == rhs.as_string_.get () || *this != rhs)
-              this->as_string_.reset ();
+              {
+                this->as_string_.reset ();
+              }
           }
 
         // Copy the contents of the UUID.
@@ -60,7 +62,9 @@ namespace ACE_Utils
   {
     // Compute the string representation only once.
     if (nullptr != this->as_string_.get ())
-      return this->as_string_.get ();
+      {
+        return this->as_string_.get ();
+      }
 
     // Get a buffer exactly the correct size. Use the nil UUID as a
     // gauge.  Don't forget the trailing nul.

@@ -465,7 +465,9 @@ ACE::recv (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
+    {
+      return ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
+    }
   else
     {
       int val = 0;
@@ -493,7 +495,9 @@ ACE::t_rcv (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::t_rcv (handle, static_cast<char *> (buf), len, flags);
+    {
+      return ACE_OS::t_rcv (handle, static_cast<char *> (buf), len, flags);
+    }
   else
     {
       int val = 0;
@@ -1078,7 +1082,9 @@ ACE::recvv_n_i (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -1144,7 +1150,9 @@ ACE::recvv_n_i (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -1277,7 +1285,9 @@ ACE::send (ACE_HANDLE handle,
            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::send (handle, static_cast<char const *> (buf), n, flags);
+    {
+      return ACE_OS::send (handle, static_cast<char const *> (buf), n, flags);
+    }
   else
     {
       int val = 0;
@@ -1305,7 +1315,9 @@ ACE::t_snd (ACE_HANDLE handle,
             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::t_snd (handle, static_cast<char const *> (buf), n, flags);
+    {
+      return ACE_OS::t_snd (handle, static_cast<char const *> (buf), n, flags);
+    }
   else
     {
       int val = 0;
@@ -1899,7 +1911,9 @@ ACE::sendv_n_i (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -1971,7 +1985,9 @@ ACE::sendv_n_i (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -2222,7 +2238,9 @@ ACE::readv_n (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -2265,7 +2283,9 @@ ACE::writev_n (ACE_HANDLE handle,
            s < iovcnt
              && n >= static_cast<ssize_t> (iov[s].iov_len);
            s++)
-        n -= iov[s].iov_len;
+        {
+          n -= iov[s].iov_len;
+        }
 
       if (n != 0)
         {
@@ -2550,7 +2570,9 @@ ACE::round_to_pagesize (size_t len)
   ACE_TRACE ("ACE::round_to_pagesize");
 
   if (ACE::pagesize_ == 0)
-    ACE::pagesize_ = ACE_OS::getpagesize ();
+    {
+      ACE::pagesize_ = ACE_OS::getpagesize ();
+    }
 
   return (len + (ACE::pagesize_ - 1)) & ~(ACE::pagesize_ - 1);
 }
@@ -2561,7 +2583,9 @@ ACE::round_to_allocation_granularity (size_t len)
   ACE_TRACE ("ACE::round_to_allocation_granularity");
 
   if (ACE::allocation_granularity_ == 0)
-    ACE::allocation_granularity_ = ACE_OS::allocation_granularity ();
+    {
+      ACE::allocation_granularity_ = ACE_OS::allocation_granularity ();
+    }
 
   return (len + (ACE::allocation_granularity_ - 1)) & ~(ACE::allocation_granularity_ - 1);
 }
@@ -2613,17 +2637,21 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # else
   int n = 0;
   if (is_tli)
-    n = ACE_OS::select (wr_handles.select_width (),
-                        rd_handles,
-                        wr_handles,
-                        nullptr,
-                        timeout);
+    {
+      n = ACE_OS::select (wr_handles.select_width (),
+                          rd_handles,
+                          wr_handles,
+                          nullptr,
+                          timeout);
+    }
   else
-    n = ACE_OS::select (wr_handles.select_width (),
-                        nullptr,
-                        wr_handles,
-                        nullptr,
-                        timeout);
+    {
+      n = ACE_OS::select (wr_handles.select_width (),
+                          nullptr,
+                          wr_handles,
+                          nullptr,
+                          timeout);
+    }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
 
@@ -2845,7 +2873,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   if (close_all_handles)
     {
       for (int i = ACE::max_handles () - 1; i >= 0; i--)
-        ACE_OS::close (i);
+        {
+          ACE_OS::close (i);
+        }
 
       int fd = ACE_OS::open ("/dev/null", O_RDWR, 0);
       if (fd != -1)
@@ -2855,7 +2885,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
           ACE_OS::dup2 (fd, ACE_STDERR);
 
           if (fd > ACE_STDERR)
-            ACE_OS::close (fd);
+            {
+              ACE_OS::close (fd);
+            }
         }
     }
 
@@ -3332,7 +3364,9 @@ ACE::strndup (char const *str, size_t n)
   for (len = 0;
        len < n && *t++ != '\0';
        len++)
-    continue;
+    {
+      continue;
+    }
 
   char *s;
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -3360,7 +3394,9 @@ ACE::strndup (const wchar_t *str, size_t n)
   for (len = 0;
        len < n && *t++ != '\0';
        len++)
-    continue;
+    {
+      continue;
+    }
 
   size_t const size = (len + 1) * sizeof (wchar_t);
   wchar_t *s {};
@@ -3390,7 +3426,9 @@ ACE::strnnew (char const *str, size_t n)
   for (len = 0;
        len < n && *t++ != L'\0';
        len++)
-    continue;
+    {
+      continue;
+    }
 
   char *s;
 
@@ -3420,7 +3458,9 @@ ACE::strnnew (const wchar_t *str, size_t n)
   for (len = 0;
        len < n && *t++ != ACE_TEXT_WIDE ('\0');
        len++)
-    continue;
+    {
+      continue;
+    }
 
   wchar_t *s;
   ACE_NEW_RETURN (s,

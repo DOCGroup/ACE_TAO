@@ -148,9 +148,11 @@ Policy_Verifier::verify_reference (Counter_ptr object,
             priority_policy->server_priority ();
 
           if (priority_model == RTCORBA::SERVER_DECLARED)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nPriority Model: RTCORBA::SERVER_DECLARED\n")
-                        ));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nPriority Model: RTCORBA::SERVER_DECLARED\n")
+                          ));
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Priority Model: %d\nCORBA Priority: %d\n\n"),
@@ -160,8 +162,10 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
 
           if (priority != rt_properties->priority ())
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Priority Value Mismatch.\n")));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Priority Value Mismatch.\n")));
+            }
         }
 
       policy_var = object->_get_policy (RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE);
@@ -181,8 +185,10 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                 priority_banded_policy->priority_bands ();
               unsigned int band_num = pb->length ();
               if (band_num != this->priority_bands_)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("Mismatching Number of Priority Bands!\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("Mismatching Number of Priority Bands!\n")));
+                }
 
               for (unsigned int i = 0; i < band_num; ++i)
                 {

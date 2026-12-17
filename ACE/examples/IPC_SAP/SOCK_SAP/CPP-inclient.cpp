@@ -207,15 +207,19 @@ Options::shared_client_test (u_short port,
 
   if (con.connect (cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "connection failed"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) %p\n",
+                         "connection failed"),
+                        0);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) connected to %s at port %d\n",
-                remote_addr.get_host_name (),
-                remote_addr.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) connected to %s at port %d\n",
+                  remote_addr.get_host_name (),
+                  remote_addr.get_port_number ()));
+    }
 
   ACE_INT32 len =
     ACE_HTONL (ACE_Utils::truncate_cast<ACE_INT32> (this->message_len ()));
@@ -275,7 +279,9 @@ Options::oneway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         ACE_OS::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -333,7 +339,9 @@ Options::twoway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         ACE_OS::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
 
     // Transmit <request> to the server.
     else
@@ -411,10 +419,12 @@ run_client ()
 
   if (ACE_Thread_Manager::instance ()->spawn_n (OPTIONS::instance ()->threads (),
                                                 OPTIONS::instance ()->thr_func ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "spawn_n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) %p\n",
+                         "spawn_n"),
+                        1);
+    }
   else
     {
       ACE_Thread_Manager::instance ()->wait ();

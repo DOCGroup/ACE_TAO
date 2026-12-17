@@ -512,7 +512,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                 for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
+                    {
                       return 0;
+                    }
                   }
                 return 1; // If we get to here, all was equal
               }

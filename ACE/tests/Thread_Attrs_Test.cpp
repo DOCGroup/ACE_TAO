@@ -107,10 +107,12 @@ Cancel_Check::open (void *)
   flags |= (this->async_req_ ? THR_CANCEL_ASYNCHRONOUS : THR_CANCEL_DEFERRED);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Flags after cancels: 0x%x\n"), flags));
   if (this->activate (flags) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Cancel_Check activate failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Cancel_Check activate failed")),
+                        -1);
+    }
   return 0;
 }
 
@@ -181,9 +183,11 @@ Stack_Size_Check::svc ()
       this->failed_ = true;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%t: My stack size attr %B; correct.\n"),
-                my_size));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("%t: My stack size attr %B; correct.\n"),
+                  my_size));
+    }
   return 0;
 }
 
@@ -202,10 +206,12 @@ Stack_Size_Check::open (void *)
                       &stack_size_,
                       nullptr,
                       names) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Stack_Size_Check activate failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Stack_Size_Check activate failed")),
+                        -1);
+    }
 
   return 0;
 }
@@ -224,10 +230,12 @@ run_main (int, ACE_TCHAR *[])
   if (status == 0)
     {
       if (size_checker.wait () == -1)
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("size_checker %p\n"),
                              ACE_TEXT ("wait")),
                             1);
+        }
       if (!size_checker)
         {
           status = 1;

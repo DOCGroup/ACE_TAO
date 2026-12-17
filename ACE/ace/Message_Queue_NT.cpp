@@ -33,7 +33,9 @@ ACE_Message_Queue_NT::open (DWORD max_threads)
                                                      ACE_Message_Queue_Base::ACTIVATED,
                                                      max_threads);
   if (this->completion_port_ == 0)
-    this->state_ = ACE_Message_Queue_Base::DEACTIVATED;
+    {
+      this->state_ = ACE_Message_Queue_Base::DEACTIVATED;
+    }
   return (this->completion_port_ == 0 ? -1 : 0);
 }
 
@@ -78,7 +80,9 @@ ACE_Message_Queue_NT::enqueue (ACE_Message_Block *new_item,
         }
     }
   else
-    errno = ESHUTDOWN;
+    {
+      errno = ESHUTDOWN;
+    }
 
   // Fail to enqueue the message.
   return -1;

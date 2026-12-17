@@ -32,7 +32,9 @@ Callback_i::Callback_i (int *request_count)
                   this->file_.get_path_name ()));
     }
   else
+  {
     (*this->request_count_)++;
+  }
 }
 
 Callback_i::~Callback_i ()
@@ -210,10 +212,12 @@ Callback_i::get_viewer (char *viewer,
         ACE_OS::strcpy (viewer, xv);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unsupported MIME type: <%s>\n"),
-                       content_type),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unsupported MIME type: <%s>\n"),
+                         content_type),
+                        -1);
+    }
 
   return 0;
 }
@@ -225,10 +229,12 @@ Callback_i::spawn_viewer ()
 
   if (this->get_viewer (viewer,
                         sizeof (viewer)) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Problem determining which external ")
-                       ACE_TEXT ("viewer to use.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Problem determining which external ")
+                         ACE_TEXT ("viewer to use.\n")),
+                        -1);
+    }
 
   // Set up the command line that will be used when spawning the
   // external viewer.

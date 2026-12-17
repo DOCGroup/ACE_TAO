@@ -106,9 +106,11 @@ TAO::PG_Object_Group::PG_Object_Group (
 TAO::PG_Object_Group::~PG_Object_Group ()
 {
   if (TAO_debug_level > 3)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
-                this->group_name_));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("%T %n (%P|%t) - Destroying object group: %s"),
+                  this->group_name_));
+    }
 
   CORBA::string_free (this->group_name_);
   CORBA::string_free (this->type_id_._retn());

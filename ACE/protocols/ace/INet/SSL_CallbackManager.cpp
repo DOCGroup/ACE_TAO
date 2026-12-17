@@ -92,7 +92,9 @@ namespace ACE
     int extern_C_passwd_callback (char* buf, int size, int /*rwflag*/, void* user_data)
       {
         if (user_data == 0)
+        {
           return 0;
+        }
 
         SSL_CallbackManager* cbmngr = reinterpret_cast<SSL_CallbackManager*> (user_data);
 

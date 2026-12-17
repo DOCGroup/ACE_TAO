@@ -19,9 +19,11 @@ int ConnectionAcceptHandler<ACE_PEER_STREAM_2>::open (void * acceptor)
 
   if (reactor_->register_handler (this,
     ACE_Event_Handler::READ_MASK) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-    "(%P|%t) can't register with reactor\n"),
-    -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+      "(%P|%t) can't register with reactor\n"),
+      -1);
+    }
 
   ORBSVCS_DEBUG ((LM_DEBUG,
     "(%P|%t) connected with %s\n",

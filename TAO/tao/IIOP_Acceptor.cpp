@@ -45,10 +45,12 @@ TAO_IIOP_Acceptor::TAO_IIOP_Acceptor ()
 {
 #if defined (ACE_HAS_IPV6) && defined (ACE_USES_IPV4_IPV6_MIGRATION)
   if (ACE::ipv6_enabled())
-    default_address_.set (
-      static_cast<unsigned short> (0),
-      ACE_IPV6_ANY,
-      AF_INET6);
+    {
+      default_address_.set (
+        static_cast<unsigned short> (0),
+        ACE_IPV6_ANY,
+        AF_INET6);
+    }
 #endif /* ACE_HAS_IPV6 && ACE_USES_IPV4_IPV6_MIGRATION */
 }
 
@@ -65,7 +67,9 @@ TAO_IIOP_Acceptor::~TAO_IIOP_Acceptor ()
   delete [] this->addrs_;
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
-    CORBA::string_free (this->hosts_[i]);
+    {
+      CORBA::string_free (this->hosts_[i]);
+    }
 
   delete [] this->hosts_;
 
@@ -81,15 +85,21 @@ TAO_IIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
 {
   // Sanity check.
   if (this->endpoint_count_ == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Check if multiple endpoints should be put in one profile or
   // if they should be spread across multiple profiles.
   if (priority == TAO_INVALID_PRIORITY &&
       this->orb_core_->orb_params ()->shared_profile () == 0)
-    return this->create_new_profile (object_key, mprofile, priority);
+    {
+      return this->create_new_profile (object_key, mprofile, priority);
+    }
   else
+  {
     return this->create_shared_profile (object_key, mprofile, priority);
+  }
 }
 
 int
@@ -101,7 +111,9 @@ TAO_IIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   int const count = mprofile.profile_count ();
   if ((mprofile.size () - count) < this->endpoint_count_
       && mprofile.grow (count + this->endpoint_count_) == -1)
+  {
     return -1;
+  }
 
   // Create a profile for each acceptor endpoint.
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
@@ -110,7 +122,9 @@ TAO_IIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
       if (i > 0
           && (this->addrs_[i].get_port_number() == this->addrs_[0].get_port_number())
           && std::strcmp(this->hosts_[i], this->hosts_[0]) == 0)
+      {
         continue;
+      }
 
       TAO_IIOP_Profile *pfile {};
       ACE_NEW_RETURN (pfile,
@@ -135,13 +149,17 @@ TAO_IIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
       // created (IIOP 1.0 did not support tagged components).
       if (!this->orb_core_->orb_params ()->std_profile_components ()
           || (this->version_.major == 1 && this->version_.minor == 0))
+      {
         continue;
+      }
 
       pfile->tagged_components ().set_orb_type (TAO_ORB_TYPE);
 
       TAO_Codeset_Manager *csm = this->orb_core_->codeset_manager();
       if (csm)
-        csm->set_codeset(pfile->tagged_components());
+        {
+          csm->set_codeset(pfile->tagged_components());
+        }
     }
 
   return 0;
@@ -198,7 +216,9 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
           iiop_profile->tagged_components ().set_orb_type (TAO_ORB_TYPE);
           TAO_Codeset_Manager *csm = this->orb_core_->codeset_manager();
           if (csm)
-            csm->set_codeset(iiop_profile->tagged_components());
+            {
+              csm->set_codeset(iiop_profile->tagged_components());
+            }
         }
 
       index = 1;
@@ -212,7 +232,9 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
       if (index > 0 &&
           this->addrs_[index].get_port_number() == this->addrs_[0].get_port_number() &&
           std::strcmp(this->hosts_[index], this->hosts_[0]) == 0)
+      {
         continue;
+      }
 
       TAO_IIOP_Endpoint *endpoint {};
       ACE_NEW_RETURN (endpoint,
@@ -235,7 +257,9 @@ TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
@@ -247,7 +271,9 @@ TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       //
       if (endp->port() == this->addrs_[i].get_port_number()
           && std::strcmp(endp->host(), this->hosts_[i]) == 0)
+      {
         return 1;
+      }
     }
 
   return 0;
@@ -289,14 +315,20 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     }
 
   if (address == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (major >=0 && minor >= 0)
-    this->version_.set_version (static_cast<CORBA::Octet> (major),
-                                static_cast<CORBA::Octet> (minor));
+    {
+      this->version_.set_version (static_cast<CORBA::Octet> (major),
+                                  static_cast<CORBA::Octet> (minor));
+    }
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_CString specified_hostname;
   ACE_INET_Addr addr;
@@ -306,7 +338,9 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                            addr,
                            specified_hostname,
                            &def_type) == -1)
+  {
     return -1;
+  }
 
   if (specified_hostname.length() == 0)
     {
@@ -316,7 +350,9 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
       // Check for multiple network interfaces.
       if (this->probe_interfaces (orb_core, def_type) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Probe interfaces has a side effect of potentially modifying
       // the default address, since that is where the address family
@@ -379,12 +415,16 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                       addr,
                       this->hosts_[0],
                       specified_hostname.c_str()) != 0)
+  {
     return -1;
+  }
 
   // Copy the addr.  The port is (re)set in
   // TAO_IIOP_Acceptor::open_i().
   if (this->addrs_[0].set (addr) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->open_i (addr, reactor);
 }
@@ -410,16 +450,22 @@ TAO_IIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
     }
 
   if (major >= 0 && minor >= 0)
-    this->version_.set_version (static_cast<CORBA::Octet> (major),
-                                static_cast<CORBA::Octet> (minor));
+    {
+      this->version_.set_version (static_cast<CORBA::Octet> (major),
+                                  static_cast<CORBA::Octet> (minor));
+    }
 
   // Parse options
   if (this->parse_options (options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Check for multiple network interfaces.
   if (this->probe_interfaces (orb_core) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Now that each network interface's hostname has been cached, open
   // an endpoint on each network interface using the INADDR_ANY
@@ -427,7 +473,9 @@ TAO_IIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
   ACE_INET_Addr addr;
 
   if (addr.set (this->default_address_) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->open_i (addr, reactor);
 }
@@ -460,10 +508,12 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
                                      this->reuse_addr_) == -1)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("cannot open acceptor")));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("cannot open acceptor")));
+            }
           return -1;
         }
     }
@@ -477,9 +527,11 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
       for (ACE_UINT32 p = requested_port; p <= last_port; p++)
         {
           if (TAO_debug_level > 5)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                        ACE_TEXT ("trying to listen on port %d\n"), p));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                          ACE_TEXT ("trying to listen on port %d\n"), p));
+            }
 
           // Now try to actually open on that port
           a.set_port_number ((u_short)p);
@@ -500,11 +552,13 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
       if (! found_a_port)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                        ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
-                        ACE_TEXT ("- %p\n"),
-                        requested_port, last_port, ACE_TEXT("")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                          ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
+                          ACE_TEXT ("- %p\n"),
+                          requested_port, last_port, ACE_TEXT("")));
+            }
           return -1;
         }
     }
@@ -516,9 +570,11 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
       addr.is_any ())
   {
     if (TAO_debug_level > 5)
-      TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                  ACE_TEXT("setting IPV6_V6ONLY\n")));
+      {
+        TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                    ACE_TEXT("setting IPV6_V6ONLY\n")));
+      }
 
     // Prevent server from accepting connections from IPv4-mapped addresses.
     int on = 1;
@@ -542,10 +598,12 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
   if (this->base_acceptor_.acceptor ().get_local_addr (address) != 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("cannot get local addr")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("cannot get local addr")));
+        }
       return -1;
     }
 
@@ -555,7 +613,9 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
   // to work.
   unsigned short port = address.get_port_number ();
   for (CORBA::ULong j = 0; j < this->endpoint_count_; ++j)
-    this->addrs_[j].set_port_number (port, 1);
+    {
+      this->addrs_[j].set_port_number (port, 1);
+    }
 
   this->default_address_.set_port_number (port);
 
@@ -595,10 +655,12 @@ TAO_IIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
   if (this->hostname_in_ior_ != nullptr)
     {
       if (TAO_debug_level >= 5)
+        {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::hostname, ")
                       ACE_TEXT ("overriding the hostname with <%C>\n"),
                       this->hostname_in_ior_));
+        }
 
       host = CORBA::string_dup (this->hostname_in_ior_);
     }
@@ -687,7 +749,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
           size_t const len = cp_pos - (address + 1);
 
           if (len >= sizeof (tmp_host))
-            return -1;
+            {
+              return -1;
+            }
 
           ipv6_in_host = true;
           host_defaulted = (cp_pos == address+1) ||
@@ -695,7 +759,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
           if (cp_pos[1] == ':')    // Look for a port
             port_separator_loc = cp_pos + 1;
           else
-            port_separator_loc = nullptr;
+            {
+              port_separator_loc = nullptr;
+            }
           if (def_type)
             *def_type = AF_INET6;
 
@@ -713,7 +779,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
             size_t const len = port_separator_loc - address;
 
             if (len >= sizeof (tmp_host))
-              return -1;
+              {
+                return -1;
+              }
 
             ACE_OS::memcpy (tmp_host, address, len);
             tmp_host[len] = '\0';
@@ -725,7 +793,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
   if (!ipv6_in_host && !host_defaulted)
     {
       if (addr.set((unsigned short)0,tmp_host) != 0)
-        return -1;
+        {
+          return -1;
+        }
       this->default_address_.set(addr);
       host_defaulted = addr.is_any();
       if (def_type)
@@ -746,7 +816,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
 
       // Now reset the port and set the host.
       if (addr.set (this->default_address_) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
   else if (port_separator_loc == nullptr)
     {
@@ -755,20 +827,26 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       specified_hostname = tmp_host[0] == '\0' ? address : tmp_host;
       if (addr.set ((unsigned short) 0,
                     specified_hostname.c_str()) != 0)
+      {
         return -1;
+      }
     }
   else
     {
       // Host and port were specified.
       if (addr.set (address) != 0)
-        return -1;
+        {
+          return -1;
+        }
       if (tmp_host[0] == '\0')
         {
           // Extract out just the host part of the address.
           size_t const len = port_separator_loc - address;
 
           if (len >= sizeof (tmp_host))
-            return -1;
+            {
+              return -1;
+            }
 
           ACE_OS::memcpy (tmp_host, address, len);
           tmp_host[len] = '\0';
@@ -806,16 +884,20 @@ TAO_IIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr const &addr,
       tmp = new_addr.get_host_addr ();
     }
   else
+  {
     tmp = addr.get_host_addr ();
+  }
 
   if (tmp == nullptr || result != 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - ")
-                    ACE_TEXT ("IIOP_Acceptor::dotted_decimal_address, ")
-                    ACE_TEXT ("- %p\n"),
-                    ACE_TEXT ("cannot determine hostname")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - ")
+                      ACE_TEXT ("IIOP_Acceptor::dotted_decimal_address, ")
+                      ACE_TEXT ("- %p\n"),
+                      ACE_TEXT ("cannot determine hostname")));
+        }
       return -1;
     }
 
@@ -863,7 +945,9 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   size_t lo_cnt = 0;  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
-      ++lo_cnt;
+      {
+        ++lo_cnt;
+      }
 
 #if defined (ACE_HAS_IPV6)
   size_t ipv4_cnt = 0;
@@ -881,7 +965,9 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
         if (if_addrs[j].is_loopback ())
           ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
         else
-          ipv4_non_lo = true;
+          {
+            ipv4_non_lo = true;
+          }
       }
     else if (!if_addrs[j].is_linklocal () &&
              !if_addrs[j].is_loopback())
@@ -910,9 +996,13 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   if (vres == 0 || vinfo.dwMajorVersion < 6)
     {
       if (this->default_address_.get_type () == AF_INET)
-        ipv4_only = true;
+        {
+          ipv4_only = true;
+        }
       else
-        ipv6_only = true;
+        {
+          ipv6_only = true;
+        }
     }
 #endif /* ACE_WIN32 */
   // If the loopback interface is the only interface then include it
@@ -923,7 +1013,9 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
     // only exclude loopback if non-local if exists
     ignore_lo = ipv6_non_ll;
   else if (ipv4_only)
-    ignore_lo = ipv4_cnt != ipv4_lo_cnt;
+    {
+      ignore_lo = ipv4_cnt != ipv4_lo_cnt;
+    }
   else
     {
       ipv6_non_ll |= ipv4_non_lo;
@@ -950,12 +1042,18 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   // IPv6 loopback will be needed to successfully connect IPv6 clients
   // in a localhost environment.
   if (!ipv4_only && !ipv6_non_ll)
-    lo_cnt = ipv4_lo_cnt;
+    {
+      lo_cnt = ipv4_lo_cnt;
+    }
 
   if (!ignore_lo)
-    this->endpoint_count_ = static_cast<CORBA::ULong> (if_ok_cnt - ipv6_ll);
+    {
+      this->endpoint_count_ = static_cast<CORBA::ULong> (if_ok_cnt - ipv6_ll);
+    }
   else
-    this->endpoint_count_ = static_cast<CORBA::ULong> (if_ok_cnt - ipv6_ll - lo_cnt);
+    {
+      this->endpoint_count_ = static_cast<CORBA::ULong> (if_ok_cnt - ipv6_ll - lo_cnt);
+    }
 #else /* ACE_HAS_IPV6 */
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
@@ -963,18 +1061,24 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   bool ignore_lo;
   ignore_lo = if_cnt != lo_cnt;
   if (!ignore_lo)
-    this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt);
+    {
+      this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt);
+    }
   else
+  {
     this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt - lo_cnt);
+  }
 #endif /* !ACE_HAS_IPV6 */
 
   if (this->endpoint_count_ == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("(%P|%t) TAO_IIOP_Acceptor::probe_interfaces ")
-                    ACE_TEXT("found no usable addresses, def_type = %d\n"),
-                    def_type));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("(%P|%t) TAO_IIOP_Acceptor::probe_interfaces ")
+                      ACE_TEXT("found no usable addresses, def_type = %d\n"),
+                      def_type));
+        }
       return -1;
     }
 
@@ -1003,40 +1107,54 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
           (ipv4_only ||
            ipv6_non_ll ||
            if_addrs[i].get_type () != AF_INET6))
-        continue;
+        {
+          continue;
+        }
 
       // Ignore any non-IPv4 interfaces when so required.
       if (ipv4_only &&
           (if_addrs[i].get_type () != AF_INET))
-        continue;
+        {
+          continue;
+        }
 
       // Ignore any non-IPv6 interfaces when so required.
       if (ipv6_only &&
           (if_addrs[i].get_type () != AF_INET6 ||
            if_addrs[i].is_ipv4_mapped_ipv6 ()))
-        continue;
+        {
+          continue;
+        }
 
       // Ignore all IPv6 link local interfaces when so required.
       if (!orb_core->orb_params ()->use_ipv6_link_local () &&
           if_addrs[i].is_linklocal ())
-        continue;
+        {
+          continue;
+        }
 #else /* ACE_HAS_IPV6 */
       // Ignore any loopback interface if there are other
       // non-loopback interfaces.
       if (ignore_lo &&
           if_addrs[i].is_loopback ())
+      {
         continue;
+      }
 #endif /* !ACE_HAS_IPV6 */
 
       if (this->hostname (orb_core,
                           if_addrs[i],
                           this->hosts_[host_cnt]) != 0)
+      {
         return -1;
+      }
 
       // Copy the addr.  The port is (re)set in
       // TAO_IIOP_Acceptor::open_i().
       if (this->addrs_[host_cnt].set (if_addrs[i]) != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       ++host_cnt;
     }
@@ -1098,7 +1216,9 @@ TAO_IIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 
   // ... and object key.
   if ((cdr >> object_key) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // We are NOT bothered about the rest.
 
@@ -1126,7 +1246,9 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
 
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
-      argc++;
+      {
+        argc++;
+      }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -1147,9 +1269,13 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
   for (int j = 0; j < argc; ++j)
     {
       if (j < argc - 1)
-        end = options.find (option_delimiter, begin);
+        {
+          end = options.find (option_delimiter, begin);
+        }
       else
-        end = len;
+        {
+          end = len;
+        }
 
       if (end == begin)
         {
@@ -1171,7 +1297,9 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
     }
 
   if (result == 0)
-    result = this->parse_options_i (argc,argv);
+    {
+      result = this->parse_options_i (argc,argv);
+    }
 
   if (argc > 0)
     {
@@ -1180,9 +1308,11 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
                   ACE_TEXT (" endpoint has %d unknown options:\n"),
                   argc));
       for (int i = 0; i < argc; i++)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("\t%C\n"),
-                    argv[i]->c_str()));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT("\t%C\n"),
+                      argv[i]->c_str()));
+        }
       result = -1;
     }
   delete [] argv;
@@ -1202,31 +1332,37 @@ TAO_IIOP_Acceptor::parse_options_i (int &argc,
 
       if (slot == len - 1
           || slot == ACE_CString::npos)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("TAO (%P|%t) - IIOP option <%C> is ")
-                           ACE_TEXT ("missing a value.\n"),
-                           argv[i]->c_str ()),
-                          -1);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("TAO (%P|%t) - IIOP option <%C> is ")
+                             ACE_TEXT ("missing a value.\n"),
+                             argv[i]->c_str ()),
+                            -1);
+        }
 
       ACE_CString name = argv[i]->substring (0, slot);
       ACE_CString value = argv[i]->substring (slot + 1);
 
       if (name.length () == 0)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("TAO (%P|%t) Zero length IIOP ")
-                           ACE_TEXT ("option name.\n")),
-                          -1);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("TAO (%P|%t) Zero length IIOP ")
+                             ACE_TEXT ("option name.\n")),
+                            -1);
+        }
       if (name == "portspan")
         {
           int const range = ACE_OS::atoi (value.c_str ());
           // @@ What's the lower bound on the range?  zero, or one?
           if (range < 1 || range > ACE_MAX_DEFAULT_PORT)
-            TAOLIB_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) Invalid IIOP endpoint ")
-                               ACE_TEXT ("portspan: <%C>\n")
-                               ACE_TEXT ("Valid range 1 -- %d\n"),
-                               value.c_str (), ACE_MAX_DEFAULT_PORT),
-                              -1);
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("TAO (%P|%t) Invalid IIOP endpoint ")
+                                 ACE_TEXT ("portspan: <%C>\n")
+                                 ACE_TEXT ("Valid range 1 -- %d\n"),
+                                 value.c_str (), ACE_MAX_DEFAULT_PORT),
+                                -1);
+            }
 
           this->port_span_ = static_cast <u_short> (range);
         }
@@ -1251,7 +1387,9 @@ TAO_IIOP_Acceptor::parse_options_i (int &argc,
       --argc;
       ACE_CString *temp = argv[i];
       for (int j = i; j <= argc-1; ++j)
-        argv[j] = argv[j+1];
+        {
+          argv[j] = argv[j+1];
+        }
       argv[argc] = temp;
     }
   return 0;

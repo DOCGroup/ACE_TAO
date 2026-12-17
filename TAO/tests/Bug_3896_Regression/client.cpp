@@ -60,7 +60,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Set round-trip timeout
       int const timeout_secs {5};
@@ -104,9 +106,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           Client client (orb.in ());
           if (client.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                              "Cannot activate client threads\n"),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                "Cannot activate client threads\n"),
+                                1);
+            }
 
           CORBA::String_var the_string;
           try

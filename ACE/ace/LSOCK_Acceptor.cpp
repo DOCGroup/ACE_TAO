@@ -72,8 +72,10 @@ ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor (ACE_Addr const &remote_sap,
                   protocol_family,
                   backlog,
                   protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
+    }
 }
 
 // General purpose routine for accepting new connections.

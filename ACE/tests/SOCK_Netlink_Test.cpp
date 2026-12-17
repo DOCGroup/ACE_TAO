@@ -132,11 +132,13 @@ get_if_index (char const *const interface, int &if_index)
   ACE_HANDLE s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
   if (s == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_if_index - failed on\n")
-                       ACE_TEXT ("ACE_OS::socket")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_if_index - failed on\n")
+                         ACE_TEXT ("ACE_OS::socket")),
+                        -1);
+    }
 
   int result = ACE_OS::ioctl (s,
                               SIOCGIFINDEX,
@@ -352,10 +354,12 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
   if (!reactor ||
       !ip_slash_mask || !ACE_OS::strlen (ip_slash_mask) ||
       !if_name || !ACE_OS::strlen (if_name))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) Secondary_Ipaddr_Handler::open: error ")
-                       ACE_TEXT("zero pointers or zero length strings used as input.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) Secondary_Ipaddr_Handler::open: error ")
+                         ACE_TEXT("zero pointers or zero length strings used as input.\n")),
+                        -1);
+    }
 
   this->reactor (reactor);
 
@@ -377,18 +381,22 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
   // register with the reactor for input
   if (this->reactor ()->register_handler (this,
                                           ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open - ")
-                       ACE_TEXT("can't register with reactor for handling input.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open - ")
+                         ACE_TEXT("can't register with reactor for handling input.\n")),
+                        -1);
+    }
 
   if (this->reactor ()->schedule_timer (this,
                                         nullptr,
                                         ACE_Time_Value::zero) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) Secondary_Ipaddr_Handler::open - ")
-                       ACE_TEXT("can't schedule timer with reactor.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) Secondary_Ipaddr_Handler::open - ")
+                         ACE_TEXT("can't schedule timer with reactor.\n")),
+                        -1);
+    }
 
   this->seq_ = ACE_OS::time (nullptr);
 
@@ -463,10 +471,12 @@ Secondary_Ipaddr_Handler::handle_input (ACE_HANDLE)
         }
 
       if (static_cast <int> (hdr->nlmsg_pid) != this->address_.get_pid () || hdr->nlmsg_seq != this->seq_)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("(%P) Secondary_Ipaddr_Handler::handle_input - ")
-                           ACE_TEXT("process id or message sequence is different\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("(%P) Secondary_Ipaddr_Handler::handle_input - ")
+                             ACE_TEXT("process id or message sequence is different\n")),
+                            -1);
+        }
 
       if (hdr->nlmsg_type == NLMSG_ERROR)
         {
@@ -606,10 +616,12 @@ Secondary_Ipaddr_Handler::schedule_one_sec_timer ()
   if (this->reactor ()->schedule_timer (this,
                                         nullptr,
                                         one_sec) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) Secondary_Ipaddr_Handler::schedule_one_sec_timer - ")
-                       ACE_TEXT("can't schedule timer with reactor.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) Secondary_Ipaddr_Handler::schedule_one_sec_timer - ")
+                         ACE_TEXT("can't schedule timer with reactor.\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -642,18 +654,26 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
         {
           dot = ACE_OS::strchr (to_search,  '.');
           if (!dot || !ACE_OS::strlen (to_search))
-            return -1;
+            {
+              return -1;
+            }
           else
             *dot = '\0';
         }
       int num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)
-        return -1;
+        {
+          return -1;
+        }
       else
+      {
         (reinterpret_cast<u_char *> (&inet_prefix.data))[i] = static_cast<u_char> (num);
+      }
 
       if (i < 3)
+      {
         to_search = dot + 1;
+      }
     }
 
   inet_prefix.bitlen = 32; // AF_INET: 32
@@ -663,7 +683,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
       int mask_len = 0;
       mask_len = ACE_OS::atoi (slash + 1);
       if (mask_len >= 0)
+      {
         inet_prefix.bitlen = mask_len;
+      }
       *slash = '/';
     }
   return 0;
@@ -695,10 +717,12 @@ Secondary_Ipaddr_Handler::dispatch_ip_operation (
                                   if_name,
                                   this->netlink_request_,
                                   action) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Secondary_Ipaddr_Handler::ip_operation - "
-                       "init_netlink_request () failed.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Secondary_Ipaddr_Handler::ip_operation - "
+                         "init_netlink_request () failed.\n"),
+                        -1);
+    }
 
   this->netlink_request_.nhdr_.nlmsg_seq = ++this->seq_;
   this->netlink_request_.nhdr_.nlmsg_flags |= NLM_F_ACK;
@@ -715,11 +739,13 @@ Secondary_Ipaddr_Handler::dispatch_ip_operation (
   if (this->socket ().send (&iov_send,
                             1,
                             addr_send) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("Secondary_Ipaddr_Handler::ip_operation - ")
-                       ACE_TEXT("send of request failed with errno %d.\n"),
-                       errno),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("Secondary_Ipaddr_Handler::ip_operation - ")
+                         ACE_TEXT("send of request failed with errno %d.\n"),
+                         errno),
+                        -1);
+    }
   return 0;
 }
 
@@ -732,10 +758,12 @@ Secondary_Ipaddr_Handler::delete_ip (
                                    ip_slash_mask,
                                    if_name,
                                    false) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) Secondary_Ipaddr_Handler::delete_ip - ")
-                       ACE_TEXT("dispatch_ip_operation() failed.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) Secondary_Ipaddr_Handler::delete_ip - ")
+                         ACE_TEXT("dispatch_ip_operation() failed.\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -747,10 +775,12 @@ Secondary_Ipaddr_Handler::add_ip (
   if (this->dispatch_ip_operation (ip_slash_mask,
                                    if_name,
                                    true) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) Secondary_Ipaddr_Handler::add_ip - ")
-                       ACE_TEXT("dispatch_ip_operation() failed.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) Secondary_Ipaddr_Handler::add_ip - ")
+                         ACE_TEXT("dispatch_ip_operation() failed.\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -807,17 +837,21 @@ static int run_test (char*const ip_slash_netmask, char const *const if_name)
                            ip_slash_netmask,
                            if_name)
       == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P) SOCK_Netlink_Test - run_test () failed ")
-                       ACE_TEXT("due to sec_ip_handler.open () error.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P) SOCK_Netlink_Test - run_test () failed ")
+                         ACE_TEXT("due to sec_ip_handler.open () error.\n")),
+                        -1);
+    }
 
   ACE_Time_Value wait_time (4, 0);
 
   ACE_Reactor::instance()->run_reactor_event_loop (wait_time);
 
   if (sec_ip_handler.get_state () != Secondary_Ipaddr_Handler::SUCCESS)
+  {
     return -1;
+  }
 
   return 0;
 }

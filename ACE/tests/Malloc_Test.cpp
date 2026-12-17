@@ -309,7 +309,9 @@ get_base_addrs ()
       vinfo.dwMajorVersion >= 4)
     PARENT_BASE_ADDR = (char*) (64 * 1024*1024);
   else
-    PARENT_BASE_ADDR = (char*) ((2048UL + 512UL)*(1024UL*1024UL));
+    {
+      PARENT_BASE_ADDR = (char*) ((2048UL + 512UL)*(1024UL*1024UL));
+    }
 
   CHILD_BASE_ADDR = CHILD_ADDR_DELTA + (char*) PARENT_BASE_ADDR;
 }
@@ -361,18 +363,22 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_Process p;
       pid_t pid = p.spawn (options);
       if (pid == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("spawn")), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("spawn")), 1);
+        }
 
       parent (data);
 
       // Synchronize on the exit of the child.
       result = p.wait ();
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("wait")), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("wait")), 1);
+        }
       ACE_TEST_ASSERT (myalloc->ref_counter () == 1);
       myalloc->remove ();
       ACE_Process_Mutex::unlink (MUTEX_NAME);

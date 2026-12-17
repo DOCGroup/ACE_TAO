@@ -43,10 +43,14 @@ SM_Server::demux (char *packet, int &packet_length)
 
   if (pm_server->decode (SKIP_PACKET_TYPE (packet),
                          packet_length) < 0)
+  {
     return -1;
+  }
 
   if (pm_server->process () < 0)
+  {
     return -1;
+  }
 
   return 1;
 }

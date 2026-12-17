@@ -102,12 +102,16 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Error: (%P|%t):%p\n"),
-                ACE_TEXT ("sigemptyset failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("sigemptyset failed")));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
-    ACE_OS::sigaddset (&signal_set, i);
+    {
+      ACE_OS::sigaddset (&signal_set, i);
+    }
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -296,17 +300,21 @@ Sender::Sender (ACE_HANDLE handle,
     (ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Reference count in Sender::Sender() is %d\n"),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %d\n"),
+                  this->reference_count_.load ()));
+    }
 }
 
 Sender::~Sender ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %d\n"),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %d\n"),
+                  this->reference_count_.load ()));
+    }
 
   // Close the socket that we are responsible for.
   ACE_OS::closesocket (this->handle_);
@@ -316,9 +324,11 @@ int
 Sender::handle_input (ACE_HANDLE)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %d\n"),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %d\n"),
+                  this->reference_count_.load ()));
+    }
 
   //
   // In this test, this method is only called when the connection has
@@ -415,17 +425,21 @@ Receiver::Receiver (ACE_Thread_Manager &thread_manager,
     (ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %d\n"),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %d\n"),
+                  this->reference_count_.load ()));
+    }
 }
 
 Receiver::~Receiver ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %d\n"),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %d\n"),
+                  this->reference_count_.load ()));
+    }
 
   // Close the socket that we are responsible for.
   ACE_OS::closesocket (this->handle_);
@@ -472,10 +486,12 @@ Receiver::handle_input (ACE_HANDLE handle)
                  std::addressof (timeout));
 
   if (debug && result < 1)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT("(%t) Receiver::handle input, ")
-                ACE_TEXT("h = %H, result = %d %p\n"),
-                handle_, result, ACE_TEXT("ACE::recv_n")));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT("(%t) Receiver::handle input, ")
+                  ACE_TEXT("h = %H, result = %d %p\n"),
+                  handle_, result, ACE_TEXT("ACE::recv_n")));
+    }
 
   if (this->reactor ())
     {
@@ -485,10 +501,12 @@ Receiver::handle_input (ACE_HANDLE handle)
   if (result == message_size)
     {
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Message %d received on handle %H\n"),
-                    this->counter_++,
-                    handle));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) Message %d received on handle %H\n"),
+                      this->counter_++,
+                      handle));
+        }
 
       if (this->thr_count () == 0 &&
           this->nested_upcalls_)
@@ -496,9 +514,11 @@ Receiver::handle_input (ACE_HANDLE handle)
           this->nested_upcalls_level_++;
 
           if (debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) Nesting level %d\n"),
-                        this->nested_upcalls_level_));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) Nesting level %d\n"),
+                          this->nested_upcalls_level_));
+            }
 
           if ((this->nested_upcalls_level_ != max_nested_upcall_level) &&
             (global_event_loop_thread_variable != nullptr))
@@ -517,11 +537,13 @@ Receiver::handle_input (ACE_HANDLE handle)
   else
     {
       if (debug)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) /*** Problem in receiving message %d on handle")
-                    ACE_TEXT (" %H: shutting down receiving thread ***/\n"),
-                    this->counter_,
-                    handle));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) /*** Problem in receiving message %d on handle")
+                      ACE_TEXT (" %H: shutting down receiving thread ***/\n"),
+                      this->counter_,
+                      handle));
+        }
 
       return -1;
     }
@@ -597,7 +619,9 @@ Connector::connect (ACE_HANDLE &client_handle,
       }
 
       if (result == -1)
+      {
         ACE_OS::sleep (pipe_retry_timeout);
+      }
     }
 
   ACE_TEST_ASSERT (result == 0);
@@ -636,10 +660,12 @@ Connector::connect (ACE_HANDLE &client_handle,
     pipe.write_handle ();
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) New connection: client handle = %H, ")
-                ACE_TEXT ("server handle = %H\n"),
-                client_handle, server_handle));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) New connection: client handle = %H, ")
+                  ACE_TEXT ("server handle = %H\n"),
+                  client_handle, server_handle));
+    }
 
   return 0;
 }
@@ -877,9 +903,11 @@ Invocation_Thread::create_connection ()
   ACE_UNUSED_ARG (result);
 #else
   if (result != 0)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) create_connection h %H, %p\n"),
-                client_handle,
-                ACE_TEXT ("register_handler")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) create_connection h %H, %p\n"),
+                  client_handle,
+                  ACE_TEXT ("register_handler")));
+    }
 #endif
   return sender;
 }
@@ -947,11 +975,13 @@ Invocation_Thread::svc ()
           if (result == message_size)
             {
               if (debug)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%t) Message %d:%d delivered on handle %H\n"),
-                            connection_counter,
-                            message_counter,
-                            sender->handle_));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("(%t) Message %d:%d delivered on handle %H\n"),
+                              connection_counter,
+                              message_counter,
+                              sender->handle_));
+                }
 
               this->connection_cache_.release_connection (sender);
             }
@@ -959,13 +989,15 @@ Invocation_Thread::svc ()
             {
               // If failure in making invocation, close the sender.
               if (debug)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%t) /*** Problem in delivering message ")
-                            ACE_TEXT ("%d:%d on handle %H: shutting down ")
-                            ACE_TEXT ("invocation thread ***/\n"),
-                            connection_counter,
-                            message_counter,
-                            sender->handle_));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("(%t) /*** Problem in delivering message ")
+                              ACE_TEXT ("%d:%d on handle %H: shutting down ")
+                              ACE_TEXT ("invocation thread ***/\n"),
+                              connection_counter,
+                              message_counter,
+                              sender->handle_));
+                }
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) Invocation thread calling ")
@@ -1073,10 +1105,12 @@ Close_Socket_Thread::svc ()
         {
           // Close the client socket.
           if (debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) Close socket thread closing client ")
-                        ACE_TEXT ("handle %H\n"),
-                        client_handle));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) Close socket thread closing client ")
+                          ACE_TEXT ("handle %H\n"),
+                          client_handle));
+            }
 
           ACE_OS::shutdown (client_handle, ACE_SHUTDOWN_BOTH);
           ACE_OS::closesocket (client_handle);
@@ -1085,10 +1119,12 @@ Close_Socket_Thread::svc ()
         {
           // Close the server socket.
           if (debug)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) Close socket thread closing server ")
-                        ACE_TEXT ("handle %H\n"),
-                        server_handle));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) Close socket thread closing server ")
+                          ACE_TEXT ("handle %H\n"),
+                          server_handle));
+            }
           ACE_OS::shutdown (server_handle, ACE_SHUTDOWN_BOTH);
           ACE_OS::closesocket (server_handle);
         }
@@ -1165,7 +1201,9 @@ Purger_Thread::svc ()
 
       // If no connection is available in the cache, sleep for a while.
       if (sender == nullptr)
-        ACE_OS::sleep (ACE_Time_Value (0, 10 * 1000));
+        {
+          ACE_OS::sleep (ACE_Time_Value (0, 10 * 1000));
+        }
       else
         {
           // The reference count on the sender was increased by the

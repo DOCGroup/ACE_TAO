@@ -32,8 +32,10 @@ public:
         return;
       }
     else
-      ACE_DEBUG ((LM_DEBUG,
-                  "Unable to set stdout to non-block."));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Unable to set stdout to non-block."));
+      }
   }
 
   ACE_HANDLE get_handle () const override { return ACE_STDOUT; }
@@ -63,8 +65,10 @@ public:
   void put (char c)
   {
     if (msg_.length () == 0)
-      reactor_->register_handler (this,
-                                  ACE_Event_Handler::WRITE_MASK);
+      {
+        reactor_->register_handler (this,
+                                    ACE_Event_Handler::WRITE_MASK);
+      }
 
     if (msg_.wr_ptr () < msg_.end ())
       {
@@ -72,8 +76,10 @@ public:
         msg_.wr_ptr (1);
       }
     else
-      ACE_DEBUG ((LM_DEBUG,
-                  "Oops... data falling off the end of the buffer!\n"));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    "Oops... data falling off the end of the buffer!\n"));
+      }
   }
 
 private:
@@ -98,7 +104,9 @@ public:
     char c;
 
     if (ACE_OS::read (ACE_STDIN, &c, 1) == 1)
-      out_->put (c);
+      {
+        out_->put (c);
+      }
 
     return 0;
   }
@@ -162,10 +170,12 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
   if (reactor.schedule_timer (stdin_, nullptr,
                               ACE_Time_Value (10),
                               ACE_Time_Value (10)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "schedule_timer"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "schedule_timer"),
+                        -1);
+    }
 
   // Show the top_level widget.
   XtRealizeWidget (top_level);

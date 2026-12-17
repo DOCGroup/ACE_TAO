@@ -606,7 +606,9 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
               use_ior = false;
             }
           else if (ACE_OS::strcasecmp (opt, ACE_TEXT("IOR")) == 0)
-            use_ior = true;
+            {
+              use_ior = true;
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -681,11 +683,13 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         {
           if (this->orb_params ()->preferred_interfaces (
                 ACE_TEXT_ALWAYS_CHAR (current_arg)) == false)
-            throw ::CORBA::INTERNAL (
-              CORBA::SystemException::_tao_minor_code (
-                TAO_ORB_CORE_INIT_LOCATION_CODE,
-                0),
-              CORBA::COMPLETED_NO);
+            {
+              throw ::CORBA::INTERNAL (
+                CORBA::SystemException::_tao_minor_code (
+                  TAO_ORB_CORE_INIT_LOCATION_CODE,
+                  0),
+                CORBA::COMPLETED_NO);
+            }
 
           arg_shifter.consume_arg ();
         }
@@ -1459,9 +1463,11 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
     }
   else
     if  (TAO_debug_level > 0)
+      {
         TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT("TAO (%P|%t) - ORB_Core: ")
                     ACE_TEXT("Codeset Manager not available\n")));
+      }
 
   // Set up the pluggable protocol infrastructure.  First get a
   // pointer to the protocol factories set, then obtain pointers to
@@ -2413,7 +2419,9 @@ TAO_ORB_Core::shutdown (CORBA::Boolean wait_for_completion)
     ACE_GUARD (TAO_SYNCH_MUTEX, monitor, this->lock_);
 
     if (this->has_shutdown () == true)
-      return;
+      {
+        return;
+      }
 
     // Check if we are on the right state, i.e. do not accept
     // shutdowns with the 'wait_for_completion' flag set in the middle
@@ -2445,7 +2453,9 @@ TAO_ORB_Core::shutdown (CORBA::Boolean wait_for_completion)
 
   // If <wait_for_completion> is set, wait for all threads to exit.
   if (wait_for_completion == true)
-    tm->wait ();
+    {
+      tm->wait ();
+    }
 
   // Explicitly destroy the valuetype adapter
   {
@@ -2942,7 +2952,9 @@ TAO_ORB_Core::resolve_rir (char const *name)
       // with the object key delimiter character.
       if (list_of_profiles[list_of_profiles.length() - 1] !=
           object_key_delimiter)
+      {
             list_of_profiles += ACE_CString (object_key_delimiter);
+      }
 
       list_of_profiles += object_id;
 
@@ -2983,7 +2995,9 @@ TAO_ORB_Core::list_initial_references ()
 
   // Iterate over the registered initial references.
   for (index = 0; index < initial_services_size; ++index)
-    list[index] = initial_services[index];
+    {
+      list[index] = initial_services[index];
+    }
 
   // Now iterate over the initial references created by the user and
   // add them to the sequence.

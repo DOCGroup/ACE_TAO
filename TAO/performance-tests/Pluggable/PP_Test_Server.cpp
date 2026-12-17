@@ -51,18 +51,22 @@ PP_Test_Server::init (int argc, ACE_TCHAR **argv)
   if (this->orb_manager_.init_child_poa (argc,
                                          argv,
                                          "child_poa") == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "init_child_poa"),
+                        -1);
+    }
   this->argc_ = argc;
   this->argv_ = argv;
 
   if (this->parse_args () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "parse_args"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "parse_args"),
+                        -1);
+    }
   // Get the orb
   CORBA::ORB_var orb = this->orb_manager_.orb ();
 
@@ -96,9 +100,11 @@ PP_Test_Server::run ()
 
 
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "PP_Test_Server::run"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "PP_Test_Server::run"),
+                        -1);
+    }
   return 0;
 }
 

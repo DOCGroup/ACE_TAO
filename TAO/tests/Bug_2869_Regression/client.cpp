@@ -39,7 +39,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object ("iiop://1\"/2$/$3211:2500/EndPoint");
@@ -57,10 +59,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Write dummy file to trigger the test framework we are ready.
   FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
   if (output_file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                        "Cannot open output file for writing IOR: %s\n",
-                       ior_output_file),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                          "Cannot open output file for writing IOR: %s\n",
+                         ior_output_file),
+                        1);
+    }
   ACE_OS::fprintf (output_file, "dummy");
   ACE_OS::fclose (output_file);
 

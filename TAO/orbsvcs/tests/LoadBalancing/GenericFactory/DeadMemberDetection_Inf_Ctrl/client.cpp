@@ -254,7 +254,9 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
       }
 
       if (status == 0)
+      {
         locations.push_back (the_string.in ());
+      }
 
       if (iter == 3)
       {
@@ -329,7 +331,9 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       }
 
       if (status == 0)
+      {
         locations.push_back (the_string.in ());
+      }
 
       if (iter == 3)
       {
@@ -393,7 +397,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object (direct_obj2_ior);
@@ -414,13 +420,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         if (ping_timedout2)
           status = hang_member_rr_test (orb.in (),group_ior, direct_simple.in ());
         else
-          status = dead_member_rr_test (orb.in (),group_ior, direct_simple.in ());
+          {
+            status = dead_member_rr_test (orb.in (),group_ior, direct_simple.in ());
+          }
       }
       else if (ACE_OS::strcasecmp (strategy, ACE_TEXT("random")) == 0)
         if (ping_timedout2)
           status = hang_member_rand_test (orb.in (), group_ior, direct_simple.in ());
         else
-          status = dead_member_rand_test (orb.in (),group_ior, direct_simple.in ());
+          {
+            status = dead_member_rand_test (orb.in (),group_ior, direct_simple.in ());
+          }
       else
         {
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Invalid strategy \n")));

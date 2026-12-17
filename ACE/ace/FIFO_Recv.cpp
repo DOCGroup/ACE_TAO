@@ -93,7 +93,9 @@ ACE_FIFO_Recv::ACE_FIFO_Recv (ACE_TCHAR const *fifo_name,
                                  perms,
                                  persistent,
                                  sa) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_FIFO_Recv")));
+  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

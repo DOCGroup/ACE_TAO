@@ -87,7 +87,9 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::insert (PROXY* proxy, TAO_Notify_EventT
       }
 
     if (this->event_types_.insert (event_type) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
     return 1;
   }
@@ -142,7 +144,9 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::remove (PROXY* proxy, TAO_Notify_EventT
                 }
 
               if (this->event_types_.remove (event_type) == -1)
-                return -1;
+                {
+                  return -1;
+                }
 
               return 1;
             }

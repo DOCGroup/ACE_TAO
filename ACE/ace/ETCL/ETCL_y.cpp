@@ -774,7 +774,9 @@ yynewstate:
     goto yyerrlab;
 
   if (yyn == YYFINAL)
+  {
     YYACCEPT;
+  }
 
   /* Shift the lookahead token.  */
 
@@ -795,7 +797,10 @@ yynewstate:
 #endif
 
   /* count tokens shifted since error; after three, turn off error status.  */
-  if (yyerrstatus) yyerrstatus--;
+  if (yyerrstatus)
+  {
+    yyerrstatus--;
+  }
 
   yystate = yyn;
   goto yynewstate;
@@ -1193,7 +1198,10 @@ yyerrdefault:  /* current state does not do anything special for the error token
 
 yyerrpop:   /* pop the current state because it cannot handle the error token */
 
-  if (yyssp == yyss) YYABORT;
+  if (yyssp == yyss)
+  {
+    YYABORT;
+  }
   yyvsp--;
   yystate = *--yyssp;
 #ifdef YYLSP_NEEDED
@@ -1237,7 +1245,9 @@ yyerrhandle:
     goto yyerrpop;
 
   if (yyn == YYFINAL)
+  {
     YYACCEPT;
+  }
 
 #if YYDEBUG != 0
   if (yydebug)

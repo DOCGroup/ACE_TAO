@@ -49,9 +49,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (IOR == 0 && IOR_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR or IOR_file for the servant\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Please specify the IOR or IOR_file for the servant\n"),
+                        -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -65,10 +67,12 @@ read_IOR_from_file ()
     ACE_OS::open (IOR_file, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for reading\n",
-                       IOR_file),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for reading\n",
+                         IOR_file),
+                        -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
   char *data = ior_buffer.read ();
@@ -100,16 +104,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Parse the command-line arguments to get the location of the
       // IOR
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       if (IOR == 0)
         {
           int result = read_IOR_from_file ();
           if (result != 0)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot read IOR from %s\n",
                                IOR_file),
                               -1);
+          }
         }
 
       ACE_OS::strcpy (str,

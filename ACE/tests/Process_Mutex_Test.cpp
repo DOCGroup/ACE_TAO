@@ -91,7 +91,9 @@ acquire_release ()
       ACE_TEST_ASSERT (errno != EEXIST);
     }
   else
+  {
     ACE_OS::close (checker_handle);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P) Working....\n")));
@@ -192,13 +194,17 @@ run_main (int argc, ACE_TCHAR *argv[])
           int wait_result = children[i].wait (&child_status);
           ACE_TEST_ASSERT (wait_result != -1);
           if (child_status == 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Child %d finished ok\n"),
-                        children[i].getpid ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Child %d finished ok\n"),
+                          children[i].getpid ()));
+            }
           else
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Child %d finished with status %d\n"),
-                        children[i].getpid (), child_status));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Child %d finished with status %d\n"),
+                          children[i].getpid (), child_status));
+            }
         }
 
 #endif // ACE_HAS_PROCESS_SPAWN

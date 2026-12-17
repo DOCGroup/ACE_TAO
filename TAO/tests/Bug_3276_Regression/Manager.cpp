@@ -38,7 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       manager.init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       manager.activate_servant ();
 
@@ -57,10 +59,12 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                       proxy_ior));
           output_file = ACE_OS::fopen (proxy_ior, "w");
           if (output_file == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               proxy_ior),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 proxy_ior),
+                                 1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }
@@ -83,10 +87,12 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                       control_ior));
           output_file = ACE_OS::fopen (control_ior, "w");
           if (output_file == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               control_ior),
-                               1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 control_ior),
+                                 1);
+            }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
         }

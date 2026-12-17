@@ -280,7 +280,9 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!this->read_4 (cdr, &len))
+  {
     return 0;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -336,7 +338,9 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  int adjust_len)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf {};
   size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
@@ -375,14 +379,18 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
                                ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
 
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
       for (size_t i = 0; i < length; i++)
         if (!this->read_wchar (cdr, x[i]))
+        {
           return 0;
+        }
       return 1;
     }
   else
@@ -402,7 +410,9 @@ WUCS4_UTF16::write_wchar (ACE_OutputCDR &cdr,
       return 0;
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 1)
-    encode_len = 0;
+    {
+      encode_len = 0;
+    }
 
   return write_wchar_i(cdr,x,1,encode_len);
 }
@@ -420,7 +430,9 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
   unsigned long ul_x = static_cast<unsigned long>(x);
   if (ul_x >= ACE_UTF16_RAW_END &&
       ul_x < ACE_UTF16_END)
+  {
     return 0;
+  }
 
   int len = 0;
   ACE_CDR::UShort buffer[2];
@@ -434,8 +446,10 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
     {
       len = 1;
       if (cdr.byte_order())
-        ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
-                         reinterpret_cast<char *> (buffer));
+        {
+          ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
+                           reinterpret_cast<char *> (buffer));
+        }
       else
       {
         buffer[0] = static_cast<ACE_CDR::Short> (x);
@@ -450,7 +464,9 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
           return this->write_array(cdr, &buffer, tcsize, 1, 1);
         }
       else
+      {
         return 0;
+      }
     }
   if (this->write_2 (cdr, buffer) == 0)
     return 0;
@@ -521,7 +537,9 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, AC
       return 0;
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 1)
-    encode_len = 0;
+    {
+      encode_len = 0;
+    }
 
   for (size_t i = 0; i < length; i++)
     if (this->write_wchar_i (cdr,x[i],0,encode_len) == 0)
@@ -536,7 +554,9 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
                                          ACE_CDR::ULong transmission_length)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf {};
   size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * transmission_length, align, buf)

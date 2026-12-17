@@ -102,7 +102,9 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
     }
 
   if (native_priority_index == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   int delta = total - 1;
   if (delta != 0)
@@ -170,7 +172,9 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
     {
       // There is only one native priority.
       if (native_priority != this->min_)
+      {
         return 0;
+      }
       corba_priority = RTCORBA::minPriority;
     }
 

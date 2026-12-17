@@ -76,9 +76,13 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
                         buflen,
                         "%a, %d %b %Y %H:%M:%S GMT",
                         t_gmt) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     metadata->modification_date = CORBA::string_dup (buf);
+  }
 
   return 0;
 }

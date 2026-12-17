@@ -440,10 +440,12 @@ TAO_Transport::remove_handler ()
                          ACE_Event_Handler::DONT_CALL) == -1)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Transport[%B]::remove_handler - ")
-                    ACE_TEXT ("reactor->remove_handler failed\n"),
-                    this->id ()));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - Transport[%B]::remove_handler - ")
+                      ACE_TEXT ("reactor->remove_handler failed\n"),
+                      this->id ()));
+        }
       return -1;
     }
   else

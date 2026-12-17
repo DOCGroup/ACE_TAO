@@ -149,9 +149,11 @@ TAO_UIPMC_Profile::decode_profile (TAO_InputCDR& cdr)
       !cdr.read_ushort (port))
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_DEBUG ((LM_ERROR,
                     ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::decode, ")
                     ACE_TEXT ("Couldn't unmarshal address and port!\n")));
+      }
       return -1;
     }
 
@@ -488,7 +490,9 @@ TAO_UIPMC_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast<TAO_UIPMC_Profile const *> (other_profile);
 
   if (op == nullptr)
+  {
     return 0;
+  }
 
   return this->endpoint_.is_equivalent (std::addressof (op->endpoint_));
 }
@@ -694,10 +698,12 @@ TAO_UIPMC_Profile::update_cached_group_component ()
   if ((out_cdr << group) == 0)
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_DEBUG ((LM_ERROR,
                     ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::")
                     ACE_TEXT ("update_cached_group_component, Error ")
                     ACE_TEXT ("marshaling group component!")));
+      }
       return;
     }
 
@@ -796,7 +802,9 @@ TAO_UIPMC_Profile::extract_group_component (
   // Extract the Byte Order.
   CORBA::Boolean byte_order;
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     return -1;
+  }
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   // Read and verify major, minor versions, ignoring UIPMC profiles
@@ -810,9 +818,11 @@ TAO_UIPMC_Profile::extract_group_component (
       !cdr.read_octet (minor))
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::")
                     ACE_TEXT ("extract_group_component, couldn't unmarshal version\n")));
+      }
       return -1;
     }
 
@@ -824,23 +834,29 @@ TAO_UIPMC_Profile::extract_group_component (
       !cdr.read_ushort (port))
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_DEBUG ((LM_ERROR,
                     ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::")
                     ACE_TEXT ("extract_group_component, Couldn't ")
                     ACE_TEXT ("unmarshal address and port!\n")));
+      }
       return -1;
     }
 
   TAO_Tagged_Components tagged_components;
   if (tagged_components.decode (cdr) == 0)
+  {
     return -1;
+  }
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = IOP::TAG_GROUP;
 
   // Try to find it.
   if (tagged_components.get_component (tagged_component) == 0)
+  {
     return -1;
+  }
 
   // Found it.
   buf = tagged_component.component_data.get_buffer ();
@@ -850,11 +866,15 @@ TAO_UIPMC_Profile::extract_group_component (
 
   // Extract the Byte Order.
   if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     return -1;
+  }
   in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
   if ((in_cdr >> group) == 0)
+  {
     return -1;
+  }
 
   return 0;
 }

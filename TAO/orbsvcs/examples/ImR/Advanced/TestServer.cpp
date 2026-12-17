@@ -379,7 +379,9 @@ void TestServer::run ()
   mgr_ = root_->the_POAManager ();
 
   if (registerWithManager() == false)
+  {
     return;
+  }
 
   ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) started.\n",
              serverID_, serverInstanceID_));

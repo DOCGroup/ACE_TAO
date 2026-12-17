@@ -74,9 +74,13 @@ operator<< (ostream & os, CORBA::Exception const & e)
   CORBA::TypeCode_var tc = tmp.type ();
   char const *p = tc->name ();
   if (*p != '\0')
-    os << p;
+    {
+      os << p;
+    }
   else
-    os << tc->id ();
+    {
+      os << tc->id ();
+    }
   return os;
 }
 
@@ -376,7 +380,9 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
     if (anum % 2 == 0)
         throw CORBA::BAD_PARAM ();   // Thermometers have odd numbers
     if (exists (anum))
+      {
         throw CCS::Controller::DuplicateAsset ();
+      }
 
     assert (ICP_online (anum) == 0);
     assert (ICP_set (anum, "location", loc) == 0);
@@ -391,7 +397,9 @@ create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType     
     if (anum % 2 != 0)
         throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
     if (exists (anum))
+      {
         throw CCS::Controller::DuplicateAsset ();
+      }
 
     assert (ICP_online (anum) == 0);
     assert (ICP_set (anum, "location", loc) == 0);
@@ -478,7 +486,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
+      {
         throw ec;
+      }
 }
 
 // IDL find operation
@@ -502,7 +512,9 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
+              {
                 slist[i].device = make_dref (m_poa.in (), where->first);
+              }
         } else {
             // Search for model or location string.
             char const *search_str;
@@ -566,17 +578,23 @@ preinvoke (
     }
 
     if (std::strcmp (oid_string.in (), Controller_oid) == 0)
+      {
         return m_ctrl;
+      }
 
     istrstream istr (oid_string.in ());
     CCS::AssetType anum;
     istr >> anum;
     if (istr.fail ())
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
     // Check whether the device is known.
     if (!m_ctrl->exists (anum))
+      {
         throw CORBA::OBJECT_NOT_EXIST ();
+      }
 
     // Look at the object map to find out whether
     // we have a servant in memory.
@@ -595,9 +613,13 @@ preinvoke (
         char buf[32];
         assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
         if (std::strcmp (buf, "Sens-A-Temp") == 0)
+          {
             servant = new Thermometer_impl (anum);
+          }
         else
+          {
             servant = new Thermostat_impl (anum);
+          }
     } else {
         // Servant already in memory.
         servant = *(servant_pos->second);   // Remember servant
@@ -606,7 +628,9 @@ preinvoke (
         // If operation is "remove", also remove entry from
         // active object map -- the object is about to be deleted.
         if (std::strcmp (operation, "remove") == 0)
+          {
             m_aom.erase (servant_pos);
+          }
     }
 
     // We found a servant, or just instantiated it.

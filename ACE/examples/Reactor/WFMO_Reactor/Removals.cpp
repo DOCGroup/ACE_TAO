@@ -100,7 +100,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
           break;
         }
       if (result == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p.\n", "main"), -1);
+        }
     }
   return 0;
 }

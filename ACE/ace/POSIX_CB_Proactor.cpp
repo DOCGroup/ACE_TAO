@@ -149,7 +149,9 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
                                     count);
 
       if (asynch_result == nullptr)
+      {
           break;
+      }
 
       // Call the application code.
       this->application_specific_code (asynch_result,

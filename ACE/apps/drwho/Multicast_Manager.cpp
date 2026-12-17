@@ -28,7 +28,9 @@ Multicast_Manager::insert_default_hosts ()
   for (char const **np = host_names;
        *np != nullptr;
        np++)
-    Multicast_Manager::add_host (*np);
+    {
+      Multicast_Manager::add_host (*np);
+    }
 }
 
 // Inserts all the names in FILENAME into the list of hosts to
@@ -56,7 +58,9 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
           Multicast_Manager::add_host (host_ptr);
 
           while (*host_ptr != '\n')
-            host_ptr++;
+            {
+              host_ptr++;
+            }
 
           *host_ptr++ = '\0';
         }
@@ -120,9 +124,11 @@ Multicast_Manager::get_host_entry (char const *host)
           hp = nullptr;
         }
       else
-        hp = ACE_OS::gethostbyaddr ((char *) std::addressof (ia),
-                                    sizeof ia,
-                                    AF_INET);
+        {
+          hp = ACE_OS::gethostbyaddr ((char *) std::addressof (ia),
+                                      sizeof ia,
+                                      AF_INET);
+        }
     }
   else
     // Host name.

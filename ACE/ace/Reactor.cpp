@@ -135,7 +135,9 @@ ACE_Reactor::instance (ACE_Reactor *r, bool delete_reactor)
   // Therefore we test to see if we had an existing reactor instance, which
   // if so means it must have already been registered.
   if (t == nullptr)
-    ACE_REGISTER_FRAMEWORK_COMPONENT(ACE_Reactor, ACE_Reactor::reactor_);
+    {
+      ACE_REGISTER_FRAMEWORK_COMPONENT(ACE_Reactor, ACE_Reactor::reactor_);
+    }
 
   return t;
 }

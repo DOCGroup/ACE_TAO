@@ -26,9 +26,11 @@ TAO_UTF16_BOM_Translator::TAO_UTF16_BOM_Translator (bool forceBE)
   : forceBE_ (forceBE)
 {
   if (TAO_debug_level > 1)
-    TAOLIB_DEBUG ((LM_DEBUG,
-               ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Translator: ")
-               ACE_TEXT("forceBE %d\n"), this->forceBE_ ? 1:0 ));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                 ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Translator: ")
+                 ACE_TEXT("forceBE %d\n"), this->forceBE_ ? 1:0 ));
+    }
 }
 
 // = Documented in $ACE_ROOT/ace/CDR_Stream.h
@@ -40,7 +42,9 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
     {
       ACE_CDR::Octet len;
       if (!this->read_1 (cdr, &len))
+      {
         return 0;
+      }
 
       if (len == 2) // no BOM present
         {
@@ -48,7 +52,9 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
 
           if (!this->read_array (cdr,
                                  reinterpret_cast<char *> (&sx), 1, 1, 2))
+          {
             return 0;
+          }
 
 #if defined (ACE_LITTLE_ENDIAN)
           ACE_CDR::Short ux;
@@ -105,7 +111,9 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!this->read_4 (cdr, &len))
+  {
     return 0;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -162,7 +170,9 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
 {
   ACE_CDR::ULong len;
   if (!this->read_4 (cdr, &len))
+  {
     return false;
+  }
 
   // A check for the length being too great is done later in the
   // call to read_char_array but we want to have it done before
@@ -287,14 +297,18 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
                                             ACE_CDR::ULong length)
 {
   if (length == 0)
-    return 1;
+    {
+      return 1;
+    }
 
   if (static_cast<ACE_CDR::Short> (this->major_version (cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version (cdr)) > 1)
     {
       for (size_t i = 0; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
-          return 0;
+          {
+            return 0;
+          }
 
       return 1;
     }
@@ -347,8 +361,10 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
           // force it to be big endian w/o BOM
           len = 1;
           if (cdr.byte_order ())
-            ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
-                             reinterpret_cast<char *> (buffer));
+            {
+              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
+                               reinterpret_cast<char *> (buffer));
+            }
           else
           {
             buffer[0] = static_cast<ACE_CDR::Short> (x);
@@ -363,7 +379,9 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
           return this->write_array(cdr, &buffer, tcsize, 1, 1);
         }
       else
+      {
         return 0;
+      }
     }
   else if (static_cast<ACE_CDR::Short> (this->minor_version (cdr)) != 0)
     {
@@ -462,7 +480,9 @@ TAO_UTF16_BOM_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
                                                ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf;
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)
@@ -486,7 +506,9 @@ TAO_UTF16_BOM_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
                                                        ACE_CDR::ULong length)
 {
   if (length == 0)
+  {
     return 1;
+  }
   char* buf;
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf)

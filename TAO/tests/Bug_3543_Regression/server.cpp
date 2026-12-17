@@ -56,7 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());

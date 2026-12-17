@@ -58,7 +58,9 @@ run_main (int, ACE_TCHAR *[])
   int result = 0;
 
   if ((result = strptime_test ()) != 0)
+  {
       status = result;
+  }
 
   ACE_END_TEST;
   return status;

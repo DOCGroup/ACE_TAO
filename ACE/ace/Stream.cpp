@@ -541,7 +541,9 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::control (ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cm
       result = -1;
     }
   else
-    result = (reinterpret_cast<ACE_IO_Cntl_Msg *> (cb->rd_ptr ()))->rval ();
+    {
+      result = (reinterpret_cast<ACE_IO_Cntl_Msg *> (cb->rd_ptr ()))->rval ();
+    }
 
   // This will also release db if it's reference count == 0.
   cb->release ();
@@ -679,9 +681,11 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream (void * a,
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream");
   if (this->open (a, head, tail) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (%s, %s)\n"),
-               head->name (), tail->name ()));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (%s, %s)\n"),
+                 head->name (), tail->name ()));
+    }
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>

@@ -104,8 +104,10 @@ ACE_TS_Clerk_Handler::open (void *)
   // reconnections.
 #if !defined (ACE_WIN32)
   if (ACE_Reactor::instance ()->register_handler (SIGPIPE, this) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%n: %p\n"),
-                       ACE_TEXT ("register_handler (SIGPIPE)")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%n: %p\n"),
+                         ACE_TEXT ("register_handler (SIGPIPE)")), -1);
+    }
 #endif /* ACE_WIN32 */
 
   // Register ourselves with the reactor to receive input
@@ -113,14 +115,18 @@ ACE_TS_Clerk_Handler::open (void *)
                                                   this,
                                                         ACE_Event_Handler::READ_MASK |
                                                         ACE_Event_Handler::EXCEPT_MASK) == -1)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%n: %p\n"),
-                ACE_TEXT ("register_handler (this)")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%n: %p\n"),
+                  ACE_TEXT ("register_handler (this)")));
+    }
 
   // Figure out what remote port we're really bound to.
   else if (this->peer ().get_remote_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_remote_addr")),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_remote_addr")),
+                         -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("TS Clerk Daemon connected to port %d on handle %H\n"),
@@ -168,8 +174,10 @@ ACE_TS_Clerk_Handler::reinitiate_connection ()
       ACE_Time_Value const timeout (this->timeout ());
       if (ACE_Reactor::instance ()->schedule_timer (this, nullptr,
                                                     timeout) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("schedule_timer")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
+                             ACE_TEXT ("schedule_timer")), -1);
+        }
     }
   return 0;
 }
@@ -287,8 +295,10 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
   ACE_Time_Request request (ACE_Time_Request::TIME_UPDATE, 0, nullptr);
 
   if ((length = request.encode (buffer)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("encode failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("encode failed")), -1);
+    }
 
   // Compute start time of sending request (needed to compute
   // roundtrip delay)
@@ -296,9 +306,11 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
 
   // Send the request
   if (this->peer ().send_n (buffer, length) != length)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("send_n failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("send_n failed")),
+                        -1);
+    }
 
   return 0;
 }
@@ -520,8 +532,10 @@ ACE_TS_Clerk_Processor::initiate_connection (ACE_TS_Clerk_Handler *handler,
   handler->state (ACE_TS_Clerk_Handler::IDLE);
 
   if (handler->remote_addr ().addr_to_string (buf, MAXHOSTNAMELEN) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
-                      ACE_TEXT ("can't obtain peer's address")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
+                        ACE_TEXT ("can't obtain peer's address")), -1);
+    }
 
   // Establish connection with the server.
   if (this->connect (handler,
@@ -541,8 +555,10 @@ ACE_TS_Clerk_Processor::initiate_connection (ACE_TS_Clerk_Handler *handler,
               if (ACE_Reactor::instance ()->schedule_timer (handler,
                                                             nullptr,
                                                             handler_timeout) == -1)
-                ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
-                                   ACE_TEXT ("schedule_timer")), -1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) %p\n"),
+                                     ACE_TEXT ("schedule_timer")), -1);
+                }
             }
           else
             // Failures on synchronous connects are reported as errors

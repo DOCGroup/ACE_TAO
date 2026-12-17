@@ -51,7 +51,9 @@ ACEXML_NamespaceSupport::popContext ()
   delete this->effective_context_;
 
   if ((this->effective_context_ = this->ns_stack_.pop ()) == 0)
-    return -1;
+    {
+      return -1;
+    }
   return 0;
 }
 
@@ -104,7 +106,9 @@ ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
                                         ACEXML_Char const *uri)
 {
   if (!prefix || !uri)
-    return -1;
+    {
+      return -1;
+    }
 
   // Unless predefined by w3.org(?) NS prefix can never start with
   // "xml".
@@ -176,7 +180,9 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
                                       ACEXML_STR_LIST &prefixes) const
 {
   if (!uri)
-    return -1;
+    {
+      return -1;
+    }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 

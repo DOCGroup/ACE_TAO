@@ -72,16 +72,20 @@ int
 Read_Handler::open (void *)
 {
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) Read_Handler::open, ")
-                       ACE_TEXT ("cannot set non blocking mode")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) Read_Handler::open, ")
+                         ACE_TEXT ("cannot set non blocking mode")),
+                        -1);
+    }
 
   if (reactor ()->register_handler (this, READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) Read_Handler::open, ")
-                       ACE_TEXT ("cannot register handler")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) Read_Handler::open, ")
+                         ACE_TEXT ("cannot register handler")),
+                        -1);
+    }
 
   // A number larger than the actual number of priorities, so some
   // clients are misbehaved, hence pusnished.
@@ -117,8 +121,10 @@ Read_Handler::handle_input (ACE_HANDLE h)
       }
 
       if (result != 0)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("Read_Handler::handle_input")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("Read_Handler::handle_input")));
+        }
       waiting_--;
 
       if (waiting_ == 0)
@@ -156,9 +162,11 @@ Write_Handler::svc ()
     {
       if (this->peer ().send_n (ACE_ALPHABET,
                                 sizeof (ACE_ALPHABET) - 1) == -1)
+        {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("send_n")));
+        }
       ACE_OS::sleep (pause);
     }
 
@@ -295,10 +303,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Bind acceptor to any port and then find out what the port was.
   if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("open")),
+                        -1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) starting server at port %d\n"),
@@ -316,10 +326,12 @@ run_main (int argc, ACE_TCHAR *argv[])
           (ACE_THR_FUNC (client),
            (void *) &connection_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n%a"),
-                    ACE_TEXT ("thread create failed"),
-                    1));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n%a"),
+                      ACE_TEXT ("thread create failed"),
+                      1));
+        }
     }
 #elif !defined (ACE_LACKS_FORK)
   for (i = 0; i < opt_nchildren; ++i)
