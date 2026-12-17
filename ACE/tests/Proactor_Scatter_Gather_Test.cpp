@@ -88,11 +88,15 @@ static int allocate_chunks_chain (ACE_Message_Block *&head_mb,
           ACE_Message_Block *mb = new ACE_Message_Block (static_cast<char *> (addr),
                                                          chunk_size);
           if (!head_mb)
-            head_mb = mb;
+            {
+              head_mb = mb;
+            }
 
           // chain them together
           if (pre_mb)
-            pre_mb->cont (mb);
+            {
+              pre_mb->cont (mb);
+            }
           pre_mb = mb;
         }
       else
@@ -130,7 +134,9 @@ last_chunk (ACE_Message_Block *chain,
             ACE_Message_Block *&last)
 {
   if (!chain)
-    return 0;
+    {
+      return 0;
+    }
 
   int index = 1;
   last = chain;
@@ -186,7 +192,9 @@ split_odd_even_chains (ACE_Message_Block *odd_mb,
 
   pre_pre_mb->cont (0);
   if (pre_mb)
-    pre_mb->cont (0);
+    {
+      pre_mb->cont (0);
+    }
 }
 
 static void
@@ -194,13 +202,17 @@ add_to_chunks_chain (ACE_Message_Block *&chunks_chain,
                      ACE_Message_Block *additional_chunks_chain)
 {
   if (0 == chunks_chain)
-    chunks_chain = additional_chunks_chain;
+    {
+      chunks_chain = additional_chunks_chain;
+    }
   else
     {
       ACE_Message_Block *last {};
       last_chunk (chunks_chain, last);
       if (last)
-        last->cont (additional_chunks_chain);
+        {
+          last->cont (additional_chunks_chain);
+        }
     }
 }
 
@@ -208,7 +220,9 @@ static void
 remove_empty_chunks (ACE_Message_Block *&chunks_chain)
 {
   if (0 == chunks_chain)
-    return;
+    {
+      return;
+    }
 
   ACE_Message_Block *first_empty = chunks_chain;
   ACE_Message_Block *pre_mb {};
@@ -224,10 +238,14 @@ remove_empty_chunks (ACE_Message_Block *&chunks_chain)
   if (0 == first_empty->length ())
     {
       if (pre_mb) // might be 0, in case it's the entire chain
-        pre_mb->cont (0);
+        {
+          pre_mb->cont (0);
+        }
 
       if (first_empty == chunks_chain)
-        chunks_chain = 0;
+        {
+          chunks_chain = 0;
+        }
 
       free_chunks_chain (first_empty);
     }
@@ -373,7 +391,9 @@ Receiver::Receiver (Acceptor * acceptor, int index)
   Receiver::writer_->on_new_receiver ();
 
   if (this->acceptor_ != 0)
-    this->acceptor_->on_new_receiver (*this);
+    {
+      this->acceptor_->on_new_receiver (*this);
+    }
 }
 
 Receiver::~Receiver ()
@@ -382,7 +402,9 @@ Receiver::~Receiver ()
               ACE_TEXT ("Receiver::~Receiver\n")));
 
   if (this->acceptor_ != 0)
-    this->acceptor_->on_delete_receiver (*this);
+    {
+      this->acceptor_->on_delete_receiver (*this);
+    }
 
   if (this->socket_handle_ != ACE_INVALID_HANDLE)
     ACE_OS::closesocket (this->socket_handle_);
@@ -400,7 +422,9 @@ void
 Receiver::check_destroy ()
 {
   if (this->io_count_ <= 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 void
@@ -416,7 +440,9 @@ Receiver::open (ACE_HANDLE handle, ACE_Message_Block &)
   else
     {
       if (this->odd_)
-        Receiver::writer_->open ();
+        {
+          Receiver::writer_->open ();
+        }
 
       this->initiate_read_stream ();
     }
@@ -428,7 +454,9 @@ int
 Receiver::initiate_read_stream ()
 {
   if (!Receiver::writer_)
-    return -1;
+    {
+      return -1;
+    }
 
   // how many chunks to allocate?
   size_t number_of_new_chunks = (this->partial_chunk_ ?
@@ -507,10 +535,14 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       // write everything - when no new bytes were transferred
       int write_everything = 0;
       if (!result.bytes_transferred ())
-        write_everything = 1;
+        {
+          write_everything = 1;
+        }
       if (write_everything)
-        Receiver::writer_->handle_read_chunks_chain (mb,
-                                                     this->odd_ ? ODD : EVEN);
+        {
+          Receiver::writer_->handle_read_chunks_chain (mb,
+                                                       this->odd_ ? ODD : EVEN);
+        }
       else
         { // filter out the partial chunk at the end (if present)
           // and save it for later before writing the full chunks
@@ -532,20 +564,28 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
                 }
               else
                 // chain in length of 1 - so we need to zero mb
-                mb = 0;
+                {
+                  mb = 0;
+                }
             }
           else // last is a full chunk, so hand it over with the rest
-            this->partial_chunk_ = 0;
+            {
+              this->partial_chunk_ = 0;
+            }
 
           // transfer (if there's anything left)
           if (mb && mb->total_length ())
-            Receiver::writer_->handle_read_chunks_chain (
-                                                         mb,
-                                                         this->odd_ ? ODD : EVEN);
+            {
+              Receiver::writer_->handle_read_chunks_chain (
+                                                           mb,
+                                                           this->odd_ ? ODD : EVEN);
+            }
 
           // initiate more reads only if no error
           if (!result.error ())
-            this->initiate_read_stream ();
+            {
+              this->initiate_read_stream ();
+            }
           else
             ACE_TEST_ASSERT (0);
         }
@@ -613,7 +653,9 @@ Receiver *
 Acceptor::make_handler ()
 {
   if (this->sessions_ >= RECEIVERS)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   for (int i = 0; i < RECEIVERS; ++i)
     {
@@ -775,16 +817,24 @@ Writer::initiate_write_file ()
     {
       pre_odd = new_odd_chain_head;
       if (new_odd_chain_head)
-        new_odd_chain_head = new_odd_chain_head->cont ();
+        {
+          new_odd_chain_head  = new_odd_chain_head->cont ();
+        }
       pre_even = new_even_chain_head;
       if (new_even_chain_head)
-        new_even_chain_head = new_even_chain_head->cont ();
+        {
+          new_even_chain_head = new_even_chain_head->cont ();
+        }
     }
   // now detach the chain
   if (pre_odd)
-    pre_odd->cont (0);
+    {
+      pre_odd->cont (0);
+    }
   if (pre_even)
-    pre_even->cont (0);
+    {
+      pre_even->cont (0);
+    }
 
   // perform merge between the two chains
   merge_odd_even_chains (this->odd_chain_, this->even_chain_);
@@ -1009,7 +1059,9 @@ Sender *
 Connector::make_handler ()
 {
   if (this->sessions_ >= SENDERS)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   for (int i = 0; i < SENDERS; ++i)
     {
@@ -1037,7 +1089,9 @@ Sender::Sender (Connector * connector, int index)
   socket_handle_[ODD] = socket_handle_[EVEN] = ACE_INVALID_HANDLE;
 
   if (this->connector_ != 0)
-    this->connector_->on_new_sender (*this);
+    {
+      this->connector_->on_new_sender (*this);
+    }
 }
 
 Sender::~Sender ()
@@ -1046,7 +1100,9 @@ Sender::~Sender ()
               ACE_TEXT ("Sender::~Sender\n")));
 
   if (this->connector_ != 0)
-    this->connector_->on_delete_sender (*this);
+    {
+      this->connector_->on_delete_sender (*this);
+    }
 
   if (this->socket_handle_[ODD] != ACE_INVALID_HANDLE)
     ACE_OS::closesocket (this->socket_handle_[ODD]);
@@ -1058,7 +1114,9 @@ Sender::~Sender ()
     ACE_OS::close (this->input_file_handle_);
 
   if (client_only)
-    ACE_Proactor::instance ()->end_event_loop ();
+    {
+      ACE_Proactor::instance ()->end_event_loop ();
+    }
 }
 
 //  return true if we alive, false  we commited suicide
@@ -1066,7 +1124,9 @@ void
 Sender::check_destroy ()
 {
   if (this->io_count_ <= 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 void
@@ -1122,7 +1182,9 @@ Sender::open (ACE_HANDLE handle, ACE_Message_Block &)
                         ACE_TEXT ("Sender::open::ACE_Asynch_Read_File::open")));
           else
             // Start an asynchronous read
-            this->initiate_read_file ();
+            {
+              this->initiate_read_file ();
+            }
         }
     }
 
@@ -1195,7 +1257,9 @@ Sender::initiate_write_stream (ACE_Message_Block &mb)
       free_chunks_chain (odd_mb);
 
       if (even_mb)
-        free_chunks_chain (even_mb);
+        {
+          free_chunks_chain (even_mb);
+        }
 
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
@@ -1248,10 +1312,14 @@ Sender::handle_read_file (ACE_Asynch_Read_File::Result const &result)
 
       // and read more if required
       if (bytes_transferred == chunks_chain_size)
-        this->initiate_read_file ();
+        {
+          this->initiate_read_file ();
+        }
     }
   else
-    free_chunks_chain (mb);
+    {
+      free_chunks_chain (mb);
+    }
 
   --this->io_count_;
 
@@ -1303,7 +1371,9 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1) // no arguments , so one button test
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("f:csh:p:u"));
   int c;
@@ -1344,7 +1414,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Proactor_Scatter_Gather_Test"));
 
   if (::parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   chunk_size = ACE_OS::getpagesize ();
 

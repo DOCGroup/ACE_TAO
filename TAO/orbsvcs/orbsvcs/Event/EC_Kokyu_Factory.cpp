@@ -214,9 +214,11 @@ TAO_EC_Dispatching*
 TAO_EC_Kokyu_Factory::create_dispatching (TAO_EC_Event_Channel_Base *ec)
 {
   if (this->dispatching_ == 2)
+  {
     return new TAO_EC_Kokyu_Dispatching (ec,
                                          this->disp_sched_policy_,
                                          this->disp_sched_scope_);
+  }
   return this->TAO_EC_Default_Factory::create_dispatching (ec);
 }
 
@@ -224,7 +226,9 @@ TAO_EC_Filter_Builder*
 TAO_EC_Kokyu_Factory::create_filter_builder (TAO_EC_Event_Channel_Base *ec)
 {
   if (this->filtering_ == 3)
+  {
     return new TAO_EC_Kokyu_Filter_Builder (ec);
+  }
 
   return this->TAO_EC_Default_Factory::create_filter_builder (ec);
 }

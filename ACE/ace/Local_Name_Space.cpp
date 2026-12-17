@@ -86,7 +86,9 @@ ACE_NS_String::strstr (ACE_NS_String const &s) const
 
           for (j = 0; j < pat_len; ++j)
             if (this->rep_[i + j] != s.rep_[j])
-              break;
+              {
+                break;
+              }
 
           if (j == pat_len)
             // Found a match!  Return the index.

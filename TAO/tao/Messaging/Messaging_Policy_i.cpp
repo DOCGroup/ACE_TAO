@@ -109,7 +109,9 @@ TAO_RelativeRoundtripTimeoutPolicy::create (CORBA::Any const &val)
   // exception safe!
   TimeBase::TimeT value {};
   if (!(val >>= value))
-    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    {
+      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    }
 
   TAO_RelativeRoundtripTimeoutPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -235,11 +237,13 @@ TAO_Sync_Scope_Policy::hook (TAO_ORB_Core *orb_core,
         Messaging::SyncScopePolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (p.in ()))
-        throw ::CORBA::INTERNAL (
-                CORBA::SystemException::_tao_minor_code (
-                  TAO_POLICY_NARROW_CODE,
-                  0),
-                CORBA::COMPLETED_NO);
+        {
+          throw ::CORBA::INTERNAL (
+                  CORBA::SystemException::_tao_minor_code (
+                    TAO_POLICY_NARROW_CODE,
+                    0),
+                  CORBA::COMPLETED_NO);
+        }
 
       has_synchronization = true;
       scope = p->synchronization ();
@@ -255,7 +259,9 @@ TAO_Sync_Scope_Policy::create (CORBA::Any const &val)
 {
   Messaging::SyncScope synchronization {};
   if (!(val >>= synchronization))
-    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    {
+      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+    }
 
   TAO_Sync_Scope_Policy *servant {};
   ACE_NEW_THROW_EX (servant,

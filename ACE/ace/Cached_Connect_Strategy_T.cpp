@@ -111,7 +111,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                           possible_entry->int_id_.second);
 
       if (result == -1)
-        return result;
+        {
+          return result;
+        }
     }
   else
     {
@@ -127,7 +129,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     }
 
   if (found)
-    entry = possible_entry;
+    {
+      entry = possible_entry;
+    }
 
   return 0;
 }
@@ -165,7 +169,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     if (state_result == 1)
     {
       if (sh->close () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       sh = nullptr;
 
@@ -180,7 +186,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // Tell the <svc_handler> that it should prepare itself for
           // being recycled.
       if (this->prepare_for_recycling (sh) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       return 0;
     }
@@ -206,7 +214,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Connect using the svc_handler.
   if (this->cached_connect (potential_handler,
@@ -273,7 +283,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       // connect().
 
       if (errno == EWOULDBLOCK || errno == ETIMEDOUT)
-        errno = ENOTSUP;
+        {
+          errno = ENOTSUP;
+        }
       else if (ACE::out_of_handles (errno) || errno == EADDRINUSE)
         {
           // If the connect failed due to the process running out of
@@ -282,7 +294,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // descriptors which get used in the connect process and
           // hence the same method is called again!
           if (this->purge_connections () == -1)
-            return -1;
+            {
+              return -1;
+            }
 
           // Try connecting again.
           if (this->new_connection (sh,
@@ -294,7 +308,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                     perms) == -1)
             {
               if (errno == EWOULDBLOCK || errno == ETIMEDOUT)
-                errno = ENOTSUP;
+                {
+                  errno = ENOTSUP;
+                }
               return -1;
             }
         }
@@ -333,7 +349,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                        entry,
                                        found);
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
     }
 
   // If not found
@@ -350,7 +368,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                        found);
 
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
 
       // Increment the refcount
       entry->ext_id_.increment ();
@@ -432,7 +452,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // Reset the <*act_holder> in the confines and protection of the
   // lock.
   if (act_holder)
-    *act_holder = nullptr;
+    {
+      *act_holder = nullptr;
+    }
 
   // The wonders and perils of ACT
   CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
@@ -491,10 +513,14 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
       if (addr.recycle_state () != ACE_RECYCLABLE_IDLE_AND_PURGABLE &&
           addr.recycle_state () != ACE_RECYCLABLE_IDLE_BUT_NOT_PURGABLE)
-        continue;
+        {
+          continue;
+        }
 
       if (addr.subject () != search_addr.subject ())
-        continue;
+        {
+          continue;
+        }
 
       entry = std::addressof (*iterator);
 
@@ -510,7 +536,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                           entry->int_id_.second);
 
       if (result == -1)
-        return result;
+        {
+          return result;
+        }
 
       return 0;
     }
@@ -549,7 +577,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           iter  = next_iter;
         }
      else
-       ++iter;
+       {
+         ++iter;
+       }
     }
 }
 
@@ -652,7 +682,9 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
     {
       // Try to purge idle connections
       if (this->purge_connections () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Check limit again.
       if (this->connection_cache_.current_size () >= this->max_size_)
@@ -673,7 +705,9 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
 
   // Create a new svc_handler
   if (this->make_svc_handler (potential_handler) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Connect using the svc_handler.
   if (this->cached_connect (potential_handler,

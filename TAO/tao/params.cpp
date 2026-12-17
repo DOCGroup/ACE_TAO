@@ -86,7 +86,9 @@ TAO_ORB_Parameters::get_endpoint_set (ACE_CString const &lane,
 
   // If lane is not in the map, endpoint_set remains empty
   if (endpoints == this->endpoints_map_.end ())
+  {
     return;
+  }
 
   // At this point, the parsing should not fail since they have been
   // parsed successfully before.
@@ -109,7 +111,9 @@ TAO_ORB_Parameters::add_endpoints (ACE_CString const &lane,
 
   // Parse failure.
   if (result != 0)
+  {
     return result;
+  }
 
   // Look for the lane in the endpoints map.
   //
@@ -238,7 +242,9 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
 #endif /* ACE_HAS_IPV6 */
     case '=':
       if (!expect_assign)
-        return false;
+        {
+          return false;
+        }
       found_remote = true;
       expect_assign = false;
       expect_comma = false;
@@ -247,7 +253,9 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
 
     case ',':
       if (!expect_comma)
-        return false;
+        {
+          return false;
+        }
       found_remote = false;
       expect_assign = false;
       expect_comma = false;
@@ -257,7 +265,9 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
     case '*':
     case '?':
       if (!expect_wild)
-        return false;
+        {
+          return false;
+        }
       expect_assign = !found_remote;
       expect_comma = found_remote;
       expect_wild = false;

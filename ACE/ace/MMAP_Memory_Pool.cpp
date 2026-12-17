@@ -39,9 +39,13 @@ ACE_MMAP_Memory_Pool::release (int destroy)
 #endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
 
   if (destroy)
-    this->mmap_.remove ();
+    {
+      this->mmap_.remove ();
+    }
   else
-    this->mmap_.close ();
+    {
+      this->mmap_.close ();
+    }
   return 0;
 }
 
@@ -127,17 +131,23 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
       // For plaforms that do NOT give the faulting address, let the
       // options decide whether to guess or not.
       if (options)
-        guess_on_fault_ = options->guess_on_fault_;
+        {
+          guess_on_fault_ = options->guess_on_fault_;
+        }
       else
         // If no options are specified, default to true.
-        guess_on_fault_ = true;
+        {
+          guess_on_fault_ = true;
+        }
 #endif /* (defined (ACE_HAS_SIGINFO_T) && !defined (ACE_LACKS_SI_ADDR)) || defined (ACE_WIN32) */
 
   // Only change the defaults if <options> != 0.
   if (options)
     {
       if (options->flags_ != 0)
+      {
         this->flags_ = options->flags_;
+      }
       use_fixed_addr_ = options->use_fixed_addr_;
 
       if (use_fixed_addr_ == ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED)
@@ -148,7 +158,9 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
       this->write_each_page_ = options->write_each_page_;
       this->minimum_bytes_ = options->minimum_bytes_;
       if (options->sa_ != 0)
+      {
         this->sa_ = options->sa_;
+      }
       this->file_mode_ = options->file_mode_;
       this->install_signal_handler_ = options->install_signal_handler_;
     }
@@ -273,7 +285,9 @@ ACE_MMAP_Memory_Pool::map_file (size_t map_size)
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
   if (use_fixed_addr_ == ACE_MMAP_Memory_Pool_Options::NEVER_FIXED)
+  {
     this->base_addr_ = nullptr;
+  }
 #endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
 
   // Remap the file; try to stay at the same location as a previous mapping
@@ -333,9 +347,13 @@ ACE_MMAP_Memory_Pool::acquire (size_t nbytes,
 
   if (this->commit_backing_store_name (rounded_bytes,
                                        map_size) == -1)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else if (this->map_file (map_size) == -1)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // ACELIB_DEBUG ((LM_DEBUG, "(%P|%t) acquired more chunks, nbytes = %B,
   // rounded_bytes = %B, map_size = %B\n", nbytes, rounded_bytes,
@@ -356,7 +374,9 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
   first_time = 0;
 
   if (nbytes < static_cast <size_t> (this->minimum_bytes_))
+  {
     nbytes = static_cast <size_t> (this->minimum_bytes_);
+  }
 
   if (this->mmap_.open (this->backing_store_name_,
                         O_RDWR | O_CREAT | O_TRUNC | O_EXCL,
@@ -424,7 +444,9 @@ ACE_MMAP_Memory_Pool::seh_selector (void *ep)
         ((EXCEPTION_POINTERS *) ep)->ExceptionRecord->ExceptionInformation[1];
 
       if (this->remap (fault_addr) == 0)
-        return 1;
+        {
+          return 1;
+        }
     }
 
   return 0;
@@ -473,7 +495,9 @@ ACE_MMAP_Memory_Pool_Options::ACE_MMAP_Memory_Pool_Options (
   ACE_TRACE ("ACE_MMAP_Memory_Pool_Options::ACE_MMAP_Memory_Pool_Options");
   // for backwards compatibility
   if (base_addr_ == nullptr && use_fixed_addr_ == ALWAYS_FIXED)
+  {
     use_fixed_addr_ = FIRSTCALL_FIXED;
+  }
 }
 
 #if !defined (ACE_WIN32)
@@ -481,7 +505,9 @@ int
 ACE_MMAP_Memory_Pool::handle_signal (int signum, siginfo_t *siginfo, ucontext_t *)
 {
   if (signum != SIGSEGV)
+  {
     return -1;
+  }
 #if 0
   else
     ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) received %S\n"), signum));
@@ -530,7 +556,9 @@ ACE_MMAP_Memory_Pool::handle_signal (int signum, siginfo_t *siginfo, ucontext_t 
       return this->map_file (current_map_size);
     }
   else
+  {
     return -1;
+  }
 }
 #endif
 

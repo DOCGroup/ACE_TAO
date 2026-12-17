@@ -180,7 +180,9 @@ TAO::ObjectKey::decode_string_to_sequence (
         }
       else
         // Copy it in
-        seq[i] = *cp++;
+        {
+          seq[i] = *cp++;
+        }
     }
 
   // Set the length appropriately

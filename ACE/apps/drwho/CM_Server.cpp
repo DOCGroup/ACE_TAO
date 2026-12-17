@@ -29,14 +29,18 @@ CM_Server::open (short port_number)
   if (ACE_OS::bind (this->sokfd_,
                     reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
                     sizeof this->sin_) < 0)
+  {
     return -1;
+  }
 
   if (ACE_OS::setsockopt (this->sokfd_,
                           SOL_SOCKET,
                           SO_SNDBUF,
                           (char *) &max_packet_size,
                           sizeof max_packet_size) < 0)
+  {
     return -1;
+  }
 
   return 1;
 }
@@ -56,7 +60,9 @@ CM_Server::receive (int)
                             reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
                             (int *) std::addressof (sin_len));
   if (n == -1)
+  {
     return -1;
+  }
 
   if (Options::get_opt (Options::DEBUGGING) != 0)
     ACE_DEBUG ((LM_DEBUG,
@@ -64,7 +70,9 @@ CM_Server::receive (int)
                 ACE_OS::inet_ntoa (this->sin_.sin_addr)));
 
   if (this->demux (this->recv_packet_, n) < 0)
+  {
     return -1;
+  }
 
   return 1;
 }
@@ -76,7 +84,9 @@ CM_Server::send ()
 
   if (this->mux (this->send_packet_,
                  packet_length) < 0)
+  {
     return -1;
+  }
 
   if (Options::get_opt (Options::DEBUGGING) != 0)
     ACE_DEBUG ((LM_DEBUG,
@@ -89,7 +99,9 @@ CM_Server::send ()
                       0,
                       reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
                       sizeof this->sin_) < 0)
+  {
     return -1;
+  }
 
   return 1;
 }

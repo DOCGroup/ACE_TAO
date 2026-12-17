@@ -63,9 +63,13 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
               object_name.in ()));
 
   if (std::strcmp (object_name.in (), "without reference counting") == 0)
-    return new test_i;
+    {
+      return new test_i;
+    }
   else
-    return new test_i_with_reference_counting;
+    {
+      return new test_i_with_reference_counting;
+    }
 }
 
 void
@@ -83,7 +87,9 @@ Servant_Activator::etherealize (PortableServer::ObjectId const &id,
               object_name.in ()));
 
   if (std::strcmp (object_name.in (), "without reference counting") == 0)
-    delete servant;
+    {
+      delete servant;
+    }
   else
     {
       servant->_remove_ref ();

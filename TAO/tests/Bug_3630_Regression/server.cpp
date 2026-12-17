@@ -17,7 +17,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       std::vector<ACE_TCHAR *> largv (argc + extra_argc);
       for (int i = 0; i < argc; ++i)
-        largv[i] = argv[i];
+        {
+          largv[i] = argv[i];
+        }
 
 
       for (size_t i = 0; i < extra_argc; ++i)
@@ -50,7 +52,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       second_extra[1] = ACE::strnew (ACE_TEXT ("TAO_Conf_File.conf"));
       std::vector<ACE_TCHAR *> second_largv (argc + extra_argc);
       for (int i = 0; i < argc; ++i)
-        second_largv[i] = argv[i];
+        {
+          second_largv[i] = argv[i];
+        }
       for (size_t i = 0; i < extra_argc; ++i)
         second_largv[argc + i] = second_extra[i];
 

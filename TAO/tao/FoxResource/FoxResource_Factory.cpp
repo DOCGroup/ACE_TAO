@@ -16,7 +16,9 @@ namespace TAO
   FoxResource_Factory::reactor_impl ()
   {
     if (this->fxapp_ == nullptr)
-      return nullptr;
+      {
+        return nullptr;
+      }
 
     // synchronized by external locks
     if (!this->reactor_impl_)

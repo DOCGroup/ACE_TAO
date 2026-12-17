@@ -68,7 +68,9 @@ TAO_Offer_Importer::perform_directed_queries ()
           for (i = 0; i < length; i++)
             {
               if (std::strcmp (link_name_seq2[i], "Bootstrap") != 0)
+              {
                 break;
+              }
             }
 
           if (i < length)

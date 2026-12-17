@@ -45,7 +45,9 @@ ACE_Dynamic_Service_Base::find_i (ACE_Service_Gestalt const* &repo,
     {
       // Check the static repo, too if different
       if (repo == global)
+      {
         break;
+      }
     }
 
   return svc_rec;
@@ -68,7 +70,9 @@ ACE_Dynamic_Service_Base::instance (ACE_Service_Gestalt const* repo,
     {
       type = svc_rec->type ();
       if (type != nullptr)
+      {
         obj = type->object ();
+      }
     }
 
   if (ACE::debug ())

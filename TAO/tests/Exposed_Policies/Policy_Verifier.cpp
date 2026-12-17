@@ -87,24 +87,32 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
   CORBA::Object_var object = this->orb_->string_to_object (this->base_object_ref_);
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
-    return false;
+    {
+      return false;
+    }
 
   this->base_object_ = Counter::_narrow (object.in ());
 
   if (!Policy_Verifier::check_reference (this->base_object_.in (),
                                          "Unable to convert the IOR to the proper object reference.\n"))
-    return false;
+    {
+      return false;
+    }
 
   object = this->orb_->string_to_object (this->overridden_object_ref_);
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
-    return false;
+    {
+      return false;
+    }
 
   this->overridden_object_ = Counter::_narrow (object.in ());
 
   if (!Policy_Verifier::check_reference (this->overridden_object_.in (),
                                          "Unable to convert the IOR to the proper object reference.\n"))
-    return false;
+    {
+      return false;
+    }
 
   return true;
 }

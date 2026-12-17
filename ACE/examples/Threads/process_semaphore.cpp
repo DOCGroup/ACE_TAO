@@ -54,6 +54,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (argc > 2)
+  {
     pm.remove ();
+  }
   return 0;
 }

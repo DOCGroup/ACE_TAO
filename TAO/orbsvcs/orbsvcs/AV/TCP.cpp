@@ -80,7 +80,9 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
               n = this->handler_->peer ().sendv_n ((iovec const *) iov,
                                                    iovcnt);
               if (n < 1)
+              {
                 return n;
+              }
 
               nbytes += n;
               iovcnt = 0;
@@ -94,7 +96,9 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
       n = this->handler_->peer ().sendv_n ((iovec const *) iov,
                                            iovcnt);
       if (n < 1)
+      {
         return n;
+      }
 
       nbytes += n;
     }
@@ -165,7 +169,9 @@ int
 TAO_AV_TCP_Factory::match_protocol (char const *protocol_string)
 {
   if (ACE_OS::strcasecmp (protocol_string,"TCP") == 0)
+  {
     return 1;
+  }
   return 0;
 }
 
@@ -266,7 +272,9 @@ int
 TAO_AV_TCP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strcasecmp (flow_string,"TCP") == 0)
+  {
     return 1;
+  }
   return 0;
 }
 
@@ -318,7 +326,9 @@ TAO_AV_TCP_Base_Connector::make_svc_handler (TAO_AV_TCP_Flow_Handler *&tcp_handl
   int const result =
     this->connector_->make_svc_handler (tcp_handler);
   if (result < 0)
+  {
     return result;
+  }
   tcp_handler->reactor (this->reactor_);
   return 0;
 }
@@ -393,9 +403,13 @@ TAO_AV_TCP_Connector::connect (TAO_FlowSpec_Entry *entry,
 {
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
+  {
     this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+  }
   else
-  this->flowname_ = entry->flowname ();
+  {
+    this->flowname_ = entry->flowname ();
+  }
   ACE_Addr *remote_addr = entry->address ();
   ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (remote_addr);
   TAO_AV_TCP_Flow_Handler *handler {};
@@ -438,7 +452,9 @@ TAO_AV_TCP_Base_Acceptor::make_svc_handler (TAO_AV_TCP_Flow_Handler *&handler)
 {
   int const result = this->acceptor_->make_svc_handler (handler);
   if (result < 0)
+  {
     return result;
+  }
   handler->reactor (this->reactor_);
   this->entry_->handler (handler);
   return 0;
@@ -497,9 +513,13 @@ TAO_AV_TCP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
   ACE_Addr *address = entry->address ();
 
   ACE_INET_Addr *inet_addr = (ACE_INET_Addr *) address;
@@ -543,9 +563,13 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
-    this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
+    {
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+    }
   else
-  this->flowname_ = entry->flowname ();
+    {
+      this->flowname_ = entry->flowname ();
+    }
 
   ACE_INET_Addr *address {};
   ACE_NEW_RETURN (address,
@@ -635,7 +659,9 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
   ACE_INET_Addr addr;
 
   if (this->peer ().get_remote_addr (addr) == -1)
+  {
     return -1;
+  }
 
   ACE_TCHAR server[MAXHOSTNAMELEN + 16];
 

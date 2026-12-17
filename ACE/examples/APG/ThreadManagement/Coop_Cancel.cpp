@@ -20,14 +20,18 @@ public:
     while (1)
       {
         if (mgr->testcancel (mgr->thr_self ()))
+        {
           return 0;
+        }
 
         ACE_Message_Block *mb {};
         ACE_Time_Value tv (0, 1000);
         tv += ACE_OS::time (nullptr);
         int result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)
-          continue;
+          {
+            continue;
+          }
         else
           {
             // Do real work.

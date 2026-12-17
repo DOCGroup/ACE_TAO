@@ -34,7 +34,9 @@ HTML_Body_Iterator::next (ACE_CString &url)
       href_index = ACE_Utils::truncate_cast<int> (buffer.find ("HREF"));
 
       if (href_index < 0)
+      {
         href_index = ACE_Utils::truncate_cast<int> (buffer.find ("href"));
+      }
 
       // Grep fpr " and grab the string until end-"
       if ( href_index > 0)
@@ -48,7 +50,9 @@ HTML_Body_Iterator::next (ACE_CString &url)
               buffer.find ('\"', href_index));
 
           if (start_index <= 0)
+          {
             break;
+          }
 
           start_index += href_index;
 
@@ -57,7 +61,9 @@ HTML_Body_Iterator::next (ACE_CString &url)
               buffer.find ('\"', start_index + 1));
 
           if (end_index <= 0)
+          {
             break;
+          }
 
           end_index += start_index + 1;
 
@@ -85,7 +91,9 @@ int
 HTTP_Header_Iterator::next (ACE_CString &line)
 {
   if (this->end_of_header_)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       for (char c;
@@ -109,7 +117,9 @@ HTTP_Header_Iterator::next (ACE_CString &line)
                 }
               else
                 // We're at the end of the line.
-                this->url_.stream ().seek (1);
+                {
+                  this->url_.stream ().seek (1);
+                }
 
               return 1;
             }
@@ -150,7 +160,9 @@ URL_Download_Iterator::next (ACE_CString &buffer)
   char const *buf = this->url_.stream ().recv (len);
 
   if (buf == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   else
     {
       buffer.set (buf, len, 1);

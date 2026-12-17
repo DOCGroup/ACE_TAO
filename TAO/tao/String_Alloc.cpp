@@ -27,7 +27,9 @@ CORBA::string_dup (char const *str)
 
 #ifndef TAO_NO_SHARED_NULL_CORBA_STRING
   if (!*str)
-    return null_char;
+    {
+      return null_char;
+    }
 #endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
 
   size_t const len = std::strlen (str);
@@ -76,7 +78,9 @@ CORBA::wstring_dup (WChar const *const str)
 
 #ifndef TAO_NO_SHARED_NULL_CORBA_STRING
   if (!*str)
-    return null_wchar;
+    {
+      return null_wchar;
+    }
 #endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
 
   CORBA::WChar* retval =

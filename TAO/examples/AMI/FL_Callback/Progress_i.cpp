@@ -82,7 +82,9 @@ void
 Progress_Window::sent_request (CORBA::Long id)
 {
   if (id < 0 || id >= this->n_peers_)
-    return;
+    {
+      return;
+    }
   Fl_Slider *obj =
     dynamic_cast<Fl_Slider*> (this->request_progress_[id]);
   obj->value (obj->value () + 1);
@@ -97,7 +99,9 @@ void
 Progress_Window::recv_reply (CORBA::Long id)
 {
   if (id < 0 || id >= this->n_peers_)
-    return;
+    {
+      return;
+    }
   Fl_Slider *obj =
     dynamic_cast<Fl_Slider*> (this->reply_progress_[id]);
   obj->value (obj->value () + 1);

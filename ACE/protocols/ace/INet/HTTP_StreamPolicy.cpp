@@ -30,7 +30,9 @@ namespace ACE
         if (this->count_ < this->length_)
         {
           if (this->count_ + length > this->length_)
-            length = this->length_ - this->count_;
+            {
+              length = this->length_ - this->count_;
+            }
           n = this->read_from_stream_i (buf, length);
           if (n > 0) this->count_ += n;
         }
@@ -46,7 +48,9 @@ namespace ACE
         if (this->count_ < this->length_)
         {
           if ((this->count_ + length) > this->length_)
-            length = this->length_ - this->count_;
+            {
+              length = this->length_ - this->count_;
+            }
           n = this->write_to_stream_i (buf, length);
           if (n > 0) this->count_ += n;
         }
@@ -71,9 +75,13 @@ namespace ACE
 
         char_type chbuf[1];
         if (this->read_from_stream_i (chbuf, 1) <= 0)
-          return eof_;
+          {
+            return eof_;
+          }
         else
-          return chbuf[0];
+          {
+            return chbuf[0];
+          }
       }
 
     template <class STREAM_BUFFER>
@@ -103,16 +111,22 @@ namespace ACE
           ACE::IOS::String_IStreamBase<char_type> chunk_len_is (chunk_len_str);
           unsigned chunk_len;
           if (!(chunk_len_is >> chunk_len))
-            return eof_;
+            {
+              return eof_;
+            }
           this->chunk_cnt_ = (std::streamsize) chunk_len;
         }
         if (this->chunk_cnt_ > 0)
         {
           if (length > this->chunk_cnt_)
-            length = this->chunk_cnt_;
+            {
+              length = this->chunk_cnt_;
+            }
           int n = this->read_from_stream_i (buf, length);
           if (n > 0)
-            this->chunk_cnt_ -= n;
+            {
+              this->chunk_cnt_ -= n;
+            }
           return n;
         }
         else

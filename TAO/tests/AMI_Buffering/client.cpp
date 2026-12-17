@@ -482,7 +482,9 @@ run_message_count (CORBA::ORB_ptr orb,
                        ami_buffering_admin);
 
   if (liveness_test_failed)
+  {
     test_failed = 1;
+  }
 
   return test_failed;
 }
@@ -602,7 +604,9 @@ run_timeout (CORBA::ORB_ptr orb,
                        ami_buffering_admin);
 
   if (liveness_test_failed)
+  {
     test_failed = 1;
+  }
 
   return test_failed;
 }
@@ -839,7 +843,9 @@ run_buffer_size (CORBA::ORB_ptr orb,
                        ami_buffering_admin);
 
   if (liveness_test_failed)
+  {
     test_failed = 1;
+  }
 
   return test_failed;
 }

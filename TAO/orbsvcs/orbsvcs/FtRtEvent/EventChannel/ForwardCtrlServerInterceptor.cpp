@@ -125,7 +125,9 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
   try
   {
     if (!ri->response_expected())
+    {
       return;
+    }
 
     service_context =
       ri->get_request_service_context(IOP::FT_GROUP_VERSION);

@@ -36,7 +36,9 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
 
   ACE_Service_Type const *sst = this->node_->record (config);
   if (sst == nullptr)
+  {
     const_cast<ACE_Static_Node *> (this->node_)->apply (config, yyerrno);
+  }
 
   if (yyerrno != 0) return;
 
@@ -59,7 +61,9 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   for (module = dynamic_cast<ACE_Static_Node const*> (this->mods_);
        module != nullptr;
        module = dynamic_cast<ACE_Static_Node*> (module->link()))
-    mod_list.push_front (module);
+    {
+      mod_list.push_front (module);
+    }
 
   list_t::const_iterator iter;
   for (iter = mod_list.begin (); iter != mod_list.end (); ++iter)
@@ -69,7 +73,9 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
 
       ACE_Service_Type const *mst = module->record (config);
       if (mst == nullptr)
+      {
         const_cast<ACE_Static_Node *> (module)->apply (config, yyerrno);
+      }
 
       if (yyerrno != 0)
         {
@@ -142,7 +148,9 @@ ACE_Parse_Node::link (ACE_Parse_Node *n)
   // Find the last list entry (if any) ...
   ACE_Parse_Node *t = this;
   while (t->next_ != nullptr)
+    {
       t = t->next_;
+    }
 
   // ... and insert n there.
   t->next_ = n;
@@ -190,7 +198,9 @@ ACE_Parse_Node::print () const
               this->name ()));
 
   if (this->next_)
+  {
     this->next_->print ();
+  }
 }
 
 ACE_Parse_Node::~ACE_Parse_Node ()
@@ -246,7 +256,9 @@ ACE_Suspend_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   ACE_TRACE ("ACE_Suspend_Node::apply");
 
   if (config->suspend (this->name ()) == -1)
+  {
     ++yyerrno;
+  }
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -263,7 +275,9 @@ ACE_Resume_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   ACE_TRACE ("ACE_Resume_Node::apply");
 
   if (config->resume (this->name ()) == -1)
+  {
     ++yyerrno;
+  }
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -298,7 +312,9 @@ ACE_Remove_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   ACE_TRACE ("ACE_Remove_Node::apply");
 
   if (config->remove (this->name ()) == -1)
+  {
     ++yyerrno;
+  }
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -325,7 +341,9 @@ ACE_Dynamic_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
 
   if (config->initialize (this->factory_.get (),
                           this->parameters ()) == -1)
+  {
     ++yyerrno;
+  }
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -377,7 +395,9 @@ ACE_Static_Node::record (ACE_Service_Gestalt const *config) const
   ACE_Service_Type *sr {};
 
   if (config->find (this->name (), (ACE_Service_Type const **) &sr) == -1)
+  {
     return nullptr;
+  }
 
   return sr;
 }
@@ -395,7 +415,9 @@ ACE_Static_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   ACE_TRACE ("ACE_Static_Node::apply");
   if (config->initialize (this->name (),
         this->parameters ()) == -1)
+  {
     ++yyerrno;
+  }
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -894,7 +916,9 @@ ACE_Service_Type_Factory::make_service_type (ACE_Service_Gestalt *cfg) const
                                                       flags,
                                                       gobbler);
       if (stp == nullptr)
+      {
         ++yyerrno;
+      }
 
       ACE_Service_Type *tmp {};
       ACE_NEW_RETURN (tmp,

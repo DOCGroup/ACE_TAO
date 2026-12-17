@@ -36,13 +36,17 @@ public:
     : lock_ (lock)
   {
     if (lock_upcall)
+    {
       lock.acquire ();
+    }
   }
 
   ~Guard ()
   {
     if (lock_upcall)
+    {
       this->lock_.release ();
+    }
   }
 
   ACE_SYNCH_MUTEX &lock_;
@@ -94,7 +98,9 @@ Handler::Handler (ACE_Reactor &reactor)
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("Can't register pipe for READ")));
       else
-        this->shutdown_ = 0;
+        {
+          this->shutdown_ = 0;
+        }
     }
 }
 
@@ -105,7 +111,9 @@ Handler::handle_input (ACE_HANDLE fd)
 
   // If we have been shutdown, return.
   if (this->shutdown_)
+  {
     return 0;
+  }
 
   // Read fixed parts of message.
   Message message;
@@ -329,7 +337,9 @@ run_main (int argc, ACE_TCHAR *argv[])
     parse_args (argc, argv);
 
   if (result != 0)
+  {
     return result;
+  }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing TP Reactor\n")));
 

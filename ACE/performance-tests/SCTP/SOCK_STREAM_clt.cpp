@@ -138,12 +138,16 @@ int sendHeader(ACE_SOCK_Stream & stream) {
     hdrCDR << ACE_OutputCDR::from_boolean (ACE_CDR_BYTE_ORDER);
     hdrCDR << ACE_CDR::ULong(Options_Manager::test_iterations+primerIterations);
   if (!hdrCDR.good_bit())
+  {
     return (0);
+  }
 
   // send the header to the server (HEADER IS 8 BYTES LONG)
   size_t bt;
   if (stream.send_n(hdrCDR.begin(), nullptr,  &bt) == -1)
+  {
     return 0;
+  }
 
   return 1;
 }

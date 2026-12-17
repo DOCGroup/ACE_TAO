@@ -25,8 +25,10 @@ Criteria_Evaluator::getInitialization ()
     this->getCriteriaMember ("initialization");
 
   if (any_ptr == nullptr)
-    throw LifeCycleService::Criteria_Evaluator::NotAvailable (
-      "No initialization member found.\n");
+    {
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable(
+        "No initialization member found.\n");
+    }
 
   *any_ptr >>= sequence_ptr;
 
@@ -41,8 +43,10 @@ Criteria_Evaluator::getFilter ()
   CORBA::Any_ptr any_ptr = this->getCriteriaMember ("filter");
 
   if (any_ptr == nullptr)
-    throw LifeCycleService::Criteria_Evaluator::NotAvailable (
-      "No filter member found.\n");
+    {
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable(
+        "No filter member found.\n");
+    }
   *any_ptr >>= string;
   return CORBA::string_dup (string);
 }

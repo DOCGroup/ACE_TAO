@@ -100,7 +100,9 @@ Time_Handler::handle_time_out (ACE_Time_Value const &, void const *arg)
               current_counter));
 
   if (current_counter == (ACE_MAX_TIMERS - 1))
-    done = 1;
+    {
+      done = 1;
+    }
   else if (counter == ACE_MAX_TIMERS - 1)
     {
       done = 1;
@@ -137,7 +139,9 @@ Repeat_Timer_Handler::handle_time_out (ACE_Time_Value const &, void const *)
 {
   // Let the first one go.
   if (++this->expirations_ == 1)
+  {
     return;
+  }
 
   if (this->expirations_ == 2)
     {
@@ -183,7 +187,9 @@ test_registering_all_handlers ()
     }
 
   while (!done)
-    ACE_Proactor::instance ()->handle_events ();
+    {
+      ACE_Proactor::instance ()->handle_events ();
+    }
 }
 
 static void
@@ -211,7 +217,9 @@ test_registering_one_handler ()
     }
 
   while (!done)
-    ACE_Proactor::instance ()->handle_events ();
+    {
+      ACE_Proactor::instance ()->handle_events ();
+    }
 }
 
 static void
@@ -248,7 +256,9 @@ test_canceling_odd_timers ()
       }
 
   while (!done)
-    ACE_Proactor::instance ()->handle_events ();
+    {
+      ACE_Proactor::instance ()->handle_events ();
+    }
 }
 
 static void

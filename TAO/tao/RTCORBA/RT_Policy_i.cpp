@@ -157,7 +157,9 @@ TAO_ThreadpoolPolicy::create (CORBA::Any const &val)
 {
   RTCORBA::ThreadpoolId value;
   if (!(val >>= value))
+  {
     throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  }
 
   TAO_ThreadpoolPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -290,7 +292,9 @@ TAO_PriorityBandedConnectionPolicy::create (CORBA::Any const &val)
 {
   RTCORBA::PriorityBands const *value {};
   if (!(val >>= value))
+  {
     throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  }
 
   TAO_PriorityBandedConnectionPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -390,7 +394,9 @@ TAO_ServerProtocolPolicy::create (CORBA::Any const &val)
 {
   RTCORBA::ProtocolList const *value {};
   if (!(val >>= value))
+  {
     throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  }
 
   TAO_ServerProtocolPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -478,7 +484,9 @@ TAO_ClientProtocolPolicy::create (CORBA::Any const &val)
 {
   RTCORBA::ProtocolList const *value {};
   if (!(val >>= value))
+  {
     throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
+  }
 
   TAO_ClientProtocolPolicy *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -579,13 +587,17 @@ TAO_ClientProtocolPolicy::_tao_decode (TAO_InputCDR &in_cdr)
 
       if (is_read_ok
           && (this->protocols_[i].orb_protocol_properties.ptr () != nullptr))
-        is_read_ok =
-          this->protocols_[i].orb_protocol_properties->_tao_decode (in_cdr);
+        {
+          is_read_ok =
+            this->protocols_[i].orb_protocol_properties->_tao_decode (in_cdr);
+        }
 
       if (is_read_ok
           && (this->protocols_[i].transport_protocol_properties.ptr () != nullptr))
-        is_read_ok =
-          this->protocols_[i].transport_protocol_properties->_tao_decode (in_cdr);
+        {
+          is_read_ok =
+            this->protocols_[i].transport_protocol_properties->_tao_decode (in_cdr);
+        }
     }
 
   return is_read_ok;

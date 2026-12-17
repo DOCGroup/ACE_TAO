@@ -62,7 +62,9 @@ ACE_FILE_Connector::connect (ACE_FILE_IO &new_io,
 
       if (handle == ACE_INVALID_HANDLE
           || new_io.addr_.set (ACE_TEXT_CHAR_TO_TCHAR (filename)) != 0)
+      {
         return -1;
+      }
 
       new_io.set_handle (handle);
 

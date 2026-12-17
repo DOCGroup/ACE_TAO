@@ -14,9 +14,13 @@ ACE_INLINE int
 Handle_L_FIFO::open (ACE_TCHAR const *rendezvous_fifo)
 {
   if (this->ACE_FIFO_Recv_Msg::open (rendezvous_fifo) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -89,7 +93,9 @@ Handle_L_FIFO::handle_input (ACE_HANDLE)
 
   /* Accept communication requests */
   if (this->recv (msg) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
 
   ACE_OS::write (ACE_STDOUT, (const char *) msg.buf, (int) msg.len);

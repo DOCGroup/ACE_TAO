@@ -12,7 +12,9 @@
 ORB_Task_Activator::~ORB_Task_Activator ()
 {
   if (this->task_ == nullptr)
+  {
     return;
+  }
   try{
     (*this->task_)->shutdown (0);
   } catch (CORBA::Exception const&) {

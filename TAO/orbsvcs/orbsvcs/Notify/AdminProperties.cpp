@@ -24,7 +24,9 @@ int
 TAO_Notify_AdminProperties::init (CosNotification::PropertySeq const& prop_seq)
 {
   if (TAO_Notify_PropertySeq::init (prop_seq) != 0)
+  {
     return -1;
+  }
 
   this->max_global_queue_length_.set (*this);
   this->max_consumers_.set (*this);

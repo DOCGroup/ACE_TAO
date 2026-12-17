@@ -216,7 +216,9 @@ Watermark_Test::producer ()
       this->print_producer_debug_message ();
       i--;
       if (this->msg_queue ()->is_full ())
+      {
         break;
+      }
     }
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Producer: High water mark hit ----\n")));
@@ -336,7 +338,9 @@ run_main (int, ACE_TCHAR *[])
   Message_Handler mh (reactor);
 
   while (iterations > 0)
-    reactor.handle_events ();
+    {
+      reactor.handle_events ();
+    }
 
 #if defined (ACE_HAS_THREADS)
   ACE_DEBUG ((LM_DEBUG,

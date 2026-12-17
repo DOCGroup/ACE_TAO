@@ -59,7 +59,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule_ualarm ()
   // Beware of negative times and zero times (which cause problems for
   // <ualarm>).
   if (tv < ACE_Time_Value::zero)
-    tv = ACE_Time_Value (0, 1);
+    {
+      tv = ACE_Time_Value (0, 1);
+    }
 
   // @@ This code should be clever enough to avoid updating the
   // <ualarm> if we haven't actually changed the earliest time.
@@ -91,7 +93,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
                       -1);
 
   if (this->schedule_ualarm () == -1)
-    return 0;
+    {
+      return 0;
+    }
 
   return tid;
 }
@@ -255,7 +259,9 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::svc ()
 
       // If the queue is empty, sleep until there is a change on it.
       if (this->timer_queue_->is_empty ())
-        this->condition_.wait ();
+        {
+          this->condition_.wait ();
+        }
       else
         {
           // Compute the remaining time, being careful not to sleep
@@ -333,9 +339,13 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::enqueue_command (ACE_Command_Base *cmd
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
 
   if (pos == ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::TAIL)
-    return command_queue_.enqueue_tail (cmd);
+    {
+      return command_queue_.enqueue_tail (cmd);
+    }
   else
-    return command_queue_.enqueue_head (cmd);
+    {
+      return command_queue_.enqueue_head (cmd);
+    }
 }
 
 // Dispatches all command objects enqueued in the most recent event
