@@ -108,11 +108,9 @@ public:
             ACE_Service_Type const **srp = nullptr,
             bool ignore_suspended = true) const;
 
-  /// Remove an existing service record. If @a sr == 0, the service record
-  /// is deleted before control is returned to the caller. If @a sr != 0,
-  /// the service's record is removed from the repository, but not deleted;
-  /// *sr receives the service record pointer and the caller is responsible
-  /// for properly disposing of it.
+  /// Remove an existing service record. If @a sr is nullptr, the record is
+  /// deleted before return. Otherwise, the record is returned through @a sr
+  /// and the caller is responsible for disposing of it.
   int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = nullptr);
   /// @}
 

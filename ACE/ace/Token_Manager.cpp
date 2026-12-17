@@ -206,7 +206,7 @@ ACE_Token_Manager::token_waiting_for (ACE_TCHAR const *client_id)
         }
     }
 
-  // nothing was found, return NULL.
+  // Nothing was found.
   return nullptr;
 }
 

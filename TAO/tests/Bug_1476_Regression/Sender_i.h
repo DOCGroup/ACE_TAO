@@ -21,7 +21,6 @@ class Sender_i
   : public virtual POA_Test::Sender
 {
 public:
-  /// Constructor
   Sender_i (CORBA::ORB_ptr orb);
 
   ///Destructor

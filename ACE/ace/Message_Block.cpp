@@ -904,14 +904,14 @@ ACE_Message_Block::release ()
         }
       // This is the case when we have a valid data block but no lock
       else
-        // Call non-guarded release with no lock
         {
+          // Call non-guarded release with no lock
           destroy_dblock = this->release_i (nullptr);
         }
     }
   else
-    // This is the case when we don't even have a valid data block
     {
+      // This is the case when we don't even have a valid data block
       destroy_dblock = this->release_i (nullptr);
     }
 

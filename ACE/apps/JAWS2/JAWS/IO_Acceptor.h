@@ -37,6 +37,7 @@ public:
   JAWS_IO_Acceptor &operator= (JAWS_IO_Acceptor const &) = delete;
   JAWS_IO_Acceptor &operator= (JAWS_IO_Acceptor &&) = delete;
 
+  /// Open a passive socket listener.
   virtual int open (ACE_INET_Addr const &address, int backlog = 20);
 
   /// Adopt a listener socket.
@@ -78,6 +79,7 @@ public:
                       int reset_new_handle = 0) const;
   // Accept the connection
 
+  /// Return the listener's handle.
   ACE_HANDLE get_handle () override;
   // Get the listener's handle
 
@@ -98,18 +100,20 @@ public:
   JAWS_IO_Asynch_Acceptor &operator= (JAWS_IO_Asynch_Acceptor const &) = delete;
   JAWS_IO_Asynch_Acceptor &operator= (JAWS_IO_Asynch_Acceptor &&) = delete;
 
+  /// Open an asynchronous passive listener.
   int open (ACE_INET_Addr const &address, int backlog = 20) override;
-  // Initiate an asynchronous passive connection
 
+  /// Adopt a listener socket.
   int open (ACE_HANDLE const &socket) override;
-  // Initiate an asynchronous passive connection
 
   virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
   // This initiates a new asynchronous accept through the AcceptEx call.
 
+  /// Return the listener's handle.
   ACE_HANDLE get_handle () override;
   // Get the listener's handle
 
+  /// Close the acceptor.
   void close () override;
 
 private:

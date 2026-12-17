@@ -32,12 +32,12 @@ public:
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
-  // Constructor
 
   int run (int argc, ACE_TCHAR* argv[]);
   // Run the test
 
 protected:
+  /// The proxy supplier ID.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
   // The proxy_supplier id.
 
@@ -55,6 +55,7 @@ protected:
   void disconnect_push_consumer () override;
 
 private:
+  /// Number of events received.
   CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 

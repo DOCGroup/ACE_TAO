@@ -40,8 +40,6 @@ class ASNMP_Export Gauge32: public SnmpUInt32
 public:
   /// constructor with a value
   explicit Gauge32( const unsigned long i = 0);
-
-  /// copy constructor
   Gauge32 (Gauge32 const &g);
 
   /// destructor for a Gauge32 (ensure that Value::~Value() is overridden)

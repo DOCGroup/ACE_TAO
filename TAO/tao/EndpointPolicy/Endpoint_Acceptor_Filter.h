@@ -53,8 +53,7 @@ public:
                     CORBA::Short priority = TAO_INVALID_PRIORITY) override;
 
 private:
-  // this is the list of endpoints as obtained from the policy value supplied
-  // to the constructor.
+  /// Endpoint filter list supplied through the policy.
   EndpointPolicy::EndpointList endpoints_;
 };
 

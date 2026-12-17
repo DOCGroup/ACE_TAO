@@ -22,8 +22,6 @@ public:
   Messenger_i (CORBA::ORB_ptr orb,
                CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                int event_limit);
-
-  //Destructor
   ~Messenger_i () override;
 
   Messenger_i (Messenger_i const &) = delete;

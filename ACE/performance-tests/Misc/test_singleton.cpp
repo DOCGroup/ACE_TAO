@@ -75,7 +75,7 @@ DC_Singleton::instance ()
 {
   if (DC_Singleton::instance_ == 0)
     {
-      // Only lock if instance_ isn't 0.
+      // Only lock if instance_ is empty.
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, DC_Singleton::lock_, nullptr);
 
       // Perform the Double-Check.

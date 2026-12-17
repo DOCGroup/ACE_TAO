@@ -36,6 +36,7 @@ public:
     // Maximum number of suppliers.
   };
 
+  /// Connect suppliers, generate events, and report throughput.
   int run (int argc, ACE_TCHAR* argv[]);
 
 private:

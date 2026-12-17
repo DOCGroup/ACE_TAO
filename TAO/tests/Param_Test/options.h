@@ -68,8 +68,6 @@ public:
   };
 
   Options ();
-
-  /// destructor
   ~Options ();
 
   /// Parses the arguments passed on the command line.

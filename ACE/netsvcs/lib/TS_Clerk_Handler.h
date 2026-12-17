@@ -59,7 +59,6 @@ template class ACE_Svc_Export ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 class ACE_Svc_Export ACE_TS_Clerk_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  /// Default constructor.
   ACE_TS_Clerk_Handler (ACE_TS_Clerk_Processor *processor = nullptr,
                         ACE_INET_Addr &addr = (ACE_INET_Addr &) ACE_Addr::sap_any);
 
@@ -90,8 +89,8 @@ public:
   long max_timeout ();
   void max_timeout (long);
 
-  /// Activate this instance of the <ACE_TS_Clerk_Handler>
-  /// (called by the <ACE_TS_Clerk_Processor>).
+  /// Activate this instance of @c ACE_TS_Clerk_Handler
+  /// (called by the @c ACE_TS_Clerk_Processor).
   int open (void * = nullptr) override;
 
   /// Return the handle of the message_fifo_;

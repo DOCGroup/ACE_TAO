@@ -69,8 +69,6 @@ PP_Test_i::PP_Test_i (CORBA::ORB_ptr orb)
 {
 }
 
-// Destructor
-
 PP_Test_i::~PP_Test_i ()
 {
 }

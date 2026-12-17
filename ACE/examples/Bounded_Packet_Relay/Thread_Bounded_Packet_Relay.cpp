@@ -34,8 +34,6 @@ Text_Input_Device_Wrapper::Text_Input_Device_Wrapper (ACE_Thread_Manager *input_
 {
 }
 
-// Destructor.
-
 Text_Input_Device_Wrapper::~Text_Input_Device_Wrapper () = default;
 
 // Modifies device settings based on passed pointer to a u_long.
@@ -467,8 +465,6 @@ BPR_Handler_Base::BPR_Handler_Base (Bounded_Packet_Relay &relay,
 {
 }
 
-// Destructor.
-
 BPR_Handler_Base::~BPR_Handler_Base () = default;
 
 // Helper method: clears all timers.
@@ -503,8 +499,6 @@ Send_Handler::Send_Handler (u_long send_count,
     driver_ (driver)
 {
 }
-
-// Destructor.
 
 Send_Handler::~Send_Handler () = default;
 
@@ -588,8 +582,6 @@ Termination_Handler::Termination_Handler (Bounded_Packet_Relay &relay,
 {
 }
 
-// Destructor.
-
 Termination_Handler::~Termination_Handler () = default;
 
 // Call back hook.
@@ -626,8 +618,6 @@ Thread_Bounded_Packet_Relay_Driver::Thread_Bounded_Packet_Relay_Driver (Bounded_
   : input_task_ (relay, &timer_queue_, *this)
 {
 }
-
-// Destructor.
 
 Thread_Bounded_Packet_Relay_Driver::~Thread_Bounded_Packet_Relay_Driver () = default;
 

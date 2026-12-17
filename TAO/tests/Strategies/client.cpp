@@ -47,7 +47,6 @@ class Client
   //
 public:
   Client ();
-  // ctor
 };
 
 Client::Client ()

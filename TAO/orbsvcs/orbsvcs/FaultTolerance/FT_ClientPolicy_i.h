@@ -39,10 +39,7 @@ class TAO_FT_Request_Duration_Policy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_FT_Request_Duration_Policy (TimeBase::TimeT const& relative_expiry);
-
-  /// Copy constructor.
   TAO_FT_Request_Duration_Policy (TAO_FT_Request_Duration_Policy const &rhs);
 
   /// Helper method for the implementation of

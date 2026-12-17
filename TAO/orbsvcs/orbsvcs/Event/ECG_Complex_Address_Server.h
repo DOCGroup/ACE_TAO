@@ -51,7 +51,6 @@ public:
   static PortableServer::Servant_var<TAO_ECG_Complex_Address_Server>
          create (int is_source_mapping = 1);
 
-  /// Destructor
   virtual ~TAO_ECG_Complex_Address_Server () override;
 
   /// Initializes the mapping from the @a arg string.  See class notes

@@ -6,7 +6,6 @@ ACE_SOCK_SEQPACK_Connector::~ACE_SOCK_SEQPACK_Connector ()
   ACE_TRACE ("ACE_SOCK_SEQPACK_Connector::~ACE_SOCK_SEQPACK_Connector");
 }
 
-/// Default constructor.
 ACE_INLINE
 ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector ()
 {

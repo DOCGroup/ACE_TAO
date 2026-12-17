@@ -2,7 +2,6 @@
 
 corbaname_Status_i::corbaname_Status_i ()
 {
-  // Constructor
 }
 
 CORBA::Boolean

@@ -8,7 +8,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -17,7 +17,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  // ctor
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;

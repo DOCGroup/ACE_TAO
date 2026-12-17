@@ -34,7 +34,6 @@ public:
   /// A typedef for the underlying iterator
   using Iterator = ACE_Unbounded_Set_Iterator<PROXY *>;
 
-  /// Constructor
   TAO_ESF_Proxy_List ();
 
   /// Return the first element in the collection, or end() if there

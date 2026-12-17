@@ -21,14 +21,14 @@ public:
   Svc_Handler &operator= (Svc_Handler const &) = delete;
   Svc_Handler &operator= (Svc_Handler &&) = delete;
 
+  /// Performs the work of the service handler.
   int open (void *) override;
-  // Perform the work of the SVC_HANDLER.
 
+  /// Handles data from the client.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
-  // Handle data from the client.
 
+  /// Handles an unexpected service-handler shutdown.
   int close (u_long) override;
-  // Called if ACE_Svc_Handler is closed down unexpectedly.
 
   int handle_timeout (ACE_Time_Value const &, void const *arg) override;
   // Handles acceptor timeouts.
@@ -45,13 +45,11 @@ class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
   //     This class illustrates how the <ACE_Oneshot_Acceptor> works.
 public:
   IPC_Server ();
-  // Constructor.
   ~IPC_Server () override;
   IPC_Server (IPC_Server const &) = delete;
   IPC_Server (IPC_Server &&) = delete;
   IPC_Server &operator= (IPC_Server const &) = delete;
   IPC_Server &operator= (IPC_Server &&) = delete;
-  // Destructor.
 
   // = Demultiplexing hooks.
   int handle_close (ACE_HANDLE handle,
@@ -63,9 +61,10 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the network server.
 
+  /// Closes down the server.
   int fini () override;
-  // Close down the server.
 
+  /// Runs the interactive service.
   virtual int svc ();
 
 private:

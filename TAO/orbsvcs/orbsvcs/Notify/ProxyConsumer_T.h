@@ -29,8 +29,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxyConsumer_T
 {
 public:
   TAO_Notify_ProxyConsumer_T ();
-
-  /// Destructor
   virtual ~TAO_Notify_ProxyConsumer_T ();
 
   /// Notification of subscriptions set at the admin.

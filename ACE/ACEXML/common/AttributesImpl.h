@@ -34,20 +34,15 @@ class ACEXML_Export ACEXML_Attribute
 public:
   friend class ACEXML_AttributesImpl;
 
-  /// Default constructor.
   ACEXML_Attribute ();
-
-  /// Copy constructor.
   ACEXML_Attribute (ACEXML_Attribute const &attr);
 
-  /// Initialize all constructor.
+  /// Initialize all attribute fields.
   ACEXML_Attribute (ACEXML_Char const *uri,
                     ACEXML_Char const *localName,
                     ACEXML_Char const *qName,
                     ACEXML_Char const *type,
                     ACEXML_Char const *value);
-
-  /// Destructor.
   ~ACEXML_Attribute ();
 
   /// Set all members.
@@ -87,7 +82,6 @@ public:
   /// Set \a value_.
   void value (ACEXML_Char const *value);
 
-  /// Assignment operator.
   ACEXML_Attribute &operator= (ACEXML_Attribute const &rhs);
 
   /// Comparison operator.

@@ -21,7 +21,6 @@ Demux_Test_Server::Demux_Test_Server ()
 {
 }
 
-// destructor
 Demux_Test_Server::~Demux_Test_Server ()
 {
   ACE_OS::fclose (this->poa_fp_);
