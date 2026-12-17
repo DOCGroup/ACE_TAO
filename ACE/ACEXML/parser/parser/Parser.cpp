@@ -2674,14 +2674,14 @@ ACEXML_Parser::pop_context (bool GE_ref)
       this->fatal_error (ACE_TEXT ("Unable to read top element of input stack"));
     }
   ACEXML_Char *reference {};
-  if (GE_ref && this->GE_reference_.size() > 0)
+  if (GE_ref && !this->GE_reference_.is_empty ())
     {
       if (this->GE_reference_.pop (reference) < 0)
         {
           this->fatal_error (ACE_TEXT ("Internal Parser Error"));
         }
     }
-  else if (!GE_ref && this->PE_reference_.size() > 0)
+  else if (!GE_ref && !this->PE_reference_.is_empty ())
     {
       if (this->PE_reference_.pop (reference) < 0)
         {

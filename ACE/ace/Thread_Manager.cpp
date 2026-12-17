@@ -1007,7 +1007,7 @@ ACE_Thread_Manager::remove_thr (ACE_Thread_Descriptor *td,
 
 #if defined (ACE_HAS_THREADS)
   // Tell all waiters when there are no more threads left in the pool.
-  if (this->thr_list_.size () == 0)
+  if (this->thr_list_.is_empty ())
     {
       this->zero_cond_.broadcast ();
     }
@@ -1858,7 +1858,7 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
               }
           }
 
-        while (this->thr_list_.size () > 0)
+        while (!this->thr_list_.is_empty ())
           {
             if (this->zero_cond_.wait (timeout) == -1)
               {
