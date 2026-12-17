@@ -34,6 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::OctetSeq_var const bin = codec->encode (any_o);
       CORBA::Any_var const any_n = codec->decode (bin.in ());
 
+      // This pointer refers into any_n and remains valid while the Any is alive.
       BaseSeq const *out {};
        if (!(any_n.in () >>= out))
          {

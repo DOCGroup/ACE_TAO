@@ -17,7 +17,6 @@ Initiator_i::Initiator_i (Object_A_ptr object_A_ptr,
 {
 }
 
-// DTOR
 Initiator_i::~Initiator_i ()
 {
 }

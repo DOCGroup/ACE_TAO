@@ -104,9 +104,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // doesnt have to make sure to destroy it and also for the smart
       // proxy designer who now can manage the lifetime of the object
       // much surely.
-      // By default this factory is permanent (i.e. registered for
-      // this interface) but if there is a need for flexibility per
-      // object instance then <one_shot_factory> needs to be set to 0.
+      // The default policy keeps the factory registered for this interface.
+      // Set -f 0 to unregister the factory when the smart proxy first
+      // resolves its underlying proxy.
       Smart_Test_Factory *test_factory {};
       ACE_NEW_RETURN (test_factory,
                       Smart_Test_Factory (one_shot_factory),

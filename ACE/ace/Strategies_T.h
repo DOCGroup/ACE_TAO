@@ -296,9 +296,8 @@ public:
 
   ~ACE_Reactive_Strategy () override;
 
-  // = Factory method.
-  /// Activate the @a svc_handler by registering it with the <Reactor>
-  /// and then calling it's <open> hook.
+  /// Activate the @a svc_handler by registering it with the @c Reactor
+  /// and then calling it's @c open hook.
   int activate_svc_handler (SVC_HANDLER *svc_handler,
                             void *arg = nullptr) override;
 

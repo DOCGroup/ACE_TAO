@@ -39,7 +39,6 @@ class  Test_i
   : public virtual POA_Test
 {
 public:
-  // Constructor
   Test_i (CORBA::ORB_ptr o);
 
   ~Test_i () override = default;

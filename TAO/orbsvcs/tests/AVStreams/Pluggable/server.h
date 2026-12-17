@@ -49,10 +49,7 @@ private:
 class Server
 {
 public:
-  /// Constructor
   Server ();
-
-  /// Destructor.
   ~Server ();
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;

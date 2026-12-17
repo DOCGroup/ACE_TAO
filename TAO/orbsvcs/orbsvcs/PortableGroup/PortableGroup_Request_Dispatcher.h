@@ -31,7 +31,6 @@ class TAO_PortableGroup_Export PortableGroup_Request_Dispatcher
   friend class TAO_GOA;
 
 public:
-  /// Destructor.
   ~PortableGroup_Request_Dispatcher () override = default;
 
   /**

@@ -40,7 +40,6 @@ class TAO_EC_ProxyPushSupplier_Set;
 class TAO_RTEvent_Serv_Export TAO_EC_Trivial_Supplier_Filter : public TAO_EC_Supplier_Filter
 {
 public:
-  /// Constructor
   TAO_EC_Trivial_Supplier_Filter (TAO_EC_Event_Channel_Base* ec);
 
   // = The TAO_EC_Supplier_Filter methods.

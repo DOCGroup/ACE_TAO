@@ -21,7 +21,7 @@
 // interested in timing comparisons anyway.
 #include "../IDL_Cubit/cubitC.h"
 
-  // Some constants used below.
+// Some constants used below.
 constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
 const char *DEFAULT_FACTORY_IOR = "ior00";
 constexpr int SMALL_OCTET_SEQ_LENGTH = 16;
@@ -138,7 +138,6 @@ private:
   ACE_HANDLE f_handle_;
 };
 
-// Constructor
 DII_Cubit_Client::DII_Cubit_Client ()
   : loop_count_ (DEFAULT_LOOP_COUNT),
     shutdown_ (0),
@@ -162,7 +161,6 @@ DII_Cubit_Client::DII_Cubit_Client ()
   this->op_array_[9] = &DII_Cubit_Client::cube_mixin;
 }
 
-// Destructor
 DII_Cubit_Client::~DII_Cubit_Client ()
 {
 }

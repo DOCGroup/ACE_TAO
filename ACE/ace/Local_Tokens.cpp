@@ -1206,7 +1206,7 @@ ACE_Token_Proxy::ACE_Token_Proxy ()
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
 
-// Notice the token_ (0).  Do *not* copy the token pointer.  This must
+// Notice the token_ (nullptr).  Do *not* copy the token pointer.  This must
 // be obtained through the token manager.  Also, we don't copy any
 // waiter info.  A copied Proxy does *not* inherit client_id.
 

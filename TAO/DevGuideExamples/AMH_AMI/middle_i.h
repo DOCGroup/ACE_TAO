@@ -30,7 +30,6 @@ private:
 class  Middle_i : public virtual POA_Middle
 {
 public:
-  //Constructor
   Middle_i (Inner_ptr inner);
   Middle_i (Middle_i const &) = delete;
   Middle_i (Middle_i &&) = delete;

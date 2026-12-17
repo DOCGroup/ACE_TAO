@@ -237,10 +237,10 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
         }
 
       else
-        // If bind() or rebind() succeeded, they will automatically sync
-        // up the map manager entry.  However, we must sync up our
-        // name/value memory.
         {
+          // If bind() or rebind() succeeded, they will automatically sync
+          // up the map manager entry.  However, we must sync up our
+          // name/value memory.
           this->allocator_->sync (ptr, total_len);
         }
 

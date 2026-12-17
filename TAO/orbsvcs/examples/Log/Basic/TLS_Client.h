@@ -25,6 +25,7 @@ class TLS_Client
   TLS_Client &operator= (TLS_Client const &) = delete;
   TLS_Client &operator= (TLS_Client &&) = delete;
 
+  /// Initializes the client.
   void init (int argc, ACE_TCHAR *argv []);
 
   /// Runs the tests.

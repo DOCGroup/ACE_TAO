@@ -297,7 +297,7 @@ public:
   ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_MLF_Scheduler_Strategy () override;
 
-    /// = Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_MLF_Scheduler_Strategy *instance ();
 
   /// Just returns 0, as all dispatch entries are of equivalent

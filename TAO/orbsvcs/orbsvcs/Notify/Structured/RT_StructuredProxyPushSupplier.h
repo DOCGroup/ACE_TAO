@@ -27,8 +27,6 @@ class TAO_RT_Notify_Export TAO_Notify_RT_StructuredProxyPushSupplier :
 {
 public:
   TAO_Notify_RT_StructuredProxyPushSupplier ();
-
-  /// Destructor
   ~TAO_Notify_RT_StructuredProxyPushSupplier () override;
 
   /// Activate this object and obtain the Event_Forwarder interface.

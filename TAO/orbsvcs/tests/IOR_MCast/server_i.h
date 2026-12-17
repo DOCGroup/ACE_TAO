@@ -14,20 +14,19 @@ public:
   Server_i& operator= (Server_i const&) = delete;
   Server_i& operator= (Server_i&&) = delete;
 
+  /// Initializes the server multicast.
   int init (int &argc, ACE_TCHAR **argv);
-  // Initialize the server multicast.
 
 private:
-  /// Sets the IOR_Multicast class to listen for multicast requests
-  // for this server.
+  /// Sets the IOR_Multicast class to listen for multicast requests for this server.
   int enable_multicast (char const *ior);
 
   /// Parse the command line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
 private:
+  /// Number of command-line arguments.
   int argc_ {};
-  // # of arguments on the command line.
 
   ACE_TCHAR** argv_ {};
   // arguments from command line.

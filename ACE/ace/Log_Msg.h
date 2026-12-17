@@ -631,7 +631,7 @@ private:
   /// Status of operation (-1 means failure, >= 0 means success).
   int status_ {};
 
-  /// Type of error that occurred (see <sys/errno.h>).
+  /// Type of error that occurred (see @c sys/errno.h).
   int errnum_ {};
 
   /// Line number where the error occurred.
@@ -779,7 +779,7 @@ public:
 
   // Notes:
   // - ACE_OS::snprintf() is assumed to work.  The fallback to ACE_OS::sprintf()
-  ///  is not implemented.
+  //   is not implemented.
   // - Other than special cases (listed below), the names of the parameters
   //   indicate which formatters they are used for (pct_c => %c).
   // - size_t (%B), ssize_t (%b), and time_t (%:) will use one of the

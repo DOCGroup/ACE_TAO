@@ -57,17 +57,16 @@ public:
   using PARENT = ACE_Acceptor<TPC_Logging_Handler, ACE_SOCK_ACCEPTOR>;
   using PEER_ADDR = ACE_SOCK_Acceptor::PEER_ADDR;
 
-  // Constructor.
   TPC_Logging_Acceptor (ACE_Reactor *r)
     : PARENT (r), ssl_ctx_ (nullptr), ssl_ (nullptr) {}
 
-  // Destructor frees the SSL resources.
+  /// Destructor frees the SSL resources.
   ~TPC_Logging_Acceptor () override {
     SSL_free (this->ssl_);
     SSL_CTX_free (this->ssl_ctx_);
   }
 
-  // Initialize the acceptor instance.
+  /// Initialize the acceptor instance.
   int open
     (ACE_SOCK_Acceptor::PEER_ADDR const &local_addr,
      ACE_Reactor *reactor = ACE_Reactor::instance (),
@@ -77,7 +76,7 @@ public:
     (ACE_HANDLE = ACE_INVALID_HANDLE,
      ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
-  // Connection establishment and authentication hook method.
+  /// Connection establishment and authentication hook method.
   int accept_svc_handler (TPC_Logging_Handler *sh) override;
 };
 

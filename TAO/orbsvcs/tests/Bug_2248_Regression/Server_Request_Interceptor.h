@@ -29,15 +29,12 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   Server_Request_Interceptor ();
 
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
   Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor &operator= (Server_Request_Interceptor &&) = delete;
-
-  /// Destructor.
   ~Server_Request_Interceptor () override;
 
   /// Set the references to which requests will be forwarded.
@@ -74,7 +71,7 @@ public:
   /// @}
 
 private:
-  /// References to the two objects used in this test.
+  /// IOR of the forwarding target.
   CORBA::String_var iorstr_ {};
     int request_forwarded_;
 };

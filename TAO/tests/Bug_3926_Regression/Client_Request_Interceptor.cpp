@@ -38,6 +38,7 @@ Client_Request_Interceptor::send_request (
 
   if (!response_expected)
     {
+      // A one-way request.
       return;
     }
 

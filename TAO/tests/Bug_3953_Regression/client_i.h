@@ -16,6 +16,7 @@ private:
   int quiet_;
   // Be quiet.
 
+  /// Pointer to the server.
   server_var server_ {};
   // Pointer to server.
 };

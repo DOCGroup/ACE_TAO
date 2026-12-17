@@ -45,8 +45,7 @@ public:
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
 
-  /// Method for the POA that will return the persistent POA_ptr stored
-  /// in here..
+  /// Returns the persistent POA reference stored in this servant.
   PortableServer::POA_ptr _default_POA () override;
 
   /**
@@ -171,8 +170,7 @@ public:
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
 
-  // Persistent POA
-  // Method for the POA
+  /// Returns the persistent POA used by this servant.
   PortableServer::POA_ptr _default_POA () override;
 
   /// Get group's id.
@@ -267,7 +265,7 @@ public:
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
   Random_Object_Group &operator= (Random_Object_Group &&) = delete;
 
-  /// Returns a member object from this <Object_Group> in accordance with
+  /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
   char * resolve () override;
 };

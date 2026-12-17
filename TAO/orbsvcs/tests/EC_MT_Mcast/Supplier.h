@@ -19,7 +19,6 @@ public:
   Supplier (Supplier&&) = delete;
   Supplier& operator= (Supplier const&) = delete;
   Supplier& operator= (Supplier&&) = delete;
-  // Constructor
 
   /// Connects to the Event Channel.
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin);

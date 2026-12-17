@@ -18,6 +18,7 @@ public:
   Receiver ();
   ~Receiver () override;
 
+  /// Called after a new connection has been accepted.
   void open (ACE_HANDLE handle,
              ACE_Message_Block &message_block) override;
   // This is called after the new connection has been accepted.

@@ -151,10 +151,10 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
           return -1;
         }
       else
-        // 1 indicates a "short-circuit" return.  This handles the
-        // rather bizarre semantics of checking all the interfaces on
-        // NT.
         {
+          // 1 indicates a "short-circuit" return.  This handles the
+          // rather bizarre semantics of checking all the interfaces on
+          // NT.
           return 1;
         }
     }

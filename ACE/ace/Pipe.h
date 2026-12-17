@@ -37,7 +37,7 @@ class ACE_Time_Value;
 class ACE_Export ACE_Pipe
 {
 public:
-  /// Default constructor (does nothing...).
+  /// Construct a closed pipe.
   ACE_Pipe ();
 
   /// Open the pipe and initialize the handles.
@@ -145,7 +145,8 @@ public:
   ssize_t sendv_n (const iovec iov[],
                    int n) const;
 
-  /// Receive an @c iovec of size @a n to the file.
+  /// Receive data into the @a n buffers in @a iov.
+  /// On POSIX, calls readv() once and may read fewer bytes than requested.
   ssize_t recvv_n (iovec iov[],
                    int n) const;
 

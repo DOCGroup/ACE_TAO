@@ -68,7 +68,6 @@ public:
 
   Literal_Type expr_type () const;
 
-  /// Assignment operator.
   void operator= (const ETCL_Literal_Constraint& co);
 
   operator ACE_CDR::Boolean () const;
