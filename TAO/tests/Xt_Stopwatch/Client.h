@@ -40,10 +40,10 @@ public:
   void parse_args (int argc, ACE_TCHAR *argv[]);
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The server.
-  Stopwatch_var server_;
+  Stopwatch_var server_ {};
 };
 
 #endif /* CLIENT_H */

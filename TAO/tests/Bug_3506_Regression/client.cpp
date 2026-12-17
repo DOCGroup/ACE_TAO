@@ -39,10 +39,10 @@ public:
   int
   foo (int argc, ACE_TCHAR * argv[], bool shutdown)
   {
-    IF_EXE_M_R::IF_ExeCtrlData_var client;
-    IF_EXE_M_R::Test_Struct ts;
-    IF_EXE_M_R::CORBA_BaseFOOG FOOG;
-    IF_EXE_M_R::CORBA_FOOIInPlan bs;
+    IF_EXE_M_R::IF_ExeCtrlData_var client {};
+    IF_EXE_M_R::Test_Struct ts {};
+    IF_EXE_M_R::CORBA_BaseFOOG FOOG {};
+    IF_EXE_M_R::CORBA_FOOIInPlan bs {};
 
     FOOG.FOOD = IF_EXE_M_R::ENUM_FOOD (0);
     FOOG.FOOIID = CORBA::string_dup ("A_FOOG");
@@ -115,7 +115,7 @@ public:
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       m_ORB_p = CORBA::ORB_init (argc, argv);

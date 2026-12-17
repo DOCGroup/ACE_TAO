@@ -53,7 +53,7 @@ public:
     /// Extracts the ACE_HANDLE from the objectID
     ACE_HANDLE fd ();
 
-    PortableServer::POA_var poa_;
+    PortableServer::POA_var poa_ {};
   };
 
   /**
@@ -82,7 +82,7 @@ public:
                                CORBA::Long flags) override;
 
   private:
-    PortableServer::POA_var poa_;
+    PortableServer::POA_var poa_ {};
 
     /// The single File Descriptor servant which serves requests for
     /// any Descriptor object under poa_.

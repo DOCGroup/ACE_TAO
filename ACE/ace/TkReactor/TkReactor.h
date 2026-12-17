@@ -29,7 +29,7 @@ class ACE_TkReactor_Export ACE_TkReactorID
 {
 public:
   /// Underlying handle.
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
 
   /// Pointer to next node in the linked list.
   ACE_TkReactorID *next_ {};
@@ -41,7 +41,7 @@ class ACE_TkReactor_Export ACE_TkReactor_Input_Callback
 {
 public:
   ACE_TkReactor *reactor_ {};
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {};
 };
 
 /**
@@ -106,7 +106,7 @@ protected:
                                        ACE_Time_Value *);
 
   ACE_TkReactorID *ids_ {};
-  Tk_TimerToken timeout_;
+  Tk_TimerToken timeout_ {};
 
 private:
   /// This method ensures there's a Tk timeout for the first timeout in

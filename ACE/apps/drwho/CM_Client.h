@@ -37,7 +37,7 @@ public:
 
 private:
   ACE_Handle_Set read_fd_;
-  ACE_Time_Value time_out_;
+  ACE_Time_Value time_out_ {};
   ACE_Time_Value *top_ {};
 };
 

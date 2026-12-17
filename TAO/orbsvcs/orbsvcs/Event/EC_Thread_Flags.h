@@ -99,9 +99,9 @@ public:
   static Supported_Flag supported_flags_[];
 
 protected:
-  long flags_; /// Value of all flags OR'd together
-  long scope_; /// Value of THR_SCOPE_*
-  long sched_; /// Value of THR_SCHED_*
+  long flags_ {}; /// Value of all flags OR'd together
+  long scope_ {}; /// Value of THR_SCOPE_*
+  long sched_ {}; /// Value of THR_SCHED_*
 
   void parse_symbols (char const *syms);
 };

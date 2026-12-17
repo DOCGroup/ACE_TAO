@@ -66,7 +66,7 @@ private:
   void *cookie_;
   // The test provide us a cookie so we can give back our identity.
 
-  RtecEventComm::EventSourceID supplier_id_;
+  RtecEventComm::EventSourceID supplier_id_ {};
   // We generate an id based on the name....
 
   /// Proxy used to send events to the event channel.
@@ -82,12 +82,12 @@ private:
   ACE_Throughput_Stats throughput_;
   // Measure the elapsed time spent while sending the events.
 
-  int burst_count_;
-  int burst_size_;
-  int event_size_;
-  int burst_pause_;
-  int type_start_;
-  int type_count_;
+  int burst_count_ {};
+  int burst_size_ {};
+  int event_size_ {};
+  int burst_pause_ {};
+  int type_start_ {};
+  int type_count_ {};
   // The test data.
 };
 

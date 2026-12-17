@@ -10,7 +10,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACEXML_HttpCharStream first;
   ACEXML_HttpCharStream second;
-  ACEXML_Char ch;
+  ACEXML_Char ch {};
 
   if (first.open (test) != -1)
     {

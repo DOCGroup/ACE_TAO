@@ -64,7 +64,7 @@ private:
 
   CONDITION condition_;
 
-  bool shutdown_;
+  bool shutdown_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

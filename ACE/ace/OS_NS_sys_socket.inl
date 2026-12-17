@@ -435,7 +435,7 @@ ACE_OS::recvfrom (ACE_HANDLE handle,
   ACE_OS_TRACE ("ACE_OS::recvfrom");
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  DWORD bytes_recvd;
+  DWORD bytes_recvd {};
   DWORD the_flags = flags;
   int result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
                               reinterpret_cast<WSABUF *> (buffers),

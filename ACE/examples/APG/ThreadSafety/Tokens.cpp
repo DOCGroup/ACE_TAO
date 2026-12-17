@@ -45,7 +45,7 @@ public:
 private:
   Device *devices_[N_DEVICES];
   ACE_Local_Mutex *tokens_[N_DEVICES];
-  unsigned int seed_;
+  unsigned int seed_ {};
 };
 // Listing 1
 

@@ -3,7 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 
 const ACE_TCHAR *ior_file = 0;
-int number = 0;
+int number {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

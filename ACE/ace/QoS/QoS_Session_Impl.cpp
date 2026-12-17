@@ -692,7 +692,7 @@ ACE_GQoS_Session::qos (ACE_SOCK *socket,
   // Set the QOS according to the supplied ACE_QoS. The I/O control
   // code used under the hood is SIO_SET_QOS.
 
-  u_long ret_bytes = 0;
+  u_long ret_bytes {};
 
   ACE_QoS qos = ace_qos;
   if (ACE_OS::ioctl (socket->get_handle (),

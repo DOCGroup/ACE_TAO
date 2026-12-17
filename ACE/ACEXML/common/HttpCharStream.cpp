@@ -65,7 +65,7 @@ ACEXML_HttpCharStream::open (ACEXML_Char const *url)
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send_request"), -1);
     }
 
-  size_t len = 0;
+  size_t len {};
   result = this->get_url(len);
   if (result == -1)
     {
@@ -119,8 +119,8 @@ ACEXML_HttpCharStream::get_url (size_t& len)
     }
 
   int header_state = HDST_LINE1_PROTOCOL;
-  int status = 0;
-  size_t b = 0;
+  int status {};
+  size_t b {};
   char const * buf {};
   size_t buflen = BUFSIZ;
 
@@ -350,7 +350,7 @@ ACEXML_HttpCharStream::determine_encoding ()
   char input[] = {0, 0, 0, 0};
   size_t const len = sizeof (input) / sizeof (input[0]);
 
-  size_t i = 0;
+  size_t i {};
   for (; i < len && input[i] != static_cast<char> (EOF); ++i)
     {
       input[i] = static_cast<char> (this->stream_->peek_char (i));
@@ -480,7 +480,7 @@ ACEXML_HttpCharStream::get_i (ACEXML_Char& ch)
   int BE = (ACE_OS::strcmp (this->encoding_,
                             ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
   ACEXML_Char input[2] = {0};
-  int i = 0;
+  int i {};
   for (; i < 2 && (input[i] = this->stream_->get_char()) > 0; ++i)
     ;
   if (i < 2)
@@ -506,7 +506,7 @@ ACEXML_HttpCharStream::peek_i ()
                             ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
   // Peek into the stream.
   ACEXML_Char input[2];
-  int i = 0;
+  int i {};
   for (; i < 2 && (input[i] = this->stream_->peek_char (i)) > 0; ++i)
     ;
   if (i < 2)

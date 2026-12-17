@@ -233,7 +233,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Collected any threads\n")));
 
-      CORBA::Long result = 0;
+      CORBA::Long result {};
 
       // Verify enough interception points have been triggered
       if (cri->interceptions () != 2 *             // request & response

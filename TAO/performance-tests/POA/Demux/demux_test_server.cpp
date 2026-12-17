@@ -185,7 +185,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
   PortableServer::POA *prev_poa = this->root_poa_.in ();
   for (i = 0; i < this->num_POAs_; i++)
     {
-      char poa_name [128];
+      char poa_name [128] {};
 
       ACE_OS::memset (poa_name, 0, 128);
       int n_matched = fscanf (this->poa_fp_, "%s", poa_name);

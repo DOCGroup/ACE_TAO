@@ -102,7 +102,7 @@ int Worker::svc ()
   }
   // Register this worker
   workers.ts_object (const_cast<Worker*> (this));
-  int retval = 0;
+  int retval {};
   while (!shutdown_ && retval != -1)
     {
       retval = this->process_cmd ();
@@ -1077,7 +1077,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // scope TSS holder within main scope
   // so we're certain it gets destroyed before the
   // ACE object manager
-  ACE_TSS<Worker> workers_;
+  ACE_TSS<Worker> workers_ {};
   // provide global access
   workers_p = &workers_;
 

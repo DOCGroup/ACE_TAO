@@ -95,7 +95,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
     {
       TAO_InputCDR cdr_component (reinterpret_cast<char const *> (component.component_data.get_buffer ()),
                                   component.component_data.length ());
-      CORBA::Boolean byte_order;
+      CORBA::Boolean byte_order {};
       if ((cdr_component >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
         return -1;

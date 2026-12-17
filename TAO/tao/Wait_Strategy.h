@@ -95,7 +95,7 @@ protected:
   /// Flag to indicate whether the service handler that created the
   /// above transport has been registered with the reactor or not. The
   /// default is false.
-  bool is_registered_;
+  bool is_registered_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

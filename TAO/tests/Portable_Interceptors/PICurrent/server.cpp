@@ -16,7 +16,7 @@ extern PortableInterceptor::SlotId slot_id;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  bool error = false;
+  bool error {};
   for(int i = 1; i < argc; i++)
     {
       if (ACE_OS::strncasecmp (argv[i], ACE_TEXT ("-ORB"), 4) != 0)

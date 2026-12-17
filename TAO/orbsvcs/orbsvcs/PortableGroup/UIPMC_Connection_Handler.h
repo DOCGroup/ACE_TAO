@@ -127,7 +127,7 @@ private:
 
   /// How much data can be sent without delays. It defaults to the size
   /// of the socket buffer.
-  u_long send_hi_water_mark_;
+  u_long send_hi_water_mark_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -24,8 +24,8 @@ public:
 
 private:
   TAO_SYNCH_MUTEX mutex_;
-  CORBA::ULong start_count_;
-  CORBA::ULong finish_count_;
+  CORBA::ULong start_count_ {};
+  CORBA::ULong finish_count_ {};
 };
 
 #endif /* LONGUPCALLS_CONTROLLER_H */

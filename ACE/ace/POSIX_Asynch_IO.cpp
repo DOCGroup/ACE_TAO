@@ -1778,10 +1778,10 @@ protected:
   size_t file_offset_;
 
   /// Total size of the file.
-  size_t file_size_;
+  size_t file_size_ {};
 
   /// Number of bytes transferred on the stream.
-  size_t bytes_transferred_;
+  size_t bytes_transferred_ {};
 
   /// This is called when asynchronous writes from the socket complete.
   void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;

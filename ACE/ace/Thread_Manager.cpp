@@ -1631,7 +1631,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::wait_grp");
 
-  int copy_count = 0;
+  int copy_count {};
   ACE_Thread_Descriptor_Base *copy_table = nullptr;
 
   // We have to make sure that while we wait for these threads to
@@ -1705,7 +1705,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
   }
 
   // Now actually join() with all the threads in this group.
-  int result = 0;
+  int result {};
 
   for (int i = 0;
        i < copy_count && result != -1;
@@ -1930,7 +1930,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
 int
 ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
 {
-  int copy_count = 0;
+  int copy_count {};
   ACE_Thread_Descriptor_Base *copy_table = nullptr;
 
   // We have to make sure that while we wait for these threads to
@@ -2016,7 +2016,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
   }
 
   // Now to do the actual work
-  int result = 0;
+  int result {};
 
   for (int i = 0;
        i < copy_count && result != -1;

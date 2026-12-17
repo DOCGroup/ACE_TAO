@@ -45,10 +45,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       int done = 0;
-      test_var holder;
+      test_var holder {};
       for(int i = 0; !done; i++)
         {
-          ACE_TCHAR number[64];
+          ACE_TCHAR number[64] {};
           ACE_TString iorfile (ior);
 
           ACE_OS::sprintf (number, ACE_TEXT(".%d"), i);

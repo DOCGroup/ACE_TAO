@@ -149,7 +149,7 @@ int retrieve_data (char const *content_type,
 
   // Retrieve and store chunks of data.
   Web_Server::Chunk_Type_var chunk;
-  CORBA::ULong offset = 0;
+  CORBA::ULong offset {};
   int rc;
 
   for (;;)

@@ -1113,7 +1113,7 @@ namespace TAO
 
     size_t const opt_len = ACE_OS::strlen (orb_opt);
 
-    bool found = false;
+    bool found {};
     while (arg_shifter.is_anything_left ())
       {
         ACE_TCHAR const *current_arg = arg_shifter.get_current ();
@@ -1371,7 +1371,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
     oc.get ()->orbinitializer_registry ();
 
   PortableInterceptor::SlotId slotid = 0;
-  size_t pre_init_count = 0;
+  size_t pre_init_count {};
 
   if (orbinitializer_registry != nullptr)
     {
@@ -1673,7 +1673,7 @@ CORBA::ORB::ior_string_to_object (char const *str)
 
   char *buffer = mb.rd_ptr ();
   char const *tmp = str;
-  size_t len = 0;
+  size_t len {};
 
   while (tmp [0] && tmp [1])
     {

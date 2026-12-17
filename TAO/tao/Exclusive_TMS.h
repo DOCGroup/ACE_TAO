@@ -61,14 +61,14 @@ public:
 protected:
   /// Used to generate a different request_id on each call to
   /// request_id().
-  CORBA::ULong request_id_generator_;
+  CORBA::ULong request_id_generator_ {};
 
   /// Request id for the current request.
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Reply Dispatcher corresponding to the request. If this is zero we don't
   /// have a reply, if it not zero we have one
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd_;
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -58,7 +58,7 @@ private:
 
   /// A holder of the servant that does ref counting for him.
   using Servant_var = TAO_Intrusive_Ref_Count_Handle<Servant>;
-  Servant_var servant_;
+  Servant_var servant_ {};
 
   /// The ORB manager - a helper class for accessing the POA and
   /// registering objects.
@@ -77,7 +77,7 @@ private:
   ACE_TCHAR *ins_ {};
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_ {};

@@ -69,7 +69,7 @@ private:
   MT_Object_var mT_Object_var_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;
@@ -104,7 +104,7 @@ public:
 
 private:
   MT_Server mT_Server_;
-  int argc_;
+  int argc_ {};
   ACE_TCHAR **argv_;
   TAO_ORB_Manager* orb_manager_ptr_ {};
 };

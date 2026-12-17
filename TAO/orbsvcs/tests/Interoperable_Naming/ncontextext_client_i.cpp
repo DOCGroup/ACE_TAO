@@ -138,7 +138,7 @@ NContextExt_Client_i::run ()
 {
   try
     {
-      CosNaming::Name name;
+      CosNaming::Name name {};
 
       name.length (2);
       name[0].id = CORBA::string_dup (this->get_name ());
@@ -150,7 +150,7 @@ NContextExt_Client_i::run ()
        CORBA::String_var str_name =
         this->naming_context_->to_string (name);
 
-      CORBA::Object_var factory_object;
+      CORBA::Object_var factory_object {};
 
       try
         {
@@ -167,8 +167,8 @@ NContextExt_Client_i::run ()
         Web_Server::Iterator_Factory::_narrow (factory_object.in ());
 
       // Create bindings
-      CosNaming::BindingIterator_var iter;
-      CosNaming::BindingList_var bindings_list;
+      CosNaming::BindingIterator_var iter {};
+      CosNaming::BindingList_var bindings_list {};
 
       this->naming_context_->list (2,
                                    bindings_list.out (),

@@ -191,7 +191,7 @@ Gateway::parse_connection_config_file ()
   // File that contains the proxy configuration information.
   Connection_Config_File_Parser connection_file;
   int file_empty = 1;
-  int line_number = 0;
+  int line_number {};
 
   if (connection_file.open (Options::instance ()->connection_config_file ()) == -1)
     {
@@ -287,7 +287,7 @@ Gateway::parse_consumer_config_file ()
   // File that contains the consumer event forwarding information.
   Consumer_Config_File_Parser consumer_file;
   int file_empty = 1;
-  int line_number = 0;
+  int line_number {};
 
   if (consumer_file.open (Options::instance ()->consumer_config_file ()) == -1)
     {

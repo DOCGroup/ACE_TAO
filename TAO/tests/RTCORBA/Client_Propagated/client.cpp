@@ -124,7 +124,7 @@ Task::svc ()
       CORBA::Short native_priority =
         (max_priority + min_priority) / 2;
 
-      CORBA::Short desired_priority = 0;
+      CORBA::Short desired_priority {};
 
       if (pm->to_CORBA (native_priority, desired_priority) == 0)
         {

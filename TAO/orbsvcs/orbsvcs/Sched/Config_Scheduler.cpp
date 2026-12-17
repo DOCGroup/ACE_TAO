@@ -232,9 +232,9 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   // it in the set of anomalies to return, and determining the worst
   // anomaly severity.
   RtecScheduler::Anomaly_Severity severity = RtecScheduler::ANOMALY_NONE;
-  RtecScheduler::Scheduling_Anomaly **anomaly = nullptr;
+  RtecScheduler::Scheduling_Anomaly **anomaly {};
   char const *anomaly_severity_msg = "NONE";
-  CORBA::ULong anomaly_index = 0;
+  CORBA::ULong anomaly_index {};
   CORBA::ULong anomaly_set_size =
                     static_cast<CORBA::ULong> (anomaly_set.size ());
   if (anomalies.ptr () == nullptr)

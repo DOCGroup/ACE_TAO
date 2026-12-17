@@ -181,7 +181,7 @@ ACEXML_INLINE int
 ACEXML_Parser::skip_whitespace_count (ACEXML_Char *peeky)
 {
   int wscount = 0;
-  ACEXML_Char dummy;
+  ACEXML_Char dummy {};
   ACEXML_Char &forward = (peeky == nullptr ? dummy : *peeky);
 
   for (; this->is_whitespace ((forward = this->peek ())); ++wscount)

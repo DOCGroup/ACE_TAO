@@ -13,8 +13,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 double calc_cpu_loading ()
 {
   static char buf[1024];
-  static unsigned long prev_idle = 0;
-  static double prev_total = 0.0;
+  static unsigned long prev_idle {};
+  static double prev_total {};
 
   FILE *file_ptr = nullptr;
   char *item = nullptr;
@@ -70,7 +70,7 @@ TAO_LB_CPU_Utilization_Monitor::TAO_LB_CPU_Utilization_Monitor (char const * loc
 
   if (location_id == nullptr)
     {
-      char host[MAXHOSTNAMELEN + 1];
+      char host[MAXHOSTNAMELEN + 1] {};
       if (ACE_OS::hostname (host, sizeof (host)) != 0)
         {
           // Couldn't determine hostname.  Use the current time

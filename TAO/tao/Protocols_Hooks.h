@@ -36,12 +36,12 @@ class TAO_Export TAO_IIOP_Protocol_Properties
 public:
   TAO_IIOP_Protocol_Properties ();
 
-  CORBA::Long send_buffer_size_;
-  CORBA::Long recv_buffer_size_;
-  int keep_alive_;
-  int dont_route_;
-  int no_delay_;
-  CORBA::Boolean enable_network_priority_;
+  CORBA::Long send_buffer_size_ {};
+  CORBA::Long recv_buffer_size_ {};
+  int keep_alive_ {};
+  int dont_route_ {};
+  int no_delay_ {};
+  CORBA::Boolean enable_network_priority_ {};
   CORBA::Long hop_limit_;
 };
 
@@ -50,8 +50,8 @@ class TAO_Export TAO_UIOP_Protocol_Properties
 public:
   TAO_UIOP_Protocol_Properties ();
 
-  CORBA::Long send_buffer_size_;
-  CORBA::Long recv_buffer_size_;
+  CORBA::Long send_buffer_size_ {};
+  CORBA::Long recv_buffer_size_ {};
 };
 
 class TAO_Export TAO_SHMIOP_Protocol_Properties
@@ -59,12 +59,12 @@ class TAO_Export TAO_SHMIOP_Protocol_Properties
 public:
   TAO_SHMIOP_Protocol_Properties ();
 
-  CORBA::Long send_buffer_size_;
-  CORBA::Long recv_buffer_size_;
-  int keep_alive_;
-  int dont_route_;
-  int no_delay_;
-  CORBA::Long preallocate_buffer_size_;
+  CORBA::Long send_buffer_size_ {};
+  CORBA::Long recv_buffer_size_ {};
+  int keep_alive_ {};
+  int dont_route_ {};
+  int no_delay_ {};
+  CORBA::Long preallocate_buffer_size_ {};
   ACE_CString mmap_filename_;
   ACE_CString mmap_lockname_;
 };
@@ -74,9 +74,9 @@ class TAO_Export TAO_DIOP_Protocol_Properties
 public:
   TAO_DIOP_Protocol_Properties ();
 
-  CORBA::Long send_buffer_size_;
-  CORBA::Long recv_buffer_size_;
-  CORBA::Boolean enable_network_priority_;
+  CORBA::Long send_buffer_size_ {};
+  CORBA::Long recv_buffer_size_ {};
+  CORBA::Boolean enable_network_priority_ {};
   CORBA::Long hop_limit_;
   CORBA::Boolean enable_multicast_loop_;
 };
@@ -86,12 +86,12 @@ class TAO_Export TAO_SCIOP_Protocol_Properties
 public:
   TAO_SCIOP_Protocol_Properties ();
 
-  CORBA::Long send_buffer_size_;
-  CORBA::Long recv_buffer_size_;
-  int keep_alive_;
-  int dont_route_;
-  int no_delay_;
-  CORBA::Boolean enable_network_priority_;
+  CORBA::Long send_buffer_size_ {};
+  CORBA::Long recv_buffer_size_ {};
+  int keep_alive_ {};
+  int dont_route_ {};
+  int no_delay_ {};
+  CORBA::Boolean enable_network_priority_ {};
   CORBA::Long hop_limit_;
 };
 

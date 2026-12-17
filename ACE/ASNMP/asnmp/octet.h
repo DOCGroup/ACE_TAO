@@ -138,7 +138,7 @@ public:
 protected:
   //----[ instance variables ]
   char *output_buffer;     // formatted Octet value
-  int validity;                // validity boolean
+  int validity {};                // validity boolean
 };
 
 #endif // OCTET_CLS_

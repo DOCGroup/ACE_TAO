@@ -176,7 +176,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       sorb->destroy ();
 
-      bool failed_check = false;
+      bool failed_check {};
 
       CORBA::ULong number_called =
         Echo_Server_Request_Interceptor::server_interceptor_check_;

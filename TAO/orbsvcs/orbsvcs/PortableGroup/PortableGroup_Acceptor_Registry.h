@@ -53,7 +53,7 @@ public:
     TAO_Endpoint *endpoint {};
 
     /// Count of times that this GroupId has been opened.
-    int cnt;
+    int cnt {};
   };
 
   TAO_PortableGroup_Acceptor_Registry () = default;

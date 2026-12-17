@@ -49,7 +49,7 @@ Client_Request_Interceptor::send_request (
     {
       if (CORBA::is_nil (this->orb_.in ()))
         {
-          int argc = 0;
+          int argc {};
           char **const argv {};
           this->orb_ = CORBA::ORB_init (argc,
                                         argv,

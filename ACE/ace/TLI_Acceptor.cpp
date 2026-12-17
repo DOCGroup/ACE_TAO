@@ -44,8 +44,8 @@ public:
 
 private:
   ACE_HANDLE handle_;
-  int size_;
-  int current_count_;
+  int size_ {};
+  int current_count_ {};
   ACE_TLI_Request *base_ {};
   ACE_TLI_Request *tail_ {};
   ACE_TLI_Request *free_list_ {};

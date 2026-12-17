@@ -84,8 +84,8 @@ namespace Test
   private:
     /// transport ID dtata structure
     typedef struct EP {
-      CORBA::UShort port_;
-      CORBA::String_var host_;
+      CORBA::UShort port_ {};
+      CORBA::String_var host_ {};
 
       EP ()
         : port_(0)

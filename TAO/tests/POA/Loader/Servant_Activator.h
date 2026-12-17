@@ -92,10 +92,10 @@ private:
   ACE_DLL dll_;
 
   /// The function pointer of factory_function type.
-  SERVANT_FACTORY servant_supplier_;
+  SERVANT_FACTORY servant_supplier_ {};
 
   /// The function pointer of garbage_collection_function type.
-  SERVANT_GARBAGE_COLLECTOR servant_garbage_collector_;
+  SERVANT_GARBAGE_COLLECTOR servant_garbage_collector_ {};
 
   /// A reference to the ORB.
   CORBA::ORB_var orb_;

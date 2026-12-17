@@ -118,8 +118,8 @@ TAO_Offer_Iterator_Collection::next_n (CORBA::ULong n,
 
   while (offers_left > 0 && ! this->iters_.is_empty ())
     {
-      CORBA::ULong offset = 0;
-      CORBA::Boolean any_left = false;
+      CORBA::ULong offset {};
+      CORBA::Boolean any_left {};
       CosTrading::OfferIterator* iter = nullptr;
       this->iters_.dequeue_head (iter);
 

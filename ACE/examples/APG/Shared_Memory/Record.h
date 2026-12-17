@@ -35,7 +35,7 @@ public:
 private:
   int id1_ {};
   int id2_ {};
-  char recName_[128];
+  char recName_[128] {};
   ACE_Based_Pointer_Basic<char> name_;
 };
 // Listing 11

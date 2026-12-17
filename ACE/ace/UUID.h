@@ -225,7 +225,7 @@ namespace ACE_Utils
 
   private:
     /// The system time when that last uuid was generated.
-    UUID_Time time_last_;
+    UUID_Time time_last_ {};
 
     /// Type to contain the UUID generator persistent state. This will
     /// be kept in memory mapped shared memory
@@ -252,14 +252,14 @@ namespace ACE_Utils
     void get_systemtime( UUID_Time& timeNow);
 
     /// The UUID generator persistent state.
-    UUID_State uuid_state_;
+    UUID_State uuid_state_ {};
 
     ACE_SYNCH_MUTEX* lock_ {};
 
     bool destroy_lock_;
 
     /// Initialization state of the generator.
-    bool is_init_;
+    bool is_init_ {};
   };
 }
 

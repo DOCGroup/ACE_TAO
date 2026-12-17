@@ -80,7 +80,7 @@ Gateway_EC::run (int argc, ACE_TCHAR ** argv)
   // Mcast gateway configuration.
   TAO_ECG_Mcast_Gateway::init_svcs ();
 
-  TAO_EC_ORB_Holder orb_destroyer;
+  TAO_EC_ORB_Holder orb_destroyer {};
 
   try
     {

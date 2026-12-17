@@ -55,8 +55,8 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
   private:
     LongVector in_long_ [16];
     StringVector in_string_ [16];
-    unsigned op_count_ [16];
-    unsigned error_count_;
+    unsigned op_count_ [16] {};
+    unsigned error_count_ {};
 };
 
 #endif

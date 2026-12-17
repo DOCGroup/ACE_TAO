@@ -7,7 +7,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  XtAppContext app;
+  XtAppContext app {};
   Widget toplevel = XtAppInitialize (&app,
                                      "Start & Stop",
                                      0,

@@ -28,7 +28,7 @@ private:
   CORBA::ORB_var orb_;
   TAO_SYNCH_MUTEX lock_;
   ACE_Condition<TAO_SYNCH_MUTEX> cond_;
-  bool going_;
+  bool going_ {};
   CORBA::OctetSeq payload_;
 };
 
@@ -96,7 +96,7 @@ private:
   Caller *caller_ {};
 
   /// Number of times the callback needs to be called
-  int ow_count_;
+  int ow_count_ {};
 };
 
 #if defined(__ACE_INLINE__)

@@ -26,7 +26,7 @@ class ReadHandler : public ACE_Event_Handler {
         /**
          * The size of the data array.
          */
-        int mDataSize;
+        int mDataSize {};
 
         /**
          * The array containing the client's data.
@@ -36,13 +36,13 @@ class ReadHandler : public ACE_Event_Handler {
         /**
          * The call counter to distinguish between first and second call.
          */
-        int mCallCounter;
+        int mCallCounter {};
 
         /**
          * Count the numer of invocations of handle_*(). According to the
          * docs, there should be only one invocation at any given time.
          */
-        int mInvocationCounter;
+        int mInvocationCounter {};
 
     public:
         /**

@@ -9,7 +9,7 @@
 #include <iostream>
 
 const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-static int exit_status = 0;
+static int exit_status {};
 const unsigned long ITERATIONS = 100;
 
 int

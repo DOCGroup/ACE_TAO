@@ -24,7 +24,7 @@ Visual_i::normal (CORBA::Long arg)
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::Any_var retrieved_any;
+  CORBA::Any_var retrieved_any {};
   try
   {
       retrieved_any = pi_current->get_slot(slotId);

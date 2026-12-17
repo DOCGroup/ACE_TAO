@@ -572,7 +572,7 @@ private:
   COMPARE_KEYS compare_keys_;
 
   /// The current number of nodes in the tree.
-  size_t current_size_;
+  size_t current_size_ {};
 };
 
 /**

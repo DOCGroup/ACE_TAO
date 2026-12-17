@@ -34,7 +34,7 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
   try
     {
       // Retrieve data from the RSC (request scope current).
-      CORBA::Long number = 0;
+      CORBA::Long number {};
 
       CORBA::Any_var data =
         ri->get_slot (this->slot_id_);
@@ -52,7 +52,7 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
                   number,
                   this->slot_id_));
 
-      CORBA::Any new_data;
+      CORBA::Any new_data {};
       CORBA::String_var s = CORBA::string_dup ("Et tu Brute?");
 
       new_data <<= s.in ();

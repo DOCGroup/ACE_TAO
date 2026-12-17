@@ -154,7 +154,7 @@ namespace CORBA
 
   private:
     /// Minor code.
-    CORBA::ULong minor_;
+    CORBA::ULong minor_ {};
 
     /// Completion status.
     CORBA::CompletionStatus completed_;

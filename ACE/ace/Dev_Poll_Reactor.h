@@ -368,10 +368,10 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
 
   private:
     /// Current number of handles.
-    int size_;
+    int size_ {};
 
     /// Maximum number of handles.
-    int max_size_;
+    int max_size_ {};
 
     /// The underlying array of event handlers.
     /**
@@ -1001,7 +1001,7 @@ protected:
 
 protected:
   /// Has the reactor been initialized.
-  bool initialized_;
+  bool initialized_ {};
 
   /// The file descriptor associated with the open `/dev/poll' or
   /// `/dev/epoll' device.
@@ -1044,7 +1044,7 @@ protected:
 
   /// This flag is used to keep track of whether we are actively handling
   /// events or not.
-  sig_atomic_t deactivated_;
+  sig_atomic_t deactivated_ {};
 
   /// Token used to protect manipulation of the handler repository.
   /// No need to hold the waiter token to change the repo.
@@ -1059,14 +1059,14 @@ protected:
 
   /// Keeps track of whether we should delete the timer queue (if we
   /// didn't create it, then we don't delete it).
-  bool delete_timer_queue_;
+  bool delete_timer_queue_ {};
 
   /// Handle signals without requiring global/static variables.
   ACE_Sig_Handler *signal_handler_ {};
 
   /// Keeps track of whether we should delete the signal handler (if we
   /// didn't create it, then we don't delete it).
-  bool delete_signal_handler_;
+  bool delete_signal_handler_ {};
 
   /// Callback object that unblocks the @c ACE_Select_Reactor if it's
   /// sleeping.
@@ -1074,7 +1074,7 @@ protected:
 
   /// Keeps track of whether we need to delete the notify handler (if
   /// we didn't create it, then we don't delete it).
-  bool delete_notify_handler_;
+  bool delete_notify_handler_ {};
 
   /// Flag that determines if signals are masked during event
   /// dispatching.
@@ -1089,7 +1089,7 @@ protected:
   /// Restart the handle_events event loop method automatically when
   /// polling function in use (ioctl() in this case) is interrupted
   /// via an EINTR signal.
-  bool restart_;
+  bool restart_ {};
 
 protected:
   /**
@@ -1137,7 +1137,7 @@ protected:
     /// owns the token or not. A value of false indicates that this class
     /// hasn't got the token (and hence the thread) and a value of true
     /// vice-versa.
-    bool owner_;
+    bool owner_ {};
   };
 };
 
@@ -1180,7 +1180,7 @@ private:
   ACE_Event_Handler *eh_;
 
   /// true if eh_ is a reference-counted handler.
-  bool refcounted_;
+  bool refcounted_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

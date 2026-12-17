@@ -753,7 +753,7 @@ private:
   int external_subset_;
 
   /// T => We are parsing an external entity value
-  int external_entity_;
+  int external_entity_ {};
 
   /// T => Internal DTD has parameter entity references
   int has_pe_refs_;

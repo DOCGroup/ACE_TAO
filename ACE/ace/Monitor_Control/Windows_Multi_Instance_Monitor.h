@@ -44,13 +44,13 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      double value_;
+      double value_ {};
 
     private:
       using INSTANCES = ACE_Unbounded_Queue<Windows_Monitor *>;
       using INSTANCES_ITERATOR = ACE_Unbounded_Queue_Const_Iterator<Windows_Monitor *>;
 
-      INSTANCES instances_;
+      INSTANCES instances_ {};
       DWORD n_instances_;
       PDH_STATUS status_;
     };

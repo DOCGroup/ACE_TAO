@@ -31,7 +31,7 @@ CORBA::Boolean Messenger_i::send_message (char const * user_name, char const *su
 
 char * Messenger_i::get_time ()
 {
-  time_t thetime;
+  time_t thetime {};
   struct tm * timeinfo = 0;
 
   ACE_OS::time (&thetime);

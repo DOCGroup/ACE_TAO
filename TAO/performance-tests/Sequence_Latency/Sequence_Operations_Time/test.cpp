@@ -14,7 +14,7 @@ bool use_csv = false;
 void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
 {
   ACE_High_Res_Timer timer;
-  ACE_hrtime_t time;
+  ACE_hrtime_t time {};
 
   CORBA::ULong str_len;
 
@@ -59,7 +59,7 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
                           bool use_long_str)
 {
   ACE_High_Res_Timer timer;
-  ACE_hrtime_t time;
+  ACE_hrtime_t time {};
 
   CORBA::ULong sss_len;
   CORBA::ULong str_len;
@@ -113,7 +113,7 @@ void big_time_test (CORBA::ULong num_list_loops,
                     bool use_long_str)
 {
   ACE_High_Res_Timer timer;
-  ACE_hrtime_t time;
+  ACE_hrtime_t time {};
 
   Seq_Structs big_list;
   big_list.seq.length(0);

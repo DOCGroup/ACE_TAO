@@ -124,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // create child poa with PERSISTENT policy
-      CORBA::PolicyList policies;
+      CORBA::PolicyList policies {};
       policies.length (2);
       policies[0] =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);

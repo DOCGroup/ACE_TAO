@@ -27,9 +27,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
-  CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotifyChannelAdmin::ChannelID id {};
+  CosNotification::QoSProperties initial_qos {};
+  CosNotification::AdminProperties initial_admin {};
 
   CosNotifyChannelAdmin::EventChannel_var ec =
     notify_factory->create_channel (initial_qos, initial_admin, id);
@@ -38,14 +38,14 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   naming_context->rebind (name, ec.in ());
 
-  CosNotifyChannelAdmin::AdminID adminid;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
     CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (ifgop, adminid);
 
-  NotifyExt::ThreadPoolLanesParams tpl_params;
+  NotifyExt::ThreadPoolLanesParams tpl_params {};
 
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = DEFAULT_PRIORITY;
@@ -73,7 +73,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   current_ = RTCORBA::Current::_narrow (current_obj.in ());
   current_->the_priority (HIGH_PRIORITY);
 
-  CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
+  CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
@@ -116,7 +116,7 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   //cout << "Message:      " << message << endl;
 
   // Event Definition
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup ("OCI_TAO");

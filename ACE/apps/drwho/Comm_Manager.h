@@ -19,7 +19,7 @@ public:
 protected:
   char recv_packet_[UDP_PACKET_SIZE];
   char send_packet_[UDP_PACKET_SIZE];
-  sockaddr_in sin_;
+  sockaddr_in sin_ {};
   int sokfd_;
 
   virtual int mux (char *packet, int &packet_length)   = 0;

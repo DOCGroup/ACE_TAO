@@ -40,7 +40,7 @@ public:
         factory_creation_id) override;
 private:
   /// The factory creation id.
-  CORBA::ULong fcid_;
+  CORBA::ULong fcid_ {};
 
   /// Table that maps FactoryCreationId to Factory_Node
   Factory_Map factory_map_;

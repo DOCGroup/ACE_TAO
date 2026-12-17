@@ -91,7 +91,7 @@ protected:
 
 private:
   /// If greater than zero the lock is held (that number of times).
-  int lock_held_;
+  int lock_held_ {};
 
   /// Defines the compatibility of the locks.
   static CORBA::Boolean compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES];

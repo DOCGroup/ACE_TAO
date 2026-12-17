@@ -44,7 +44,7 @@ public:
   int release () override;
 
 private:
-  FTRT::SequenceNumber sequence_num_;
+  FTRT::SequenceNumber sequence_num_ {};
   ACE_SYNCH_RECURSIVE_MUTEX* mutex_;
 };
 

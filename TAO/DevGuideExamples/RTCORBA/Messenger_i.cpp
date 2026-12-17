@@ -20,7 +20,7 @@ Messenger_i::send_message (char const *user_name, char const *subject, char *&me
 
   ACE_hthread_t current;
   ACE_Thread::self (current);
-  int native_priority;
+  int native_priority {};
 
   std::cout << "Message from:    " << user_name << std::endl
             << "Subject:         " << subject   << std::endl

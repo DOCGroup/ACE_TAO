@@ -132,8 +132,8 @@ Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent co
   received_++;
 
   CORBA::ULong id = 0;
-  CORBA::ULong group = 0;
-  CORBA::ULong type = 0;
+  CORBA::ULong group {};
+  CORBA::ULong type {};
 
   ACE_ASSERT(event.filterable_data.length() == 3);
   ACE_ASSERT(std::strcmp(event.filterable_data[0].name.in(), "id") == 0);

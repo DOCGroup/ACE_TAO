@@ -31,7 +31,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 class Descriptors
@@ -97,9 +97,9 @@ public:
 
 private:
   ACE_HANDLE openfds_[0xffff];
-  size_t min_close_;
-  size_t max_close_;
-  bool ok_;
+  size_t min_close_ {};
+  size_t max_close_ {};
+  bool ok_ {};
 };
 
 int
@@ -149,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // ORB.  Otherwise, the reactor will be created with a maximum size of
     // the current rlimit for file desriptors (which will later on be
     // increased).
-    rlimit rlim;
+    rlimit rlim {};
     if (ACE_OS::getrlimit (RLIMIT_NOFILE, &rlim) == 0)
       {
         cout << "server evaluating rlimit, cur = "

@@ -24,10 +24,10 @@ public:
   void shutdown () override;
 
 protected:
-   CORBA::ORB_var orb_;
-   PortableServer::POA_var root_poa_;
-   PortableServer::POAManager_var poa_mgr_;
-   CORBA::PolicyList policies_;
+   CORBA::ORB_var orb_ {};
+   PortableServer::POA_var root_poa_ {};
+   PortableServer::POAManager_var poa_mgr_ {};
+   CORBA::PolicyList policies_ {};
 };
 
 #endif /* ! BUG_1395_REGRESSION_TEST_I_H */

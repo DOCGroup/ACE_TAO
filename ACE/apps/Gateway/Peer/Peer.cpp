@@ -118,7 +118,7 @@ int
 Peer_Handler::transmit_stdin ()
 {
   // If return value is -1, then first_time_ must be reset to 1.
-  int result = 0;
+  int result {};
   if (this->connection_id_ != -1)
     {
       ACE_Message_Block *mb = 0;
@@ -236,7 +236,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
 int
 Peer_Handler::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in handle_output\n")));
@@ -355,7 +355,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
                     -1);
 
   Event *event = reinterpret_cast<Event *> (this->msg_frag_->rd_ptr ());
-  ssize_t header_received = 0;
+  ssize_t header_received {};
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
   ssize_t header_bytes_left_to_read =
@@ -592,7 +592,7 @@ Peer_Handler::subscribe ()
 int
 Peer_Handler::await_events ()
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
   ssize_t n = this->recv (mb);
 

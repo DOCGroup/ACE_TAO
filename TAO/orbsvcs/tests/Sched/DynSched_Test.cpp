@@ -81,7 +81,7 @@ int
 DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
                                  RtecScheduler::RT_Info &info)
 {
-  int result = 0;
+  int result {};
 
   if (scheduler.register_task (std::addressof (info), info.handle) !=
       ACE_DynScheduler::SUCCEEDED)
@@ -246,7 +246,7 @@ DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
 int
 ACE_TMAIN(int, ACE_TCHAR *[])
 {
-  int result = 0;
+  int result {};
 
   // create a bunch of different strategies, indicating the minimum critical
   // priority level (number of priority levels in critical set - 1) for each.

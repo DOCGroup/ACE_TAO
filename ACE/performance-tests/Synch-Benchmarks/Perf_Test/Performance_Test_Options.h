@@ -103,13 +103,13 @@ private:
   ACE_TCHAR     *_mapped_file;          // Name of the mapped file.
   ACE_TCHAR     *_pipe_addr;            // Name of the STREAM pipe.
   size_t        _sleep_time;            // Time to sleep.
-  size_t        _n_lwps;                // Number of LWPs.
+  size_t        _n_lwps {};                // Number of LWPs.
   size_t        _thr_count;             // Number of threads to spawn.
-  long          _t_flags;               // Flags to thr_create().
+  long          _t_flags {};               // Flags to thr_create().
   size_t        _high_water_mark;       // ACE_Queue high water mark.
   size_t        _low_water_mark;        // ACE_Queue low water mark.
   size_t        _msg_size;              // Size of a message.
-  size_t        _initial_queue_length;  // Initial number of items in the queue.
+  size_t        _initial_queue_length {};  // Initial number of items in the queue.
   size_t        _logical_connections;   // Number of logical connections.
   size_t        _physical_connections;  // Number of physical connections.
   size_t        _iterations;            // Number of iterations to run the test program.

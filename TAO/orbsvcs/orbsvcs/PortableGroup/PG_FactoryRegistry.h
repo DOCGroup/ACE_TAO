@@ -203,7 +203,7 @@ namespace TAO
      */
     enum {LIVE, DEACTIVATED, GONE} quit_state_;
 
-    int linger_;
+    int linger_ {};
 
     RegistryType registry_;
   };

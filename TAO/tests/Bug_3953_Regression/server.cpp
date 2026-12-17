@@ -26,7 +26,7 @@ public:
   int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 Server_Task::Server_Task (CORBA::ORB_ptr orb)
@@ -138,7 +138,7 @@ parse_args (int argc,
 int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  int result = 0;
+  int result {};
 
   try
     {

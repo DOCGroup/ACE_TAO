@@ -50,7 +50,7 @@ public:
 private:
   /// Directives to be passed to be processed by the Service
   /// Configurator in separate threads.
-  ACE_TCHAR directive_[2][BUFSIZ];
+  ACE_TCHAR directive_[2][BUFSIZ] {};
 };
 
 ACE_FACTORY_DECLARE (Service_Config_DLL, Service_Config_DLL)

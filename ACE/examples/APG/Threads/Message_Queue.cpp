@@ -90,7 +90,7 @@ Message_Receiver::copy_payload (ACE_Message_Block *mb,
 int
 Message_Receiver::handle_input (ACE_HANDLE)
 {
-  DeviceCommandHeader dch;
+  DeviceCommandHeader dch {};
   if (this->read_header (&dch) < 0)
   {
     return -1;

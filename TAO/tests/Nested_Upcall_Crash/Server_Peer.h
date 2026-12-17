@@ -26,7 +26,7 @@ public:
 private:
   unsigned int seed_;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   CORBA::ULong payload_size_;
 };

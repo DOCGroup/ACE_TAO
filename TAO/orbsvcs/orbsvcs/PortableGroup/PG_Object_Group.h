@@ -61,13 +61,13 @@ namespace TAO
       PortableGroup::GenericFactory_var factory_;
 
       /// FactoryCreationId assigned to the member. Empty if application created
-      PortableGroup::GenericFactory::FactoryCreationId factory_id_;
+      PortableGroup::GenericFactory::FactoryCreationId factory_id_ {};
 
       /// Location where this member exists
       PortableGroup::Location location_;
 
       /// TRUE if this is primary member
-      CORBA::Boolean is_primary_;
+      CORBA::Boolean is_primary_ {};
 
       ///////////////
       // Methods
@@ -341,8 +341,8 @@ namespace TAO
 
     // Cached property information
 
-    PortableGroup::InitialNumberMembersValue initial_number_members_;
-    PortableGroup::MinimumNumberMembersValue minimum_number_members_;
+    PortableGroup::InitialNumberMembersValue initial_number_members_ {};
+    PortableGroup::MinimumNumberMembersValue minimum_number_members_ {};
     PortableGroup::FactoryInfos group_specific_factories_;
   };
 } // namespace TAO

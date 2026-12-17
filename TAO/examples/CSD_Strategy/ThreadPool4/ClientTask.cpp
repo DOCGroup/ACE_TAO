@@ -100,7 +100,7 @@ ClientTask::svc()
       CORBA::String_var bd_string = CORBA::string_dup( "BOUNDED STRING" );
       this->foo_->test_bounded_string_arg (bd_string.in ());
 
-      Fixed_Array fixed_array;
+      Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0; m < 20; m ++)
         {

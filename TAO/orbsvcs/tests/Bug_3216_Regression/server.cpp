@@ -42,7 +42,7 @@ CORBA::Object_ptr
 make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version,
            CORBA::Object_ptr ref)
 {
-  FT::TagFTGroupTaggedComponent ft_tag_component;
+  FT::TagFTGroupTaggedComponent ft_tag_component {};
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
   iors.length (1);

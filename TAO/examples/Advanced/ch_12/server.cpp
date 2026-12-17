@@ -62,7 +62,7 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
 
   // Look at the model via the network to determine
   // the repository ID.
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
   char const *rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
     ? "IDL:acme.com/CCS/Thermometer:1.0"
@@ -82,7 +82,7 @@ CCS::ModelType
 Thermometer_impl::
 get_model ()
 {
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
   return CORBA::string_dup (buf);
 }
@@ -93,7 +93,7 @@ CCS::TempType
 Thermometer_impl::
 get_temp ()
 {
-  short temp;
+  short temp {};
   assert (ICP_get (m_anum, "temperature", &temp, sizeof (temp)) == 0);
   return temp;
 }
@@ -104,7 +104,7 @@ CCS::LocType
 Thermometer_impl::
 get_loc ()
 {
-  char buf[32];
+  char buf[32] {};
   assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
   return CORBA::string_dup (buf);
 }
@@ -187,7 +187,7 @@ CCS::TempType
 Thermostat_impl::
 get_nominal_temp ()
 {
-  short temp;
+  short temp {};
   assert (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)) == 0);
   return temp;
 }
@@ -198,7 +198,7 @@ CCS::TempType
 Thermostat_impl::
 set_nominal_temp (CCS::TempType new_temp)
 {
-  short old_temp;
+  short old_temp {};
 
   // We need to return the previous nominal temperature,
   // so we first read the current nominal temperature before
@@ -398,7 +398,7 @@ Controller_impl::list ()
 
   // Loop over the m_assets set and create a
   // reference for each device.
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   AssetMap::iterator i;
 
   for  (i = m_assets.begin (); i != m_assets.end (); i++)
@@ -413,7 +413,7 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-  CCS::Controller::EChange ec;    // Just in case we need it
+  CCS::Controller::EChange ec {};    // Just in case we need it
 
   // We cannot add a delta value to a thermostat's temperature
   // directly, so for each thermostat, we read the nominal
@@ -550,7 +550,7 @@ preinvoke (PortableServer::ObjectId const& oid,
     }
 
   istrstream istr (oid_string.in ());
-  CCS::AssetType anum;
+  CCS::AssetType anum {};
   istr >> anum;
   if  (istr.fail ())
     {
@@ -579,7 +579,7 @@ preinvoke (PortableServer::ObjectId const& oid,
           delete servant;
         }
       // Instantiate correct type of servant.
-      char buf[32];
+      char buf[32] {};
       assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
       if  (std::strcmp (buf, "Sens-A-Temp") == 0)
         {

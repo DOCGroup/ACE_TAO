@@ -22,7 +22,7 @@ public:
 
     void disconnect_push_consumer () override;
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   PushConsumer_impl(const PushConsumer_impl&);
   bool operator==(const PushConsumer_impl&);
 };

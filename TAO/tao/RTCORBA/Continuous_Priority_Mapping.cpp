@@ -44,7 +44,7 @@ TAO_Continuous_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
   return true;
 
 #else
-  int native;
+  int native {};
 
   if (this->min_ < this->max_)
     {

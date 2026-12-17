@@ -167,7 +167,7 @@ ATC_Test_i::do_value (::CORBA::Any const &a)
 void
 ATC_Test_i::shutdown ()
 {
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
 
   CORBA::ORB_var const def_orb = CORBA::ORB_init (argc, argv);

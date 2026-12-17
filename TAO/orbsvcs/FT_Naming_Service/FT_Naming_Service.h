@@ -58,7 +58,7 @@ protected:
 
   /// After how long the server should stop listening to requests (in
   /// seconds).
-  long time_;
+  long time_ {};
 
   /// Number of threads for running the ORB. Default is 1
   int num_threads_;

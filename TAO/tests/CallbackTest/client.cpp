@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                " (%P|%t) Panic: nil PolicyManager\n"),
                               1);
           }
-        CORBA::Any policy_value;
+        CORBA::Any policy_value {};
         policy_value <<= Messaging::SYNC_WITH_SERVER;
         CORBA::PolicyList policies (1);
         policies.length (1);
