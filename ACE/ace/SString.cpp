@@ -198,7 +198,7 @@ ACE_SString::ACE_SString (ACE_SString const &s)
     }
 
   this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
-  std::memcpy ((void *) this->rep_, (const void *) s.rep_, this->len_);
+  std::memcpy (this->rep_, s.rep_, this->len_);
   this->rep_[this->len_] = '\0';
 }
 
