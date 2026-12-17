@@ -481,7 +481,7 @@ private:
   /// total utilization for all tasks
   double utilization_ {};
 
-  /// minimum frame size for guaranteed schedulable tasks
+  /// Total utilization of the critical set.
   double critical_set_utilization_ {};
 
     /**
