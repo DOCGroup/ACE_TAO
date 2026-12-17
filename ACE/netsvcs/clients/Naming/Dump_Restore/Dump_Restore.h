@@ -67,7 +67,7 @@ private:
   char filename_[MAXPATHLEN + 1];
   char dump_filename_[MAXPATHLEN + 1];
 
-  u_short port_;
+  u_short port_ {};
   // port server is listening on
 
   ACE_Naming_Context *ns_context_;

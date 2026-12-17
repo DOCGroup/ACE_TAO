@@ -616,13 +616,13 @@ protected:
               ACE_Allocator *message_block_allocator);
 
   /// Pointer to beginning of next read.
-  size_t rd_ptr_;
+  size_t rd_ptr_ {};
 
   /// Pointer to beginning of next write.
-  size_t wr_ptr_;
+  size_t wr_ptr_ {};
 
   /// Priority of message.
-  unsigned long priority_;
+  unsigned long priority_ {};
 
 #if defined (ACE_HAS_TIMED_MESSAGE_BLOCKS)
   /// Execution time associated with the message.
@@ -643,7 +643,7 @@ protected:
   ACE_Message_Block *prev_ {};
 
   /// Misc flags (e.g., DONT_DELETE and USER_FLAGS).
-  ACE_Message_Block::Message_Flags flags_;
+  ACE_Message_Block::Message_Flags flags_ {};
 
   /// Pointer to the reference counted data structure that contains the
   /// actual memory buffer.
@@ -828,10 +828,10 @@ protected:
   ACE_Message_Block::ACE_Message_Type type_;
 
   /// Current size of message block.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Total size of buffer.
-  size_t max_size_;
+  size_t max_size_ {};
 
   /// Misc flags (e.g., DONT_DELETE and USER_FLAGS).
   ACE_Message_Block::Message_Flags flags_;

@@ -80,12 +80,12 @@ private:
   int shutdown_;
 
   /// Time Service Server object ptr.
-  CosTime::TimeService_var clerk_;
+  CosTime::TimeService_var clerk_ {};
 
   /// An instance of the name client used for resolving the Time
   /// Service object.
   TAO_Naming_Client my_name_client_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };

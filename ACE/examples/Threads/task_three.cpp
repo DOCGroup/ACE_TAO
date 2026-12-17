@@ -49,7 +49,7 @@ public:
   int handle_input (ACE_HANDLE fd) override;
 
   ACE_Reactor *r_ {};
-  size_t handled_;
+  size_t handled_ {};
   static size_t current_count_;
   static size_t done_cnt_;
 };

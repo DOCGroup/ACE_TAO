@@ -44,12 +44,12 @@ public:
   bool can_be_purged () { return true;}
 private:
   friend TCM;
-  size_t id_;
-  bool is_connected_;
+  size_t id_ {};
+  bool is_connected_ {};
   TCM::HASH_MAP_ENTRY *cache_map_entry_ {};
-  unsigned long purging_order_;
+  unsigned long purging_order_ {};
   /// When did we got purged
-  int purged_count_;
+  int purged_count_ {};
   mock_output_cdr out_stream_;
   mock_messaging_object messaging_object_;
 };

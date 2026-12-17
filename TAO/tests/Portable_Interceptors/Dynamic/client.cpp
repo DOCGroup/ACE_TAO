@@ -79,7 +79,7 @@ run_test (Test_Interceptors::Visual_ptr server)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   try
     {

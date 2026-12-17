@@ -45,16 +45,16 @@ class Timer_imp
   Stopwatch_display *stopwatch_ {};
 
   /// Current number of ticks
-  CORBA::Long counter_;
+  CORBA::Long counter_ {};
 
   /// Time in milliseconds between updates
-  CORBA::Long interval_;
+  CORBA::Long interval_ {};
 
   /// Identifier of current TimeOut
-  XtIntervalId id_;
+  XtIntervalId id_ {};
 
   /// Required by Xt functions
-  XtAppContext app_;
+  XtAppContext app_ {};
 };
 
 #endif /* TIMER_H */

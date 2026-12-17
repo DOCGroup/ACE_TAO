@@ -55,7 +55,7 @@ Test_Supplier::connect (RtecScheduler::Scheduler_ptr scheduler,
   // lie to the scheduler to obtain right priorities; but we
   // don't care if the set is schedulable.
   tv.set (0, 2000);
-  TimeBase::TimeT time;
+  TimeBase::TimeT time {};
   ORBSVCS_Time::Time_Value_to_TimeT (time, tv);
   scheduler->set (rt_info,
                   RtecScheduler::VERY_HIGH_CRITICALITY,

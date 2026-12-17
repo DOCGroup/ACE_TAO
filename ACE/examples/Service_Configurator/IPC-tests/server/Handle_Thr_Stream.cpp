@@ -152,8 +152,8 @@ template <PR_ST_1> int
 CLI_Stream<PR_ST_2>::svc ()
 {
   char buf[BUFSIZ];
-  char login_name[ACE_MAX_USERID];
-  int bytes;
+  char login_name[ACE_MAX_USERID] {};
+  int bytes {};
 
   ACE_OS::puts ("----------------------------------------");
 

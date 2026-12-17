@@ -23,7 +23,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   //     Report status.
   // * Accept shell escape character.
 
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
   ACE_DEBUG ((LM_DEBUG, "* "));
 

@@ -222,7 +222,7 @@ private:
           workers_cond_.wait ();
         }
 
-    Worker *worker = nullptr;
+    Worker *worker {};
     this->workers_.dequeue_head (worker);
     return worker;
   }

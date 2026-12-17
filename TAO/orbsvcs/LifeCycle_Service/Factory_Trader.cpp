@@ -29,7 +29,7 @@ Factory_Trader::Factory_Trader (int debug_level)
 {
   try
     {
-      int argc = 0;
+      int argc {};
       // create the trader
       this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, nullptr);
       this->support_Attributes_ptr_ = std::addressof (trader_ptr_->support_attributes ());

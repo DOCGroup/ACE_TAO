@@ -26,7 +26,7 @@ public:
   }
 
 private:
-  CORBA::Long time_;
+  CORBA::Long time_ {};
   CORBA::ORB_var orb_;
 };
 

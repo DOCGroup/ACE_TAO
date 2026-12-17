@@ -49,8 +49,8 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 {
   int retval = 1;
 
-  bool pass1 = false;
-  bool pass2 = false;
+  bool pass1 {};
+  bool pass2 {};
   try
   {
     CORBA::ORB_var orb;

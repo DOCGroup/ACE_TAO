@@ -14,7 +14,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 int find_by_location(FTRT::ManagerInfoList const& list,
                 FTRT::Location const & location)
 {
-    unsigned i;
+    unsigned i {};
     for (i = 0; i < list.length(); ++i) {
         if (list[i].the_location == location) {
             return i;
@@ -37,7 +37,7 @@ void print(FTRT::Location const& location)
 struct TAO_FTEC_Group_Manager_Impl
 {
   FTRT::ManagerInfoList info_list;
-  unsigned my_position;
+  unsigned my_position {};
 };
 
 TAO_FTEC_Group_Manager::TAO_FTEC_Group_Manager()

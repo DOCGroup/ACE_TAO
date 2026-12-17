@@ -1,10 +1,10 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  double sum = 0;
+  double sum {};
   double count = 0;
   int input;
-  char buf[BUFSIZ];
+  char buf[BUFSIZ] {};
 
   while (ACE_OS::fgets (buf, sizeof (buf), stdin) != nullptr)
     {

@@ -86,20 +86,20 @@ public:
   void inaccuracy (TimeBase::InaccuracyT inaccuracy);
 
   /// Clerk's notion of time.
-  CORBA::ULongLong time_;
+  CORBA::ULongLong time_ {};
 
 private:
   /// Time displacement factor in minutes.
-  CORBA::Short time_displacement_factor_;
+  CORBA::Short time_displacement_factor_ {};
 
   /// Inaccuracy in the time.
-  TimeBase::InaccuracyT inaccuracy_;
+  TimeBase::InaccuracyT inaccuracy_ {};
 
   /// Set of server Time Server IORs.
   IORS server_;
 
   /// Time when last global synchronization was done.
-  CORBA::ULongLong update_timestamp_;
+  CORBA::ULongLong update_timestamp_ {};
 
   /**
    * This is a friend class that inherits from the Event Handler

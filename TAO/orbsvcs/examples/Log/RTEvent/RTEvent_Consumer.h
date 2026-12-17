@@ -43,7 +43,7 @@ public:
   // The skeleton methods.
 
 private:
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 
   CORBA::ORB_ptr orb_ {};

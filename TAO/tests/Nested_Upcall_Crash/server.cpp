@@ -9,7 +9,7 @@
 #include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-unsigned int seed;
+unsigned int seed {};
 int payload_size = 4;
 
 int
@@ -27,7 +27,7 @@ public:
   int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int

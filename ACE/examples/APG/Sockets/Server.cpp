@@ -77,15 +77,15 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       // Listing 5 code/ch06
       else
         {
-          ACE_TCHAR peer_name[MAXHOSTNAMELEN];
+          ACE_TCHAR peer_name[MAXHOSTNAMELEN] {};
           peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN);
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Connection from %s\n"),
                       peer_name));
           // Listing 5
           // Listing 7 code/ch06
-          char buffer[4096];
-          ssize_t bytes_received;
+          char buffer[4096] {};
+          ssize_t bytes_received {};
 
           while ((bytes_received =
                     peer.recv (buffer, sizeof(buffer))) != -1)

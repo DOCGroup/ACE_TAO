@@ -98,11 +98,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MIF_Scheduler* scheduler {};
   RTScheduling::Current_var current;
-  int prio;
+  int prio {};
   int max_prio;
   ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
   int const sched_scope = ACE_SCOPE_THREAD;
-  long flags;
+  long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
     {
@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       flags = THR_NEW_LWP | THR_BOUND | THR_JOINABLE | THR_SCHED_FIFO;
     }
 
-  ACE_hthread_t main_thr_handle;
+  ACE_hthread_t main_thr_handle {};
   ACE_Thread::self (main_thr_handle);
 
   max_prio = ACE_Sched_Params::priority_max (sched_policy,
@@ -231,7 +231,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           if (enable_dynamic_scheduling)
             {
-              MIF_Scheduling::SchedulingParameter sched_param;
+              MIF_Scheduling::SchedulingParameter sched_param {};
               sched_param.importance = 0;
               CORBA::Policy_var sched_param_policy =
                 scheduler->create_scheduling_parameter (sched_param);
@@ -293,7 +293,7 @@ Worker::svc ()
   */
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
-  int prio;
+  int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
     {
@@ -314,7 +314,7 @@ Worker::svc ()
 
   if (enable_dynamic_scheduling)
     {
-      MIF_Scheduling::SchedulingParameter sched_param;
+      MIF_Scheduling::SchedulingParameter sched_param {};
       CORBA::Policy_var sched_param_policy;
       sched_param.importance = importance_;
       sched_param_policy = scheduler_->create_scheduling_parameter (sched_param);

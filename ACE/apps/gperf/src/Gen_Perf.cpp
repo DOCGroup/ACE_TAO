@@ -99,8 +99,8 @@ Gen_Perf::sort_set (char *union_set, int len)
 {
   for (int i = 0, j = len - 1; i < j; ++i)
     {
-      int curr;
-      unsigned char tmp;
+      int curr {};
+      unsigned char tmp {};
 
       for (curr = i + 1, tmp = static_cast<unsigned char> (union_set[curr]);
            curr > 0
@@ -141,7 +141,7 @@ Gen_Perf::affects_prev (char c, List_Node *curr)
 {
   size_t const index = Vectors::character_index (c);
   int const original_char = Vectors::asso_values[index];
-  int total_iterations = 0;
+  int total_iterations {};
 
   if (!option[FAST])
     {
@@ -169,7 +169,7 @@ Gen_Perf::affects_prev (char c, List_Node *curr)
       // Iteration Number array is a win, O(1) intialization time!
       this->char_search.reset ();
 
-      int collisions = 0;
+      int collisions {};
 
       // See how this asso_value change affects previous keywords.  If
       // it does better than before we'll take it!
@@ -365,7 +365,7 @@ Gen_Perf::compute_binary_search ()
 
   // Assign hash values.
   List_Node *curr {};
-  int hash_value;
+  int hash_value {};
   for (hash_value = 0, curr = this->key_list.head;
        curr != nullptr;
        curr = curr->next, ++hash_value)
@@ -385,7 +385,7 @@ Gen_Perf::compute_linear_search ()
 
   // Assign hash values.
   List_Node *curr {};
-  int hash_value = 0;
+  int hash_value {};
   for (hash_value = 0, curr = this->key_list.head;
        curr != nullptr;
        curr = curr->next, ++hash_value)

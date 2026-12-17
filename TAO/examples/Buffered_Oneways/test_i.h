@@ -30,7 +30,7 @@ public:
 
 private:
   /// The ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_BUFFERED_ONEWAYS_TEST_I_H */

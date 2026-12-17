@@ -56,10 +56,10 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
   ACE_NEW_RETURN (result, ACE_Byte[length], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
-  int cols = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
+  int cols {};
 
   for (size_t i = 0; i < input_len; ++i)
     {
@@ -166,11 +166,11 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     }
   size_t input_len = ptr - input;
 
-  int char_count = 0;
-  int bits = 0;
-  size_t pos = 0;
+  int char_count {};
+  int bits {};
+  size_t pos {};
 
-  size_t i = 0;
+  size_t i {};
   for (; i < input_len; ++i)
     {
       if (input[i] == pad)

@@ -74,7 +74,7 @@ private:
   TAO_Naming_Client my_name_client_;
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};

@@ -152,7 +152,7 @@ Literal_Interpreter<T>::constraint () const
 int
 ACE_TMAIN (int, ACE_TCHAR **)
 {
-  int status = 0;
+  int status {};
   {
     Literal_Interpreter<CORBA::ULongLong> u_interp;
     if (!u_interp.test ("993834343433882",

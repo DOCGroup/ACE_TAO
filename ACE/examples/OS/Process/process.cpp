@@ -132,7 +132,7 @@ test_more ()
                   error_number));
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -163,7 +163,7 @@ test_date ()
       return;
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -187,7 +187,7 @@ test_ls ()
                   error_number));
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   new_process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -209,8 +209,8 @@ test_wait ()
                   error_number));
     }
 
-  int result;
-  ACE_exitcode status;
+  int result {};
+  ACE_exitcode status {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_DEBUG ((LM_DEBUG,
@@ -273,8 +273,8 @@ test_wait ()
 static void
 win32_test_ls ()
 {
-  PROCESS_INFORMATION process_info;
-  ACE_TEXT_STARTUPINFO startup_info;
+  PROCESS_INFORMATION process_info {};
+  ACE_TEXT_STARTUPINFO startup_info {};
   ACE_OS::memset ((void *) &startup_info,
                   0,
                   sizeof startup_info);
@@ -300,7 +300,7 @@ win32_test_ls ()
       return;
     }
 
-  ACE_TCHAR cmd_line[8];
+  ACE_TCHAR cmd_line[8] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("-a"), sizeof (cmd_line));
   BOOL fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("c:\\Utils\\bin\\ls.exe"),
@@ -338,8 +338,8 @@ win32_test_ls ()
 static void
 win32_spawn_environment_process ()
 {
-  PROCESS_INFORMATION process_info;
-  ACE_TEXT_STARTUPINFO startup_info;
+  PROCESS_INFORMATION process_info {};
+  ACE_TEXT_STARTUPINFO startup_info {};
   ACE_OS::memset ((void *) &startup_info,
                   0,
                   sizeof startup_info);
@@ -398,12 +398,12 @@ win32_spawn_environment_process ()
   // Normally, this would be just GetEnvironmentStrings, but it
   // doesn't follow the same rules as the rest of the Win32 API
   ACE_TCHAR *existing_environment = ACE_OS::getenvstrings ();
-  ACE_TCHAR environment[10240];
+  ACE_TCHAR environment[10240] {};
   ACE_OS::sprintf (environment,
                    ACE_TEXT("ACE_PROCESS_TEST=%s"),
                    environment_string);
 
-  int size = 0;
+  int size {};
   while (existing_environment[size] != '\0')
     size +=
       ACE_Utils::truncate_cast<int> (
@@ -415,7 +415,7 @@ win32_spawn_environment_process ()
 
   ACE_TEXT_FreeEnvironmentStrings (existing_environment);
 
-  ACE_TCHAR cmd_line[16];
+  ACE_TCHAR cmd_line[16] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("process -g"), sizeof (cmd_line));
   BOOL fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\process.exe"),
@@ -467,7 +467,7 @@ test_setenv (ACE_TCHAR const *argv0)
       return;
     }
 
-  ACE_exitcode status;
+  ACE_exitcode status {};
   process.wait (&status);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Process exit with status %d\n"),
@@ -523,7 +523,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ACE_TEXT ("main")),
                             -1);
         }
-      ACE_exitcode status;
+      ACE_exitcode status {};
       process.wait (&status);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Process exit with status %d\n"),
@@ -576,8 +576,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     test_more ();
   }
 
-  ACE_TCHAR buf1[30];
-  ACE_TCHAR buf2[30];
+  ACE_TCHAR buf1[30] {};
+  ACE_TCHAR buf2[30] {};
   ACE_OS::strcpy (buf1, ACE_TEXT (" -f hi honey -g \"I\'m home\""));
   ACE_OS::strcpy (buf2, ACE_TEXT ("\"token 1\"\'token 2\'\"token 3\" "));
 

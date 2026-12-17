@@ -65,7 +65,7 @@ private:
   int opt_type;
   int opt_debug;
 
-  int opt_startup;
+  int opt_startup {};
 };
 
 using OPTIONS = ACE_Singleton<Options, ACE_Mutex>;

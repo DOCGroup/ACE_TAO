@@ -156,7 +156,7 @@ ACE_ConsumerQOS_Factory::debug (RtecEventChannelAdmin::ConsumerQOS const& qos)
 
   for (u_int i = 0; i < qos.dependencies.length (); ++i)
     {
-      char buf[128];
+      char buf[128] {};
       ACE_OS::sprintf (buf, " dep[%d]", i);
       event_debug (buf, qos.dependencies[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG, "%s  rt_info: %d\n",
@@ -215,7 +215,7 @@ void ACE_SupplierQOS_Factory::debug (RtecEventChannelAdmin::SupplierQOS const& q
 
   for (u_int i = 0; i < qos.publications.length (); ++i)
     {
-      char buf[128] = { 0 };
+      char buf[128] {};
       ACE_OS::sprintf (buf, " publications[%d]", i);
       event_debug (buf, qos.publications[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG,

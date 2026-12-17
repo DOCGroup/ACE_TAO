@@ -337,7 +337,7 @@ namespace TAO
       PortableServer::Servant servant,
       bool &wait_occurred_restart_call)
     {
-      bool deactivated = false;
+      bool deactivated {};
       int servant_in_map =
         this->active_object_map_->is_servant_in_map (servant, deactivated);
 
@@ -383,7 +383,7 @@ namespace TAO
       bool &priorities_match,
       bool &wait_occurred_restart_call)
     {
-      bool deactivated = false;
+      bool deactivated {};
       bool user_id_in_map =
         this->active_object_map_->is_user_id_in_map (id,
                                                       priority,

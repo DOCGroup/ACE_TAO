@@ -54,7 +54,7 @@ public:
 
 private:
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Pointer to an <Event_Comm::Notifier> object.
   Event_Comm::Notifier *notifier_ {};

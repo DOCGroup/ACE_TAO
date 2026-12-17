@@ -38,8 +38,8 @@ public:
 
 private:
   const char *location_;
-  int count_;
-  float temperature_;
+  int count_ {};
+  float temperature_ {};
   // ...
 };
 // Listing 0
@@ -93,8 +93,8 @@ private:
     // ...
   }
 
-  int counter_;
-  float averageTemperature_;
+  int counter_ {};
+  float averageTemperature_ {};
 };
 // Listing 1
 

@@ -26,7 +26,7 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
   ACE_TRACE ("TAO_DTP_POA_Loader::init");
 
   // Only allow initialization once.
-  static bool initialized = false;
+  static bool initialized {};
   if (initialized)
   {
     return 0;

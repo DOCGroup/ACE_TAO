@@ -169,7 +169,7 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
   ACE_READ_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
   CORBA::ULong const length = static_cast<CORBA::ULong>(this->type_map_.current_size ());
-  CORBA::ULong found = 0;
+  CORBA::ULong found {};
   // Initial allocate a result seq for maximum expected results.
   CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq_var types;
   ACE_NEW_RETURN (types,
@@ -371,7 +371,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
                                        service_type_queue);
 
   // Count the total number of properties.
-  CORBA::ULong num_props = 0;
+  CORBA::ULong num_props {};
   CORBA::ULong const num_types = static_cast<CORBA::ULong> (service_type_queue.size ());
 
   TAO_String_Queue::ITERATOR iterator (service_type_queue);
@@ -398,9 +398,9 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
   super_types.length (num_types);
 
   // Copy in all properties.
-  int i = 0;
-  CORBA::ULong prop_index = 0;
-  CORBA::ULong type_index = 0;
+  int i {};
+  CORBA::ULong prop_index {};
+  CORBA::ULong type_index {};
 
   for (i = type_struct.props.length () - 1;
        i >= 0;
@@ -581,7 +581,7 @@ validate_inheritance (Prop_Map &prop_map,
                 *existing_prop->int_id_;
 
               CORBA::TypeCode_ptr prop_type = property_in_map.value_type.in ();
-              int compare = 0;
+              int compare {};
               try
                 {
                   compare =

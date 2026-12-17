@@ -57,7 +57,7 @@ private:
                             int*                           pVariable);
 
 private:
-  int equality_tested_; // make sure the equality operator works before proceeding.
+  int equality_tested_ {}; // make sure the equality operator works before proceeding.
 };
 
 #endif /* __CONFIG_TEST_H */

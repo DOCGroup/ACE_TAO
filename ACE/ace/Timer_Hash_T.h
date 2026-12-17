@@ -136,7 +136,7 @@ protected:
   Hash &timer_hash_;
 
   /// Current position in <timer_hash_>'s table
-  size_t position_;
+  size_t position_ {};
 
   /// Current iterator used on <position>'s bucket
   ACE_Timer_Queue_Iterator_T<TYPE> *iter_ {};
@@ -299,7 +299,7 @@ private:
   void find_new_earliest ();
 
   /// Keeps track of the size of the queue
-  size_t size_;
+  size_t size_ {};
 
   /// Table of BUCKETS
   BUCKET **table_ {};
@@ -311,7 +311,7 @@ private:
   ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK> table_functor_;
 
   /// Index to the position with the earliest entry
-  size_t earliest_position_;
+  size_t earliest_position_ {};
 
   /// Iterator used to expire timers.
   HASH_ITERATOR *iterator_ {};
@@ -319,7 +319,7 @@ private:
 #if defined (ACE_WIN64)
   /// Part of a hack... see comments in schedule().
   /// This is, essentially, the upper 32 bits of a 64-bit pointer on Win64.
-  ptrdiff_t pointer_base_;
+  ptrdiff_t pointer_base_ {};
 #endif
 
   /// Hash_Token is usually allocated in schedule but its

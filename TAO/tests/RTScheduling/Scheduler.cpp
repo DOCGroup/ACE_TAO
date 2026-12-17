@@ -116,7 +116,7 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
     {
       serv_cxt = request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
 
-      size_t gu_id;
+      size_t gu_id {};
       ACE_OS::memcpy (&gu_id,
                       serv_cxt->context_data.get_buffer (),
                       serv_cxt->context_data.length ());

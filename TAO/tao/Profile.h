@@ -345,12 +345,12 @@ protected:
 
   /// Flag indicating whether the lazy decoding of the client exposed
   /// policies has taken place.
-  CORBA::Boolean are_policies_parsed_;
+  CORBA::Boolean are_policies_parsed_ {};
 
   /// The current addressing mode.
   /// This may be changed if a remote server sends back an address mode
   /// exception.
-  CORBA::Short addressing_mode_;
+  CORBA::Short addressing_mode_ {};
 
   /// Our tagged profile
   IOP::TaggedProfile *tagged_profile_;
@@ -377,7 +377,7 @@ private:
 
   /// Having a non-null tagged_profile_ doesn't mean yet that
   /// tagged_profile_ building is finished.
-  bool tagged_profile_created_;
+  bool tagged_profile_created_ {};
 };
 
 // A helper class to handle the various kinds of octet sequences used

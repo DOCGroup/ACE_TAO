@@ -191,7 +191,7 @@ int AC_Output_Handler::svc () {
       timeout = ACE_OS::gettimeofday ();
       timeout += FLUSH_TIMEOUT;
     }
-    ACE_Message_Block *mblk = nullptr;
+    ACE_Message_Block *mblk {};
     if (getq (mblk, std::addressof (timeout)) == -1) {
       if (errno == ESHUTDOWN) {
         if (connector_->reconnect () == -1)

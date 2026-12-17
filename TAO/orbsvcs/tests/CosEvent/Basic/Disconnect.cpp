@@ -111,7 +111,7 @@ run_test (PortableServer::POA_ptr poa,
   deactivate_servant (&ec_impl);
 
   CORBA::ULong count_0 = 1;
-  CORBA::ULong count_1 = 0;
+  CORBA::ULong count_1 {};
   if (use_callbacks)
     {
       count_0 += iterations;

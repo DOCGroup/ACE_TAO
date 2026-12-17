@@ -245,7 +245,7 @@ protected:
   snmp_version version_;
 
   /// to_string() rep of data
-  char output_buffer_[MAX_TARGET_STRING_REP];
+  char output_buffer_[MAX_TARGET_STRING_REP] {};
 };
 
 #endif //TARGET_

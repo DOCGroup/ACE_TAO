@@ -58,10 +58,10 @@ public:
 
 private:
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
+  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_ {};
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
+  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 
   /// The number of Events to receive before switching off.
   int event_count_;

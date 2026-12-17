@@ -175,7 +175,7 @@ private:
   static char const *const static_method_strings_[NUM_METHOD_STRINGS];
 
   char *data_ {};
-  int datalen_;
+  int datalen_ {};
   int content_length_;
   char *filename_;
   int status_;

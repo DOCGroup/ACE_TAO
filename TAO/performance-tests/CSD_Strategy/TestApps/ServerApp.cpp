@@ -198,7 +198,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':

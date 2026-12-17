@@ -2327,7 +2327,7 @@ TAO_StreamEndPoint::add_fep_i (AVStreams::FlowEndPoint_ptr fep)
       CORBA::Any_var flow_name_any =
         fep->get_property_value ("FlowName");
 
-      char const *tmp = nullptr;
+      char const *tmp {};
       flow_name_any >>= tmp;
       flow_name = CORBA::string_dup (tmp);
     }
@@ -3369,7 +3369,7 @@ TAO_MMDevice::add_fdev (CORBA::Object_ptr fdev_obj)
 
       flow_name_any = fdev->get_property_value ("Flow");
 
-      char const *tmp = nullptr;
+      char const *tmp {};
       *flow_name_any >>= tmp;
       flow_name = CORBA::string_dup (tmp);
     }

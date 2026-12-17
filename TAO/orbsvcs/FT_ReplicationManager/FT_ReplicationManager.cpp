@@ -129,7 +129,7 @@ char const * TAO::FT_ReplicationManager::identity () const
 //public
 int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   if (TAO_debug_level > 1)
   {
@@ -316,7 +316,7 @@ int TAO::FT_ReplicationManager::idle (int & result)
 //public
 int TAO::FT_ReplicationManager::fini ()
 {
-  int result = 0;
+  int result {};
 
   result = this->fault_consumer_.fini ();
 
@@ -365,7 +365,7 @@ TAO::FT_ReplicationManager::register_fault_notifier_i (
 
   // Re-initialize our consumer.
   // Swallow any exception.
-  int result = 0;
+  int result {};
   try
   {
     //@@ should we check to see if a notifier is already registered, rather than

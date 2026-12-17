@@ -580,13 +580,13 @@ protected:
   ACE_Proactor_Timer_Queue *timer_queue_ {};
 
   /// Flag on whether to delete the timer queue.
-  int delete_timer_queue_;
+  int delete_timer_queue_ {};
 
   /// Terminate the proactor event loop.
-  sig_atomic_t end_event_loop_;
+  sig_atomic_t end_event_loop_ {};
 
   /// Number of threads in the event loop.
-  sig_atomic_t event_loop_thread_count_;
+  sig_atomic_t event_loop_thread_count_ {};
 
   /// Mutex to protect work with lists.
   ACE_SYNCH_MUTEX mutex_;

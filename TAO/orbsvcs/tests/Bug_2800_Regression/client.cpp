@@ -4,7 +4,7 @@
 
 
 ACE_TCHAR const *ior = ACE_TEXT("file://shutdown.ior");
-bool shutdown_nsmain = false;
+bool shutdown_nsmain {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

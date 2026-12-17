@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT("Prevent duplicated POAManagers: ")));
         }
       pretest = fail;
-      CORBA::Boolean got_expected_exception = false;
+      CORBA::Boolean got_expected_exception {};
       try
         {
           PortableServer::POAManager_var poa_manager

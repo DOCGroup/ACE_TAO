@@ -65,12 +65,12 @@ private:
   unsigned    num_csd_threads_;
   unsigned    num_orb_threads_;
   unsigned    num_remote_clients_;
-  unsigned    num_collocated_clients_;
+  unsigned    num_collocated_clients_ {};
   unsigned    num_loops_;
   unsigned    use_csd_;
 
   ACE_CString scenario_id_;
-  unsigned    trial_id_;
+  unsigned    trial_id_ {};
 
   Foo_Statistics stats_;
 };

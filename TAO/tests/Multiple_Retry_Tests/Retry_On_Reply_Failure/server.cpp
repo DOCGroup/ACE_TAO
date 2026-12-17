@@ -6,7 +6,7 @@
 #include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-int num_exceptions_to_throw = 0;
+int num_exceptions_to_throw {};
 int raise_exception = TAO::FOE_NON;
 int num_requests = 1;
 

@@ -24,7 +24,7 @@ public:
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr);
 
   ACE_Auto_Event handle_;
-  int iterations_;
+  int iterations_ {};
 };
 
 static Event_Handler *global_event_handler {};

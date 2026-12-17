@@ -27,7 +27,7 @@ public:
 private:
   CORBA::ORB_var orb_;
   char* test_name_;
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
   int debug_;
 };
 

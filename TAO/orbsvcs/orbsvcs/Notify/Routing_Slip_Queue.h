@@ -78,7 +78,7 @@ namespace TAO_Notify
     size_t allowed_;
     /// Protection for internal information
     TAO_SYNCH_MUTEX internals_;
-    size_t active_;
+    size_t active_ {};
     Queue queue_;
   };
 } // namespace

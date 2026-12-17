@@ -92,7 +92,7 @@ private:
 
   /// The number of the current chunk of data being sent.  (Used only
   /// for debugging purposes.)
-  CORBA::ULong chunk_index_;
+  CORBA::ULong chunk_index_ {};
 
   /// Flag that indicates all chunks of data have been sent.
   int last_chunk_;

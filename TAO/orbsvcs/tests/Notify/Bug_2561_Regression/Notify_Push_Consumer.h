@@ -26,7 +26,7 @@ public:
 protected:
   void push_structured_events (CosNotification::EventBatch const&) override;
 
-  CORBA::Long count_;
+  CORBA::Long count_ {};
   Notify_Test_Client& client_;
 };
 

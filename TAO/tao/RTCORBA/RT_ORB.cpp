@@ -459,7 +459,7 @@ TAO_RT_ORB::modify_thread_scheduling_policy (CORBA::ORB_ptr orb)
 
   int const minimum_priority = ACE_Sched_Params::priority_min (sched_policy);
 
-  ACE_hthread_t thread_id;
+  ACE_hthread_t thread_id {};
   ACE_Thread::self (thread_id);
 
   return ACE_Thread::setprio (thread_id, minimum_priority, sched_policy);

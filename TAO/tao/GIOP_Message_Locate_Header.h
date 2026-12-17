@@ -49,7 +49,7 @@ public:
 
 private:
   /// Request id
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Profile info.
   TAO_Tagged_Profile profile_;

@@ -96,11 +96,11 @@ public:
 
 private:
   MT_Client mT_Client_;
-  int argc_;
+  int argc_ {};
   ACE_TCHAR **argv_;
 
   /// To determine if we use the first or the second server.
-  int client_number_;
+  int client_number_ {};
 };
 
 #endif /* MT_CLIENT_H */

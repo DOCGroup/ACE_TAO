@@ -7,8 +7,8 @@
 #include "CrashPoint.h"
 
 const ACE_TCHAR *ior_file = 0;
-int number = 0;
-int server_number = 0;
+int number {};
+int server_number {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

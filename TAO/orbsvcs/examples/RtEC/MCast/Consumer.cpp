@@ -18,7 +18,7 @@ Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 
   // Simple subscription, but usually the helper classes in
   // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
-  RtecEventChannelAdmin::ConsumerQOS qos;
+  RtecEventChannelAdmin::ConsumerQOS qos {};
   qos.is_gateway = 0;
 
   qos.dependencies.length (2);

@@ -29,9 +29,9 @@ public:
   bool acknowledgeHit ();
 
 private:
-  long            instance_;
+  long            instance_ {};
   CORBA::ORB_var  orb_;
-  bool            isHit_;
+  bool            isHit_ {};
 };
 
 #endif /* MESSENGERI_H_  */

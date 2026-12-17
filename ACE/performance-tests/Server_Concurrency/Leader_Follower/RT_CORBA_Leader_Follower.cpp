@@ -14,7 +14,7 @@
 static size_t number_of_messages = 1000;
 
 // Number of messages that are used in this experiment
-static size_t number_of_messages_left = 0;
+static size_t number_of_messages_left {};
 
 // Number of threads used in this experiment
 static size_t number_of_threads = 2;
@@ -23,7 +23,7 @@ static size_t number_of_threads = 2;
 static size_t leader_available = 0;
 
 // Number of threads that are ready to go/dispatch
-static size_t ready_threads = 0;
+static size_t ready_threads {};
 
 // Work in the upcall
 static size_t message_size = 100;
@@ -299,7 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Number of messages left = Number_Of_messages
   number_of_messages_left = number_of_messages;
 
-  size_t i = 0;
+  size_t i {};
   // Create and activate them.
   for (i = 0; i < number_of_threads; ++i)
     {

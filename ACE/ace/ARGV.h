@@ -68,7 +68,7 @@ public:
   CHAR_TYPE const * arg_ {};
 
   /// The argument need to be quoted while adding to the vector.
-  bool quote_arg_;
+  bool quote_arg_ {};
 };
 
 /**
@@ -282,10 +282,10 @@ private:
   /// Replace args with environment variable values?
   bool substitute_env_args_;
 
-  bool iterative_;
+  bool iterative_ {};
 
   /// Number of arguments in the ARGV array.
-  int argc_;
+  int argc_ {};
 
   /// The array of string arguments.
   CHAR_TYPE **argv_ {};
@@ -295,7 +295,7 @@ private:
 
   /// Total length of the arguments in the queue, not counting
   /// separating spaces
-  size_t length_;
+  size_t length_ {};
 
   /// Queue which keeps user supplied arguments.  This is only
   /// active in the "iterative" mode.

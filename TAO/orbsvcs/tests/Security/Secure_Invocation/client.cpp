@@ -15,7 +15,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 
   Security::QOP const qop = Security::SecQOPNoProtection;
 
-  CORBA::Any no_protection;
+  CORBA::Any no_protection {};
   no_protection <<= qop;
 
   // Create the Security::QOPPolicy.

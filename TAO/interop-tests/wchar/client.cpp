@@ -67,10 +67,10 @@ char const * test_name[] =
 
 constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
-int tests_to_run = 0;
+int tests_to_run {};
 int verbose = 0;
 int kill_server = 0;
-int data_set = 0;
+int data_set {};
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
 

@@ -41,7 +41,7 @@ MT_AMH_Server::parse_args ()
 
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("n:"));
   int c;
-  int count_argv = 0;
+  int count_argv {};
 
   while ((c = get_opts ()) != -1)
     {

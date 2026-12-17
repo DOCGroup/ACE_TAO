@@ -24,7 +24,7 @@ public:
                      ACE_Addr const &peer_address = ACE_Addr::sap_any) override;
   int handle_destroy () override;
  protected:
-  int count_;
+  int count_ {};
 };
 
 class Ping_Recv : public TAO_FlowConsumer

@@ -62,7 +62,7 @@ test_i::invoke_me ()
       ex._tao_print_exception ("Unexpected exception\n");
     }
 
-  CORBA::Long retrieved;
+  CORBA::Long retrieved {};
   if (retrieved_any.in() >>= retrieved)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -88,7 +88,7 @@ test_i::invoke_me ()
   // Insert some data into the TSC PICurrent object.
   char const str[] = "Drink milk!";
 
-  CORBA::Any data;
+  CORBA::Any data {};
 
   data <<= str;
 
@@ -127,7 +127,7 @@ test_i::invoke_we ()
   // Insert some data into the TSC PICurrent object.
   char const str[] = "We drink milk!";
 
-  CORBA::Any data;
+  CORBA::Any data {};
 
   data <<= str;
 

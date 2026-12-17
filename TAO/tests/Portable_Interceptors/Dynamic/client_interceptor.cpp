@@ -33,7 +33,7 @@ Echo_Client_Request_Interceptor::send_poll (PortableInterceptor::ClientRequestIn
 void
 Echo_Client_Request_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool catched_exception = false;
+  bool catched_exception {};
   try
     {
       PortableInterceptor::ReplyStatus const rstatus = ri->reply_status ();
@@ -81,7 +81,7 @@ Echo_Client_Request_Interceptor::send_request (PortableInterceptor::ClientReques
                       "(%P|%t) ERROR in the extracted argument list\n"));
         }
 
-      CORBA::Long param = 0;
+      CORBA::Long param {};
       paramlist[first].argument >>= param;
 
       if (param != 10)
@@ -148,7 +148,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
                       "(%P|%t) ERROR in the extracted argument list\n"));
         }
 
-      CORBA::Long param = 0;
+      CORBA::Long param {};
       paramlist[first].argument >>= param;
 
       if (param != 10)
@@ -181,7 +181,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
       Dynamic::ParameterList_var paramlist = ri->arguments ();
 
       CORBA::Long param1, param2, result;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;

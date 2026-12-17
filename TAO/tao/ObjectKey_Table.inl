@@ -10,7 +10,7 @@ TAO::ObjectKey_Table::bind (TAO::ObjectKey const &key,
 {
   key_new = nullptr;
 
-  int retval = 0;
+  int retval {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,

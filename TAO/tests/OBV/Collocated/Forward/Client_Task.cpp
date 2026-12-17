@@ -13,7 +13,7 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
 int
 Client_Task::svc ()
 {
-  int result = 0;
+  int result {};
   try
     {
       // All factories are kindly provided by

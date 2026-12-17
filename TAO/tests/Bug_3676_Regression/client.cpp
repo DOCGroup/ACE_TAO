@@ -81,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // This call must issue LocateRequest message.
-      CORBA::PolicyList_var pl;
+      CORBA::PolicyList_var pl {};
       tmp->_validate_connection (pl.out ());
 
       // There was a LocateRequest call, first request flag

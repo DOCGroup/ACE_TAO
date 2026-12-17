@@ -95,7 +95,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
       DsLogAdmin::CapacityAlarmThresholdList threshold {};
-      CORBA::ULongLong max_size = 0; // 0 means "infinite"
+      CORBA::ULongLong max_size {}; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
 
@@ -121,7 +121,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
-      RtecEventChannelAdmin::SupplierQOS qos;
+      RtecEventChannelAdmin::SupplierQOS qos {};
       qos.publications.length (1);
       RtecEventComm::EventHeader &h0 =
         qos.publications[0].event.header;

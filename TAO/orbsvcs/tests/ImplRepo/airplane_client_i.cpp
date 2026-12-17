@@ -58,7 +58,7 @@ Airplane_Client_i::parse_args ()
 int
 Airplane_Client_i::get_planes (size_t count)
 {
-  int rc = 0;
+  int rc {};
   for (size_t i = 0; i < count; i++)
     {
       try

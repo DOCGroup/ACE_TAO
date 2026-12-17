@@ -7,7 +7,7 @@
 #include "Activity.h"
 
 Builder::Builder()
-  :poa_count_ (0),
+  :poa_count_ {},
    poa_list_ (0),
    task_count_ (0),
    task_list_ (0),
@@ -139,7 +139,7 @@ int
 Builder::fini ()
 {
   // It's only a hack for proper cleanup of this badly designed test.
-  static bool already_cleaned = false;
+  static bool already_cleaned {};
   if (already_cleaned)
   {
     return 0;

@@ -154,7 +154,7 @@ StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEven
     {
       CORBA::Any const& data = notification.filterable_data[0].value;
 
-      CORBA::ULong seq = 0;
+      CORBA::ULong seq {};
       if (data >>= seq)
       {
         check_serial_number (seq);
@@ -183,7 +183,7 @@ StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEven
     if (notification.remainder_of_body >>= any)
     {
       // this is a wrapped "Any"
-      CORBA::ULong seq = 0;
+      CORBA::ULong seq {};
       if ((*any) >>= seq)
       {
         check_serial_number (seq);
@@ -375,7 +375,7 @@ SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch cons
       {
         CORBA::Any const& data = notification.filterable_data[0].value;
 
-        CORBA::ULong seq = 0;
+        CORBA::ULong seq {};
         if (data >>= seq)
         {
           check_serial_number (seq);
@@ -400,7 +400,7 @@ SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch cons
     else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
              0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
     {
-      CORBA::ULong seq = 0;
+      CORBA::ULong seq {};
       if (notification.remainder_of_body >>= seq)
       {
         check_serial_number (seq);
@@ -566,7 +566,7 @@ AnyPushConsumer_i::push (CORBA::Any const& data)
       ));
     throw CORBA::UNKNOWN();
   }
-  CORBA::ULong seq = 0;
+  CORBA::ULong seq {};
   if (data >>= seq)
   {
     check_serial_number (seq);
@@ -582,7 +582,7 @@ AnyPushConsumer_i::push (CORBA::Any const& data)
         {
           CORBA::Any const& data = notification->filterable_data[0].value;
 
-          CORBA::ULong seq = 0;
+          CORBA::ULong seq {};
           if (data >>= seq)
           {
             check_serial_number (seq);
@@ -747,9 +747,9 @@ Consumer_Main::~Consumer_Main ()
 int
 Consumer_Main::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   int narg = 1;
-  bool corba_arg = false;
+  bool corba_arg {};
   while (narg < argc && result == 0)
   {
     int consumed = parse_single_arg (argc - narg, &argv[narg]);
@@ -784,7 +784,7 @@ Consumer_Main::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Consumer_Main::parse_single_arg (int argc, ACE_TCHAR *argv[])
 {
-  int consumed = 0;
+  int consumed {};
   if (ACE_OS::strcasecmp (argv[0], ACE_TEXT("-any")) == 0)
   {
     this->mode_ = MODE_ANY;
@@ -990,13 +990,13 @@ Consumer_Main::save_ids()
 bool
 Consumer_Main::load_ids()
 {
-  bool ok = false;
+  bool ok {};
   FILE *idf =
     ACE_OS::fopen (this->id_file_.c_str (), "r");
 
   if (idf != nullptr)
   {
-    int field = 0;
+    int field {};
 
     char buffer[100] = ""; // because ACE fgets doesn't put a null if the file is empty
     ACE_OS::fgets (buffer, sizeof(buffer), idf);
@@ -1144,7 +1144,7 @@ Consumer_Main::resolve_notify_factory ()
 void
 Consumer_Main::init_event_channel ()
 {
-  bool ok = false;
+  bool ok {};
   if (this->reconnecting_)
   {
     try
@@ -1172,7 +1172,7 @@ Consumer_Main::init_event_channel ()
     FILE * chf = ACE_OS::fopen (this->channel_file_.c_str (), "r");
     if (chf != nullptr)
     {
-      char buffer[100];
+      char buffer[100] {};
       ACE_OS::fgets (buffer, sizeof(buffer), chf);
       ACE_OS::fclose (chf);
       this->ec_id_ = ACE_OS::atoi (buffer);
@@ -1205,7 +1205,7 @@ Consumer_Main::init_event_channel ()
   {
     CosNotification::QoSProperties qosprops (7);
     qosprops.length (7);
-    CORBA::ULong i = 0;
+    CORBA::ULong i {};
     qosprops[i].name = CORBA::string_dup(CosNotification::EventReliability);
     qosprops[i++].value <<= CosNotification::Persistent;
     qosprops[i].name = CORBA::string_dup(CosNotification::ConnectionReliability);
@@ -1264,7 +1264,7 @@ CosNotifyChannelAdmin::AdminID default_admin_id = static_cast<CosNotifyChannelAd
 void
 Consumer_Main::init_consumer_admin ()
 {
-  bool ok = false;
+  bool ok {};
   if (this->reconnecting_)
   {
     if (this->sa_id_ == default_admin_id)
@@ -1346,7 +1346,7 @@ Consumer_Main::init_consumer_admin ()
       if (ok)
       {
         CosNotification::QoSProperties qosprops(2);
-        CORBA::ULong i = 0;
+        CORBA::ULong i {};
         qosprops.length(2);
 
         qosprops[i].name = CORBA::string_dup(CosNotification::EventReliability);
@@ -1377,7 +1377,7 @@ Consumer_Main::init_consumer_admin ()
 void
 Consumer_Main::init_structured_proxy_supplier ()
 {
-  bool ok = false;
+  bool ok {};
   CosNotifyChannelAdmin::ProxySupplier_var proxy;
   if (this->reconnecting_)
   {
@@ -1467,7 +1467,7 @@ Consumer_Main::init_structured_proxy_supplier ()
 void
 Consumer_Main::init_sequence_proxy_supplier ()
 {
-  bool ok = false;
+  bool ok {};
   CosNotifyChannelAdmin::ProxySupplier_var proxy;
   if (this->reconnecting_)
   {
@@ -1554,7 +1554,7 @@ Consumer_Main::set_proxy_qos (CosNotifyChannelAdmin::ProxySupplier_ptr proxy)
 {
   // temporary: be sure we can set qos properties for proxyw
   CosNotification::QoSProperties qosprops(2);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   qosprops.length(2);
 
   qosprops[i].name = CORBA::string_dup(CosNotification::EventReliability);
@@ -1568,7 +1568,7 @@ Consumer_Main::set_proxy_qos (CosNotifyChannelAdmin::ProxySupplier_ptr proxy)
 void
 Consumer_Main::init_any_proxy_supplier ()
 {
-  bool ok = false;
+  bool ok {};
   CosNotifyChannelAdmin::ProxySupplier_var proxy;
   if (this->reconnecting_)
   {
@@ -1698,7 +1698,7 @@ int Consumer_Main::fini ()
 
 int Consumer_Main::run ()
 {
-  int result = 0;
+  int result {};
 
   while (this->structured_push_consumer_.received () < this->expect_
     && this->sequence_push_consumer_.received () < this->expect_

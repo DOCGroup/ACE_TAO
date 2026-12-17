@@ -34,11 +34,11 @@ public:
 
 private:
   TAO_SYNCH_MUTEX mutex_;
-  CORBA::ULong message_count_;
-  CORBA::ULong byte_count_;
+  CORBA::ULong message_count_ {};
+  CORBA::ULong byte_count_ {};
   /// Use an ORB reference to shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #if defined(_MSC_VER)

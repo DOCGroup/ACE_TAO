@@ -43,8 +43,8 @@ public:
 
 protected:
   ACE_Array<char *> token_array_;
-  size_t count_;
-  size_t num_tokens_;
+  size_t count_ {};
+  size_t num_tokens_ {};
   char string_ [BUFSIZ];
 };
 

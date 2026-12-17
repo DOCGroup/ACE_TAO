@@ -95,7 +95,7 @@ protected:
 
 private:
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// References to the two objects used in this test.
   CORBA::Object_ptr obj_[2];

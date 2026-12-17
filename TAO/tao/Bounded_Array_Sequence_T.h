@@ -100,7 +100,7 @@ namespace TAO
     using forany = TAO_Array_Forany_T<T_array, T_slice, T_tag>;
     using array_traits = TAO::Array_Traits<forany>;
 
-    ::CORBA::ULong new_length = 0;
+    ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
         return false;

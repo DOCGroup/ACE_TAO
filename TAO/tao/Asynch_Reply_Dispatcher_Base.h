@@ -102,7 +102,7 @@ private:
   ACE_Lock *lock_;
 
   /// Has the reply been dispatched?
-  bool is_reply_dispatched_;
+  bool is_reply_dispatched_ {};
 };
 
 namespace TAO

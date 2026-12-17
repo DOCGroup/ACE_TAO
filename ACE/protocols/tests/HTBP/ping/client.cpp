@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::ID_Requestor req (&env);
   ACE::HTBP::Addr local (ACE_TEXT_ALWAYS_CHAR (req.get_HTID ()));
 
-  unsigned int proxy_port = 0;
+  unsigned int proxy_port {};
   ACE_TString proxy_host;
 
   if (env.get_proxy_port (proxy_port) != 0 ||
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE::HTBP::Stream stream (&session);
 
   char buffer[1000];
-  ssize_t n = 0;
+  ssize_t n {};
   int retrycount = 10;
   for (int i = 0; i < 3; i++)
     {

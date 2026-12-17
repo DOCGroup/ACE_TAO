@@ -168,23 +168,23 @@ private:
    * correctly.  In addition, the field must be an ACE_INT32 in order
    * to be passed portable across platforms.
    */
-  ACE_INT32 length_;
+  ACE_INT32 length_ {};
 
   /// Type of logging record.
-  ACE_UINT32 type_;
+  ACE_UINT32 type_ {};
 
   /// Time that the logging record was generated.
-  time_t secs_;
-  ACE_UINT32 usecs_;
+  time_t secs_ {};
+  ACE_UINT32 usecs_ {};
 
   /// Id of process that generated the logging record.
-  ACE_UINT32 pid_;
+  ACE_UINT32 pid_ {};
 
   /// Logging record data
   ACE_TCHAR *msg_data_ {};   // Heap-allocated text message area
 
   /// Allocated size of msg_data_ in ACE_TCHARs
-  size_t msg_data_size_;
+  size_t msg_data_size_ {};
 
   ///
   ACE_Log_Category_TSS* category_ {};

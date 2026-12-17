@@ -486,7 +486,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
 
       // Make sure that this protocol is not already in the protocol
       // list.
-      bool protocol_already_present = false;
+      bool protocol_already_present {};
       for (CORBA::ULong i = 0;
            i < current_length && !protocol_already_present;
            ++i)

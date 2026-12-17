@@ -109,7 +109,7 @@ remove_offer (char const *type, CORBA::ULong id)
 
   if (this->offer_db_.find (service_type, db_entry) == 0)
     {
-      CosTrading::Offer* offer = nullptr;
+      CosTrading::Offer* offer {};
       Offer_Map_Entry* offer_map_entry = db_entry->int_id_;
 
       if (offer_map_entry->lock_.acquire_write () == -1)

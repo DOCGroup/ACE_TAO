@@ -87,7 +87,7 @@ private:
   void *object_ {};
 
   /// Cleanup hook that gets called back.
-  ACE_CLEANUP_FUNC cleanup_hook_;
+  ACE_CLEANUP_FUNC cleanup_hook_ {};
 
   /// Parameter passed to the <cleanup_hook_>.
   void *param_ {};

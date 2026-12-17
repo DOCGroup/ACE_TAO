@@ -75,7 +75,7 @@ public:
 
 private:
   /// References to the two objects used in this test.
-  CORBA::String_var iorstr_;
+  CORBA::String_var iorstr_ {};
     int request_forwarded_;
 };
 

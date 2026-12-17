@@ -49,7 +49,7 @@ TAO249_ServerRequest_Interceptor::receive_request (PortableInterceptor::ServerRe
                      (sc->context_data.get_buffer ()),
                      sc->context_data.length ());
 
-    CORBA::Boolean byte_order;
+    CORBA::Boolean byte_order {};
 
     if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
