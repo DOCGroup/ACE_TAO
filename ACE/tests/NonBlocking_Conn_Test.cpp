@@ -22,6 +22,7 @@
 
 #include <memory>
 #include <vector>
+#include <iterator>
 
 static bool test_select_reactor = true;
 static bool test_tp_reactor = true;
@@ -148,7 +149,7 @@ test_connect (ACE_Reactor &reactor,
     {
       ACE_TCHAR buffer[1024];
       addresses[i].addr_to_string (buffer,
-                                   sizeof buffer / sizeof (ACE_TCHAR),
+                                   std::size (buffer),
                                    1);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -173,7 +174,7 @@ test_connect (ACE_Reactor &reactor,
 void
 test (ACE_Reactor_Impl *impl)
 {
-  size_t const nr_names = sizeof hosts / sizeof (char *);
+  size_t const nr_names = std::size (hosts);
   std::vector<ACE_INET_Addr> addresses;
   addresses.reserve (nr_names);
 

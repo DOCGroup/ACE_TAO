@@ -23,6 +23,7 @@
 #include <type_traits>
 #include <utility>
 #include <cerrno>
+#include <iterator>
 
 static_assert (!std::is_copy_constructible_v<ACE_Dirent>, "Directory streams cannot be copied");
 static_assert (!std::is_copy_assignable_v<ACE_Dirent>, "Directory streams cannot be copied");
@@ -286,11 +287,11 @@ dirent_count (ACE_TCHAR const *dir_path,
 #if defined (ACE_HAS_TCHAR_DIRENT)
       ACE_OS::strsncpy (tname,
                         directory->d_name,
-                        sizeof tname / sizeof *tname);
+                        std::size (tname));
 #else
       ACE_OS::strsncpy (tname,
                         ACE_TEXT_CHAR_TO_TCHAR (directory->d_name),
-                        sizeof tname / sizeof *tname);
+                        std::size (tname));
 #endif /* ACE_LACKS_STRUCT_DIR */
 
       int local_file_count = 0;

@@ -25,6 +25,7 @@
 #include <algorithm>
 
 #include <cstring>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -85,7 +86,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
   size_t const starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  stack_size = ::backtrace (stack, sizeof(stack)/sizeof(stack[0]));
+  stack_size = ::backtrace (stack, std::size (stack));
   if (stack_size != 0)
     {
       stack_syms = ::backtrace_symbols (stack, stack_size);

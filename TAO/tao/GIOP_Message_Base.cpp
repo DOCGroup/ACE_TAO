@@ -17,6 +17,7 @@
 #include <cstring>
 #include <memory>
 #include <string>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -958,7 +959,7 @@ TAO_GIOP_Message_Base::write_protocol_header (GIOP::MsgType type,
   header[7] = static_cast <CORBA::Octet> (type);  // Message type
 
   static ACE_CDR::ULong const header_size =
-    sizeof (header) / sizeof (header[0]);
+    std::size (header);
 
   // Fragmentation should not occur at this point since there are only
   // 12 bytes in the stream, and fragmentation may only occur when
@@ -1569,7 +1570,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
     // Message name.
     char const *message_name = "UNKNOWN MESSAGE";
     u_long const slot = ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET];
-    if (slot < sizeof (names) / sizeof (names[0]))
+    if (slot < std::size (names))
     {
       message_name = names[slot];
     }

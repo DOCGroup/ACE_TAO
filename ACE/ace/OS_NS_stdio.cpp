@@ -16,6 +16,7 @@
 #include <clocale>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 
 #ifndef ACE_LACKS_WCHAR_H
 # include <cwchar>
@@ -1318,7 +1319,7 @@ namespace { // helpers for vsnprintf_emulation
         }
 
       if (size_t (storage_needed) >
-          sizeof this->pos_storage_ / sizeof (Positional_Arg))
+          std::size (this->pos_storage_))
         {
           this->pos_arg_ = static_cast<Positional_Arg *> (
             ACE_Allocator::instance ()->calloc (

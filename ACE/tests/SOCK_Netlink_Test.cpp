@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #ifdef ACE_HAS_NETLINK
 
@@ -127,7 +128,7 @@ get_if_index (char const *const interface, int &if_index)
 
   ACE_OS::strsncpy (if_req.ifr_name,
                     static_cast<char const *> (interface),
-                    sizeof if_req.ifr_name / sizeof *if_req.ifr_name);
+                    std::size (if_req.ifr_name));
 
   ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
@@ -404,11 +405,11 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   ACE_OS::strsncpy (this->ip_buff_,
                     ip_slash_mask,
-                    sizeof this->ip_buff_ / sizeof *this->ip_buff_);
+                    std::size (this->ip_buff_));
 
   ACE_OS::strsncpy (this->if_buff_,
                     if_name,
-                    sizeof this->if_buff_ / sizeof *this->if_buff_);
+                    std::size (this->if_buff_));
 
   return 0;
 }
@@ -652,7 +653,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
   char ip_buff[32];
   ACE_OS::strsncpy (ip_buff,
                     ip_slash_netmask,
-                    sizeof ip_buff / sizeof *ip_buff);
+                    std::size (ip_buff));
 
   char* to_search = ip_buff, *dot {};
 

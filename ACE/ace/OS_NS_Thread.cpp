@@ -21,6 +21,7 @@
 #include <memory>
 #include <algorithm>
 #include <cstring>
+#include <iterator>
 
 #if defined (ACE_INTEGRITY) && !defined (ACE_HAS_PTHREADS)
 #  include <map>
@@ -904,7 +905,7 @@ ACE_TSS_Cleanup::thread_detach_key (ACE_thread_key_t key)
     ACE_TSS_CLEANUP_GUARD
 
     u_int key_index = key;
-    ACE_ASSERT (key_index < sizeof(this->table_)/sizeof(this->table_[0]));
+    ACE_ASSERT (key_index < std::size (this->table_));
     // If this entry was never set, just bug out. If it is set, but is the
     // wrong key, assert.
     if (this->table_[key_index].key_ == 0)

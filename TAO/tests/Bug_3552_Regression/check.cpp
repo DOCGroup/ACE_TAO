@@ -1,6 +1,7 @@
 #include "tao/CodecFactory/CodecFactory.h"
 #include "structC.h"
 #include <cstring>
+#include <iterator>
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -55,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x00              // "Hello" + Null
       };
       CORBA::ULong const mixed_endian_cdr_length =
-        sizeof (mixed_endian_cdr) / sizeof (mixed_endian_cdr[0]);
+        std::size (mixed_endian_cdr);
 
       // We actually need this to be a sequence of octets (Don't delete them on destruction)
       CORBA::OctetSeq oct_seq (mixed_endian_cdr_length,

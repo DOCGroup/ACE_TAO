@@ -18,6 +18,7 @@
 
 #include "ace/os_include/os_dlfcn.h"
 #include /**/ "ace/ACE_export.h"
+#include <iterator>
 
 #if defined (ACE_EXPORT_MACRO)
 #  undef ACE_EXPORT_MACRO

@@ -6,6 +6,7 @@
 #include <memory>
 #include <new>
 #include <utility>
+#include <iterator>
 
 int
 Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
@@ -109,14 +110,14 @@ void
 Periodic_Task::dump_stats (ACE_TCHAR const *msg)
 {
   ACE_TCHAR buf[BUFSIZ];
-  ACE_OS::snprintf (buf, sizeof (buf) / sizeof (buf[0]),
+  ACE_OS::snprintf (buf, std::size (buf),
                     ACE_TEXT ("%s%s"),
                     ACE_TEXT_CHAR_TO_TCHAR (name_.c_str ()),
                     ACE_TEXT (".dat"));
 
   ACE_TString fname (buf);
 
-  ACE_OS::snprintf (buf, sizeof (buf) / sizeof (buf[0]),
+  ACE_OS::snprintf (buf, std::size (buf),
                     ACE_TEXT ("#%s #name %s, priority %d, period %lu, ")
                     ACE_TEXT ("exec_time %lu, phase %ld, iter_ %d, load_ %d"),
                     msg, ACE_TEXT_CHAR_TO_TCHAR (name_.c_str ()), task_priority_,

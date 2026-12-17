@@ -25,6 +25,7 @@
 
 #include <cstring>
 #include <cwchar>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/ACE.inl"
@@ -449,9 +450,9 @@ ACE::dirname (ACE_TCHAR const *pathname, ACE_TCHAR delim)
       // When the len is truncated, there are problems!  This should
       // not happen in normal circomstances
       size_t len = temp - pathname + 1;
-      if (len > (sizeof return_dirname / sizeof (ACE_TCHAR)))
+      if (len > std::size (return_dirname))
         {
-          len = sizeof return_dirname / sizeof (ACE_TCHAR);
+          len = std::size (return_dirname);
         }
 
       ACE_OS::strsncpy (return_dirname,
@@ -3331,7 +3332,7 @@ ACE::sock_error (int error)
       /* NOTREACHED */
     default:
       ACE_OS::snprintf (unknown_msg,
-                        sizeof unknown_msg / sizeof unknown_msg[0],
+                        std::size (unknown_msg),
                         ACE_TEXT ("unknown error: %d"), error);
       return unknown_msg;
       /* NOTREACHED */

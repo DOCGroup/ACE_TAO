@@ -8,6 +8,7 @@
 #include "wchar_reference.h"
 
 #include "ace/Get_Opt.h"
+#include <iterator>
 
 constexpr int WCHAR_TO_SERVER         = 0x00000001;
 constexpr int WSTRING_TO_SERVER       = 0x00000002;
@@ -46,7 +47,7 @@ constexpr char const *test_name[] =
     "nul_wstring_to_server"
   };
 
-constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
+constexpr int LAST_TEST = std::size (test_name);
 ACE_TCHAR const *ior = ACE_TEXT ("file://IOR");
 int tests_to_run {};
 bool verbose {};

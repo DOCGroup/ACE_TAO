@@ -1,5 +1,6 @@
 #include "ace/MEM_Acceptor.h"
 #include "ace/Lib_Find.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 
@@ -142,12 +143,12 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 
   if (this->mmap_prefix_ != nullptr)
     {
-      int const result = ACE_OS::snprintf (buf, sizeof buf / sizeof buf[0],
+      int const result = ACE_OS::snprintf (buf, std::size (buf),
                                            ACE_TEXT ("%s_%d_"),
                                            this->mmap_prefix_,
                                            local_addr.get_port_number ());
       if (result < 0 || static_cast<size_t> (result) >=
-          sizeof buf / sizeof buf[0])
+          std::size (buf))
         {
           errno = ENAMETOOLONG;
           return -1;
@@ -175,7 +176,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 
   size_t const current_name_len = ACE_OS::strlen (buf);
   size_t const unique_len = ACE_OS::strlen (unique);
-  if (unique_len >= sizeof buf / sizeof buf[0] - current_name_len)
+  if (unique_len >= std::size (buf) - current_name_len)
     {
       errno = ENAMETOOLONG;
       return -1;

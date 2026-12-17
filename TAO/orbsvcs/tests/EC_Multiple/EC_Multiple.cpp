@@ -23,6 +23,7 @@
 #include <memory>
 #include <new>
 #include <string>
+#include <iterator>
 
 Test_ECG::Test_ECG ()
   : lcl_name_ ("Test_ECG"),
@@ -291,9 +292,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_1)/sizeof (runtime_configs_1[0]),
+                std::size (runtime_configs_1),
                 runtime_configs_1,
-                sizeof (runtime_infos_1)/sizeof (runtime_infos_1[0]),
+                std::size (runtime_infos_1),
                 runtime_infos_1);
 
               scheduler_impl = std::make_unique<ACE_Runtime_Scheduler> (
@@ -307,9 +308,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_2)/sizeof (runtime_configs_2[0]),
+                std::size (runtime_configs_2),
                 runtime_configs_2,
-                sizeof (runtime_infos_2)/sizeof (runtime_infos_2[0]),
+                std::size (runtime_infos_2),
                 runtime_infos_2);
 
               scheduler_impl = std::make_unique<ACE_Runtime_Scheduler> (
@@ -323,9 +324,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
             {
               // This setups Scheduler_Factory to use the runtime version
               ACE_Scheduler_Factory::use_runtime (
-                sizeof (runtime_configs_3)/sizeof (runtime_configs_3[0]),
+                std::size (runtime_configs_3),
                 runtime_configs_3,
-                sizeof (runtime_infos_3)/sizeof (runtime_infos_3[0]),
+                std::size (runtime_infos_3),
                 runtime_infos_3);
 
               scheduler_impl = std::make_unique<ACE_Runtime_Scheduler> (

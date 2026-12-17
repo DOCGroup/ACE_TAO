@@ -14,6 +14,7 @@
 #include "ace/OS_NS_string.h"
 
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -877,7 +878,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
     {
       return -1;
     }
-  else if (addr.addr_to_string (service_addr_str, sizeof service_addr_str / sizeof *service_addr_str) == -1)
+  else if (addr.addr_to_string (service_addr_str, std::size (service_addr_str)) == -1)
     {
       return -1;
     }
@@ -886,7 +887,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   // terminating null character.
   size_t const additional {8};
   ACE_TCHAR buf[3 * BUFSIZ + additional];
-  ACE_OS::snprintf (buf, sizeof buf / sizeof *buf,
+  ACE_OS::snprintf (buf, std::size (buf),
                     ACE_TEXT ("%.*s\t %.*s #%.*s\n"),
                     BUFSIZ,
                     this->service_name_ == nullptr

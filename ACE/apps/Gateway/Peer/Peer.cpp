@@ -7,6 +7,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Signal.h"
 #include "Peer.h"
+#include <iterator>
 
 Peer_Handler::Peer_Handler ()
 {
@@ -846,7 +847,7 @@ Peer_Factory::info (ACE_TCHAR **strp, size_t length) const
   ACE_TCHAR buf[BUFSIZ];
   ACE_TCHAR consumer_addr_str[BUFSIZ];
   ACE_TCHAR supplier_addr_str[BUFSIZ];
-  size_t const address_capacity = sizeof consumer_addr_str / sizeof *consumer_addr_str;
+  size_t const address_capacity = std::size (consumer_addr_str);
 
   ACE_INET_Addr addr;
 
@@ -869,11 +870,11 @@ Peer_Factory::info (ACE_TCHAR **strp, size_t length) const
 
   int const result = ACE_OS::snprintf
     (buf,
-     sizeof buf / sizeof *buf,
+     std::size (buf),
      ACE_TEXT ("peerd\t C:%s|S:%s/tcp # Gateway traffic generator and data sink\n"),
      consumer_addr_str,
      supplier_addr_str);
-  if (result < 0 || static_cast<size_t> (result) >= sizeof buf / sizeof *buf)
+  if (result < 0 || static_cast<size_t> (result) >= std::size (buf))
     {
       return -1;
     }

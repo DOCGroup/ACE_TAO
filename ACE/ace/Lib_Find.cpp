@@ -9,6 +9,7 @@
 #include "ace/OS_NS_fcntl.h"
 
 #include <cstring>
+#include <iterator>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -42,14 +43,14 @@ ACE::ldfind (ACE_TCHAR const * filename,
   ACE_TCHAR searchpathname[MAXPATHLEN + 1];
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
   ACE_TCHAR decorator[] = ACE_LD_DECORATOR_STR;
-  ACE_TCHAR searchfilename[MAXPATHLEN + sizeof(decorator) / sizeof (ACE_TCHAR)];
+  ACE_TCHAR searchfilename[MAXPATHLEN + std::size (decorator)];
 #else
   ACE_TCHAR searchfilename[MAXPATHLEN + 1];
 #endif /* ACE_LD_DECORATOR_STR && !ACE_DISABLE_DEBUG_DLL_CHECK */
 
   // Create a copy of filename to work with.
   if (ACE_OS::strlen (filename) + 1
-      > (sizeof tempcopy / sizeof (ACE_TCHAR)))
+      > std::size (tempcopy))
     {
       errno = ENOMEM;
       return -1;
@@ -118,7 +119,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
   if (ACE_OS::strlen (searchfilename)
       + ACE_OS::strlen (ACE_DLL_PREFIX)
       + (has_suffix ? 0 : ACE_OS::strlen (dll_suffix))
-      >= (sizeof searchfilename / sizeof (ACE_TCHAR)))
+      >= std::size (searchfilename))
     {
       errno = ENOMEM;
       return -1;
@@ -356,7 +357,7 @@ ACE::ldopen (ACE_TCHAR const *filename,
   ACE_TCHAR buf[MAXPATHLEN + 1];
   if (ACE::ldfind (filename,
                    buf,
-                   sizeof (buf) /sizeof (ACE_TCHAR)) == -1)
+                   std::size (buf)) == -1)
     {
       return nullptr;
     }

@@ -1,6 +1,7 @@
 #include "Service_Config_DLL.h"
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_stdio.h"
+#include <iterator>
 
 static ACE_THR_FUNC_RETURN
 invoke_service_config (void *arg)
@@ -32,7 +33,7 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
 
       int const directive_0_length =
         ACE_OS::snprintf (this->directive_[0],
-                          sizeof (this->directive_[0]) / sizeof (ACE_TCHAR),
+                          std::size (this->directive_[0]),
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
                           ACE_TEXT ("dynamic Test_Object_%s Service_Object * ")
                           ACE_TEXT ("Service_Config_Dependent_DLL:_make_Service_Config_DLL() ")
@@ -48,14 +49,14 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                           argv[0]);
       if (directive_0_length < 0
           || static_cast<size_t> (directive_0_length)
-             >= sizeof (this->directive_[0]) / sizeof (ACE_TCHAR))
+             >= std::size (this->directive_[0]))
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Service directive is too long\n")),
                           -1);
 
       int const directive_1_length =
         ACE_OS::snprintf (this->directive_[1],
-                          sizeof (this->directive_[1]) / sizeof (ACE_TCHAR),
+                          std::size (this->directive_[1]),
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
                           ACE_TEXT ("dynamic Test_Object_%s Service_Object * ")
                           ACE_TEXT ("Service_Config_Dependent_DLL:_make_Service_Config_DLL() ")
@@ -72,7 +73,7 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                           argv[1]);
       if (directive_1_length < 0
           || static_cast<size_t> (directive_1_length)
-             >= sizeof (this->directive_[1]) / sizeof (ACE_TCHAR))
+             >= std::size (this->directive_[1]))
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Service directive is too long\n")),
                           -1);

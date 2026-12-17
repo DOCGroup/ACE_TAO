@@ -87,7 +87,7 @@ Handle_L_Stream::init (int argc, ACE_TCHAR *argv[])
 
   ACE_OS::strsncpy (this->rendezvous,
                     r,
-                    sizeof this->rendezvous / sizeof *this->rendezvous);
+                    std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sus.set (this->rendezvous);
 

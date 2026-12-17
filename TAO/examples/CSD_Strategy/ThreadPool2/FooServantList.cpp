@@ -3,6 +3,7 @@
 #include "OrbShutdownTask.h"
 #include "ace/OS_NS_stdio.h"
 #include <memory>
+#include <iterator>
 
 FooServantList::FooServantList (ACE_TCHAR const *prefix,
                                 unsigned num_servants,
@@ -21,7 +22,7 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
   for (unsigned i = 0; i < this->servants_.size (); ++i)
     {
       ACE_TCHAR buf[32] {};
-      ACE_OS::snprintf (buf, sizeof (buf) / sizeof (ACE_TCHAR), ACE_TEXT ("%02u"), i + 1);
+      ACE_OS::snprintf (buf, std::size (buf), ACE_TEXT ("%02u"), i + 1);
       ACE_TString const servant_name = this->prefix_ + ACE_TEXT ("_") + buf;
 
       this->servants_[i] = new Foo_i (servant_name.c_str (), this);

@@ -9,6 +9,7 @@
 #include "ace/OS_NS_ctype.h"
 
 #include <cstring>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -338,7 +339,7 @@ TAO_Naming_Context::to_url_is_alnum_or_punctuation (char c)
     { ';', '/', ':', '?', '@', '=', '+', '$', ',', '-',
       '_', '.', '!', '~', '*', '\'', '(', ')' };
   size_t const non_escaped_punctuation_count =
-    sizeof(non_escaped_punctuation)/sizeof(non_escaped_punctuation[0]);
+    std::size (non_escaped_punctuation);
   for (char const *j = non_escaped_punctuation;
        j != non_escaped_punctuation + non_escaped_punctuation_count;
        ++j)

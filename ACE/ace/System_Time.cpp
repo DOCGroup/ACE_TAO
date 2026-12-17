@@ -7,6 +7,7 @@
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_time.h"
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -42,7 +43,7 @@ ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
     {
       ACE_OS::strsncpy (this->poolname_,
                         poolname,
-                        (sizeof this->poolname_ / sizeof (ACE_TCHAR)));
+                        std::size (this->poolname_));
     }
 
   ALLOCATOR *shmem {};

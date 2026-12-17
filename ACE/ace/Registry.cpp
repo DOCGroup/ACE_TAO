@@ -1,5 +1,6 @@
 #include "ace/Registry.h"
 #include <memory>
+#include <iterator>
 
 #if defined (ACE_WIN32)
 
@@ -870,7 +871,7 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
   while (how_many > 0)
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_OBJECT_NAME_SIZE];
-      u_long size = sizeof string / sizeof (ACE_TCHAR);
+      u_long size = std::size (string);
       long result = ACE_TEXT_RegEnumValue (this->parent_->naming_context ().key (),
                                            this->index_,
                                            string,
@@ -943,7 +944,7 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
   while (how_many > 0)
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_CONTEXT_NAME_SIZE];
-      u_long size = sizeof string / sizeof (ACE_TCHAR);
+      u_long size = std::size (string);
       long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context (). key (),
                                            this->index_,
                                            string,
@@ -1059,7 +1060,7 @@ bool
 ACE_Predefined_Naming_Contexts::is_local_host (ACE_TCHAR const *machine_name)
 {
   ACE_TCHAR local_host[MAXHOSTNAMELEN];
-  if (ACE_OS::hostname (local_host, sizeof local_host / sizeof (ACE_TCHAR)) == 0)
+  if (ACE_OS::hostname (local_host, std::size (local_host)) == 0)
     {
       return ACE_OS::strcmp (local_host, machine_name) == 0;
     }

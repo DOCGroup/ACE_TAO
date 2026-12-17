@@ -45,6 +45,7 @@
 
 #include <memory>
 #include <string>
+#include <iterator>
 
 namespace
 {
@@ -70,8 +71,8 @@ std::string const ADDL_EXCEP_NAMES[] =
     "DuplicateKeyValue"
   };
 
-constexpr size_t N_LW_EXCEPS = sizeof (LW_EXCEP_NAMES) / sizeof (LW_EXCEP_NAMES[0]);
-constexpr size_t N_ADDL_EXCEPS = sizeof (ADDL_EXCEP_NAMES) / sizeof (ADDL_EXCEP_NAMES[0]);
+constexpr size_t N_LW_EXCEPS = std::size (LW_EXCEP_NAMES);
+constexpr size_t N_ADDL_EXCEPS = std::size (ADDL_EXCEP_NAMES);
 
 be_exception *LW_EXCEPS[N_LW_EXCEPS];
 be_exception *ADDL_EXCEPS[N_ADDL_EXCEPS];

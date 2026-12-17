@@ -67,6 +67,7 @@
 #include "ace/Message_Block.h"
 #include <cstring>
 #include <string>
+#include <iterator>
 
 #if TAO_HAS_INTERCEPTORS == 1
 # include "tao/ClientRequestInterceptor_Adapter.h"
@@ -2999,7 +3000,7 @@ TAO_ORB_Core::list_initial_references ()
   // that there is a stop condition when iterating through the list.
 
   static size_t const initial_services_size =
-    sizeof (initial_services) / sizeof (initial_services[0]);
+    std::size (initial_services);
 
   size_t const total_size =
     initial_services_size

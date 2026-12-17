@@ -4,11 +4,12 @@
 #include "ace/OS_NS_stdio.h"
 #include <cstddef>
 #include <vector>
+#include <iterator>
 
 NamingTask::NamingTask (ACE_TCHAR const *orbname, int argc, ACE_TCHAR **argv, unsigned short port)
 {
   ACE_TCHAR endpoint[128] {};
-  ACE_OS::snprintf (endpoint, sizeof endpoint / sizeof endpoint[0],
+  ACE_OS::snprintf (endpoint, std::size (endpoint),
                     ACE_TEXT ("iiop://localhost:%u"), static_cast<unsigned int> (port));
   ACE_TCHAR endpoint_option[] = ACE_TEXT ("-ORBEndpoint");
   std::vector<ACE_TCHAR *> my_argv;

@@ -6,6 +6,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <iterator>
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&log_file)
@@ -41,7 +42,7 @@ check_logging (ACE_TCHAR const *log_file)
       return 1;
     }
 
-  while (ACE_OS::fgets (buf, sizeof buf / sizeof buf[0], file.get ()) != nullptr)
+  while (ACE_OS::fgets (buf, std::size (buf), file.get ()) != nullptr)
     {
       ///When verbose is on, a line contains a timestamp and a @ character
       if (ACE_OS::strchr (buf, ACE_TEXT('@')) != nullptr)

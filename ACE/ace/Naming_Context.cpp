@@ -8,6 +8,7 @@
 #include "ace/RW_Process_Mutex.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <iterator>
 #if defined (ACE_HAS_TRACE)
 # include "ace/OS_NS_strings.h"
 # include "ace/Trace.h"
@@ -67,7 +68,7 @@ ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
 {
   ACE_TRACE ("ACE_Naming_Context::open");
   ACE_OS::hostname (this->hostname_,
-                    (sizeof this->hostname_ / sizeof (ACE_TCHAR)));
+                    std::size (this->hostname_));
 
   this->netnameserver_host_ =
     this->name_options_->nameserver_host ();

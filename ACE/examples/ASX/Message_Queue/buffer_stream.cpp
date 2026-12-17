@@ -17,6 +17,7 @@
 #include "ace/Module.h"
 #include "ace/Task.h"
 #include "ace/Truncate.h"
+#include <iterator>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -282,7 +283,7 @@ Filter::put (ACE_Message_Block *mb,
       char buf[BUFSIZ + 1] {};
 
       // Stash a copy of the buffer away.
-      ACE_OS::strsncpy (buf, mb->rd_ptr (), sizeof buf / sizeof *buf);
+      ACE_OS::strsncpy (buf, mb->rd_ptr (), std::size (buf));
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).

@@ -8,6 +8,7 @@
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
+#include <iterator>
 
 int
 log2_test ()
@@ -17,7 +18,7 @@ log2_test ()
   u_long result = 0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (u_long) ; ++i)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE::log2(values [i]);
       if (result != results [i])

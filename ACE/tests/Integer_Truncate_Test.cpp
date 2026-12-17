@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 
 using namespace ACE_Utils;
 
@@ -364,7 +365,7 @@ run_main (int, ACE_TCHAR *[])
       , sizeof_from_gt_sizeof_to
     };
 
-  static size_t const test_count = sizeof (tests) / sizeof (tests[0]);
+  static size_t const test_count = std::size (tests);
 
   // Have some fun with the STL.  :-)
   Caller<test_func> const c =

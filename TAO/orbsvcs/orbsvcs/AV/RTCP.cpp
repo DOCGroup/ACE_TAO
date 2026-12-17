@@ -49,6 +49,7 @@
 #include <cstdio>
 #include <utility>
 #include <memory>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -715,7 +716,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
       RTCP_BYE_Packet *raw_bye_packet {};
       ACE_NEW_RETURN (raw_bye_packet,
                       RTCP_BYE_Packet(ssrc_list,
-                                      sizeof(ssrc_list)/sizeof(ssrc_list[0]),
+                                      std::size (ssrc_list),
                                       "Got bored."),
                       -1);
       bye_packet.reset (raw_bye_packet);

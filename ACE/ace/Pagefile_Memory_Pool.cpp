@@ -12,6 +12,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Truncate.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 #include "ace/Based_Pointer_T.h"
@@ -74,7 +75,7 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
 
   ACE_OS::strsncpy (this->backing_store_name_,
                     backing_store_name,
-                    (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+                    std::size (this->backing_store_name_));
 
   if (update_backing_store_name
       && ACE_OS::strlen (this->backing_store_name_) < sizeof this->backing_store_name_)

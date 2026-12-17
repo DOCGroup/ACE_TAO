@@ -18,6 +18,7 @@
 #include "ace/OS_NS_unistd.h"
 
 #include <cstring>
+#include <iterator>
 
 #if !defined ACE_LACKS_FCNTL || defined ACE_WIN32
 
@@ -55,8 +56,8 @@ test_bind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the binds
   for (int const name_number : array)
@@ -94,8 +95,8 @@ test_rebind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the rebinds
   for (int const name_number : array)
@@ -117,8 +118,8 @@ test_unbind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the unbinds
   for (int const name_number : array)
@@ -138,8 +139,8 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the finds
   for (int const name_number : array)

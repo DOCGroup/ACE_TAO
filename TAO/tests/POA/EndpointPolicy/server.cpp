@@ -13,6 +13,7 @@
 
 #include <string>
 #include <vector>
+#include <iterator>
 
 ACE_TCHAR const *good_ior_file = ACE_TEXT ("good.ior");
 ACE_TCHAR const *bad_ior_file = ACE_TEXT ("bad.ior");
@@ -198,7 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   switch (host_form)
     {
     case HostNameForm::from_hostname:
-      ACE_OS::hostname (hostname, sizeof(hostname) / sizeof (ACE_TCHAR));
+      ACE_OS::hostname (hostname, std::size (hostname));
       break;
 
     case HostNameForm::use_localhost:

@@ -44,6 +44,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Log_Msg.inl"
@@ -1145,14 +1146,14 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
         {
           // Print just the time
           s = ACE::timestamp (day_and_time,
-                              sizeof (day_and_time) / sizeof (ACE_TCHAR),
+                              std::size (day_and_time),
                               true);
         }
       else
         {
           // Print time and date
           ACE::timestamp (day_and_time,
-                          sizeof (day_and_time) / sizeof (ACE_TCHAR));
+                          std::size (day_and_time));
           s = day_and_time;
         }
 
@@ -1814,13 +1815,13 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                       ACE_Time_Value* time_value = va_arg (argp, ACE_Time_Value*);
                       ACE::timestamp (*time_value,
                                       day_and_time,
-                                      sizeof (day_and_time) / sizeof (ACE_TCHAR),
+                                      std::size (day_and_time),
                                       true);
                     }
                     else
                     {
                       ACE::timestamp (day_and_time,
-                                      sizeof (day_and_time) / sizeof (ACE_TCHAR),
+                                      std::size (day_and_time),
                                       true);
                     }
                     ACE_OS::strcpy (fp, ACE_TEXT_PRIs);
@@ -1851,14 +1852,14 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                           this_len = ACE_OS::snprintf
                             (bp, bspace, format,
                              ACE::timestamp (*time_value,
-                                             day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR),
+                                             day_and_time, std::size (day_and_time),
                                              true));
                         }
                       else
                         {
                           this_len = ACE_OS::sprintf
                             (bp, format, ACE::timestamp (*time_value,
-                                                        day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR),
+                                                        day_and_time, std::size (day_and_time),
                                                         true));
                         }
                     }
@@ -1868,13 +1869,13 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                         {
                           this_len = ACE_OS::snprintf
                             (bp, bspace, format,
-                             ACE::timestamp (day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR), true));
+                             ACE::timestamp (day_and_time, std::size (day_and_time), true));
                         }
                       else
                         {
                           this_len = ACE_OS::sprintf
                             (bp, format, ACE::timestamp (day_and_time,
-                                                        sizeof day_and_time / sizeof (ACE_TCHAR), true));
+                                                        std::size (day_and_time), true));
                         }
                     }
                     ACE_UPDATE_COUNT (bspace, this_len);
@@ -2485,7 +2486,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
       bool const time_only = this->logger_->timestamp_ == 1;
       ACE_TCHAR const *const time =
         ACE::timestamp (day_and_time,
-                        sizeof day_and_time / sizeof (ACE_TCHAR),
+                        std::size (day_and_time),
                         time_only);
       const int n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
                                       time_only ? time : day_and_time);

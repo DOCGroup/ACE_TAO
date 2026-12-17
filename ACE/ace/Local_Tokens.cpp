@@ -1,4 +1,5 @@
 #include "ace/Local_Tokens.h"
+#include <iterator>
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
@@ -96,14 +97,14 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
     {
       // Just make sure we have enough space.
       ACE_TCHAR host_name[MAXHOSTNAMELEN];
-      ACE_TCHAR name[(sizeof host_name / sizeof (ACE_TCHAR)) + 256];
+      ACE_TCHAR name[std::size (host_name) + 256];
       ACE_OS::hostname (host_name, sizeof host_name);
 
       ACE_thread_t thread_id = ACE_Thread::self ();
 
       // The cast is an attempt to get this to compile (and run,
       // hopefully) regardless of the type of ACE_thread_t.
-      ACE_OS::snprintf (name, sizeof name / sizeof name[0],
+      ACE_OS::snprintf (name, std::size (name),
                         ACE_TEXT ("/%s/%u/%lu"),
                         host_name,
                         static_cast<u_int> (ACE_OS::getpid ()),

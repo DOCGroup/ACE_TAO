@@ -7,6 +7,7 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/Truncate.h"
 #include <iostream>
+#include <iterator>
 
 int n_threads =  3;
 
@@ -140,7 +141,7 @@ const char* urls_[] = {
 
 Get_MultiTask::Get_MultiTask (ACE_Thread_Manager *thr_mgr)
   : ACE_Task<ACE_MT_SYNCH> (thr_mgr),
-    n_threads_ (sizeof (urls_)/sizeof (const char*)),
+    n_threads_ (std::size (urls_)),
     n_thread_starts_ (0),
     n_open_urls_ (0),
     n_fails_ (n_threads_),

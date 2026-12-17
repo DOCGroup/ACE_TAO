@@ -35,6 +35,7 @@
 #include <memory>
 #include <type_traits>
 #include <utility>
+#include <iterator>
 
 static_assert (std::is_abstract_v<OBV_Supports_Inherited_Operation>,
                "A valuetype that supports an inherited operation is abstract");
@@ -1471,7 +1472,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           "IDL:omg.org/CORBA/Object:1.0"
         };
 
-        for (size_t i = 0; i != sizeof (base)/sizeof (base[0]); ++i)
+        for (size_t i = 0; i != std::size (base); ++i)
           {
             if (!x._is_a (base[i]))
               {

@@ -7,6 +7,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Truncate.h"
 #include "ace/Lib_Find.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 #include "ace/Based_Pointer_T.h"
@@ -204,7 +205,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
     {
       ACE_OS::strsncpy (this->backing_store_name_,
                         backing_store_name,
-                        (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+                        std::size (this->backing_store_name_));
     }
 
 #if !defined (ACE_WIN32)

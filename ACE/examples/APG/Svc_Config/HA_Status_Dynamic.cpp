@@ -9,6 +9,7 @@
 #include "ace/Configuration_Import_Export.h"
 #include "ace/Get_Opt.h"
 #include "HA_Status_Dynamic.h"
+#include <iterator>
 
 // Listing 1 code/ch19
 int
@@ -31,7 +32,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
         case 'f':
           ACE_OS::strsncpy (config_file,
                             cmd_opts.opt_arg (),
-                            sizeof config_file / sizeof *config_file);
+                            std::size (config_file));
           break;
         case ':':
           ACE_ERROR_RETURN ((LM_ERROR,

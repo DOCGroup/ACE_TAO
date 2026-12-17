@@ -19,6 +19,7 @@
 #include "ace/OS_Memory.h"
 #include "ace/Malloc_Base.h"
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -230,7 +231,7 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
       ACE_Time_Value const reftime (this->secs_, this->usecs_);
       if (nullptr == ACE::timestamp (reftime,
                                timestamp,
-                               sizeof (timestamp) / sizeof (ACE_TCHAR)))
+                               std::size (timestamp)))
       {
         return -1;
       }

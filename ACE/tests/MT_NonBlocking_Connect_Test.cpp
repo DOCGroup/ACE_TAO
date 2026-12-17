@@ -29,6 +29,7 @@
 #include <atomic>
 #include <memory>
 #include <vector>
+#include <iterator>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -159,7 +160,7 @@ private:
 int
 Connect_Thread::svc ()
 {
-  size_t const nr_names = sizeof hosts / sizeof (char *);
+  size_t const nr_names = std::size (hosts);
   std::vector<ACE_INET_Addr> addresses (nr_names);
 
   for (size_t i = 0; i < nr_names; ++i)

@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 
 int overall_result = 0;
 
@@ -375,7 +376,7 @@ struct Run_Test
     bool const * const begin = suspension_test;
     bool const * const end =
       suspension_test
-      + sizeof (suspension_test) / sizeof (suspension_test[0]);
+      + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
@@ -428,7 +429,7 @@ run_main (int, ACE_TCHAR *[])
       tp_reactor_factory
     };
 
-  static size_t const factory_count = sizeof (factories) / sizeof (factories[0]);
+  static size_t const factory_count = std::size (factories);
 
   std::for_each (factories, factories + factory_count, Run_Test ());
 

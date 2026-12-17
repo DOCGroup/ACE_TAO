@@ -7,6 +7,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/os_include/os_netdb.h"
 #include <memory>
+#include <iterator>
 
 ACE_TS_Clerk_Handler::ACE_TS_Clerk_Handler (ACE_TS_Clerk_Processor *processor,
                                             ACE_INET_Addr &addr)
@@ -623,7 +624,7 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           // Get the poolname
           ACE_OS::strsncpy (this->poolname_,
                             get_opt.opt_arg (),
-                            sizeof this->poolname_ / sizeof *this->poolname_);
+                            std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

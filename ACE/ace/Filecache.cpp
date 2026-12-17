@@ -10,6 +10,7 @@
 #include "ace/Truncate.h"
 
 #include <memory>
+#include <iterator>
 
 #if defined (ACE_WIN32)
 // Specifies no sharing flags.
@@ -489,7 +490,7 @@ ACE_Filecache_Object::ACE_Filecache_Object (ACE_TCHAR const *filename,
   this->action_ = ACE_Filecache_Object::ACE_READING;
   if (filename == nullptr
       || ACE_OS::strlen (filename)
-         >= sizeof this->filename_ / sizeof *this->filename_)
+         >= std::size (this->filename_))
     {
       this->error_i (ACE_Filecache_Object::ACE_ACCESS_FAILED,
                      ACE_TEXT ("ACE_Filecache_Object::ctor: invalid filename"));
@@ -555,7 +556,7 @@ ACE_Filecache_Object::ACE_Filecache_Object (ACE_TCHAR const *filename,
   this->action_ = ACE_Filecache_Object::ACE_WRITING;
   if (filename == nullptr
       || ACE_OS::strlen (filename)
-         >= sizeof this->filename_ / sizeof *this->filename_)
+         >= std::size (this->filename_))
     {
       this->error_i (ACE_Filecache_Object::ACE_ACCESS_FAILED,
                      ACE_TEXT ("ACE_Filecache_Object::ctor: invalid filename"));

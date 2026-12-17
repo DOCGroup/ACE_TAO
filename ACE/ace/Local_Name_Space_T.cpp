@@ -15,6 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <cstring>
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -437,7 +438,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
   ACE_TCHAR lock_name_for_backing_store [MAXPATHLEN + MAXNAMELEN];
   ACE_TCHAR const *postfix = database;
 
-  size_t length = sizeof lock_name_for_local_name_space / sizeof (ACE_TCHAR);
+  size_t length = std::size (lock_name_for_local_name_space);
   ACE_OS::strsncpy (lock_name_for_local_name_space,
                     dir,
                     length);
@@ -452,7 +453,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
                    postfix,
                    length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
 
-  length = sizeof lock_name_for_backing_store / sizeof (ACE_TCHAR);
+  length = std::size (lock_name_for_backing_store);
   ACE_OS::strsncpy (lock_name_for_backing_store,
                     dir,
                     length);

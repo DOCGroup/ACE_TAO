@@ -12,6 +12,7 @@
 #include "ace/OS_NS_dlfcn.h"
 #include "ace/OS_NS_string.h"
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -115,7 +116,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
           // by searching the ACE_LD_SEARCH_PATH.
           ACE::ldfind (dll_name,
                        dll_pathname,
-                       (sizeof dll_pathname / sizeof (ACE_TCHAR)));
+                       std::size (dll_pathname));
           ACE_TString dll_str (dll_pathname);
           dll_names.size (1);
           dll_names.set (dll_str, 0);

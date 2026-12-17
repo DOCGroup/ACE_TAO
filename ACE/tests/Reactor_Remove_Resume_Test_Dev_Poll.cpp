@@ -14,6 +14,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #if defined (ACE_HAS_EVENT_POLL) || defined (ACE_HAS_DEV_POLL)
 #include "ace/Reactor.h"
@@ -375,7 +376,7 @@ struct Run_Test
     bool const * const begin = suspension_test;
     bool const * const end =
       suspension_test
-      + sizeof (suspension_test) / sizeof (suspension_test[0]);
+      + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
@@ -428,7 +429,7 @@ run_main (int, ACE_TCHAR *[])
       dev_poll_reactor_factory
     };
 
-  static size_t const factory_count = sizeof (factories) / sizeof (factories[0]);
+  static size_t const factory_count = std::size (factories);
 
   std::for_each (factories, factories + factory_count, Run_Test ());
 

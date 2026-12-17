@@ -8,6 +8,7 @@
 #include "ace/OS_Errno.h"
 #include <memory>
 #include <limits>
+#include <iterator>
 
 #if defined (ACE_HAS_STREAM_PIPES) || defined (__QNX__)
 #  include "ace/OS_NS_unistd.h"
@@ -340,7 +341,7 @@ namespace
 #else
     std::unique_ptr<iovec[]> storage;
 #endif
-    if (count > sizeof local / sizeof local[0])
+    if (count > std::size (local))
       {
 #if defined (ACE_HAS_ALLOC_HOOKS)
         ACE_Allocator *const allocator = ACE_Allocator::instance ();

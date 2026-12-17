@@ -17,6 +17,7 @@
 
 #include "SSL-client.h"
 #include <cstring>
+#include <iterator>
 
 Options::Options ()
   : host_ (ACE_DEFAULT_SERVER_HOST),
@@ -140,7 +141,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       case 'q':
         ACE_OS::strsncpy (this->quit_string_,
                           ACE_TEXT_ALWAYS_CHAR (getopt.opt_arg ()),
-                          sizeof this->quit_string_ / sizeof *this->quit_string_);
+                          std::size (this->quit_string_));
         break;
       case 's':
         this->io_source_ = ACE_STDIN;

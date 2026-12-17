@@ -8,6 +8,7 @@
 
 #include <cstring>
 #include "ub_str_seq.h"
+#include <iterator>
 
 //               Test_String_Sequence
 
@@ -63,7 +64,7 @@ Test_String_Sequence::init_parameters (Param_Test_ptr)
     "four"
   };
 
-  CORBA::ULong const len = sizeof(choiceList)/sizeof(char *) - 1;
+  CORBA::ULong const len = std::size (choiceList) - 1;
 
   // set the length of the sequences
   this->in_->length (len);

@@ -11,38 +11,39 @@
 
 #include <memory>
 #include <utility>
+#include <iterator>
 
 constexpr ACE_TCHAR http[] = ACE_TEXT ("http:");
-constexpr size_t http_size = sizeof (http) / sizeof (http[0]) - 1;
+constexpr size_t http_size = std::size (http) - 1;
 constexpr ACE_TCHAR ftp[] = ACE_TEXT ("ftp:");
-constexpr size_t ftp_size = sizeof (ftp) / sizeof (ftp[0]) - 1;
+constexpr size_t ftp_size = std::size (ftp) - 1;
 constexpr ACE_TCHAR mailto[] = ACE_TEXT ("mailto:");
-constexpr size_t mailto_size = sizeof (mailto) / sizeof (mailto[0]) - 1;
+constexpr size_t mailto_size = std::size (mailto) - 1;
 
 constexpr ACE_TCHAR file[] = ACE_TEXT ("file:");
-constexpr size_t file_size = sizeof (file) / sizeof (file[0]) - 1;
+constexpr size_t file_size = std::size (file) - 1;
 constexpr ACE_TCHAR afs[] = ACE_TEXT ("afs:");
-constexpr size_t afs_size = sizeof (afs) / sizeof (afs[0]) - 1;
+constexpr size_t afs_size = std::size (afs) - 1;
 constexpr ACE_TCHAR news[] = ACE_TEXT ("news:");
-constexpr size_t news_size = sizeof (news) / sizeof (news[0]) - 1;
+constexpr size_t news_size = std::size (news) - 1;
 constexpr ACE_TCHAR nntp[] = ACE_TEXT ("nntp:");
-constexpr size_t nntp_size = sizeof (nntp) / sizeof (nntp[0]) - 1;
+constexpr size_t nntp_size = std::size (nntp) - 1;
 constexpr ACE_TCHAR cid[] = ACE_TEXT ("cid:");
-constexpr size_t cid_size = sizeof (cid) / sizeof (cid[0]) - 1;
+constexpr size_t cid_size = std::size (cid) - 1;
 constexpr ACE_TCHAR mid[] = ACE_TEXT ("mid:");
-constexpr size_t mid_size = sizeof (mid) / sizeof (mid[0]) - 1;
+constexpr size_t mid_size = std::size (mid) - 1;
 constexpr ACE_TCHAR wais[] = ACE_TEXT ("wais:");
-constexpr size_t wais_size = sizeof (wais) / sizeof (wais[0]) - 1;
+constexpr size_t wais_size = std::size (wais) - 1;
 constexpr ACE_TCHAR prospero[] = ACE_TEXT ("prospero:");
-constexpr size_t prospero_size = sizeof (prospero) / sizeof (prospero[0]) - 1;
+constexpr size_t prospero_size = std::size (prospero) - 1;
 constexpr ACE_TCHAR telnet[] = ACE_TEXT ("telnet:");
-constexpr size_t telnet_size = sizeof (telnet) / sizeof (telnet[0]) - 1;
+constexpr size_t telnet_size = std::size (telnet) - 1;
 constexpr ACE_TCHAR rlogin[] = ACE_TEXT ("rlogin:");
-constexpr size_t rlogin_size = sizeof (rlogin) / sizeof (rlogin[0]) - 1;
+constexpr size_t rlogin_size = std::size (rlogin) - 1;
 constexpr ACE_TCHAR tn3270[] = ACE_TEXT ("tn3270:");
-constexpr size_t tn3270_size = sizeof (tn3270) / sizeof (tn3270[0]) - 1;
+constexpr size_t tn3270_size = std::size (tn3270) - 1;
 constexpr ACE_TCHAR gopher[] = ACE_TEXT ("gopher:");
-constexpr size_t gopher_size = sizeof (gopher) / sizeof (gopher[0]) - 1;
+constexpr size_t gopher_size = std::size (gopher) - 1;
 
 ACE_URL_Addr::ACE_URL_Addr ()
   = default;

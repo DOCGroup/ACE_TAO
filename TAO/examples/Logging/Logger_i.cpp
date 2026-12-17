@@ -6,6 +6,7 @@
 #include "ace/Log_Record.h"
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
+#include <iterator>
 
 Logger_ptr
 Logger_Factory_i::make_logger (char const *name)
@@ -157,7 +158,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
 
   ACE_OS::strsncpy (namebuf,
                     ACE_TEXT_CHAR_TO_TCHAR (addy.get_host_addr ()),
-                    sizeof namebuf / sizeof *namebuf);
+                    std::size (namebuf));
 
   u_long const verb_level = verbosity_conversion (verbosity);
 

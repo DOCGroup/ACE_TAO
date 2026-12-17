@@ -7,6 +7,7 @@
 #include "ace/Sched_Params.h"
 
 #include <string>
+#include <iterator>
 
 #define TETFSF(flag)  { #flag, flag }
 TAO_EC_Thread_Flags::Supported_Flag TAO_EC_Thread_Flags::supported_flags_[] = {
@@ -54,7 +55,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
       return;
     }
 
-  constexpr size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
+  constexpr size_t num_flags = std::size (supported_flags_);
   std::string s (syms);
 
   char const * const SEPARATORS = " |"; // this should probably be at class level

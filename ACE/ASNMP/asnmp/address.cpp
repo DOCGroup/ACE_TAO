@@ -36,6 +36,7 @@
 #include <cstdio>
 #include <memory>
 #include <new>
+#include <iterator>
 
 //======== Abstract Address Class Implementation ==================
 
@@ -477,7 +478,7 @@ int IpAddress::parse_address( char const *inaddr)
         // now lets check out the dotted string
         ACE_OS::strsncpy (ds,
                           ACE_OS::inet_ntoa (ipAddr),
-                          sizeof ds / sizeof *ds);
+                          std::size (ds));
 
         if ( !parse_dotted_ipstring( ds))
         {
@@ -487,7 +488,7 @@ int IpAddress::parse_address( char const *inaddr)
         // save the friendly name
         ACE_OS::strsncpy (iv_friendly_name_,
                           inaddr,
-                          sizeof this->iv_friendly_name_ / sizeof *this->iv_friendly_name_);
+                          std::size (this->iv_friendly_name_));
     }    // end if lookup result
     else {
       iv_friendly_name_status_ = rc;

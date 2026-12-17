@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Synch.h"
 #include "testC.h"
+#include <iterator>
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
@@ -1314,7 +1315,7 @@ int test_exceptions (::Test::A_ptr server)
   };
 
   for (unsigned int i {};
-       i < sizeof (all) / sizeof (::Test::string_field);
+       i < std::size (all);
        ++i)
     {
       try

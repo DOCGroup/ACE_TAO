@@ -1,6 +1,7 @@
 // Defines the Internet domain address family address format.
 
 #include "ace/ATM_Addr.h"
+#include <iterator>
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
@@ -373,7 +374,7 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
   ACE_TCHAR buffer[MAXNAMELEN + 1];
   size_t const required_len = ATM_ADDR_SIZE * 3;
 
-  if (required_len > sizeof (buffer) / sizeof (buffer[0]) ||
+  if (required_len > std::size (buffer) ||
       addrlen < required_len)
     {
       return -1;

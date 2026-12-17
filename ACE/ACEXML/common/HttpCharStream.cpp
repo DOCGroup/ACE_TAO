@@ -10,6 +10,7 @@
 #include "ACEXML/common/HttpCharStream.h"
 #include "ACEXML/common/Encoding.h"
 #include <memory>
+#include <iterator>
 
 /* Header FSM states. */
 constexpr int HDST_LINE1_PROTOCOL = 0;
@@ -363,7 +364,7 @@ ACEXML_HttpCharStream::determine_encoding ()
   }
 
   char input[4] {};
-  size_t const len = sizeof (input) / sizeof (input[0]);
+  size_t const len = std::size (input);
 
   size_t i {};
   for (; i < len && input[i] != static_cast<char> (EOF); ++i)

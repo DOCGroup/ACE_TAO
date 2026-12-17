@@ -2,6 +2,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 #include <memory>
+#include <iterator>
 
 void test_http_addr ();
 void test_ftp_addr ();
@@ -149,7 +150,7 @@ void test_http_addr ()
   static ACE_TCHAR const *const addresses[] = {
     HTTP_TEST_ARRAY
   };
-  static constexpr int naddresses = sizeof (addresses) / sizeof (addresses[0]);
+  static constexpr int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_HTTP_Addr addr;
@@ -189,7 +190,7 @@ void test_ftp_addr ()
   static ACE_TCHAR const *const addresses[] = {
     FTP_TEST_ARRAY
   };
-  static constexpr int naddresses = sizeof (addresses) / sizeof (addresses[0]);
+  static constexpr int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_FTP_Addr addr;
@@ -229,7 +230,7 @@ void test_mailto_addr ()
   static ACE_TCHAR const *const addresses[] = {
     MAILTO_TEST_ARRAY
   };
-  static constexpr int naddresses = sizeof (addresses) / sizeof (addresses[0]);
+  static constexpr int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       ACE_Mailto_Addr addr;
@@ -272,7 +273,7 @@ void test_url_addr ()
     MAILTO_TEST_ARRAY,
     URL_TEST_ARRAY
   };
-  static constexpr int naddresses = sizeof (addresses) / sizeof (addresses[0]);
+  static constexpr int naddresses = std::size (addresses);
   for (int i = 0; i < naddresses; ++i)
     {
       std::unique_ptr<ACE_URL_Addr> const addr {

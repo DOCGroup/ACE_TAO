@@ -20,6 +20,7 @@
 #include <iostream>
 #include <sstream>
 #include <utility>
+#include <iterator>
 
 using std::string;
 
@@ -79,7 +80,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strsncpy (buffer, curDir.c_str (), sizeof buffer / sizeof *buffer);
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
               else
@@ -93,7 +94,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strsncpy (buffer, curDir.c_str (), sizeof buffer / sizeof *buffer);
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
 

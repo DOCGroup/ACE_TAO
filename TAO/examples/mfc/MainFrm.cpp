@@ -5,6 +5,7 @@
 #include "server.h"
 
 #include "MainFrm.h"
+#include <iterator>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -61,7 +62,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
   if (!m_wndStatusBar.Create(this) ||
       !m_wndStatusBar.SetIndicators(indicators,
-                                    sizeof(indicators)/sizeof(UINT)))
+                                    std::size (indicators)))
     {
       TRACE0("Failed to create status bar\n");
       return -1;      // fail to create

@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/BSD_Network_Interface_Monitor.h"
+#include <iterator>
 
 #if defined (__NetBSD__) || defined (__OpenBSD__)
 
@@ -94,7 +95,7 @@ namespace ACE
 #else
           ACE_OS::strsncpy (ifdr.ifdr_name,
                             ifa->ifa_name,
-                            sizeof ifdr.ifdr_name / sizeof *ifdr.ifdr_name);
+                            std::size (ifdr.ifdr_name));
 #endif
           if (ACE_OS::ioctl (fd, SIOCGIFDATA, &ifdr) == -1)
             {

@@ -17,6 +17,7 @@
 #include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/OS_NS_time.h"
+#include <iterator>
 
 template <class TASK>
 class Logrec_Module : public ACE_Module<ACE_SYNCH>
@@ -311,7 +312,7 @@ public:
     time_t time_secs (secs);
     ACE_OS::ctime_r (&time_secs,
                      timestamp_t,
-                     sizeof timestamp_t / sizeof (ACE_TCHAR));
+                     std::size (timestamp_t));
     std::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
     mblk->size (26); // Max size of ctime_r() string.
     mblk->reset ();

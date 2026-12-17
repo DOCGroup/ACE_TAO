@@ -17,6 +17,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 #include <utility>
+#include <iterator>
 
 static int
 test (ACE_Configuration *config,
@@ -441,7 +442,7 @@ test_ini_whitespace ()
                                      ACE_TEXT ("One"), ACE_TEXT ("Trimmed") };
   ACE_TCHAR const *const expected[] = { ACE_TEXT (""), ACE_TEXT (""),
                                         ACE_TEXT ("x"), ACE_TEXT ("value") };
-  for (size_t i = 0; i < sizeof names / sizeof names[0]; ++i)
+  for (size_t i = 0; i < std::size (names); ++i)
     {
       ACE_TString value;
       if (config.get_string_value (section, names[i], value) != 0 ||
@@ -1868,7 +1869,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
     {
       ACE_OS::strsncpy (pszString,
                         StringValue.c_str (),
-                        sizeof pszString / sizeof *pszString);
+                        std::size (pszString));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1900,7 +1901,7 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
     {
       ACE_OS::strsncpy (pszString,
                         StringValue.c_str (),
-                        sizeof pszString / sizeof *pszString);
+                        std::size (pszString));
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
            ++pSrc)

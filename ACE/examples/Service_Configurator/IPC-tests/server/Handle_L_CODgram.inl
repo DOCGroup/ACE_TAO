@@ -71,7 +71,7 @@ Handle_L_CODgram::init (int argc, ACE_TCHAR *argv[])
 
   ACE_OS::strsncpy (this->rendezvous,
                     r,
-                    sizeof this->rendezvous / sizeof *this->rendezvous);
+                    std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sucd.set (this->rendezvous);
   if (this->open (sucd) == -1)

@@ -10,6 +10,7 @@
 #include "ace/Array_Map.h"
 
 #include <algorithm>
+#include <iterator>
 //#include <map>  /* For STL portability testing. */
 
 static char const letters[] =
@@ -29,8 +30,8 @@ static ACE_TString const words[] =
     ACE_TEXT ("!")         // !
   };
 
-static size_t const letters_len = sizeof (letters) / sizeof (letters[0]);
-static size_t const words_len   = sizeof (words)   / sizeof (words[0]);
+static size_t const letters_len = std::size (letters);
+static size_t const words_len   = std::size (words);
 
 bool
 insertion_removal_test ()
@@ -42,7 +43,7 @@ insertion_removal_test ()
   ACE_TEST_ASSERT (phonetic[0] == phonetic[1]);  // Sanity check.
 
   static size_t const phonetic_len =
-    sizeof (phonetic) / sizeof (phonetic[0]);
+    std::size (phonetic);
 
   unsigned int count = 1;
 
@@ -113,7 +114,7 @@ insertion_removal_test ()
     }
 
   Map::value_type values[letters_len];
-  size_t const values_len = sizeof (values) / sizeof (values[0]);
+  size_t const values_len = std::size (values);
 
   ACE_TString const * word = words;
   char const * letter = letters;

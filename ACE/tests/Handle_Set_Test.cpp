@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <utility>
+#include <iterator>
 
 static ACE_HANDLE
 make_handle (int value)
@@ -49,7 +50,7 @@ check_contents (ACE_Handle_Set &handle_set,
     }
 
   bool seen[8] {};
-  ACE_TEST_ASSERT (count <= sizeof seen / sizeof seen[0]);
+  ACE_TEST_ASSERT (count <= std::size (seen));
   size_t found {};
   ACE_Handle_Set_Iterator iter (handle_set);
   for (ACE_HANDLE handle = iter (); handle != ACE_INVALID_HANDLE; handle = iter ())

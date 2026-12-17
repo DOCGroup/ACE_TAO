@@ -13,6 +13,7 @@
 #include "ace/SString.h"
 
 #include <cstring>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -1038,7 +1039,7 @@ TAO_Repository_i::pkind_to_string (CORBA::PrimitiveKind pkind) const
 u_int
 TAO_Repository_i::num_pkinds () const
 {
-  return sizeof (TAO_Repository_i::TAO_IFR_primitive_kinds) / sizeof (char*);
+  return std::size (TAO_Repository_i::TAO_IFR_primitive_kinds);
 }
 
 // For debugging use only.

@@ -41,6 +41,7 @@
 
 #include <memory>
 #include <new>
+#include <iterator>
 
 #if defined(USE_GETRUSAGE) && !defined(ACE_HAS_GETRUSAGE)
 #error "Can't define USE_GETRUSAGE on this platform."
@@ -899,7 +900,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     { 'n', &niter, validiters },
   };
 
-  int const n = sizeof(opts)/sizeof(opts[0]);
+  int const n = std::size (opts);
 
   int opt;
   while ((opt = get_opt ()) != EOF)

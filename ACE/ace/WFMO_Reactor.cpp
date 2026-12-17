@@ -1,4 +1,5 @@
 #include "ace/WFMO_Reactor.h"
+#include <iterator>
 
 #if defined (ACE_WIN32)
 
@@ -1912,7 +1913,7 @@ ACE_WFMO_Reactor::ok_to_wait (ACE_Time_Value *max_wait_time,
   DWORD result = 0;
   while (true)
     {
-      result = ::WaitForMultipleObjectsEx (sizeof this->atomic_wait_array_ / sizeof (ACE_HANDLE),
+      result = ::WaitForMultipleObjectsEx (std::size (this->atomic_wait_array_),
                                            this->atomic_wait_array_,
                                            TRUE,
                                            timeout,

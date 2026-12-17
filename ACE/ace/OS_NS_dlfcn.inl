@@ -72,7 +72,7 @@ ACE_OS::dlerror ()
                           ::GetLastError (),
                           0,
                           buf,
-                          sizeof buf / sizeof buf[0],
+                          std::size (buf),
                           nullptr);
   return buf;
 # else

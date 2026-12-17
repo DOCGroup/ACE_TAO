@@ -32,6 +32,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_ctype.h"
+#include <iterator>
 
 TAO_IDL_BE_Export BE_GlobalData *be_global {};
 
@@ -98,7 +99,7 @@ be_change_idl_file_extension (std::string const& idl_file,
     ".PIDL"
   };
 
-  constexpr size_t nextensions = sizeof (extensions) / sizeof (extensions[0]);
+  constexpr size_t nextensions = std::size (extensions);
 
   for (size_t k = 0; k < nextensions; ++k)
     {

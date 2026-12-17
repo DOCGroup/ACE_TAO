@@ -1,4 +1,5 @@
 #include "tao/PI/PI_ORBInitializer.h"
+#include <iterator>
 
 #if TAO_HAS_INTERCEPTORS == 1
 
@@ -50,7 +51,7 @@ TAO_PI_ORBInitializer::register_policy_factories (
     PortableInterceptor::PROCESSING_MODE_POLICY_TYPE
   };
 
-  CORBA::PolicyType const *end = type + sizeof (type) / sizeof (type[0]);
+  CORBA::PolicyType const *end = type + std::size (type);
 
   for (CORBA::PolicyType const *i = type; i != end; ++i)
     {

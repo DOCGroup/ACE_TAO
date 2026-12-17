@@ -6,6 +6,7 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/sys/os_socket.h"
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/FILE_Addr.inl"
@@ -16,7 +17,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_FILE_Addr)
 
 ACE_FILE_Addr::ACE_FILE_Addr ()
-  : ACE_Addr (AF_FILE, sizeof this->filename_ / sizeof (ACE_TCHAR))
+  : ACE_Addr (AF_FILE, std::size (this->filename_))
 {
   this->filename_[0] = '\0';
 }
