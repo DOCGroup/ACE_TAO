@@ -157,7 +157,7 @@ ACE_Name_Proxy::recv_reply (ACE_Name_Request &reply)
 
   // Receive the rest of the request message.
   // @@ beware of blocking read!!!.
-  n = this->peer_.recv ((void *) (((char *) &reply) + sizeof (ACE_UINT32)),
+  n = this->peer_.recv ((void *) ((reinterpret_cast<char *> (&reply)) + sizeof (ACE_UINT32)),
                         length - sizeof (ACE_UINT32));
 
   // Subtract off the size of the part we skipped over...

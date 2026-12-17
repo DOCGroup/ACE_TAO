@@ -57,7 +57,7 @@ TAO_Log_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
         {
           TAO_ETCL_Literal_Constraint top;
           this->queue_.dequeue_head (top);
-          result = (CORBA::Boolean) top;
+          result = static_cast<CORBA::Boolean> (top);
         }
     }
 
@@ -158,24 +158,24 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 switch (disc_kind)
                 {
                   case CORBA::tk_boolean:
-                    disc_any <<= CORBA::Any::from_boolean ((CORBA::Boolean) disc_val);
+                    disc_any <<= CORBA::Any::from_boolean (static_cast<CORBA::Boolean> (disc_val));
                     break;
                   case CORBA::tk_short:
-                    disc_any <<= (CORBA::Short) ((CORBA::Long) disc_val);
+                    disc_any <<= static_cast<CORBA::Short> (static_cast<CORBA::Long> (disc_val));
                     break;
                   case CORBA::tk_ushort:
-                    disc_any <<= (CORBA::UShort) ((CORBA::ULong) disc_val);
+                    disc_any <<= static_cast<CORBA::UShort> (static_cast<CORBA::ULong> (disc_val));
                     break;
                   case CORBA::tk_long:
-                    disc_any <<= (CORBA::Long) disc_val;
+                    disc_any <<= static_cast<CORBA::Long> (disc_val);
                     break;
                   case CORBA::tk_ulong:
-                    disc_any <<= (CORBA::ULong) disc_val;
+                    disc_any <<= static_cast<CORBA::ULong> (disc_val);
                     break;
                   case CORBA::tk_enum:
                     {
                       TAO_OutputCDR cdr;
-                      cdr.write_ulong ((CORBA::ULong) disc_val);
+                      cdr.write_ulong (static_cast<CORBA::ULong> (disc_val));
                       TAO_InputCDR in_cdr (cdr);
                       TAO::Unknown_IDL_Type *unk {};
                       ACE_NEW_RETURN (unk,
@@ -214,7 +214,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
               }
             case ETCL_STRING:
               {
-                char const *name = (char const *) disc_val;
+                char const *name = static_cast<char const *> (disc_val);
                 CORBA::ULong count =
                   tc->member_count ();
 
@@ -284,7 +284,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
       DynamicAny::DynAny_var member;
       CORBA::Boolean success = 0;
-      CORBA::ULong slot = (CORBA::ULong) *pos->integer ();
+      CORBA::ULong slot = static_cast<CORBA::ULong> (*pos->integer ());
 
       switch (kind)
       {
@@ -405,7 +405,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
       DynamicAny::DynAny_var member;
       CORBA::Boolean success = 0;
-      CORBA::ULong slot = (CORBA::ULong) *array->integer ();
+      CORBA::ULong slot = static_cast<CORBA::ULong> (*array->integer ());
 
       switch (kind)
       {
@@ -638,7 +638,7 @@ TAO_Log_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
       TAO_ETCL_Literal_Constraint top;
       this->queue_.dequeue_head (top);
 
-      char const *value = (char const *) top;
+      char const *value = static_cast<char const *> (top);
       ACE_CString key (value, 0, false);
 
       CORBA::Boolean result = (this->property_lookup_.find (key) == 0);
@@ -667,7 +667,7 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
       {
         case ETCL_NOT:
           this->queue_.dequeue_head (subexpr_result);
-          result = ! (CORBA::Boolean) subexpr_result;
+          result = ! static_cast<CORBA::Boolean> (subexpr_result);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return 0;
         case ETCL_MINUS:
@@ -737,7 +737,7 @@ TAO_Log_Constraint_Visitor::visit_or (
     {
       TAO_ETCL_Literal_Constraint lhs_result;
       this->queue_.dequeue_head (lhs_result);
-      result = (CORBA::Boolean) lhs_result;
+      result = static_cast<CORBA::Boolean> (lhs_result);
 
       // Short-circuiting OR.
       if (result == 0)
@@ -748,7 +748,7 @@ TAO_Log_Constraint_Visitor::visit_or (
             {
               TAO_ETCL_Literal_Constraint rhs_result;
               this->queue_.dequeue_head (rhs_result);
-              result = (CORBA::Boolean) rhs_result;
+              result = static_cast<CORBA::Boolean> (rhs_result);
               return_value = 0;
             }
         }
@@ -778,7 +778,7 @@ TAO_Log_Constraint_Visitor::visit_and (
     {
       TAO_ETCL_Literal_Constraint lhs_result;
       this->queue_.dequeue_head (lhs_result);
-      result = (CORBA::Boolean) lhs_result;
+      result = static_cast<CORBA::Boolean> (lhs_result);
 
       // Short-circuiting AND.
       if (result == 1)
@@ -789,7 +789,7 @@ TAO_Log_Constraint_Visitor::visit_and (
             {
               TAO_ETCL_Literal_Constraint rhs_result;
               this->queue_.dequeue_head (rhs_result);
-              result = (CORBA::Boolean) rhs_result;
+              result = static_cast<CORBA::Boolean> (rhs_result);
               return_value = 0;
             }
         }
@@ -897,8 +897,8 @@ TAO_Log_Constraint_Visitor::visit_twiddle (
           TAO_ETCL_Literal_Constraint right;
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
-            (ACE_OS::strstr ((char const *) left,
-                             (char const *) right) != nullptr);
+            (ACE_OS::strstr (static_cast<char const *> (left),
+                             static_cast<char const *> (right)) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }

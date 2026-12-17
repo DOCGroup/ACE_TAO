@@ -3,7 +3,7 @@
 UIPMC_Object_Impl::UIPMC_Object_Impl (CORBA::ORB_ptr orb,
                                       CORBA::ULong num_threads)
   : orb_ (CORBA::ORB::_duplicate (orb))
-  , barrier_ ((unsigned int) num_threads)
+  , barrier_ (static_cast<unsigned int> (num_threads))
   , lock_ ()
 {
 }

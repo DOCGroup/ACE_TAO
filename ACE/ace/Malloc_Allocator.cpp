@@ -122,7 +122,7 @@ ACE_New_Allocator::free (void *ptr)
 #ifdef ACE_FACE_SAFETY_BASE
   ACE_UNUSED_ARG (ptr);
 #else
-  delete [] (char *) ptr;
+  delete [] static_cast<char *> (ptr);
 #endif
 }
 

@@ -49,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 static ACE_THR_FUNC_RETURN svc (void *arg)
 {
-  CORBA::ORB_ptr orb = (CORBA::ORB_ptr)arg;
+  CORBA::ORB_ptr orb = static_cast<CORBA::ORB_ptr> (arg);
 
   try
     {

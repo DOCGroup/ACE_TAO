@@ -293,11 +293,11 @@ run_main (int, ACE_TCHAR *[])
 
   // Test whether some times in the past and the future are correctly converted to year/month, no need to check
   // day/time as that could be challenging due to timezones.
-  ACE_Time_Value dt20250726 ((time_t)1753519444);
+  ACE_Time_Value dt20250726 (static_cast<time_t> (1753519444));
   ret += test_year_month (dt20250726, 2025, 7);
-  ACE_Time_Value dt20370726 ((time_t)2132203444);
+  ACE_Time_Value dt20370726 (static_cast<time_t> (2132203444));
   ret += test_year_month (dt20370726, 2037, 7);
-  ACE_Time_Value dt20570726 ((time_t)2763355444);
+  ACE_Time_Value dt20570726 (static_cast<time_t> (2763355444));
   ret += test_year_month (dt20570726, 2057, 7);
   ACE_END_TEST;
 

@@ -38,7 +38,7 @@ size_t
 ACE_URL_Property::encode (void *buf) const
 {
   size_t blen = ACE_WString_Helper::encode (buf, this->name_);
-  blen += ACE_WString_Helper::encode ((void *) ((char *) buf + blen),
+  blen += ACE_WString_Helper::encode ((void *) (static_cast<char *> (buf) + blen),
                                       this->value_);
   return blen;
 }
@@ -46,8 +46,8 @@ ACE_URL_Property::encode (void *buf) const
 size_t
 ACE_URL_Property::decode (void *buf)
 {
-  char *cbuf = (char *) buf;
-  size_t len = ACE_WString_Helper::decode (buf);
+  char *cbuf = static_cast<char *> (buf);
+  size_t len = ACE_WString_Helper::decode(buf);
   this->name ((ACE_UINT16 *) cbuf);
 
   cbuf += len;
@@ -91,10 +91,10 @@ ACE_URL_Offer::encode (void *buf) const
   *s_buf = htonl (this->prop_.size ());
 
   size_t len = sizeof (ACE_UINT32);
-  len += ACE_WString_Helper::encode ((void *) ((char *) buf + len),
+  len += ACE_WString_Helper::encode ((void *) (static_cast<char *> (buf) + len),
                                      this->url_);
 
-  len += ::ace_array_encode ((void *) ((char *) buf + len),
+  len += ::ace_array_encode ((void *) (static_cast<char *> (buf) + len),
                              this->prop_);
   return len;
 }
@@ -103,14 +103,14 @@ size_t
 ACE_URL_Offer::decode (void *buf)
 {
   size_t len = sizeof (ACE_UINT32);
-  size_t a_size = (size_t) ntohl (*(ACE_UINT32 *) buf);
-  len += ACE_WString_Helper::decode ((void *) ((char *) buf + len));
-  this->url ((ACE_UINT16 *) ((char *) buf + len));
+  size_t a_size = static_cast<size_t> (ntohl (*(ACE_UINT32 *) buf));
+  len += ACE_WString_Helper::decode ((void *) (static_cast<char *> (buf) + len));
+  this->url ((ACE_UINT16 *) (static_cast<char *> (buf) + len));
 
   ACE_URL_Property_Seq prop_seq (a_size);
   this->url_properties (prop_seq);
 
-  len += ::ace_array_decode ((void *)((char *) buf + len),
+  len += ::ace_array_decode ((void *)(static_cast<char *> (buf) + len),
                              this->prop_);
   return len;
 }

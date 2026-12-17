@@ -34,7 +34,7 @@ static int abandon = 1;
 static ACE_THR_FUNC_RETURN
 worker (void *data)
 {
-  Event_Handler *handler = (Event_Handler *) data;
+  Event_Handler *handler = static_cast<Event_Handler *> (data);
 
   handler->handle_.signal ();
   handler->mutex_->acquire ();

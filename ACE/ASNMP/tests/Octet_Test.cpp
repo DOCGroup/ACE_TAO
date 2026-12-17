@@ -121,7 +121,7 @@ static void TestOctet()
   o6 = "";
   o6 += str;
   o6 += '#';
-  ACE_ASSERT(o6[0] == (SmiBYTE) 'A');
+  ACE_ASSERT(o6[0] == static_cast<SmiBYTE> ('A'));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o6(\"str\") [%s]\n",
     o6.to_string()));
 

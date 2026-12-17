@@ -85,12 +85,12 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
         }
 
       this->process_lock_ =
-        (ACE_mutex_t *) ACE_OS::mmap (nullptr,
+        static_cast<ACE_mutex_t *> (ACE_OS::mmap (nullptr,
                                       sizeof (ACE_mutex_t),
                                       PROT_RDWR,
                                       MAP_SHARED,
                                       fd,
-                                      0);
+                                      0));
       ACE_OS::close (fd);
       if (this->process_lock_ == MAP_FAILED)
         return;
@@ -118,9 +118,9 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
           size_t const un_len = (ACE_UNIQUE_NAME_LEN + 1) * sizeof (ACE_TCHAR);
           ACE_TCHAR *const un =
 # ifdef ACE_HAS_ALLOC_HOOKS
-            (ACE_TCHAR *) ACE_Allocator::instance ()->malloc (un_len);
+            static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (un_len));
 # else
-            (ACE_TCHAR *) ACE_OS::malloc (un_len);
+            static_cast<ACE_TCHAR *> (ACE_OS::malloc (un_len));
 # endif /* ACE_HAS_ALLOC_HOOKS */
           un[0] = ACE_TEXT ('/');
           ACE_OS::unique_name (this, un + 1, ACE_UNIQUE_NAME_LEN);
