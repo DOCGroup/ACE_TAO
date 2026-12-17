@@ -190,8 +190,7 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            bool reactor_thread =
-              ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            bool const reactor_thread = ACE_OS::thr_equal (ACE_Thread::self (), tid);
 
             if (this->connected_)
               {
@@ -450,8 +449,7 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            use_reactor =
-              ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            use_reactor = ACE_OS::thr_equal (ACE_Thread::self (), tid);
           }
 
         // set notification strategy if reactive

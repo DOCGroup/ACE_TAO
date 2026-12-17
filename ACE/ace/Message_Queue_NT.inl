@@ -35,7 +35,7 @@ ACE_Message_Queue_NT::is_empty ()
   ACE_TRACE ("ACE_Message_Queue_NT::is_empty");
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, false);
 
-  return this->cur_bytes_ > 0 || this->cur_count_ > 0 ? false : true;
+  return this->cur_bytes_ == 0 && this->cur_count_ == 0;
 }
 
 ACE_INLINE size_t
