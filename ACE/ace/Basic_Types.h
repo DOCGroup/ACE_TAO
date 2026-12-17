@@ -66,47 +66,14 @@
 # endif
 
 #ifdef ACE_LACKS_INTPTR_T
-# include "ace/If_Then_Else.h"
+# include <type_traits>
 
-// This intptr_t typedef is here instead of
-// <ace/os_include/os_inttypes.h> since it depends on the template
-// metaprogramming in <ace/If_Then_Else.h>.
+// Select an integer with the compiler's pointer width on this platform.
+using intptr_t = std::conditional_t<sizeof (void *) == sizeof (int), int,
+                 std::conditional_t<sizeof (void *) == sizeof (long), long,
+                 std::conditional_t<sizeof (void *) == sizeof (long long), long long, void>>>;
 
-// We could compare ACE_SIZEOF_VOID_P against ACE_SIZEOF_LONG, etc.
-// However, that depends on the ACE preprocessor symbol definitions in
-// the platform-specific configuration header being correct.
-// The template meta-programming approach we take below,
-// i.e. determining the type at compile-time rather than at
-// preprocessing-time, will work for all platforms, and does not
-// depend on ACE developer-defined configuration parameters.
-using intptr_t = ACE::If_Then_Else<
-  (sizeof (void*) == sizeof (signed int)),
-  signed int,
-  ACE::If_Then_Else<
-    (sizeof (void*) == sizeof (signed long)),
-    signed long,
-    ACE::If_Then_Else<
-      (sizeof (void*) == sizeof (signed long long)),
-      signed long long,
-      void /* Unknown. Force an invalid type */
-      >::result_type
-    >::result_type
-  >::result_type;
-
-using uintptr_t = ACE::If_Then_Else<
-  (sizeof (void*) == sizeof (unsigned int)),
-  unsigned int,
-  ACE::If_Then_Else<
-    (sizeof (void*) == sizeof (unsigned long)),
-    unsigned long,
-    ACE::If_Then_Else<
-      (sizeof (void*) == sizeof (unsigned long long)),
-      unsigned long long,
-      void /* Unknown. Force an invalid type */
-      >::result_type
-    >::result_type
-  >::result_type;
-
+using uintptr_t = std::make_unsigned_t<intptr_t>;
 #endif  /* ACE_LACKS_INTPTR_T */
 
 // A char always has 1 byte, by definition.

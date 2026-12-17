@@ -9,7 +9,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include <limits>
-#include "ace/If_Then_Else.h"
+#include <type_traits>
 #include "ace/OS_NS_math.h"
 #include "ace/Time_Policy.h"
 #include <iomanip>
@@ -225,7 +225,7 @@ ACE_Time_Value::operator *= (double d)
   // Since this is a costly operation, we try to detect as soon as
   // possible if we are having a saturation in order to abort the rest
   // of the computation.
-  using float_type = ACE::If_Then_Else<(sizeof(double) > sizeof(time_t)), double, long double>::result_type;
+  using float_type = std::conditional_t<(sizeof (double) > sizeof (time_t)), double, long double>;
 
   float_type sec_total = static_cast<float_type> (this->sec());
   sec_total *= d;
