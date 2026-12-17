@@ -10,15 +10,15 @@
 #ifndef ACE_TESTS_MAP_TEST_H
 #define ACE_TESTS_MAP_TEST_H
 
-#include "ace/OS_NS_string.h"
+#include "ace/Active_Map_Manager.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Active_Map_Manager.h"
 #include "ace/Containers.h"
 
+#include <cstring>
 #include <memory>
 
 // Key data type.
@@ -34,10 +34,7 @@ using KEY = ACE_Array<char>;
 class Key_Generator
 {
 public:
-  Key_Generator ()
-    : counter_ (0)
-    {
-    }
+  Key_Generator () = default;
 
   int operator() (KEY &key)
     {
@@ -51,14 +48,14 @@ public:
       key.size (counter_key_size + original_size);
 
       // Add new key data.
-      ACE_OS::memcpy (std::addressof (key[original_size]), &++this->counter_, counter_key_size);
+      std::memcpy (std::addressof (key[original_size]), &++this->counter_, counter_key_size);
 
       // Success.
       return 0;
     }
 
 private:
-  u_long counter_;
+  u_long counter_ {};
 };
 
 class Hash_Key
@@ -71,7 +68,7 @@ public:
       size_t counter_key_size = sizeof (u_long);
 
       // Copy system key from user key.
-      ACE_OS::memcpy (&value, std::addressof (key[key.size () - counter_key_size]), sizeof value);
+      std::memcpy (&value, std::addressof (key[key.size () - counter_key_size]), sizeof value);
 
       // Return the system key value as the hash value.
       return value;

@@ -11,6 +11,8 @@
 #include "ace/Argv_Type_Converter.h"
 #include "test_config.h"
 
+#include <array>
+
 static void
 consume_arg (int argc, ACE_TCHAR *argv[])
 {
@@ -61,29 +63,28 @@ test_simple_argv (ACE_TCHAR *argv[])
 static int
 test_argv_type_converter ()
 {
-  char *argv[20];
-  argv[0] = ACE_OS::strdup ("one");
-  argv[1] = ACE_OS::strdup ("two");
-  argv[2] = ACE_OS::strdup ("three");
-  argv[3] = ACE_OS::strdup ("four");
-  argv[4] = nullptr;
-
-  char *save_argv[20];
-  ACE_OS::memcpy (save_argv, argv, sizeof (argv));
+  std::array<char *, 5> argv {
+    ACE_OS::strdup ("one"),
+    ACE_OS::strdup ("two"),
+    ACE_OS::strdup ("three"),
+    ACE_OS::strdup ("four"),
+    nullptr
+  };
+  std::array<char *, 5> const save_argv = argv;
 
   int argc = 4;
 
   {
-    ACE_Argv_Type_Converter ct2 (argc, argv);
+    ACE_Argv_Type_Converter ct2 (argc, argv.data ());
   }
 
   {
-    ACE_Argv_Type_Converter ct (argc, argv);
+    ACE_Argv_Type_Converter ct (argc, argv.data ());
     ct.get_argc (); ct.get_TCHAR_argv ();
     consume_arg ( ct.get_argc (), ct.get_TCHAR_argv ());
   }
   {
-    ACE_Argv_Type_Converter ct3 (argc, argv);
+    ACE_Argv_Type_Converter ct3 (argc, argv.data ());
     ct3.get_argc (); ct3.get_ASCII_argv ();
     consume_arg ( ct3.get_argc (), ct3.get_TCHAR_argv ());
   }
@@ -108,25 +109,24 @@ test_argv_type_converter ()
 static int
 test_argv_type_converter2 ()
 {
-  ACE_TCHAR *argv[20];
-  argv[0] = ACE_OS::strdup (ACE_TEXT ("one"));
-  argv[1] = ACE_OS::strdup (ACE_TEXT ("two"));
-  argv[2] = ACE_OS::strdup (ACE_TEXT ("three"));
-  argv[3] = ACE_OS::strdup (ACE_TEXT ("four"));
-  argv[4] = nullptr;
-
-  ACE_TCHAR *save_argv[20];
-  ACE_OS::memcpy (save_argv, argv, sizeof (argv));
+  std::array<ACE_TCHAR *, 5> argv {
+    ACE_OS::strdup (ACE_TEXT ("one")),
+    ACE_OS::strdup (ACE_TEXT ("two")),
+    ACE_OS::strdup (ACE_TEXT ("three")),
+    ACE_OS::strdup (ACE_TEXT ("four")),
+    nullptr
+  };
+  std::array<ACE_TCHAR *, 5> const save_argv = argv;
 
   int argc = 4;
 
   {
-    ACE_Argv_Type_Converter ct (argc, argv);
+    ACE_Argv_Type_Converter ct (argc, argv.data ());
     ct.get_argc (); ct.get_TCHAR_argv ();
     consume_arg ( ct.get_argc (), ct.get_TCHAR_argv ());
   }
 
-  consume_arg (argc, argv);
+  consume_arg (argc, argv.data ());
 
   {
     for (size_t i = 0; i < 4; ++i)
