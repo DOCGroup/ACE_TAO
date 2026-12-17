@@ -451,7 +451,7 @@ Oid& Oid::operator+=( Oid const &o)
   smival.value.oid.ptr = new_oid;
 
   std::memcpy(&new_oid[smival.value.oid.len],
-             (SmiLPBYTE) o.smival.value.oid.ptr,
+             o.smival.value.oid.ptr,
              (size_t) (o.smival.value.oid.len*sizeof(SmiUINT32)));
 
   smival.value.oid.len += o.smival.value.oid.len;

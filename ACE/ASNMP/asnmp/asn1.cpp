@@ -1107,7 +1107,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
                 u_char[(unsigned)smival->value.string.len]);
         vars->val_len = (int) smival->value.string.len;
         std::memcpy( vars->val.string,
-                   (u_char *) smival->value.string.ptr,
+                   smival->value.string.ptr,
                    static_cast<unsigned> (smival->value.string.len));
       }
       break;
@@ -1154,7 +1154,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.counter64, counter64);
         vars->val_len = sizeof(struct counter64);
         std::memcpy (vars->val.counter64,
-                     (SmiLPCNTR64) &(smival->value.hNumber),
+                     &(smival->value.hNumber),
                      sizeof (SmiCNTR64));
       }
       break;
