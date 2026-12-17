@@ -179,8 +179,8 @@ TAO::ObjectKey::decode_string_to_sequence (
           cp += 3;
         }
       else
-        // Copy it in
         {
+          // Copy it in
           seq[i] = *cp++;
         }
     }

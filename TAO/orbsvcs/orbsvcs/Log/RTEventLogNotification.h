@@ -48,7 +48,6 @@ public:
   TAO_RTEventLogNotification (RtecEventChannelAdmin::EventChannel_ptr event_channel);
   ~TAO_RTEventLogNotification () override;
 
-  /// The skeleton methods.
   void disconnect_push_supplier () override;
 
 protected:

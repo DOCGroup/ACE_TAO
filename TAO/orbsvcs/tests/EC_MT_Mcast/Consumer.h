@@ -19,7 +19,6 @@ public:
   Consumer (Consumer&&) = delete;
   Consumer& operator= (Consumer const&) = delete;
   Consumer& operator= (Consumer&&) = delete;
-  // Constructor
 
   /// Connects to the Event Channel.
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
@@ -30,6 +29,7 @@ public:
 
   // = The RtecEventComm::PushConsumer methods
 
+  // Receives events and disconnect notifications from the Event Channel.
   void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
 

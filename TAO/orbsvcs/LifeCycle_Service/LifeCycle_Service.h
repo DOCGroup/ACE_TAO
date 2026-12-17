@@ -24,7 +24,6 @@
 class Life_Cycle_Service_Server
 {
 public:
-  /// Default constructor
   Life_Cycle_Service_Server ();
 
   Life_Cycle_Service_Server (Life_Cycle_Service_Server const &) = delete;

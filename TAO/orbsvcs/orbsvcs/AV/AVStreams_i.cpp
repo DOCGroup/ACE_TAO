@@ -294,7 +294,6 @@ TAO_Negotiator::negotiate (AVStreams::Negotiator_ptr /* remote_negotiator */,
 
 const int MMDevice_Map_Hash_Key::hash_maximum_ = 10000;
 
-//default constructor.
 MMDevice_Map_Hash_Key::MMDevice_Map_Hash_Key ()
 {
   this->mmdevice_ = AVStreams::MMDevice::_nil ();
@@ -3453,7 +3452,6 @@ TAO_MMDevice::remove_fdev (char const *flow_name)
     }
 }
 
-// destructor.
 TAO_MMDevice::~TAO_MMDevice ()
 {
   delete this->stream_ctrl_;
@@ -3930,7 +3928,6 @@ TAO_FlowConnection::drop (AVStreams::FlowEndPoint_ptr target)
 
 // TAO_FlowEndPoint
 
-//default constructor.
 TAO_FlowEndPoint::TAO_FlowEndPoint ()
   :lock_ (0)
 {
@@ -4545,7 +4542,6 @@ TAO_FlowProducer::set_source_id (CORBA::Long source_id)
 
 // TAO_FlowConsumer
 
-// default constructor.
 TAO_FlowConsumer::TAO_FlowConsumer ()
 {
 }

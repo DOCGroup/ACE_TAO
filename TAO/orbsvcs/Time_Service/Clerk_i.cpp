@@ -10,10 +10,8 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-// Constructor.
 Clerk_i::Clerk_i () = default;
 
-// Destructor.
 Clerk_i::~Clerk_i () = default;
 
 // Reads the Time Service Server iors from a file instead of using a

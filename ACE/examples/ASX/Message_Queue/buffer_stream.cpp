@@ -72,15 +72,18 @@ public:
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
 
+  /// Enqueue a message for processing by svc().
   int put (ACE_Message_Block *mb,
            ACE_Time_Value *tv = nullptr) override;
   // Enqueue the message on the ACE_Message_Queue for subsequent
   // handling in the svc() method.
 
+  /// Receive messages from the producer and write them to standard output.
   int svc () override;
   // Receive message from producer and print to stdout.
 
 private:
+  /// Timeout used while waiting for the next message.
   ACE_Time_Value timeout_ {};
 };
 

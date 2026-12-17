@@ -76,8 +76,6 @@ public:
   ACE_Svc_Handler (ACE_Thread_Manager *thr_mgr = nullptr,
                    ACE_Message_Queue<SYNCH_TRAITS> *mq = nullptr,
                    ACE_Reactor *reactor = ACE_Reactor::instance ());
-
-  /// Destructor.
   ~ACE_Svc_Handler () override;
 
   /// Activate the client handler.  This is typically called by the
@@ -145,14 +143,14 @@ public:
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Default behavior when timeouts occur is to close down the
-  /// <Svc_Handler> by calling <handle_close>.
+  /// @c Svc_Handler by calling @c handle_close.
   int handle_timeout (ACE_Time_Value const &time,
                       void const *) override;
 
-  /// Get the underlying handle associated with the <peer_>.
+  /// Get the underlying handle associated with the @c peer_.
   ACE_HANDLE get_handle () const override;
 
-  /// Set the underlying handle associated with the <peer_>.
+  /// Set the underlying handle associated with the @c peer_.
   void set_handle (ACE_HANDLE) override;
 
   /// Returns the underlying PEER_STREAM.  Used by
@@ -239,7 +237,7 @@ protected:
   bool dynamic_;
 
   /// Keeps track of whether we are in the process of closing (required
-  /// to avoid circular calls to <handle_close>).
+  /// to avoid circular calls to @c handle_close).
   bool closing_ {};
 
   /// Pointer to the connection recycler.
@@ -298,7 +296,7 @@ public:
   virtual int flush ();
 
   /// This method is not currently implemented -- this is where the
-  /// integration with the <Reactor> would occur.
+  /// integration with the @c Reactor would occur.
   int handle_timeout (ACE_Time_Value const &time,
                       void const *) override;
 
@@ -315,7 +313,7 @@ protected:
   /// the buffer.
   size_t maximum_buffer_size_;
 
-  /// Current size in bytes of the <Message_Queue> contents.
+  /// Current size in bytes of the @c Message_Queue contents.
   size_t current_buffer_size_ {};
 
   /// Timeout value used to control when the buffer is flushed.

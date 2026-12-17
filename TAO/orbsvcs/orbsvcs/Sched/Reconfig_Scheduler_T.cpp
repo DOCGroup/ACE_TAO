@@ -32,9 +32,6 @@ extern "C"
 using COMP_FUNC = int (*) (const void *, const void *);
 }
 
-
-// Default constructor.
-
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
 TAO_Reconfig_Scheduler (int enforce_schedule_stability,

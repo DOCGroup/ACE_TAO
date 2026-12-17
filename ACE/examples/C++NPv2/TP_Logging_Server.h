@@ -59,11 +59,11 @@ public:
   TP_Logging_Handler &operator= (TP_Logging_Handler const &) = delete;
   TP_Logging_Handler &operator= (TP_Logging_Handler &&) = delete;
 
-  // Called when input events occur, e.g., connection or data.
+  /// Called when input events occur, e.g., connection or data.
   int handle_input (ACE_HANDLE) override;
 
-  // Called when this object is destroyed, e.g., when it's
-  // removed from a reactor.
+  /// Called when this object is destroyed, e.g., when it's
+  /// removed from a reactor.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 

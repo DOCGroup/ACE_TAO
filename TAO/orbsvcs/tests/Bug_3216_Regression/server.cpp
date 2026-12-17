@@ -82,6 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      // ACE_NEW_RETURN needs a writable raw pointer; the var adopts the initial reference.
       Server_ORBInitializer *temp_initializer {};
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,

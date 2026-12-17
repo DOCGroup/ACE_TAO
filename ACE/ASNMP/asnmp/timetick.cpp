@@ -30,7 +30,6 @@ TimeTicks::TimeTicks( unsigned long const i):SnmpUInt32(i)
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
-// copy constructor
 TimeTicks::TimeTicks (TimeTicks const &t)
   : SnmpUInt32 (t)
 {
@@ -38,7 +37,6 @@ TimeTicks::TimeTicks (TimeTicks const &t)
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
-// destructor
 TimeTicks::~TimeTicks()
 {
 }
@@ -62,7 +60,7 @@ TimeTicks& TimeTicks::operator=( const unsigned long int i)
   return *this;
 }
 
-// overloaded assignment from TimeTicks
+// Overloaded assignment from another TimeTicks value.
 TimeTicks &TimeTicks::operator= (TimeTicks const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;

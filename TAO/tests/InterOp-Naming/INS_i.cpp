@@ -1,12 +1,9 @@
 #include "INS_i.h"
 
-// Constructor
-
 INS_i::INS_i ()
 {
 }
 
-// Destructor
 INS_i::~INS_i ()
 {
 }

@@ -76,8 +76,6 @@ ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
   return 0;
 }
 
-// Copy constructor.
-
 ACE_DEV_Addr::ACE_DEV_Addr (ACE_DEV_Addr const &sa)
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {

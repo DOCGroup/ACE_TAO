@@ -36,7 +36,7 @@ public:
   void logv (Logger::Log_Record const &log_rec,
              Logger::Verbosity_Level verbosity) override;
 
-  /// Writes the <log_rec> to the standard output.
+  /// Writes the @a log_rec to the standard output.
   void log_twoway (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given

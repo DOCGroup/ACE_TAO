@@ -62,6 +62,7 @@ public:
   int fini () override;
   // Destroy the IPC client.
 
+  /// Run the svc.
   virtual int svc ();
 
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;

@@ -23,7 +23,6 @@ class DT_Creator;
 class RTSCHEDTESTLIB_Export Job_i : public POA_Job
 {
  public:
-  /// Constructor
   Job_i (DT_Creator* dt_creator);
 
   ~Job_i () override;
@@ -35,7 +34,7 @@ class RTSCHEDTESTLIB_Export Job_i : public POA_Job
   ACE_CString const & name ();
   ACE_CString const & poa ();
 
-  /// = inteface Job method implementation.
+  /// Implements the Job::work operation.
   void work (CORBA::ULong work,
          CORBA::Short importance) override;
 

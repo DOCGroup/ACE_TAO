@@ -27,12 +27,12 @@ class TAO_FT_Heart_Beat_Enabled_Policy
   , public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_FT_Heart_Beat_Enabled_Policy (CORBA::Boolean const boolean);
 
   TAO_FT_Heart_Beat_Enabled_Policy (
       TAO_FT_Heart_Beat_Enabled_Policy const &rhs);
 
+  /// Helper method for the implementation of CORBA::ORB::create_policy.
   static CORBA::Policy_ptr create (CORBA::Any const &val);
 
   /// Returns a copy of @c *this.

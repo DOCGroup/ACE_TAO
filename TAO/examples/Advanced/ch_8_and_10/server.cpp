@@ -97,8 +97,6 @@ Thermometer_impl (CCS::AssetType anum, char const *location) : m_anum (anum)
     m_ctrl->add_impl (anum, this);   // Add self to controller's map
 }
 
-// Destructor.
-
 Thermometer_impl::
 ~Thermometer_impl ()
 {

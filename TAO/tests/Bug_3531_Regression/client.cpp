@@ -22,7 +22,6 @@ public:
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
-  // ctor
 
   // = The Simple_Server methods.
   char *test_method (Simple_Server_ptr objref) override
@@ -97,7 +96,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // ctor
 
   int svc () override;
   // The thread entry point.

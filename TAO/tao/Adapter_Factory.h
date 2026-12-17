@@ -26,7 +26,6 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Adapter_Factory : public ACE_Service_Object
 {
 public:
-  /// Destructor
   ~TAO_Adapter_Factory () override;
 
   /// Create a new adapter

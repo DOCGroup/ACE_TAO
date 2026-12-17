@@ -166,6 +166,7 @@ Network_Listener::handle_input (ACE_HANDLE handle)
   ACE_DEBUG ((LM_DEBUG, "Remote connection from: "));
   remote_address.dump ();
 
+  // The registered handler deletes itself when the connection closes.
   Network_Handler *handler {};
   ACE_NEW_RETURN (handler, Network_Handler (stream), -1);
 

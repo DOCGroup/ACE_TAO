@@ -2,7 +2,6 @@
 
 MCast_Server_i::MCast_Server_i ()
 {
-  //Constructor.
 }
 
 CORBA::Boolean

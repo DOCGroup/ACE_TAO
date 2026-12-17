@@ -36,7 +36,6 @@ template<typename TYPE>
 class ACE_Abstract_Timer_Queue
 {
 public:
-  /// Destructor
   virtual ~ACE_Abstract_Timer_Queue () = 0;
 
   /// True if queue is empty, else false.

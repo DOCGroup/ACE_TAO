@@ -96,6 +96,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request,
   try
     {
       // Updates the byte order state, if necessary.
+      // ACE_NEW needs a raw output pointer; the CORBA var adopts it immediately.
       TAO_DII_Reply_Handler_ptr rh_ptr {};
       ACE_NEW (rh_ptr, My_DII_Reply_Handler (rph, this->orb_));
       TAO_DII_Reply_Handler_var rh (rh_ptr);

@@ -27,6 +27,7 @@ public:
   Test_Supplier& operator= (Test_Supplier const&) = delete;
   Test_Supplier& operator= (Test_Supplier&&) = delete;
 
+  /// Run the supplier task and send configured event bursts.
   int svc () override;
 
   /// Connect this supplier to the event channel and configure its QoS.
@@ -82,11 +83,17 @@ private:
   ACE_Throughput_Stats throughput_;
   // Measure the elapsed time spent while sending the events.
 
+  /// Number of bursts to send.
   int burst_count_ {};
+  /// Events per burst.
   int burst_size_ {};
+  /// Payload size in bytes for each event.
   int event_size_ {};
+  /// Pause between bursts in microseconds.
   int burst_pause_ {};
+  /// First event type to publish.
   int type_start_ {};
+  /// Number of consecutive event types to publish.
   int type_count_ {};
   // The test data.
 };

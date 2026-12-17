@@ -42,7 +42,6 @@ namespace TAO
     class TAO_PortableServer_Export Non_Servant_Upcall
     {
     public:
-      /// Constructor.
       Non_Servant_Upcall (::TAO_Root_POA &poa);
 
       ~Non_Servant_Upcall ();

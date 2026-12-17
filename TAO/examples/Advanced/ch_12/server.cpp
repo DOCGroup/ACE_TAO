@@ -228,8 +228,6 @@ Thermostat_impl (CCS::AssetType anum) : Thermometer_impl (anum)
   // Intentionally empty.
 }
 
-// Destructor.
-
 Thermostat_impl::
 ~Thermostat_impl ()
 {

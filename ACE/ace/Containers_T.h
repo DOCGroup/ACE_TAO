@@ -135,7 +135,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
@@ -263,7 +263,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to see if stack is full.
    */
@@ -435,10 +435,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
-  /**
-   * Always resturns 0 since the stack is unbounded.
-   */
+  /// Always returns 0 since the stack is unbounded.
   int is_full () const;
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
@@ -588,7 +585,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Constructor
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
   ACE_Double_Linked_List_Iterator_Base (const
@@ -857,7 +853,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the list is empty.
    */
@@ -1423,7 +1419,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to see if the set is full.
    */
@@ -1626,7 +1622,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.

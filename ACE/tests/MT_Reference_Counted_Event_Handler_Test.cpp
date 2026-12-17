@@ -945,9 +945,9 @@ Invocation_Thread::svc ()
               message_counter = 1;
             }
           else
-            // Stop the thread, if the maximum number of connections
-            // for the test has been reached.
             {
+              // Stop the thread, if the maximum number of connections
+              // for the test has been reached.
               break;
             }
         }
@@ -1096,8 +1096,8 @@ Close_Socket_Thread::svc ()
           close_client = 1;
         }
       else
-        // If the receiver is threaded, only close the server socket.
         {
+          // If the receiver is threaded, only close the server socket.
           close_client = 0;
         }
 

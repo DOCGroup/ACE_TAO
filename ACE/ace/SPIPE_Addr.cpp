@@ -79,7 +79,6 @@ ACE_SPIPE_Addr::set (ACE_SPIPE_Addr const &sa)
   return 0;
 }
 
-// Copy constructor.
 ACE_SPIPE_Addr::ACE_SPIPE_Addr (ACE_SPIPE_Addr const &sa)
   : ACE_Addr (AF_SPIPE, sizeof this->SPIPE_addr_)
 {

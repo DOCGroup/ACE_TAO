@@ -39,10 +39,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway
   : public POA_RtecEventChannelAdmin::Observer
 {
 public:
-  /// Default constructor.
   TAO_EC_Gateway ();
-
-  /// Destructor
   virtual ~TAO_EC_Gateway ();
 
   /// The gateway must disconnect from all the relevant event channels,

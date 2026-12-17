@@ -81,6 +81,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
   // startup the first consumer
+  // _connect() transfers the servant's initial reference to its POA.
   Notify_Sequence_Push_Consumer* consumer_1 {};
   ACE_NEW_THROW_EX (consumer_1,
     Notify_Sequence_Push_Consumer ("consumer1",

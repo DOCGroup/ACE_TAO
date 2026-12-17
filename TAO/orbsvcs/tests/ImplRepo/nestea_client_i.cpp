@@ -5,7 +5,6 @@
 #include "ace/ACE.h"
 
 
-// Constructor.
 Nestea_Client_i::Nestea_Client_i ()
   : argc_ (0)
   , argv_ (0)

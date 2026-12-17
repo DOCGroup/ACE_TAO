@@ -196,7 +196,7 @@ private:
   /// The array in which the arguments are reordered.
   CHAR_TYPE **argv_;
 
-  /// The element in <temp_> we're currently examining.
+  /// The element in @c temp_ we're currently examining.
   int current_index_ {};
 
   /// The index of @c argv_ in which we'll stick the next unknown

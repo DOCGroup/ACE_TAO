@@ -24,7 +24,6 @@ Alt_Mapping_Client<T>::Alt_Mapping_Client (CORBA::ORB_ptr orb,
 {
 }
 
-// destructor
 template <class T>
 Alt_Mapping_Client<T>::~Alt_Mapping_Client ()
 {

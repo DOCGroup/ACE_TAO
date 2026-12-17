@@ -82,7 +82,6 @@ namespace ACE
     public:
       /// @name Initialization and termination
       /// @{
-      /// Constructor.
       Stream (Session *s = nullptr);
 
       ~Stream ();

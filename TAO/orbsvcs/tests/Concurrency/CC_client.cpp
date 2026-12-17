@@ -21,7 +21,6 @@
 #include "ace/OS_NS_fcntl.h"
 
 
-// Constructor.
 CC_Client::CC_Client ()
   : naming_service_ (0),
     cc_factory_ior_file_ (0),

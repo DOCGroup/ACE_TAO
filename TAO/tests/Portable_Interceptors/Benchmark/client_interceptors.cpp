@@ -152,7 +152,7 @@ void
 Vault_Client_Request_Context_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  // MAke the context to send the context to the target
+  // Make the context to send the context to the target.
   IOP::ServiceContext sc {};
   sc.context_id = request_ctx_id;
 

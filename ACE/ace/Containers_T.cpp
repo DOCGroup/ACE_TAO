@@ -1716,8 +1716,8 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
               temp->next_ = position->next_;
             }
           else
-            // appending to the end of the set
             {
+              // appending to the end of the set
               tail_ = temp;
             }
 
@@ -1739,8 +1739,8 @@ ACE_Ordered_MultiSet<T>::insert_from (T const &item, ACE_DNode<T> *position,
               temp->prev_ = position->prev_;
             }
           else
-            // prepending to the start of the set
             {
+              // prepending to the start of the set
               head_ = temp;
             }
 

@@ -41,8 +41,6 @@ class TAO_RTEvent_Serv_Export TAO_ECG_ConsumerEC_Control
 {
 public:
   TAO_ECG_ConsumerEC_Control ();
-
-  /// Destructor.
   virtual ~TAO_ECG_ConsumerEC_Control ();
 
   /// Activate any internal threads or timers used to poll the state of

@@ -11,7 +11,6 @@ static FILE *output_file {};
 static int done = 0;
 /// Flag set when a signal is raised.
 
-// constructor.
 Signal_Handler::Signal_Handler ()
 {
 }
@@ -39,8 +38,8 @@ int
 Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
-  /// Return the receiver application callback to the AVStreams for
-  /// future upcalls.
+  // Return the receiver application callback to the AVStreams for
+  // future upcalls.
   callback = std::addressof (this->callback_);
 
   ACE_CString const fname = flow_name;
@@ -198,7 +197,7 @@ Receiver::init (int,
                          "Error in handler register\n"),
                         -1);
     }
-  /// Register the signal handler for clean termination of the process.
+  // Register the signal handler for clean termination of the process.
 
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
