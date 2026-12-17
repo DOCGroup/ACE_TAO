@@ -630,7 +630,9 @@ getpwnam_r_test ()
 
   char const * login = getlogin ();
   if (login == nullptr)
+  {
     login = "root";
+  }
 
   if (ACE_OS::getpwnam_r (login,
                           &pwd,
@@ -686,7 +688,9 @@ version_test ()
               compile_time_check ? ACE_TEXT ("OK") : ACE_TEXT ("FAIL")));
 
   if(run_time_check && compile_time_check)
+  {
     return 0;
+  }
   return 1;
 }
 
@@ -1602,30 +1606,46 @@ run_main (int, ACE_TCHAR *[])
   int result;
 
   if ((result = access_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = rename_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = string_emulation_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = snprintf_test (ACE_OS::snprintf)) != 0)
+  {
     status = result;
+  }
 
 #if defined (ACE_HAS_VSNPRINTF_EMULATION)
   if ((result = snprintf_test (snprintf_emulation)) != 0)
-    status = result;
+    {
+      status = result;
+    }
 
   if ((result = snprintf_emulation_test ()) != 0)
-    status = result;
+    {
+      status = result;
+    }
 #endif
 
   if ((result = getpwnam_r_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = ctime_r_test ()) != 0)
+  {
     status = result;
+  }
 
   if ((result = string_strsncpy_test ()) != 0)
       status = result;

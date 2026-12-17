@@ -176,7 +176,9 @@ Consumer::svc ()
       result = this->getq (mb, std::addressof (this->timeout_));
 
       if (result == -1)
+      {
         break;
+      }
 
       size_t const length = mb->length ();
 
@@ -189,7 +191,9 @@ Consumer::svc ()
       mb->release ();
 
       if (length == 0)
+      {
         break;
+      }
     }
 
   ACE_TEST_ASSERT (result == 0 || errno == EWOULDBLOCK);

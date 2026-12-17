@@ -111,7 +111,9 @@ perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
 
       T const *my_foo {};
       if (!(my_any.in () >>= my_foo))
+      {
         throw Test::Demarshaling_From_Any_Failed ();
+      }
 
 //       ACE_DEBUG ((LM_DEBUG, "Data dump:\n"));
 //       dump<T> (my_foo);
@@ -123,13 +125,17 @@ perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
         the_tc->equal (my_tc.in ());
 
       if (!equal_tc)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
 
       CORBA::Boolean const equiv_tc =
         the_tc->equivalent (my_tc.in ());
 
       if (!equiv_tc)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
     }
 }
 

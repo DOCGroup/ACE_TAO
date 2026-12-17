@@ -69,7 +69,9 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       // Wait for something to happen.
       double t = 0;
       if (max_wait_time != nullptr)
-        t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
+        {
+          t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
+        }
 
       while (t > 0) {
         t = Fl::wait (t);
@@ -304,7 +306,9 @@ ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -322,7 +326,9 @@ ACE_FlReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();

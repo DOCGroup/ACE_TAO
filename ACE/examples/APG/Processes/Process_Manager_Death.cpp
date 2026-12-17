@@ -24,7 +24,9 @@ public:
         process->getpid (), process->return_value ()));
 
     if (++count_ == NCHILDREN)
-      ACE_Reactor::instance ()->end_reactor_event_loop ();
+      {
+        ACE_Reactor::instance ()->end_reactor_event_loop ();
+      }
 
     return 0;
   }
@@ -37,7 +39,9 @@ private:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)      // Running as a child.
-    return 0;
+    {
+      return 0;
+    }
 
   // Instantiate a process manager with space for
   // 10 processes.

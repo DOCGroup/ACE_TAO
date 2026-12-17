@@ -13,9 +13,13 @@ const int NUM_TEST_STRS = 6;
 static bool is_escaped (ACEXML_String const &s)
 {
   if (s[0] != ACE_TEXT('&'))
+  {
     return false;
+  }
   if (s[s.length() - 1] != ACE_TEXT(';'))
+  {
     return false;
+  }
   return true;
 }
 
@@ -91,8 +95,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     ACE_TEXT("&xxxx\"xxxxxxx&xx xxx'xxxxx xx<xxxxxxx>xxxxxxx xx\"xxxxxxxxxxxx>"),
   };
 
-  if (run_tests (test_strings, MAX_ITERATIONS) != 0)
+  if (run_tests(test_strings, MAX_ITERATIONS) != 0)
+  {
     return 1;
+  }
 
   ACE_DEBUG ((LM_DEBUG, "Rerun tests with larger strings\n"));
   for (int i = 0; i < NUM_TEST_STRS; ++i)
@@ -103,8 +109,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
   }
 
-  if (run_tests (test_strings, MAX_ITERATIONS / 10) != 0)
+  if (run_tests(test_strings, MAX_ITERATIONS / 10) != 0)
+  {
     return 1;
+  }
 
   return 0;
 }

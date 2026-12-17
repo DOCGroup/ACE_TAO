@@ -85,9 +85,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i (int signum,
   ACE_Event_Handler *handler = this->signal_handler_->handler (signum);
 
   if (handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else if (eh != nullptr)
+  {
     *eh = handler;
+  }
   return 0;
 }
 
@@ -187,7 +191,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::renew ()
   ACE_TRACE ("ACE_Select_Reactor_T::renew");
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   if (!this->supress_notify_renew ())
-    this->token_.renew (this->requeue_position_);
+    {
+      this->token_.renew (this->requeue_position_);
+    }
 #endif /* defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0) */
 }
 
@@ -373,7 +379,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
 
   // Can't initialize ourselves more than once.
   if (this->initialized_)
-    return -1;
+    {
+      return -1;
+    }
 
   this->owner_ = ACE_Thread::self ();
   this->restart_ = restart;
@@ -414,7 +422,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
     }
 
   if (result != -1 && this->handler_rep_.open (size) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
   else if (this->notify_handler_->open (this,
                                         nullptr,
                                         disable_notify_pipe) == -1)
@@ -585,7 +595,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::close ()
     }
 
   if (this->notify_handler_ != nullptr)
-    this->notify_handler_->close ();
+    {
+      this->notify_handler_->close ();
+    }
 
   if (this->delete_notify_handler_)
     {
@@ -625,7 +637,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler_i
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->remove_handler_i (h, mask) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -642,7 +656,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler_i
   ACE_Handle_Set_Iterator handle_iter (handles);
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->register_handler_i (h, handler, mask) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -663,7 +679,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
                                                     new_disp) == -1)
+    {
       result = -1;
+    }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
   ACE_UNUSED_ARG (new_sh);
@@ -683,7 +701,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
   for (int s = 1; s < ACE_NSIG; ++s)
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->remove_handler (s) == -1)
+    {
       result = -1;
+    }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
 #endif /* ACE_NSIG <= 0 */
@@ -699,9 +719,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::cancel_timer (ACE_Event_Handler 
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if ((this->timer_queue_ != nullptr) && (handler != nullptr))
-    return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    {
+      return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    }
   else
+  {
     return 0;
+  }
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> int
@@ -713,11 +737,15 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::cancel_timer (long timer_id,
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (this->timer_queue_ != nullptr)
+  {
     return this->timer_queue_->cancel (timer_id,
                                        arg,
                                        dont_call_handle_close);
+  }
   else
+  {
     return 0;
+  }
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> long
@@ -731,11 +759,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::schedule_timer
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (nullptr != this->timer_queue_)
+  {
     return this->timer_queue_->schedule
       (handler,
        arg,
        timer_queue_->gettimeofday () + delay_time,
        interval);
+  }
 
   errno = ESHUTDOWN;
   return -1;
@@ -777,10 +807,14 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handle_error ()
 #if defined (ACE_LINUX) && defined (ERESTARTNOHAND)
   int const error = errno; // Avoid multiple TSS accesses.
   if (error == EINTR || error == ERESTARTNOHAND)
-    return this->restart_;
+    {
+      return this->restart_;
+    }
 #else
   if (errno == EINTR)
-    return this->restart_;
+    {
+      return this->restart_;
+    }
 #endif /* ACE_LINUX && ERESTARTNOHAND */
 #if defined (__MVS__) || defined (ACE_WIN32) || defined (ACE_VXWORKS)
   // On MVS Open Edition and Win32, there can be a number of failure
@@ -808,7 +842,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
   ACE_TRACE ("ACE_Select_Reactor_T::notify_handle");
   // Check for removed handlers.
   if (event_handler == nullptr)
-    return;
+    {
+      return;
+    }
 
   bool const reference_counting_required =
     event_handler->reference_counting_policy ().value () ==
@@ -823,13 +859,17 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
   int const status = (event_handler->*ptmf) (handle);
 
   if (status < 0)
-    this->remove_handler_i (handle, mask);
+    {
+      this->remove_handler_i (handle, mask);
+    }
   else if (status > 0)
     (void) ready_mask.set_bit_checked (handle);
 
   // Call remove_reference() if needed.
   if (reference_counting_required)
-    event_handler->remove_reference ();
+    {
+      event_handler->remove_reference ();
+    }
 }
 
 // Perform GET, CLR, SET, and ADD operations on the select()
@@ -857,9 +897,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::mask_ops
   // <wait_set_>, otherwise set the <suspend_set_>.
 
   if (this->is_suspended_i (handle))
-    return this->bit_ops (handle, mask, this->suspend_set_, ops);
+    {
+      return this->bit_ops (handle, mask, this->suspend_set_, ops);
+    }
   else
+  {
     return this->bit_ops (handle, mask, this->wait_set_, ops);
+  }
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> ACE_Event_Handler *
@@ -891,7 +935,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
   ACE_Event_Handler *event_handler = this->handler_rep_.find (handle);
 
   if (event_handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
@@ -1032,7 +1078,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
                             -1));
 
   if (this->deactivated_)
-    return 0;
+    {
+      return 0;
+    }
 
   // Update the countdown to reflect time waiting for the mutex.
   ACE_MT (countdown.update ());
@@ -1085,7 +1133,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
       do
         {
           if (this->timer_queue_ == nullptr)
-            return 0;
+            {
+              return 0;
+            }
 
           this_timeout =
             this->timer_queue_->calculate_timeout (max_wait_time,
@@ -1160,7 +1210,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch_notification_handlers
                                                    dispatch_set.rd_mask_);
 
   if (n == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       number_of_handlers_dispatched += n;
@@ -1326,7 +1378,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
               signal_occurred = 1;
             }
           else
+          {
             return -1;
+          }
         }
 
       // Handle timers early since they may have higher latency
@@ -1339,9 +1393,11 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // Check to see if there are no more I/O handles left to
       // dispatch AFTER we've handled the timers...
       else if (active_handle_count == 0)
+      {
         return io_handlers_dispatched
           + other_handlers_dispatched
           + signal_occurred;
+      }
 
       // Next dispatch the notification handlers (if there are any to
       // dispatch).  These are required to handle multi-threads that

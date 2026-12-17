@@ -12,7 +12,9 @@ Push_Iterator_Factory_i::register_callback
    Web_Server::Callback_ptr client_callback)
 {
   if (CORBA::is_nil (client_callback))  // @@ Will it ever be nil?
-    throw CORBA::BAD_PARAM ();
+    {
+      throw CORBA::BAD_PARAM ();
+    }
 
   // What goes on in this method is a bit strange at first glance
   // since the client can potentially receive all of the data before

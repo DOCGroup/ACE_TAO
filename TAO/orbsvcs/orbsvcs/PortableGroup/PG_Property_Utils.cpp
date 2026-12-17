@@ -27,7 +27,9 @@ TAO_PG::override_properties (PortableGroup::Properties const & overrides, Portab
 {
   CORBA::ULong const num_overrides = overrides.length ();
   if (num_overrides == 0)
+  {
     return;
+  }
 
   CORBA::ULong const old_length = properties.length ();
 

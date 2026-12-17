@@ -86,7 +86,9 @@ Headers::complete_header_line (char *const header_line)
   int offset;
 
   if (!this->end_of_line (ptr, offset))
+  {
     return 0;
+  }
 
   if (ptr == header_line)
     {
@@ -111,9 +113,13 @@ Headers::complete_header_line (char *const header_line)
 
         default:
           if (ACE_OS::ace_isalpha (ptr[offset]))
-            return 1;
+            {
+              return 1;
+            }
           else
-            return -1;
+            {
+              return -1;
+            }
         }
     }
   while (this->end_of_line (ptr, offset) != 0);
@@ -146,7 +152,9 @@ Headers::end_of_line (char *&line, int &offset) const
   char *ptr = ACE_OS::strchr (old_line, '\n');
 
   if (ptr == nullptr)
+  {
     return 0;
+  }
 
   line = ptr;
   offset = 1;
@@ -236,7 +244,9 @@ Headers_Map::operator[] (char const * const header)
   item_ptr = this->find (header);
 
   if (item_ptr == nullptr)
+  {
     item_ptr = this->place (header);
+  }
 
   return *item_ptr;
 }
@@ -250,7 +260,9 @@ Headers_Map::operator[] (char const * const header) const
   item_ptr = this->find (header);
 
   if (item_ptr == nullptr)
+  {
     item_ptr = mutable_this->place (header);
+  }
 
   return *item_ptr;
 }
@@ -284,9 +296,13 @@ Headers_Map::find (char const * const header) const
     {
       int k = (i+j)/2;
       if (Headers_Map::compare (std::addressof (this->garbage_), this->map_+k) < 0)
-        j = k;
+        {
+          j = k;
+        }
       else
-        i = k;
+        {
+          i = k;
+        }
     }
 
   Headers_Map_Item *mi_ptr = mutable_this->map_ + i;
@@ -315,7 +331,9 @@ Headers_Map::place (char const *const header)
     {
       if (Headers_Map::compare (std::addressof (this->garbage_),
                                 std::addressof (this->map_[i - 1])) > 0)
+      {
         break;
+      }
 
       this->map_[i].header_ = this->map_[i - 1].header_;
       this->map_[i].value_ = this->map_[i - 1].value_;
@@ -346,14 +364,22 @@ Headers_Map::compare (void const *item1,
   if (a->header_ == nullptr || b->header_ == nullptr)
     {
       if (a->header_ == nullptr && b->header_ == nullptr)
-        result = 0;
+        {
+          result = 0;
+        }
       else if (a->header_ == nullptr)
-        result = 1;
+        {
+          result = 1;
+        }
       else
-        result = -1;
+        {
+          result = -1;
+        }
     }
   else
+  {
     result = ACE_OS::strcasecmp (a->header_, b->header_);
+  }
 
   return (result < 0) ? -1 : (result > 0);
 }

@@ -117,7 +117,9 @@ void Test_Reply_i::request_excep (
               "%N:%l:(%P:%t):Test_Reply_i::request_excep: %C - unexpected exception\n",
               (this->evh_.mode () == A::RM_MASTER ? "master" : "slave")));
   if (!CORBA::is_nil (this->evh_.opponent ()))
+  {
     this->evh_.opponent ()->shutdown ();
+  }
   if (this->evh_.mode () == A::RM_SLAVE)
     this->evh_.orb ()->shutdown (0);
 }
@@ -139,7 +141,9 @@ Test_Reply_i::report_excep (
               "%N:%l:(%P:%t):Test_Reply_i::report_excep: %C - unexpected exception\n",
               (this->evh_.mode () == A::RM_MASTER ? "master" : "slave")));
   if (!CORBA::is_nil (this->evh_.opponent ()))
+  {
     this->evh_.opponent ()->shutdown ();
+  }
   if (this->evh_.mode () == A::RM_SLAVE)
     this->evh_.orb ()->shutdown (0);
 }

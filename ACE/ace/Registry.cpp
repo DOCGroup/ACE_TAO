@@ -740,9 +740,13 @@ ACE_Registry::Naming_Context::list (Binding_List &list)
       ACE_Registry::Binding binding;
       result = iterator.next_one (binding);
       if (result == 0)
-        list.insert (binding);
+        {
+          list.insert (binding);
+        }
       else
-        break;
+        {
+          break;
+        }
     }
   return 0;
 }
@@ -894,9 +898,13 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
                                                                  list);
           // If we were able to add objects
           if (requested != how_many)
-            return 0;
+            {
+              return 0;
+            }
           else
-            return result;
+            {
+              return result;
+            }
 
         default:
           // Strange error
@@ -967,9 +975,13 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
 
           // If we were able to add contexts
           if (requested != how_many)
-            return 0;
+            {
+              return 0;
+            }
           else
-            return -1;
+            {
+              return -1;
+            }
         }
     }
   // If we reach here, all of <how_many> pairs were added to the list
@@ -1002,13 +1014,17 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
   long result = -1;
 
   if (machine_name != 0 && ACE_OS::strcmp (ACE_TEXT ("localhost"), machine_name) == 0)
-    machine_name = 0;
+    {
+      machine_name = 0;
+    }
 
   if (predefined == HKEY_LOCAL_MACHINE || predefined == HKEY_USERS)
-    result =
-      ACE_TEXT_RegConnectRegistry (const_cast<ACE_TCHAR *> (machine_name),
-                                   predefined,
-                                   &naming_context.key_);
+    {
+      result =
+        ACE_TEXT_RegConnectRegistry (const_cast<ACE_TCHAR *> (machine_name),
+                                     predefined,
+                                     &naming_context.key_);
+    }
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
       // Make sure that for these types, the machine is local
@@ -1019,7 +1035,9 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
         result = 0;
       }
     else
-      result = -1;
+      {
+        result = -1;
+      }
     }
 
   ACE_REGISTRY_CALL_RETURN (result);

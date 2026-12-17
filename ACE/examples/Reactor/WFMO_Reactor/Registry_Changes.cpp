@@ -62,7 +62,9 @@ int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 {
   if (stop_test)
-    this->reactor ()->close ();
+    {
+      this->reactor ()->close ();
+    }
   else if (::RegNotifyChangeKeyValue (this->context_.key (), // handle of key to watch
                                       FALSE, // flag for subkey notification
                                       REG_NOTIFY_CHANGE_NAME, // changes to be reported

@@ -48,7 +48,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                reuse_addr) == -1)
     return -1;
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -77,7 +79,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                reuse_addr) == -1)
       return -1;
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -106,9 +110,13 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
   // Enable non-blocking, if required.
   if (timeout != nullptr
       && new_association.enable (ACE_NONBLOCK) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Multihomed version of same
@@ -135,7 +143,9 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
       ACE_NEW_NORETURN (local_inet_addrs, sockaddr_in[num_addresses]);
 #endif
       if (!local_inet_addrs)
+      {
         return -1;
+      }
 
       // Populate the array by invoking the get_addresses method on
       // the Multihomed_INET_Addr
@@ -223,9 +233,13 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
   // Enable non-blocking, if required.
   if (timeout != nullptr
       && new_association.enable (ACE_NONBLOCK) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -244,14 +258,20 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_finish (ACE_SOCK_SEQPACK_Association 
         {
           // This expression checks if we were polling.
           if (*timeout == ACE_Time_Value::zero)
-            error = EWOULDBLOCK;
+            {
+              error = EWOULDBLOCK;
+            }
           // Wait synchronously using timeout.
           else if (this->complete (new_association,
                                    nullptr,
                                    timeout) == -1)
-            error = errno;
+            {
+              error = errno;
+            }
           else
-            return 0;
+            {
+              return 0;
+            }
         }
     }
 
@@ -261,7 +281,9 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_finish (ACE_SOCK_SEQPACK_Association 
     // Start out with non-blocking disabled on the <new_association>.
     new_association.disable (ACE_NONBLOCK);
   else if (!(error == EWOULDBLOCK || error == ETIMEDOUT))
-    new_association.close ();
+    {
+      new_association.close ();
+    }
 
   return result;
 }
@@ -284,11 +306,15 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
                          remote_sap.get_type (),
                          protocol,
                          reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->shared_connect_start (new_association,
                                        timeout,
                                        local_sap) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
@@ -316,11 +342,15 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
                          remote_sap.get_type (),
                          protocol,
                          reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->shared_connect_start (new_association,
                                        timeout,
                                        local_sap) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),

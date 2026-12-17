@@ -33,7 +33,9 @@ ACE_Reactive_MEM_IO::recv_buf (ACE_MEM_SAP_Node *&buf,
   ACE_TRACE ("ACE_Reactive_MEM_IO::recv_buf");
 
   if (this->shm_malloc_ == nullptr || this->handle_ == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
   ACE_OFF_T new_offset = 0;
   ssize_t retv = ACE::recv (this->handle_,
@@ -97,7 +99,9 @@ int
 ACE_MT_MEM_IO::Simple_Queue::write (ACE_MEM_SAP_Node *new_node)
 {
   if (this->mq_ == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Here, we assume we already have acquired the lock necessary.
   // And we are allowed to write.
@@ -120,7 +124,9 @@ ACE_MEM_SAP_Node *
 ACE_MT_MEM_IO::Simple_Queue::read ()
 {
   if (this->mq_ == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   ACE_MEM_SAP_Node *retv {};
 
@@ -136,7 +142,9 @@ ACE_MT_MEM_IO::Simple_Queue::read ()
           this->mq_->tail_ = nullptr;
         }
       else
-        this->mq_->head_ = retv->next_;
+        {
+          this->mq_->head_ = retv->next_;
+        }
     }
   ACE_SEH_EXCEPT (this->malloc_->memory_pool ().seh_selector (GetExceptionInformation ()))
     {
@@ -165,7 +173,9 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
   //    be kept in the shared memory and we are done
   //    with this.
   if (this->create_shm_malloc (name, options) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_TCHAR server_sema [MAXPATHLEN];
   ACE_TCHAR client_sema [MAXPATHLEN];
@@ -203,10 +213,14 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
       (mymq + 1)->tail_ = nullptr;
       (mymq + 1)->head_ = nullptr;
       if (this->shm_malloc_->bind ("to_server", mymq) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       if (this->shm_malloc_->bind ("to_client", mymq + 1) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       this->recv_channel_.queue_.init (mymq, this->shm_malloc_);
       ACE_NEW_RETURN (this->recv_channel_.sema_,

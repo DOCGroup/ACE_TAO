@@ -146,7 +146,9 @@ int AC_Output_Handler::open (void *connector) {
                       &bufsiz, sizeof bufsiz);
   if (reactor ()->register_handler
        (this, ACE_Event_Handler::READ_MASK) == -1)
+  {
     return -1;
+  }
   if (msg_queue ()->activate ()
       == ACE_Message_Queue_Base::ACTIVATED) {
     msg_queue ()->high_water_mark (QUEUE_MAX);
@@ -159,7 +161,9 @@ int AC_Output_Handler::put (ACE_Message_Block *mb,
   int retval;
   while ((retval = putq (mb, timeout)) == -1) {
     if (msg_queue ()->state () != ACE_Message_Queue_Base::PULSED)
+    {
       break;
+    }
   }
   return retval;
 }
@@ -210,7 +214,9 @@ int AC_Output_Handler::svc () {
   }
 
   if (message_index > 0)
+  {
     this->send (chunk, message_index);
+  }
   no_sigpipe.restore_action (SIGPIPE, original_action);
   return 0;
 }
@@ -326,7 +332,9 @@ int AC_CLD_Connector::open (ACE_Reactor *r, int flags) {
                                      CLD_KEY_FILENAME,
                                      SSL_FILETYPE_PEM) <= 0
      || !SSL_CTX_check_private_key (ssl_ctx_))
+  {
     return -1;
+  }
 
   ssl_ = SSL_new (ssl_ctx_);
   if (ssl_ == nullptr) return -1;
@@ -381,7 +389,9 @@ int AC_CLD_Connector::reconnect () {
                                timeout);
     if (i > 0) ACE_OS::sleep (timeout);
     if (this->connect (handler_, remote_addr_, options) == 0)
+    {
       break;
+    }
     timeout *= 2; // Exponential backoff.
   }
   return i == MAX_RETRIES ? -1 : 0;

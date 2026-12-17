@@ -244,7 +244,9 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
       if (nullptr == ACE::timestamp (reftime,
                                timestamp,
                                sizeof (timestamp) / sizeof (ACE_TCHAR)))
+      {
         return -1;
+      }
 
       // Historical timestamp in VERBOSE[_LITE] used 3 places for partial sec.
       // 012345678901234567890123456
@@ -286,7 +288,9 @@ inline bool
 log_priority_enabled(ACE_Log_Category_TSS* category, ACE_Log_Priority priority)
 {
   if (category && !category->log_priority_enabled (priority))
+  {
     return false;
+  }
   return ACE_LOG_MSG->log_priority_enabled (priority);
 }
 
@@ -318,7 +322,9 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
                                                          verbose_msg);
               // We should have written everything
               if (fwrite_result != verbose_msg_len)
-                result = -1;
+                {
+                  result = -1;
+                }
               else
                 ACE_OS::fflush (fp);
             }
@@ -333,7 +339,9 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
       return result;
     }
   else
+  {
     return 0;
+  }
 }
 
 int
@@ -390,7 +398,9 @@ operator>> (ACE_InputCDR &cdr,
 #endif /* ACE_USES_WCHAR */
     log_msg[buffer_len] = '\0';
     if (-1 == log_record.msg_data (log_msg))
+    {
       return -1;
+    }
   }
   return cdr.good_bit ();
 }

@@ -49,7 +49,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     orb_ = CORBA::ORB_init (argc, argv, "myorb-client");
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var poa_object =
       orb_->resolve_initial_references ("RootPOA");

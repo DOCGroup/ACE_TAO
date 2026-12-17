@@ -32,7 +32,9 @@ TAO_OC_Endpoint_Selector_Factory::init (int argc, ACE_TCHAR *argv[])
     }
 
   if (this->register_orb_initializer () == -1)
+  {
     return -1;
+  }
 
   ACE_NEW_RETURN (this->oc_endpoint_selector_,
                   TAO_Optimized_Connection_Endpoint_Selector(connect_timeout),

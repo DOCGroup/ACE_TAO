@@ -51,9 +51,13 @@ Nestea_i::crush (CORBA::Long cans)
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::crush %d cans\n", cans));
 
   if (static_cast<ACE_UINT32> (cans) > this->cans_)
-    this->cans_ = 0;
+    {
+      this->cans_ = 0;
+    }
   else
+  {
     this->cans_ -= cans;
+  }
 
   this->save_data ();
 }
@@ -78,15 +82,25 @@ Nestea_i::get_praise ()
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::get_praise\n"));
 
   if (this->cans_ > 500)
-    return CORBA::string_dup ("Man, that is one excellent Nestea Collection!");
+    {
+      return CORBA::string_dup ("Man, that is one excellent Nestea Collection!");
+    }
   else if (this->cans_ > 250)
-    return CORBA::string_dup ("We are getting into the big leagues now!");
+    {
+      return CORBA::string_dup ("We are getting into the big leagues now!");
+    }
   else if (this->cans_ > 100)
-    return CORBA::string_dup ("Things are looking up!");
+    {
+      return CORBA::string_dup ("Things are looking up!");
+    }
   else if (this->cans_ > 0)
-    return CORBA::string_dup ("Well, it is a start. Drink more Nestea!");
+    {
+      return CORBA::string_dup ("Well, it is a start. Drink more Nestea!");
+    }
   else
+  {
     return CORBA::string_dup ("No cans, no praise.");
+  }
 }
 
 void
@@ -149,6 +163,8 @@ Nestea_i::load_data ()
   if (len > 0)
     this->cans_ = ACE_OS::atoi (str);
   else
+  {
     this->cans_ = 0;
+  }
   return 0;
 }

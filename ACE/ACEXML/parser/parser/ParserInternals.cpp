@@ -44,7 +44,9 @@ int
 ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
 {
   if (c < 0x0100)
-    return ACEXML_ParserInt::base_char_table_[c];
+    {
+      return ACEXML_ParserInt::base_char_table_[c];
+    }
   else if (c < 0x0905)
     return ((c >= 0x0100 && c <= 0x0131) ||
             (c >= 0x0134 && c <= 0x013E) ||
@@ -252,22 +254,24 @@ int
 ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
 {
   if (c < 0x0901)
-    return ((c >= 0x0300 && c <= 0x0345) ||
-            (c >= 0x0360 && c <= 0x0361) ||
-            (c >= 0x0483 && c <= 0x0486) ||
-            (c >= 0x0591 && c <= 0x05A1) ||
-            (c >= 0x05A3 && c <= 0x05B9) ||
-            (c >= 0x05BB && c <= 0x05BD) ||
-            (c == 0x05BF) ||
-            (c >= 0x05C1 && c <= 0x05C2) ||
-            (c == 0x05C4) ||
-            (c >= 0x064B && c <= 0x0652) ||
-            (c == 0x0670) ||
-            (c >= 0x06D6 && c <= 0x06DC) ||
-            (c >= 0x06DD && c <= 0x06DF) ||
-            (c >= 0x06E0 && c <= 0x06E4) ||
-            (c >= 0x06E7 && c <= 0x06E8) ||
-            (c >= 0x06EA && c <= 0x06ED));
+    {
+      return ((c >= 0x0300 && c <= 0x0345) ||
+              (c >= 0x0360 && c <= 0x0361) ||
+              (c >= 0x0483 && c <= 0x0486) ||
+              (c >= 0x0591 && c <= 0x05A1) ||
+              (c >= 0x05A3 && c <= 0x05B9) ||
+              (c >= 0x05BB && c <= 0x05BD) ||
+              (c == 0x05BF) ||
+              (c >= 0x05C1 && c <= 0x05C2) ||
+              (c == 0x05C4) ||
+              (c >= 0x064B && c <= 0x0652) ||
+              (c == 0x0670) ||
+              (c >= 0x06D6 && c <= 0x06DC) ||
+              (c >= 0x06DD && c <= 0x06DF) ||
+              (c >= 0x06E0 && c <= 0x06E4) ||
+              (c >= 0x06E7 && c <= 0x06E8) ||
+              (c >= 0x06EA && c <= 0x06ED));
+    }
   else
     return ((c >= 0x0901 && c <= 0x0903) ||
             (c == 0x093C) ||
@@ -354,22 +358,26 @@ int
 ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
 {
   if (c < 0x0040)
-    return (c >= 0x0030 && c <= 0x0039);
+    {
+      return (c >= 0x0030 && c <= 0x0039);
+    }
   else
-    return ((c >= 0x0660 && c <= 0x0669) ||
-            (c >= 0x06F0 && c <= 0x06F9) ||
-            (c >= 0x0966 && c <= 0x096F) ||
-            (c >= 0x09E6 && c <= 0x09EF) ||
-            (c >= 0x0A66 && c <= 0x0A6F) ||
-            (c >= 0x0AE6 && c <= 0x0AEF) ||
-            (c >= 0x0B66 && c <= 0x0B6F) ||
-            (c >= 0x0BE7 && c <= 0x0BEF) ||
-            (c >= 0x0C66 && c <= 0x0C6F) ||
-            (c >= 0x0CE6 && c <= 0x0CEF) ||
-            (c >= 0x0D66 && c <= 0x0D6F) ||
-            (c >= 0x0E50 && c <= 0x0E59) ||
-            (c >= 0x0ED0 && c <= 0x0ED9) ||
-            (c >= 0x0F20 && c <= 0x0F29));
+    {
+      return ((c >= 0x0660 && c <= 0x0669) ||
+              (c >= 0x06F0 && c <= 0x06F9) ||
+              (c >= 0x0966 && c <= 0x096F) ||
+              (c >= 0x09E6 && c <= 0x09EF) ||
+              (c >= 0x0A66 && c <= 0x0A6F) ||
+              (c >= 0x0AE6 && c <= 0x0AEF) ||
+              (c >= 0x0B66 && c <= 0x0B6F) ||
+              (c >= 0x0BE7 && c <= 0x0BEF) ||
+              (c >= 0x0C66 && c <= 0x0C6F) ||
+              (c >= 0x0CE6 && c <= 0x0CEF) ||
+              (c >= 0x0D66 && c <= 0x0D6F) ||
+              (c >= 0x0E50 && c <= 0x0E59) ||
+              (c >= 0x0ED0 && c <= 0x0ED9) ||
+              (c >= 0x0F20 && c <= 0x0F29));
+    }
 }
 
 int

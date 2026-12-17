@@ -182,7 +182,9 @@ Svc_Handler::recv_data ()
               // will send multiple sequences of letters from 'a' ->
               // 'z' through the same connection.
               if (*t == 'z')
-                t = ACE_ALPHABET;
+                {
+                  t = ACE_ALPHABET;
+                }
               else
                 ++t;
             }

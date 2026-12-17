@@ -270,7 +270,9 @@ int DgramHandler::handle_input (ACE_HANDLE)
                        ACE_TEXT ("While reading datagram from socket"))
                       , -1);
   else
-    ++dgramsReceived_;
+    {
+      ++dgramsReceived_;
+    }
 
   return 0;
 }
@@ -282,7 +284,9 @@ int DgramHandler::handle_timeout (ACE_Time_Value const &current_time, const void
   int sendBuffer = 0;
 
   if (++timeoutsTriggered_ >= expectedTriggers_)
-    reactor ()->cancel_timer (this, 1);
+    {
+      reactor ()->cancel_timer (this, 1);
+    }
 
   ACE_SOCK_Dgram socket;
   if (-1 == socket.open (ACE_INET_Addr (static_cast<u_short> (0),
@@ -301,7 +305,9 @@ int DgramHandler::handle_timeout (ACE_Time_Value const &current_time, const void
                 ACE_TEXT (" (%P) %p\n"),
                 ACE_TEXT ("Cannot send dgram")));
   else
-    ++dgramsSent_;
+    {
+      ++dgramsSent_;
+    }
 
   socket.close ();
 
@@ -318,7 +324,9 @@ int DgramHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask close_mask)
                 close_mask,
                 peer_.get_handle ()));
   else
-    peer_.close ();
+    {
+      peer_.close ();
+    }
 
   return 0;
 }
@@ -387,7 +395,9 @@ int TCPConnectionHandler::handle_input (ACE_HANDLE handle)
                               -1);
         }
       else
-        buffer->release ();
+        {
+          buffer->release ();
+        }
 
       return 0;
     }
@@ -412,7 +422,9 @@ int TCPConnectionHandler::handle_output (ACE_HANDLE handle)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("TCPConnectionHandler::handle_output call for empty buffers (%H)\n"), handle));
   if (0 > sendBuffers ()) // socket broken, kill yourself
-    return -1;
+    {
+      return -1;
+    }
 
   if (!buffers_) // everything already send, unregister
     {
@@ -458,7 +470,9 @@ int TCPConnectionHandler::scheduleSend (ACE_Message_Block * buffer)
       lastBuffer->cont (buffer);
     }
   else
-    buffers_ = buffer;
+    {
+      buffers_ = buffer;
+    }
 
   if (0 > sendBuffers ())
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -487,7 +501,9 @@ int TCPConnectionHandler::sendBuffers ()
           }
 
         if (buffers_) // some buffers were not sent, truncate data
-          buffers_->rd_ptr (result);
+          {
+            buffers_->rd_ptr (result);
+          }
       }
 
   return result;
@@ -503,7 +519,9 @@ int TCPConnectionHandler::handle_close (ACE_HANDLE handle,ACE_Reactor_Mask close
                 close_mask,
                 peer_.get_handle ()));
   else
-    peer_.close ();
+    {
+      peer_.close ();
+    }
 
   return 0;
 }
@@ -684,13 +702,19 @@ int HandlersRegister::analyze () const
   int result = 0;
 
   if (0 > analyzeTimeouts ())
-    result = -1;
+    {
+      result = -1;
+    }
 
   if (0 > analyzeDgrams ())
-    result = -1;
+    {
+      result = -1;
+    }
 
   if (0 > analyzeTCP ())
-    result = -1;
+    {
+      result = -1;
+    }
 
   return result;
 }

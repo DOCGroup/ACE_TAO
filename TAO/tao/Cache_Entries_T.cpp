@@ -28,7 +28,9 @@ namespace TAO
   Cache_IntId_T<TRANSPORT_TYPE>::~Cache_IntId_T ()
   {
     if (this->transport_)
-      this->transport_->remove_reference ();
+      {
+        this->transport_->remove_reference ();
+      }
   }
 
   template <typename TRANSPORT_TYPE>
@@ -43,9 +45,13 @@ namespace TAO
         transport_type *old_transport = this->transport_;
         this->transport_ = rhs.transport_;
         if (this->transport_)
-          this->transport_->add_reference ();
+          {
+            this->transport_->add_reference ();
+          }
         if (old_transport)
-          old_transport->remove_reference ();
+          {
+            old_transport->remove_reference ();
+          }
       }
 
     return *this;

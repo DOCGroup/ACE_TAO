@@ -120,7 +120,9 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *argv[],
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] to CHAR_TYPE[]");
 
   if (argv == nullptr || argv[0] == nullptr)
-    return;
+    {
+      return;
+    }
 
   this->argc_ = ACE_OS::argv_to_string (argv,
                                         this->buf_,
@@ -294,7 +296,9 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE *argv[], bool quote_args)
 {
   for (int i = 0; argv[i] != nullptr; i++)
     if (this->add (argv[i], quote_args) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -334,7 +338,9 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 
   // If the are no arguments, don't do anything
   if (this->argc_ <= 0)
-    return -1;
+    {
+      return -1;
+    }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free (this->buf_);

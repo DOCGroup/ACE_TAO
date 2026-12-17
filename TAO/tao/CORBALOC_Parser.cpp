@@ -119,7 +119,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   for (char const *comma = std::strchr (ior,',');
        comma;
        comma = std::strchr (comma+1,','))
-    ++max_endpoint_count;
+    {
+      ++max_endpoint_count;
+    }
 
   ACE_Array<parsed_endpoint> endpoints(max_endpoint_count);
   endpoints.size (0);
@@ -208,7 +210,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       endpoints[i].profile_->parse_string (str);
       int const share = orb->orb_core()->orb_params()->shared_profile();
       if (mprofile.give_profile(endpoints[i].profile_, share) != -1)
-        endpoints[i].profile_ = nullptr;
+        {
+          endpoints[i].profile_ = nullptr;
+        }
       else
         {
           // Although this ought never happen, we want to make some
@@ -254,7 +258,9 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
       addr_base = separator + 1;
     }
   else
+  {
     canonical_endpoint.clear ();
+  }
 
   ACE_CString raw_host;
   ACE_CString raw_port;
@@ -282,9 +288,13 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
       else
         {
           if (cp_pos[1] == ':')    // Look for a port
-            separator = cp_pos + 1;
+            {
+              separator = cp_pos + 1;
+            }
           else
-            separator = nullptr;
+            {
+              separator = nullptr;
+            }
         }
     }
 #endif /* ACE_HAS_IPV6 */

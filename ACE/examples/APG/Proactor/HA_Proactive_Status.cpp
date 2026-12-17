@@ -108,7 +108,9 @@ HA_Proactive_Acceptor::validate_connection (
   struct in_addr *local_addr =
     reinterpret_cast<struct in_addr*> (local.get_addr ());
   if (inet_netof (*local_addr) == inet_netof (*remote_addr))
+  {
     return 0;
+  }
 
   return -1;
 }

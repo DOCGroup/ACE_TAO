@@ -171,9 +171,13 @@ ACE_Remote_Token_Proxy::request_reply (ACE_Token_Request &request,
 
       errno = int (reply.errnum ());
       if (errno != 0)
-        return -1;
+        {
+          return -1;
+        }
       else
-        return 0;
+        {
+          return 0;
+        }
     }
 }
 
@@ -205,7 +209,9 @@ ACE_Remote_Token_Proxy::acquire (int notify,
             ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) shadow: deadlock detected\n")));
 
           if (ignore_shadow_deadlock_)
-            break;
+            {
+              break;
+            }
           else
             {
               errno = EDEADLK;
@@ -293,7 +299,9 @@ ACE_Remote_Token_Proxy::renew (int requeue_position,
     {
       // Check for error.
       if (errno != EWOULDBLOCK)
-        return -1;
+        {
+          return -1;
+        }
       else if (debug_)
         ACELIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%t) shadow: renew would block. owner %s.\n"),

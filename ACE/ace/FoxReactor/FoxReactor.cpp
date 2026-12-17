@@ -147,7 +147,9 @@ ACE_FoxReactor::register_handler_i (ACE_HANDLE handle,
   int const result = ACE_Select_Reactor::register_handler_i (handle,
                                                              handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   unsigned long condition = 0;
 
@@ -248,7 +250,9 @@ ACE_FoxReactor::reset_timer_interval
                                               interval);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -270,7 +274,9 @@ ACE_FoxReactor::schedule_timer (ACE_Event_Handler *event_handler,
                                                     delay,
                                                     interval);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -286,7 +292,9 @@ ACE_FoxReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -304,7 +312,9 @@ ACE_FoxReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();

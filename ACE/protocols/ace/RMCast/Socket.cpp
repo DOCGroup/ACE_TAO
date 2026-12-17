@@ -139,7 +139,9 @@ namespace ACE_RMCast
       // Close signal pipe.
       //
       if (signal_pipe_.read_handle () != ACE_INVALID_HANDLE)
+      {
         signal_pipe_.close ();
+      }
     }
 
   void Socket_Impl::
@@ -163,7 +165,9 @@ namespace ACE_RMCast
       ACE_Time_Value abs_time;
 
       if (timeout)
+      {
         abs_time = ACE_OS::gettimeofday () + *timeout;
+      }
 
       Lock l (mutex_);
 
@@ -206,7 +210,9 @@ namespace ACE_RMCast
         }
 
       if (from)
+      {
         *from = static_cast<From const*> (m->find (From::id))->address ();
+      }
 
       if (m->find (NoData::id) != nullptr)
         {
@@ -229,7 +235,9 @@ namespace ACE_RMCast
       ACE_Time_Value abs_time;
 
       if (timeout)
+      {
         abs_time = ACE_OS::gettimeofday () + *timeout;
+      }
 
       Lock l (mutex_);
 
@@ -294,7 +302,9 @@ namespace ACE_RMCast
                             static_cast<From const*> (m->find (From::id))->address ());
 
               if (to == from)
+              {
                 return;
+              }
             }
 
           Lock l (mutex_);

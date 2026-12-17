@@ -180,7 +180,9 @@ MessageType *TextListener::record_message (ACE_FILE_Addr &addr)
   c->extra_data_ = &addr;
   c = this->command_stream_->execute (c);
   if (c->numeric_result_ == -1)
+  {
     return nullptr;
+  }
 
   return new MessageType (MessageType::RAWTEXT, addr);
 }

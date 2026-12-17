@@ -84,7 +84,9 @@ void
 JAWS_Strdup_String::operator = (JAWS_Strdup_String const &s)
 {
   if (this == std::addressof (s))
+  {
     return;
+  }
 
   if (this->c_ && --*(this->c_) == 0)
     {

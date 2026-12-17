@@ -176,7 +176,9 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
       length_host = cp_pos - ior;
     }
   else
-    length_host = okd - ior;
+    {
+      length_host = okd - ior;
+    }
 
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
@@ -235,7 +237,9 @@ TAO_SCIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     dynamic_cast<TAO_SCIOP_Profile const *> (other_profile);
 
   if (op == nullptr)
-    return false;
+    {
+      return false;
+    }
 
   // Check endpoints equivalence.
   TAO_SCIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
@@ -244,9 +248,13 @@ TAO_SCIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
-        other_endp = other_endp->next_;
+        {
+          other_endp = other_endp->next_;
+        }
       else
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -381,7 +389,9 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   // OCTET SEQUENCE for object key
   if (this->ref_object_key_)
-    encap << this->ref_object_key_->object_key ();
+    {
+      encap << this->ref_object_key_->object_key ();
+    }
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
@@ -406,7 +416,9 @@ TAO_SCIOP_Profile::encode_endpoints ()
        ++c)
     {
       if (endpoint->is_encodable_)
-        ++actual_count;
+        {
+          ++actual_count;
+        }
 
       endpoint = endpoint->next_;
     }
@@ -466,14 +478,18 @@ TAO_SCIOP_Profile::decode_endpoints ()
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-        return -1;
+        {
+          return -1;
+        }
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       TAO_SCIOPEndpointSequence endpoints;
 
       if ((in_cdr >> endpoints) == 0)
-        return -1;
+        {
+          return -1;
+        }
 
       // Get the priority of the first endpoint (head of the list.
       // It's other data is extracted as part of the standard profile

@@ -211,7 +211,9 @@ CosNaming_Client::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       CORBA::ORB_var orb = this->orbmgr_.orb ();
       return this->naming_client_.init (orb.in ());
@@ -350,7 +352,9 @@ int
 MT_Test::execute (TAO_Naming_Client &root_context)
 {
   if (CORBA::is_nil (this->orb_.in ()))
+  {
     return -1;
+  }
 
   // Create data which will be used by all threads.
 
@@ -398,7 +402,9 @@ MT_Test::execute (TAO_Naming_Client &root_context)
                                size_);
 
   if (status == -1)
+  {
     return -1;
+  }
 
   status = this->wait ();
   return status;
@@ -1205,9 +1211,13 @@ Persistent_List_Test::execute (TAO_Naming_Client &root_context)
       while (iter->next_one (binding.out ()))
         {
           if (binding->binding_type == CosNaming::nobject)
+          {
             ++objects_found;
+          }
           if (binding->binding_type == CosNaming::ncontext)
+          {
             ++contexts_found;
+          }
         }
 
       if (objects_found != 0 && contexts_found != 1)
@@ -1261,9 +1271,13 @@ Persistent_List_Test::execute (TAO_Naming_Client &root_context)
       while (iter->next_one (binding.out ()))
         {
           if (binding->binding_type == CosNaming::nobject)
+          {
             ++objects_found;
+          }
           if (binding->binding_type == CosNaming::ncontext)
+          {
             ++contexts_found;
+          }
         }
 
       if (objects_found != 4 && contexts_found != 1)
@@ -1295,7 +1309,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   CosNaming_Client cosnaming_client;
 
   if (cosnaming_client.init (argc, argv) == -1)
+  {
     return 1;
+  }
 
   return cosnaming_client.run ();
 }

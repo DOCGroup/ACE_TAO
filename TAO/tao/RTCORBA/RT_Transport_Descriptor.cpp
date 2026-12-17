@@ -36,7 +36,9 @@ TAO_RT_Transport_Descriptor::duplicate ()
   TAO_Endpoint *endpoint =
     this->endpoint_->duplicate ();
   if (endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   TAO_RT_Transport_Descriptor *new_descriptor = nullptr;
 
@@ -58,9 +60,13 @@ TAO_RT_Transport_Descriptor::duplicate ()
 
       // Note that we cannot use <insert> because that will reverse the stack.
       if (new_descriptor->property_list_ == nullptr)
-        new_descriptor->property_list_ = new_property;
+        {
+          new_descriptor->property_list_ = new_property;
+        }
       else if (current_new_property != nullptr)
-        current_new_property->next_ = new_property;
+        {
+          current_new_property->next_ = new_property;
+        }
 
       current_new_property = new_property;
       current_property = current_property->next_;
@@ -76,7 +82,9 @@ TAO_RT_Transport_Descriptor::is_equivalent (TAO_Transport_Descriptor_Interface c
     dynamic_cast<TAO_RT_Transport_Descriptor const *> (other_prop);
 
   if (rhs == nullptr)
+  {
     return false;
+  }
 
   // Check if endpoint is equivalent.
   if (this->endpoint_->is_equivalent (rhs->endpoint_) == 0)
@@ -92,7 +100,9 @@ TAO_RT_Transport_Descriptor::is_equivalent (TAO_Transport_Descriptor_Interface c
   while (current || rhs_current)
     {
       if (rhs_current == nullptr || current == nullptr)
+      {
         return false;
+      }
 
       if (current->is_equivalent (rhs_current) == 0)
         return false;

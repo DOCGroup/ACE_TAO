@@ -26,7 +26,9 @@ TAO_Notify_Tests_Command_Factory_T<COMMAND>::init (int /*argc*/, ACE_TCHAR/*argv
     ACE_Dynamic_Service<TAO_Notify_Tests_Command_Builder>::instance (TAO_Notify_Tests_Name::command_builder);
 
   if (cmd_builder)
-    cmd_builder->_register (COMMAND::name(), this);
+    {
+      cmd_builder->_register (COMMAND::name(), this);
+    }
   else
     ACE_DEBUG ((LM_DEBUG, "Could not register command builder %s\n", COMMAND::name()));
   return 0;

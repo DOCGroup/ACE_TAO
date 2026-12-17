@@ -291,7 +291,9 @@ Twoway_Handler::run ()
 
       if (parse_header_and_allocate_buffer (request,
                                             &len) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Subtract off the sizeof the length prefix.
       ssize_t r_bytes = this->peer ().recv_n (request,
@@ -323,7 +325,9 @@ Twoway_Handler::run ()
 
           // Don't try to send more than is in the request buffer!
           if (s_bytes > r_bytes)
-            s_bytes = r_bytes;
+            {
+              s_bytes = r_bytes;
+            }
 
           if (this->peer ().send_n (request,
                                     s_bytes) != s_bytes)
@@ -381,7 +385,9 @@ Oneway_Handler::run ()
 
       if (parse_header_and_allocate_buffer (request,
                                             &len) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Subtract off the sizeof the length prefix.
       ssize_t r_bytes = this->peer ().recv_n (request,
@@ -483,7 +489,9 @@ Handler_Factory::create_handler (ACE_SOCK_Acceptor &acceptor,
               handler_type));
 
   if (handler->open () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #if defined (ACE_MT_SAFE)
   // Spawn a new thread and run the new connection in that thread of
@@ -511,7 +519,9 @@ int
 Handler_Factory::handle_events ()
 {
   if (this->init_acceptors () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_HANDLE const twoway_handle = this->twoway_acceptor_.get_handle ();
   ACE_HANDLE const oneway_handle = this->oneway_acceptor_.get_handle ();

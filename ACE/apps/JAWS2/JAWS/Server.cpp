@@ -117,7 +117,9 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
 
       int n = this->nthreads_;
       if (this->concurrency_ == 1)
+      {
         n = 1;
+      }
 
       for (int i = 0; i < n * this->ratio_ - n; i++)
         db->task ()->put (db);
@@ -157,12 +159,16 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'c':
         if (std::strcmp (getopt.opt_arg (), "PER_REQUEST") == 0)
-          this->concurrency_ = 1;
+          {
+            this->concurrency_ = 1;
+          }
         else this->concurrency_ = 0;
         break;
       case 'd':
         if (std::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
-          this->dispatch_ = 1;
+          {
+            this->dispatch_ = 1;
+          }
         else this->dispatch_ = 0;
         break;
       case 'n':
@@ -173,11 +179,17 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'f':
         if (std::strcmp (getopt.opt_arg (), "THR_BOUND") == 0)
-          this->flags_ |= THR_BOUND;
+          {
+            this->flags_ |= THR_BOUND;
+          }
         else if (std::strcmp (getopt.opt_arg (), "THR_DAEMON") == 0)
-          this->flags_ |= THR_DAEMON;
+          {
+            this->flags_ |= THR_DAEMON;
+          }
         else if (std::strcmp (getopt.opt_arg (), "THR_DETACHED") == 0)
-          this->flags_ |= THR_DETACHED;
+          {
+            this->flags_ |= THR_DETACHED;
+          }
         break;
       case 'r':
         this->ratio_ = ACE_OS::atoi (getopt.opt_arg ());
@@ -186,9 +198,13 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
 #if (ACE_NTRACE != 1)
   if (t)
-    ACE_Trace::start_tracing ();
+    {
+      ACE_Trace::start_tracing ();
+    }
   else
-    ACE_Trace::stop_tracing ();
+    {
+      ACE_Trace::stop_tracing ();
+    }
 #endif /* ACE_NTRACE != 1*/
 
   if (this->port_ == 0) this->port_ = 5432;

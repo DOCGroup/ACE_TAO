@@ -20,7 +20,9 @@ HTTP_Request::parse_line ()
 
   this->url_.init (this->request_.url ());
   if (this->url_.error () != 0)
+  {
     this->status_ = STATUS_INTERNAL_SERVER_ERROR;
+  }
 }
 
 int

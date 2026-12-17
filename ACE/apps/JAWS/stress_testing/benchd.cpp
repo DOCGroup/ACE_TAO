@@ -228,7 +228,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // main loop
 
   while (!done)
-    reactor.handle_events ();
+    {
+      reactor.handle_events ();
+    }
 
   ACE_OS::close (OUTPUT_FILE);
   cout << "\nbenchd done.\n";

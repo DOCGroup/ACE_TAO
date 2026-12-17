@@ -167,7 +167,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       total += s_bytes;
 
       if ( total >= session * pdu_size )
-        break;
+        {
+          break;
+        }
     }
 
     timer.stop_incr();

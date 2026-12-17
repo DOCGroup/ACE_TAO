@@ -111,7 +111,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int retval = object_B_Server.init (argc, argv);
 
       if (retval == -1)
+      {
         return 1;
+      }
       else
         {
           object_B_Server.run ();

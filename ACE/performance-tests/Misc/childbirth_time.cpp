@@ -94,7 +94,9 @@ prof_ace_process (size_t iteration)
       iteration *= MULTIPLY_FACTOR;
 
       if (!do_exec_after_fork)
+      {
         popt.creation_flags (ACE_Process_Options::NO_EXEC);
+      }
 
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
@@ -122,7 +124,9 @@ prof_ace_process (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 }
 
 static double
@@ -159,7 +163,9 @@ prof_fork (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "fork () is not supported on this platform."), -1);
@@ -201,7 +207,9 @@ prof_native_thread (size_t iteration)
       return time / iteration;
     }
   else
-    return -1.0;
+    {
+      return -1.0;
+    }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Testing of native threads is not supported on this platform.\n"), -1);
@@ -238,7 +246,9 @@ prof_ace_os_thread (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform.\n"), -1);
@@ -274,7 +284,9 @@ prof_tm_thread (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform."), -1);
@@ -311,7 +323,9 @@ prof_mutex_base (size_t iteration)
       return time / iteration;
     }
   else
+  {
     return -1.0;
+  }
 #else
   ACE_UNUSED_ARG (iteration);
   ACE_ERROR_RETURN ((LM_ERROR, "Threads are not supported on this platform."), -1);

@@ -188,7 +188,9 @@ TAO_LogMgr_i::create_i (DsLogAdmin::LogFullActionType full_action,
 {
   // Validate log_full_action before creating log
   if (full_action != DsLogAdmin::wrap && full_action != DsLogAdmin::halt)
+  {
     throw DsLogAdmin::InvalidLogFullAction ();
+  }
 
   if (thresholds)
     {
@@ -209,7 +211,9 @@ TAO_LogMgr_i::create_with_id_i (DsLogAdmin::LogId id,
 {
   // Validate log_full_action before creating log
   if (full_action != DsLogAdmin::wrap && full_action != DsLogAdmin::halt)
+  {
     throw DsLogAdmin::InvalidLogFullAction ();
+  }
 
   if (thresholds)
     {
