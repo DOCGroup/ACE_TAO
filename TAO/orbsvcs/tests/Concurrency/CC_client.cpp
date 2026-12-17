@@ -43,7 +43,9 @@ CC_Client::~CC_Client ()
     ACE_OS::fclose (this->cc_factory_ior_file_);
 
   if (this->f_handle_ != ACE_INVALID_HANDLE)
+  {
     ACE_OS::close (this->f_handle_);
+  }
 
   if (this->cc_factory_key_ != 0)
     ACE_OS::free (this->cc_factory_key_);
@@ -61,17 +63,21 @@ CC_Client::read_ior (ACE_TCHAR *filename)
   this->f_handle_ = ACE_OS::open (filename,0);
 
   if (this->f_handle_ == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
   ACE_Read_Buffer ior_buffer (this->f_handle_);
   this->cc_factory_key_ = ior_buffer.read ();
 
   if (this->cc_factory_key_ == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to allocate memory to read ior: %p\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to allocate memory to read ior: %p\n"),
+                        -1);
+    }
    return 0;
 }
 
@@ -110,10 +116,12 @@ CC_Client::parse_args ()
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
             break;
       case 'k': // read the cubit IOR from the command-line.
         this->cc_factory_key_ =
@@ -150,7 +158,9 @@ CC_Client::run ()
     {
       success = run_basic_tests ();
       if(success==CC_FAIL)
+      {
         ACE_DEBUG((LM_DEBUG, "Basic tests did not succeed\n"));
+      }
       tests_run = 1;
     }
 
@@ -158,7 +168,9 @@ CC_Client::run ()
     {
       success = run_extended_tests (this->extended_tests_params_);
       if(success==CC_FAIL)
+      {
         ACE_DEBUG((LM_DEBUG, "Extended tests did not succeed\n"));
+      }
       tests_run = 1;
     }
 
@@ -172,10 +184,12 @@ CC_Client::run ()
         {
           f = ACE_OS::fopen(this->script_file_, "r");
           if(f==0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s\n",
-                               this->script_file_),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to open %s\n",
+                                 this->script_file_),
+                                -1);
+            }
           ace_cc_yyin = f;
         }
       ace_cc_yyparse();
@@ -412,10 +426,12 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
       else
         {
           if (this->cc_factory_key_ == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%s: no lock set factory key specified\n",
-                               this->argv_[0]),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%s: no lock set factory key specified\n",
+                                 this->argv_[0]),
+                                -1);
+            }
 
 
           CORBA::Object_var factory_object =

@@ -48,10 +48,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var rp =
         PortableServer::POA::_narrow (poa_object.in ());
       if (CORBA::is_nil (rp.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) panic: nil root poa\n"), 1);
+      }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       bogus* bogus_impl = new bogus();
       PortableServer::ServantBase_var owner_transfer(bogus_impl);

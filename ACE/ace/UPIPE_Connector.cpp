@@ -50,7 +50,9 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
     }
 #if !defined (ACE_WIN32)
   else if (ACE_OS::isastream (handle) != 1)
-    return -1;
+    {
+      return -1;
+    }
 #endif
   else // We're connected!
     {
@@ -69,9 +71,11 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
                                       (char const *) &ustream,
                                       sizeof ustream);
       if (result == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
-                    ACE_TEXT ("write to pipe failed")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
+                      ACE_TEXT ("write to pipe failed")));
+        }
 
       // Wait for confirmation of stream linking.
       ACE_Message_Block *mb_p {};
@@ -82,9 +86,11 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
       // Do *not* coalesce the following two checks for result == -1.
       // They perform different checks and cannot be merged.
       if (result == -1)
+        {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
                       ACE_TEXT ("no confirmation from server")));
+        }
       else
         // Close down the new_stream at this point in order to
         // conserve handles.  Note that we don't need the SPIPE

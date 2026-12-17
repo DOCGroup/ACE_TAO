@@ -150,9 +150,11 @@ run_main (int argc, ACE_TCHAR *argv[])
       DYNAMIC_ALLOCATOR allocator (n_chunks, chunk_size);
 
       if ((depth = allocator.pool_depth ()) != n_chunks)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Expected pool depth %B but reported %B\n"),
-                    n_chunks, depth));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Expected pool depth %B but reported %B\n"),
+                      n_chunks, depth));
+        }
       requested_size = chunk_size;
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT (" (%t) Allocating chunk 1: %B bytes, should succeed...\n"),
@@ -160,13 +162,17 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       ptr1 = static_cast<char *> (allocator.malloc (requested_size));
       if (!ptr1)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Failed, exiting.\n")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Failed, exiting.\n")), -1);
+        }
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, succeeded.\n")));
       if ((depth = allocator.pool_depth ()) != (n_chunks - 1))
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Expected pool depth %B but reported %B\n"),
-                    n_chunks - 1, depth));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Expected pool depth %B but reported %B\n"),
+                      n_chunks - 1, depth));
+        }
 
       requested_size = chunk_size + 1;
       ACE_DEBUG ((LM_INFO,
@@ -175,9 +181,13 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       ptr2 = static_cast<char *> (allocator.malloc (requested_size));
       if (!ptr2)
-        ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, failed.\n")));
+        {
+          ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, failed.\n")));
+        }
       else
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Something is wrong...\n")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Something is wrong...\n")), -1);
+        }
 
       requested_size = chunk_size - 1;
       ACE_DEBUG ((LM_INFO,
@@ -186,15 +196,19 @@ run_main (int argc, ACE_TCHAR *argv[])
                   requested_size));
       ptr3 = static_cast<char *> (allocator.malloc (requested_size));
       if (!ptr3)
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Failed, exiting.\n")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Failed, exiting.\n")), -1);
+        }
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, succeeded.\n")));
 
       // One chunk too far...
       if ((depth = allocator.pool_depth ()) != 0)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Expected pool depth 0 but reported %B\n"),
-                    depth));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Expected pool depth 0 but reported %B\n"),
+                      depth));
+        }
       requested_size = chunk_size;
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT (" (%t) Allocating chunk 4: %B bytes, no free chunks,")
@@ -203,9 +217,13 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       ptr4 = static_cast<char *> (allocator.malloc (requested_size));
       if (!ptr4)
-        ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, failed.\n")));
+        {
+          ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, failed.\n")));
+        }
       else
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Something is wrong\n")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Something is wrong\n")), -1);
+        }
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) Writing to chunk 1:   %C\n"), str1));
       ACE_OS::memcpy (ptr1, str1, chunk_size);
@@ -226,7 +244,9 @@ run_main (int argc, ACE_TCHAR *argv[])
                   requested_size));
       ptr1 = static_cast<char *> (allocator.malloc (requested_size));
       if (!ptr1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%t) Failed, exiting.\n")), -1);
+      }
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) OK, succeeded.\n")));
 

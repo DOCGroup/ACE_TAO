@@ -131,7 +131,9 @@ ACE_Service_Object_Type::fini () const
   // initialized, i.e. init() returned 0. This is necessary to
   // maintain the ctor/dtor-like semantics for init/fini.
   if (so != nullptr && this->initialized_ == 0)
+  {
       so->fini ();
+  }
 
   return ACE_Service_Type_Impl::fini ();
 }
@@ -295,7 +297,9 @@ ACE_Module_Type::info (ACE_TCHAR **str, size_t len) const
                     ACE_TEXT ("# ACE_Module\n"));
 
   if (*str == nullptr && (*str = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*str, buf, len);
   return static_cast<int> (ACE_OS::strlen (buf));
@@ -389,7 +393,9 @@ ACE_Stream_Type::info (ACE_TCHAR **str, size_t len) const
                     ACE_TEXT ("# STREAM\n"));
 
   if (*str == nullptr && (*str = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*str, buf, len);
   return static_cast<int> (ACE_OS::strlen (buf));

@@ -35,7 +35,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 void
 dump_node (BaseNode *bn, int indent)
 {
-  if (bn == nullptr) return;
+  if (bn == nullptr)
+    {
+      return;
+    }
 
   // This is ugly I know
   int i = indent;
@@ -82,7 +85,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // All factories are kindly provided by
       // compiler so we just to put everything in a right order.

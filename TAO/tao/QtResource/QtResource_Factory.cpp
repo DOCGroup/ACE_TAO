@@ -30,8 +30,10 @@ namespace TAO
                         0);
 
         if (TAO_debug_level > 0)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - ACE_QtReactor created\n"));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                        "TAO (%P|%t) - ACE_QtReactor created\n"));
+          }
       }
 
     return this->reactor_impl_;

@@ -85,9 +85,11 @@ test_timeout (CORBA::Object_ptr object)
                              1);
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) Success, timeout: %F\n",
-                    el.real_time));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%P|%t) Success, timeout: %F\n",
+                      el.real_time));
+        }
     }
 
   return 0;
@@ -104,7 +106,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);

@@ -153,7 +153,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -225,7 +227,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const &ex)
     {
       if (report_exception)
+      {
         ex._tao_print_exception (ACE_TEXT ("Exception caught:"));
+      }
       return -1;
     }
 

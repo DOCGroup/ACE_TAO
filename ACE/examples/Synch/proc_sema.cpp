@@ -90,11 +90,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (is_consumer != 0)
     consumer (sema, iteration);
   else
+  {
     producer (sema, iteration);
+  }
 
   ACE_OS::sleep (exit_delay);
 
   if (delete_sema != 0)
+  {
     sema.remove ();
+  }
   return 0;
 }

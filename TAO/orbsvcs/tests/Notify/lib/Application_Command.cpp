@@ -147,9 +147,13 @@ TAO_Notify_Tests_Application_Command::handle_run ()
   LOOKUP_MANAGER->resolve (act_mgr);
 
   if (act_mgr->activate_suppliers () == 0)
-    ACE_DEBUG ((LM_DEBUG, "Suppliers activated...\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Suppliers activated...\n"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG, "Suppliers activation failed!...\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Suppliers activation failed!...\n"));
+    }
 }
 
 void

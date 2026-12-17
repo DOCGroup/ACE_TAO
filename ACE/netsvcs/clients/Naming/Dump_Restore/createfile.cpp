@@ -10,10 +10,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char buf[BUFSIZ];
 
   if ((infile = ACE_OS::fopen (argv[1], "r")) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   if ((outfile = ACE_OS::fopen (argv[2], "w")) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   int count = 0;
   while (ACE_OS::fgets (buf, BUFSIZ, infile))
@@ -21,9 +25,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       buf[ACE_OS::strlen(buf) - 1] = '\0';
       ACE_OS::fputs (buf, outfile);
       if (count % 2 == 0)
-        ACE_OS::fputs (" ", outfile);
+        {
+          ACE_OS::fputs (" ", outfile);
+        }
       else
-        ACE_OS::fputs ("\n", outfile);
+        {
+          ACE_OS::fputs ("\n", outfile);
+        }
       count++;
     }
 

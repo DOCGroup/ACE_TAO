@@ -68,7 +68,9 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
 
     // If device is a thermostat, show nominal temperature.
     if (!CORBA::is_nil(tmstat.in()))
+    {
         os << "\tNominal temp: " << tmstat->get_nominal() << std::endl;
+    }
     return os;
 }
 
@@ -168,7 +170,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ULong len = list->length ();
         std::cout << "Controller has " << len << " device";
         if (len != 1)
+        {
             std::cout << "s";
+        }
         std::cout << "." << std::endl;
 
         CCS::Thermometer_var t = ctrl->create_thermometer(27, "Room 1");

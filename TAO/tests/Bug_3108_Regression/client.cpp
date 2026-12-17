@@ -83,7 +83,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var obj = orb->string_to_object (ior);
       test_var const server = test::_narrow (obj.in ());
@@ -98,9 +100,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client client (server.in ());
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
                            n_tasks) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot activate client threads\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                              "Cannot activate client threads\n"),
+                            1);
+        }
 
       client.thr_mgr ()->wait ();
 

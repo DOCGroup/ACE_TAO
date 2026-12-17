@@ -31,7 +31,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
   try{
     file = ACE_OS::fopen(conf_file, "r");
     if (file == nullptr)
+    {
       throw PortableGroup::NoFactory();
+    }
 
     ACE_Read_Buffer read_buf(file);
 
@@ -146,7 +148,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
   if (acceptor.accept(stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
+  {
      ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
+  }
 
 
   ORBSVCS_DEBUG((LM_DEBUG, "Factory Connect established with %s:%d\n",
@@ -162,7 +166,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   }
 
   if (ACE_OS::strlen(ior) == 0)
+  {
     return result;
+  }
 
   try{
     CORBA::Object_var result  = orb->string_to_object(ior);

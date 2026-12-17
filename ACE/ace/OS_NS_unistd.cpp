@@ -358,7 +358,9 @@ ACE_OS::fork_exec (ACE_TCHAR *argv[])
           ++arg_count;    // Need a 0-pointer end-of-array marker
           ACE_NEW_NORETURN (cargv, char*[arg_count]);
           if (cargv == 0)
-            ACE_OS::exit (errno);
+            {
+              ACE_OS::exit (errno);
+            }
           --arg_count;    // Back to 0-indexed
           cargv[arg_count] = 0;
           while (--arg_count >= 0)
@@ -366,7 +368,9 @@ ACE_OS::fork_exec (ACE_TCHAR *argv[])
           // Don't worry about freeing the cargv or the strings it points to.
           // Either the process will be replaced, or we'll exit.
           if (ACE_OS::execv (cargv[0], cargv) == -1)
-            ACE_OS::exit (errno);
+            {
+              ACE_OS::exit (errno);
+            }
 #   else
           if (ACE_OS::execv (argv[0], argv) == -1)
             {
@@ -886,7 +890,9 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
     {
       // Skip whitespace..
       while (ACE_OS::ace_isspace (*ptr))
-        ++ptr;
+        {
+          ++ptr;
+        }
 
       // Copy next argument and move to next whitespace..
       cp = argp;
@@ -898,12 +904,17 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
             while (*ptr != ACE_TEXT ('\0')
                    && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))
               {
-                if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\')) --cp;
+                if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\'))
+                  {
+                    --cp;
+                  }
                 *cp++ = *ptr++;
               }
 
             if (*ptr == quote)
-              ++ptr;
+              {
+                ++ptr;
+              }
           }
         else
           *cp++ = *ptr++;

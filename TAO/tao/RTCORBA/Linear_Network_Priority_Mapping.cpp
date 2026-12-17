@@ -96,9 +96,11 @@ TAO_Linear_Network_Priority_Mapping::to_network (
   RTCORBA::NetworkPriority &network_priority)
 {
   if (TAO_debug_level)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO_Linear_Network_Priority_Mapping::to_network corba_priority %d\n",
-                corba_priority));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO_Linear_Network_Priority_Mapping::to_network corba_priority %d\n",
+                  corba_priority));
+    }
 
   int const total_slots = sizeof (dscp) / sizeof (int);
 
@@ -106,14 +108,18 @@ TAO_Linear_Network_Priority_Mapping::to_network (
     static_cast<int> (((corba_priority - RTCORBA::minPriority) / double (RTCORBA::maxPriority - RTCORBA::minPriority)) * total_slots);
 
   if (array_slot == total_slots)
+  {
     array_slot -= 1;
+  }
 
   network_priority = dscp[array_slot];
 
   if (TAO_debug_level)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO_Linear_Network_Priority_Mapping::to_network = %x\n",
-                network_priority));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO_Linear_Network_Priority_Mapping::to_network = %x\n",
+                  network_priority));
+    }
 
   return 1;
 }
@@ -123,9 +129,11 @@ TAO_Linear_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority network_
                                                RTCORBA::Priority &/*corba_priority*/)
 {
   if (TAO_debug_level)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                "TAO_Linear_Network_Priority_Mapping::to_CORBA network_priority %d\n",
-                network_priority));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  "TAO_Linear_Network_Priority_Mapping::to_CORBA network_priority %d\n",
+                  network_priority));
+    }
 
   return 0;
 }

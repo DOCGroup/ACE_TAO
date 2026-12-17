@@ -74,7 +74,9 @@ ACE_ARGV_T<CHAR_TYPE>::argv ()
 
       // Convert buf_ to argv_
       if (this->string_to_argv () == -1)
-        return (CHAR_TYPE **) 0;
+        {
+          return (CHAR_TYPE **) 0;
+        }
     }
 
   return (CHAR_TYPE **) this->argv_;

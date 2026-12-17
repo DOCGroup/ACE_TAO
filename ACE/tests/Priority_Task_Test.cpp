@@ -105,15 +105,19 @@ Priority_Task::open (void *arg)
                           this->priority_) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_INFO,
-                               ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_INFO,
+                                 ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                                -1);
+            }
           else
-            ACE_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("(%t) task activation at priority %d failed, ")
-                        ACE_TEXT ("exiting!\n%a"),
-                        this->priority_,
-                        -1));
+            {
+              ACE_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("(%t) task activation at priority %d failed, ")
+                          ACE_TEXT ("exiting!\n%a"),
+                          this->priority_,
+                          -1));
+            }
         }
     }
   return 0;
@@ -142,9 +146,11 @@ Priority_Task::svc ()
   }
 
   if (prio == this->priority_)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) actual prio of %d equals desired priority\n"),
-                prio));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) actual prio of %d equals desired priority\n"),
+                  prio));
+    }
   else
     {
       ACE_DEBUG ((LM_ERROR,
@@ -172,17 +178,21 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       if (ACE_OS::strcmp (argv[1],
                           ACE_TEXT ("-d")) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           usage,
-                           argv [0]),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             usage,
+                             argv [0]),
+                            -1);
+        }
       // else -d option: don't disable LM_DEBUG messages
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       usage,
-                       argv [0]),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         usage,
+                         argv [0]),
+                        -1);
+    }
 
   int status = 0;
 
@@ -205,7 +215,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       // If there are more priorities get the next one...
       if (priority.more ())
+      {
         priority.next ();
+      }
     }
 
   ACE_DEBUG ((LM_DEBUG,

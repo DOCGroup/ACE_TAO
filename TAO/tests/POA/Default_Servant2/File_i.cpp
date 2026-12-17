@@ -175,10 +175,12 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
   int length = ACE_OS::read (file_descriptor, buffer, num_bytes);
 
   if (length > 0)
-    return new File::Descriptor::DataBuffer (length,
-                                             length,
-                                             buffer,
-                                             1);
+    {
+      return new File::Descriptor::DataBuffer (length,
+                                               length,
+                                               buffer,
+                                               1);
+    }
 
   File::Descriptor::DataBuffer::freebuf (buffer);
   throw File::IOError ();

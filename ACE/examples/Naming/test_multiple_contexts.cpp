@@ -65,7 +65,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               i));
 
   if (i != 0)
+  {
     return -1;
+  }
 
   name_options1->parse_args (n_argc,
                              (ACE_TCHAR **) n_argv);
@@ -76,7 +78,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
               "(%P) 1 opened with %d\n",
               i));
   if (i != 0)
+  {
     return -1;
+  }
 
   return 0;
 }

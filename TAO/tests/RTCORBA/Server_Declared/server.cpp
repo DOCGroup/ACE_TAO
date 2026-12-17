@@ -48,16 +48,20 @@ Test_i::test_method (CORBA::Short priority)
     RTCORBA::Current::_narrow (obj.in ());
 
   if (CORBA::is_nil (obj.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   CORBA::Short servant_thread_priority =
     current->the_priority ();
 
   // Print out the info.
   if (servant_thread_priority != priority)
-    ACE_DEBUG ((LM_DEBUG,
-                "ERROR: servant thread priority is not equal"
-                "to method argument.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "ERROR: servant thread priority is not equal"
+                  "to method argument.\n"));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Server_Declared priority: %d  "
@@ -99,9 +103,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "%hd",
                            &poa_priority);
         if (result == 0 || result == EOF)
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to process <-a> option"),
                             -1);
+        }
         break;
 
       case 'b':
@@ -109,9 +115,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "%hd",
                            &object_priority);
         if (result == 0 || result == EOF)
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to process <-b> option"),
                             -1);
+        }
         break;
 
       case '?':
@@ -314,7 +322,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.

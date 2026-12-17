@@ -57,7 +57,9 @@ Headers::parse_header_line (char * const header_line)
   if (header != nullptr && this->map_.mapped (header))
     {
       while (ACE_OS::ace_isspace (*value))
-        value++;
+        {
+          value++;
+        }
 
       this->map_[header] = value;
 
@@ -306,7 +308,9 @@ Headers_Map::find (char const * const header) const
 
   Headers_Map_Item *mi_ptr = mutable_this->map_ + i;
   if (Headers_Map::compare (std::addressof (this->garbage_), mi_ptr) != 0)
+  {
     mi_ptr = 0;
+  }
 #endif
 
   mutable_this->garbage_.header_ = nullptr;

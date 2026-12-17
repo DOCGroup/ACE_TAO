@@ -232,7 +232,9 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
       // Check for failures, and clean up dynamically allocated memory
       // if necessary.
       if (result < 0)
-        this->allocator_->free ((void *) ptr);
+        {
+          this->allocator_->free ((void *) ptr);
+        }
 
       else
         // If bind() or rebind() succeeded, they will automatically sync

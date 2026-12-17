@@ -112,7 +112,9 @@ TAO_EC_Event_Channel_Base::activate ()
     // return right away...
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->status_ != EC_S_IDLE)
+    {
       return;
+    }
     this->status_ = EC_S_ACTIVATING;
   }
   this->dispatching_->activate ();
@@ -136,7 +138,9 @@ TAO_EC_Event_Channel_Base::shutdown ()
     // need to return right away...
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->status_ != EC_S_ACTIVE)
+    {
       return;
+    }
     this->status_ = EC_S_DESTROYING;
   }
   this->dispatching_->shutdown ();

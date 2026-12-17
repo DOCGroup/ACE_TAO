@@ -226,7 +226,9 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
           char const* port_number = ACE_OS::getenv ("ImplRepoServicePort");
 
           if (port_number != nullptr)
+          {
             port = static_cast<CORBA::UShort> (ACE_OS::atoi (port_number));
+          }
         }
       if (port == 0)
       {
@@ -245,7 +247,9 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       if (this->opts_.debug() > 0)
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "ImR: cannot register Event handler\n"));
+      }
       return -1;
     }
 #else /* ACE_HAS_IP_MULTICAST*/

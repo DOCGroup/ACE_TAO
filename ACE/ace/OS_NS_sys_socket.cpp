@@ -281,7 +281,9 @@ int ACE_OS::recvmsg_win32_i (ACE_HANDLE handle,
     }
 
   if (!wsaRcvMsg)
-    ACE_NOTSUP_RETURN (-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
 
   WSAMSG wsaMsg =
   {

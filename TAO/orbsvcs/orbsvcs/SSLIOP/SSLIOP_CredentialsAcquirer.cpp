@@ -42,7 +42,9 @@ TAO_SSLIOP_PASSWORD_CALLBACK_NAME (char *buf,
       // Clear the portion of the buffer that exceeds the space that
       // will be occupied by the password.
       if (copy_len < size)
+      {
         ACE_OS::memset (buf + copy_len, 0, size - copy_len);
+      }
 
       // Make sure we don't overflow the OpenSSL supplied buffer.
       // Truncate the password if necessary.
@@ -148,9 +150,11 @@ TAO::SSLIOP::CredentialsAcquirer::get_credentials (CORBA::Boolean on_list)
   if (::X509_check_private_key (x509.in (), evp.in ()) != 1)
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) ERROR: Private key is not ")
-                    ACE_TEXT ("consistent with X.509 certificate")));
+        {
+          ORBSVCS_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) ERROR: Private key is not ")
+                      ACE_TEXT ("consistent with X.509 certificate")));
+        }
 
       throw CORBA::BAD_PARAM ();
     }

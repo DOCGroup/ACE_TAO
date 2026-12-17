@@ -29,7 +29,9 @@ Client_ORBInitializer::post_init (
   for (CORBA::ULong i = 0; i < args_len; ++i)
     if (std::strcmp ("-s", args[i]) == 0
         && i < (args_len - 1))
+    {
       forward_str = args[i + 1];
+    }
 
   PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
     PortableInterceptor::ClientRequestInterceptor::_nil ();

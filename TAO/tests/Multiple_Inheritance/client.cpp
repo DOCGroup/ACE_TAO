@@ -42,15 +42,19 @@ parse_args (int argc, ACE_TCHAR **argv)
       }
 
   if (ior == 0 && ior_input_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "\nPlease specify the IOR or IOR input file"
-                       " for the servant"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "\nPlease specify the IOR or IOR input file"
+                         " for the servant"),
+                        -1);
+    }
   if (ior != 0 && ior_input_file != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "\nPlease specify only an IOR or only an IOR"
-                       " input file but not both"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "\nPlease specify only an IOR or only an IOR"
+                         " input file but not both"),
+                        -1);
+    }
 
   // Indicates successful parsing of the command line.
   return 0;
@@ -80,9 +84,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_Read_Buffer ior_buffer (input_file);
           char *data = ior_buffer.read ();
           if (data == nullptr)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior\n"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior\n"),
+                                -1);
+            }
           ior = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR(data));
           ior_buffer.alloc ()->free (data);
           ACE_OS::close (input_file);

@@ -33,7 +33,9 @@ bind (ACE_Naming_Context *ns_context, int result)
   for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
     {
       if (i % 50 == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "."));
+      }
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
 

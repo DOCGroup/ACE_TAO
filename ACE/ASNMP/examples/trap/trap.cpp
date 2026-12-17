@@ -114,7 +114,9 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
    if (ent.valid ())
       pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
    else
-      pdu_.set_notify_enterprise (def_ent_oid);
+     {
+       pdu_.set_notify_enterprise (def_ent_oid);
+     }
 
   if (trap.valid ())
      pdu_.set_notify_id (trap); // set the id of the trap
@@ -150,7 +152,9 @@ int trapapp::run ()
    }
 
    if (address_.get_port () == 0)
+   {
      address_.set_port (DEF_TRAP_PORT);
+   }
    target_.set_address (address_); // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------

@@ -125,10 +125,12 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
     {
       ACE_HANDLE hfile = fileno (output_fp);
       if (ACE_OS::ftruncate (hfile, 0) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%s\n"),
-                           ACE_TEXT ("ftruncate")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%s\n"),
+                             ACE_TEXT ("ftruncate")),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("--------------------\n")
@@ -173,24 +175,30 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_OS::fopen (output_filename, ACE_TEXT ("w+"));
 
   if (input_fp == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       input_filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         input_filename),
+                        -1);
+    }
 
   if (output_fp == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       output_filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         output_filename),
+                        -1);
+    }
 
   ACE_OS::unlink (output_filename);
 
   if (run_tests (iteration_count,
                  input_fp,
                  output_fp) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
+                        -1);
+    }
 
   if (ACE_OS::fclose (input_fp) == -1
       || ACE_OS::fclose (output_fp) == -1)

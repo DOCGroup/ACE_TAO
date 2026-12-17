@@ -148,9 +148,11 @@ Client::bind_to_server ()
     AVStreams::MMDevice::_narrow (server_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->server_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Server_MMdevice in Naming service <%s>\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Server_MMdevice in Naming service <%s>\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -272,7 +274,9 @@ Client::init (int argc,
                                  flow_spec);
 
   if (bind_result == 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind_devs failed\n"),-1);
+  }
 
   return 0;
 }
@@ -288,10 +292,12 @@ Client::pace_data ()
   double frame_time = 1/ (double) this->frame_rate_;
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Time ONE = %f\n Frame Rate = %d\n",
-                frame_time,
-                this->frame_rate_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Time ONE = %f\n Frame Rate = %d\n",
+                  frame_time,
+                  this->frame_rate_));
+    }
 
   // The time between two consecutive frames.
   inter_frame_time.set (frame_time);

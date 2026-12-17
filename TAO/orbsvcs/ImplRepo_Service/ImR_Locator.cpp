@@ -57,7 +57,9 @@ run_standalone (Options& opts)
           status = server.fini ();
 
           if (status == -1)
+          {
             return 1;
+          }
         }
       return 0;
     }
@@ -91,7 +93,9 @@ run_service ()
   ACE_NT_SERVICE_RUN (service, SERVICE::instance (), ret);
 
   if (ret == 0)
-    ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    {
+      ORBSVCS_ERROR ((LM_ERROR, "%p\n", "Couldn't start service"));
+    }
 
   return ret;
 #else /* ACE_WIN32 */
@@ -109,7 +113,9 @@ static int
 run_service_command (Options& opts)
 {
   if (opts.service_command () == Options::SC_NONE)
+  {
     return 0;
+  }
 
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_SERVICES)
   SERVICE::instance()->name (IMR_LOCATOR_SERVICE_NAME, IMR_LOCATOR_DISPLAY_NAME);
@@ -142,7 +148,9 @@ run_service_command (Options& opts)
           ORBSVCS_ERROR ((LM_ERROR, "Error: Failed to install service. errno %d, error <%p>\n", errno, "install"));
         }
       if (ret == 0)
-        return 1;
+        {
+          return 1;
+        }
     }
   else if (opts.service_command () == Options::SC_REMOVE)
     {

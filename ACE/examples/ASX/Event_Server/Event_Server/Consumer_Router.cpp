@@ -76,10 +76,12 @@ Consumer_Router::svc ()
 
       // Pass this message down to the next Module's writer Task.
       if (this->put_next (mb) == -1)
-        ACE_ERROR_RETURN
-          ((LM_ERROR,
-            ACE_TEXT ("(%t) send_peers failed in Consumer_Router\n")),
-           -1);
+        {
+          ACE_ERROR_RETURN
+            ((LM_ERROR,
+              ACE_TEXT ("(%t) send_peers failed in Consumer_Router\n")),
+             -1);
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -109,10 +111,12 @@ Consumer_Router::put (ACE_Message_Block *mb,
   else if (this->is_reader ())
     {
       if (this->context ()->send_peers (mb) == -1)
-        ACE_ERROR_RETURN
-          ((LM_ERROR,
-            ACE_TEXT ("(%t) send_peers failed in Consumer_Router\n")),
-           -1);
+        {
+          ACE_ERROR_RETURN
+            ((LM_ERROR,
+              ACE_TEXT ("(%t) send_peers failed in Consumer_Router\n")),
+             -1);
+        }
       else
         {
           return 0;
@@ -154,9 +158,13 @@ Consumer_Router::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT ("# consumer router"),
                    this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer"));
   if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
-    ACE_OS::strncpy (*strp, module_name, length);
+    {
+      ACE_OS::strncpy (*strp, module_name, length);
+    }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

@@ -112,13 +112,17 @@ tracker ()
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
 
         if (stop_)
+        {
           return;
+        }
       }
 
       if (n == -1)
       {
         if (errno != ETIME)
+        {
           ACE_OS::abort ();
+        }
       }
       else
       {

@@ -155,11 +155,17 @@ namespace ACE
                         anonymous_user_ : ftp_url.get_user_info ();
                     ACE_CString password = user;
                     rc = this->handle_credentials (ftp_url, user, password);
-                    if (rc) rc = this->login (user, password);
+                    if (rc)
+                    {
+                      rc = this->login (user, password);
+                    }
                   }
               }
 
-            if (rc) rc = this->finish_transfer ();
+            if (rc)
+            {
+              rc = this->finish_transfer ();
+            }
 
             if (rc)
               {
@@ -488,7 +494,9 @@ namespace ACE
                 if (data_stream)
                   {
                     if (this->process_command (cmd, arg) == Response::PRELIM_OK)
+                    {
                       return data_stream;
+                    }
 
                     delete data_stream; // decreases ref count on connection
                   }

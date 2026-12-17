@@ -219,10 +219,12 @@ int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
   FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
   if (output_file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                        "Cannot open output file for writing IOR: %s\n",
-                        ior_output_file),
-                        1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                          "Cannot open output file for writing IOR: %s\n",
+                          ior_output_file),
+                          1);
+    }
   ACE_OS::fprintf (output_file, "%s", ior);
   ACE_OS::fclose (output_file);
 
@@ -268,13 +270,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::String_var iorB = addServant(orbB.in (), rtorbB.in (), rootPoaB.in (), implB, tpidB, 3);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     if (write_iorfile(ior_a_file, iorA.in ()) == 1)
+    {
       return 1;
+    }
 
     if (write_iorfile(ior_b_file, iorB.in ()) == 1)
+    {
       return 1;
+    }
 
     // colocated calls work fine
     CORBA::Object_var objA = orbA->string_to_object(iorA.in ());

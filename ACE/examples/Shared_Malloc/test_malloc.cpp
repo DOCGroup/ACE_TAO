@@ -53,28 +53,34 @@ malloc_recurse (int count)
       void *ptr = Malloc::instance ()->malloc (alloc_size);
 
       if (ptr == nullptr)
+      {
         ACE_ERROR ((LM_ERROR,
                     "(%P|%t) *** malloc of size %d failed, %p\n%a",
                    "malloc",
                     alloc_size));
+      }
       else
         {
           ACE_OS::memset (ptr, default_char++, alloc_size);
 
           if (Options::instance ()->debug ())
+          {
             ACE_DEBUG ((LM_INFO,
                         "(%P|%t) %u (alloc), size = %d\n",
                         ptr,
                         alloc_size));
+          }
 
           // Call ourselves recursively
           malloc_recurse (count - 1);
 
           if (Options::instance ()->debug ())
+          {
             ACE_DEBUG ((LM_INFO,
                         "(%P|%t) %u (free), size = %d\n",
                         ptr,
                         alloc_size));
+          }
           Malloc::instance ()->free (ptr);
         }
     }
@@ -105,12 +111,16 @@ spawn ()
       if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (worker),
                                                   (void *) Options::instance ()->iteration_count (),
                                                   THR_BOUND) == -1)
+      {
         ACE_ERROR ((LM_ERROR, "%p\n%a", "thread create failed"));
+      }
 #else
       if (Options::instance ()->spawn_count () > 1)
-        ACE_ERROR ((LM_ERROR,
-                    "only one thread may be run in a process on this platform\n%a",
-                    1));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "only one thread may be run in a process on this platform\n%a",
+                      1));
+        }
 #endif /* ACE_HAS_THREADS */
     }
 #if !defined (ACE_WIN32)
@@ -148,7 +158,9 @@ spawn ()
 
           if (ACE_OS::execv (Options::instance ()->program_name (),
                              const_cast<char *const *> (argv)) == -1)
+          {
             ACE_ERROR ((LM_ERROR, "%p\n", "exec failed"));
+          }
           ACE_OS::_exit (1);
         }
       else
@@ -185,7 +197,9 @@ wait_for_children ()
       pid_t pid;
 
       while ((pid = ACE_OS::wait (nullptr)) != -1)
+      {
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) reaped pid = %d\n", pid));
+      }
     }
 #endif /* ACE_WIN32 */
 }
@@ -223,7 +237,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (size_t i = 0;
            i < Options::instance ()->spawn_count ();
            i++)
+      {
         spawn ();
+      }
 
       wait_for_children ();
       Malloc::instance ()->remove ();

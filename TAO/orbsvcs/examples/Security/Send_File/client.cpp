@@ -61,7 +61,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_Read_Buffer buf (stdin, 0);
           char *line = buf.read ('\n');
           if (line == 0)
+          {
             break;
+          }
           server->send_line (line);
           buf.alloc ()->free (line);
         }

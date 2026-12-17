@@ -96,9 +96,13 @@ ACE_Sig_Handler::handler (int signum)
     ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   if (ACE_Sig_Handler::in_range (signum))
-    return ACE_Sig_Handler::signal_handlers_[signum];
+    {
+      return ACE_Sig_Handler::signal_handlers_[signum];
+    }
   else
-    return nullptr;
+    {
+      return nullptr;
+    }
 }
 
 ACE_Event_Handler *
@@ -240,7 +244,9 @@ ACE_Sig_Handler::remove_handler (int signum,
     ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
+  {
     return ACE_Sig_Handler::remove_handler_i (signum, new_disp, old_disp);
+  }
 
   return -1;
 }
@@ -322,9 +328,11 @@ ACE_Sig_Handlers_Set::instance (int signum)
       return nullptr; // This will cause problems...
     }
   else if (ACE_Sig_Handlers_Set::sig_handlers_[signum] == nullptr)
-    ACE_NEW_RETURN (ACE_Sig_Handlers_Set::sig_handlers_[signum],
-                    ACE_SIG_HANDLERS_SET,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (ACE_Sig_Handlers_Set::sig_handlers_[signum],
+                      ACE_SIG_HANDLERS_SET,
+                      nullptr);
+    }
   return ACE_Sig_Handlers_Set::sig_handlers_[signum];
 }
 
@@ -527,7 +535,9 @@ ACE_Sig_Handlers::remove_handler (int signum,
       return 0;
     }
   else
+  {
     return -1;
+  }
 }
 
 /// Master dispatcher function that gets called by a signal handler and

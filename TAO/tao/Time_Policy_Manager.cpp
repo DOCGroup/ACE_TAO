@@ -52,10 +52,14 @@ TAO_Time_Policy_Manager::parse_args (int argc, ACE_TCHAR* argv[])
 
               if (ACE_OS::strcasecmp (name,
                                       ACE_TEXT("OS")) == 0)
-                this->time_policy_setting_ = TAO_OS_TIME_POLICY;
+                {
+                  this->time_policy_setting_ = TAO_OS_TIME_POLICY;
+                }
               else if (ACE_OS::strcasecmp (name,
                                            ACE_TEXT("HR")) == 0)
-                this->time_policy_setting_ = TAO_HR_TIME_POLICY;
+                {
+                  this->time_policy_setting_ = TAO_HR_TIME_POLICY;
+                }
               else
                 {
                   this->time_policy_setting_ = TAO_DYN_TIME_POLICY;

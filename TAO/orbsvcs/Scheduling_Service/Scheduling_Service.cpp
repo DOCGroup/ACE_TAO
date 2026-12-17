@@ -76,9 +76,11 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to locate the Naming Service.\n"),
-                          -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to locate the Naming Service.\n"),
+                            -1);
+        }
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
@@ -213,7 +215,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "%s; initializing scheduling service\n", __FILE__));
 
       if (scheduling_service.init (argc, argv) < 0)
+      {
         ORBSVCS_ERROR_RETURN ((LM_ERROR, "%p\n", "init"), 1);
+      }
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "%s; running scheduling service\n", __FILE__));

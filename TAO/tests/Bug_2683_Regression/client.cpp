@@ -37,10 +37,12 @@ public:
             Test::IORTable_Shutdown_Race_var target =
               Test::IORTable_Shutdown_Race::_narrow (tmp.in ());
             if (CORBA::is_nil (target.in ()))
+              {
                 ACE_ERROR_RETURN ((LM_DEBUG,
                                    "(%P|%t) Nil target reference <%s>\n",
                                    this->ior_),
                                   1);
+              }
             target->ping ();
             if (this->do_shutdown_)
               {
@@ -110,7 +112,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       char ior[100];
       ACE_OS::sprintf (ior, "corbaloc::%s:%d/Racer",

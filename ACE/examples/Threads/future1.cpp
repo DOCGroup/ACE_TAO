@@ -341,7 +341,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
         // see if the result is available...
         if (fresulta.ready ())
+        {
           ACE_DEBUG ((LM_DEBUG, "(%t) wow.. work is ready.....\n"));
+        }
 
         ACE_DEBUG ((LM_DEBUG, "(%t) non-blocking call done... now blocking...\n"));
 

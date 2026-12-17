@@ -180,7 +180,9 @@ ACE_Framework_Repository::remove_dll_components (ACE_TCHAR const *dll_name)
   ACE_TRACE ("ACE_Framework_Repository::remove_dll_components");
 
   if (this->shutting_down_)
+  {
     return this->remove_dll_components_i (dll_name);
+  }
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   return this->remove_dll_components_i (dll_name);
@@ -199,10 +201,12 @@ ACE_Framework_Repository::remove_dll_components_i (ACE_TCHAR const *dll_name)
         ACE_OS::strcmp (this->component_vector_[i]->dll_name_, dll_name) == 0)
       {
           if (ACE::debug ())
-            ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("AFR::remove_dll_components_i (%s) ")
-                        ACE_TEXT ("component \"%s\"\n"),
-                        dll_name, this->component_vector_[i]->name_));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("AFR::remove_dll_components_i (%s) ")
+                          ACE_TEXT ("component \"%s\"\n"),
+                          dll_name, this->component_vector_[i]->name_));
+            }
         delete this->component_vector_[i];
         this->component_vector_[i] = nullptr;
         ++retval;
@@ -238,10 +242,14 @@ ACE_Framework_Repository::compact ()
                   end_hole = i;
                 }
               else
-                end_hole = i;
+                {
+                  end_hole = i;
+                }
             }
           else if (end_hole != this->current_size_)
-            break;
+            {
+              break;
+            }
         }
 
       if (start_hole != this->current_size_)
@@ -274,9 +282,11 @@ ACE_Framework_Repository::ACE_Framework_Repository (int size)
   ACE_TRACE ("ACE_Framework_Repository::ACE_Framework_Repository");
 
   if (this->open (size) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Framework_Repository")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Framework_Repository")));
+    }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

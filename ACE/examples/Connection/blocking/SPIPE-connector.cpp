@@ -174,10 +174,12 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
                      0,
                      O_RDWR | FILE_FLAG_OVERLAPPED,
                      0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")),
+                        -1);
+    }
 
   return 0;
 }

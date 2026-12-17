@@ -69,9 +69,11 @@ Server::run ()
   START_QUANTIFY;
 
   if (this->start_servants () != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error creating the servants\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error creating the servants\n"),
+                        -1);
+    }
   ACE_DEBUG ((LM_DEBUG,
               "Wait for all the threads to exit\n"));
   // Wait for all the threads to exit.
@@ -89,8 +91,10 @@ Server::prelim_args_process ()
     {
       if (ACE_OS::strcmp (this->argv_[i], ACE_TEXT("-e")) == 0 &&
           i - 1 < this->argc_)
-        ACE_OS::strcpy (GLOBALS::instance ()->endpoint,
-                        this->argv_[i+1]);
+        {
+          ACE_OS::strcpy (GLOBALS::instance ()->endpoint,
+                          this->argv_[i+1]);
+        }
     }
 }
 
@@ -166,7 +170,9 @@ Server::write_iors ()
     }
 
   if (ior_f != 0)
+  {
     ACE_OS::fclose (ior_f);
+  }
 
   return 0;
 }
@@ -202,11 +208,13 @@ Server::activate_high_servant ()
        1,
        0,
        this->high_priority_) == -1)
-    ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) task activation at priority %d ")
-                ACE_TEXT (" failed, exiting!\n%a"),
-                this->high_priority_,
-                -1));
+    {
+      ACE_DEBUG ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) task activation at priority %d ")
+                  ACE_TEXT (" failed, exiting!\n%a"),
+                  this->high_priority_,
+                  -1));
+    }
 
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             ready_mon,
@@ -217,7 +225,9 @@ Server::activate_high_servant ()
   // finish parsing the arguments.
 
   while (!GLOBALS::instance ()->ready_)
-    GLOBALS::instance ()->ready_cnd_.wait ();
+    {
+      GLOBALS::instance ()->ready_cnd_.wait ();
+    }
 
   // Default return success.
   return 0;
@@ -292,11 +302,13 @@ Server::activate_low_servants ()
            1,
            0,
            this->low_priority_) == -1)
-        ACE_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) task activation at priority %d ")
-                    ACE_TEXT (" failed, exiting!\n%a"),
-                    this->low_priority_,
-                    -1));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) task activation at priority %d ")
+                      ACE_TEXT (" failed, exiting!\n%a"),
+                      this->low_priority_,
+                      -1));
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Created servant %d with priority %d\n",
@@ -341,9 +353,11 @@ Server::start_servants ()
 
   // Activate the high priority servant task
   if (this->activate_high_servant () < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Failure in activating high priority servant\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Failure in activating high priority servant\n"),
+                        -1);
+    }
 
   this->num_low_priority_ =
     GLOBALS::instance ()->num_of_objs - 1;
@@ -353,9 +367,11 @@ Server::start_servants ()
 
   // Activate the low priority servants.
   if (this->activate_low_servants () < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Failure in activating low priority servant\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Failure in activating low priority servant\n"),
+                        -1);
+    }
 
   // Wait in the barrier.
   GLOBALS::instance ()->barrier_->wait ();
@@ -377,17 +393,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   result = server.init (argc, argv);
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in Initialization\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in Initialization\n"),
+                        1);
+    }
 
   // run the server.
   result = server.run ();
   ACE_DEBUG ((LM_DEBUG,
               "%s:%d\n", __FILE__, __LINE__));
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error while running the servants\n"),
-                      2);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error while running the servants\n"),
+                        2);
+    }
   return 0;
 }

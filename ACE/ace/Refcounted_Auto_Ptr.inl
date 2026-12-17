@@ -164,9 +164,13 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::reset (X *p)
 
   AUTO_REFCOUNTED_PTR_REP *old_rep = this->rep_;
   if ((this->rep_ = AUTO_REFCOUNTED_PTR_REP::create (p)) != 0)
-    AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
+    {
+      AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
+    }
   else
-    this->rep_ = old_rep;
+    {
+      this->rep_ = old_rep;
+    }
   return;
 }
 
@@ -180,7 +184,9 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator = (ACE_Refcounted_Auto_Ptr<X, ACE
       this->rep_ = AUTO_REFCOUNTED_PTR_REP::attach
         (const_cast<ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>& > (rhs).rep_);
       if (this->rep_ != nullptr)
-        AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
+        {
+          AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
+        }
     }
   else    // Assign a null rep to this
     {
