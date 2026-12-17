@@ -36,7 +36,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const int DEFAULT_ITERATIONS = 100000000;
+static constexpr int DEFAULT_ITERATIONS = 100000000;
 
 class Mutex_Singleton
 {
@@ -103,7 +103,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     My_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -124,7 +126,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     DC_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 
@@ -143,7 +147,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   timer.start ();
 
   for (i = 0; i < iterations; i++)
+  {
     Mutex_Singleton::instance ()->svc ();
+  }
 
   timer.stop ();
 

@@ -123,10 +123,12 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     {
       ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id), 0);
       if (ACE::HTBP::Session::add_session (session) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("ACE::HTBP::Outside_Squid_Filter::")
-                           ACE_TEXT("recv_data_header %p"),
-                           ACE_TEXT("add_session")),0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("ACE::HTBP::Outside_Squid_Filter::")
+                             ACE_TEXT("recv_data_header %p"),
+                             ACE_TEXT("add_session")),0);
+        }
     }
   ch->session(session);
 
@@ -172,7 +174,7 @@ ACE::HTBP::Outside_Squid_Filter::send_data_header (ssize_t data_len,
   ACE_OS::itoa (data_len,datalenstr,10);
   header += datalenstr;
   header += "\n\n";
-  ssize_t result = ch->ace_stream().send(header.c_str(),header.length());
+  ssize_t const result = ch->ace_stream().send(header.c_str(),header.length());
   ch->state(result == -1 ?
             ACE::HTBP::Channel::Closed : ACE::HTBP::Channel::Header_Sent);
   this->reset_http_code();

@@ -13,7 +13,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 {
   // Disable protection for this insecure invocation test.
 
-  Security::QOP qop = Security::SecQOPNoProtection;
+  Security::QOP const qop = Security::SecQOPNoProtection;
 
   CORBA::Any no_protection {};
   no_protection <<= qop;
@@ -124,7 +124,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

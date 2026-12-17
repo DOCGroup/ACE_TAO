@@ -148,7 +148,9 @@ STDIN_Token::open (int argc, char *argv[])
   // Register for signals.
   if (ACE_Reactor::instance ()->register_handler
       (SIGINT, this) == -1)
-    ACE_DEBUG ((LM_DEBUG, "Can't register signal handler\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Can't register signal handler\n"));
+    }
 
 #if defined (ACE_WIN32)
 
@@ -156,7 +158,9 @@ STDIN_Token::open (int argc, char *argv[])
   // Register for STDIN events with Reactor.
   if (ACE_Reactor::instance ()->register_handler
       (ACE_STDIN, this, ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "Can't register signal handler\n"), 0);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "Can't register signal handler\n"), 0);
+    }
 
 
 #endif /* ACE_WIN32 */
@@ -205,10 +209,14 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Acquire failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Acquire failed"));
+        }
       break;
     case 'n':
     case 'N':
@@ -217,19 +225,27 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Renew failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Renew failed"));
+        }
       break;
 
     case 'r':
     case 'R':
       ACE_TOKEN_INVARIANTS::instance ()->releasing (proxy);
       if (proxy->release () == 0)
-        ACE_OS::printf ("Succeeded.\n");
+        {
+          ACE_OS::printf ("Succeeded.\n");
+        }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Release failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Release failed"));
+        }
       break;
 
     case 't':
@@ -238,10 +254,14 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
         {
           ACE_OS::printf ("Succeeded.\n");
           if (ACE_TOKEN_INVARIANTS::instance ()->acquired (proxy) == 0)
-            ACE_OS::printf ("Violated invariant.\n");
+            {
+              ACE_OS::printf ("Violated invariant.\n");
+            }
         }
       else
-        ACE_ERROR ((LM_ERROR, "%p.\n", "Tryacquire failed"));
+        {
+          ACE_ERROR ((LM_ERROR, "%p.\n", "Tryacquire failed"));
+        }
       break;
     }
 
@@ -322,23 +342,35 @@ STDIN_Token::create_proxy (const char *token, char type)
     case 'm':
     case 'M':
       if (remote_)
-        return new ACE_Remote_Mutex (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_Mutex (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_Mutex (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_Mutex (token, ignore_deadlock_, debug_);
+        }
 
     case 'r':
     case 'R':
       if (remote_)
-        return new ACE_Remote_RLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_RLock (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_RLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_RLock (token, ignore_deadlock_, debug_);
+        }
 
     case 'w':
     case 'W':
       if (remote_)
-        return new ACE_Remote_WLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Remote_WLock (token, ignore_deadlock_, debug_);
+        }
       else
-        return new ACE_Local_WLock (token, ignore_deadlock_, debug_);
+        {
+          return new ACE_Local_WLock (token, ignore_deadlock_, debug_);
+        }
     }
 
   // should never get here, but this avoids a compiler warning . . .

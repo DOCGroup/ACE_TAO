@@ -148,27 +148,49 @@ TAO_IMR_Op::make_op (ACE_TCHAR const *op_name)
       return new TAO_IMR_Op_Activate ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("start")) == 0)
-    return new TAO_IMR_Op_Activate ();
+    {
+      return new TAO_IMR_Op_Activate ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("add")) == 0)
-    return new TAO_IMR_Op_Register (true);
+    {
+      return new TAO_IMR_Op_Register (true);
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("autostart")) == 0)
-    return new TAO_IMR_Op_Autostart();
+    {
+      return new TAO_IMR_Op_Autostart();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("ior")) == 0)
-    return new TAO_IMR_Op_IOR();
+    {
+      return new TAO_IMR_Op_IOR();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("kill")) == 0)
-    return new TAO_IMR_Op_Kill ();
+    {
+      return new TAO_IMR_Op_Kill ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("link")) == 0)
-    return new TAO_IMR_Op_Link ();
+    {
+      return new TAO_IMR_Op_Link ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("list")) == 0)
-    return new TAO_IMR_Op_List ();
+    {
+      return new TAO_IMR_Op_List ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("remove")) == 0)
-    return new TAO_IMR_Op_Remove ();
+    {
+      return new TAO_IMR_Op_Remove ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown")) == 0)
-    return new TAO_IMR_Op_Shutdown ();
+    {
+      return new TAO_IMR_Op_Shutdown ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown-repo")) == 0)
-    return new TAO_IMR_Op_ShutdownRepo ();
+    {
+      return new TAO_IMR_Op_ShutdownRepo ();
+    }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("update")) == 0)
-    return new TAO_IMR_Op_Register (false);
+    {
+      return new TAO_IMR_Op_Register (false);
+    }
 
   return nullptr;
 }
@@ -250,17 +272,23 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
 
 
   for (CORBA::ULong i = 0; i < info.startup.environment.length (); ++i)
-    ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
-    info.startup.environment[i].name.in (),
-    info.startup.environment[i].value.in ()));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
+      info.startup.environment[i].name.in (),
+      info.startup.environment[i].value.in ()));
+    }
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  No running info available for PER_CLIENT mode\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  No running info available for PER_CLIENT mode\n"));
+    }
   else if (std::strlen (info.partial_ior.in ()) > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  Running at endpoint: %C\n",
-                info.partial_ior.in ()));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  Running at endpoint: %C\n",
+                  info.partial_ior.in ()));
+    }
   else   // I am assuming that a blank partial_ior means currently not running.
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "  Not currently running\n"));
@@ -852,10 +880,12 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
             this->activation_ = ImplementationRepository::AUTO_START;
           }
         else
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-          "Unknown Activation Mode <%s>.\n",
-          get_opts.opt_arg ()),
-          -1);
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+            "Unknown Activation Mode <%s>.\n",
+            get_opts.opt_arg ()),
+            -1);
+          }
         break;
       case 'r':
       case 'R':   // startup/ping Retry Count
@@ -1184,7 +1214,9 @@ TAO_IMR_Op_List::run ()
           }
 
           for (CORBA::ULong i = 0; i < server_list->length (); i++)
-            this->display_server_information (server_list[i]);
+            {
+              this->display_server_information (server_list[i]);
+            }
 
           if (!CORBA::is_nil (server_iter.in ()))
             {
@@ -1193,7 +1225,9 @@ TAO_IMR_Op_List::run ()
                 {
                   done = server_iter->next_n (this->how_many_, server_list.out());
                   for (CORBA::ULong i = 0; i < server_list->length (); i++)
+                  {
                     this->display_server_information (server_list[i]);
+                  }
                 }
               server_iter->destroy ();
             }
@@ -1490,8 +1524,12 @@ TAO_IMR_Op_List::display_server_information (const ImplementationRepository::Ser
   else
     {
       if (this->terse_)
-        ORBSVCS_DEBUG ((LM_DEBUG, "%C\n", info.server.in ()));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "%C\n", info.server.in ()));
+        }
       else
+      {
         ORBSVCS_DEBUG ((LM_DEBUG, "<%C> %C\n", info.server.in (), maybe));
+      }
     }
 }

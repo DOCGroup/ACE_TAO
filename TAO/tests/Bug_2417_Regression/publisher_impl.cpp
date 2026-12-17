@@ -78,7 +78,9 @@ int Publisher_impl::Worker::svc ()
                     if (!CORBA::is_nil(iter->subscriber.in ()))
                       iter->subscriber->onData (data);
                     else
+                    {
                       iter->unsubscribed = true;
+                    }
                     ++iter->count;
                   }
                 catch (...)
@@ -110,7 +112,9 @@ int Publisher_impl::Worker::svc ()
       if (doShutdown)
         owner->shutdown ();
       else
+      {
         ACE_OS::sleep (tv);
+      }
     }
   return 0;
 }

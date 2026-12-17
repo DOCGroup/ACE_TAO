@@ -459,9 +459,13 @@ Virtual_Member_Call_Test::run ()
   Foo_v *fv;
 
   if (iterations < 2)
-    fv = new Foo_v;
+    {
+      fv = new Foo_v;
+    }
   else
-    fv = new Foo_d_v;
+    {
+      fv = new Foo_d_v;
+    }
 
   this->start_timing ();
 
@@ -494,9 +498,11 @@ get_options (int argc, ACE_TCHAR *argv [])
         {
         case 'i':
           {
-            int temp = ACE_OS::atoi (get_opt.opt_arg ());
+            int const temp = ACE_OS::atoi (get_opt.opt_arg ());
             if (temp > 0)
-              iterations = static_cast<u_int> (temp);
+              {
+                iterations = static_cast<u_int> (temp);
+              }
             else
               {
                 ACE_DEBUG ((LM_ERROR, "%s: number of iterations must be > 0\n",
@@ -546,8 +552,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_utsname name {};
 
   if (ACE_OS::uname (std::addressof (name)) != -1)
-    ACE_DEBUG ((LM_INFO, "%s (%s), %s %s at %T\n",
-                name.nodename, name.machine, name.sysname, name.release));
+    {
+      ACE_DEBUG ((LM_INFO, "%s (%s), %s %s at %T\n",
+                  name.nodename, name.machine, name.sysname, name.release));
+    }
 
   ACE_DEBUG ((LM_INFO, "%u iterations\n", iterations));
 

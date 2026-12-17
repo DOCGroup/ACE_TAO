@@ -55,10 +55,12 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
         result = this->read_ior (get_opts.opt_arg ());
 
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from %s : %p\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from %s : %p\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
 
         break;
 
@@ -243,13 +245,15 @@ int
 Options::read_ior (ACE_TCHAR *filename)
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for writing: %p\n",
+                         filename),
+                        -1);
+    }
   ACE_Read_Buffer ior_buffer (f_handle, true);
   this->ior_ = ior_buffer.read ();
 

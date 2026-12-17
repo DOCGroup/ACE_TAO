@@ -22,7 +22,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("dn:"));
       int opt;
@@ -270,7 +270,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::ULong len = 3;
+            CORBA::ULong const len = 3;
             CORBA::Any any;
             CORBA::LongSeq *i {};
             ACE_NEW_RETURN (i,

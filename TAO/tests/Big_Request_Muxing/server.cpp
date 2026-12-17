@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (payload_receiver_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       Test::Payload_Receiver_var payload_receiver =
         Test::Payload_Receiver::_narrow (object.in ());
@@ -117,8 +117,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       while (payload_receiver_impl->count () < expected ||
              payload_receiver_impl->count (true) < maybe_lost)
       {
-        int prev_count = count;
-        int prev_maybe_lost_count = maybe_lost_count;
+        int const prev_count = count;
+        int const prev_maybe_lost_count = maybe_lost_count;
         ACE_Time_Value tv (0, 100 * 1000);
         orb->run (tv);
         count = payload_receiver_impl->count ();

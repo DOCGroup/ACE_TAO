@@ -27,7 +27,7 @@ Country_i::get_typed_consumer ()
   //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, "Country_i::get_typed_consumer called...\n"));
 
-  Country_var ret = this->_this ();
+  Country_var const ret = this->_this ();
 
   ACE_DEBUG ((LM_DEBUG, "...returning CORBA::Object_ptr for Country_i\n"));
 

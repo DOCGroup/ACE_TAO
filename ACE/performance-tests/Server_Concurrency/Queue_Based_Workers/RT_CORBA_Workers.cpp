@@ -342,7 +342,7 @@ Output_Task::svc ()
     {
       // Get the message block from queue
       ACE_Message_Block *mb {};
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
 
       // delete the message block
       mb->release ();

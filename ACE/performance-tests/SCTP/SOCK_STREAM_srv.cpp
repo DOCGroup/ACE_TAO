@@ -54,10 +54,12 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     ACE_CDR::ULong msgBufSize {};
     // read the size of the buffer to follow
     if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, nullptr, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("recv_n")),
+                         0);
+      }
     msgBufSize = ACE_NTOHL(msgBufSize);
 
     // allocate the buffer for the message payload
@@ -68,10 +70,12 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
 
     // read the buffer
     if ((dataModeStream->recv_n(msgBuf, msgBufSize, nullptr, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("recv_n")),
+                         0);
+      }
 
     // clean up the allocated buffer
     delete[] msgBuf;
@@ -81,10 +85,12 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     // send back a 2 byte reply
     ACE_CDR::Short reply {};
     if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("send_n")),
-                       0);
+      {
+        ACE_ERROR_RETURN((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("send_n")),
+                         0);
+      }
   } while (--numIterations);
 
   // close and destroy the stream
@@ -212,9 +218,11 @@ static void run_server (ACE_HANDLE handle)
   if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer,
                                               reinterpret_cast<void *> (args),
                                               THR_DETACHED) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("spawn")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("spawn")));
+    }
 #else
   (*unmarshalledOctetServer) (reinterpret_cast<void *> (args));
 #endif /* ACE_HAS_THREADS */
@@ -234,11 +242,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // was specified.
 #ifndef ACE_HAS_SCTP
   if (optsMgr.test_transport_protocol == IPPROTO_SCTP)
-    ACE_ERROR_RETURN((LM_ERROR,
-                      ACE_TEXT ("SCTP was NOT installed when this binary was compiled.\n")
-                      ACE_TEXT ("SOCK_STREAM_srv may still be run using TCP ")
-                      ACE_TEXT ("via the '-t tcp' option.\n")),
-                     1);
+    {
+      ACE_ERROR_RETURN((LM_ERROR,
+                        ACE_TEXT ("SCTP was NOT installed when this binary was compiled.\n")
+                        ACE_TEXT ("SOCK_STREAM_srv may still be run using TCP ")
+                        ACE_TEXT ("via the '-t tcp' option.\n")),
+                       1);
+    }
 #endif
 
   // check that valid options were specified
@@ -281,10 +291,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // automatically select new ports if the specified port is currently
   // used.
   else if (acceptor_socket.get_local_addr(serverAddr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_local_addr")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_local_addr")),
+                        1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) starting server at port %d\n"),

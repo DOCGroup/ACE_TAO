@@ -54,7 +54,9 @@ HTTP_Request::HTTP_Request ()
   for (size_t i = 0;
        i < HTTP_Request::NUM_HEADER_STRINGS;
        i++)
-    this->headers_.recognize (this->header_strings_[i]);
+    {
+      this->headers_.recognize (this->header_strings_[i]);
+    }
 }
 
 HTTP_Request::~HTTP_Request ()
@@ -125,7 +127,9 @@ HTTP_Request::parse_request_line (char *const request_line)
   ptr = ACE_OS::strchr (request_line, '\n');
 
   if (ptr > request_line && ptr[-1] == '\r')
-    ptr--, offset++;
+    {
+      ptr--, offset++;
+    }
 
   if (ptr == request_line)
     {
@@ -270,7 +274,9 @@ HTTP_Request::header_strings (int index) const
   const char *hs = 0;
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
+  {
     hs = this->header_strings_[index];
+  }
 
   return hs;
 }
@@ -348,7 +354,9 @@ char const *
 HTTP_Request::method (char const *method_string)
 {
   if (this->method_)
+  {
     ACE_OS::free (this->method_);
+  }
 
   if (method_string == nullptr)
     {
@@ -367,7 +375,9 @@ char const *
 HTTP_Request::uri (char *uri_string)
 {
   if (this->uri_)
+  {
     ACE_OS::free (this->uri_);
+  }
 
   if (uri_string == nullptr)
     {
@@ -388,7 +398,9 @@ char const *
 HTTP_Request::version (char const *version_string)
 {
   if (this->version_)
-    ACE_OS::free (this->version_);
+    {
+      ACE_OS::free (this->version_);
+    }
 
   if (version_string)
     {
@@ -529,7 +541,9 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
                        && *extra_path_info != '\0');
 
                 if (*extra_path_info == '\0')
-                  extra_path_info = 0;
+                  {
+                    extra_path_info = 0;
+                  }
 
                 break;
               }
@@ -583,7 +597,9 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
   char *cgi_question {};
 
   if (extra_path_info)
-    cgi_question = ACE_OS::strchr (extra_path_info, '?');
+    {
+      cgi_question = ACE_OS::strchr (extra_path_info, '?');
+    }
 
   if (extra_path_info == cgi_question)
     {
@@ -610,7 +626,9 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
                 *ptr = ' ';
               }
             else if (*ptr == '&' || *ptr == '=')
-              count++;
+              {
+                count++;
+              }
           while (*++ptr);
 
           count++;
@@ -653,7 +671,10 @@ HTTP_Request::path (char const *uri_string)
   char buf[MAXPATHLEN + 1];
   buf[0] = '\0';
 
-  if (file_name == nullptr) return nullptr;
+  if (file_name == nullptr)
+    {
+      return nullptr;
+    }
 
   if (*file_name == '/')
     {

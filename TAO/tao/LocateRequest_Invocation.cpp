@@ -124,7 +124,9 @@ namespace TAO
     }
 
     if (s != TAO_INVOKE_SUCCESS)
+    {
       return s;
+    }
 
     countdown.update ();
 

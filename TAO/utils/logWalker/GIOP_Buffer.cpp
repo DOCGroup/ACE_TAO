@@ -468,7 +468,9 @@ GIOP_Buffer::parse_header ()
   this->payload_start_ = this->cdr_->rd_ptr();
   ACE_CDR::ULong len_ulong;
   if (!(*this->cdr_ >> len_ulong))
+  {
       return false;
+  }
   this->msg_size_ = len_ulong;
 
   if (this->ver_minor_ < 2)

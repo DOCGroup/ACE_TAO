@@ -84,13 +84,17 @@ Handle_R_Stream::init (int argc, ACE_TCHAR *argv[])
        }
 
   if (this->open (sis) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
+    }
 
   else if (ACE_Reactor::instance ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "registering service with ACE_Reactor\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "registering service with ACE_Reactor\n"),
+                        -1);
+    }
   return 0;
 }
 
@@ -129,8 +133,10 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
                     ) == -1)
     return -1;
   else
-    ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
-               this->new_remote_stream.get_handle ()));
+    {
+      ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
+                 this->new_remote_stream.get_handle ()));
+    }
 
   ACE_INET_Addr sa;
 
@@ -147,7 +153,9 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 
   while ((bytes = this->new_remote_stream.recv (buf, sizeof buf)) > 0)
-    ACE_OS::write (ACE_STDOUT, buf, bytes);
+    {
+      ACE_OS::write (ACE_STDOUT, buf, bytes);
+    }
 
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 

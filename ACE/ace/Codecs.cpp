@@ -19,11 +19,11 @@ namespace
      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   // The padding character used in the encoding
-  ACE_Byte const pad = '=';
+  constexpr ACE_Byte pad = '=';
 
   // Number of columns per line of encoded output (Can have a maximum
   // value of 76).
-  int const max_columns = 72;
+  constexpr int max_columns = 72;
 }
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -41,7 +41,9 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
   ACE_Byte* result {};
 
@@ -127,7 +129,9 @@ ACE_Base64::length (ACE_Byte const *input)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
+    {
+      ++ptr;
+    }
   size_t len = ptr - input;
   len = ((len + 3) / 4) * 3 + 1 ;
   return len;
@@ -140,7 +144,9 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     ACE_Base64::init();
 
   if (!input)
+  {
     return nullptr;
+  }
 
   size_t result_len = ACE_Base64::length (input);
   ACE_Byte* result {};
@@ -155,7 +161,9 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
-    ++ptr;
+    {
+      ++ptr;
+    }
   size_t input_len = ptr - input;
 
   int char_count {};

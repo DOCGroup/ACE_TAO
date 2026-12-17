@@ -5,7 +5,9 @@ URL::URL(char *input_buf) {
 
   ACE_OS::strcpy(buffer,input_buf);
   if(buffer == 0)
-    return;
+    {
+      return;
+    }
 
   char *temp;
   char *lasts;

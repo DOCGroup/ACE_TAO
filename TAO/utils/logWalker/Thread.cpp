@@ -78,7 +78,9 @@ Thread::handle_request ()
 {
   this->server_encounters_++;
   if (this->pending_.size() > 1)
+  {
     this->nested_++;
+  }
 }
 
 void
@@ -91,7 +93,9 @@ Thread::enter_wait (PeerProcess *pp)
     this->max_depth_ = this->pending_.size();
   }
   if (this->pending_.size() > 1)
+  {
     this->nested_++;
+  }
 }
 
 void
@@ -99,7 +103,9 @@ Thread::exit_wait (PeerProcess *pp, size_t linenum)
 {
   PeerProcess *old;
   if (this->pending_.pop(old) == -1)
+  {
     return;
+  }
   while (old != pp)
     {
       ACE_ERROR ((LM_ERROR,
@@ -107,7 +113,9 @@ Thread::exit_wait (PeerProcess *pp, size_t linenum)
                   " is to peer %s\n", linenum, pp->id(), old->id()));
       //      this->pending_.push(old);
       if (this->pending_.pop(old) == -1)
+      {
         return;
+      }
     }
   if (this->pending_.top (old) == 0)
     {
@@ -205,9 +213,13 @@ Thread::swap_target ()
   else
     {
       if (target_dup_ == nullptr)
-        ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == 0\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == 0\n"));
+        }
       else
-        ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_.id = %d, giop_target == 0\n", target_dup_->id()));
+        {
+          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_.id = %d, giop_target == 0\n", target_dup_->id()));
+        }
     }
 }
 

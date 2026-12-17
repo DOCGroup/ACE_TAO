@@ -57,11 +57,13 @@ QUEUE *squeue (ALLOCATOR *shmem_allocator)
   // This is the easy case since if we find hash table in the
   // memory-mapped file we know it's already initialized.
   if (shmem_allocator->find (QUEUE_NAME, queue) == 0)
-    return static_cast<QUEUE *> (queue);
+    {
+      return static_cast<QUEUE *> (queue);
+    }
 
   // Create a new map (because we've just created a new
   // memory-mapped file).
-  size_t queue_size = sizeof (QUEUE);
+  size_t const queue_size = sizeof (QUEUE);
 
   queue = shmem_allocator->malloc (queue_size);
 
@@ -184,13 +186,15 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
   QUEUE *queue = squeue (shmem_allocator);
   char buf[128];
   ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
-  Record newRecord (recordId, recordId+1, buf);
+  Record const newRecord (recordId, recordId+1, buf);
 
-  int result = queue->enqueue_tail (newRecord, shmem_allocator);
+  int const result = queue->enqueue_tail (newRecord, shmem_allocator);
   if (result == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("enqueue failed\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("enqueue failed\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -223,7 +227,9 @@ int handle_parent (ACE_TCHAR *cmdLine)
   ACE_OS::sleep (2);
 
   for (int i = 0; i < 100; i++)
-    sendRecord (i, shmem_allocator);
+    {
+      sendRecord (i, shmem_allocator);
+    }
   sendRecord (-1, shmem_allocator);
 
   processa.wait ();
@@ -261,9 +267,13 @@ int handle_child ()
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1)
-    handle_parent(argv[0]);
+    {
+      handle_parent(argv[0]);
+    }
   else
-    handle_child();
+    {
+      handle_child();
+    }
 
   return 0;
 }

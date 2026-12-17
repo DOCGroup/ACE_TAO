@@ -148,7 +148,9 @@ Grid_Client_i::run (char const *name,
         }
 
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
 
       ACE_UNUSED_ARG (ret_val);
     }

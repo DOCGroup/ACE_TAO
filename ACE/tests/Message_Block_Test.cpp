@@ -107,9 +107,11 @@ Worker_Task::svc ()
       ACE_Message_Block *mb {};
 
       if (-1 == this->msg_queue ()->dequeue_head (mb))
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) %p\n"),
-                          ACE_TEXT ("Worker_Task dequeue_head")));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) %p\n"),
+                            ACE_TEXT ("Worker_Task dequeue_head")));
+        }
 
       size_t length = mb->length ();
 
@@ -121,9 +123,11 @@ Worker_Task::svc ()
       if (this->next () != nullptr)
         {
           if (-1 == this->put_next (mb->duplicate ()))
-            ACE_ERROR_BREAK ((LM_ERROR,
-                              ACE_TEXT ("(%t) %p\n"),
-                              ACE_TEXT ("Worker_Task put_next")));
+            {
+              ACE_ERROR_BREAK ((LM_ERROR,
+                                ACE_TEXT ("(%t) %p\n"),
+                                ACE_TEXT ("Worker_Task put_next")));
+            }
         }
 
       // If there's no next() Task to send to, then we'll consume the
@@ -134,10 +138,12 @@ Worker_Task::svc ()
           int i;
 
           if (count != current_count)
-            ACE_ERROR_BREAK ((LM_ERROR,
-                              ACE_TEXT ("(%t) count from block should be %d ")
-                              ACE_TEXT ("but is %d\n"),
-                              count, current_count));
+            {
+              ACE_ERROR_BREAK ((LM_ERROR,
+                                ACE_TEXT ("(%t) count from block should be %d ")
+                                ACE_TEXT ("but is %d\n"),
+                                count, current_count));
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) enqueueing %d duplicates\n"),
@@ -165,10 +171,12 @@ Worker_Task::svc ()
                            (ACE_Time_Value *) &ACE_Time_Value::zero);
 
               if (enqueue_prio_result == -1)
-                ACE_ERROR_BREAK ((LM_ERROR,
-                                  ACE_TEXT ("(%t) Pass %d %p\n"),
-                                  i,
-                                  ACE_TEXT ("Worker_Task enqueue_prio")));
+                {
+                  ACE_ERROR_BREAK ((LM_ERROR,
+                                    ACE_TEXT ("(%t) Pass %d %p\n"),
+                                    i,
+                                    ACE_TEXT ("Worker_Task enqueue_prio")));
+                }
             }
 
           ACE_DEBUG ((LM_DEBUG,
@@ -179,32 +187,40 @@ Worker_Task::svc ()
           for (i = current_count; i > 0; i--)
             {
               if (-1 == this->msg_queue ()->dequeue_head (dup))
-                ACE_ERROR_BREAK ((LM_ERROR,
-                                  ACE_TEXT ("(%t) Dup %d, %p\n"),
-                                  i,
-                                  ACE_TEXT ("Worker_Task dequeue dups")));
+                {
+                  ACE_ERROR_BREAK ((LM_ERROR,
+                                    ACE_TEXT ("(%t) Dup %d, %p\n"),
+                                    i,
+                                    ACE_TEXT ("Worker_Task dequeue dups")));
+                }
               if (count != ACE_OS::atoi ((ACE_TCHAR *)(dup->rd_ptr ())))
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%t) line %l, Dup %d, block's count ")
-                            ACE_TEXT ("is %d but should be %d\n"),
-                            i,
-                            ACE_OS::atoi ((ACE_TCHAR *)(dup->rd_ptr ())),
-                            count));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%t) line %l, Dup %d, block's count ")
+                              ACE_TEXT ("is %d but should be %d\n"),
+                              i,
+                              ACE_OS::atoi ((ACE_TCHAR *)(dup->rd_ptr ())),
+                              count));
+                }
               if (0 != ACE_OS::strcmp ((ACE_TCHAR *)mb->rd_ptr (),
                                        (ACE_TCHAR *)dup->rd_ptr ()))
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%t) Dup %d text is %s; ")
-                            ACE_TEXT ("should be %s\n"),
-                            i,
-                            dup->rd_ptr (),
-                            mb->rd_ptr ()));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%t) Dup %d text is %s; ")
+                              ACE_TEXT ("should be %s\n"),
+                              i,
+                              dup->rd_ptr (),
+                              mb->rd_ptr ()));
+                }
               if (dup->msg_priority () != ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY + 1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%t) Dup %d block priority is %u; ")
-                            ACE_TEXT ("should be %u\n"),
-                            i,
-                            (unsigned int)dup->msg_priority (),
-                            (unsigned int)(ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY + 1)));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%t) Dup %d block priority is %u; ")
+                              ACE_TEXT ("should be %u\n"),
+                              i,
+                              (unsigned int)dup->msg_priority (),
+                              (unsigned int)(ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY + 1)));
+                }
               dup->release ();
             }
 
@@ -240,9 +256,11 @@ Worker_Task::Worker_Task ()
 {
   // Make us an Active Object.
   if (this->activate (THR_NEW_LWP) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("activate failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("activate failed")));
+    }
 }
 
 static int
@@ -258,7 +276,7 @@ produce (Worker_Task &worker_task,
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::snprintf (buf, BUFSIZ, ACE_SIZE_T_FORMAT_SPECIFIER, count);
 
-      size_t n = (ACE_OS::strlen (buf) + 1) * sizeof (ACE_TCHAR);
+      size_t const n = (ACE_OS::strlen (buf) + 1) * sizeof (ACE_TCHAR);
 
       // Allocate a new message.
       ACE_NEW_RETURN (mb,
@@ -277,11 +295,13 @@ produce (Worker_Task &worker_task,
         {
           status = mb->copy ((char *) buf, n + 1);
           if (status != -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT (" (%t) Copy %B bytes into %B byte block ")
-                        ACE_TEXT ("should fail but didn't\n"),
-                        n + 1,
-                        n));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT (" (%t) Copy %B bytes into %B byte block ")
+                          ACE_TEXT ("should fail but didn't\n"),
+                          n + 1,
+                          n));
+            }
           else if (errno != ENOSPC)
             {
               ACE_ERROR ((LM_ERROR,
@@ -290,8 +310,10 @@ produce (Worker_Task &worker_task,
                           ACE_TEXT ("wrong error")));
             }
           else
-            ACE_DEBUG ((LM_INFO,
-                        ACE_TEXT (" (%t) Copy too-long test succeeded\n")));
+            {
+              ACE_DEBUG ((LM_INFO,
+                          ACE_TEXT (" (%t) Copy too-long test succeeded\n")));
+            }
         }
       // Copy buf into the Message_Block and update the wr_ptr ().
       status = mb->copy ((char *) buf, n);
@@ -324,9 +346,11 @@ produce (Worker_Task &worker_task,
                   -1);
 
   if (worker_task.put (mb) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT (" (%t) %p\n"),
-                ACE_TEXT ("put")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT (" (%t) %p\n"),
+                  ACE_TEXT ("put")));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) end producer\n")));
@@ -365,21 +389,27 @@ test_message_block_unique_ptr ()
   ACE_Message_Block_Unique_Ptr duplicate {message_block->duplicate ()};
 
   if (!duplicate)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Failed to duplicate ACE_Message_Block.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to duplicate ACE_Message_Block.\n")),
+                        -1);
+    }
 
   if (message_block->reference_count () != 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unexpected message block reference count before reset.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unexpected message block reference count before reset.\n")),
+                        -1);
+    }
 
   message_block.reset ();
 
   if (duplicate->reference_count () != 1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unique pointer did not release its message block reference.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unique pointer did not release its message block reference.\n")),
+                        -1);
+    }
 
   duplicate.reset ();
   return 0;
@@ -391,9 +421,11 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Message_Block_Test"));
 
   if (test_message_block_unique_ptr () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("ACE_Message_Block_Unique_Ptr test failed.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("ACE_Message_Block_Unique_Ptr test failed.\n")),
+                        -1);
+    }
 
   // A quick user-defined data block test, then the main event
   User_Data *user_data_block {};
@@ -413,10 +445,12 @@ run_main (int, ACE_TCHAR *[])
   wrapper_mb->release ();
   wrapper_mb = nullptr;
   if (!user_data_dtor_called)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("User-defined data block not freed correctly.\n")));
+  }
 
 #if defined (ACE_HAS_THREADS)
-  int n_threads = ACE_MAX_THREADS;
+  int const n_threads = ACE_MAX_THREADS;
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) threads = %d\n"), n_threads));
 
@@ -435,7 +469,9 @@ run_main (int, ACE_TCHAR *[])
 
       // Link all the tasks together into a simple pipeline.
       for (size_t j = 1; j < ACE_MAX_THREADS; j++)
-        worker_task[j - 1].next (&worker_task[j]);
+        {
+          worker_task[j - 1].next (&worker_task[j]);
+        }
 
       ptime.start ();
       // Generate messages and pass them through the pipeline.
@@ -455,10 +491,12 @@ run_main (int, ACE_TCHAR *[])
     }
 
   for (i = 0; i < ACE_ALLOC_STRATEGY_NO; i++)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Elapsed time using %s allocation strategy: %f sec\n"),
-                alloc_struct[i].name_,
-                alloc_struct[i].et_.real_time));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Elapsed time using %s allocation strategy: %f sec\n"),
+                  alloc_struct[i].name_,
+                  alloc_struct[i].et_.real_time));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Exiting...\n")));

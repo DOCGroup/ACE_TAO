@@ -42,14 +42,14 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
 
       TimeBase::TimeT tmp2 = uto->inaccuracy ();
 
-      TimeBase::TimeT lb2 = tmp1 - tmp2;
+      TimeBase::TimeT const lb2 = tmp1 - tmp2;
 
 
       tmp1 = uto->time ();
 
       tmp2 = uto->inaccuracy ();
 
-      TimeBase::TimeT up2 = tmp1 + tmp2;
+      TimeBase::TimeT const up2 = tmp1 + tmp2;
 
       if (lb1 == lb2 && up1 == up2)
         {

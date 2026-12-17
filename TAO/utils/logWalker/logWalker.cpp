@@ -140,9 +140,11 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-o")) == 0)
         {
           if (session.has_dir())
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "supply either output file "
                                "or directory but not both\n"), 0);
+          }
           session.outfile(ACE_TEXT_ALWAYS_CHAR(argv[++i]));
           continue;
         }
@@ -150,10 +152,12 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
           ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0)
         {
           if (session.has_outfile())
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "supply either output file "
                                "or directory but not both\n"), 0);
-          bool split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
+          }
+          bool const split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
           session.make_dir (ACE_TEXT_ALWAYS_CHAR(argv[++i]), split);
           continue;
         }
@@ -169,8 +173,10 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
             continue;
           }
           else
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT("TAO version must be 1.5, 1.6, 1.7, 1.8, or 2.0 \n")), 0);
+          }
         }
       if (ACE_OS::strcasecmp (argv[i], ACE_TEXT("-a")) == 0)
         {

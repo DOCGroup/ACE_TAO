@@ -36,11 +36,11 @@ SO_Group::add_executable (char const *path)
   ACE_Process_Options opts;
 
   ACE_HANDLE pipe[2] {};
-  ACE_Pipe io(pipe);
+  ACE_Pipe const io(pipe);
 
   opts.set_handles (ACE_STDIN,pipe[1]);
 
-  int result = opts.command_line ("ldd %s",path);
+  int const result = opts.command_line ("ldd %s",path);
   // Prevent compiler warning about "unused variable" if ACE_ASSERT is
   // an empty macro.
   ACE_UNUSED_ARG (result);
@@ -48,7 +48,9 @@ SO_Group::add_executable (char const *path)
 
   proc.spawn (opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   opts.release_handles();
 
   const int max_line_length = 1000;

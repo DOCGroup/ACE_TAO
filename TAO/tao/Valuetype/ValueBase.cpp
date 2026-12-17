@@ -842,10 +842,14 @@ CORBA::ValueBase::_tao_write_value_header (TAO_OutputCDR &strm,
   // Truncatable value type, must use chunking and list all repository
   // ids in its "truncatable" derivation hierarchy.
   if (this->is_truncatable_ || this->chunking_)
-    valuetag |= TAO_OBV_GIOP_Flags::Chunking_tag_sigbits;
+    {
+      valuetag |= TAO_OBV_GIOP_Flags::Chunking_tag_sigbits;
+    }
 
   if (!is_formal_type || this->is_truncatable_)
-    valuetag |= TAO_OBV_GIOP_Flags::Type_info_single;
+    {
+      valuetag |= TAO_OBV_GIOP_Flags::Type_info_single;
+    }
 
   if (num_ids > 1)
     {
@@ -867,7 +871,8 @@ CORBA::ValueBase::_tao_write_value_header (TAO_OutputCDR &strm,
     {
 #endif  /* !TAO_HAS_OPTIMIMIZED_VALUETYPE_MARSHALING */
       // Marshal type information.
-      for (CORBA::Long i {}; i < num_ids; ++i )
+      for (CORBA::Long i {};
+i < num_ids; ++i )
         {
           if (! _tao_write_repository_id (strm, repository_ids[i]))
             {
@@ -1176,7 +1181,9 @@ TAO_ChunkInfo::skip_chunks (TAO_InputCDR &strm)
       return this->skip_chunks (strm);
     }
   else
+  {
     return 0;
+  }
 }
 
 CORBA::Boolean
@@ -1197,7 +1204,8 @@ CORBA::ValueBase::_tao_read_repository_id_list (TAO_InputCDR& strm,
     }
   else
     {
-      for (CORBA::Long i {}; i < num_ids; ++i)
+      for (CORBA::Long i {};
+i < num_ids; ++i)
         {
           ACE_CString id;
           if (!_tao_read_repository_id (strm, id))
@@ -1250,7 +1258,9 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
     }
 
   if (! id_stream.read_string (id))
-    return 0;
+    {
+      return 0;
+    }
 
   // It's possible the id is read again from an indirection stream,
   // so make sure the id is the same.
@@ -1340,7 +1350,9 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
     }
 
   if (! url_stream.read_string (codebase_url))
-    return false;
+    {
+      return false;
+    }
 
   // It's possible the codebase url is read again from an indirection stream,
   // so make sure the codebase url is the same.
@@ -1451,7 +1463,9 @@ CORBA::DefaultValueRefCountBase::_remove_ref ()
   CORBA::ULong const new_count = --this->refcount_;
 
   if (new_count == 0)
-    delete this;
+    {
+      delete this;
+    }
 }
 
 CORBA::ULong

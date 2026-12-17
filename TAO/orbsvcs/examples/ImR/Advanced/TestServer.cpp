@@ -55,7 +55,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
       // No action.
     }
 
-  string::size_type begin = i;
+  string::size_type const begin = i;
 
   int j {};
 
@@ -379,7 +379,9 @@ void TestServer::run ()
   mgr_ = root_->the_POAManager ();
 
   if (registerWithManager() == false)
+  {
     return;
+  }
 
   ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) started.\n",
              serverID_, serverInstanceID_));

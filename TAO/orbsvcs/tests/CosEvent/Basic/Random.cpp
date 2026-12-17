@@ -51,7 +51,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
               if (arg_shifter.is_parameter_next ())
                 {
                   ACE_TCHAR const* opt = arg_shifter.get_current ();
-                  int n = ACE_OS::atoi (opt);
+                  int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
                     this->nsuppliers_ = n;
@@ -66,7 +66,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
               if (arg_shifter.is_parameter_next ())
                 {
                   ACE_TCHAR const* opt = arg_shifter.get_current ();
-                  int n = ACE_OS::atoi (opt);
+                  int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
                     this->nconsumers_ = n;
@@ -81,7 +81,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
               if (arg_shifter.is_parameter_next ())
                 {
                   ACE_TCHAR const* opt = arg_shifter.get_current ();
-                  int n = ACE_OS::atoi (opt);
+                  int const n = ACE_OS::atoi (opt);
                   if (n >= 0)
                   {
                     this->max_recursion_ = n;
@@ -342,7 +342,7 @@ RND_Supplier::connect (CosEventChannelAdmin::SupplierAdmin_ptr admin)
   }
   CosEventComm::PushSupplier_var me;
 
-  int r = ACE_OS::rand () % 2;
+  int const r = ACE_OS::rand () % 2;
   if (r == 0)
     {
       me = this->_this ();
@@ -408,7 +408,7 @@ RND_Supplier::svc ()
     {
       try
         {
-          ACE_Time_Value tv (0, 10000);
+          ACE_Time_Value const tv (0, 10000);
           ACE_OS::sleep (tv);
 
           this->push_new_event ();

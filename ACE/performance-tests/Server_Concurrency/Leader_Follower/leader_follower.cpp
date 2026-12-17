@@ -66,7 +66,7 @@ Leader_Follower_Task::svc ()
         // Wait until there is no leader.
         while (leader_available)
           {
-            int result = this->condition_.wait ();
+            int const result = this->condition_.wait ();
             if (result == -1)
               {
                 ACE_ERROR_RETURN ((LM_ERROR,
@@ -101,7 +101,7 @@ Leader_Follower_Task::svc ()
             {
               ++burst;
               messages_in_this_burst = 0;
-              ACE_Time_Value tv (0, timeout_between_bursts);
+              ACE_Time_Value const tv (0, timeout_between_bursts);
               ACE_OS::sleep (tv);
             }
 

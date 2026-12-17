@@ -22,10 +22,14 @@ ACEXML_StrCharStream::open (ACEXML_Char const *str, ACEXML_Char const *name)
     {
       delete [] this->start_;
       if ((this->start_ = ACE::strnew (str)) == 0)
+      {
         return -1;
+      }
       delete [] this->name_;
       if ((this->name_ = ACE::strnew (name)) == 0)
+      {
         return -1;
+      }
       this->ptr_ = this->start_;
       this->end_ = this->start_ + ACE_OS::strlen (this->start_);
       return this->determine_encoding();
@@ -57,15 +61,21 @@ int
 ACEXML_StrCharStream::determine_encoding ()
 {
   if (this->start_ == nullptr)
+  {
     return -1;
+  }
   char input[4] = {0,0,0,0};
   char* sptr  = (char*)this->start_;
   int i = 0;
   for ( ; i < 4 && sptr != (char*)this->end_; ++sptr, ++i)
-    input[i] = *sptr;
+    {
+      input[i] = *sptr;
+    }
   ACEXML_Char const * temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       delete [] this->encoding_;

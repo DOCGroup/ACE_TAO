@@ -70,8 +70,10 @@ TAO_StructDef_i::type_i ()
   // be removed when NowSeenThis goes out of scope).
 
   if (TAO_RecursiveDef_OuterScopes::SeenBefore( id ))
-    return this->repo_->tc_factory ()->
-                 create_recursive_tc ( id.c_str ());
+    {
+      return this->repo_->tc_factory ()->
+                   create_recursive_tc ( id.c_str ());
+    }
 
   TAO_RecursiveDef_OuterScopes NowSeenThis( id );
 
@@ -119,7 +121,8 @@ TAO_StructDef_i::members_i ()
                                              "count",
                                              count);
 
-  for (u_int i {}; i < count; ++i)
+  for (u_int i {};
+i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
@@ -184,7 +187,8 @@ TAO_StructDef_i::members_i ()
   // Store to replace below.
   ACE_Configuration_Section_Key key_holder = this->section_key_;
 
-  for (CORBA::ULong k {}; k < size; ++k)
+  for (CORBA::ULong k {};
+k < size; ++k)
     {
       name = name_queue.front ();
       name_queue.pop_front ();
@@ -250,7 +254,8 @@ TAO_StructDef_i::members_i (CORBA::StructMemberSeq const &members)
                                         refs_key);
   // Create a section for each new member. We just store the
   // member name and the path to its database entry.
-  for (CORBA::ULong i {}; i < count; ++i)
+  for (CORBA::ULong i {};
+i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);

@@ -31,7 +31,7 @@ ACE_ConsumerQOS_Factory::~ACE_ConsumerQOS_Factory () = default;
 int
 ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   if (this->event_initializer_ != nullptr)
   {
@@ -47,7 +47,7 @@ ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   if (this->event_initializer_ != nullptr)
   {
@@ -63,7 +63,7 @@ ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   if (this->event_initializer_ != nullptr)
   {
@@ -79,7 +79,7 @@ ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
 int
 ACE_ConsumerQOS_Factory::start_negation ()
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   if (this->event_initializer_ != nullptr)
   {
@@ -95,7 +95,7 @@ int
 ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
                                         CORBA::ULong type_mask)
 {
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 2);
   if (this->event_initializer_ != nullptr)
     {
@@ -119,7 +119,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
   // Make sure that a designator is first.
   if (designator_set_ == 0)
     {
-      int l = qos_.dependencies.length ();
+      int const l = qos_.dependencies.length ();
       qos_.dependencies.length (l + 1);
       if (this->event_initializer_ != nullptr)
       {
@@ -131,7 +131,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
       this->designator_set_ = 1;
     }
 
-  int l = qos_.dependencies.length ();
+  int const l = qos_.dependencies.length ();
   qos_.dependencies.length (l + 1);
   qos_.dependencies[l] = subscribe;
   return 0;
@@ -186,7 +186,7 @@ ACE_SupplierQOS_Factory::insert (RtecEventComm::EventSourceID sid,
                                  RtecBase::handle_t rt_info,
                                  u_int ncalls)
 {
-  CORBA::ULong l = this->qos_.publications.length ();
+  CORBA::ULong const l = this->qos_.publications.length ();
 
   // @@ TODO We may want to consider more efficient growing
   // strategies here, for example, duplicating the size of the

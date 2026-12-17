@@ -96,13 +96,17 @@ TAO_EC_ProxyPushSupplier::shutdown ()
     consumer = this->consumer_._retn ();
 
     if (connected)
+    {
       this->cleanup_i ();
+    }
   }
 
   this->deactivate ();
 
   if (CORBA::is_nil (consumer.in ()))
+  {
     return;
+  }
 
   try
     {
@@ -165,7 +169,9 @@ TAO_EC_ProxyPushSupplier::_decr_refcnt ()
     ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
     --this->refcount_;
     if (this->refcount_ != 0)
+    {
       return this->refcount_;
+    }
   }
 
   this->refcount_zero_hook ();
@@ -227,7 +233,9 @@ TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event, TAO_EC_QO
     return; // TAO_THROW (RtecEventComm::Disconnected ());????
 
   if (this->suspended_)
+  {
     return;
+  }
 
   TAO_ESF_RefCount_Guard<CORBA::ULong> ace_mon (this->refcount_);
   // The guard will decrement the reference count, notice that the
@@ -259,7 +267,9 @@ TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event, TAO_EC_QO
   }
 
   if (this->child_ != nullptr)
+  {
     this->child_->clear ();
+  }
 }
 
 void
@@ -277,7 +287,9 @@ TAO_EC_ProxyPushSupplier::push_nocopy (RtecEventComm::EventSet& event,
     return; // TAO_THROW (RtecEventComm::Disconnected ());????
 
   if (this->suspended_)
+  {
     return;
+  }
 
   TAO_ESF_RefCount_Guard<CORBA::ULong> ace_mon (this->refcount_);
   // The guard will decrement the reference count, notice that the
@@ -308,7 +320,9 @@ TAO_EC_ProxyPushSupplier::push_nocopy (RtecEventComm::EventSet& event,
   }
 
   if (this->child_ != nullptr)
+  {
     this->child_->clear ();
+  }
 }
 
 void
@@ -325,7 +339,9 @@ TAO_EC_ProxyPushSupplier::push_to_consumer (
       return; // ACE_THROW (RtecEventComm::Disconnected ());????
 
     if (this->suspended_)
+    {
       return;
+    }
   }
 
   try
@@ -451,7 +467,9 @@ TAO_EC_ProxyPushSupplier::can_match (
   ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
 
   if (!this->is_connected_i ())
+  {
     return 0;
+  }
 
   return this->child_->can_match (header);
 }

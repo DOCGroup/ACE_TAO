@@ -26,9 +26,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       if (argc < 2)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Usage: client filename\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Usage: client filename\n")),
+                            -1);
+        }
 
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv, "Mighty ORB");
@@ -250,10 +252,12 @@ int external_viewer (char const *content_type,
         ACE_OS::strcpy (viewer, xv);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unsupported MIME type: <%s>\n"),
-                       content_type),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unsupported MIME type: <%s>\n"),
+                         content_type),
+                        -1);
+    }
 
   return 0;
 }
@@ -267,10 +271,12 @@ spawn_viewer (char const *content_type,
   if (::external_viewer (content_type,
                          viewer,
                          sizeof (viewer)) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Problem determining which external ")
-                       ACE_TEXT ("viewer to use.\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Problem determining which external ")
+                         ACE_TEXT ("viewer to use.\n")),
+                        -1);
+    }
 
   // Set up the command line that will be used when spawning the
   // external viewer.
@@ -279,7 +285,7 @@ spawn_viewer (char const *content_type,
                      viewer,
                      filename);
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

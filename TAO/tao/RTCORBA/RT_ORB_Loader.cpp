@@ -82,10 +82,12 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
                 TAO_RT_ORBInitializer::TAO_PRIORITY_MAPPING_DIRECT;
             }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("RT_ORB_Loader - unknown argument")
-                        ACE_TEXT(" <%s> for -ORBPriorityMapping\n"),
-                        name));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("RT_ORB_Loader - unknown argument")
+                          ACE_TEXT(" <%s> for -ORBPriorityMapping\n"),
+                          name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
@@ -111,10 +113,12 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
               sched_policy = THR_SCHED_RR;
             }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("RT_ORB_Loader - unknown argument")
-                        ACE_TEXT(" <%s> for -ORBSchedPolicy\n"),
-                        name));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("RT_ORB_Loader - unknown argument")
+                          ACE_TEXT(" <%s> for -ORBSchedPolicy\n"),
+                          name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter
@@ -132,10 +136,12 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
               scope_policy = THR_SCOPE_PROCESS;
             }
           else
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("RT_ORB_Loader - unknown argument")
-                        ACE_TEXT(" <%s> for -ORBScopePolicy\n"),
-                        name));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("RT_ORB_Loader - unknown argument")
+                          ACE_TEXT(" <%s> for -ORBScopePolicy\n"),
+                          name));
+            }
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter

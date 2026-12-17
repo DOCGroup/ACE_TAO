@@ -78,7 +78,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -158,8 +160,10 @@ Client::svc ()
           this->server_->test_method ();
 
           if (TAO_debug_level > 0 && i % 100 == 0)
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
-                        i));
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
+                          i));
+            }
         }
     }
   catch (CORBA::Exception const &ex)

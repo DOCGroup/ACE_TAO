@@ -177,10 +177,12 @@ TAO::HTIOP::Connection_Handler::handle_input (ACE_HANDLE h)
       if (result != -1 && peer().session())
         {
           if (TAO_debug_level > 2)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
-                        ACE_TEXT("now binding to %H\n"),
-                        peer().get_handle()));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
+                          ACE_TEXT("now binding to %H\n"),
+                          peer().get_handle()));
+            }
         }
       return result;
     }

@@ -368,7 +368,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
-      int prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
+      int const prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
       ACE_OS::thr_setprio (thr_handle, prio);
 
 //     // Generate a few events....

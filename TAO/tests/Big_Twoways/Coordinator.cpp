@@ -63,7 +63,9 @@ void
 Coordinator::add_peer (Test::Peer_ptr peer)
 {
   if (this->peer_count_ >= this->peer_max_)
+  {
     return;
+  }
 
   this->peers_[this->peer_count_++] =
     Test::Peer::_duplicate (peer);

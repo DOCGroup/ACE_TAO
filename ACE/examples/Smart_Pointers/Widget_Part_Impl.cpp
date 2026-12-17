@@ -50,7 +50,9 @@ void Widget_Part_Impl::remove_from_owner ()
     {
       ACE_Refcounted_Auto_Ptr<Widget_Part, ACE_Null_Mutex> part (owner_->remove_part ());
       if (part.null ())
+      {
         break;
+      }
       if (part.get () == this)
         // Someone else will be responsible for our lifetime.
         part.release();

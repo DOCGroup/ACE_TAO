@@ -59,10 +59,12 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
 
   ACE_TCHAR host[MAXHOSTNAMELEN+1];
   if (ACE_OS::hostname (host, MAXHOSTNAMELEN) != 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) Server failure: %p\n"),
                        ACE_TEXT ("hostname")),
                       1);
+  }
 
   ACE_INET_Addr local (port, host);
   ACE_SOCK_Stream sock[2];
@@ -155,9 +157,11 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
       ACE_OS::sprintf (buffer,"I hear you %d",i);
       n = stream.send (buffer,ACE_OS::strlen(buffer)+1);
       if (n == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                            ACE_TEXT ("stream.send")),
                           -1);
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Server: Send returned %d\n"), n));
@@ -168,23 +172,29 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
           if (got[0] == -1)
             {
               if ((got[0] = (res =channel1.pre_recv())) == -1)
+              {
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) Server: ")
                             ACE_TEXT ("res = %d, waiting 1 sec. %p\n"),
                             got[0],
                             ACE_TEXT ("channel1.pre_recv()")));
+              }
             }
           if (got[1] == -1)
             {
               if ((got[1] = (res =channel2.pre_recv())) == -1)
+              {
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) Server: ")
                             ACE_TEXT ("res = %d, waiting 1 sec. %p\n"),
                             got[1],
                             ACE_TEXT ("channel2.pre_recv()")));
+              }
             }
           if (got[0] == -1 || got[1] == -1)
+          {
             ACE_OS::sleep (1);
+          }
         }
     }
   ACE_OS::sleep(1); // prevent test failure on windows when the connection

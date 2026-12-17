@@ -140,7 +140,7 @@ Test_Supplier::svc ()
       event[0].header.source = this->supplier_id ();
       event[0].header.ttl = 1;
 
-      ACE_hrtime_t t = ACE_OS::gethrtime ();
+      ACE_hrtime_t const t = ACE_OS::gethrtime ();
       ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time, t);
 
       // We use replace to minimize the copies, this should result
@@ -161,7 +161,7 @@ Test_Supplier::svc ()
         }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
       for (int i = 0; i < this->burst_count_; ++i)
         {
@@ -170,13 +170,13 @@ Test_Supplier::svc ()
               event[0].header.type =
                 this->type_start_ + j % this->type_count_;
 
-              ACE_hrtime_t request_start = ACE_OS::gethrtime ();
+              ACE_hrtime_t const request_start = ACE_OS::gethrtime ();
               ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time,
                                              request_start);
               // ACE_DEBUG ((LM_DEBUG, "(%t) supplier push event\n"));
               this->consumer_proxy ()->push (event);
 
-              ACE_hrtime_t end = ACE_OS::gethrtime ();
+              ACE_hrtime_t const end = ACE_OS::gethrtime ();
               this->throughput_.sample (end - test_start,
                                         end - request_start);
             }
@@ -194,11 +194,11 @@ Test_Supplier::svc ()
 
       // Send one event shutdown from each supplier
       event[0].header.type = ACE_ES_EVENT_SHUTDOWN;
-      ACE_hrtime_t request_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const request_start = ACE_OS::gethrtime ();
       ORBSVCS_Time::hrtime_to_TimeT (event[0].header.creation_time,
                                      request_start);
       this->consumer_proxy ()->push (event);
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
       this->throughput_.sample (end - test_start,
                                 end - request_start);
     }

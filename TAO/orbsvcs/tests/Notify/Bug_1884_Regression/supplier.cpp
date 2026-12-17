@@ -48,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     //Obtain a Proxy Consumer
     CosNotifyChannelAdmin::ProxyID proxy_id {};
-    CosNotifyChannelAdmin::ClientType ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
+    CosNotifyChannelAdmin::ClientType const ctype = CosNotifyChannelAdmin::STRUCTURED_EVENT;
 
     CosNotifyChannelAdmin::ProxyConsumer_var proxyCon_obj;
     try

@@ -299,7 +299,9 @@ ACEXML_HttpCharStream::send_request ()
   // Send the command to the connected server.
   int retval = static_cast<int> (this->stream_->send_n (command, bytes, std::addressof (tv)));
   if (retval <= 0)
+  {
     return -1;
+  }
   return retval;
 }
 
@@ -362,7 +364,9 @@ ACEXML_HttpCharStream::determine_encoding ()
   ACEXML_Char const * const temp = ACEXML_Encoding::get_encoding (input);
 
   if (!temp)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       if (this->encoding_)
@@ -398,7 +402,9 @@ ACEXML_HttpCharStream::rewind ()
 
   // Forward to the beginning of data.
   if (this->stream_->seek (this->data_offset_, SEEK_SET) == -1)
+  {
     ACE_ERROR ((LM_ERROR, "%s: %m", "Error in seeking to beginning of data"));
+  }
   this->determine_encoding();
 }
 
@@ -425,7 +431,9 @@ ACEXML_HttpCharStream::read (ACEXML_Char *str,
   len = len * sizeof (ACEXML_Char);
   char const *temp = this->stream_->recv (len);
   if (temp == nullptr)
+  {
     return -1;
+  }
   ACE_OS::strncpy (str, ACE_TEXT_CHAR_TO_TCHAR (temp), len);
   return static_cast<int> (len);
 }

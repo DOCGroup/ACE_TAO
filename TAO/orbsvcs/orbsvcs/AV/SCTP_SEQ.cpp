@@ -194,12 +194,16 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
   multi_addr.addr_to_string (buf, BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %s",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %s",
+                  buf));
+    }
 
   if (this->open (multi_addr,reactor) < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Acceptor::open failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Acceptor::open failed\n"),-1);
+    }
 
   return 0;
 }
@@ -230,8 +234,10 @@ int
 TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&sctp_handler)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::make_svc_handler\n"));
+    }
 
   if (this->endpoint_ != nullptr)
     {
@@ -283,9 +289,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
   inet_addr->addr_to_string (buf, BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::open: %s",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::open: %s",
+                  buf));
+    }
 
   //Add code for reading multihomed addresses and pass the multihomed
   //addr to the following method. ACE_Multihomed_addr derives from
@@ -295,9 +303,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
                                               *inet_addr,
                                               entry);
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
+                        -1);
+    }
 
   entry->set_local_addr (address);
   return 0;
@@ -334,9 +344,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
                                               entry);
 
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "TAO_AV_SCTP_SEQ_Acceptor::open failed"),
+                        -1);
+    }
 
   this->acceptor_.acceptor ().get_local_addr (*address);
 
@@ -347,9 +359,11 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   address->addr_to_string (buf,BUFSIZ);
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_SCTP_SEQ_Acceptor::open_default: %s\n",
-                buf));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_AV_SCTP_SEQ_Acceptor::open_default: %s\n",
+                  buf));
+    }
 
   entry->set_local_addr (address);
 
@@ -372,7 +386,9 @@ TAO_AV_SCTP_SEQ_Base_Connector::connector_open (TAO_AV_SCTP_SEQ_Connector *conne
   this->reactor_ = reactor;
 
   if (this->open (reactor) < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::open failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::open failed\n"),-1);
+    }
   return 0;
 }
 
@@ -400,7 +416,9 @@ TAO_AV_SCTP_SEQ_Base_Connector::connector_connect (TAO_AV_SCTP_SEQ_Flow_Handler 
                               local_addr);
 
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::connect failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Base_Connector::connect failed\n"),-1);
+    }
   return 0;
 }
 
@@ -416,7 +434,9 @@ int
 TAO_AV_SCTP_SEQ_Connector::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&sctp_handler)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::make_svc_handler\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::make_svc_handler\n"));
+    }
 
   //  TAO_AV_Callback *callback = 0;
   if (this->endpoint_ != nullptr)
@@ -451,7 +471,9 @@ TAO_AV_SCTP_SEQ_Connector::open (TAO_Base_StreamEndPoint *endpoint,
   this->endpoint_ = endpoint;
   this->flow_protocol_factory_ = factory;
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::open "));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Connector::open "));
+    }
   int result = this->connector_.connector_open(this,
                                                av_core->reactor ());
   return result;
@@ -508,17 +530,21 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
     }
 
   if (entry->num_peer_sec_addrs () != 0)
-    local_addr.set (addr->get_port_number (),
-                    addr->get_ip_address (),
-                    1,
-                    local_ip_addr.get(),
-                    entry->num_peer_sec_addrs ());
+    {
+      local_addr.set (addr->get_port_number (),
+                      addr->get_ip_address (),
+                      1,
+                      local_ip_addr.get(),
+                      entry->num_peer_sec_addrs ());
+    }
   else
-    local_addr.set (addr->get_port_number (),
-                    addr->get_ip_address (),
-                    1,
-                    nullptr,
-                    entry->num_peer_sec_addrs ());
+    {
+      local_addr.set (addr->get_port_number (),
+                      addr->get_ip_address (),
+                      1,
+                      nullptr,
+                      entry->num_peer_sec_addrs ());
+    }
 
 
   int result = this->connector_.connector_connect (handler,
@@ -526,7 +552,9 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
                                                    local_addr);
 
   if (result < 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_connector::connect failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_connector::connect failed\n"),-1);
+    }
   entry->handler (handler);
   transport = handler->transport ();
 
@@ -594,7 +622,9 @@ TAO_AV_Acceptor*
 TAO_AV_SCTP_SEQ_Factory::make_acceptor ()
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_acceptor\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_acceptor\n"));
+    }
   TAO_AV_Acceptor *acceptor {};
   ACE_NEW_RETURN (acceptor,
                   TAO_AV_SCTP_SEQ_Acceptor,
@@ -606,7 +636,9 @@ TAO_AV_Connector*
 TAO_AV_SCTP_SEQ_Factory::make_connector ()
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_connector\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_SCTP_SEQ_Factory::make_connector\n"));
+    }
   TAO_AV_Connector *connector {};
   ACE_NEW_RETURN (connector,
                   TAO_AV_SCTP_SEQ_Connector,
@@ -628,9 +660,13 @@ TAO_AV_SCTP_SEQ_Object::handle_input ()
   int n = this->transport_->recv (this->frame_.rd_ptr (),
                                   this->frame_.size ());
   if (n == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input recv failed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input recv failed\n"),-1);
+    }
   if (n == 0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input connection closed\n"),-1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_AV_SCTP_SEQ_Flow_Handler::handle_input connection closed\n"),-1);
+    }
   this->frame_.wr_ptr (this->frame_.rd_ptr () + n);
 
   return this->callback_->receive_frame (std::addressof (this->frame_));
@@ -784,9 +820,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
                                 SCTP_NODELAY,
                                 (void *) &nodelay,
                                 sizeof (nodelay)) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "NODELAY failed\n"),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         "NODELAY failed\n"),
+                        -1);
+    }
 #endif /* SCTP_NODELAY */
 
   // Called by the <Strategy_Acceptor> when the handler is completely
@@ -804,9 +842,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
 
   if (TAO_debug_level > 0)
     if (TAO_debug_level > 0)
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "(%P|%t) connection to server <%s> on %H\n",
-                  server, this->peer ().get_handle ()));
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                    "(%P|%t) connection to server <%s> on %H\n",
+                    server, this->peer ().get_handle ()));
+      }
 
   this->peer ().disable (ACE_NONBLOCK);
 
@@ -815,10 +855,12 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
       && this->reactor ()->register_handler
       (this,
        ACE_Event_Handler::READ_MASK) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("unable to register client handler")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("unable to register client handler")),
+                        -1);
+    }
   return 0;
 }
 

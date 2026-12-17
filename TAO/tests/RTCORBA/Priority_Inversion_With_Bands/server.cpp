@@ -71,10 +71,12 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    "w");
 
   if (output_file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file for writing IOR: %s",
+                         filename),
+                        -1);
+    }
 
   ACE_OS::fprintf (output_file,
                    "%s",
@@ -137,7 +139,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
   test_var test =
     test::_narrow (object.in ());

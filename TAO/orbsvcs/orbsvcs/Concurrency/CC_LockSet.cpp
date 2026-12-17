@@ -150,7 +150,9 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
       throw CosConcurrencyControl::LockNotHeld();
     }
   else
-    lock_[lm]--;
+    {
+      lock_[lm]--;
+    }
 
   // If we do not have a lock held in a weaker mode than the
   // strongest held and we have requests on the semaphore signal
@@ -218,7 +220,9 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
       return 1; // Lock the semaphore.
     }
   else
+  {
     lock_[lm]++;
+  }
 
   this->dump ();
   return 0;
@@ -236,7 +240,9 @@ CC_LockSet::try_lock_i (CC_LockModeEnum lm)
       return 0;
     }
   else
+  {
     lock_[lm]++;
+  }
 
   this->dump ();
   return 1;

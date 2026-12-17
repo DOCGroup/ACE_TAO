@@ -211,8 +211,10 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
     peer->server_addr() : peer->last_client_addr();
   int result = this->by_addr_.bind (addr,peer);
   if (result < 0)
-    ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %s result = %d,  %p\n",
-                addr.addr_.c_str(), result, "by_addr_.bind"));
+    {
+      ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %s result = %d,  %p\n",
+                  addr.addr_.c_str(), result, "by_addr_.bind"));
+    }
 
   PeerNode *node = new PeerNode (handle,peer);
   this->by_handle_.insert_tail(node);
@@ -242,7 +244,7 @@ void
 HostProcess::dump_summary (ostream &strm)
 {
   strm << "Host process " << this->proc_name_ << " pid(" << this->pid_ << ") from logfile " << this->logfile_name_ <<  endl;
-  size_t num = this->listen_endpoints_.size();
+  size_t const num = this->listen_endpoints_.size();
   if (num > 0)
     {
       strm << "  listening on ";

@@ -204,9 +204,11 @@ single_thread_performance_test ()
   int i = 0;
 
   for (i = 0; i < max_messages; ++i)
-    ACE_NEW_RETURN (send_block[i],
-                    User_Class (test_message),
-                    -1);
+    {
+      ACE_NEW_RETURN (send_block[i],
+                      User_Class (test_message),
+                      -1);
+    }
 
   User_Class **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
@@ -219,16 +221,20 @@ single_thread_performance_test ()
   for (i = 0; i < max_messages; ++i)
     {
       if (msgq->enqueue_tail (send_block[i]) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("enqueue")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("enqueue")),
+                            -1);
+        }
 
       if (msgq->dequeue_head (receive_block_p[i]) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("dequeue_head")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("dequeue_head")),
+                            -1);
+        }
     }
 
   timer->stop ();
@@ -238,7 +244,9 @@ single_thread_performance_test ()
   delete [] receive_block_p;
 
   for (i = 0; i < max_messages; ++i)
-    delete send_block[i];
+    {
+      delete send_block[i];
+    }
   delete [] send_block;
   delete msgq;
 
@@ -279,7 +287,7 @@ MQ_Ex_N_Tester::test_enqueue_tail ()
     }
 
   // prepare
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   timer->start ();
   // Send with just one call
   for (int i = 0; i < limit; ++i)
@@ -333,7 +341,7 @@ MQ_Ex_N_Tester::test_enqueue_head ()
   // prepare
   int i, j, k = 0;
 
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   timer->start ();
 
   // Send/receive the messages.
@@ -383,10 +391,12 @@ receiver (void *arg)
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("dequeue_head")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("dequeue_head")),
+                          0);
+      }
   timer->stop ();
 
   delete [] receive_block_p;
@@ -406,10 +416,12 @@ sender (void *arg)
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->
         enqueue_tail (queue_wrapper->send_block_[i]) == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("enqueue")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("enqueue")),
+                          0);
+      }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -431,9 +443,11 @@ performance_test ()
                   -1);
 
   for (i = 0; i < max_messages; ++i)
-    ACE_NEW_RETURN (send_block[i],
-                    User_Class (test_message),
-                    -1);
+    {
+      ACE_NEW_RETURN (send_block[i],
+                      User_Class (test_message),
+                      -1);
+    }
 
   queue_wrapper.send_block_ = send_block;
 
@@ -444,18 +458,22 @@ performance_test ()
   if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) sender,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning sender thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning sender thread")),
+                        -1);
+    }
 
   if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) receiver,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning receiver thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning receiver thread")),
+                        -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
   print_message (message);
@@ -465,7 +483,9 @@ performance_test ()
   queue_wrapper.q_ = nullptr;
 
   for (i = 0; i < max_messages; ++i)
-    delete send_block[i];
+    {
+      delete send_block[i];
+    }
   delete [] send_block;
 
   return 0;
@@ -490,18 +510,22 @@ MQ_Ex_N_Tester::performance_test ()
   if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::sender,
                                               &tester_wrapper,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning sender thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning sender thread")),
+                        -1);
+    }
 
   if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::receiver,
                                               this,
                                               THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawning receiver thread")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawning receiver thread")),
+                        -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 
@@ -553,7 +577,7 @@ MQ_Ex_N_Tester::sender (void *args)
     {
       return (ACE_THR_FUNC_RETURN) -1;
     }
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   tester_barrier.wait ();
   timer->start ();
   // Send/receive the messages.
@@ -612,7 +636,9 @@ int queue_priority_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
   int status = 0;
   if (!q.is_empty ())
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Prio test queue not empty\n")), 1);
+  }
 
   // Set up a few objects with names for how they should come out of the queue.
   std::unique_ptr<User_Class> b1, b2, b3, b4;
@@ -625,15 +651,23 @@ int queue_priority_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 
   prio += 1;
   if (-1 == q.enqueue_prio (b2.get (), nullptr, prio))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b2")), 1);
+  }
   if (-1 == q.enqueue_prio (b3.get (), nullptr, prio))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b3")), 1);
+  }
   prio -= 1;
   if (-1 == q.enqueue_prio (b4.get (), nullptr, prio))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b4")), 1);
+  }
   prio += 5;
   if (-1 == q.enqueue_prio (b1.get (), nullptr, prio))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b1")), 1);
+  }
 
   User_Class *b {};
   if (q.dequeue_head (b) == -1)
@@ -698,7 +732,9 @@ int queue_priority_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
     }
 
   if (status == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Priority queueing test: OK\n")));
+  }
   return status;
 }
 
@@ -746,7 +782,9 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
   int status = 0;
   if (!q.is_empty ())
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Iterator test queue not empty\n")), 1);
+  }
 
   // Set up a few objects with names for how they should come out of the queue.
   std::unique_ptr<User_Class> b1 = std::make_unique<User_Class> ("first");
@@ -754,13 +792,21 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
   std::unique_ptr<User_Class> b3 = std::make_unique<User_Class> ("third");
   std::unique_ptr<User_Class> b4 = std::make_unique<User_Class> ("fourth");
   if (-1 == q.enqueue_tail (b1.get (), nullptr))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b1")), 1);
+  }
   if (-1 == q.enqueue_tail (b2.get (), nullptr))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b2")), 1);
+  }
   if (-1 == q.enqueue_tail (b3.get (), nullptr))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b3")), 1);
+  }
   if (-1 == q.enqueue_tail (b4.get (), nullptr))
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("b4")), 1);
+  }
 
   User_Class* b {};
   {
@@ -794,10 +840,14 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
   }
 
   while (!q.is_empty ())
-    q.dequeue_head (b, nullptr);
+    {
+      q.dequeue_head (b, nullptr);
+    }
 
   if (status == 0)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Iterator test: OK\n")));
+  }
   return status;
 }
 
@@ -862,9 +912,11 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   if (status != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("test failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("test failed")));
+    }
   delete timer;
   timer = nullptr;
 

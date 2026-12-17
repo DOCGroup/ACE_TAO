@@ -20,8 +20,10 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
   if (signum == SIGINT)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "In the signal handler\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "In the signal handler\n"));
+        }
 
       DISTRIBUTER::instance ()->done (1);
     }
@@ -36,7 +38,7 @@ Distributer_Sender_StreamEndPoint::get_callback (char const *flow_name,
   /// for further upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString fname = flow_name;
+  ACE_CString const fname = flow_name;
 
   this->callback_.flowname (fname);
 
@@ -67,7 +69,7 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *flow_name,
   /// for further upcalls.
   callback = std::addressof (this->callback_);
 
-  ACE_CString flowname (flow_name);
+  ACE_CString const flowname (flow_name);
   this->callback_.flowname (flowname);
 
   return 0;
@@ -108,7 +110,7 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
                     "Handle Connection Requested flowname %C\n",
                     entry.flowname ()));
 
-      ACE_CString flowname (entry.flowname ());
+      ACE_CString const flowname (entry.flowname ());
 
       int const result = connection_manager.streamctrls ().find (flowname);
 
@@ -167,10 +169,12 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
       int const result = (*iterator).int_id_->send_frame (frame);
 
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "send failed:%p",
-                           "Sender::pace_data send\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "send failed:%p",
+                             "Sender::pace_data send\n"),
+                            -1);
+        }
     }
 
   return 0;
@@ -325,9 +329,11 @@ Distributer::init (int argc,
 
   if (reactor->register_handler (SIGINT,
                                  std::addressof (this->signal_handler_)) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in handler register\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error in handler register\n"),
+                        -1);
+    }
   /// Register the signal handler for clean termination of the process.
 
   ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
@@ -438,7 +444,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       while (!DISTRIBUTER::instance ()->done ())
         {
-          CORBA::Boolean wp = orb->work_pending ();
+          CORBA::Boolean const wp = orb->work_pending ();
 
           if (wp)
             {

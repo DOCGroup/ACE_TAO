@@ -193,5 +193,7 @@ ACEXML_SAXPrint_Handler::print_indent ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
   for (size_t i = 0; i < this->indent_; ++i)
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  ")));
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  ")));
+    }
 }

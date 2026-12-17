@@ -69,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Get the POA
     CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
-    PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+    PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
     poa_manager->activate ();
 
     // Spawn a thread for the orb

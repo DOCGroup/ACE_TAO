@@ -102,11 +102,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         poa->activate_object (std::addressof (time_servant));
 
-      CORBA::Object_var object = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-      Time_var tm = Time::_narrow (object.in ());
+      Time_var const tm = Time::_narrow (object.in ());
 
-      CORBA::String_var str = orb->object_to_string (tm.in ());
+      CORBA::String_var const str = orb->object_to_string (tm.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s\n",

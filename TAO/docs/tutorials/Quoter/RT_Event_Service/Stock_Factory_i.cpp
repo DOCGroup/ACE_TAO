@@ -26,7 +26,9 @@ void
 Quoter_Stock_Factory_i::destroy_stock_objects ()
 {
   if (!CORBA::is_nil (this->stock_factory_poa_.in ()))
+  {
     return;
+  }
 
   this->stock_factory_poa_->destroy (1, 1);
   this->stock_factory_poa_ = PortableServer::POA::_nil ();
@@ -39,7 +41,9 @@ Quoter_Stock_Factory_i::load_stock_objects (
   RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   if (!CORBA::is_nil (this->stock_factory_poa_.in ()))
+  {
     return;
+  }
 
   CORBA::PolicyList policies (2);
   policies.length (2);

@@ -97,7 +97,9 @@ TAO_IIOP_Connector::open (TAO_ORB_Core *orb_core)
 
   // Create our connect strategy
   if (this->create_connect_strategy () == -1)
+  {
     return -1;
+  }
 
   /// Our connect creation strategy
   TAO_IIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
@@ -141,7 +143,9 @@ TAO_IIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   TAO_IIOP_Endpoint *iiop_endpoint = this->remote_endpoint (endpoint);
 
   if (iiop_endpoint == nullptr)
+  {
     return -1;
+  }
 
   ACE_INET_Addr const &remote_address = iiop_endpoint->object_addr ();
 
@@ -179,7 +183,9 @@ TAO_IIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   TAO_IIOP_Endpoint *iiop_endpoint =
     this->remote_endpoint (desc.endpoint());
   if (iiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   int const result =
     this->begin_connection (svc_handler, r, iiop_endpoint, timeout);
@@ -246,18 +252,22 @@ TAO_IIOP_Connector::make_parallel_connection (
   unsigned max_count = 1;
   long ns_stagger =
     this->orb_core ()->orb_params ()->parallel_connect_delay ();
-  time_t sec_stagger = ns_stagger/1000;
+  time_t const sec_stagger = ns_stagger/1000;
   ns_stagger = (ns_stagger % 1000) * 1000000;
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(), nullptr);
        ep != nullptr;
        ep = ep->next_filtered (this->orb_core(), root_ep))
-    ++max_count;
+    {
+      ++max_count;
+    }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                ACE_TEXT ("make_parallel_connection, ")
-                ACE_TEXT ("to %d endpoints\n"), max_count));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                  ACE_TEXT ("make_parallel_connection, ")
+                  ACE_TEXT ("to %d endpoints\n"), max_count));
+    }
   TAO_IIOP_Endpoint **eplist = nullptr;
   TAO_IIOP_Connection_Handler **shlist = nullptr;
   ACE_NEW_RETURN (shlist, TAO_IIOP_Connection_Handler *[max_count], nullptr);
@@ -288,11 +298,13 @@ TAO_IIOP_Connector::make_parallel_connection (
               mev.add_event(shlist[count++]);
               if (ep->next() != nullptr)
                 {
-                  struct timespec nsleep = {sec_stagger, ns_stagger};
+                  struct timespec const nsleep = {sec_stagger, ns_stagger};
                   ACE_OS::nanosleep (&nsleep);
                   result = this->active_connect_strategy_->poll (std::addressof (mev));
                   if (result != -1)
+                  {
                     break;
+                  }
                 }
             }
           else
@@ -327,7 +339,9 @@ TAO_IIOP_Connector::make_parallel_connection (
       // We add here an extra reference so that when svc_handler_auto_ptr
       // will go out of scope the winner will be still alive.
       if (winner)
+      {
         winner->add_reference ();
+      }
     }
 
   delete [] shlist; // reference reductions should have been done already
@@ -343,7 +357,7 @@ TAO_IIOP_Connector::begin_connection (TAO_IIOP_Connection_Handler *&svc_handler,
 {
   ACE_INET_Addr const &remote_address = iiop_endpoint->object_addr ();
 
-  u_short port = this->orb_core ()->orb_params ()->iiop_client_port_base ();
+  u_short const port = this->orb_core ()->orb_params ()->iiop_client_port_base ();
   ACE_UINT32 const ia_any = INADDR_ANY;
   ACE_INET_Addr local_addr(port, ia_any);
 
@@ -457,7 +471,9 @@ TAO_IIOP_Connector::complete_connection (int result,
 
   //  populate the transport list
   for (unsigned i = 0; i < count; i++)
-    tlist[i] = sh_list[i]->transport();
+    {
+      tlist[i] = sh_list[i]->transport();
+    }
 
   if (result != -1)
     {
@@ -490,10 +506,12 @@ TAO_IIOP_Connector::complete_connection (int result,
                                                      timeout))
             {
               if (TAO_debug_level > 2)
-                TAOLIB_ERROR ((LM_ERROR,
-                            ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                            ACE_TEXT ("complete_connection, wait for completion ")
-                            ACE_TEXT ("failed for 1 pending connect\n")));
+                {
+                  TAOLIB_ERROR ((LM_ERROR,
+                              ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                              ACE_TEXT ("complete_connection, wait for completion ")
+                              ACE_TEXT ("failed for 1 pending connect\n")));
+                }
             }
         }
       else
@@ -506,11 +524,13 @@ TAO_IIOP_Connector::complete_connection (int result,
                                                      timeout))
             {
               if (TAO_debug_level > 2)
-                TAOLIB_ERROR ((LM_ERROR,
-                            ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                            ACE_TEXT ("complete_connection, wait for completion ")
-                            ACE_TEXT ("failed for %d pending connects\n"),
-                            count));
+                {
+                  TAOLIB_ERROR ((LM_ERROR,
+                              ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                              ACE_TEXT ("complete_connection, wait for completion ")
+                              ACE_TEXT ("failed for %d pending connects\n"),
+                              count));
+                }
             }
         }
     }
@@ -588,9 +608,11 @@ TAO_IIOP_Connector::complete_connection (int result,
   if (transport->connection_handler()->error_detected(leader_follower))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                   ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
-                   ACE_TEXT("transport in error before cache!\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
+                     ACE_TEXT("transport in error before cache!\n")));
+        }
       transport->connection_handler()->cancel_pending_connection();
       return nullptr;
     }
@@ -649,9 +671,11 @@ TAO_IIOP_Connector::complete_connection (int result,
   if (svc_handler->error_detected(leader_follower))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                   ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
-                   ACE_TEXT("transport in error after cache!\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
+                     ACE_TEXT("transport in error after cache!\n")));
+        }
       svc_handler->cancel_pending_connection();
       transport->purge_entry();
       return nullptr;
@@ -732,9 +756,13 @@ TAO_IIOP_Connector::check_prefix (char const *endpoint)
   // Check for the proper prefix in the IOR.  If the proper prefix
   // isn't in the IOR then it is not an IOR we can use.
   if (slot == len0 && ACE_OS::strncasecmp (endpoint, protocol[0], len0) == 0)
-    return 0;
+    {
+      return 0;
+    }
   else if (slot == len1 && ACE_OS::strncasecmp (endpoint, protocol[1], len1) == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   return -1;
   // Failure: not an IIOP IOR
@@ -751,13 +779,17 @@ TAO_IIOP_Endpoint *
 TAO_IIOP_Connector::remote_endpoint (TAO_Endpoint *endpoint)
 {
   if (endpoint->tag () != IOP::TAG_INTERNET_IOP)
+  {
     return nullptr;
+  }
 
   TAO_IIOP_Endpoint *iiop_endpoint =
     dynamic_cast<TAO_IIOP_Endpoint *> (endpoint );
 
   if (iiop_endpoint == nullptr)
+  {
     return nullptr;
+  }
 
   return iiop_endpoint;
 }

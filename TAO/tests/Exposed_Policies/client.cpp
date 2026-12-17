@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Policy_Verifier policy_verifier;
 
-      bool retval = policy_verifier.init (argc, argv);
+      bool const retval = policy_verifier.init (argc, argv);
 
       if (retval)
         {

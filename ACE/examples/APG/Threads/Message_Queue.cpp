@@ -14,7 +14,9 @@ HA_CommandHandler::svc ()
     {
       ACE_Message_Block *mb = 0;
       if (this->getq (mb) == -1)
+      {
         break;
+      }
       if (mb->msg_type () == ACE_Message_Block::MB_HANGUP)
         {
           mb->release ();
@@ -59,9 +61,11 @@ Message_Receiver::read_header (DeviceCommandHeader *dch)
   ssize_t result =
     this->peer ().recv_n (dch, sizeof (DeviceCommandHeader));
   if (result <= 0)
+  {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Recieve Failure")),
                         -1);
+  }
   return 0;
 }
 // Listing 3 code/ch12
@@ -88,7 +92,9 @@ Message_Receiver::handle_input (ACE_HANDLE)
 {
   DeviceCommandHeader dch {};
   if (this->read_header (&dch) < 0)
+  {
     return -1;
+  }
 
   if (dch.deviceId_ < 0)
     {
@@ -156,8 +162,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Acceptor acceptor (std::addressof (handler));
   ACE_INET_Addr addr (port);
   if (acceptor.open (addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                        ACE_TEXT ("Failed to open connection")), -1);
+  }
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
   //run the reactive event loop

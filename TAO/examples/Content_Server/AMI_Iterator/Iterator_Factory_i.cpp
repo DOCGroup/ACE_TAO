@@ -68,7 +68,7 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
   struct tm *t_gmt = ACE_OS::gmtime (&(file_status->st_mtime));
 
   // A time string is probably never going to exceed 256 bytes.
-  const size_t buflen = 256;
+  constexpr size_t buflen = 256;
   char buf[buflen];
 
   // Format the time to conform to RFC 1123.
@@ -76,9 +76,13 @@ Iterator_Factory_i::modification_date (ACE_stat * file_status,
                         buflen,
                         "%a, %d %b %Y %H:%M:%S GMT",
                         t_gmt) == 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     metadata->modification_date = CORBA::string_dup (buf);
+  }
 
   return 0;
 }

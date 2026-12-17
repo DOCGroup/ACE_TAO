@@ -22,7 +22,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Mumber of seconds this test should run
-  int runtime_in_seconds = 10;
+  constexpr int runtime_in_seconds = 10;
 
   // Iterations
   int iterations = runtime_in_seconds * 10;
@@ -79,7 +79,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       if (ending_time_of_day < expected_ending_time_of_day)
         {
           // How early
-          ACE_Time_Value early_timeout = expected_ending_time_of_day - ending_time_of_day;
+          ACE_Time_Value const early_timeout = expected_ending_time_of_day - ending_time_of_day;
 
           // Increment number of early timers
           no_of_early_timers++;

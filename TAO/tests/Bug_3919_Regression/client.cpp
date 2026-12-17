@@ -57,8 +57,8 @@ perform_invocation (Test::Hello_ptr hello,
         throw Test::Demarshaling_From_Any_Failed ();
       }
 
-      CORBA::TypeCode_var the_tc = the_any.type ();
-      CORBA::TypeCode_var my_tc  = my_any->type ();
+      CORBA::TypeCode_var const the_tc = the_any.type ();
+      CORBA::TypeCode_var const my_tc = my_any->type ();
 
       CORBA::Boolean const equal_tc = the_tc->equal (my_tc.in ());
 
@@ -210,7 +210,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -244,7 +246,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                           hello.in ()));
 
       if (!c.success)
+      {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
+      }
 
       hello->shutdown ();
 

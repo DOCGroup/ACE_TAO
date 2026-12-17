@@ -25,8 +25,10 @@ void
 UDP_i::setResponseHandler (UDP_ptr udpHandler)
 {
   if (CORBA::is_nil (udpHandler))
-    ACE_DEBUG ((LM_DEBUG,
-                "response handler is nil\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "response handler is nil\n"));
+    }
 
   this->responseHandler_ = UDP::_duplicate (udpHandler);
 }
@@ -123,7 +125,7 @@ UDP_i::shutdown ()
 ACE_UINT32
 UDP_i::getWrongMessagesCount ()
 {
-  ACE_UINT32 tmp = wrong_messages_count_;
+  ACE_UINT32 const tmp = wrong_messages_count_;
   wrong_messages_count_ = 0;
 
   return tmp;
@@ -132,7 +134,7 @@ UDP_i::getWrongMessagesCount ()
 ACE_UINT32
 UDP_i::getMessagesCount ()
 {
-  ACE_UINT32 tmp = messages_count_;
+  ACE_UINT32 const tmp = messages_count_;
   messages_count_ = 0;
 
   return tmp;

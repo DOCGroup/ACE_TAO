@@ -143,7 +143,9 @@ TAO_CEC_ProxyPushSupplier::shutdown ()
       this->deactivate ();
 
       if (CORBA::is_nil (typed_consumer.in ()))
+      {
         return;
+      }
 
       try
         {
@@ -175,7 +177,9 @@ TAO_CEC_ProxyPushSupplier::shutdown ()
   this->deactivate ();
 
   if (CORBA::is_nil (consumer.in ()))
+  {
     return;
+  }
 
   try
     {
@@ -204,7 +208,9 @@ TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
 
     if (!this->is_connected_i ())
+    {
       return;
+    }
 
     TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
 
@@ -230,7 +236,9 @@ TAO_CEC_ProxyPushSupplier::invoke (TAO_CEC_TypedEvent const &typed_event)
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
 
     if (!this->is_connected_i ())
+    {
       return;
+    }
 
     TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
 
@@ -247,13 +255,15 @@ TAO_CEC_ProxyPushSupplier::invoke (TAO_CEC_TypedEvent const &typed_event)
 void
 TAO_CEC_ProxyPushSupplier::push_nocopy (CORBA::Any &event)
 {
-  Destroy_Guard auto_destroy (this->refcount_, this->event_channel_, this);
+  Destroy_Guard const auto_destroy (this->refcount_, this->event_channel_, this);
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
 
     if (!this->is_connected_i ())
+    {
       return;
+    }
 
     TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
 
@@ -291,7 +301,9 @@ TAO_CEC_ProxyPushSupplier::_decr_refcnt ()
     ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
     --this->refcount_;
     if (this->refcount_ != 0)
+    {
       return this->refcount_;
+    }
   }
 
   // Notify the event channel
@@ -316,7 +328,9 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
 {
   // Nil PushConsumers are illegal
   if (CORBA::is_nil (push_consumer))
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -350,7 +364,9 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
           if (this->is_connected_i ())
             {
               if (this->typed_event_channel_->consumer_reconnect () == 0)
+              {
                 throw CosEventChannelAdmin::AlreadyConnected ();
+              }
 
               // Re-connections are allowed....
               this->cleanup_i ();
@@ -400,7 +416,9 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
     if (this->is_connected_i ())
       {
         if (this->event_channel_->consumer_reconnect () == 0)
+        {
           throw CosEventChannelAdmin::AlreadyConnected ();
+        }
 
         // Re-connections are allowed....
         this->cleanup_i ();
@@ -470,7 +488,7 @@ CosEventComm::PushConsumer_ptr
 TAO_CEC_ProxyPushSupplier::apply_policy (CosEventComm::PushConsumer_ptr pre)
 {
   this->nopolicy_consumer_ = CosEventComm::PushConsumer::_duplicate (pre);
-  CORBA::Object_var post_obj = apply_policy_obj (pre);
+  CORBA::Object_var const post_obj = apply_policy_obj (pre);
   CosEventComm::PushConsumer_var post =
     CosEventComm::PushConsumer::_narrow (post_obj.in ());
   return post._retn ();
@@ -482,7 +500,7 @@ TAO_CEC_ProxyPushSupplier::apply_policy (CosTypedEventComm::TypedPushConsumer_pt
 {
   this->nopolicy_typed_consumer_ =
     CosTypedEventComm::TypedPushConsumer::_duplicate (pre);
-  CORBA::Object_var post_obj = apply_policy_obj (pre);
+  CORBA::Object_var const post_obj = apply_policy_obj (pre);
   CosTypedEventComm::TypedPushConsumer_var post =
     CosTypedEventComm::TypedPushConsumer::_narrow (post_obj.in ());
   return post._retn ();
@@ -504,7 +522,9 @@ TAO_CEC_ProxyPushSupplier::disconnect_push_supplier ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
+    {
       throw CORBA::BAD_INV_ORDER ();
+    }
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
     if (this->is_typed_ec () )

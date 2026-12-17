@@ -116,7 +116,7 @@ public:
         }
 
         // Invoke the request
-        int result = request->call ();
+        int const result = request->call ();
         if (result == -1)
         {
           break;

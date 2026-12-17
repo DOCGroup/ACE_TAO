@@ -51,7 +51,7 @@ TAO_UIPMC_Transport::write_unique_id (
   TAO_OutputCDR &miop_hdr) const
 {
   // This is unique within single machine.
-  unsigned long pid = static_cast<unsigned long> (ACE_OS::getpid ());
+  unsigned long const pid = static_cast<unsigned long> (ACE_OS::getpid ());
 
   // This is unique within single process.
   static ACE_Atomic_Op<TAO_SYNCH_MUTEX, unsigned long> cnt = 0;
@@ -102,6 +102,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
       if (this->total_bytes_outstanding_ <= octets_processed)
         {
           if (2 <= TAO_debug_level)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("TAO (%P|%t) - UIPMC_Transport[%B]::")
                         ACE_TEXT ("throttle_send_rate, Previous data ")
@@ -112,11 +113,13 @@ TAO_UIPMC_Transport::throttle_send_rate (
                         this->total_bytes_outstanding_,
                         octets_processed,
                         how_long_in_micro_seconds));
+          }
           this->total_bytes_outstanding_ = 0u;
         }
       else
         {
           if (2 <= TAO_debug_level)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("TAO (%P|%t) - UIPMC_Transport[%B]::")
                         ACE_TEXT ("throttle_send_rate, Previous data ")
@@ -126,6 +129,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
                         this->total_bytes_outstanding_,
                         octets_processed,
                         how_long_in_micro_seconds));
+          }
           this->total_bytes_outstanding_ -=
             static_cast<u_long> (octets_processed);
         }
@@ -154,7 +158,9 @@ TAO_UIPMC_Transport::throttle_send_rate (
           // and means we can initialy exceed the HWM; will simply wait
           // longer before the next fragment, after this current one.)
           if (bytes_over_by > this->total_bytes_outstanding_)
+          {
             bytes_over_by = this->total_bytes_outstanding_;
+          }
 
           // How much time does it take for "bytes_over_by" data to be
           // processed?
@@ -165,6 +171,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
             static_cast <suseconds_t> (delay_in_micro_seconds % ACE_ONE_SECOND_IN_USECS));
 
           if (TAO_debug_level)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("TAO (%P|%t) - UIPMC_Transport[%B]::")
                         ACE_TEXT ("throttle_send_rate, SendHighWaterMark ")
@@ -174,6 +181,7 @@ TAO_UIPMC_Transport::throttle_send_rate (
                         hwm,
                         bytes_over_by,
                         delay_in_micro_seconds));
+          }
 
           ACE_OS::sleep (delay);
         }
@@ -192,7 +200,9 @@ TAO_UIPMC_Transport::send (
   // Calculate the total number of bytes being sent.
   u_long bytes_to_send {};
   for (int i = 0; i < iovcnt; ++i)
+  {
     bytes_to_send += iov[i].iov_len;
+  }
   if (!bytes_to_send)
     return 0; // Nothing to send, we are done.
 
@@ -231,11 +241,15 @@ TAO_UIPMC_Transport::send (
                       factory->max_fragments ()));
 
           if (max_fragment_size < MIOP_MAX_DGRAM_SIZE)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT (" or -ORBMaxFragmentSize %u\n"),
                         max_fragment_size));
+          }
           else
+          {
             ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
+          }
         }
 
       return bytes_transferred;
@@ -299,7 +313,9 @@ TAO_UIPMC_Transport::send (
 
           // Check if we have maxed out this fragment's payload.
           if (this_fragment_size == max_fragment_payload)
+          {
             break;
+          }
 
           // Just a safety check for building iovec.
           if (this_fragment_iovcnt >= ACE_IOV_MAX)
@@ -325,10 +341,12 @@ TAO_UIPMC_Transport::send (
         {
           // Make sure we don't send our fragments too quickly
           if (factory->enable_throttling ())
+          {
             this->throttle_send_rate (
               factory->max_fragment_rate (),
               max_fragment_size,
               this_fragment_size);
+          }
 
           // Haven't sent some of the data yet, we need to adjust the fragments iov's
           // to skip the data we have actually manage to send so far.
@@ -378,7 +396,9 @@ TAO_UIPMC_Transport::send (
 
           // Keep a note of the number of bytes we have just buffered
           if (factory->enable_throttling ())
+          {
             this->total_bytes_outstanding_+= static_cast<u_long> (already_sent);
+          }
         } // Keep sending the rest of the fragment
 
       // Increment the number of bytes of payload transferred.
@@ -474,11 +494,13 @@ TAO_UIPMC_Transport::send_message (
   if (n == -1)
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_DEBUG ((LM_ERROR,
                     ACE_TEXT ("TAO: (%P|%t) - UIPMC_Transport[%B]::")
                     ACE_TEXT ("send_message, closing transport %B after ")
                     ACE_TEXT ("fault (Errno: '%m')\n"),
                     this->id ()));
+      }
       return -1;
     }
 

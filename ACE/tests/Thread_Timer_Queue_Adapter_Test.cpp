@@ -120,7 +120,7 @@ class CTestEventHandler : public ICustomEventHandler
         /// @param p_vParameter
         int operator() (void* p_vParameter) override
         {
-            long iParameter = ACE_Utils::truncate_cast<long> ((intptr_t)p_vParameter);
+            long const iParameter = ACE_Utils::truncate_cast<long> ((intptr_t)p_vParameter);
 
             ACE_DEBUG((LM_DEBUG,
                        ACE_TEXT("%I(%t) Incrementing test event handler call count by %d.\n"),

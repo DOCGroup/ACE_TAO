@@ -198,16 +198,18 @@ TAO_Thread_Lane::new_dynamic_thread ()
       this->dynamic_threads_.thr_count () < this->dynamic_threads_number_)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO Process %P Pool %d Lane %d Thread %t\n")
-                    ACE_TEXT ("Current number of dynamic threads = %d; ")
-                    ACE_TEXT ("static threads = %d; max dynamic threads = %d\n")
-                    ACE_TEXT ("No leaders available; creating new leader!\n"),
-                    this->pool_.id (),
-                    this->id_,
-                    this->dynamic_threads_.thr_count (),
-                    this->static_threads_number_,
-                    this->dynamic_threads_number_));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO Process %P Pool %d Lane %d Thread %t\n")
+                      ACE_TEXT ("Current number of dynamic threads = %d; ")
+                      ACE_TEXT ("static threads = %d; max dynamic threads = %d\n")
+                      ACE_TEXT ("No leaders available; creating new leader!\n"),
+                      this->pool_.id (),
+                      this->id_,
+                      this->dynamic_threads_.thr_count (),
+                      this->static_threads_number_,
+                      this->dynamic_threads_number_));
+        }
 
       int result =
         this->create_threads_i (this->dynamic_threads_,
@@ -215,12 +217,14 @@ TAO_Thread_Lane::new_dynamic_thread ()
                                 THR_BOUND | THR_DETACHED);
 
       if (result != 0)
-        TAOLIB_ERROR_RETURN ((LM_ERROR,
-                          ACE_TEXT ("Pool %d Lane %d Thread %t: ")
-                          ACE_TEXT ("cannot create dynamic thread\n"),
-                          this->pool_.id (),
-                          this->id_),
-                          false);
+        {
+          TAOLIB_ERROR_RETURN ((LM_ERROR,
+                            ACE_TEXT ("Pool %d Lane %d Thread %t: ")
+                            ACE_TEXT ("cannot create dynamic thread\n"),
+                            this->pool_.id (),
+                            this->id_),
+                            false);
+        }
     }
 
   return true;
@@ -258,7 +262,7 @@ TAO_Thread_Lane::validate_and_map_priority ()
       throw ::CORBA::BAD_PARAM ();
     }
 
-  CORBA::ORB_ptr orb = this->pool_.manager ().orb_core ().orb ();
+  CORBA::ORB_ptr const orb = this->pool_.manager ().orb_core ().orb ();
 
   // Get the priority mapping manager.
   CORBA::Object_var obj =
@@ -437,7 +441,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   int force_active = 1;
 
   // Default parameters.
-  int default_grp_id = -1;
+  int const default_grp_id = -1;
   ACE_Task_Base *default_task {};
   ACE_hthread_t *default_thread_handles {};
   void **default_stack {};
@@ -451,8 +455,10 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   for (index = 0;
        index != number_of_threads;
        ++index)
-    stack_size_array[index] =
-      this->pool ().stack_size ();
+    {
+      stack_size_array[index] =
+        this->pool ().stack_size ();
+    }
 
   // Make sure the dynamically created stack size array is properly
   // deleted.
@@ -478,7 +484,9 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
                           stack_size_array);
 
   if (result != 0)
-    return result;
+    {
+      return result;
+    }
 
   return result;
 }
@@ -508,7 +516,9 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
 {
   // No support for buffering.
   if (allow_request_buffering)
-    throw ::CORBA::NO_IMPLEMENT ();
+    {
+      throw ::CORBA::NO_IMPLEMENT ();
+    }
 
   // Create one lane.
   ACE_NEW (this->lanes_,
@@ -548,7 +558,9 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
   // No support for buffering or borrowing.
   if (allow_borrowing ||
       allow_request_buffering)
+  {
     throw ::CORBA::NO_IMPLEMENT ();
+  }
 
   // Create multiple lane.
   ACE_NEW (this->lanes_,
@@ -641,7 +653,9 @@ TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
         this->lanes_[i]->is_collocated (mprofile);
 
       if (result)
-        return result;
+        {
+          return result;
+        }
     }
 
   return 0;
@@ -659,7 +673,9 @@ TAO_Thread_Pool::create_static_threads ()
 
       // Return on failure.
       if (result != 0)
-        return result;
+        {
+          return result;
+        }
     }
 
   // Success.
@@ -691,7 +707,9 @@ TAO_Thread_Pool_Manager::~TAO_Thread_Pool_Manager ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    delete (*iterator).int_id_;
+    {
+      delete (*iterator).int_id_;
+    }
 }
 
 void
@@ -701,7 +719,9 @@ TAO_Thread_Pool_Manager::finalize ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    (*iterator).int_id_->finalize ();
+    {
+      (*iterator).int_id_->finalize ();
+    }
 }
 
 void
@@ -711,7 +731,9 @@ TAO_Thread_Pool_Manager::shutdown_reactor ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    (*iterator).int_id_->shutdown_reactor ();
+    {
+      (*iterator).int_id_->shutdown_reactor ();
+    }
 }
 
 void
@@ -721,7 +743,9 @@ TAO_Thread_Pool_Manager::wait ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    (*iterator).int_id_->wait ();
+    {
+      (*iterator).int_id_->wait ();
+    }
 }
 
 int
@@ -735,7 +759,9 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
       int const result = (*iterator).int_id_->is_collocated (mprofile);
 
       if (result)
-        return result;
+        {
+          return result;
+        }
     }
 
   return 0;
@@ -804,7 +830,9 @@ TAO_Thread_Pool_Manager::destroy_threadpool (RTCORBA::ThreadpoolId threadpool)
 
     // If the thread pool is not found in our map.
     if (result != 0)
-      throw RTCORBA::RTORB::InvalidThreadpool ();
+      {
+        throw RTCORBA::RTORB::InvalidThreadpool ();
+      }
   }
 
   // Mark the thread pool that we are shutting down.
@@ -917,7 +945,9 @@ TAO_Thread_Pool_Manager::create_threadpool_helper (TAO_Thread_Pool *thread_pool)
 
   // Throw exceptin in case of errors.
   if (result != 0)
-    throw ::CORBA::INTERNAL ();
+    {
+      throw ::CORBA::INTERNAL ();
+    }
 
   //
   // Success.

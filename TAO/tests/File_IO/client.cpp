@@ -152,16 +152,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Read the file, and get the IOR
       ACE_HANDLE input_file = ACE_OS::open (iorfile, 0);
       if (input_file == ACE_INVALID_HANDLE)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open input file for reading IOR: %s\n",
                            iorfile),
                           -1);
+      }
       ACE_Read_Buffer ior_buffer (input_file);
       char *data = ior_buffer.read ();
       if (data == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Unable to read ior\n"),
                           -1);
+      }
 
       ACE_CString ior = data;
       ior_buffer.alloc ()->free (data);

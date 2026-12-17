@@ -115,15 +115,25 @@ vary_temp (long temp)
     long r = ACE_OS::rand() % 50;
     long delta {};
     if (r < 5)
+      {
         delta = 3;
+      }
     else if (r < 15)
+      {
         delta = 2;
+      }
     else if (r < 30)
+      {
         delta = 1;
+      }
     else
+      {
         delta = 0;
+      }
     if (ACE_OS::rand() % 2)
+      {
         delta = -delta;
+      }
     return temp + delta;
 }
 
@@ -266,7 +276,9 @@ ICP_set (unsigned long id, char const *attr, void const *value)
         short temp {};
         ACE_OS::memcpy(&temp, value, sizeof(temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
+          {
             return -1;
+          }
         pos->second.nominal_temp = temp;
     } else {
         return -1;                          // No such attribute
@@ -348,7 +360,9 @@ ICP_Persist::
         db << static_cast<unsigned long> (i->second.type) << std::endl;
         db << i->second.location << std::endl;
         if (i->second.type == thermostat)
+          {
             db << i->second.nominal_temp << std::endl;
+          }
     }
     if (!db) {
         std::cerr << "Error writing " << m_filename << std::endl;

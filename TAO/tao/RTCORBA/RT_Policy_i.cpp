@@ -1116,10 +1116,10 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
 
   if (id == IOP::TAG_INTERNET_IOP)
     {
-      int send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
-      int recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
-      int no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
-      CORBA::Boolean keep_alive = orb_core ? orb_core->orb_params ()->sock_keepalive () : true;
+      int const send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
+      int const recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
+      int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
+      CORBA::Boolean const keep_alive = orb_core ? orb_core->orb_params ()->sock_keepalive () : true;
       CORBA::Boolean dont_route = orb_core ? orb_core->orb_params ()->sock_dontroute () : false;
       CORBA::Boolean enable_network_priority {};
 
@@ -1135,13 +1135,13 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
 
   else if (id == TAO_TAG_SHMEM_PROFILE)
     {
-      int send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
-      int recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
-      int no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
-      CORBA::Boolean keep_alive = true;
+      int const send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
+      int const recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
+      int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
+      CORBA::Boolean const keep_alive = true;
       CORBA::Boolean dont_route {};
-      CORBA::Long preallocate_buffer_size {};
-      char const *mmap_filename = "";
+CORBA::Long preallocate_buffer_size {};
+char const *mmap_filename = "";
       char const *mmap_lockname = "";
 
       ACE_NEW_RETURN (property,
@@ -1182,13 +1182,12 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
 
   else if (id == TAO_TAG_SCIOP_PROFILE)
     {
-      int send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
-      int recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
-      int no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
-      CORBA::Boolean keep_alive = true;
+      int const send_buffer_size = orb_core ? orb_core->orb_params ()->sock_sndbuf_size () : 0;
+      int const recv_buffer_size = orb_core ? orb_core->orb_params ()->sock_rcvbuf_size () : 0;
+      int const no_delay = orb_core ? orb_core->orb_params ()->nodelay () : 0;
+      CORBA::Boolean const keep_alive = true;
       CORBA::Boolean dont_route {};
-      CORBA::Boolean enable_network_priority {};
-
+CORBA::Boolean enable_network_priority {};
       ACE_NEW_RETURN (property,
                       TAO_StreamControl_Protocol_Properties (send_buffer_size,
                                                              recv_buffer_size,
@@ -1208,9 +1207,11 @@ TAO_Protocol_Properties_Factory::create_orb_protocol_property (IOP::ProfileId id
   RTCORBA::ProtocolProperties* property {};
 
   if (id == IOP::TAG_INTERNET_IOP)
-    ACE_NEW_RETURN (property,
-                    TAO_GIOP_Protocol_Properties,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (property,
+                      TAO_GIOP_Protocol_Properties,
+                      nullptr);
+    }
 
   // Right now the only supported ORB protocol is GIOP
   // so we couple this with every protocol property.
@@ -1219,9 +1220,11 @@ TAO_Protocol_Properties_Factory::create_orb_protocol_property (IOP::ProfileId id
   // new ORB protocol are supported other case
   // should be considered.
   else
-    ACE_NEW_RETURN (property,
-                    TAO_GIOP_Protocol_Properties,
-                    nullptr);
+    {
+      ACE_NEW_RETURN (property,
+                      TAO_GIOP_Protocol_Properties,
+                      nullptr);
+    }
   return property;
 }
 

@@ -113,7 +113,7 @@ TAO::CSD::TP_Task::svc()
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, false);
     // Put the thread id into a collection which is used to check whether
     // the orb shutdown is called by one of the threads in the pool.
-    ACE_thread_t thr_id = ACE_OS::thr_self ();
+    ACE_thread_t const thr_id = ACE_OS::thr_self ();
     this->activated_threads_.push_back(thr_id);
     ++this->num_threads_;
     this->active_workers_.signal();
@@ -255,7 +255,7 @@ TAO::CSD::TP_Task::close(u_long flag)
         }
 
       // Wait until all worker threads have shutdown.
-      size_t target_num_threads = calling_thread_in_tp ? 1 : 0;
+      size_t const target_num_threads = calling_thread_in_tp ? 1 : 0;
       while (this->num_threads_ != target_num_threads)
         {
           this->active_workers_.wait();

@@ -148,7 +148,9 @@ Peer::command ()
       p += count;
       char *nl;
       if ((nl = strchr (line, '\n')) == 0)
-        continue;
+        {
+          continue;
+        }
 
       // At this point we have a 0-terminated string with a newline ending
       // the command line. Break out and process the command.
@@ -189,9 +191,13 @@ Peer::command ()
       // start() pulls apart the rest of the command line...
       const char *errmsg = this->test_.start (test);
       if (errmsg == nullptr)
-        this->reply ("OK\n");
+        {
+          this->reply ("OK\n");
+        }
       else
-        this->reply (errmsg);
+        {
+          this->reply (errmsg);
+        }
     }
   else if (strcmp ("status", cmd) == 0)
     {
@@ -203,7 +209,9 @@ Peer::command ()
           this->reply (retvalmsg);
         }
       else
-        this->reply ("RUNNING\n");
+        {
+          this->reply ("RUNNING\n");
+        }
     }
   else if (strcmp ("wait", cmd) == 0)
     {
@@ -259,11 +267,17 @@ Peer::command ()
           --secs;
         }
       if (found)
-        this->reply ("OK\n");
+        {
+          this->reply ("OK\n");
+        }
       else if (secs == 0)
-        this->reply ("TIMEOUT\n");
+        {
+          this->reply ("TIMEOUT\n");
+        }
       else
-        this->reply (msg);
+        {
+          this->reply (msg);
+        }
     }
   else if (strcmp ("snaplog", cmd) == 0)
     {
@@ -356,7 +370,9 @@ const char *
 Test::start (const char *name)
 {
   if (this->running_)
-    return "Already running\n";
+    {
+      return "Already running\n";
+    }
 
   const char *msg {};
 
@@ -387,7 +403,9 @@ Test::start (const char *name)
   char libspec[1024];
   sprintf (libspec, "%s.dll", name);
   if ((this->dll_handle_ = LoadLibrary (libspec)) == NULL)
-    return format_errmsg (GetLastError (), libspec);
+    {
+      return format_errmsg (GetLastError (), libspec);
+    }
 
   this->entry_ = (TEST_FUNC) GetProcAddress (this->dll_handle_, "main");
   if (this->entry_ == NULL)
@@ -432,7 +450,9 @@ Test::wait ()
 {
   WaitForSingleObject (this->thr_handle_, INFINITE);
   if (!this->running_)
-    this->cleanup ();
+    {
+      this->cleanup ();
+    }
   return this->status_;
 }
 
@@ -480,7 +500,9 @@ test_control (void * /* param */)
                      FILE_ATTRIBUTE_NORMAL,
                      0);
   if (logf == INVALID_HANDLE_VALUE)
-    perror (LogName);
+    {
+      perror (LogName);
+    }
   else
     {
       SetFilePointer (logf, 0, 0, FILE_END);   // Append new content

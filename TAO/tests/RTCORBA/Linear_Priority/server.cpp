@@ -191,7 +191,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         get_priority_lanes ("server",
@@ -207,7 +209,9 @@ Task::svc ()
                             policies,
                             debug);
       if (result != 0)
+      {
         return result;
+      }
 
       CORBA::Policy_var priority_model_policy =
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
@@ -241,7 +245,7 @@ Task::svc ()
       PortableServer::ObjectId_var id =
         poa->activate_object (servant);
 
-      CORBA::Object_var object_act = poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
       test_var test =
         test::_narrow (object_act.in ());

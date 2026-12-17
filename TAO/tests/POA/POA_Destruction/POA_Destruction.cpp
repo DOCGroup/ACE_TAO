@@ -18,7 +18,7 @@ public:
 void
 test_i::destroy_poa ()
 {
-  PortableServer::POA_var poa = this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
   CORBA::Boolean etherealize_objects = 1;
   CORBA::Boolean wait_for_completion {};
@@ -32,7 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -53,9 +53,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      test_var test_object = test::_narrow (object_act.in ());
+      test_var const test_object = test::_narrow (object_act.in ());
 
       test_object->destroy_poa ();
 

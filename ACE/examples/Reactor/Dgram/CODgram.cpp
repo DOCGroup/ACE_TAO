@@ -105,13 +105,17 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   ssize_t const n = this->endpoint_.recv (buf, sizeof buf);
 
   if (n == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "handle_input"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "handle_input"));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) buf of size %d = %*s\n",
-                n, n, buf));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) buf of size %d = %*s\n",
+                  n, n, buf));
+    }
   return 0;
 }
 
@@ -130,8 +134,8 @@ run_test (u_short localport,
           u_short remoteport,
           ACE_TCHAR const *peer)
 {
-  ACE_INET_Addr remote_addr (remoteport, remotehost);
-  ACE_INET_Addr local_addr (localport);
+  ACE_INET_Addr const remote_addr (remoteport, remotehost);
+  ACE_INET_Addr const local_addr (localport);
 
   Dgram_Endpoint endpoint (remote_addr, local_addr);
 
@@ -139,9 +143,11 @@ run_test (u_short localport,
   if (ACE_Reactor::instance ()->register_handler
       (std::addressof (endpoint),
        ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_Reactor::register_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_Reactor::register_handler"),
+                        -1);
+    }
   char buf[BUFSIZ];
   ACE_OS::strcpy (buf,
                   "Data to transmit");
@@ -167,10 +173,12 @@ run_test (u_short localport,
       ACE_Time_Value tv (10, 0);
 
       if (ACE_Reactor::instance ()->handle_events (tv) <= 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "(%P|%t) %p\n",
-                           "handle_events"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "(%P|%t) %p\n",
+                             "handle_events"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) return from handle events\n"));
 
@@ -183,9 +191,11 @@ run_test (u_short localport,
   if (ACE_Reactor::instance ()->remove_handler
       (std::addressof (endpoint),
        ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_Reactor::remove_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_Reactor::remove_handler"),
+                        -1);
+    }
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) exiting\n"));
   return 0;

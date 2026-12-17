@@ -24,8 +24,10 @@ Logger_Factory_i::make_logger (char const *name)
   if (hash_map_.find (name, result) != 0)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "\nMaking a new logger"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "\nMaking a new logger"));
+        }
 
       // This attempts to create a new Logger_i and throws an
       // exception and returns a null value if it fails
@@ -84,7 +86,7 @@ Logger_i::priority_conversion (Logger::Log_Priority priority)
     }
   else
     {
-      int pval = static_cast<int> (priority);
+      int const pval = static_cast<int> (priority);
 
       return static_cast<ACE_Log_Priority> (1 << pval);
       // (1 << pval) == 2^pval. <ACE_Log_Priority> are powers of 2.

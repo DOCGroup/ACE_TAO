@@ -100,7 +100,9 @@ Notify_Structured_Push_Consumer::push_structured_event (
         --eid;
 
       if (id != eid)
+      {
         ACE_ERROR ((LM_ERROR, "\nError: "));
+      }
       ACE_DEBUG((LM_DEBUG, "Expected id:%d Received id:%d\n", eid, id));
     }
   else

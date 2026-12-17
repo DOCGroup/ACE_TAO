@@ -89,9 +89,9 @@ Obj_Module::add_source(char const *p, int imports_only)
 {
   ACE_Process nmproc;
   ACE_Process_Options nm_opts;
-  ACE_CString path (p);
+  ACE_CString const path (p);
 
-  ACE_CString::size_type pathsep = path.rfind('/');
+  ACE_CString::size_type const pathsep = path.rfind('/');
 
   ACE_CString src_name;
   ACE_CString workpath;
@@ -105,14 +105,14 @@ Obj_Module::add_source(char const *p, int imports_only)
   }
 
   ACE_HANDLE pipe[2] {};
-  ACE_Pipe io(pipe);
+  ACE_Pipe const io(pipe);
 
   nm_opts.working_directory (workpath.c_str());
   nm_opts.set_handles (ACE_STDIN,pipe[1]);
 
   // Options for the command line shown here are for the GNU nm 2.9.5
 
-  int result = nm_opts.command_line ("nm -C %s",src_name.c_str());
+  int const result = nm_opts.command_line ("nm -C %s",src_name.c_str());
   // Prevent compiler warning about "unused variable" if ACE_ASSERT is
   // an empty macro.
   ACE_UNUSED_ARG (result);
@@ -120,7 +120,9 @@ Obj_Module::add_source(char const *p, int imports_only)
 
   nmproc.spawn (nm_opts);
   if (ACE_OS::close(pipe[1]) == -1)
+  {
     ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+  }
   nm_opts.release_handles();
 
   int import_lines = 0;
@@ -168,7 +170,9 @@ Obj_Module::add_source(char const *p, int imports_only)
 
   this->populate_sig_list (imports_,import_lines,&im_buffer);
   if (!imports_only)
+  {
     this->populate_sig_list (exports_,export_lines,&ex_buffer);
+  }
 }
 
 void

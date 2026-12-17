@@ -72,7 +72,9 @@ ACE_Dev_Poll_Reactor_Notify::open (ACE_Reactor_Impl *r,
         }
 
       if (this->notification_pipe_.open () == -1)
-        return -1;
+        {
+          return -1;
+        }
 
 #if defined (F_SETFD) && !defined (ACE_LACKS_FCNTL)
       // close-on-exec
@@ -94,7 +96,9 @@ ACE_Dev_Poll_Reactor_Notify::open (ACE_Reactor_Impl *r,
 
       if (ACE::set_flags (this->notification_pipe_.write_handle (),
                           ACE_NONBLOCK) == -1)
+      {
         return -1;
+      }
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 
       // Set the read handle into non-blocking mode since we need to
@@ -102,7 +106,9 @@ ACE_Dev_Poll_Reactor_Notify::open (ACE_Reactor_Impl *r,
       // notifications to dispatch.
       if (ACE::set_flags (this->notification_pipe_.read_handle (),
                           ACE_NONBLOCK) == -1)
+      {
         return -1;
+      }
     }
 
   return 0;
@@ -130,7 +136,9 @@ ACE_Dev_Poll_Reactor_Notify::notify (ACE_Event_Handler *eh,
   // Just consider this method a "no-op" if there's no
   // ACE_Dev_Poll_Reactor configured.
   if (this->dp_reactor_ == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Notification_Buffer buffer (eh, mask);
 
@@ -157,7 +165,9 @@ ACE_Dev_Poll_Reactor_Notify::notify (ACE_Event_Handler *eh,
                          (char *) &buffer,
                          1);             // Only need one byte to pop the pipe
   if (n == -1 && (errno != EAGAIN))
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 #else
@@ -169,7 +179,9 @@ ACE_Dev_Poll_Reactor_Notify::notify (ACE_Event_Handler *eh,
                          sizeof buffer,
                          timeout);
   if (n == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   eh_guard.release ();
 
@@ -238,7 +250,9 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
 
       // If it's just a wake-up, toss it and see if there's anything else.
       if (buffer.eh_ != nullptr)
-        break;
+        {
+          break;
+        }
     }
 
   // If there are more messages, ensure there's a byte in the pipe
@@ -267,7 +281,9 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
           // won't be aligned correctly.  I'm not sure quite what to
           // do at this point.  It's probably best just to return -1.
           if (ACE::recv (handle, &read_p[n], remainder) <= 0)
-            return -1;
+            {
+              return -1;
+            }
         }
 
       return 1;
@@ -275,7 +291,9 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
 
   // Return -1 if things have gone seriously wrong.
   if (n <= 0 && (errno != EWOULDBLOCK && errno != EAGAIN))
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
@@ -342,7 +360,9 @@ ACE_Dev_Poll_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
                       buffer.mask_));
         }
       if (result == -1)
-        buffer.eh_->handle_close (ACE_INVALID_HANDLE, buffer.mask_);
+        {
+          buffer.eh_->handle_close (ACE_INVALID_HANDLE, buffer.mask_);
+        }
     }
 
   return 1;
@@ -355,7 +375,9 @@ ACE_Dev_Poll_Reactor_Notify::max_notify_iterations (int iterations)
 
   // Must always be > 0 or < 0 to optimize the loop exit condition.
   if (iterations == 0)
-    iterations = 1;
+    {
+      iterations = 1;
+    }
 
   this->max_notify_iterations_ = iterations;
 }
@@ -430,7 +452,9 @@ ACE_Dev_Poll_Reactor::Handler_Repository::invalid_handle (
       return true;
     }
   else
+  {
     return false;
+  }
 }
 
 bool
@@ -440,7 +464,9 @@ ACE_Dev_Poll_Reactor::Handler_Repository::handle_in_range (
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Handler_Repository::handle_in_range");
 
   if (handle >= 0 && handle < this->max_size_)
-    return true;
+    {
+      return true;
+    }
   else
     {
       errno = ERANGE;
@@ -475,7 +501,9 @@ ACE_Dev_Poll_Reactor::Handler_Repository::unbind_all ()
     {
       Event_Tuple *entry = this->find (handle);
       if (entry == nullptr)
-        continue;
+        {
+          continue;
+        }
 
       // Check for ref counting now - handle_close () may delete eh.
       bool const requires_reference_counting =
@@ -537,13 +565,19 @@ ACE_Dev_Poll_Reactor::Handler_Repository::bind (
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Handler_Repository::bind");
 
   if (event_handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (handle == ACE_INVALID_HANDLE)
-    handle = event_handler->get_handle ();
+    {
+      handle = event_handler->get_handle ();
+    }
 
   if (this->invalid_handle (handle))
-    return -1;
+    {
+      return -1;
+    }
 
   this->handlers_[handle].event_handler = event_handler;
   this->handlers_[handle].mask = mask;
@@ -561,10 +595,14 @@ ACE_Dev_Poll_Reactor::Handler_Repository::unbind (ACE_HANDLE handle,
 
   Event_Tuple *entry = this->find (handle);
   if (entry == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (decr_refcnt)
-    entry->event_handler->remove_reference ();
+    {
+      entry->event_handler->remove_reference ();
+    }
 
   entry->event_handler = nullptr;
   entry->mask = ACE_Event_Handler::NULL_MASK;
@@ -608,11 +646,13 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (ACE_Sig_Handler *sh,
                   tq,
                   disable_notify_pipe,
                   notify) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
-                ACE_TEXT ("failed inside ")
-                ACE_TEXT ("ACE_Dev_Poll_Reactor::CTOR")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
+                  ACE_TEXT ("failed inside ")
+                  ACE_TEXT ("ACE_Dev_Poll_Reactor::CTOR")));
+    }
 }
 
 ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (size_t size,
@@ -649,10 +689,12 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (size_t size,
                   tq,
                   disable_notify_pipe,
                   notify) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
-                ACE_TEXT ("failed inside ACE_Dev_Poll_Reactor::CTOR")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
+                  ACE_TEXT ("failed inside ACE_Dev_Poll_Reactor::CTOR")));
+    }
 }
 
 ACE_Dev_Poll_Reactor::~ACE_Dev_Poll_Reactor ()
@@ -676,7 +718,9 @@ ACE_Dev_Poll_Reactor::open (size_t size,
 
   // Can't initialize ourselves more than once.
   if (this->initialized_)
-    return -1;
+    {
+      return -1;
+    }
 
 #ifdef ACE_HAS_EVENT_POLL
   ACE_OS::memset (&this->event_, 0, sizeof (this->event_));
@@ -698,9 +742,13 @@ ACE_Dev_Poll_Reactor::open (size_t size,
                       -1);
 
       if (this->signal_handler_ == nullptr)
-        result = -1;
+        {
+          result = -1;
+        }
       else
-        this->delete_signal_handler_ = true;
+        {
+          this->delete_signal_handler_ = true;
+        }
     }
 
   // Allows the timer queue to be overridden.
@@ -711,9 +759,13 @@ ACE_Dev_Poll_Reactor::open (size_t size,
                       -1);
 
       if (this->timer_queue_ == nullptr)
-        result = -1;
+        {
+          result = -1;
+        }
       else
-        this->delete_timer_queue_ = true;
+        {
+          this->delete_timer_queue_ = true;
+        }
     }
 
   // Allows the Notify_Handler to be overridden.
@@ -724,9 +776,13 @@ ACE_Dev_Poll_Reactor::open (size_t size,
                       -1);
 
       if (this->notify_handler_ == nullptr)
-        result = -1;
+        {
+          result = -1;
+        }
       else
-        this->delete_notify_handler_ = true;
+        {
+          this->delete_notify_handler_ = true;
+        }
     }
 
 #if defined (ACE_HAS_EVENT_POLL)
@@ -734,7 +790,9 @@ ACE_Dev_Poll_Reactor::open (size_t size,
   // Initialize epoll:
   this->poll_fd_ = ::epoll_create (size);
   if (this->poll_fd_ == -1)
-    result = -1;
+    {
+      result = -1;
+    }
 
 #else
 
@@ -747,12 +805,16 @@ ACE_Dev_Poll_Reactor::open (size_t size,
   // Open the `/dev/poll' character device.
   this->poll_fd_ = ACE_OS::open ("/dev/poll", O_RDWR);
   if (this->poll_fd_ == ACE_INVALID_HANDLE)
-    result = -1;
+    {
+      result = -1;
+    }
 
 #endif  /* ACE_HAS_EVENT_POLL */
 
   if (result != -1 && this->handler_rep_.open (size) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
 
   // Registration of the notification handler must be done after the
   // /dev/poll device has been fully initialized.
@@ -764,7 +826,9 @@ ACE_Dev_Poll_Reactor::open (size_t size,
                                             this->notify_handler_->notify_handle (),
                                             this->notify_handler_,
                                             ACE_Event_Handler::READ_MASK) == -1))
-    result = -1;
+    {
+      result = -1;
+    }
 
   if (result != -1)
     // We're all set to go.
@@ -786,7 +850,9 @@ int
 ACE_Dev_Poll_Reactor::set_sig_handler (ACE_Sig_Handler *signal_handler)
 {
   if (this->delete_signal_handler_)
-    delete this->signal_handler_;
+    {
+      delete this->signal_handler_;
+    }
 
   this->signal_handler_ = signal_handler;
   this->delete_signal_handler_ = false;
@@ -798,9 +864,13 @@ int
 ACE_Dev_Poll_Reactor::timer_queue (ACE_Timer_Queue *tq)
 {
   if (this->delete_timer_queue_)
-    delete this->timer_queue_;
+    {
+      delete this->timer_queue_;
+    }
   else if (this->timer_queue_)
-    this->timer_queue_->close ();
+    {
+      this->timer_queue_->close ();
+    }
 
   this->timer_queue_ = tq;
   this->delete_timer_queue_ = false;
@@ -864,7 +934,9 @@ ACE_Dev_Poll_Reactor::close ()
     }
 
   if (this->notify_handler_ != nullptr)
-    this->notify_handler_->close ();
+    {
+      this->notify_handler_->close ();
+    }
 
   if (this->delete_notify_handler_)
     {
@@ -897,7 +969,9 @@ ACE_Dev_Poll_Reactor::work_pending (ACE_Time_Value const & max_wait_time)
 
   // If the guard is NOT the owner just return the retval
   if (!guard.is_owner ())
-    return result;
+    {
+      return result;
+    }
 
   // Update the countdown to reflect time waiting for the mutex.
   ACE_MT (countdown.update ());
@@ -911,7 +985,9 @@ ACE_Dev_Poll_Reactor::work_pending_i (ACE_Time_Value * max_wait_time)
   ACE_TRACE ("ACE_Dev_Poll_Reactor::work_pending_i");
 
   if (this->deactivated_)
-    return 0;
+    {
+      return 0;
+    }
 
 #if defined (ACE_HAS_EVENT_POLL)
   if (this->event_.data.fd != ACE_INVALID_HANDLE)
@@ -962,7 +1038,9 @@ ACE_Dev_Poll_Reactor::work_pending_i (ACE_Time_Value * max_wait_time)
   // no work pending.  If nfds > 0 then there is work pending.
   // Otherwise an error occurred.
   if (nfds > -1)
-    this->end_pfds_ = this->start_pfds_ + nfds;
+    {
+      this->end_pfds_ = this->start_pfds_ + nfds;
+    }
 #endif  /* ACE_HAS_EVENT_POLL */
 
   // If timers are pending, override any timeout from the poll.
@@ -985,7 +1063,9 @@ ACE_Dev_Poll_Reactor::handle_events (ACE_Time_Value *max_wait_time)
 
   // If the guard is NOT the owner just return the retval
   if (!guard.is_owner ())
-    return result;
+    {
+      return result;
+    }
 
   if (this->deactivated_)
     {
@@ -1016,16 +1096,22 @@ ACE_Dev_Poll_Reactor::handle_events_i (ACE_Time_Value *max_wait_time,
     {
       result = this->work_pending_i (max_wait_time);
       if (result == -1 && (this->restart_ == 0 || errno != EINTR))
-        ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%t: %p\n"), ACE_TEXT("work_pending_i")));
+        {
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%t: %p\n"), ACE_TEXT("work_pending_i")));
+        }
     }
   while (result == -1 && this->restart_ != 0 && errno == EINTR);
 
   if (result == 0 || (result == -1 && errno == ETIME))
-    return 0;
+    {
+      return 0;
+    }
   else if (result == -1)
     {
       if (errno != EINTR)
-        return -1;
+        {
+          return -1;
+        }
 
       // Bail out -- we got here since the poll was interrupted.
       // If it was due to a signal registered through our ACE_Sig_Handler,
@@ -1060,7 +1146,9 @@ ACE_Dev_Poll_Reactor::dispatch (Token_Guard &guard)
   // constraints than I/O handlers.  Ideally, the order of
   // dispatching should be a strategy...
   if ((result = this->dispatch_timer_handler (guard)) != 0)
-    return result;
+    {
+      return result;
+    }
 
   // If no timer dispatched, check for an I/O event.
   result = this->dispatch_io_event (guard);
@@ -1096,9 +1184,13 @@ ACE_Dev_Poll_Reactor::dispatch_notification_handlers (
                                                    dispatch_set.rd_mask_);
 
   if (n == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    number_of_handlers_dispatched += n;
+    {
+      number_of_handlers_dispatched += n;
+    }
 
   return /* this->state_changed_ ? -1 : */ 0;
 }
@@ -1182,7 +1274,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
         // If that did happen and this handler is still suspended, don't
         // dispatch on top of another callback. See Bugzilla 4129.
         if (info->suspended)
-          return 0;
+          {
+            return 0;
+          }
 
         // Figure out what to do first in order to make it easier to manage
         // the bit twiddling and possible pfds increment before releasing
@@ -1232,7 +1326,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
         // release the token.  Otherwise event handlers end up being
         // dispatched multiple times for the same poll.
         if (revents == 0)
-          ++pfds;
+          {
+            ++pfds;
+          }
 #else
         // With epoll, events are registered with oneshot, so the handle is
         // effectively suspended; future calls to epoll_wait() will select
@@ -1266,7 +1362,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
           status =
             dynamic_cast<ACE_Dev_Poll_Reactor_Notify *>(notify_handler_)->dequeue_one (b);
           if (status == -1)
-            return status;
+            {
+              return status;
+            }
           guard.release_token ();
           return notify_handler_->dispatch_notify (b);
         }
@@ -1305,7 +1403,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
                 ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1);
                 info = this->handler_rep_.find (handle);
                 if (info != nullptr && info->event_handler == eh)
-                  this->resume_handler_i (handle);
+                  {
+                    this->resume_handler_i (handle);
+                  }
               }
 #endif /* ACE_HAS_EVENT_POLL */
             return 1;
@@ -1429,7 +1529,9 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
    {
       // Handler not present in the repository.  Bind it.
      if (this->handler_rep_.bind (handle, event_handler, mask) != 0)
-       return -1;
+       {
+         return -1;
+       }
 
 #if defined (ACE_HAS_EVENT_POLL)
 
@@ -1445,7 +1547,9 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
       // auto suspend before the upcall. See dispatch_io_event for more
       // information.
      if (event_handler != this->notify_handler_)
-       epev.events |= EPOLLONESHOT;
+       {
+         epev.events |= EPOLLONESHOT;
+       }
 
      if (::epoll_ctl (this->poll_fd_, op, handle, &epev) == -1)
        {
@@ -1463,8 +1567,10 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
       // again, possibly for different event.  Add new mask to the
       // current one.
      if (this->mask_ops_i (handle, mask, ACE_Reactor::ADD_MASK) == -1)
-       ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("mask_ops_i")),
-                         -1);
+       {
+         ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("mask_ops_i")),
+                           -1);
+       }
    }
 
 #ifdef  ACE_HAS_DEV_POLL
@@ -1521,7 +1627,9 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Handle_Set const &handle_set,
        h != ACE_INVALID_HANDLE;
        h = handle_iter ())
     if (this->register_handler_i (h, event_handler, mask) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -1558,7 +1666,9 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Sig_Set const &sigset,
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
                                                     new_disp) == -1)
-      result = -1;
+      {
+        result = -1;
+      }
 
 #else  /* ACE_NSIG <= 0 */
 
@@ -1611,7 +1721,9 @@ ACE_Dev_Poll_Reactor::remove_handler_i (ACE_HANDLE handle,
   if (info != nullptr && (eh == nullptr || info->event_handler == eh))
     {
       if (this->mask_ops_i (handle, mask, ACE_Reactor::CLR_MASK) == -1)
-        return -1;
+        {
+          return -1;
+        }
       handle_reg_changed = false;
       eh = info->event_handler;
     }
@@ -1632,7 +1744,9 @@ ACE_Dev_Poll_Reactor::remove_handler_i (ACE_HANDLE handle,
   // If there are no longer any outstanding events on the given handle
   // then remove it from the handler repository.
   if (!handle_reg_changed && info->mask == ACE_Event_Handler::NULL_MASK)
-    this->handler_rep_.unbind (handle, requires_reference_counting);
+    {
+      this->handler_rep_.unbind (handle, requires_reference_counting);
+    }
 
   return 0;
 }
@@ -1650,7 +1764,9 @@ ACE_Dev_Poll_Reactor::remove_handler (ACE_Handle_Set const &handle_set,
     {
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1);
       if (this->remove_handler_i (h, mask, grd) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -1681,7 +1797,9 @@ ACE_Dev_Poll_Reactor::remove_handler (ACE_Sig_Set const &sigset)
   for (int s = 1; s < ACE_NSIG; ++s)
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->remove_handler (s) == -1)
-      result = -1;
+      {
+        result = -1;
+      }
 
 #else  /* ACE_NSIG <= 0 */
 
@@ -1703,7 +1821,7 @@ ACE_Dev_Poll_Reactor::suspend_handler (ACE_Event_Handler *event_handler)
       return -1;
     }
 
-  ACE_HANDLE handle = event_handler->get_handle ();
+  ACE_HANDLE const handle = event_handler->get_handle ();
 
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
@@ -1732,7 +1850,9 @@ ACE_Dev_Poll_Reactor::suspend_handler (ACE_Handle_Set const &handles)
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->suspend_handler_i (h) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -1750,7 +1870,9 @@ ACE_Dev_Poll_Reactor::suspend_handlers ()
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && !info->suspended && this->suspend_handler_i (i) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -1762,7 +1884,9 @@ ACE_Dev_Poll_Reactor::suspend_handler_i (ACE_HANDLE handle)
 
   Event_Tuple *info = this->handler_rep_.find (handle);
   if (info == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (info->suspended)
     return 0;  // Already suspended.  @@ Should this be an error?
@@ -1783,7 +1907,9 @@ ACE_Dev_Poll_Reactor::suspend_handler_i (ACE_HANDLE handle)
   epev.data.fd = handle;
 
   if (::epoll_ctl (this->poll_fd_, op, handle, &epev) == -1)
-    return -1;
+    {
+      return -1;
+    }
   info->controlled = false;
 #else
 
@@ -1794,7 +1920,9 @@ ACE_Dev_Poll_Reactor::suspend_handler_i (ACE_HANDLE handle)
   pfd[0].revents = 0;
 
   if (ACE_OS::write (this->poll_fd_, pfd, sizeof (pfd)) != sizeof (pfd))
-    return -1;
+    {
+      return -1;
+    }
 
 #endif  /* ACE_HAS_EVENT_POLL */
 
@@ -1814,7 +1942,7 @@ ACE_Dev_Poll_Reactor::resume_handler (ACE_Event_Handler *event_handler)
       return -1;
     }
 
-  ACE_HANDLE handle = event_handler->get_handle ();
+  ACE_HANDLE const handle = event_handler->get_handle ();
 
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
@@ -1843,7 +1971,9 @@ ACE_Dev_Poll_Reactor::resume_handler (ACE_Handle_Set const &handles)
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     if (this->resume_handler_i (h) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -1861,7 +1991,9 @@ ACE_Dev_Poll_Reactor::resume_handlers ()
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && info->suspended && this->resume_handler_i (i) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;
@@ -1874,12 +2006,16 @@ ACE_Dev_Poll_Reactor::resume_handler_i (ACE_HANDLE handle)
 
   Event_Tuple *info = this->handler_rep_.find (handle);
   if (info == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   if (!info->suspended)
-    return 0;
+    {
+      return 0;
+    }
 
-  ACE_Reactor_Mask mask = info->mask;
+  ACE_Reactor_Mask const mask = info->mask;
   if (mask == ACE_Event_Handler::NULL_MASK)
     {
       info->suspended = false;
@@ -1896,12 +2032,16 @@ ACE_Dev_Poll_Reactor::resume_handler_i (ACE_HANDLE handle)
   ACE_OS::memset (&epev, 0, sizeof (epev));
   int op = EPOLL_CTL_ADD;
   if (info->controlled)
-    op = EPOLL_CTL_MOD;
+    {
+      op = EPOLL_CTL_MOD;
+    }
   epev.events  = this->reactor_mask_to_poll_event (mask) | EPOLLONESHOT;
   epev.data.fd = handle;
 
   if (::epoll_ctl (this->poll_fd_, op, handle, &epev) == -1)
-    return -1;
+    {
+      return -1;
+    }
   info->controlled = true;
 
 #else
@@ -1913,7 +2053,9 @@ ACE_Dev_Poll_Reactor::resume_handler_i (ACE_HANDLE handle)
   pfd[0].revents = 0;
 
   if (ACE_OS::write (this->poll_fd_, pfd, sizeof (pfd)) != sizeof (pfd))
-    return -1;
+    {
+      return -1;
+    }
 
 #endif  /* ACE_HAS_EVENT_POLL */
 
@@ -1949,11 +2091,13 @@ ACE_Dev_Poll_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, -1));
 
   if (nullptr != this->timer_queue_)
-    return this->timer_queue_->schedule
-      (event_handler,
-       arg,
-       this->timer_queue_->gettimeofday () + delay,
-       interval);
+    {
+      return this->timer_queue_->schedule
+        (event_handler,
+         arg,
+         this->timer_queue_->gettimeofday () + delay,
+         interval);
+    }
 
   errno = ESHUTDOWN;
   return -1;
@@ -1968,7 +2112,9 @@ ACE_Dev_Poll_Reactor::reset_timer_interval (long timer_id,
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, -1));
 
   if (nullptr != this->timer_queue_)
-    return this->timer_queue_->reset_interval (timer_id, interval);
+    {
+      return this->timer_queue_->reset_interval (timer_id, interval);
+    }
 
   errno = ESHUTDOWN;
   return -1;
@@ -1983,9 +2129,13 @@ ACE_Dev_Poll_Reactor::cancel_timer (ACE_Event_Handler *handler,
   // Don't bother waking the poll - the worse that will happen is it will
   // wake up for a timer that doesn't exist then go back to waiting.
   if ((this->timer_queue_ != nullptr) && (handler != nullptr))
-    return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    {
+      return this->timer_queue_->cancel (handler, dont_call_handle_close);
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 int
@@ -2083,7 +2233,9 @@ ACE_Dev_Poll_Reactor::purge_pending_notifications (ACE_Event_Handler * eh,
                                                    ACE_Reactor_Mask mask)
 {
   if (this->notify_handler_ == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   return this->notify_handler_->purge_pending_notifications (eh, mask);
 }
@@ -2139,7 +2291,9 @@ ACE_Dev_Poll_Reactor::handler (int signum,
   ACE_Event_Handler *handler = this->signal_handler_->handler (signum);
 
   if (handler == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else if (eh != nullptr)
     *eh = handler;
 
@@ -2222,7 +2376,7 @@ ACE_Dev_Poll_Reactor::restart (bool r)
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, false));
 
-  bool current_value = this->restart_;
+  bool const current_value = this->restart_;
   this->restart_ = r;
   return current_value;
 }
@@ -2274,7 +2428,9 @@ ACE_Dev_Poll_Reactor::mask_ops_i (ACE_HANDLE handle,
 
   Event_Tuple *info = this->handler_rep_.find (handle);
   if (info == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Block out all signals until method returns.
   ACE_Sig_Guard sb;
@@ -2357,7 +2513,9 @@ ACE_Dev_Poll_Reactor::mask_ops_i (ACE_HANDLE handle,
           // an add. If it's any other failure, just fail outright.
           if (op != EPOLL_CTL_MOD || errno != ENOENT ||
               ::epoll_ctl (this->poll_fd_, EPOLL_CTL_ADD, handle, &epev) == -1)
+          {
             return -1;
+          }
         }
       info->controlled = (op != EPOLL_CTL_DEL);
 #else
@@ -2371,7 +2529,9 @@ ACE_Dev_Poll_Reactor::mask_ops_i (ACE_HANDLE handle,
       if (ACE_OS::write (this->poll_fd_,
                          pfd,
                          sizeof (pfd)) != sizeof (pfd))
-        return -1;
+        {
+          return -1;
+        }
 #endif /*ACE_HAS_EVENT_POLL  */
     }
 
@@ -2507,7 +2667,9 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly (ACE_Time_Value *max_wait)
   if (result == -1)
     {
       if (errno == ETIME)
-        return 0;
+        {
+          return 0;
+        }
       else
         {
           ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%t: %p\n"), ACE_TEXT("token acquire_read")));
@@ -2545,9 +2707,13 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire (ACE_Time_Value *max_wait)
   if (result == -1)
     {
       if (errno == ETIME)
-        return 0;
+        {
+          return 0;
+        }
       else
-        return -1;
+        {
+          return -1;
+        }
     }
 
   // We got the token and so let us mark ourseleves as owner

@@ -80,8 +80,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 1;
   }
   if (remote_host == nullptr)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Client: No remote host specified\n")),1);
+  }
 
   ACE::HTBP::Environment env;
   if (config_file != nullptr)
@@ -196,7 +198,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_TEXT("(%P) Test 2: want %d bytes, got %d\n"),
                 145 - total,len));
     if (len == -1 || errno == EWOULDBLOCK)
-      ACE_OS::sleep (1);
+      {
+        ACE_OS::sleep (1);
+      }
     else
       {
         total += len;

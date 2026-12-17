@@ -6,7 +6,7 @@
 #include "tao/debug.h"
 #include "ace/OS_NS_unistd.h"
 
-const int BATCH_SIZE = 5;
+constexpr int BATCH_SIZE = 5;
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
   char const* name,

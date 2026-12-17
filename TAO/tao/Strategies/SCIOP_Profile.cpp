@@ -85,9 +85,11 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   if (cdr.read_ushort (this->endpoint_.port_) == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
-                    ACE_TEXT ("error while decoding host/port")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
+                      ACE_TEXT ("error while decoding host/port")));
+        }
       return -1;
     }
 
@@ -203,11 +205,13 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
           // initialized.  Just throw an exception.
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("SCIOP_Profile::parse_string ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SCIOP_Profile::parse_string ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
 
           // @@ What's the right exception to throw here?
           throw ::CORBA::INV_OBJREF (
@@ -454,7 +458,9 @@ TAO_SCIOP_Profile::encode_endpoints ()
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)
        == 0)
       || (out_cdr << endpoints) == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   this->set_tagged_components (out_cdr);
 

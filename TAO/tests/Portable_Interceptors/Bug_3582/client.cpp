@@ -60,7 +60,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior1);
@@ -104,8 +106,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (status != -1)
-    ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::Redirection test passed.\n"));
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "PortableInterceptor::Redirection test passed.\n"));
+    }
 
   return status;
 }

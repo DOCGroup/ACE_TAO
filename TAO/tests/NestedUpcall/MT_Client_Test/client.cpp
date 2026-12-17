@@ -32,7 +32,9 @@ MT_Client_Task::svc ()
   if (this->mT_Client_.init (this->argc_,
                              this->argv_,
                              this->client_number_) == -1)
+  {
     return 1;
+  }
   else
     return this->mT_Client_.run ();
 }
@@ -54,10 +56,12 @@ MT_Client::read_ior (ACE_TCHAR *filename)
   ACE_HANDLE f_handle = ACE_OS::open (filename,0);
 
   if (f_handle == ACE_INVALID_HANDLE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for reading\n",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for reading\n",
+                         filename),
+                        -1);
+    }
 
   ACE_Read_Buffer ior_buffer (f_handle);
 
@@ -94,10 +98,12 @@ MT_Client::parse_args ()
           result = this->read_ior (get_opts.opt_arg ());
           // read IOR for MT Object
           if (result < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s\n",
-                               get_opts.opt_arg ()),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from %s\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         }
         break;
       case 'g': // read the IOR from the file.
@@ -106,10 +112,12 @@ MT_Client::parse_args ()
           result = this->read_ior (get_opts.opt_arg ());
           // read IOR for Object A
           if (result < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s\n",
-                               get_opts.opt_arg ()),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from %s\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         }
         break;
       case 'i':
@@ -204,17 +212,21 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
       }
 
       if (this->object_key_ == 0)
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "The IOR is nil, not able to get the object.\n"),
                             -1);
+        }
 
       CORBA::Object_var object_var =
         this->orb_var_->string_to_object (this->object_key_);
 
       if (CORBA::is_nil (object_var.in ()))
+        {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "No proper object has been returned.\n"),
                             -1);
+        }
 
       this->mT_Object_var_ = MT_Object::_narrow (object_var.in ());
 
@@ -226,15 +238,19 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
         }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "We have a proper reference to the Object.\n"));
+      }
 
       CORBA::Object_var poa_object =
         this->orb_var_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -269,9 +285,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 argv);
 
       if (r != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: ORB_Manager initialization failed.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: ORB_Manager initialization failed.\n"),
+                            -1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,"\n\tMT_Client: client\n\n"));
 

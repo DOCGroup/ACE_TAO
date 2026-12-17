@@ -99,7 +99,7 @@ TAO::ORB_Table::unbind (char const *orb_id)
 
   if (result != this->end ())
     {
-      TAO::ORB_Core_Ref_Counter oc ((*result).second);
+      TAO::ORB_Core_Ref_Counter const oc ((*result).second);
 
       this->table_.erase (result);
 

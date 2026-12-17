@@ -166,7 +166,7 @@ bool
 ETCL_Literal_Constraint::operator== (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-  Literal_Type widest_type = this->widest_type (rhs);
+Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -197,7 +197,7 @@ bool
 ETCL_Literal_Constraint::operator< (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-  Literal_Type widest_type = this->widest_type (rhs);
+Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -228,7 +228,7 @@ bool
 ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const &rhs)
 {
   bool return_value {};
-  Literal_Type widest_type = this->widest_type (rhs);
+Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -255,7 +255,7 @@ ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const &rhs)
 ETCL_Literal_Constraint
 ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -283,7 +283,7 @@ ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const &rhs)
 ETCL_Literal_Constraint
 ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -311,7 +311,7 @@ ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const &rhs)
 ETCL_Literal_Constraint
 ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -339,7 +339,7 @@ ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const &rhs)
 ETCL_Literal_Constraint
 ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {

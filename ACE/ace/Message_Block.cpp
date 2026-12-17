@@ -79,7 +79,7 @@ ACE_Message_Block::copy (char const *buf, size_t n)
 
   /*size_t len = static_cast<size_t> (this->end () - this->wr_ptr ());*/
   // Note that for this to work correct, end () *must* be >= mark ().
-  size_t len = this->space ();
+  size_t const len = this->space ();
 
   if (len < n)
     {
@@ -103,7 +103,7 @@ ACE_Message_Block::copy (char const *buf)
 
   /* size_t len = static_cast<size_t> (this->end () - this->wr_ptr ()); */
   // Note that for this to work correct, end() *must* be >= wr_ptr().
-  size_t len = this->space ();
+  size_t const len = this->space ();
 
   size_t buflen = std::strlen (buf) + 1;
 
@@ -232,7 +232,9 @@ ACE_Data_Block::size (size_t length)
                       this->cur_size_);
       if (ACE_BIT_DISABLED (this->flags_,
                             ACE_Message_Block::DONT_DELETE))
-        this->allocator_strategy_->free ((void *) this->base_);
+        {
+          this->allocator_strategy_->free ((void *) this->base_);
+        }
       else
         // We now assume ownership.
         ACE_CLR_BITS (this->flags_,
@@ -366,12 +368,16 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
   // If the user didn't pass one in, let's use the
   // <ACE_Allocator::instance>.
   if (this->allocator_strategy_ == nullptr)
-    ACE_ALLOCATOR (this->allocator_strategy_,
-                   ACE_Allocator::instance ());
+    {
+      ACE_ALLOCATOR (this->allocator_strategy_,
+                     ACE_Allocator::instance ());
+    }
 
   if (this->data_block_allocator_ == nullptr)
-    ACE_ALLOCATOR (this->data_block_allocator_,
-                   ACE_Allocator::instance ());
+    {
+      ACE_ALLOCATOR (this->data_block_allocator_,
+                     ACE_Allocator::instance ());
+    }
 
   if (msg_data == nullptr)
     {
@@ -722,9 +728,11 @@ ACE_Message_Block::init_i (size_t size,
   if (db == nullptr)
     {
       if (data_block_allocator == nullptr)
-        ACE_ALLOCATOR_RETURN (data_block_allocator,
-                              ACE_Allocator::instance (),
-                              -1);
+        {
+          ACE_ALLOCATOR_RETURN (data_block_allocator,
+                                ACE_Allocator::instance (),
+                                -1);
+        }
 
       ACE_TIMEPROBE (ACE_MESSAGE_BLOCK_INIT_I_DB_ALLOC);
 
@@ -793,7 +801,9 @@ ACE_Data_Block::release_i ()
     // this will cause deletion of this
     result = nullptr;
   else
+  {
     result = this;
+  }
 
   return result;
 }
@@ -855,8 +865,10 @@ ACE_Data_Block::release (ACE_Lock *lock)
   // since otherwise we'd be trying to "release" through a deleted
   // pointer!
   if (result == nullptr)
-    ACE_DES_FREE_THIS (allocator->free,
-                       ACE_Data_Block);
+    {
+      ACE_DES_FREE_THIS (allocator->free,
+                         ACE_Data_Block);
+    }
   return result;
 }
 
@@ -1313,7 +1325,9 @@ ACE_Data_Block::base (char *msg_data,
 {
   if (ACE_BIT_DISABLED (this->flags_,
                         ACE_Message_Block::DONT_DELETE))
+  {
     this->allocator_strategy_->free (this->base_);
+  }
 
   this->max_size_ = msg_length;
   this->cur_size_ = msg_length;

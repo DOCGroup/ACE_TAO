@@ -142,9 +142,13 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                       (ACE_TEXT("-DefaultConsumerAdminFilterOp"));
         CosNotifyChannelAdmin::InterFilterGroupOperator op = CosNotifyChannelAdmin::OR_OP;
         if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
+        {
                       op = CosNotifyChannelAdmin::AND_OP;
+        }
         else if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
+        {
                       op = CosNotifyChannelAdmin::OR_OP;
+        }
         else
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
@@ -162,9 +166,13 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
                       (ACE_TEXT("-DefaultSupplierAdminFilterOp"));
         CosNotifyChannelAdmin::InterFilterGroupOperator op = CosNotifyChannelAdmin::OR_OP;
         if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("AND"), current_arg) == 0))
+        {
                       op = CosNotifyChannelAdmin::AND_OP;
+        }
         else if (current_arg != nullptr && (ACE_OS::strcmp(ACE_TEXT ("OR"), current_arg) == 0))
+        {
                       op = CosNotifyChannelAdmin::OR_OP;
+        }
         else
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
@@ -246,7 +254,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
       // Set the per ConsumerAdmin QoS
       {
         if (consumer_threads > 0)
+        {
           ORBSVCS_DEBUG((LM_DEBUG, "Using %d threads for each ConsumerAdmin.\n", consumer_threads));
+        }
         CosNotification::QoSProperties qos;
         this->set_threads (qos, consumer_threads);
         properties->default_consumer_admin_qos_properties (qos);
@@ -255,7 +265,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
       // Set the per SupplierAdmin QoS
       {
         if (supplier_threads > 0)
+        {
           ORBSVCS_DEBUG((LM_DEBUG, "Using %d threads for each SupplierAdmin.\n", supplier_threads));
+        }
         CosNotification::QoSProperties qos;
         this->set_threads (qos, supplier_threads);
         properties->default_supplier_admin_qos_properties (qos);
@@ -266,7 +278,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
       // Set the per ProxyConsumer QoS
       {
         if (supplier_threads > 0)
+        {
           ORBSVCS_DEBUG((LM_DEBUG, "Using %d threads for each Supplier.\n", supplier_threads));
+        }
         CosNotification::QoSProperties qos;
         this->set_threads (qos, supplier_threads); // lookup thread per proxy doesn't make sense.
         properties->default_proxy_consumer_qos_properties (qos);
@@ -275,7 +289,9 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
       // Set the per ProxySupplier QoS
       {
         if (consumer_threads > 0)
+        {
           ORBSVCS_DEBUG((LM_DEBUG, "Using %d threads for each Consumer.\n", consumer_threads));
+        }
         CosNotification::QoSProperties qos;
         this->set_threads (qos, consumer_threads);
         properties->default_proxy_supplier_qos_properties (qos);
@@ -406,8 +422,10 @@ TAO_CosNotify_Service::init_i (CORBA::ORB_ptr orb)
     orb->resolve_initial_references("RootPOA");
 
   if (CORBA::is_nil (object.in ()))
+  {
     ORBSVCS_ERROR ((LM_ERROR,
                 " (%P|%t) Unable to resolve the RootPOA.\n"));
+  }
 
   PortableServer::POA_var default_poa = PortableServer::POA::_narrow (object.in ());
 
@@ -435,7 +453,9 @@ TAO_CosNotify_Service::init_i2 (CORBA::ORB_ptr orb, CORBA::ORB_ptr dispatching_o
     orb->resolve_initial_references("RootPOA");
 
   if (CORBA::is_nil (object.in ()))
+  {
     ORBSVCS_ERROR ((LM_ERROR, " (%P|%t) Unable to resolve the RootPOA.\n"));
+  }
 
   PortableServer::POA_var default_poa = PortableServer::POA::_narrow (object.in ());
 

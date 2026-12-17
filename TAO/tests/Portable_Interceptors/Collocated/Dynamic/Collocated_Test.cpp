@@ -41,7 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc,
                   argv) == -1)
+  {
     return -1;
+  }
 
   server_orb.set ("server_orb");
   client_orb.set ("client_orb");
@@ -114,9 +116,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (Echo_Client_Request_Interceptor::client_interceptor_check_ != 10)
-        ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) ERROR:Client Interceptors not called"
-                  " properly\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                    "(%P|%t) ERROR:Client Interceptors not called"
+                    " properly\n"));
+        }
 
       corb->destroy ();
     }

@@ -40,10 +40,12 @@ ACE_Asynch_Connector<HANDLER>::open (bool pass_addresses,
                                   ACE_INVALID_HANDLE,
                                   nullptr,
                                   this->proactor ()) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_Asynch_Connect::open")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Asynch_Connect::open")),
+                        -1);
+    }
   return 0;
 }
 
@@ -59,10 +61,12 @@ ACE_Asynch_Connector<HANDLER>::connect (ACE_INET_Addr const & remote_sap,
                                      local_sap,
                                      reuse_addr,
                                      act) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("ACE_Asynch_Connect::connect")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Asynch_Connect::connect")),
+                        -1);
+    }
   return 0;
 }
 
@@ -159,7 +163,9 @@ ACE_Asynch_Connector<HANDLER>::handle_connect (ACE_Asynch_Connect::Result const 
   // On failure, no choice but to close the socket
   if (error &&
       result.connect_handle() != ACE_INVALID_HANDLE)
-    ACE_OS::closesocket (result.connect_handle ());
+    {
+      ACE_OS::closesocket (result.connect_handle ());
+    }
 }
 
 template <class HANDLER> int
@@ -201,17 +207,21 @@ ACE_Asynch_Connector<HANDLER>::parse_address (ACE_Asynch_Connect::Result const &
   if (ACE_OS::getsockname (result.connect_handle (),
                            reinterpret_cast<sockaddr *> (&local_addr),
                            &local_size) < 0)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%p\n"),
-                ACE_TEXT("ACE_Asynch_Connector::<getsockname> failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%p\n"),
+                  ACE_TEXT("ACE_Asynch_Connector::<getsockname> failed")));
+    }
 
   // Get the remote address.
   if (ACE_OS::getpeername (result.connect_handle (),
                            reinterpret_cast<sockaddr *> (&remote_addr),
                            &remote_size) < 0)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%p\n"),
-                ACE_TEXT("ACE_Asynch_Connector::<getpeername> failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%p\n"),
+                  ACE_TEXT("ACE_Asynch_Connector::<getpeername> failed")));
+    }
 
   // Set the addresses.
   local_address.set  (reinterpret_cast<sockaddr_in *> (&local_addr),

@@ -149,11 +149,15 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   }
 
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
                 break;
               }
             case 'f':
@@ -194,7 +198,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                         char ch {};
                         ifstr.get (ch);
                         if (ifstr.eof () || ch == '\n' || ch == '\r')
+                        {
                           break;
+                        }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -229,7 +235,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                       {
                         ch = ACE_OS::fgetc (ifstr);
                         if (ch == EOF || ch == '\n' || ch == '\r')
-                          break;
+                          {
+                            break;
+                          }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -269,11 +277,15 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
                   }
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
                 ifstr.close ();
 #else
@@ -314,7 +326,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                         char ch {};
                         cin.get (ch);
                         if (cin.eof () || ch == '\n' || ch == '\r')
+                        {
                           break;
+                        }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -348,7 +362,9 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                       {
                         ch = ACE_OS::fgetc (ifstr);
                         if (ch == EOF || ch == '\n' || ch == '\r')
-                          break;
+                          {
+                            break;
+                          }
                         aString += ch;
                         ++have_some_input;
                       }
@@ -384,11 +400,15 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
                   }
                 if (b == 1)
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
+                }
                 else
+                {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned false\n"));
+                }
               }
               break;
             case '?':
@@ -409,6 +429,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
         // check that some relevant arguments have been supplied
         if (have_argument == 0)
+        {
               ACE_ERROR_RETURN ((LM_ERROR,
                                 "Usage: %s "
                                 "-f filename "
@@ -419,6 +440,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                 "\n",
                                 argvw[0]),
                                 1);
+        }
     }
   catch (const CORBA::Exception& ex)
     {

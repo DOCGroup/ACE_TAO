@@ -137,7 +137,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
   test_var test = test::_narrow (object.in ());
 
@@ -203,7 +203,7 @@ Task::svc ()
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       test_var test =
         test::_narrow (object_act.in ());
@@ -213,7 +213,9 @@ Task::svc ()
                            test.in ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       poa_manager->activate ();
 
@@ -261,7 +263,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         create_POA_and_register_servant (threadpool_policy_2.in (),
@@ -271,7 +275,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       this->orb_->run ();
 

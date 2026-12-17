@@ -67,7 +67,9 @@ Event_Analyzer::info (ACE_TCHAR **strp, size_t length) const
     return -1;
   }
   else
+  {
     ACE_OS::strncpy (*strp, module_name, length);
+  }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));
 }

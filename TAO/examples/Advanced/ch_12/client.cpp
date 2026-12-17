@@ -25,9 +25,13 @@ operator<< (ostream &os, CORBA::Exception const &e)
     CORBA::TypeCode_var tc = tmp.type ();
     char const *p = tc->name ();
     if  (*p != '\0')
+      {
         os << p;
+      }
     else
+      {
         os << tc->id ();
+      }
     return os;
 }
 #endif
@@ -61,7 +65,9 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
 
   // If device is a thermostat, show nominal temperature.
   if (!CORBA::is_nil (tmstat.in ()))
+  {
     os << "\tNominal temp: " << tmstat->get_nominal () << std::endl;
+  }
   return os;
 }
 
@@ -102,12 +108,12 @@ set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
   if (CORBA::is_nil (tmstat))  // Don't call via nil reference
     return;
 
-  CCS::AssetType anum = tmstat->asset_num ();
+  CCS::AssetType const anum = tmstat->asset_num ();
   try
     {
       std::cout << "Setting thermostat " << anum
            << " to " << new_temp << " degrees." << std::endl;
-      CCS::TempType old_nominal = tmstat->set_nominal (new_temp);
+      CCS::TempType const old_nominal = tmstat->set_nominal (new_temp);
       std::cout << "Old nominal temperature was: "
            << old_nominal << std::endl;
       std::cout << "New nominal temperature is: "
@@ -172,7 +178,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ULong len = list->length ();
       std::cout << "Controller has " << len << " device";
       if  (len != 1)
+      {
         std::cout << "s";
+      }
       std::cout << "." << std::endl;
 
       CCS::Thermometer_var t = ctrl->create_thermometer (27, "Room 1");

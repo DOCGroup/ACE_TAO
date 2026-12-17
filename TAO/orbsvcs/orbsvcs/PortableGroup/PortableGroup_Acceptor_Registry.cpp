@@ -94,12 +94,14 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
           delete acceptor;
 
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) ")
-                        ACE_TEXT ("unable to open acceptor ")
-                        ACE_TEXT ("for <%s>%p\n"),
-                        buffer,
-                        ""));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) ")
+                          ACE_TEXT ("unable to open acceptor ")
+                          ACE_TEXT ("for <%s>%p\n"),
+                          buffer,
+                          ""));
+            }
 
           throw CORBA::BAD_PARAM (
             CORBA::SystemException::_tao_minor_code (
@@ -119,12 +121,14 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
           delete acceptor;
 
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) ")
-                        ACE_TEXT ("unable to add acceptor to registry")
-                        ACE_TEXT ("for <%s>%p\n"),
-                        buffer,
-                        ""));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) ")
+                          ACE_TEXT ("unable to add acceptor to registry")
+                          ACE_TEXT ("for <%s>%p\n"),
+                          buffer,
+                          ""));
+            }
 
           throw CORBA::BAD_PARAM (
             CORBA::SystemException::_tao_minor_code (
@@ -136,10 +140,12 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
   else
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) ")
-                    ACE_TEXT ("unable to create acceptor ")
-                    ));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) ")
+                      ACE_TEXT ("unable to create acceptor ")
+                      ));
+        }
 
       throw CORBA::BAD_PARAM (
         CORBA::SystemException::_tao_minor_code (

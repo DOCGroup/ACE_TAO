@@ -84,7 +84,9 @@ run_client (CORBA::ORB_ptr orb,
       catch (CORBA::TRANSIENT const &)
         {
           if (TAO_debug_level > 0)
+          {
             ACE_DEBUG ((LM_DEBUG, "Ignoring transient exception\n"));
+          }
           // ACE_PRINT_EXCEPTION (t, reason);
           ACE_OS::sleep (tv);
         }
@@ -139,7 +141,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -160,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (callback_impl));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       PingObject_var callback =
         PingObject::_narrow (object_act.in ());

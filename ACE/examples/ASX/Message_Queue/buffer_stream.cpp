@@ -115,10 +115,12 @@ int
 Common_Task::open (void *)
 {
   if (this->activate (THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("spawn")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("spawn")),
+                        -1);
+    }
   return 0;
 }
 
@@ -166,9 +168,11 @@ Producer::svc ()
           mb->length (0);
 
           if (this->put_next (mb) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%t) %p\n"),
-                        ACE_TEXT ("put_next")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) %p\n"),
+                          ACE_TEXT ("put_next")));
+            }
           break;
         }
 
@@ -226,12 +230,14 @@ Consumer::svc ()
         break;
       }
 
-      int length = ACE_Utils::truncate_cast<int> (mb->length ());
+      int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
-        ACE_OS::write (ACE_STDOUT,
-                       mb->rd_ptr (),
-                       std::strlen (mb->rd_ptr ()));
+        {
+          ACE_OS::write (ACE_STDOUT,
+                         mb->rd_ptr (),
+                         std::strlen (mb->rd_ptr ()));
+        }
 
       mb->release ();
 
@@ -242,10 +248,12 @@ Consumer::svc ()
     }
 
   if (result == -1 && errno == EWOULDBLOCK)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%t) %p\n%a"),
-                ACE_TEXT ("timed out waiting for message"),
-                1));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) %p\n%a"),
+                  ACE_TEXT ("timed out waiting for message"),
+                  1));
+    }
   return 0;
 }
 
@@ -311,10 +319,12 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
   // the Stream.  All processing is performed in the Stream.
 
   if (stream.push (cm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push")),
+                        1);
+    }
   else if (stream.push (fm) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),

@@ -25,7 +25,9 @@ void
 TAO_EC_Priority_Dispatching::activate ()
 {
   if (this->tasks_ != 0)
+  {
     return;
+  }
 
   // @@ Query the scheduler to obtain this....
   this->ntasks_ = ACE_Scheduler_MAX_PRIORITIES;
@@ -76,8 +78,10 @@ TAO_EC_Priority_Dispatching::activate ()
           priority = ACE_Sched_Params::priority_min (ACE_SCHED_OTHER,
                                                      ACE_SCOPE_THREAD);
           if (this->tasks_[i]->activate (flags, 1, 1, priority) == -1)
+          {
             ORBSVCS_ERROR ((LM_ERROR,
                         "EC (%P|%t) cannot activate queue %d", i));
+          }
         }
     }
 }
@@ -86,10 +90,14 @@ void
 TAO_EC_Priority_Dispatching::shutdown ()
 {
   if (this->tasks_ == 0)
+  {
     return;
+  }
 
   for (int i = 0; i < this->ntasks_; ++i)
+  {
     this->tasks_[i]->putq (new TAO_EC_Shutdown_Task_Command);
+  }
 
   this->thread_manager_.wait ();
 
@@ -117,7 +125,9 @@ TAO_EC_Priority_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
                                           TAO_EC_QOS_Info& qos_info)
 {
   if (this->tasks_ == 0)
+  {
     this->activate ();
+  }
 
   int i = qos_info.preemption_priority;
   if (i < 0 || i >= this->ntasks_)

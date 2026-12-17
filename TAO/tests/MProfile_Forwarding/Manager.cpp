@@ -58,7 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       manager.init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       manager.activate_servant ();
 
@@ -122,7 +124,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
   policies[3] =
     root_poa_var->create_servant_retention_policy (PortableServer::NON_RETAIN);
 
-  ACE_CString name = "newPOA";
+  ACE_CString const name = "newPOA";
 
   new_poa_var_ =
     root_poa_var->create_POA (name.c_str (),
@@ -134,7 +136,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
        i < policies.length ();
        ++i)
     {
-      CORBA::Policy_ptr policy = policies[i];
+      CORBA::Policy_ptr const policy = policies[i];
       policy->destroy ();
     }
 
@@ -179,8 +181,10 @@ Manager::make_iors_register ()
     this->orb_->string_to_object (second_ior);
 
   if (third_ior == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Here is the culprit\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Here is the culprit\n"));
+    }
   // Third Server
   CORBA::Object_var object_tertiary =
     this->orb_->string_to_object (third_ior);
@@ -206,12 +210,16 @@ Manager::make_iors_register ()
     iorm->merge_iors (iors);
 
   if (object_secondary.in () == nullptr)
-    ACE_DEBUG ((LM_DEBUG,
-                " There is a problem 1 "));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " There is a problem 1 "));
+    }
 
   if (object_tertiary.in () == nullptr)
-    ACE_DEBUG ((LM_DEBUG,
-                " There is a problem\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " There is a problem\n"));
+    }
 
   TAO_IOP::TAO_IOR_Manipulation::IORList iors_again (3);
   iors_again.length (3);

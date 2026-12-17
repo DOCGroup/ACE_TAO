@@ -20,7 +20,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   name.length (1);
   name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
-  CORBA::Object_var obj = naming_context->resolve (name);
+  CORBA::Object_var const obj = naming_context->resolve (name);
 
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
@@ -55,9 +55,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   StructuredEventSupplier_i *servant =
     new StructuredEventSupplier_i(orb_.in());
 
-  CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
-  PortableServer::POAManager_var mgr = poa->the_POAManager ();
+  PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
   mgr->activate ();
   PortableServer::ObjectId_var objectId = poa->activate_object (servant);

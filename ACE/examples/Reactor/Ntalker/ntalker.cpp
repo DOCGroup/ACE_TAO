@@ -16,7 +16,7 @@
 
 static ACE_TCHAR const *INTERFACE {};
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
-static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 /// Handles both multicast and stdin events.
 class Handler : public ACE_Event_Handler
@@ -63,17 +63,21 @@ Handler::handle_input (ACE_HANDLE h)
       if (result > 0)
         {
           if (this->mcast_.send (buf, result) != result)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%p\n",
-                               "send error"),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%p\n",
+                                 "send error"),
+                                -1);
+            }
           return 0;
         }
       else if (result == -1)
+        {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p\n",
                                "can't read from STDIN"),
                               -1);
+        }
       else // result == 0
         {
           ACE_Reactor::end_event_loop ();
@@ -118,23 +122,29 @@ Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
                   "STDIN_Events handle removed from reactor.\n"));
       if (ACE_Reactor::instance ()->remove_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "remove_handler"),
-                           -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "remove_handler"),
+                             -1);
+        }
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "Mcast_Events handle removed from reactor.\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Mcast_Events handle removed from reactor.\n"));
+    }
   return 0;
 }
 
 Handler::~Handler ()
 {
   if (this->mcast_.leave (sockmc_addr_) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "leave fails"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "leave fails"));
+    }
 }
 
 Handler::Handler (u_short udp_port,
@@ -149,9 +159,11 @@ Handler::Handler (u_short udp_port,
   // subscribe to multicast group.
 
   if (this->mcast_.join (sockmc_addr_, 1, a_interface) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "can't subscribe to multicast group"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "can't subscribe to multicast group"));
+    }
 
   // Disable loopbacks.
   // if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
@@ -161,16 +173,20 @@ Handler::Handler (u_short udp_port,
   else if (reactor.register_handler (this->mcast_.get_handle (),
                                      this,
                                      ACE_Event_Handler::READ_MASK) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "can't register with Reactor\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "can't register with Reactor\n"));
+    }
   // Register the STDIN handler.
   else if (ACE_Event_Handler::register_stdin_handler (this,
                                                       ACE_Reactor::instance (),
                                                       ACE_Thread_Manager::instance ()) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "register_stdin_handler"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "%p\n",
+                  "register_stdin_handler"));
+    }
 }
 
 static void

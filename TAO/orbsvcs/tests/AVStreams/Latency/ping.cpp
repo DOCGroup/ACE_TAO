@@ -35,7 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'r':
         {
-          CORBA::ULong l = ping_protocols.length ();
+          CORBA::ULong const l = ping_protocols.length ();
           ping_protocols.length (l + 1);
           ping_protocols[l] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         }
@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 's':
         {
-          CORBA::ULong l = pong_protocols.length ();
+          CORBA::ULong const l = pong_protocols.length ();
           pong_protocols.length (l + 1);
           pong_protocols[l] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         }
@@ -235,7 +235,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
 
           ACE_OS::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           if (recv_base == 0)
             {
               recv_base = now;
@@ -253,7 +253,9 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
         }
     }
   else
-    TAO_AV_CORE::instance ()->orb ()->shutdown ();
+    {
+      TAO_AV_CORE::instance ()->orb ()->shutdown ();
+    }
   return 0;
 }
 
@@ -315,12 +317,14 @@ Pong_Send_Callback::send_response (ACE_hrtime_t stamp)
   buf[1] = ACE_OS::gethrtime ();
   mb.wr_ptr (sizeof(buf));
 
-  int result = this->protocol_object_->send_frame (std::addressof (mb));
+  int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Pong_Send_Callback::send - %p\n",
-                       ""),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Pong_Send_Callback::send - %p\n",
+                         ""),
+                        -1);
+    }
 
   return 0;
 }

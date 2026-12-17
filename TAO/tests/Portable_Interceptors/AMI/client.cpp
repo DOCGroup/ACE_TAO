@@ -56,7 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -65,9 +67,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -178,7 +182,7 @@ test_ami (CORBA::ORB_ptr orb,
           Test::Echo_ptr echo)
 {
   Test::AMI_EchoHandler_var echo_handler;
-  Echo_Handler * echo_handler_impl = new Echo_Handler;
+  Echo_Handler *const echo_handler_impl = new Echo_Handler;
 
   PortableServer::ServantBase_var safe_echo_handler = echo_handler_impl;
 

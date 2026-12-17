@@ -179,7 +179,7 @@ JAWS_EC_AH_Adapter
                  , JAWS_Event_Result::JE_REASON reason_ok
                  , JAWS_Event_Result::JE_REASON reason_fail)
 {
-  size_t bytes = result.bytes_transferred ();
+  size_t const bytes = result.bytes_transferred ();
 
   JAWS_Event_Result::JE_STATUS status;
   JAWS_Event_Result::JE_REASON reason;

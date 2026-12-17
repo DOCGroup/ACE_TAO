@@ -45,7 +45,7 @@ Server_Task::svc ()
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT timeout_period = 100 * 100000;
+      TimeBase::TimeT const timeout_period = 100 * 100000;
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;
@@ -166,11 +166,11 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (server_servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      server_var server_object = server::_narrow (object_act.in ());
+      server_var const server_object = server::_narrow (object_act.in ());
 
-      CORBA::String_var ior = orb->object_to_string (server_object.in ());
+      CORBA::String_var const ior = orb->object_to_string (server_object.in ());
 
       result = write_ior_to_file (ior.in ());
       if (result != 0)

@@ -345,7 +345,7 @@ TAO::PG_Object_Group_Storable::set_primary_member (
   PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
-  int primary_member = PG_Object_Group::set_primary_member (prop, the_location);
+  int const primary_member = PG_Object_Group::set_primary_member (prop, the_location);
   this->write (fg.peer ());
   return primary_member;
 }
@@ -493,9 +493,13 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
   stream >> num_members;
 
   if (num_members == 0)
-    this->empty_ = 1;
+    {
+      this->empty_ = 1;
+    }
   else
-    this->empty_ = 0;
+    {
+      this->empty_ = 0;
+    }
 
   this->clear_members_map ();
 

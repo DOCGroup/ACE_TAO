@@ -62,7 +62,8 @@ Latency_Query_Client::run ()
 {
   try
     {
-      for (int j {}; j < 100; ++j)
+      for (int j {};
+j < 100; ++j)
         {
           if (this->attr_->mode () != CORBA::ATTR_NORMAL)
             {
@@ -73,7 +74,8 @@ Latency_Query_Client::run ()
       ACE_Sample_History history (this->iterations_);
       ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
-      for (CORBA::ULong i {}; i < this->iterations_; ++i)
+      for (CORBA::ULong i {};
+i < this->iterations_; ++i)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
           this->attr_->mode ();

@@ -68,7 +68,7 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
   // Cannot go from void* to function pointer directly. Cast the void*
   // to long first.
   void *symbol = dll->symbol (create_symbol_.c_str ());
-  intptr_t function = reinterpret_cast<intptr_t> (symbol);
+  intptr_t const function = reinterpret_cast<intptr_t> (symbol);
 
   SERVANT_FACTORY servant_creator =
     reinterpret_cast<SERVANT_FACTORY> (function);
@@ -113,10 +113,12 @@ ServantManager_i::parse_string (ACE_TCHAR const *s)
   this->create_symbol_ = str.substr (index + 1);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "the servant dll:%s\n the factory_function:%s\n",
-                this->dllname_.c_str (),
-                this->create_symbol_.c_str ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "the servant dll:%s\n the factory_function:%s\n",
+                  this->dllname_.c_str (),
+                  this->create_symbol_.c_str ()));
+    }
 }
 
 // This method returns an ObjectId when given a DLL name and the

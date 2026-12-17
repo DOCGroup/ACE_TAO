@@ -153,7 +153,9 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   QSocketNotifier *qsock_notifier {};
   if ( ( this->read_notifier_.find( handle,
              qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of read event handling
@@ -187,7 +189,9 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->write_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of write event handling
@@ -221,7 +225,9 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   // disable socket notifier to clear pending events
   QSocketNotifier *qsock_notifier {};
   if ( ( this->exception_notifier_.find( handle, qsock_notifier) != -1) )
-    qsock_notifier->setEnabled (false);
+    {
+      qsock_notifier->setEnabled (false);
+    }
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 
   // The core of exception event handling
@@ -294,11 +300,13 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
                         int ops)
 {
   int result;
-  ACE_Select_Reactor_Handle_Set preserved_handle_set = handle_set;
+  ACE_Select_Reactor_Handle_Set const preserved_handle_set = handle_set;
 
   // Call regular bit_ops
   if ((result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops)) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // disable or enable the notifiers based on handle_set and mask
   int enableFlag = -1;
@@ -492,7 +500,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::remove_handler_i");
 
-  int result = ACE_Select_Reactor::remove_handler_i (handle, mask);
+  int const result = ACE_Select_Reactor::remove_handler_i (handle, mask);
   // Destroy notifiers only when there is no handler for the handle.
   if ( !ACE_Select_Reactor::find_handler( handle ) )
     {
@@ -559,7 +567,9 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
                                                    arg,
                                                    delay_time,
                                                    interval)) == -1 )
-    return -1;
+    {
+      return -1;
+    }
   else
   {
     this->reset_timeout ();

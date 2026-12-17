@@ -49,26 +49,30 @@ namespace Test
           PortableServer::POA::_narrow (poa_object.in ());
 
         if (CORBA::is_nil (root_poa.in ()))
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               " (%P|%t) Panic: nil RootPOA\n"),
+                              1);
+          }
 
         PortableServer::POAManager_var poa_manager =
           root_poa->the_POAManager ();
 
         if (parse_args (argc, argv) != 0)
+        {
           return 1;
+        }
 
         test_i *test_impl {};
         ACE_NEW_RETURN (test_impl,
                         test_i (),
                         1);
-        PortableServer::ServantBase_var owner_transfer (test_impl);
+        PortableServer::ServantBase_var const owner_transfer (test_impl);
 
         PortableServer::ObjectId_var id =
           root_poa->activate_object (test_impl);
 
-        CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+        CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
         Hang_var test =
           Hang::_narrow (object.in ());

@@ -15,7 +15,7 @@ Messenger_i::~Messenger_i ()
 
 bool Messenger_i::acknowledgeHit()
 {
-  bool isHit = isHit_;
+  bool const isHit = isHit_;
   isHit_ = false;
   return isHit;
 }

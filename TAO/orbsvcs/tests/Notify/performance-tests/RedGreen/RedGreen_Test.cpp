@@ -445,11 +445,13 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
     notification.header.fixed_header.event_type.type_name;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Consumer %d event, domain = %s, type =  %s\n",
-                this->proxy_supplier_id_,
-                domain_name,
-                type_name));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Consumer %d event, domain = %s, type =  %s\n",
+                  this->proxy_supplier_id_,
+                  domain_name,
+                  type_name));
+    }
 
   TimeBase::TimeT latency_base_recorded {};
   ACE_hrtime_t latency_base {};
@@ -570,7 +572,7 @@ RedGreen_Test_StructuredPushSupplier::send_event (
   event.filterable_data[0].name = CORBA::string_dup("latency_base");
 
   // Record current time.
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
   TimeBase::TimeT latency_base {};
   ORBSVCS_Time::hrtime_to_TimeT (latency_base,

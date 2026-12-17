@@ -159,11 +159,11 @@ listener ()
       log_.insert (rid, tmp);
 
       // Update state.
-      CORBA::TypeCode_var tc = state.type ();
+      CORBA::TypeCode_var const tc = state.type ();
 
       if (tc->kind () != CORBA::tk_null)
       {
-        PortableServer::POA_var poa = resolve_poa (adapter_name);
+        PortableServer::POA_var const poa = resolve_poa (adapter_name);
 
         PortableServer::ServantBase_var servant =
           poa->id_to_servant (object_id);
@@ -310,13 +310,13 @@ ReplicaController::send_reply (
 
     CORBA::Any_var state = ri->get_slot (state_slot_id ());
 
-    CORBA::TypeCode_var tc = state->type ();
+    CORBA::TypeCode_var const tc = state->type ();
 
     if (tc->kind () == CORBA::tk_null)
     {
       ACE_DEBUG ((LM_DEBUG, "Slot update is void\n"));
 
-      PortableServer::POA_var poa = resolve_poa (an.in ());
+      PortableServer::POA_var const poa = resolve_poa (an.in ());
 
       PortableServer::ServantBase_var servant =
         poa->id_to_servant (oid.in ());
@@ -328,7 +328,10 @@ ReplicaController::send_reply (
       {
         CORBA::Any_var tmp = target->get_state ();
 
-        if (tmp.ptr () != nullptr) state = tmp._retn ();
+        if (tmp.ptr () != nullptr)
+        {
+          state = tmp._retn ();
+        }
       }
     }
 

@@ -138,7 +138,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   TAO_ORB_Manager orb_manager;
   if (orb_manager.fini () != 0 || orb_manager.fini () != 0)
-    return 1;
+    {
+      return 1;
+    }
 
   // Check that Server_Main can be constructed with a null name.
   TAO::Utils::Server_Main<PortableServer::ServantBase> const null_name_server (nullptr);
@@ -152,7 +154,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             "ORB_Manager_fini") != 0
           || orb_manager.fini () != 0
           || orb_manager.fini () != 0)
+      {
         return 1;
+      }
     }
   catch (CORBA::Exception const &ex)
     {

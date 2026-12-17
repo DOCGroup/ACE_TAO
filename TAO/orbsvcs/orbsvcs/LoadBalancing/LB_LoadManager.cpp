@@ -388,9 +388,11 @@ TAO_LB_LoadManager::register_load_monitor (
       if (this->timer_id_ == -1)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "TAO_LB_LoadManager::register_load_monitor: "
-                        "Unable to schedule timer.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          "TAO_LB_LoadManager::register_load_monitor: "
+                          "Unable to schedule timer.\n"));
+            }
 
           (void) this->monitor_map_.unbind (the_location);
 
@@ -404,9 +406,11 @@ TAO_LB_LoadManager::register_load_monitor (
   else if (result != 0)
     {
       if (TAO_debug_level > 0)
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "TAO_LB_LoadManager::register_load_monitor: "
-                    "Unable to register load monitor.\n"));
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "TAO_LB_LoadManager::register_load_monitor: "
+                      "Unable to register load monitor.\n"));
+        }
 
       throw CORBA::INTERNAL ();
     }
@@ -452,9 +456,11 @@ TAO_LB_LoadManager::remove_load_monitor (
       if (this->reactor_->cancel_timer (this->timer_id_) == 0)
         {
           if (TAO_debug_level > 0)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "TAO_LB_LoadManager::remove_load_monitor: "
-                        "Unable to cancel timer.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          "TAO_LB_LoadManager::remove_load_monitor: "
+                          "Unable to cancel timer.\n"));
+            }
 
           throw CORBA::INTERNAL ();
         }
@@ -742,7 +748,7 @@ TAO_LB_LoadManager::next_member (PortableServer::ObjectId const & oid)
       // to avoid synchnorize between ORB and validate thread.
       this->object_group_manager_.remove_inactive_members ();
 
-      size_t n_members = this->object_group_manager_.member_count (oid, true);
+      size_t const n_members = this->object_group_manager_.member_count (oid, true);
 
       size_t count {};
 

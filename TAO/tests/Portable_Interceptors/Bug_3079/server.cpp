@@ -67,9 +67,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -78,16 +80,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       if (::parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (number, orb.in ()), 1);
-      PortableServer::ServantBase_var owner_transfer (test_impl);
+      PortableServer::ServantBase_var const owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (test_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       RedirectionTest::test_var test =
         RedirectionTest::test::_narrow (object.in ());
@@ -106,7 +110,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       if (server_number == 2)
+      {
         ACE_OS::exit (1);
+      }
 
       poa_manager->activate ();
 

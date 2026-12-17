@@ -29,7 +29,7 @@ int Client::open (void *p)
 int Client::handle_input (ACE_HANDLE)
 {
   char buf[64] {};
-  ssize_t recv_cnt = this->peer ().recv (buf, sizeof (buf) - 1);
+  ssize_t const recv_cnt = this->peer ().recv (buf, sizeof (buf) - 1);
   if (recv_cnt > 0)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%.*C"),
@@ -77,11 +77,15 @@ int Client::handle_output (ACE_HANDLE)
       ssize_t send_cnt =
         this->peer ().send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send")));
+        }
       else
+      {
         mb->rd_ptr (static_cast<size_t> (send_cnt));
+      }
       if (mb->length () > 0)
         {
           this->ungetq (mb);
@@ -106,13 +110,15 @@ int Client::handle_output (ACE_HANDLE)
 // Listing 6 code/ch07
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr port_to_connect (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
+  ACE_INET_Addr const port_to_connect (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
   ACE_Connector<Client, ACE_SOCK_CONNECTOR> connector;
   Client client;
   Client *pc = &client;
   if (connector.connect (pc, port_to_connect) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")), 1);
+    }
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
   return (0);

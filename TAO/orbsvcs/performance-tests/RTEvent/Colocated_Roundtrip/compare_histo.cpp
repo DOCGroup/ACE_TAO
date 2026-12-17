@@ -54,9 +54,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Vector::iterator k = Z.find (ki);
       if (k == Z.end ())
-        Z.insert (Element (ki, p));
+        {
+          Z.insert (Element (ki, p));
+        }
       else
-        Z[ki] += p;
+        {
+          Z[ki] += p;
+        }
     }
   }
 

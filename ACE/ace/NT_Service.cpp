@@ -225,7 +225,9 @@ ACE_NT_Service::insert (DWORD start_type,
   // If there was an error, stash GetLastError before CloseServiceHandle
   // smashes it. ACE_OS::last_error will find the saved error value.
   if (sh == 0)
-    ACE_OS::set_errno_to_last_error ();
+    {
+      ACE_OS::set_errno_to_last_error ();
+    }
 
   CloseServiceHandle (sc_mgr);
 
@@ -583,11 +585,15 @@ ACE_NT_Service::svc_sc_handle ()
                                                        this->name (),
                                                        SERVICE_ALL_ACCESS);
           if (this->svc_sc_handle_ == 0)
-            ACE_OS::set_errno_to_last_error ();
+            {
+              ACE_OS::set_errno_to_last_error ();
+            }
           CloseServiceHandle (sc_mgr);
         }
       else
-        ACE_OS::set_errno_to_last_error ();
+        {
+          ACE_OS::set_errno_to_last_error ();
+        }
     }
 
   return this->svc_sc_handle_;

@@ -29,7 +29,7 @@ int
 ACE_FIFO_Recv::close ()
 {
   ACE_TRACE ("ACE_FIFO_Recv::close");
-  int result = ACE_FIFO::close ();
+  int const result = ACE_FIFO::close ();
 
   if (this->aux_handle_ != ACE_INVALID_HANDLE)
     {
@@ -93,7 +93,9 @@ ACE_FIFO_Recv::ACE_FIFO_Recv (ACE_TCHAR const *fifo_name,
                                  perms,
                                  persistent,
                                  sa) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_FIFO_Recv")));
+  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

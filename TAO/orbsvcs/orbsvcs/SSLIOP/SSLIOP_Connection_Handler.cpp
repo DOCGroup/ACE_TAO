@@ -126,7 +126,9 @@ TAO::SSLIOP::Connection_Handler::open (void *)
                                 TCP_NODELAY,
                                 (void *) std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
+  {
     return -1;
+  }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
 
   //support ORBKeepalive in SSL mode

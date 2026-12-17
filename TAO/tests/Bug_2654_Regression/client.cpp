@@ -104,8 +104,8 @@ Worker::svc ()
           }
           this->asynch_hello_->method (n);
 
-          ACE_Time_Value udelay (0, 400);
-          struct timespec ts = udelay;
+          ACE_Time_Value const udelay (0, 400);
+          struct timespec const ts = udelay;
           ACE_OS::nanosleep (&ts);
         }
       catch (CORBA::Exception const &ex)
@@ -118,7 +118,9 @@ Worker::svc ()
         }
     }
   if (!excep)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) Did all iterations\n"));
+  }
 
   {
     ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->lock_, 0);
@@ -147,9 +149,11 @@ init_callback (Worker &w)
     w.orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize the POA.\n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to initialize the POA.\n"),
+                        1);
+    }
 
   PortableServer::POA_var root_poa =
     PortableServer::POA::_narrow (obj.in ());
@@ -239,7 +243,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv, "test");
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG, "using ior = %s\n", ior));
 

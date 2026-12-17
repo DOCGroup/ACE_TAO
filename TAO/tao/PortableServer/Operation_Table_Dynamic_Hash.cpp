@@ -34,7 +34,8 @@ TAO_Dynamic_Hash_OpTable::TAO_Dynamic_Hash_OpTable (
 {
   // Iterate thru each entry in the database and bind the operation
   // name to its corresponding skeleton.
-  for (CORBA::ULong i {}; i < dbsize; ++i)
+  for (CORBA::ULong i {};
+i < dbsize; ++i)
     {
       TAO::Operation_Skeletons s;
       s.skel_ptr = db[i].skel_ptr;
@@ -43,9 +44,11 @@ TAO_Dynamic_Hash_OpTable::TAO_Dynamic_Hash_OpTable (
 
       // @@ (ASG): what happens if bind fails ???
       if (this->bind (db[i].opname, s) == -1)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("bind failed")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("bind failed")));
+        }
     }
 }
 

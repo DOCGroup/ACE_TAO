@@ -80,7 +80,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var o = s_orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var rootpoa = PortableServer::POA::_narrow (o.in());
       if (CORBA::is_nil (rootpoa.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t): failed to get root poa\n"), 1);
+      }
 
       PortableServer::POAManager_var poamgr = rootpoa->the_POAManager();
 
@@ -112,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   iterations));
       for (int i = 0; i < iterations; ++i)
         {
-          CORBA::Boolean b = f->match_references ();
+          CORBA::Boolean const b = f->match_references ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: iteration %d, match = %d\n",
                       i, b));
         }
@@ -122,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   iterations));
       for (int i = 0; i < iterations; ++i)
         {
-          CORBA::Boolean b = f2->match_references ();
+          CORBA::Boolean const b = f2->match_references ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: iteration %d, match = %d\n",
                       i, b));
         }

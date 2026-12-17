@@ -108,7 +108,9 @@ public:
 
         // Invoke the method request.
         if (request->call () == -1)
-          break;
+          {
+            break;
+          }
       }
 
     return 0;
@@ -162,7 +164,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Future<int> results[10];
 
   for (int i = 0 ; i < 10; i++)
-    results[i] = controller.status_update ();
+    {
+      results[i] = controller.status_update ();
+    }
 
   ACE_OS::sleep (5);  // Do other work.
 

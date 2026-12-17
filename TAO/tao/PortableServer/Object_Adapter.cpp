@@ -149,11 +149,15 @@ TAO_Object_Adapter::TAO_Object_Adapter (TAO_Server_Strategy_Factory::Active_Obje
 
   Hint_Strategy *hint_strategy {};
   if (creation_parameters.use_active_hint_in_poa_names_)
-    ACE_NEW (hint_strategy,
-             Active_Hint_Strategy (creation_parameters.poa_map_size_));
+    {
+      ACE_NEW (hint_strategy,
+               Active_Hint_Strategy (creation_parameters.poa_map_size_));
+    }
   else
-    ACE_NEW (hint_strategy,
-             No_Hint_Strategy);
+    {
+      ACE_NEW (hint_strategy,
+               No_Hint_Strategy);
+    }
 
   // Give ownership to the unique pointer.
   std::unique_ptr<Hint_Strategy> new_hint_strategy (hint_strategy);
@@ -410,9 +414,9 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
 #if (TAO_HAS_MINIMUM_POA == 0) &&  !defined (CORBA_E_MICRO)
 
-  iteratable_poa_name ipn (folded_name);
+  iteratable_poa_name const ipn (folded_name);
   iteratable_poa_name::iterator iterator = ipn.begin ();
-  iteratable_poa_name::iterator end = ipn.end ();
+  iteratable_poa_name::iterator const end = ipn.end ();
 
   TAO_Root_POA *parent = this->root_;
   if (parent == nullptr || parent->name () != *iterator)
@@ -617,7 +621,7 @@ TAO_Object_Adapter::open ()
   policies.validate_policies (this->validator (), this->orb_core_);
 
   // Construct a new POA
-  TAO_Root_POA::String root_poa_name (TAO_DEFAULT_ROOTPOA_NAME);
+  TAO_Root_POA::String const root_poa_name (TAO_DEFAULT_ROOTPOA_NAME);
   this->root_ =
     this->servant_dispatcher_->create_Root_POA (root_poa_name,
                                                 poa_manager.in (),
@@ -633,7 +637,7 @@ TAO_Object_Adapter::open ()
   this->root_->_add_ref ();
 
   // Lock access for the duration of this transaction.
-  TAO::Portable_Server::POA_Guard poa_guard (*this->root_);
+  TAO::Portable_Server::POA_Guard const poa_guard (*this->root_);
 
   // Iterate over the registered IOR interceptors so that they may be
   // given the opportunity to add tagged components to the profiles
@@ -914,7 +918,9 @@ TAO_Object_Adapter::get_collocated_servant (TAO_MProfile const &mp)
           || ACE_OS::memcmp (objkey->get_buffer (),
                              &TAO_Root_POA::objectkey_prefix[0],
                              TAO_Root_POA::TAO_OBJECTKEY_PREFIX_SIZE) != 0)
+      {
         continue;
+      }
 
       TAO_ServantBase *servant {};
 
@@ -990,9 +996,11 @@ TAO_Object_Adapter::Active_Hint_Strategy::bind_persistent_poa (
           this->persistent_poa_system_map_.unbind (name);
         }
       else
-        ACE_NEW_RETURN (system_name,
-                        poa_name (std::move(name)),
-                        -1);
+        {
+          ACE_NEW_RETURN (system_name,
+                          poa_name (std::move(name)),
+                          -1);
+        }
     }
 
   return result;
@@ -1040,9 +1048,11 @@ TAO_Object_Adapter::No_Hint_Strategy::bind_persistent_poa (
   int result =
     this->object_adapter_->persistent_poa_name_map_->bind (folded_name, poa);
   if (result == 0)
-    ACE_NEW_RETURN (system_name,
-                    poa_name (folded_name),
-                    -1);
+    {
+      ACE_NEW_RETURN (system_name,
+                      poa_name (folded_name),
+                      -1);
+    }
   return result;
 }
 

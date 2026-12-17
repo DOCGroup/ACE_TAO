@@ -34,7 +34,9 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
 
   if (auto_consumer_.get ()->init (consumerqos,
                                    rtec_consumeradmin) == -1)
+  {
     return -1;
+  }
 
   this->consumeradmin_ =
     auto_consumer_.get ()->_this ();
@@ -47,7 +49,9 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
 
   if (auto_supplier_.get ()->init (supplierqos,
                                    rtec_supplieradmin) == -1)
+  {
     return -1;
+  }
 
   this->supplieradmin_ =
     auto_supplier_.get ()->_this ();
@@ -84,7 +88,7 @@ TAO_CosEC_EventChannel_i::destroy ()
   PortableServer::POA_var poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id = poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 

@@ -174,8 +174,14 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
     }
     ACE_Message_Block *mblk {};
     if (msg_queue_.dequeue_head (mblk, std::addressof (timeout)) == -1) {
-      if (errno != EWOULDBLOCK) break;
-      else if (message_index == 0) continue;
+      if (errno != EWOULDBLOCK)
+        {
+          break;
+        }
+      else if (message_index == 0)
+        {
+          continue;
+        }
     } else {
       if (mblk->size () == 0
           && mblk->msg_type () == ACE_Message_Block::MB_STOP)
@@ -186,7 +192,10 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
     if (message_index >= ACE_IOV_MAX ||
         (ACE_OS::gettimeofday () - time_of_last_send
          >= ACE_Time_Value(FLUSH_TIMEOUT))) {
-      if (this->send (chunk, message_index) == -1) break;
+      if (this->send (chunk, message_index) == -1)
+      {
+        break;
+      }
       time_of_last_send = ACE_OS::gettimeofday ();
     }
   }
@@ -253,7 +262,10 @@ ACE_HANDLE CLD_Acceptor::get_handle () const
 
 int CLD_Acceptor::handle_input (ACE_HANDLE) {
   ACE_SOCK_Stream peer_stream;
-  if (acceptor_.accept (peer_stream) == -1) return -1;
+  if (acceptor_.accept (peer_stream) == -1)
+    {
+      return -1;
+    }
   else if (reactor ()->register_handler
              (peer_stream.get_handle (),
               handler_,
@@ -261,7 +273,10 @@ int CLD_Acceptor::handle_input (ACE_HANDLE) {
     {
       return -1;
     }
-  else return 0;
+  else
+  {
+    return 0;
+  }
 }
 
 int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
@@ -294,7 +309,10 @@ int CLD_Connector::reconnect () {
   ACE_Time_Value timeout (1); // Start with 1 second timeout.
   size_t i;
   for (i = 0; i < MAX_RETRIES; ++i) {
-    if (i > 0) ACE_OS::sleep (timeout);
+    if (i > 0)
+    {
+      ACE_OS::sleep (timeout);
+    }
     if (connector.connect (handler_->peer (), remote_addr_,
                            std::addressof (timeout)) == -1)
     {

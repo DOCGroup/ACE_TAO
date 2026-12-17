@@ -342,7 +342,9 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
               if ((*i)->factory ()->tag () == IOP::TAG_INTERNET_IOP)
                 acceptor_count += 2; // IPv4 AND IPv6 endpoints
               else
-                acceptor_count += 1;
+                {
+                  acceptor_count += 1;
+                }
             }
         }
 
@@ -389,7 +391,9 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                     dynamic_cast<TAO_IIOP_Acceptor*> (acceptor);
 
                   if (!iiop_acceptor)
-                    return -1;
+                    {
+                      return -1;
+                    }
 
                   iiop_acceptor->set_default_address (addr);
 
@@ -434,7 +438,9 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                         dynamic_cast<TAO_IIOP_Acceptor*> (acceptor);
 
                       if (!iiop_acceptor)
-                        return -1;
+                        {
+                          return -1;
+                        }
 
                       iiop_acceptor->set_default_address (addr);
 
@@ -721,7 +727,9 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
                   TAO_IIOP_Acceptor* iiop_acceptor = dynamic_cast<TAO_IIOP_Acceptor*> (acceptor);
 
                   if (!iiop_acceptor)
-                    return -1;
+                    {
+                      return -1;
+                    }
 
                   iiop_acceptor->set_default_address (addr);
 
@@ -763,7 +771,9 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
 
                       iiop_acceptor = dynamic_cast<TAO_IIOP_Acceptor*> (acceptor);
                       if (!iiop_acceptor)
-                        return -1;
+                        {
+                          return -1;
+                        }
 
                       iiop_acceptor->set_default_address (addr);
 
@@ -809,7 +819,9 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
                                         factory,
                                         acceptor,
                                         options) == 0)
-                continue;
+                {
+                  continue;
+                }
 
               // Could not open a default endpoint, nor an explicit
               // one.

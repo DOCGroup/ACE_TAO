@@ -256,7 +256,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Now let us close the Receiver
       receiver->shutdown ();
 
-      int r = mcast_eh.shutdown ();
+      int const r = mcast_eh.shutdown ();
 
       if (r == -1)
         {

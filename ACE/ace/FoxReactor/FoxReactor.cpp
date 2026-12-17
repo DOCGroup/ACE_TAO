@@ -158,13 +158,21 @@ ACE_FoxReactor::register_handler_i (ACE_HANDLE handle,
   unsigned long condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_READ);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_WRITE);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_WRITE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_EXCEPT);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_EXCEPT);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_READ);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
     {
       ACE_SET_BITS (condition, FX::INPUT_WRITE); // connected, you may write
@@ -198,13 +206,21 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
   int condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_READ);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_WRITE);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_WRITE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_EXCEPT);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_EXCEPT);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, FX::INPUT_READ);
+    {
+      ACE_SET_BITS (condition, FX::INPUT_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
     {
       ACE_SET_BITS (condition, FX::INPUT_WRITE); // connected, you may write

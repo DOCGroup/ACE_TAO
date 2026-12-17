@@ -111,9 +111,13 @@ prof_ace_process (size_t iteration)
           ptimer.stop ();
 
           if (result == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            }
           else if (!do_exec_after_fork && result == 0)
-            ACE_OS::exit (0) ;
+            {
+              ACE_OS::exit (0) ;
+            }
           else
             {
               ptimer.elapsed_time (et);
@@ -236,7 +240,9 @@ prof_ace_os_thread (size_t iteration)
                                     nullptr,
                                     THR_SUSPENDED,
                                     nullptr) == -1)
-              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+              }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -274,7 +280,9 @@ prof_tm_thread (size_t iteration)
                                                         (ACE_THR_FUNC) ace_empty,
                                                         nullptr,
                                                         THR_SUSPENDED) == -1)
+          {
             ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+          }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -392,9 +400,11 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     {
       double time = profiler (iteration);
       if (time > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Average performance of %d iterations of %C: %.0f usec\n",
-                    iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Average performance of %d iterations of %C: %.0f usec\n",
+                      iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        }
     }
   return 0;
 }

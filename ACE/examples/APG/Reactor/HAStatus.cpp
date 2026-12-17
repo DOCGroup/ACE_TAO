@@ -80,10 +80,12 @@ int
 ClientAcceptor::open (ACE_INET_Addr const &listen_addr)
 {
   if (this->acceptor_.open (listen_addr, 1) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("acceptor.open")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("acceptor.open")),
+                        -1);
+    }
   return this->reactor ()->register_handler
     (this, ACE_Event_Handler::ACCEPT_MASK);
 }
@@ -98,11 +100,13 @@ ClientAcceptor::handle_input (ACE_HANDLE)
   std::unique_ptr<ClientService> p (client);
 
   if (this->acceptor_.accept (client->peer ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("Failed to accept ")
-                       ACE_TEXT ("client connection")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("Failed to accept ")
+                         ACE_TEXT ("client connection")),
+                        -1);
+    }
   p.release ();
   client->reactor (this->reactor ());
   if (client->open () == -1)
@@ -134,9 +138,11 @@ ClientService::open ()
   ACE_INET_Addr peer_addr {};
   if (this->sock_.get_remote_addr (peer_addr) == 0 &&
       peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN) == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) Connection from %s\n"),
-                peer_name));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) Connection from %s\n"),
+                  peer_name));
+    }
   return this->reactor ()->register_handler
     (this, ACE_Event_Handler::READ_MASK);
 }
@@ -146,7 +152,7 @@ ClientService::open ()
 int
 ClientService::handle_input (ACE_HANDLE)
 {
-  const size_t INPUT_SIZE = 4096;
+  constexpr size_t INPUT_SIZE = 4096;
   char buffer[INPUT_SIZE] {};
   ssize_t recv_cnt, send_cnt;
 
@@ -164,10 +170,12 @@ ClientService::handle_input (ACE_HANDLE)
     return 0;
   }
   if (send_cnt == -1 && ACE_OS::last_error () != EWOULDBLOCK)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("send")),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("send")),
+                        0);
+    }
   if (send_cnt == -1)
   {
     send_cnt = 0;
@@ -177,7 +185,7 @@ ClientService::handle_input (ACE_HANDLE)
     static_cast<size_t> ((recv_cnt - send_cnt));
   ACE_NEW_RETURN (mb, ACE_Message_Block (remaining), -1);
   mb->copy (&buffer[send_cnt], remaining);
-  int output_off = this->output_queue_.is_empty ();
+  int const output_off = this->output_queue_.is_empty ();
   ACE_Time_Value nowait (ACE_OS::gettimeofday ());
   if (this->output_queue_.enqueue_tail (mb, std::addressof (nowait)) == -1)
     {
@@ -208,11 +216,15 @@ ClientService::handle_output (ACE_HANDLE)
       ssize_t send_cnt =
         this->sock_.send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send")));
+        }
       else
+      {
         mb->rd_ptr (static_cast<size_t> (send_cnt));
+      }
       if (mb->length () > 0)
         {
           this->output_queue_.enqueue_head (mb);
@@ -324,9 +336,13 @@ int
 LogSwitcher::handle_exception (ACE_HANDLE)
 {
   if (this->on_off_)
-    ACE_LOG_MSG->clr_flags (ACE_Log_Msg::SILENT);
+    {
+      ACE_LOG_MSG->clr_flags (ACE_Log_Msg::SILENT);
+    }
   else
-    ACE_LOG_MSG->set_flags (ACE_Log_Msg::SILENT);
+    {
+      ACE_LOG_MSG->set_flags (ACE_Log_Msg::SILENT);
+    }
   return 0;
 }
 // Listing 15
@@ -334,7 +350,7 @@ LogSwitcher::handle_exception (ACE_HANDLE)
 // Listing 11 code/ch07
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr port_to_listen ("HAStatus");
+  ACE_INET_Addr const port_to_listen ("HAStatus");
   ClientAcceptor acceptor;
   acceptor.reactor (ACE_Reactor::instance ());
   if (acceptor.open (port_to_listen) == -1)

@@ -16,9 +16,13 @@ void dump_utf16 (ACEXML_UTF16 const *data, size_t len)
         break;
 
       if (ptr % 4 == 0)
-        ACE_DEBUG ((LM_DEBUG, "\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "\n"));
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG, "  "));
+      }
     }
   ACE_DEBUG ((LM_DEBUG, "\n"));
   return;

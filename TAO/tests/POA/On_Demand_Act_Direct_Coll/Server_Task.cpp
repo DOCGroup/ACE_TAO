@@ -84,7 +84,7 @@ Server_Task::svc ()
         policies[3] =
           root_poa->create_servant_retention_policy (PortableServer::RETAIN);
 
-       ACE_CString name = "firstPOA";
+       ACE_CString const name = "firstPOA";
 
         // Create firstPOA as the child of RootPOA with the above policies.
         // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
@@ -99,7 +99,7 @@ Server_Task::svc ()
           i < policies.length ();
           ++i)
        {
-         CORBA::Policy_ptr policy = policies[i];
+         CORBA::Policy_ptr const policy = policies[i];
          policy->destroy ();
        }
 
@@ -122,7 +122,9 @@ Server_Task::svc ()
 
      int write_result = write_iors_to_file (first_test_ior.in ());
      if (write_result != 0)
+     {
         return write_result;
+     }
 
      // Set the poa_manager state to active, ready to process requests.
      poa_manager->activate ();

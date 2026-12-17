@@ -825,11 +825,13 @@ TAO_PG_ObjectGroupManager::remove_group_from_location_map (
         int to_be_removed = this->get_object_group_position (*groups,
                                                              group_entry);
         if (TAO_debug_level > 8)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
-                      ACE_TEXT ("remove_group_from_location_map -")
-                      ACE_TEXT ("Found group at location: %s, position %i, size = %i\n"),
-                      loc[0].id.in (), to_be_removed, groups->size ()));
+          {
+            ORBSVCS_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
+                        ACE_TEXT ("remove_group_from_location_map -")
+                        ACE_TEXT ("Found group at location: %s, position %i, size = %i\n"),
+                        loc[0].id.in (), to_be_removed, groups->size ()));
+          }
         // Dont need to destroy the entry. Just need to remove it from the
         // Groups Array.
         this->remove_entry_from_groups (to_be_removed, groups);
@@ -993,8 +995,10 @@ void
 TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const & timeout)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+    }
 
   /// Get list of active member info.
   TAO_PG_MemberInfo_Set active_members = this->get_members (true);
@@ -1041,8 +1045,10 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT
   }
 
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+    }
 }
 
 bool

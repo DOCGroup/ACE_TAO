@@ -83,7 +83,7 @@ public:
       this->completion_key_ = completion_key;
       this->error_ = error;
 
-      size_t to_go = --Completions_To_Go;
+      size_t const to_go = --Completions_To_Go;
 
       // Print the completion details.
       ACE_DEBUG ((LM_DEBUG,
@@ -149,7 +149,9 @@ public:
       ACE_DEBUG ((LM_DEBUG, "(%t):Starting svc routine\n"));
 
       if (this->proactor_->handle_events (run_time) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "(%t):%p.\n", "Worker::svc"), -1);
+      }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) work complete\n"));
 
@@ -186,17 +188,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Clear the signal set.
   if (ACE_OS::sigemptyset (&signal_set) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error:%p\n",
-                       "sigemptyset failed"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error:%p\n",
+                         "sigemptyset failed"),
+                        1);
+    }
 
   // Add the SIGRTMAX to the signal set.
   if (ACE_OS::sigaddset (&signal_set, ACE_SIGRTMAX) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error:%p\n",
-                       "sigaddset failed"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error:%p\n",
+                         "sigaddset failed"),
+                        1);
+    }
 
   // Make the POSIX Proactor.
   ACE_POSIX_SIG_Proactor posix_proactor (signal_set);
@@ -257,9 +263,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       if (result_objects [ri]->post_completion (proactor->implementation ())
           == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Test failed\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Test failed\n"),
+                            1);
+        }
     }
 
   ACE_Thread_Manager::instance ()->wait ();

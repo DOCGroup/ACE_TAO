@@ -104,7 +104,9 @@ TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
 
   // If we have a valid lane, use that lane's resources.
   if (lane)
-    return lane->resources ();
+    {
+      return lane->resources ();
+    }
   else
     // Otherwise, return the default resources.
     return *this->default_lane_resources_;

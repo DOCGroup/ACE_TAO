@@ -15,9 +15,11 @@ Event_AnyPushConsumer::push (CORBA::Any const & data)
   data >>= event_num;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "Received event# %d\n",
-                event_num));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Received event# %d\n",
+                  event_num));
+    }
 
   this->test_client_->on_event_received ();
 }
@@ -141,9 +143,11 @@ Simple_Test::on_event_received ()
   ++this->result_count_;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "event count = #%d\n",
-                this->result_count_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "event count = #%d\n",
+                  this->result_count_.value ()));
+    }
 
   if (this->result_count_ == 2 * this->event_count_)
     {

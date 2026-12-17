@@ -295,14 +295,18 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
               ior_file = ACE_OS::fopen (file_name, "r");
 
               if (ior_file == nullptr)
-                ACE_ERROR ((LM_ERROR,
-                            "Unable to open %s for reading: %p\n",
-                            file_name));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              "Unable to open %s for reading: %p\n",
+                              file_name));
+                }
 
               arg_shifter.consume_arg ();
             }
           else
-            ior_file = ACE_OS::fdopen (ACE_STDIN, ACE_TEXT("r"));
+            {
+              ior_file = ACE_OS::fdopen (ACE_STDIN, ACE_TEXT("r"));
+            }
 
           if (ior_file != nullptr)
             {
@@ -310,7 +314,9 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
               this->ior_ = read_buffer.read ();
             }
           else
-            ACE_ERROR ((LM_ERROR, "Couldn't load ior.\n"));
+            {
+              ACE_ERROR ((LM_ERROR, "Couldn't load ior.\n"));
+            }
         }
       else
         {

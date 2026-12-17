@@ -36,10 +36,12 @@ Throughput_StructuredPushConsumer::push_structured_event (CosNotification::Struc
 {
   // Extract payload.
   char const* msg {};
-  CORBA::Boolean ok = (notification.remainder_of_body >>= msg);
+  CORBA::Boolean const ok = (notification.remainder_of_body >>= msg);
 
   if (!ok)
+  {
     ACE_DEBUG ((LM_DEBUG, "(%t) Error extracting message body\n"));
+  }
 
   TimeBase::TimeT Throughput_base_recorded {};
   ACE_hrtime_t Throughput_base {};
@@ -59,7 +61,7 @@ Throughput_StructuredPushConsumer::push_structured_event (CosNotification::Struc
   ++this->push_count_;
 
   // Grab timestamp again.
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
   // Record statistics.
   this->throughput_.sample (now - this->throughput_start_,
@@ -148,7 +150,7 @@ Throughput_StructuredPushSupplier::svc ()
       for (int j = 0; j < test_client_->burst_size_; ++j)
         {
           // Record current time.
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
           TimeBase::TimeT Throughput_base {};
           ORBSVCS_Time::hrtime_to_TimeT (Throughput_base,
                                          start);
@@ -157,7 +159,7 @@ Throughput_StructuredPushSupplier::svc ()
 
           this->proxy_->push_structured_event (event);
 
-          ACE_hrtime_t end = ACE_OS::gethrtime ();
+          ACE_hrtime_t const end = ACE_OS::gethrtime ();
           this->throughput_.sample (end - this->throughput_start_,
                                     end - start);
         }

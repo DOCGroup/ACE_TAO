@@ -73,7 +73,7 @@ namespace ACE
         {
           ETCL_Literal_Constraint subexpr_result;
           ACE_CDR::Boolean result {};
-          int op_type = unary_expr->type ();
+int const op_type = unary_expr->type ();
 
           switch (op_type)
           {
@@ -106,7 +106,7 @@ namespace ACE
     int
     Constraint_Visitor::visit_binary_expr (ETCL_Binary_Expr *binary_expr)
     {
-      int bin_op_type = binary_expr->type ();
+      int const bin_op_type = binary_expr->type ();
 
       switch (bin_op_type)
         {

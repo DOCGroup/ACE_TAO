@@ -191,17 +191,15 @@ TAO_TypeCodeFactory_i::create_union_tc (
             {
               // Only if we do not have a duplicate case label do we
               // check for a duplicate member name.
-              ACE_CString ext_id (member_name);
+              ACE_CString const ext_id (member_name);
               int int_id {};
-
               trybind_status = map.trybind (ext_id, int_id);
             }
         }
       else
         {
-          ACE_CString ext_id (member_name);
+          ACE_CString const ext_id (member_name);
           int int_id {};
-
           trybind_status = map.trybind (ext_id, int_id);
         }
 
@@ -353,7 +351,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
                   {
                     TAO_OutputCDR out;
                     impl->marshal_value (out);
-                    TAO_InputCDR tmp (out);
+                    TAO_InputCDR const tmp (out);
                     for_reading = tmp;
                   }
 
@@ -613,9 +611,8 @@ TAO_TypeCodeFactory_i::create_enum_tc (
 
   for (CORBA::ULong index = 0; index < len; ++index)
     {
-      ACE_CString ext_id (members[index]);
+      ACE_CString const ext_id (members[index]);
       int int_id {};
-
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -960,7 +957,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
                 {
                   TAO_OutputCDR out;
                   impl->marshal_value (out);
-                  TAO_InputCDR tmp (out);
+                  TAO_InputCDR const tmp (out);
                   for_reading = tmp;
                 }
 
@@ -1137,7 +1134,7 @@ TAO_TypeCodeFactory_i::sequence_array_tc_common (
       throw ::CORBA::BAD_TYPECODE (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
     }
 
-  CORBA::TypeCode_var tmp (CORBA::TypeCode::_duplicate (element_type));
+  CORBA::TypeCode_var const tmp (CORBA::TypeCode::_duplicate (element_type));
 
   using typecode_type = TAO::TypeCode::Sequence<CORBA::TypeCode_var,
                                                 TAO::True_RefCount_Policy>;
@@ -1204,9 +1201,8 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
           throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 15, CORBA::COMPLETED_NO);
         }
 
-      ACE_CString ext_id (member_name);
+      ACE_CString const ext_id (member_name);
       int int_id {};
-
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1287,7 +1283,7 @@ TAO_TypeCodeFactory_i::alias_value_box_tc_common (
       throw ::CORBA::BAD_TYPECODE (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
     }
 
-  CORBA::TypeCode_var tmp (CORBA::TypeCode::_duplicate (underlying_type));
+  CORBA::TypeCode_var const tmp (CORBA::TypeCode::_duplicate (underlying_type));
 
   using typecode_type = TAO::TypeCode::Alias<CORBA::String_var,
                                               CORBA::TypeCode_var,
@@ -1356,9 +1352,8 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
           throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 15, CORBA::COMPLETED_NO);
         }
 
-      ACE_CString ext_id (member_name);
+      ACE_CString const ext_id (member_name);
       int int_id {};
-
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1636,7 +1631,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
                 {
                   TAO_OutputCDR out;
                   impl->marshal_value (out);
-                  TAO_InputCDR tmp (out);
+                  TAO_InputCDR const tmp (out);
                   for_reading = tmp;
                 }
 

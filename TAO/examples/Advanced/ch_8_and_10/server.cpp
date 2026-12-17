@@ -28,9 +28,13 @@ operator<< (ostream & os, CORBA::Exception const & e)
     CORBA::TypeCode_var tc = tmp.type ();
     char const *p = tc->name ();
     if (*p != '\0')
+    {
         os << p;
+    }
     else
+    {
         os << tc->id ();
+    }
     return os;
 }
 
@@ -294,7 +298,7 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
-            CORBA::ULong len = ec.errors.length ();
+            CORBA::ULong const len = ec.errors.length ();
             ec.errors.length (len + 1);
             ec.errors[len].tmstat_ref = tlist[i];
             ec.errors[len].info = bt.details;
@@ -304,7 +308,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
+      {
         throw ec;
+      }
 }
 
 // IDL find operation
@@ -329,7 +335,9 @@ find (CCS::Controller::SearchSeq & slist)
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
+              {
                 slist[i].device = where->second->_this ();
+              }
         } else {
             // Search for model or location string.
             char const * search_str;
@@ -353,7 +361,7 @@ find (CCS::Controller::SearchSeq & slist)
                 } else {
                     // Each further match appends a new
                     // element to the search sequence.
-                    CORBA::ULong len = slist.length ();
+                    CORBA::ULong const len = slist.length ();
                     slist.length (len + 1);
                     slist[len].key = slist[i].key;
                     slist[len].device = where->second->_this ();

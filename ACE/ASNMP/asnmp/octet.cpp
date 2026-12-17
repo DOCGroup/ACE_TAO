@@ -77,7 +77,9 @@ OctetStr::OctetStr( char const  * string, long size):
 
   // check for null string
   if (!string)
+  {
     return;
+  }
 
   if (size == -1) // calc if no length given - assume c style string
     size = std::strlen( string);
@@ -171,7 +173,9 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
 {
    // protect against assignment from self
    if (this == std::addressof (octet))
+   {
        return *this;
+   }
 
    // don't assign from invalid objs
    if (!octet.validity) {
@@ -393,25 +397,34 @@ int OctetStr::left_comparison( const long n, OctetStr const &o) const
    if (( smival.value.string.len == 0) &&
            ( o.smival.value.string.len >0) &&
            (n>0))
+   {
            return -1;
+   }
 
    // self has something and param has nothing
    if (( smival.value.string.len > 0) &&
            ( o.smival.value.string.len ==0) &&
            (n>0))
+   {
            return 1;
+   }
 
    // special case
    if (( smival.value.string.len == 0) &&
            ( o.smival.value.string.len > 0) &&
            ( n == 0))
+   {
            return 0;
+   }
 
    // pick the Min of n, this and the param len
    // this is the maximum # to iterate a search
    w = smival.value.string.len < o.smival.value.string.len
            ? smival.value.string.len : o.smival.value.string.len;
-   if (n<w) w=n;
+   if (n<w)
+   {
+     w=n;
+   }
 
    z = 0;
    while( z < w) {
@@ -425,12 +438,16 @@ int OctetStr::left_comparison( const long n, OctetStr const &o) const
    if (( z == 0) &&
            ( smival.value.string.len == 0) &&
            ( o.smival.value.string.len > 0))
+   {
            return -1;
+   }
 
    if (( z == 0) &&
            ( o.smival.value.string.len == 0) &&
            ( smival.value.string.len > 0))
+   {
            return 1;
+   }
 
    return 0;
 }
@@ -470,7 +487,9 @@ char const *OctetStr::to_string ()
     if (( smival.value.string.ptr[i] != '\r')&&
                 ( smival.value.string.ptr[i] != '\n')&&
                 (ACE_OS::ace_isprint((int) (smival.value.string.ptr[i]))==0))
+      {
          return(to_string_hex());
+      }
   }
 
   if ( output_buffer != 0)
@@ -478,8 +497,10 @@ char const *OctetStr::to_string ()
 
   ACE_NEW_RETURN(output_buffer, char[smival.value.string.len + 1], "");
   if (smival.value.string.len)
+  {
     ACE_OS::memcpy(output_buffer, smival.value.string.ptr,
                    (int) smival.value.string.len);
+  }
   output_buffer[smival.value.string.len] = '\0';
   return output_buffer;
 }
@@ -490,7 +511,9 @@ SnmpSyntax &OctetStr::operator= (SnmpSyntax &val)
 {
    // protect against assignment from self
    if (this == std::addressof (val))
+   {
        return *this;
+   }
 
   // blow away the old value
   validity=0;

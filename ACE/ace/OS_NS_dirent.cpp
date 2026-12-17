@@ -80,9 +80,13 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
       if (filename[lastchar-1] != '*')
         {
           if (filename[lastchar-1] != '/' && filename[lastchar-1] != '\\')
-            ACE_OS::strcpy (extra, ACE_TEXT ("/*"));
+            {
+              ACE_OS::strcpy (extra, ACE_TEXT ("/*"));
+            }
           else
-            ACE_OS::strcpy (extra, ACE_TEXT ("*"));
+            {
+              ACE_OS::strcpy (extra, ACE_TEXT ("*"));
+            }
         }
     }
 
@@ -92,7 +96,9 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
                   nullptr);
   ACE_OS::strcpy (dir->directory_name_, filename);
   if (extra[0])
-    ACE_OS::strcat (dir->directory_name_, extra);
+    {
+      ACE_OS::strcat (dir->directory_name_, extra);
+    }
   dir->current_handle_ = INVALID_HANDLE_VALUE;
   dir->started_reading_ = 0;
   dir->dirent_ = nullptr;

@@ -68,7 +68,7 @@ TAO_IORInfo::manager_id ()
 {
   this->check_validity ();
 
-  PortableServer::POAManager_var poa_manager = this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
   return poa_manager->get_id ();
 }
 

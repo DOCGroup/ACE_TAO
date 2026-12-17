@@ -119,8 +119,8 @@ run_main (int, ACE_TCHAR *[])
             ACE_ERROR ((LM_ERROR, "Error: it2.done ()\n"));
             retval = -1;
           }
-        MyNode n1 = *it1;
-        MyNode n2 = *it2;
+        MyNode const n1 = *it1;
+        MyNode const n2 = *it2;
         if (!(n1 == n2))
           {
             ACE_ERROR ((LM_ERROR, "Error: !(n1 == n2)\n"));
@@ -170,14 +170,14 @@ run_main (int, ACE_TCHAR *[])
         retval = -1;
       }
 
-    MyNode node2 (2);
+    MyNode const node2 (2);
     if (ubs2.find (node2) != 0)
       {
         ACE_ERROR ((LM_ERROR, "Error: ubs2.find (node2) != 0\n"));
         retval = -1;
       }
 
-    MyNode node3 (3);
+    MyNode const node3 (3);
     if (ubs2.find (node3) == 0)
       {
         ACE_ERROR ((LM_ERROR, "Error: ubs2.find (node3) == 0\n"));
@@ -187,7 +187,7 @@ run_main (int, ACE_TCHAR *[])
     ubs2.insert (node3);
   }
 
-  size_t s = count_const_set (ubs);
+  size_t const s = count_const_set (ubs);
   if (s != ubs.size ())
     {
       ACE_ERROR ((LM_ERROR, "Error: s != ubs.size ()\n"));
@@ -195,7 +195,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   ACE_Unbounded_Set<MyNode> ubs_insert;
-  MyNode node4 (4);
+  MyNode const node4 (4);
   if (ubs_insert.insert (node4) != 0)
     {
       ACE_ERROR ((LM_ERROR, "Error: insert node4 failed\n"));

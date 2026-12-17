@@ -58,9 +58,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -92,7 +94,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0]->destroy ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Get the sender reference..
       CORBA::Object_var tmp =
@@ -126,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 
       TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
-      TAO::Transport_Cache_Manager::HASH_MAP_ITER end_iter = cachemap.end ();
+      TAO::Transport_Cache_Manager::HASH_MAP_ITER const end_iter = cachemap.end ();
 
       bool tranportwithqueue = false;
       for (TAO::Transport_Cache_Manager::HASH_MAP_ITER iter = cachemap.begin ();

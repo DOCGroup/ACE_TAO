@@ -67,7 +67,9 @@ TAO_IOR_Table_Impl::bind (char const *object_key, char const *IOR)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   if (this->map_.bind (object_key, IOR) != 0)
+  {
     throw IORTable::AlreadyBound ();
+  }
 }
 
 void
@@ -82,7 +84,9 @@ TAO_IOR_Table_Impl::unbind (char const *object_key)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   if (this->map_.unbind (object_key) != 0)
+  {
     throw IORTable::NotFound ();
+  }
 }
 
 void

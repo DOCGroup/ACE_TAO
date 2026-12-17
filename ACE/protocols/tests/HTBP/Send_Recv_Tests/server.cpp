@@ -101,9 +101,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (addr) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")), 1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")), 1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) starting server at port %d\n"),

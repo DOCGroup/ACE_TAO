@@ -947,17 +947,21 @@ Key_List::output_switch (int use_keyword_table)
 
           for (temp = curr; temp && ++i <= number_of_cases; temp = temp->next)
             if (option[LENTABLE])
-              ACE_OS::printf ("                case %*d: if (len == %d) s = \"%s\"; else return %s; break;\n",
-                      Key_List::field_width,
-                      temp->hash_value - lowest_case_value,
-                      temp->length,
-                      temp->key.c_str (),
-                      generated_null_pointer ());
+              {
+                ACE_OS::printf ("                case %*d: if (len == %d) s = \"%s\"; else return %s; break;\n",
+                        Key_List::field_width,
+                        temp->hash_value - lowest_case_value,
+                        temp->length,
+                        temp->key.c_str (),
+                        generated_null_pointer ());
+              }
             else
-              ACE_OS::printf ("                case %*d: s = \"%s\"; break;\n",
-                      Key_List::field_width,
-                      temp->hash_value - lowest_case_value,
-                      temp->key.c_str ());
+              {
+                ACE_OS::printf ("                case %*d: s = \"%s\"; break;\n",
+                        Key_List::field_width,
+                        temp->hash_value - lowest_case_value,
+                        temp->key.c_str ());
+              }
 
           ACE_OS::printf ("                default: return %s;\n                }\n              ",
                           generated_null_pointer ());
@@ -1440,7 +1444,9 @@ Key_List::output_hash_function ()
       for (count = 0; count < ACE_ASCII_SIZE; ++count)
         {
           if (!(count % max_column))
-            ACE_OS::printf ("\n    ");
+            {
+              ACE_OS::printf ("\n    ");
+            }
 
           target = ascii_to_ebcdic[count];
           ACE_OS::printf ("%*d,",
@@ -1545,7 +1551,9 @@ Key_List::output_hash_function ()
                                     "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()];\n",
                                     i, i - 1);
                     if (i > 1)
-                      ACE_OS::printf ("        [[fallthrough]];\n");
+                      {
+                        ACE_OS::printf ("        [[fallthrough]];\n");
+                      }
                   }
               else
                 for (i = max_key_len; i > 0; --i)
@@ -1553,7 +1561,9 @@ Key_List::output_hash_function ()
                     ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
                                     "(str[%d]) %% asso_values.size ()];\n", i, i - 1);
                     if (i > 1)
-                      ACE_OS::printf ("        [[fallthrough]];\n");
+                      {
+                        ACE_OS::printf ("        [[fallthrough]];\n");
+                      }
                   }
 
               ACE_OS::printf ("    }\n  return hval;\n}\n\n");

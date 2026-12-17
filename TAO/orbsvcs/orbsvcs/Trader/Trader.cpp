@@ -717,13 +717,17 @@ TAO_Trader_Factory::manufacture_trader ()
   }
 
   if (this->threadsafe_)
-    ACE_NEW_RETURN (return_value,
-                    MT_TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    nullptr);
+    {
+      ACE_NEW_RETURN (return_value,
+                      MT_TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
+                      nullptr);
+    }
   else
-    ACE_NEW_RETURN (return_value,
-                    TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
-                    nullptr);
+    {
+      ACE_NEW_RETURN (return_value,
+                      TRADER (static_cast<TAO_Trader_Base::Trader_Components> (components)),
+                      nullptr);
+    }
 
   TAO_Import_Attributes_i &import_attributes =
     return_value->import_attributes ();

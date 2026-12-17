@@ -37,7 +37,9 @@ HTTP_Handler::HTTP_Handler (const char * path)
   else if (last[1] == '\0')
     last = "index.html";
   else
-    last = last+1;
+    {
+      last = last+1;
+    }
 
   ACE_OS::sprintf (this->filename_, "%s", last);
 }

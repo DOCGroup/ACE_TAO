@@ -10,11 +10,13 @@
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc < 2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Usage: %s filename ")
-                       ACE_TEXT ("[server-host port-number]\n"),
-                       argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Usage: %s filename ")
+                         ACE_TEXT ("[server-host port-number]\n"),
+                         argv[0]),
+                        1);
+    }
 
   ACE_TCHAR const *filename  = argv[1];
   ACE_TCHAR const *host_name = argc < 3 ? ACE_DEFAULT_SERVER_HOST : argv[2];
@@ -33,7 +35,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int n; (n = ACE_OS::read (fd, buf, sizeof buf)) > 0; )
     if (client.send_n (buf, n) != n)
-      ACE_OS::t_error ("client.send error");
+      {
+        ACE_OS::t_error ("client.send error");
+      }
 
   if (client.close () == -1)
     ACE_OS::t_error ("cli_close"), ACE_OS::exit (1);

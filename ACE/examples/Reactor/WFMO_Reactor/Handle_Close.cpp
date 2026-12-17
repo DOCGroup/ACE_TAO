@@ -36,7 +36,7 @@ void
 write_to_pipe (ACE_Pipe &pipe)
 {
   char const *data = "hello";
-  size_t len = std::strlen (data);
+  size_t const len = std::strlen (data);
 
   ssize_t result = ACE::send (pipe.write_handle (),
                               data,

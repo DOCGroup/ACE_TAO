@@ -59,7 +59,7 @@ Peer_Handler::open (void *)
         "Where seldom is heard\n"
         "A discouraging word,\n"
         "And the skies are not cloudy all day.\n";
-      int length = ACE_Utils::truncate_cast<int> (std::strlen (buffer));
+      int const length = ACE_Utils::truncate_cast<int> (std::strlen (buffer));
 
       while (iterations_-- > 0
              && this->peer ().send_n (buffer, length) == length)
@@ -174,10 +174,12 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
                      0,
                      O_RDWR | FILE_FLAG_OVERLAPPED,
                      0) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")),
+                        -1);
+    }
 
   return 0;
 }

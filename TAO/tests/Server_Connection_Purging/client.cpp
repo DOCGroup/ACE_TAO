@@ -59,9 +59,11 @@ Purging_Handler::handle_close (ACE_HANDLE h,
                                ACE_Reactor_Mask )
 {
   if (purged_handles % 10 == 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) purging handle [%H]\n",
-                h));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) purging handle [%H]\n",
+                  h));
+    }
 
   ++purged_handles;
 
@@ -72,7 +74,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   ACE_Select_Reactor sr;
 
@@ -103,9 +107,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           -1);
 
       if (stream[i].get_handle () == ACE_INVALID_HANDLE)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Got invalid handles after connecting the [%d] time\n",i),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Got invalid handles after connecting the [%d] time\n",i),
+                            -1);
+        }
       if (singleton->register_handler (stream[i].get_handle (),
                                        &ph[i],
                                        ACE_Event_Handler::READ_MASK) == -1)
@@ -137,9 +143,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if ((iter - purged_handles) > 20)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                       "(%P|%t) Purging hasnt worked at all\n"),
                        -1);
+  }
 
   return 0;
 }

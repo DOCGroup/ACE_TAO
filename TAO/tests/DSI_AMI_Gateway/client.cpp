@@ -158,11 +158,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (test_exception const &ex)
     {
       if (test_user_exception == 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Client: caught expected user exception: %C\n",
-                    ex._name()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Client: caught expected user exception: %C\n",
+                      ex._name()));
+        }
       else
+      {
         ex._tao_print_exception ("Client: exception caught - ");
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "error code: %d\n"
@@ -177,11 +181,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::NO_PERMISSION const &ex)
     {
       if (test_system_exception == 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Client: caught expected system exception: %C\n",
-                    ex._name()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Client: caught expected system exception: %C\n",
+                      ex._name()));
+        }
       else
+      {
         ex._tao_print_exception ("Client: exception caught - ");
+      }
 
       return test_system_exception == 1 ? 0 : 1;
     }

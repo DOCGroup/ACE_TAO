@@ -50,7 +50,9 @@ ACE_OS::dlerror ()
   char const *err {};
   ACE_OSCALL (::dlerror (), char const *, err);
   if (err == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 #   if defined (ACE_USES_WCHAR)
   size_t const BufLen = 256;
   static wchar_t buf[BufLen];
@@ -153,7 +155,9 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 
   // Check if the handle is valid before making any calls using it.
   if (handle == ACE_SHLIB_INVALID_HANDLE)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   // Get the correct OS type.
 #if defined (ACE_USES_WCHAR)

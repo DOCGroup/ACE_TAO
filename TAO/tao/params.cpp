@@ -293,7 +293,9 @@ TAO_ORB_Parameters::preferred_interfaces (char const *s)
       // (by other -ORBPreferredInterfaces options that have been
       // seen previously)
       if (this->pref_network_.length ())
+      {
         this->pref_network_+= ',';
+      }
       this->pref_network_+= s;
     }
 

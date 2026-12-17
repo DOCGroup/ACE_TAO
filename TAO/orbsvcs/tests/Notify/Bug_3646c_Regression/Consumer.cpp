@@ -17,7 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       if (status == 0)
         {
-          CosNaming::NamingContext_ptr naming = client.naming_context ();
+          CosNaming::NamingContext_ptr const naming = client.naming_context ();
           if (CORBA::is_nil (naming))
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -28,12 +28,12 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CosNaming::Name name (1);
           name.length (1);
           name[0].id = CORBA::string_dup ("Channel1");
-          CORBA::Object_var obj1 = naming->resolve (name);
+          CORBA::Object_var const obj1 = naming->resolve (name);
 
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Successfully retrieved Challel1\n")));
 
           name[0].id = CORBA::string_dup ("Channel2");
-          CORBA::Object_var obj2 = naming->resolve (name);
+          CORBA::Object_var const obj2 = naming->resolve (name);
 
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Successfully retrieved Challel2\n")));
         }

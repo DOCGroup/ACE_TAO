@@ -92,9 +92,11 @@ Worker_Task<BARRIER>::Worker_Task (ACE_Thread_Manager *thr_mgr,
 
   if (nt_ > 0 && inp_serialize == 1)
     if (this->activate (THR_NEW_LWP, n_threads) == -1)
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "activate failed"));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "%p\n",
+                    "activate failed"));
+      }
 }
 
 // Simply enqueue the Message_Block into the end of the queue.
@@ -106,15 +108,19 @@ Worker_Task<BARRIER>::put (ACE_Message_Block *mb,
   int result {};
 
   if (this->inp_serialize_)
-    result = this->putq (mb, tv);
+    {
+      result = this->putq (mb, tv);
+    }
   else
     {
       static int iter = 0;
       result = this->service (mb, iter++);
 
       if (this->output (mb) < 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%t) output not connected!\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%t) output not connected!\n"));
+        }
 
       mb->release ();
     }
@@ -125,7 +131,7 @@ template <class BARRIER> int
 Worker_Task<BARRIER>::service (ACE_Message_Block *mb,
                                int iter)
 {
-  size_t length = mb->length ();
+  size_t const length = mb->length ();
 
   if (length > 0)
     {
@@ -158,7 +164,7 @@ Worker_Task<BARRIER>::svc ()
     {
       ACE_Message_Block *mb {};
 
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
 
       if (result == -1)
         {
@@ -169,7 +175,7 @@ Worker_Task<BARRIER>::svc ()
           break;
         }
 
-      size_t length = mb->length ();
+      size_t const length = mb->length ();
       this->service (mb,iter);
 
       if (length == 0)
@@ -208,7 +214,9 @@ Worker_Task<BARRIER>::producer ()
                       -1);
 
       if (this->input (mb) == -1)
+      {
         return -1;
+      }
     }
 
   ACE_NOTREACHED (return 0);
@@ -233,11 +241,15 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
   size_t n = std::strlen (str);
 
   if (l == 1000)
+  {
     n = 1;
+  }
   l++;
 
   if (l == 0 || (l % 100 == 0))
+  {
     ACE_OS::sleep (5);
+  }
   if (n <= 1)
 #else
     ACE_DEBUG ((LM_DEBUG,
@@ -264,9 +276,11 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
           mb1->length (0);
 
           if (this->put (mb1) == -1)
-            ACE_ERROR ((LM_ERROR,
-                        "(%t) %p\n",
-                        "put"));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%t) %p\n",
+                          "put"));
+            }
 #if defined (delay_put)
           // this sleep helps to shutdown correctly -> was an error!
           ACE_OS::sleep (1);
@@ -281,9 +295,11 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
       mb->wr_ptr (n);
 
       if (this->put (mb) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "put"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "put"));
+        }
     }
   return 0;
 }
@@ -291,7 +307,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) worker threads running=%d\n",

@@ -27,7 +27,9 @@ TAO_EC_MT_Dispatching::activate ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (this->active_ != 0)
+  {
     return;
+  }
 
   this->active_ = 1;
 
@@ -42,8 +44,10 @@ TAO_EC_MT_Dispatching::activate ()
                       "EC (%P|%t) activating dispatching queue at"
                       " default priority\n"));
           if (this->task_.activate (THR_BOUND, this->nthreads_) == -1)
-            ORBSVCS_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate dispatching queue.\n"));
+            {
+              ORBSVCS_ERROR ((LM_ERROR,
+                          "EC (%P|%t) cannot activate dispatching queue.\n"));
+            }
         }
     }
 }
@@ -54,7 +58,9 @@ TAO_EC_MT_Dispatching::shutdown ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
   if (this->active_ == 0)
+  {
     return;
+  }
 
   for (int i = 0; i < this->nthreads_; ++i)
     {
@@ -81,7 +87,9 @@ TAO_EC_MT_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
 {
   // Double checked locking....
   if (this->active_ == 0)
+  {
     this->activate ();
+  }
 
   this->task_.push (proxy, consumer, event);
 }

@@ -37,11 +37,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
-      Test::Hello_var hello = Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -52,11 +54,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::ULong encountered_failures {};
-      for (CORBA::ULong i {}; i < Test::expected_failure_number; ++i)
+      for (CORBA::ULong i {};
+i < Test::expected_failure_number; ++i)
         {
           try
             {
-              CORBA::String_var the_string = hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
             }
           catch (::CORBA::Exception const &)
             {
@@ -72,8 +75,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (encountered_failures == 0)
-        ACE_ERROR ((LM_ERROR,
-                    "ERROR: No expected exceptions occurred.\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: No expected exceptions occurred.\n"));
+        }
 
       // By this time the server should accept the connection and
       // must handle shutdown gracefully.

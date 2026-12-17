@@ -31,7 +31,9 @@ MT_Server_Task::svc ()
   if (this->mT_Server_.init (this->argc_,
                              this->argv_,
                              this->orb_manager_ptr_) == -1)
+  {
     return 1;
+  }
   else
     return this->mT_Server_.run_ORB_briefly ();
 }
@@ -53,10 +55,12 @@ MT_Server::read_ior (ACE_TCHAR *filename)
   ACE_HANDLE f_handle = ACE_OS::open (filename,0);
 
   if (f_handle == ACE_INVALID_HANDLE)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Unable to open %s for reading\n",
                        filename),
                       -1);
+  }
 
   ACE_Read_Buffer ior_buffer (f_handle);
 
@@ -126,9 +130,11 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
   this->argc_ = argc;
   this->argv_ = argv;
   if ((this->orb_manager_ptr_ = orb_manager_ptr) == 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "MT_Server::init: ORB_Manager is nil!\n"),
                        -1);
+  }
 
   try
     {
@@ -162,9 +168,11 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
 
       // retrieve the object reference to the distant mt object
       if (this->object_key_ == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "The IOR is nil, not able to get the object.\n"),
                           -1);
+      }
 
       CORBA::ORB_var orb_var = this->orb_manager_ptr_->orb ();
 
@@ -172,9 +180,11 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
         orb_var->string_to_object (this->object_key_);
 
       if (CORBA::is_nil (object_var.in ()))
+      {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "No proper object has been returned.\n"),
                           -1);
+      }
 
       this->mT_Object_var_ = MT_Object::_narrow (object_var.in ());
 
@@ -186,7 +196,9 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
         }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "We have a proper reference to the Object.\n"));
+      }
     }
   catch (CORBA::Exception const &ex)
     {

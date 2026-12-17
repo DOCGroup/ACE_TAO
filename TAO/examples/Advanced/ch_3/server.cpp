@@ -37,7 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize orb
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get reference to Root POA.
       CORBA::Object_var obj
@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Time_impl time_servant {};
 
       // Write its stringified reference to stdout
-      Time_var tm = time_servant._this ();
+      Time_var const tm = time_servant._this ();
       CORBA::String_var str = orb->object_to_string (tm.in ());
       cout << str.in () << endl;
 

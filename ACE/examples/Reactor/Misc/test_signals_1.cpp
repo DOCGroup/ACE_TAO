@@ -70,20 +70,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        "hello",
        period,
        period) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "%p\n",
-                       "schedule_timer"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "%p\n",
+                         "schedule_timer"),
+                        -1);
+    }
 
   // Set up an ACE signal handler.
 
   if (ACE_Reactor::instance ()->register_handler
       (SIGINT,
        std::addressof (my_handler)) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "%p\n",
-                       "register_handler"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "%p\n",
+                         "register_handler"),
+                        -1);
+    }
 
   // Set up a non-ACE signal handler.  When this goes off, the Reactor
   // should return from its <run_event_loop> method.
@@ -95,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               "starting event loop that runs until you've typed ^C a total of 10 times or ^\\ once.\n"));
 
   // This call executes the reactor events until we're finished.
-  int result = ACE_Reactor::run_event_loop ();
+  int const result = ACE_Reactor::run_event_loop ();
 
   ACE_DEBUG ((LM_DEBUG,
               "result = %d\n",
@@ -104,9 +108,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Make sure to remove my_handler before exiting main() since
   // otherwise weird things can happen...
   if (ACE_Reactor::instance ()->cancel_timer (std::addressof (my_handler)) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "%p\n",
-                       "cancel_timer"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "%p\n",
+                         "cancel_timer"),
+                        -1);
+    }
   return 0;
 }

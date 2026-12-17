@@ -61,7 +61,9 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
     }
 #endif
   if (n == 0)
-    return;
+    {
+      return;
+    }
 
   //
   // Loop unrolling. Here be dragons.
@@ -270,7 +272,9 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
 #endif  /* ACE_SIZEOF_LONG == 8 */
 
   if (n == 0)
-    return;
+    {
+      return;
+    }
 
   //
   // Loop unrolling. Here be dragons.
@@ -345,10 +349,10 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
           b = (b84 | b73 | b62 | b51);
 #endif
 
-          ACE_UINT32 c1 = static_cast<ACE_UINT32> (a >> 32);
-          ACE_UINT32 c2 = static_cast<ACE_UINT32> (a & 0xffffffff);
-          ACE_UINT32 c3 = static_cast<ACE_UINT32> (b >> 32);
-          ACE_UINT32 c4 = static_cast<ACE_UINT32> (b & 0xffffffff);
+          ACE_UINT32 const c1 = static_cast<ACE_UINT32> (a >> 32);
+          ACE_UINT32 const c2 = static_cast<ACE_UINT32> (a & 0xffffffff);
+          ACE_UINT32 const c3 = static_cast<ACE_UINT32> (b >> 32);
+          ACE_UINT32 const c4 = static_cast<ACE_UINT32> (b & 0xffffffff);
 
 #if defined (ACE_LITTLE_ENDIAN)
           * reinterpret_cast<ACE_UINT32*> (target + 0) = c2;
@@ -497,13 +501,17 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
     ACE_CDR::first_size (minsize + ACE_CDR::MAX_ALIGNMENT);
 
   if (newsize <= mb->size ())
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Data_Block *db =
     mb->data_block ()->clone_nocopy (0, newsize);
 
   if (db == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   // Do the equivalent of ACE_CDR::mb_align() here to avoid having
   // to allocate an ACE_Message_Block on the stack thereby avoiding
@@ -535,7 +543,9 @@ ACE_CDR::total_length (ACE_Message_Block const * begin, ACE_Message_Block const 
   for (ACE_Message_Block const *i = begin;
        i != end;
        i = i->cont ())
-    l += i->length ();
+    {
+      l += i->length ();
+    }
   return l;
 }
 
@@ -544,14 +554,18 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
                       ACE_Message_Block const *src)
 {
   if (src == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   size_t const newsize =
     ACE_CDR::first_size (ACE_CDR::total_length (src, nullptr)
                          + ACE_CDR::MAX_ALIGNMENT);
 
   if (dst->size (newsize) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #if !defined (ACE_CDR_IGNORE_ALIGNMENT)
   // We must copy the contents of src into the new buffer, but
@@ -562,7 +576,9 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
     ptrdiff_t(dst->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
   ptrdiff_t offset = srcalign - dstalign;
   if (offset < 0)
-    offset += ACE_CDR::MAX_ALIGNMENT;
+    {
+      offset += ACE_CDR::MAX_ALIGNMENT;
+    }
   dst->rd_ptr (static_cast<size_t> (offset));
   dst->wr_ptr (dst->rd_ptr ());
 #endif /* ACE_CDR_IGNORE_ALIGNMENT */
@@ -574,9 +590,13 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
       // If the destination and source are the same, do not
       // attempt to copy the data.  Just update the write pointer.
       if (dst->wr_ptr () != i->rd_ptr ())
-        dst->copy (i->rd_ptr (), i->length ());
+        {
+          dst->copy (i->rd_ptr (), i->length ());
+        }
       else
+      {
         dst->wr_ptr (i->length ());
+      }
     }
   return 0;
 }
@@ -767,15 +787,23 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::LongLong val)
       int const mod = static_cast<int> (val % 10);
       unsigned int const digit = (mod < 0) ? -mod : mod;
       if (high)
-        f.value_[idx--] |= digit << 4;
+        {
+          f.value_[idx--] |= digit << 4;
+        }
       else
+      {
         f.value_[idx] = static_cast<Octet> (digit);
+      }
       high = !high;
       ++f.digits_;
       if (val >= 10 || val <= -10)
-        val /= 10;
+        {
+          val /= 10;
+        }
       else
+      {
         break;
+      }
     }
 
   ACE_OS::memset (f.value_, 0, idx + !high);
@@ -794,15 +822,23 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::ULongLong val)
     {
       unsigned int const digit = val % 10;
       if (high)
-        f.value_[idx--] |= digit << 4;
+        {
+          f.value_[idx--] |= digit << 4;
+        }
       else
+      {
         f.value_[idx] = static_cast<Octet> (digit);
+      }
       high = !high;
       ++f.digits_;
       if (val >= 10)
-        val /= 10;
+        {
+          val /= 10;
+        }
       else
+      {
         break;
+      }
     }
 
   ACE_OS::memset (f.value_, 0, idx + !high);
@@ -846,14 +882,20 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
   int idx = (static_cast<int> (digits_left) + 1) / 2 - 1;
   bool high = digits_left % 2;
   if (idx >= 0)
-    f.value_[idx] = 0;
+    {
+      f.value_[idx] = 0;
+    }
   for (size_t i = 0; i < digits_left; ++i, high = !high)
     {
       const Octet digit = static_cast<Octet> (std::fmod (int_part, 10));
       if (high)
-        f.value_[idx--] |= digit << 4;
+        {
+          f.value_[idx--] |= digit << 4;
+        }
       else
+      {
         f.value_[idx] = digit;
+      }
       int_part /= 10;
     }
 
@@ -866,9 +908,13 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
       const Octet digit = static_cast<Octet> (frac_part);
       frac_part -= digit;
       if (high)
-        f.value_[idx] = digit << 4;
+        {
+          f.value_[idx] = digit << 4;
+        }
       else
+      {
         f.value_[idx++] |= digit;
+      }
     }
 
   if (frac_part >= 0.5)
@@ -883,12 +929,16 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
 void ACE_CDR::Fixed::normalize (UShort min_scale)
 {
   if (this->value_[15] & 0xf0 || !this->scale_)
-    return;
+    {
+      return;
+    }
 
   // Calculate the number of nibbles that can be moved.
   ACE_CDR::Octet nibbles = 0;
   while (this->digit(nibbles) == 0 && this->scale_ - nibbles > min_scale)
-    ++nibbles;
+    {
+      ++nibbles;
+    }
 
   // Move and clear the nibbles.
   for (ACE_CDR::Octet idx = nibbles; idx != this->digits_; ++idx)
@@ -905,7 +955,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
 {
   bool const negative = *str == '-';
   if (negative || *str == '+')
-    ++str;
+    {
+      ++str;
+    }
 
   size_t const span = ACE_OS::strspn (str, ".0123456789");
 
@@ -927,17 +979,25 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
 
       unsigned int const digit = str[iter - 1] - '0';
       if (high)
-        f.value_[idx--] |= digit << 4;
+        {
+          f.value_[idx--] |= digit << 4;
+        }
       else
+      {
         f.value_[idx] = static_cast<Octet> (digit);
+      }
       ++f.digits_;
     }
 
   if (!f.scale_ && span > static_cast<size_t> (f.digits_) && str[span - f.digits_ - 1] == '.')
-    f.scale_ = f.digits_;
+    {
+      f.scale_ = f.digits_;
+    }
 
   if (idx >= 0)
-    ACE_OS::memset (f.value_, 0, idx + !high);
+    {
+      ACE_OS::memset (f.value_, 0, idx + !high);
+    }
   return f;
 }
 
@@ -951,7 +1011,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_octets (Octet const *array, int len,
 
   f.digits_ = static_cast<Octet> (len * 2 - 1);
   if (len > 1 && (array[0] >> 4) == 0)
-    --f.digits_;
+    {
+      --f.digits_;
+    }
 
   return f;
 }
@@ -961,10 +1023,14 @@ ACE_CDR::Fixed::operator ACE_CDR::LongLong () const
   LongLong val (0);
 
   for (int i = this->digits_ - 1; i >= this->scale_; --i)
-    val = 10 * val + this->digit (i);
+    {
+      val = 10 * val + this->digit (i);
+    }
 
   if (this->sign ())
-    val *= -1;
+    {
+      val *= -1;
+    }
 
   return val;
 }
@@ -974,13 +1040,19 @@ ACE_CDR::Fixed::operator ACE_CDR::LongDouble () const
   LongDouble val = ACE_CDR_LONG_DOUBLE_INITIALIZER;
 
   for (int i = this->digits_ - 1; i >= this->scale_; --i)
-    ACE_CDR_LONG_DOUBLE_ASSIGNMENT (val, 10 * val + this->digit (i));
+    {
+      ACE_CDR_LONG_DOUBLE_ASSIGNMENT (val, 10 * val + this->digit (i));
+    }
 
   for (int i = this->scale_ - 1; i >= 0; --i)
-    val += this->digit (i) * std::pow (10.0l, i - this->scale_);
+    {
+      val += this->digit (i) * std::pow (10.0l, i - this->scale_);
+    }
 
   if (this->sign ())
-    val *= -1;
+    {
+      val *= -1;
+    }
 
   return val;
 }
@@ -991,11 +1063,15 @@ ACE_CDR::Fixed ACE_CDR::Fixed::round (UShort scale) const
   if (scale < f.scale_)
     {
       for (UShort i = 0; i < f.scale_ - scale; ++i)
-        f.digit (i, 0);
+        {
+          f.digit (i, 0);
+        }
       f.normalize (scale);
       bool const negative = f.sign ();
       if (negative)
-        f.value_[15] = (f.value_[15] & 0xf0) | POSITIVE;
+        {
+          f.value_[15] = (f.value_[15] & 0xf0) | POSITIVE;
+        }
       if (this->digit (this->scale_ - scale - 1) >= 5)
         {
           f.scale_ = 0;
@@ -1003,7 +1079,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::round (UShort scale) const
           f.scale_ =  static_cast<Octet> (scale);
         }
       if (negative && !!f)
-        f.value_[15] = (f.value_[15] & 0xf0) | NEGATIVE;
+        {
+          f.value_[15] = (f.value_[15] & 0xf0) | NEGATIVE;
+        }
     }
   return f;
 }
@@ -1014,13 +1092,17 @@ ACE_CDR::Fixed ACE_CDR::Fixed::truncate (UShort scale) const
   if (scale < f.scale_)
     {
       for (UShort i = 0; i < f.scale_ - scale; ++i)
-        f.digit (i, 0);
+        {
+          f.digit (i, 0);
+        }
       f.normalize (scale);
       if (f.sign ())
         {
           f.value_[15] = (f.value_[15] & 0xf0) | POSITIVE;
           if (!!f)
-            f.value_[15] = (f.value_[15] & 0xf0) | NEGATIVE;
+            {
+              f.value_[15] = (f.value_[15] & 0xf0) | NEGATIVE;
+            }
         }
     }
   return f;
@@ -1035,7 +1117,9 @@ namespace {
     bool operator+= (char ch)
     {
       if (this->idx_ == this->buffer_size_ - 1)
-        return false;
+        {
+          return false;
+        }
       this->buffer_[this->idx_++] = ch;
       return true;
     }
@@ -1049,7 +1133,9 @@ namespace {
 bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
 {
   if (!buffer || buffer_size < 2)
-    return false;
+    {
+      return false;
+    }
 
   bool const negative = this->sign ();
   if (negative)
@@ -1065,31 +1151,45 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
           if (this->scale_ == 1 + 2 * (15 - i))
             {
               if (!ba.idx_ && !(ba += '0'))
-                return false;
+                {
+                  return false;
+                }
 
               if (!(ba += '.'))
-                return false;
+                {
+                  return false;
+                }
             }
 
           if ((ba.idx_ || high) && !(ba += '0' + high))
-            return false;
+            {
+              return false;
+            }
         }
 
       if (this->scale_ && this->scale_ == 2 * (15 - i))
         {
           if (!ba.idx_ && !(ba += '0'))
-            return false;
+            {
+              return false;
+            }
 
           if (!(ba += '.'))
-            return false;
+            {
+              return false;
+            }
         }
 
       if (i < 15 && (ba.idx_ || low) && !(ba += '0' + low))
-        return false;
+        {
+          return false;
+        }
     }
 
   if (!ba.idx_ && !(ba += '0'))
-    return false;
+    {
+      return false;
+    }
 
   buffer[ba.idx_ + negative] = 0;
   return true;
@@ -1112,16 +1212,20 @@ ACE_CDR::Fixed::ConstIterator ACE_CDR::Fixed::pre_add (ACE_CDR::Fixed const &f)
 
   if (f.digits_ - f.scale_ > this->digits_ - this->scale_)
     {
-      ACE_CDR::Octet new_digits = this->digits_ + (f.digits_ - f.scale_) - (this->digits_ - this->scale_);
+      ACE_CDR::Octet const new_digits = this->digits_ + (f.digits_ - f.scale_) - (this->digits_ - this->scale_);
       if (new_digits > MAX_DIGITS)
         {
           for (size_t i = 0; i < static_cast<size_t> (new_digits - MAX_DIGITS); ++i)
-            this->digit (static_cast<int> (i), 0);
+            {
+              this->digit (static_cast<int> (i), 0);
+            }
           this->normalize (this->scale_ - (new_digits - MAX_DIGITS));
           this->digits_ = MAX_DIGITS;
         }
       else
+      {
         this->digits_ = new_digits;
+      }
     }
   return rhs_iter;
 }
@@ -1146,7 +1250,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (Fixed const &rhs)
 
   Iterator lhs_iter = result.begin ();
   if (result.scale_ > rhs.scale_)
-    lhs_iter += result.scale_ - rhs.scale_;
+    {
+      lhs_iter += result.scale_ - rhs.scale_;
+    }
 
   bool carry = false;
   for (; rhs_iter != rhs.end (); ++lhs_iter, ++rhs_iter)
@@ -1181,7 +1287,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (Fixed const &rhs)
           result.digit (MAX_DIGITS - 1, 1);
         }
       else
+      {
         throw std::overflow_error ("ACE_CDR::Fixed addition exceeds 31 integer digits");
+      }
     }
 
   return *this = result;
@@ -1192,14 +1300,18 @@ int ACE_CDR::Fixed::lshift (int digits)
   int bytes = 0;
   for (; bytes < digits / 2; ++bytes)
     if (this->value_[bytes])
-      break;
+      {
+        break;
+      }
 
   int shifted = 0;
   if ((digits % 2) && !(this->value_[bytes] & 0xf0))
     {
       for (int i = 0; i < 15 - bytes; ++i)
-        this->value_[i] = (this->value_[i + bytes] & 0xf) << 4
-                          | (this->value_[i + bytes + 1] >> 4);
+        {
+          this->value_[i] = (this->value_[i + bytes] & 0xf) << 4
+                            | (this->value_[i + bytes + 1] >> 4);
+        }
       std::memset (this->value_ + 15 - bytes, 0, bytes);
       this->value_[15] &= 0xf;
       shifted = 2 * bytes + 1;
@@ -1215,11 +1327,15 @@ int ACE_CDR::Fixed::lshift (int digits)
 
   this->digits_ += static_cast<Octet> (shifted);
   if (this->digits_ > MAX_DIGITS)
-    this->digits_ = MAX_DIGITS;
+    {
+      this->digits_ = MAX_DIGITS;
+    }
 
   this->scale_ += static_cast<Octet> (shifted);
   if (this->scale_ > MAX_DIGITS)
-    this->scale_ = MAX_DIGITS;
+    {
+      this->scale_ = MAX_DIGITS;
+    }
 
   return shifted;
 }
@@ -1227,7 +1343,9 @@ int ACE_CDR::Fixed::lshift (int digits)
 ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
 {
   if (!this->sign () && rhs.sign ())
-    return *this += -rhs;
+    {
+      return *this += -rhs;
+    }
 
   if (this->sign () && !rhs.sign ())
     {
@@ -1241,7 +1359,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
 
   Iterator lhs_iter = this->begin ();
   if (this->scale_ > rhs.scale_)
-    lhs_iter += this->scale_ - rhs.scale_;
+    {
+      lhs_iter += this->scale_ - rhs.scale_;
+    }
 
   bool borrow = false;
   for (; rhs_iter != rhs.end (); ++lhs_iter, ++rhs_iter)
@@ -1266,7 +1386,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
       *lhs_iter = 9;
 
   if (borrow)
-    return *this = -(rhs - before);
+    {
+      return *this = -(rhs - before);
+    }
 
   this->ltrim ();
   return *this;
@@ -1276,9 +1398,13 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
 {
   Fixed result = *this;
   if (!result.sign () && rhs.sign ())
-    result.value_[15] = (result.value_[15] & 0xf0) | NEGATIVE;
+    {
+      result.value_[15] = (result.value_[15] & 0xf0) | NEGATIVE;
+    }
   else if (result.sign () && rhs.sign ())
-    result.value_[15] = (result.value_[15] & 0xf0) | POSITIVE;
+    {
+      result.value_[15] = (result.value_[15] & 0xf0) | POSITIVE;
+    }
 
   result.ltrim ();
   Fixed right = rhs;
@@ -1291,7 +1417,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
     {
       for (int row = (std::max) (0, col - result.digits_ + 1);
            row < (std::min) (col + 1, int (right.digits_)); ++row)
-        carry += result.digit (col - row) * right.digit (row);
+        {
+          carry += result.digit (col - row) * right.digit (row);
+        }
       temp[col] = carry % 10;
       carry /= 10;
     }
@@ -1300,9 +1428,13 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
   // digits before reducing it to the 31-digit stored representation.
   int significant = result.digits_ + right.digits_;
   while (significant > 1 && temp[significant - 1] == 0)
-    --significant;
+    {
+      --significant;
+    }
   if (significant - result.scale_ - right.scale_ > MAX_DIGITS)
-    throw std::overflow_error ("ACE_CDR::Fixed multiplication exceeds 31 integer digits");
+    {
+      throw std::overflow_error ("ACE_CDR::Fixed multiplication exceeds 31 integer digits");
+    }
 
   result.scale_ += right.scale_;
   // Leading zeroes in the temporary do not need storage, but fractional
@@ -1315,13 +1447,19 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
       digit_offset = result.digits_ - MAX_DIGITS;
       result.digits_ = MAX_DIGITS;
       if (result.scale_ >= digit_offset)
-        result.scale_ -= static_cast<Octet> (digit_offset);
+        {
+          result.scale_ -= static_cast<Octet> (digit_offset);
+        }
       else
-        result.scale_ = 0;
+        {
+          result.scale_ = 0;
+        }
     }
 
   for (int i = 0; i < result.digits_; ++i)
-    result.digit (i, temp[i + digit_offset]);
+    {
+      result.digit (i, temp[i + digit_offset]);
+    }
 
   result.ltrim ();
   return *this = result;
@@ -1330,16 +1468,22 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
 ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
 {
   if (!rhs)
-    return *this;
+    {
+      return *this;
+    }
 
   // A quotient with 32 integer digits cannot be stored.  Compare the
   // unscaled digits at a common scale before changing either operand.
   int lhs_high = this->digits_ - 1;
   while (lhs_high >= 0 && this->digit (lhs_high) == 0)
-    --lhs_high;
+    {
+      --lhs_high;
+    }
   int rhs_high = rhs.digits_ - 1;
   while (rhs_high >= 0 && rhs.digit (rhs_high) == 0)
-    --rhs_high;
+    {
+      --rhs_high;
+    }
 
   if (lhs_high >= 0 && rhs_high >= 0)
     {
@@ -1367,11 +1511,15 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
             }
         }
       if (overflow)
-        throw std::overflow_error ("ACE_CDR::Fixed division exceeds 31 integer digits");
+        {
+          throw std::overflow_error ("ACE_CDR::Fixed division exceeds 31 integer digits");
+        }
     }
 
   if (rhs.scale_ && rhs.scale_ <= this->scale_)
-    this->scale_ -= rhs.scale_;
+    {
+      this->scale_ -= rhs.scale_;
+    }
   else if (rhs.scale_)
     {
       const Octet shifted = static_cast<Octet> (this->lshift (rhs.scale_ - this->scale_));
@@ -1386,9 +1534,13 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
   this->ltrim ();
 
   if (!this->sign () && rhs.sign ())
-    this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+    {
+      this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+    }
   else if (this->sign () && rhs.sign ())
-    this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
+    {
+      this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
+    }
 
   static const Fixed one = from_integer (LongLong (1)),
     two = from_integer (LongLong (2)),
@@ -1396,7 +1548,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
     five = from_integer (LongLong (5));
 
   if (rhs_no_scale == one)
-    return *this;
+    {
+      return *this;
+    }
 
   // Most sig digit of rhs must be >= 5
   switch (rhs_no_scale.digit (rhs_no_scale.digits_ - 1))
@@ -1414,7 +1568,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
 
   bool const neg = this->sign ();
   if (neg)
-    this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
+    {
+      this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
+    }
 
   Fixed r;
   Fixed q = this->div_helper2 (rhs_no_scale, r);
@@ -1446,25 +1602,35 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
 ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
 {
   if (this->digits_ < rhs.digits_)
-    r = *this;
+    {
+      r = *this;
+    }
   else if (this->digits_ == rhs.digits_)
     if (*this < rhs)
-      r = *this;
+      {
+        r = *this;
+      }
     else
       {
         r = *this - rhs;
         return from_integer (LongLong (1));
       }
   else if (this->digits_ == rhs.digits_ + 1)
-    return this->div_helper1 (rhs, r);
+    {
+      return this->div_helper1 (rhs, r);
+    }
   else
     {
       int const dig = this->digits_ - rhs.digits_ - 1;
       Fixed top = *this, bot = *this; // split with bot having dig digits
       for (int i = 0; i < dig; ++i)
-        top.digit (i, 0);
+        {
+          top.digit (i, 0);
+        }
       for (int i = dig; i < this->digits_; ++i)
-        bot.digit (i, 0);
+        {
+          bot.digit (i, 0);
+        }
       bot.digits_ = static_cast<Octet> (dig);
       top.scale_ += bot.digits_;
       top.normalize (this->scale_);
@@ -1482,12 +1648,16 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (Fixed const &rhs, Fixed &r) const
 {
   static const Fixed ten = from_integer (LongLong (10));
   if (*this >= rhs * ten)
-    return ten + (*this - rhs * ten).div_helper1 (rhs, r);
+    {
+      return ten + (*this - rhs * ten).div_helper1 (rhs, r);
+    }
 
   int q = (this->digit (this->digits_ - 1) * 10 +
            this->digit (this->digits_ - 2)) / rhs.digit (rhs.digits_ - 1);
   if (q > 9)
-    q = 9;
+    {
+      q = 9;
+    }
   Fixed t = from_integer (LongLong (q)) * rhs;
   t.scale_ = this->scale_;
   for (int i = 0; i < 2 && t > *this; ++i)
@@ -1505,7 +1675,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::join (int digits, Fixed const &bot) const
   Fixed res = bot;
   res.digits_ = static_cast<Octet> (this->digits_ + digits);
   for (int i = digits; i < MAX_DIGITS && i - digits < this->digits_; ++i)
-    res.digit (i, this->digit (i - digits));
+    {
+      res.digit (i, this->digit (i - digits));
+    }
   return res;
 }
 
@@ -1549,7 +1721,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-- ()
     }
   else
     {
-      Fixed before = *this;
+      Fixed const before = *this;
       Iterator iter = this->begin ();
       iter += this->scale_;
       for (; iter != this->end (); ++iter)
@@ -1602,7 +1774,9 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
 {
   Fixed const &lhs = *this;
   if (lhs.sign () != rhs.sign ())
-    return lhs.sign ();
+    {
+      return lhs.sign ();
+    }
 
   // signs of lhs and rhs are the same so lhs < rhs reduces to:
   // if positive, |lhs| < |rhs|
@@ -1612,7 +1786,9 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
     &b = lhs.sign () ? lhs : rhs;
 
   if (a.scale_ == b.scale_)
-    return ACE_OS::memcmp (a.value_, b.value_, sizeof a.value_) < 0;
+    {
+      return ACE_OS::memcmp (a.value_, b.value_, sizeof a.value_) < 0;
+    }
 
   int const a_int_dig = a.digits_ - a.scale_, b_int_dig = b.digits_ - b.scale_;
 
@@ -1620,13 +1796,17 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
     {
       for (int i = 1; i <= a_int_dig - b_int_dig; ++i)
         if (a.digit (a.digits_ - i))
-          return false;
+          {
+            return false;
+          }
     }
   else if (a_int_dig < b_int_dig)
     {
       for (int i = 1; i <= b_int_dig - a_int_dig; ++i)
         if (b.digit (b.digits_ - i))
-          return true;
+          {
+            return true;
+          }
     }
 
   int const common_frac = (std::min) (a.scale_, b.scale_),
@@ -1636,15 +1816,21 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
 
   for (int i = 1; i <= common_dig; ++i)
     if (a.digit (a_off + common_dig - i) < b.digit (b_off + common_dig - i))
-      return true;
+      {
+        return true;
+      }
 
   for (int i = 1; i <= a_off; ++i)
     if (a.digit (a_off - i))
-      return false;
+      {
+        return false;
+      }
 
   for (int i = 1; i <= b_off; ++i)
     if (b.digit (b_off - i))
-      return true;
+      {
+        return true;
+      }
 
   return false;
 }
@@ -1653,10 +1839,14 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
 {
   Fixed const &lhs = *this;
   if (lhs.sign () != rhs.sign ())
-    return false;
+    {
+      return false;
+    }
 
   if (lhs.scale_ == rhs.scale_)
-    return 0 == ACE_OS::memcmp (lhs.value_, rhs.value_, sizeof lhs.value_);
+    {
+      return 0 == ACE_OS::memcmp (lhs.value_, rhs.value_, sizeof lhs.value_);
+    }
 
   ACE_CDR::Fixed const &more = (lhs.scale_ > rhs.scale_) ? lhs : rhs,
     &fewer = (lhs.scale_ > rhs.scale_) ? rhs : lhs;

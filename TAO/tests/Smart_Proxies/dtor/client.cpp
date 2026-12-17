@@ -38,7 +38,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     CORBA::Object_var obj = orb->string_to_object (ior);
 
@@ -68,11 +70,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Boolean ne =
         server->_non_existent();
       if (ne)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Not a Messenger object reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Not a Messenger object reference\n"),
+                            1);
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG,"Successfully called _non_existent()\n"));
+      }
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
         server->shutdown ();
@@ -80,7 +86,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The following sleep is a hack to make sure the above oneway
       // request gets sent before we exit. Otherwise, at least on
       // Windows XP, the server may not even get the request.
-      ACE_Time_Value tv (0, 100000);
+      ACE_Time_Value const tv (0, 100000);
       ACE_OS::sleep (tv);
     }
     // here we should get the smart proxy destructor printout

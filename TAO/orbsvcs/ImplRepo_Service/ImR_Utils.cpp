@@ -93,7 +93,9 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
       ret[idx].value = "";
 
       if ((start = entry.find (NAMETAG)) == ACE_CString::npos)
+      {
         continue;
+      }
       start += NAMETAG.length();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
       {
@@ -103,7 +105,9 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
 
 
       if ((start = entry.find (VALTAG, pos)) == ACE_CString::npos)
+      {
         continue;
+      }
       start += VALTAG.length ();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
       {
@@ -156,7 +160,9 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
       ret[idx] = "";
 
       if ((start = entry.find (NAMETAG)) == ACE_CString::npos)
+      {
         continue;
+      }
       start += NAMETAG.length();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
       {

@@ -61,21 +61,27 @@ Reference_Counted_Event_Handler::Reference_Counted_Event_Handler (int expected_n
     (ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Reference count in Reference_Counted_Event_Handler() is %d\n",
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Reference count in Reference_Counted_Event_Handler() is %d\n",
+                  this->reference_count_.load ()));
+    }
 }
 
 Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Reference count in ~Reference_Counted_Event_Handler() is %d\n",
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Reference count in ~Reference_Counted_Event_Handler() is %d\n",
+                  this->reference_count_.load ()));
+    }
 
   if (this->expected_number_of_handle_close_calls_ != -1)
-    ACE_TEST_ASSERT (this->number_of_handle_close_calls_ ==
-                this->expected_number_of_handle_close_calls_);
+    {
+      ACE_TEST_ASSERT (this->number_of_handle_close_calls_ ==
+                  this->expected_number_of_handle_close_calls_);
+    }
 }
 
 int
@@ -83,10 +89,12 @@ Reference_Counted_Event_Handler::handle_timeout (ACE_Time_Value const &,
                                                  void const *arg)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %d\n",
-                static_cast<char const *> (arg),
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %d\n",
+                  static_cast<char const *> (arg),
+                  this->reference_count_.load ()));
+    }
 
   return 0;
 }
@@ -96,12 +104,14 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
                                                ACE_Reactor_Mask masks)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
-                "Reference count is %d\n",
-                handle,
-                masks,
-                this->reference_count_.load ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
+                  "Reference count is %d\n",
+                  handle,
+                  masks,
+                  this->reference_count_.load ()));
+    }
 
   ++this->number_of_handle_close_calls_;
 
@@ -178,9 +188,13 @@ cancellation (ACE_Timer_Queue &timer_queue,
                             dont_call_handle_close);
 
       if (second_timer)
-        ACE_TEST_ASSERT (result == 2);
+        {
+          ACE_TEST_ASSERT (result == 2);
+        }
       else
+      {
         ACE_TEST_ASSERT (result == 1);
+      }
     }
   else
     {
@@ -362,15 +376,19 @@ public:
 Simple_Event_Handler::Simple_Event_Handler ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Simple_Event_Handler()\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Simple_Event_Handler()\n"));
+    }
 }
 
 Simple_Event_Handler::~Simple_Event_Handler ()
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "~Simple_Event_Handler()\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "~Simple_Event_Handler()\n"));
+    }
 }
 
 int
@@ -378,9 +396,11 @@ Simple_Event_Handler::handle_timeout (ACE_Time_Value const &,
                                       void const *arg)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Simple_Event_Handler::handle_timeout() for arg = %C\n",
-                static_cast<char const *> (arg)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Simple_Event_Handler::handle_timeout() for arg = %C\n",
+                  static_cast<char const *> (arg)));
+    }
   return 0;
 }
 
@@ -389,10 +409,12 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
                                     ACE_Reactor_Mask masks)
 {
   if (debug)
-    ACE_DEBUG ((LM_DEBUG,
-                "Simple_Event_Handler::handle_close() called with handle = %H and masks = %d.\n",
-                handle,
-                masks));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Simple_Event_Handler::handle_close() called with handle = %H and masks = %d.\n",
+                  handle,
+                  masks));
+    }
 
   delete this;
 

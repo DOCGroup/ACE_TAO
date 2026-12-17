@@ -87,8 +87,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (my_argc, my_argv.argv ());
 
       // check if custom policy installed in ORB
-      ACE_Time_Value tv_hr = ACE_High_Res_Timer::gettimeofday_hr ();
-      ACE_Time_Value tv_orb = orb->orb_core ()->reactor ()->timer_queue ()->gettimeofday ();
+      ACE_Time_Value const tv_hr = ACE_High_Res_Timer::gettimeofday_hr ();
+      ACE_Time_Value const tv_orb = orb->orb_core ()->reactor ()->timer_queue ()->gettimeofday ();
       ACE_Time_Value tv_diff = tv_orb - tv_hr;
       // The custom policy gives an offset of +10s
       if (tv_diff.sec () != 10)
@@ -102,9 +102,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -118,9 +120,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // trigger in 2 seconds
       if (!test_handler.trigger_in (ACE_Time_Value (2, 0)))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Unable to schedule trigger.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Unable to schedule trigger.\n"),
+                            1);
+        }
 
       // run for max. 4 seconds
       ACE_Time_Value timeout (4, 0);

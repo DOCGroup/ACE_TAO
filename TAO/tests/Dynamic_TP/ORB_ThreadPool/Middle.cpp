@@ -54,9 +54,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Middle panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Middle panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -68,9 +70,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Sleeper_var sleeper = Test::Sleeper::_narrow (obj.in ());
 
       if (CORBA::is_nil (sleeper.in()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Middle panic: nil sleeper reference\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Middle panic: nil sleeper reference\n"),
+                            1);
+        }
 
 
       Middle_i *test_impl;

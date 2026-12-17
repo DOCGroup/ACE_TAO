@@ -57,9 +57,13 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
   }
 
   if (size == (unsigned int)-1)
+  {
     size = z;
+  }
   if (size > z)
+  {
     size = z;
+  }
 
   char *ptr = (char *)dotted_oid_string;;
   if (size < z) {
@@ -72,7 +76,9 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
 
   size_t byte_counter {};
   if (StrToOid( (char *) ptr, &smival.value.oid, byte_counter) < 0)
+  {
     set_invalid();
+  }
   if (ptr != dotted_oid_string)
     delete [] ptr;
 }
@@ -153,7 +159,9 @@ Oid& Oid::operator=( Oid const &oid)
 {
   // protect against assignment from self
   if (this == std::addressof (oid))
+  {
       return *this;
+  }
 
   set_invalid();
 
@@ -201,7 +209,9 @@ Oid& Oid::operator+=( char const *a)
   unsigned long n;
 
   if (!a)
+  {
     return *this;
+  }
 
   if ( *a=='.')
     a++;
@@ -426,7 +436,9 @@ Oid& Oid::operator+=( Oid const &o)
   SmiLPUINT32 new_oid;
 
   if (o.smival.value.oid.len == 0)
-    return *this;
+    {
+      return *this;
+    }
 
   ACE_NEW_RETURN(new_oid,
         SmiUINT32[ smival.value.oid.len + o.smival.value.oid.len], *this);
@@ -474,7 +486,9 @@ char const * Oid::to_string()
   size_t how_many {};
   if ( valid() && iv_str != 0)
     if (OidToStr(&smival.value.oid,n,iv_str, how_many) < 0)
-      return "ERROR: Oid::OidToStr failed";
+      {
+        return "ERROR: Oid::OidToStr failed";
+      }
   return iv_str;
 }
 
@@ -482,7 +496,9 @@ char const * Oid::to_string()
 int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
 {
   if (how_many == 0)
-     return 0;
+    {
+      return 0;
+    }
   else
   if (how_many == (size_t)-1)
      how_many = length();
@@ -533,11 +549,15 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
     number = 0;
     // skip over the dot
     if (*string=='.')
+    {
         string++;
+    }
 
             // grab a digit token and convert it to a long int
     while (ACE_OS::ace_isdigit(*string))
-      number=number*10 + *(string++)-'0';
+      {
+        number=number*10 + *(string++)-'0';
+      }
 
                 // check for invalid chars
     if (*string!=0 && *string!='.') {
@@ -574,7 +594,9 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 {
   // check source len ! zero
   if (srcOid->len == 0)
+  {
     return -1;
+  }
 
   // copy source to destination
   ACE_OS::memcpy((SmiLPBYTE) dstOid->ptr,
@@ -626,9 +648,13 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
   // if we truncated the len then these may not be equal
   if (reduced_len) {
     if (this->smival.value.oid.len < o.smival.value.oid.len)
-      return -1;
+      {
+        return -1;
+      }
     if (this->smival.value.oid.len > o.smival.value.oid.len)
-      return 1;
+      {
+        return 1;
+      }
   }
   return 0;                                 // equal
 
@@ -646,21 +672,29 @@ int Oid::right_comparison( const unsigned long n, Oid const &o) const
    // of sub-ids to comparison else the argument Oid is
    // less than THIS
    if ( o.length() < n)
+   {
       return -1;
+   }
 
    // also can't compare argument oid for sub-ids which
    // THIS does not have
    if ( this->length() < n)
+   {
       return -1;
+   }
 
    int start = (int) this->length();
    int end = (int) start - (int) n;
    for ( int z=start;z< end;z--)
    {
        if ( o.smival.value.oid.ptr[z] < this->smival.value.oid.ptr[z])
+       {
           return -1;
+       }
        if ( o.smival.value.oid.ptr[z] > this->smival.value.oid.ptr[z])
+       {
           return 1;
+       }
    }
 
    return 0;   // they are equal
@@ -686,13 +720,17 @@ int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
 
   // verify there is something to copy
   if (srcOid->len == 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // loop through and build up a string
   for (index=0; index < srcOid->len; index++) {
     // convert data element to a string
     if (ACE_OS::sprintf( szNumber,"%lu", srcOid->ptr[index]) == -1)
-      return -1;
+      {
+        return -1;
+      }
 
     // verify len is not over
     if (totLen + std::strlen (szNumber) + 1 >= size)
@@ -717,7 +755,9 @@ SnmpSyntax& Oid::operator=( SnmpSyntax &val)
 {
   // protect against assignment from self
   if (this == std::addressof (val))
+  {
     return *this;
+  }
 
   // blow away old value
   smival.value.oid.len = 0;

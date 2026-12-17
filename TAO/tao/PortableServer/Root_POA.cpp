@@ -913,7 +913,7 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
       // and is released in the complete_destruction_i method, we are
       // trying to keep the poa still around by doing a duplicate of
       // it. (a hack).
-      PortableServer::POA_var poa = PortableServer::POA::_duplicate (this);
+      PortableServer::POA_var const poa = PortableServer::POA::_duplicate (this);
 
       this->complete_destruction_i ();
 
@@ -1081,7 +1081,9 @@ TAO_Root_POA::add_ior_component_to_profile (
   // supposed to throw a CORBA::BAD_PARAM exception if no profile
   // matched the given ProfileId.
   if (found_profile == false)
-    throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 29, CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 29, CORBA::COMPLETED_NO);
+    }
 }
 
 void
@@ -1405,7 +1407,7 @@ bool
 TAO_Root_POA::is_poa_generated (CORBA::Object_ptr reference,
                                 PortableServer::ObjectId &system_id)
 {
-  TAO::ObjectKey_var key = reference->_key ();
+  TAO::ObjectKey_var const key = reference->_key ();
 
   TAO_Object_Adapter::poa_name poa_system_name;
   CORBA::Boolean is_root {};
@@ -1573,7 +1575,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
   CORBA::ULong starting_at = TAO_OBJECTKEY_PREFIX_SIZE;
 
   // Check the root indicator.
-  char root_key_type = key_data[starting_at];
+  char const root_key_type = key_data[starting_at];
   if (root_key_type == TAO_Root_POA::root_key_char ())
     {
       is_root = true;
@@ -1592,7 +1594,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
   starting_at += TAO_Root_POA::root_key_type_length ();
 
   // Check the system id indicator.
-  char system_id_key_type = key_data[starting_at];
+  char const system_id_key_type = key_data[starting_at];
   if (system_id_key_type == TAO_Root_POA::system_id_key_char ())
     {
       is_system_id = true;
@@ -1611,7 +1613,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
   starting_at += TAO_Root_POA::system_id_key_type_length ();
 
   // Check the persistence indicator
-  char persistent_key_type = key_data[starting_at];
+  char const persistent_key_type = key_data[starting_at];
   if (persistent_key_type == TAO_Root_POA::persistent_key_char ())
     {
       is_persistent = true;

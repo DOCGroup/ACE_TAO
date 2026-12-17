@@ -41,7 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -66,8 +68,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       request->invoke ();
 
-      CORBA::NamedValue_ptr results = request->result ();
-      CORBA::Any * obj_any = results->value ();
+      CORBA::NamedValue_ptr const results = request->result ();
+      CORBA::Any * const obj_any = results->value ();
 
       CORBA::Object_var obj2 {};
       *obj_any >>= CORBA::Any::to_object (obj2);

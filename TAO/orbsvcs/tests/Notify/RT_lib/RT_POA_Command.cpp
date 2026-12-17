@@ -67,7 +67,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
               // -Lanes lane-count -Lane prio statc_thr dyn_thr
               if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"))))
                 {
-                  int lanecount = ACE_OS::atoi (current_arg);
+                  int const lanecount = ACE_OS::atoi (current_arg);
                   lanes_.length (lanecount);
                   arg_shifter.consume_arg ();
 
@@ -92,8 +92,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
-                                        lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
+                                          lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                            }
                           l_index++;
                         }
                       else
@@ -107,7 +109,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
               if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
                 {
-                  int bandcount = ACE_OS::atoi (current_arg);
+                  int const bandcount = ACE_OS::atoi (current_arg);
                   bands_.length (bandcount);
                   arg_shifter.consume_arg ();
 
@@ -128,8 +130,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                           arg_shifter.consume_arg ();
 
                           if (TAO_debug_level > 0)
-                            ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
-                                        bands_[b_index].low, bands_[b_index].high));
+                            {
+                              ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
+                                          bands_[b_index].low, bands_[b_index].high));
+                            }
                           b_index++;
                         }
                       else
@@ -157,8 +161,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   arg_shifter.consume_arg ();
 
                   if (TAO_debug_level > 0)
-                    ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
-                                this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "ThreadPool parsed - static threads = %d, prio = %d\n",
+                                  this->thread_pool_static_threads_, this->thread_pool_default_priority_));
+                    }
 
                   continue;
                 } /* ThreadPool */
@@ -351,13 +357,15 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
     }
 
   // Add the activation policy
-  int act_index = poa_policy_list.length ();
+  int const act_index = poa_policy_list.length ();
   poa_policy_list.length (act_index + 1);
 
   poa_policy_list[act_index] = activation_policy;
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "creating POA %C\n", POA_name_.c_str ()));
+  }
 
   // Get the POA Manager.
   PortableServer::POAManager_var poa_manager =

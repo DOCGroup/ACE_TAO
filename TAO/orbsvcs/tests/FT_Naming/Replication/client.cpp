@@ -153,10 +153,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             ACE_TEXT_ALWAYS_CHAR (ns1ref));
 
     if (CORBA::is_nil (ns1obj.in ()))
+      {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("invalid ior <%s>\n"),
                                ns1ref),
                               -1);
+      }
     root_context_1 = CosNaming::NamingContext::_narrow (ns1obj.in ());
 
     // Resolve the second name server
@@ -165,10 +167,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             ACE_TEXT_ALWAYS_CHAR (ns2ref));
 
     if (CORBA::is_nil (ns2obj.in ()))
+      {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("invalid ior <%s>\n"),
                                ns2ref),
                               -1);
+      }
     root_context_2 = CosNaming::NamingContext::_narrow (ns2obj.in ());
   }
   catch (CORBA::Exception const & ex)
@@ -353,10 +357,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CosNaming::NamingContext_var result_object =
       CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Problems with resolving wide context ")
-                         ACE_TEXT ("- nil object ref.\n")),
-                         -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Problems with resolving wide context ")
+                           ACE_TEXT ("- nil object ref.\n")),
+                           -1);
+      }
     result_object->destroy();
     root_context_1->unbind (wide2);
 
@@ -373,10 +379,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     result_object =
       CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Problems with resolving deep context ")
-                         ACE_TEXT ("- nil object ref.\n")),
-                         -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Problems with resolving deep context ")
+                           ACE_TEXT ("- nil object ref.\n")),
+                           -1);
+      }
     result_object->destroy();
     root_context_1->unbind (deep);
 
@@ -426,10 +434,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CORBA::Object_var result_obj_ref = root_context_2->resolve (wide);
     Test_Object_var result_object = Test_Object::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Problems with resolving object from ")
-                         ACE_TEXT ("redundant server - nil object ref.\n")),
-                         -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Problems with resolving object from ")
+                           ACE_TEXT ("redundant server - nil object ref.\n")),
+                           -1);
+      }
   }
   catch (CORBA::Exception const & ex)
   {
@@ -457,9 +467,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // expect exception since the context was deleted.
     // Make sure the right exception reason is provided.
     if (ex.why != CosNaming::NamingContext::missing_node)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Wrong exception returned during resolve.\n")),
-                         -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Wrong exception returned during resolve.\n")),
+                           -1);
+      }
   }
   catch (CORBA::Exception const & ex)
     {
@@ -478,10 +490,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CosNaming::NamingContext_var result_object =
       CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Problems with resolving wide context from ")
-                      ACE_TEXT ("redundant server - nil object ref.\n")),
-                      -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                        ACE_TEXT ("Problems with resolving wide context from ")
+                        ACE_TEXT ("redundant server - nil object ref.\n")),
+                        -1);
+      }
   }
   catch (CosNaming::NamingContext::NotFound const &)
     {
@@ -561,10 +575,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CosNaming::NamingContext_var result_object =
       CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Problems with resolving deep context from ")
-                      ACE_TEXT ("redundant server - nil object ref.\n")),
-                      -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                        ACE_TEXT ("Problems with resolving deep context from ")
+                        ACE_TEXT ("redundant server - nil object ref.\n")),
+                        -1);
+      }
   }
   catch (CORBA::Exception const & ex)
   {

@@ -24,7 +24,7 @@ Client_Task::svc ()
         this->corb_->string_to_object (input_);
 
       // Try to narrow the object reference to a test reference.
-      test_var test = test::_narrow (tmp.in ());
+      test_var const test = test::_narrow (tmp.in ());
       if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
@@ -39,7 +39,7 @@ Client_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try
         {
-           CORBA::String_var the_string = test->get_string ();
+           CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
              {
                ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",

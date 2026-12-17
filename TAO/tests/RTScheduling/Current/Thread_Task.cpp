@@ -22,13 +22,13 @@ Thread_Task::activate_task (int thr_count)
 
       active_thread_count_ = thr_count;
 
-      CORBA::Object_var current_obj = this->orb_->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = this->orb_->resolve_initial_references ("RTScheduler_Current");
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
       char const * name {};
-      CORBA::Policy_ptr sched_param {};
-      CORBA::Policy_ptr implicit_sched_param {};
+      CORBA::Policy_ptr const sched_param {};
+      CORBA::Policy_ptr const implicit_sched_param {};
 
       try
         {
@@ -76,9 +76,11 @@ Thread_Task::activate_task (int thr_count)
                       thr_count) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
+                            -1);
+        }
     }
   return 0;
 }
@@ -89,8 +91,8 @@ Thread_Task::svc ()
   try
     {
       char const * name {};
-      CORBA::Policy_ptr sched_param {};
-      CORBA::Policy_ptr implicit_sched_param {};
+      CORBA::Policy_ptr const sched_param {};
+      CORBA::Policy_ptr const implicit_sched_param {};
 
       this->current_->begin_scheduling_segment ("Fellowship of the Rings",
                                                 sched_param,

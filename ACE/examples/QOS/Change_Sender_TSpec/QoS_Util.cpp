@@ -56,9 +56,11 @@ QoS_Util::parse_args ()
               this->protocol_ = IPPROTO_UDP;
             }
           else
-            ACE_DEBUG ((LM_DEBUG,
-                        "Unknown protocol specified\n"
-                        "UDP assumed\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Unknown protocol specified\n"
+                          "UDP assumed\n"));
+            }
         break;
       case 'P': // sender source port.
         this->source_port_ = ACE_OS::atoi (get_opts.opt_arg ());

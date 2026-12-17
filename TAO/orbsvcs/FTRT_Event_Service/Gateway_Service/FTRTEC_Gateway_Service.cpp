@@ -31,7 +31,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'i':
         {
-          CORBA::Object_var obj = orb->string_to_object (get_opt.opt_arg ());
+          CORBA::Object_var const obj = orb->string_to_object (get_opt.opt_arg ());
           ftec = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
@@ -54,7 +54,9 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 
       if (CORBA::is_nil (ftec.in ()))
+      {
         ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
+      }
     }
   }
   catch (CORBA::Exception const&){
@@ -70,7 +72,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) == -1)
+    {
       return 1;
+    }
 
     PortableServer::POA_var
       root_poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");

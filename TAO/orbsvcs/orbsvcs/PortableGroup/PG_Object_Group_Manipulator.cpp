@@ -105,7 +105,7 @@ int TAO::PG_Object_Group_Manipulator::set_primary (
       PortableGroup::ObjectGroup_ptr group,
       CORBA::Object_ptr new_primary) const
 {
-  int sts = this->iorm_->is_primary_set (prop, group);
+  int const sts = this->iorm_->is_primary_set (prop, group);
   if (sts)
   {
     (void)this->iorm_->remove_primary_tag (prop, group);

@@ -41,7 +41,9 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                    1,
                                    FTP_SERVER::instance ()->file ());
       if (result == 0)
+      {
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Server_Flow_Handler::fwrite failed\n"),-1);
+      }
       frame = frame->cont ();
     }
   return 0;
@@ -74,14 +76,18 @@ Server::init (int argc,
 
       int result = this->parse_args (argc, argv);
       if (result == -1)
+      {
         ACE_ERROR_RETURN  ((LM_ERROR,"parse args failed\n"),-1);
+      }
       // Initialize the naming services
 
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            -1);
+        }
 
       // Register the video mmdevice object with the ORB
       ACE_NEW_RETURN (this->mmdevice_,
@@ -201,10 +207,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   result = FTP_SERVER::instance ()->init (argc, argv);
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::init failed\n"),1);
+  }
   result = FTP_SERVER::instance ()->run ();
   if (result < 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,"FTP_SERVER::run failed\n"),1);
+  }
 
   FTP_SERVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

@@ -58,7 +58,7 @@ TAO_EC_Disjunction_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_
        i != end;
        ++i)
     {
-      int n = (*i)->filter (event, qos_info);
+      int const n = (*i)->filter (event, qos_info);
       if (n != 0)
       {
         return n;
@@ -76,7 +76,7 @@ TAO_EC_Disjunction_Filter::filter_nocopy (RtecEventComm::EventSet& event,
        i != end;
        ++i)
     {
-      int n = (*i)->filter (event, qos_info);
+      int const n = (*i)->filter (event, qos_info);
       if (n != 0)
       {
         return n;
@@ -125,7 +125,7 @@ TAO_EC_Disjunction_Filter::max_event_size () const
        i != end;
        ++i)
     {
-      CORBA::ULong m = (*i)->max_event_size ();
+      CORBA::ULong const m = (*i)->max_event_size ();
       if (n < m)
       {
         n = m;

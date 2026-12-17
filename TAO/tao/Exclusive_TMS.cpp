@@ -39,9 +39,11 @@ TAO_Exclusive_TMS::request_id ()
     }
 
   if (TAO_debug_level > 4)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::request_id - [%d]\n"),
-                this->request_id_generator_));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::request_id - [%d]\n"),
+                  this->request_id_generator_));
+    }
 
   return this->request_id_generator_;
 }

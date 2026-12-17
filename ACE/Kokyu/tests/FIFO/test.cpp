@@ -125,7 +125,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   if (disp->dispatch (&cmd1, qos1) == -1 ||
       disp->dispatch (&cmd2, qos2) == -1 ||
       disp->dispatch (&cmd3, qos3) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "Error in dispatching command object\n"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error in dispatching command object\n"), -1);
+    }
 
   if (disp->activate () == -1)
     {

@@ -29,7 +29,7 @@ TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operatio
                   TAO::CSD::TP_Custom_Synch_Request(op, servant_state.in ()),
                   REQUEST_REJECTED);
 
-  TAO::CSD::TP_Custom_Synch_Request_Handle request = req_ptr;
+  TAO::CSD::TP_Custom_Synch_Request_Handle const request = req_ptr;
 
   if (!this->dtp_task_.add_request (request.in ()))
     {
@@ -53,7 +53,7 @@ TAO_DTP_POA_Strategy::custom_asynch_request (
                   TAO::CSD::TP_Custom_Asynch_Request (op, servant_state.in ()),
                   REQUEST_REJECTED);
 
-  TAO::CSD::TP_Custom_Asynch_Request_Handle request = req_ptr;
+  TAO::CSD::TP_Custom_Asynch_Request_Handle const request = req_ptr;
 
   return (this->dtp_task_.add_request (request.in ()))
             ? REQUEST_DISPATCHED : REQUEST_REJECTED;
@@ -131,7 +131,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
   // before queuing the request and thus avoid delaying the client.
   // This is a problem if the servant ends up throwing a Location Forward
   // exception. If necessary, add an override config option here.
-  CORBA::Boolean early_sync = true;
+  CORBA::Boolean const early_sync = true;
   server_request.is_queued (early_sync);
   server_request.sync_before_dispatch ();
 
@@ -150,7 +150,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
                                                servant_state.in ()),
                   TAO::CSD::Strategy_Base::DISPATCH_REJECTED);
 
-  TAO::CSD::TP_Remote_Request_Handle request = req_ptr;
+  TAO::CSD::TP_Remote_Request_Handle const request = req_ptr;
 
   // Hand the request object to our task so that it can add the request
   // to its "request queue".
@@ -176,8 +176,8 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
   TAO::CSD::TP_Servant_State::HandleType servant_state =
                         this->get_servant_state (servant);
 
-  bool is_sync_with_server = server_request.sync_with_server ();
-  bool is_synchronous      = server_request.response_expected ();
+  bool const is_sync_with_server = server_request.sync_with_server ();
+  bool const is_synchronous = server_request.response_expected ();
 
   TAO::CSD::TP_Collocated_Synch_Request_Handle
     synch_request;

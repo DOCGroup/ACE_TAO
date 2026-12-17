@@ -125,7 +125,7 @@ Policy_Tester::create_objects ()
   poa_policy_list.length (3);
 
   // Create the priority policy using the RT-ORB.
-  RTCORBA::Priority priority = this->rt_poa_properties_->priority ();
+  RTCORBA::Priority const priority = this->rt_poa_properties_->priority ();
   poa_policy_list[0] =
     this->rt_orb_->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
                                                  priority);
@@ -181,7 +181,7 @@ Policy_Tester::create_objects ()
                         "Unable to create Object!\n"))
     return -1;
 
-  Counter_var base_object = Counter::_narrow (object.in ());
+  Counter_var const base_object = Counter::_narrow (object.in ());
 
   if (!check_reference (base_object.in(),
                         "Unable to create a Object!\n"))
@@ -220,7 +220,7 @@ Policy_Tester::create_objects ()
                         "Unable to create a Counter Object!\n"))
     return -1;
 
-  Counter_var over_object = Counter::_narrow (object.in ());
+  Counter_var const over_object = Counter::_narrow (object.in ());
 
   if (!check_reference (over_object.in(),
                         "Unable to create Object!\n"))

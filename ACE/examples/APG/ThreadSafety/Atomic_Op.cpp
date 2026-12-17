@@ -48,7 +48,9 @@ public:
                     itemNo.value ()));
 
         if (check_termination (itemNo.value ()))
+        {
           break;
+        }
       }
 
     return 0;

@@ -193,10 +193,14 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Queue_T (FUNC
   ACE_TRACE ("ACE_Timer_Queue_T::ACE_Timer_Queue_T");
 
   if (!freelist)
-    ACE_NEW (free_list_,
-             (ACE_Locked_Free_List<ACE_Timer_Node_T<TYPE>,ACE_Null_Mutex>));
+    {
+      ACE_NEW (free_list_,
+               (ACE_Locked_Free_List<ACE_Timer_Node_T<TYPE>,ACE_Null_Mutex>));
+    }
   else
-    free_list_ = freelist;
+    {
+      free_list_ = freelist;
+    }
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
@@ -346,7 +350,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recompute_next_abs_inte
       // Compute the span between the current time and when
       // the timer would have expired in the past (and
       // normalize to microseconds).
-      ACE_Time_Value old_diff = cur_time - expired->get_timer_value ();
+      ACE_Time_Value const old_diff = cur_time - expired->get_timer_value ();
       ACE_UINT64 old_diff_usec;
       old_diff.to_usec (old_diff_usec);
 

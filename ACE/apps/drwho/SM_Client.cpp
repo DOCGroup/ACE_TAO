@@ -14,9 +14,13 @@ SM_Client::demux (char *packet,
                   int &packet_length)
 {
   if (this->pm_client->decode (packet, packet_length) < 0)
-    return -1;
+    {
+      return -1;
+    }
   else
+  {
     return 1;
+  }
 }
 
 // Call-back function that invokes the appropriate encode function.
@@ -54,7 +58,9 @@ SM_Client::mux (char *packet, int &packet_length)
     }
 
   if (this->pm_client->encode (packet, packet_length) < 0)
+  {
     return -1;
+  }
   return 1;
 }
 

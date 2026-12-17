@@ -182,32 +182,50 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
   int result = ACE_Select_Reactor::register_handler_i (handle,
                                                        handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   int condition {};
 
 #if !defined ACE_WIN32
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, TK_WRITABLE);
+    {
+      ACE_SET_BITS (condition, TK_WRITABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, TK_EXCEPTION);
+    {
+      ACE_SET_BITS (condition, TK_EXCEPTION);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
     }
 #else
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, TK_WRITABLE);
+    {
+      ACE_SET_BITS (condition, TK_WRITABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN (-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, TK_READABLE);
+    {
+      ACE_SET_BITS (condition, TK_READABLE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
@@ -341,7 +359,9 @@ void
 ACE_TkReactor::reset_timeout ()
 {
   if (this->timeout_)
-    ::Tk_DeleteTimerHandler (this->timeout_);
+    {
+      ::Tk_DeleteTimerHandler (this->timeout_);
+    }
   timeout_ = 0;
 
   ACE_Time_Value *max_wait_time =

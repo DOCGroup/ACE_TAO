@@ -120,7 +120,7 @@ Dispatcher_Task::svc ()
       Dispatch_Command* command = qitem->command ();
 
       ACE_ASSERT(command != 0);
-      int result = command->execute ();
+      int const result = command->execute ();
 
       if (command->can_be_deleted ())
       {
@@ -130,7 +130,9 @@ Dispatcher_Task::svc ()
       ACE_Message_Block::release (mb);
 
       if (result == -1)
+      {
         done = 1;
+      }
     }
   return 0;
 }

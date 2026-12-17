@@ -54,7 +54,9 @@ TestEventConsumer_i::push (CORBA::Any const &data)
           {
             ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->mtx_);
             while (!this->shutdown_)
+            {
               this->cond_.wait ();
+            }
           }
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push Done\n")
                       ));

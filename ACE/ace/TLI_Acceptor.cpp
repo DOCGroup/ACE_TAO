@@ -160,8 +160,10 @@ open_new_endpoint (ACE_HANDLE listen_handle,
 #endif /* I_PUSH */
 
   if (fd == ACE_INVALID_HANDLE)
-    ACE_OS::t_snddis (listen_handle,
-                      callp);
+    {
+      ACE_OS::t_snddis (listen_handle,
+                        callp);
+    }
   return fd;
 }
 
@@ -509,13 +511,17 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
     }
 
   if (udata != 0)
-    ACE_OS::memcpy ((void *) &req->callp_->udata,
-                    (void *) udata,
-                    sizeof *udata);
+    {
+      ACE_OS::memcpy ((void *) &req->callp_->udata,
+                      (void *) udata,
+                      sizeof *udata);
+    }
   if (opt != 0)
-    ACE_OS::memcpy ((void *) &req->callp_->opt,
-                    (void *) opt,
-                    sizeof *opt);
+    {
+      ACE_OS::memcpy ((void *) &req->callp_->opt,
+                      (void *) opt,
+                      sizeof *opt);
+    }
 
   while (res != -1)
     {
@@ -542,7 +548,9 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
         {
           new_tli_sap.set_handle (ACE_INVALID_HANDLE);
           if (req->handle_ != ACE_INVALID_HANDLE)
-            ACE_OS::t_close (req->handle_);
+            {
+              ACE_OS::t_close (req->handle_);
+            }
         }
     }
   else
@@ -550,8 +558,10 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
       new_tli_sap.set_handle (req->handle_);
 
       if (remote_addr != 0)
-        remote_addr->set_addr ((void *) req->callp_->addr.buf,
-                               req->callp_->addr.len);
+        {
+          remote_addr->set_addr ((void *) req->callp_->addr.buf,
+                                 req->callp_->addr.len);
+        }
     }
 
   req->handle_ = ACE_INVALID_HANDLE;

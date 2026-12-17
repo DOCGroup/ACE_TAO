@@ -66,7 +66,7 @@ Supplier::connect ()
   this->consumer_proxy_ =
     this->supplier_admin_->obtain_push_consumer ();
 
-  CosEventComm::PushSupplier_var objref = this->_this ();
+  CosEventComm::PushSupplier_var const objref = this->_this ();
 
   this->consumer_proxy_->connect_push_supplier (objref.in ());
 }

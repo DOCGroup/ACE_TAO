@@ -46,7 +46,9 @@ TAO_MProfile::cleanup ()
     {
       for (TAO_PHandle i = 0; i < this->last_; ++i)
         if (this->pfiles_[i])
-          this->pfiles_[i]->_decr_refcnt ();
+          {
+            this->pfiles_[i]->_decr_refcnt ();
+          }
       delete [] this->pfiles_;
       this->pfiles_ = nullptr;
     }
@@ -145,7 +147,9 @@ int
 TAO_MProfile::grow (CORBA::ULong sz)
 {
   if (sz <= this->size_)
-    return 0;
+    {
+      return 0;
+    }
 
   // get the additional space
   TAO_Profile **new_pfiles = nullptr;
@@ -177,16 +181,20 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
   if (last_ == size_) // full!
     {
       if (this->grow (this->size_ + 1) < 0)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   pfiles_[last_++] = pfile;
 
   if (pfile && pfile->_incr_refcnt () == 0)
-    TAOLIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) Unable to increment reference ")
-                       ACE_TEXT ("count in add_profile!\n")),
-                      -1);
+    {
+      TAOLIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) Unable to increment reference ")
+                         ACE_TEXT ("count in add_profile!\n")),
+                        -1);
+    }
 
   return last_ - 1;
 }
@@ -280,7 +288,9 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
   for (TAO_PHandle h1 = 0; h1 < this->last_; ++h1)
     for (TAO_PHandle h2 = 0; h2 < rhs->last_; ++h2)
       if (this->pfiles_[h1]->is_equivalent (rhs->pfiles_[h2]))
-        return 1;
+        {
+          return 1;
+        }
 
   return 0;
 }

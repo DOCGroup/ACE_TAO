@@ -135,8 +135,10 @@ Server_i::enable_multicast (char const *ior)
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "MCast_Server: cannot register Event handler\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "MCast_Server: cannot register Event handler\n"));
+        }
       return -1;
     }
 

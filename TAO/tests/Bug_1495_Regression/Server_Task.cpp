@@ -56,7 +56,7 @@ Server_Task::svc ()
       PortableServer::ObjectId_var id =
         root_poa->activate_object (server_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       Bug1495_Regression::Bug1495_var bug1495 =
         Bug1495_Regression::Bug1495::_narrow (object.in ());

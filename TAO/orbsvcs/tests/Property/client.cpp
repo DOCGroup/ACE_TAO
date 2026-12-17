@@ -21,24 +21,28 @@ Client::init (int argc,
   CORBA::ORB_var orb = manager_.orb();
   // Initialize the naming services
   if (my_name_client_.init (orb.in ()) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize "
-                       "the TAO_Naming_Client.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to initialize "
+                         "the TAO_Naming_Client.\n"),
+                        -1);
+    }
 
   // Bind PropertySetDef Object.
 
   CosNaming::Name propsetdef_name (1);
   propsetdef_name.length (1);
   propsetdef_name [0].id = CORBA::string_dup ("PropertySetDef");
-  CORBA::Object_var propsetdef_obj = my_name_client_->resolve (propsetdef_name);
+  CORBA::Object_var const propsetdef_obj = my_name_client_->resolve (propsetdef_name);
 
   this->propsetdef_ = CosPropertyService::PropertySetDef::_narrow (propsetdef_obj.in ());
 
   if (CORBA::is_nil (this->propsetdef_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve propsetdef in Naming server"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve propsetdef in Naming server"),
+                        -1);
+    }
 
   return 0;
 }
@@ -158,7 +162,7 @@ Client::test_get_all_property_names ()
     propsetdef_->get_number_of_properties ();
 
   // Get half on the names and half of on the iterator.
-  CORBA::ULong how_many = num_of_properties / 2;
+  CORBA::ULong const how_many = num_of_properties / 2;
 
   // The extra ptr's and out's required to avoind SunnCC's warning
   // when foo.out () is passed to a function.
@@ -316,7 +320,7 @@ Client::test_get_properties ()
 int
 Client::test_get_number_of_properties ()
 {
-  CORBA::ULong nproperties = this->propsetdef_->get_number_of_properties ();
+  CORBA::ULong const nproperties = this->propsetdef_->get_number_of_properties ();
 
   if (TAO_debug_level > 0)
     {
@@ -429,7 +433,7 @@ Client::test_get_all_properties ()
   ACE_UNUSED_ARG (num_of_properties);
 
   // Get half on the properties and half of on the iterator.
-  CORBA::ULong how_many = 1;
+  CORBA::ULong const how_many = 1;
 
   // Helper variables to avoid SunCC warnings.
   CosPropertyService::Properties *properties_ptr {};
@@ -461,7 +465,9 @@ Client::test_get_all_properties ()
 
               // Print the value if type is not tk_void.
               if (properties [pi].property_value.type () == CORBA::_tc_void)
+              {
                 ACE_DEBUG ((LM_DEBUG,"Void\n"));
+              }
 
               if (properties [pi].property_value.type () == CORBA::_tc_float)
                 {
@@ -626,9 +632,11 @@ Client::test_get_property_value ()
         CosPropertyService::PropertySetDef::_narrow (propsetdef_object.in ());
 
       if (CORBA::is_nil (propsetdef.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "invalid object reference\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "invalid object reference\n"),
+                            -1);
+        }
     }
   catch (CORBA::Exception const& ex)
     {
@@ -651,11 +659,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       //  client.run ();
-      int ret = client.property_tester ();
+      int const ret = client.property_tester ();
       if (ret != 0)
-        ACE_DEBUG ((LM_DEBUG, "Test failed\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "Test failed\n"));
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG, "Test succeeded\n"));
+      }
     }
   catch (CORBA::Exception const& ex)
     {
