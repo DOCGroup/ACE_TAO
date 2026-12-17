@@ -18,23 +18,14 @@ namespace ACE_Utils
   }
 
   ACE_INLINE
-  UUID::UUID ()
-  {
-    this->init ();
-  }
+  UUID::UUID () = default;
 
   ACE_INLINE
   UUID::UUID (UUID const &right)
-    : thr_id_ (right.thr_id_),
+    : uuid_ (right.uuid_),
+      thr_id_ (right.thr_id_),
       pid_ (right.pid_)
   {
-    std::memcpy (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
-  }
-
-  ACE_INLINE void
-  UUID::init ()
-  {
-    std::memset (std::addressof (this->uuid_), 0, BINARY_SIZE);
   }
 
   ACE_INLINE unsigned long
@@ -119,7 +110,7 @@ namespace ACE_Utils
   ACE_INLINE void
   UUID::node (UUID_Node const & node)
   {
-    std::memcpy (std::addressof (this->uuid_.node_), node.node_ID (), UUID_Node::NODE_ID_SIZE);
+    this->uuid_.node_ = node;
   }
 
   ACE_INLINE ACE_CString*

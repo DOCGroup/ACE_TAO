@@ -118,6 +118,13 @@ Tester::test ()
               ACE_TEXT ("UUID with Thread and Process ID\n %C\n"),
               uuid_with_tp_id->to_string ()->c_str ()));
 
+  // The binary UUID can match even when the cached extended strings differ.
+  ACE_Utils::UUID assigned_extended (*uuid_with_tp_id);
+  *assigned_extended.pid () = "different-process";
+  ACE_TEST_ASSERT (*assigned_extended.to_string () != *uuid_with_tp_id->to_string ());
+  assigned_extended = *uuid_with_tp_id;
+  ACE_TEST_ASSERT (*assigned_extended.to_string () == *uuid_with_tp_id->to_string ());
+
   if (new_uuid == *uuid_with_tp_id)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

@@ -140,9 +140,6 @@ namespace ACE_Utils
     ACE_ALLOC_HOOK_DECLARE;
 
   private:
-    /// Initialize the UUID
-    void init ();
-
     /**
      * Helper method to convert from a string UUID.
      *
@@ -172,7 +169,7 @@ namespace ACE_Utils
 
       /// MAC-address within the UUID.
       UUID_Node node_;
-    } uuid_;
+    } uuid_ {};
 
     ACE_CString thr_id_;
     ACE_CString pid_;

@@ -27,7 +27,6 @@ namespace ACE_Utils
 #ifndef ACE_LACKS_SSCANF
   UUID::UUID (ACE_CString const& uuid_string)
   {
-    this->init ();
     this->from_string_i (uuid_string);
   }
 #endif /* ACE_LACKS_SSCANF */
@@ -39,18 +38,13 @@ namespace ACE_Utils
   {
     if (this != std::addressof (rhs))
       {
-        // Reset the string version of the UUID a string version
-        // exist, and the UUID is not equal to the old UUID.
-        if (this->as_string_)
+        if (this->as_string_ &&
+            (!rhs.as_string_ || *this != rhs || this->thr_id_ != rhs.thr_id_ || this->pid_ != rhs.pid_))
           {
-            if (!rhs.as_string_ || *this != rhs)
-              {
-                this->as_string_.reset ();
-              }
+            this->as_string_.reset ();
           }
 
-        // Copy the contents of the UUID.
-        std::memcpy (std::addressof (this->uuid_), std::addressof (rhs.uuid_), BINARY_SIZE);
+        this->uuid_ = rhs.uuid_;
 
         /// @todo We should create an UUID_Ex class for UUIDs that
         ///       contain the thread id and process id.
