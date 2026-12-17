@@ -424,7 +424,7 @@ call_vtp_method (::Test::A_ptr server,
 
 int test_strings (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     CORBA::String_var arg2, arg3;
@@ -537,7 +537,7 @@ int test_strings (::Test::A_ptr server)
 
 int test_sequences (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::seq_bd_str arg1;
@@ -717,7 +717,7 @@ int test_sequences (::Test::A_ptr server)
 
 int test_arrays (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::arr_bd_str arg1;
@@ -878,7 +878,7 @@ int test_arrays (::Test::A_ptr server)
 
 int test_structs (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::sct arg1;
@@ -964,7 +964,7 @@ int test_structs (::Test::A_ptr server)
 
 int test_unions (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::unn arg1;
@@ -1050,7 +1050,7 @@ int test_unions (::Test::A_ptr server)
 
 int test_valueboxes (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::val_bd_str_var arg1;
@@ -1219,7 +1219,7 @@ int test_valueboxes (::Test::A_ptr server)
 
 int test_valuetypes (::Test::A_ptr server, ::Test::vtp_init *vtp_factory)
 {
-  int status = 0;
+  int status {};
 
   {
     ::Test::vtp_var arg1 =
@@ -1308,7 +1308,7 @@ int test_valuetypes (::Test::A_ptr server, ::Test::vtp_init *vtp_factory)
 
 int test_exceptions (::Test::A_ptr server)
 {
-  int status = 0;
+  int status {};
 
   ::Test::string_field all[] = {
     ::Test::BOUNDED,
@@ -1347,7 +1347,7 @@ int test_exceptions (::Test::A_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {
@@ -1358,7 +1358,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
                         CORBA::NO_MEMORY ());
-      CORBA::ValueFactoryBase_var vtp_factory_owner = vtp_factory;
+      CORBA::ValueFactoryBase_var const vtp_factory_owner = vtp_factory;
 
       orb->register_value_factory (vtp_factory->tao_repository_id (),
                                    vtp_factory);

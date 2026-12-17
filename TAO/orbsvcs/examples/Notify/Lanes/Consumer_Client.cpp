@@ -62,12 +62,12 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
   poa_manager->activate ();
 
   // Resolve the Notification Factory.
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Find the EventChannel created by the supplier.
   CosNotifyChannelAdmin::ChannelIDSeq_var channel_seq = ecf->get_all_channels ();
 
-  CosNotifyChannelAdmin::EventChannel_var ec;
+  CosNotifyChannelAdmin::EventChannel_var ec {};
 
   if (channel_seq->length() > 0)
     {
@@ -99,11 +99,11 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
 PortableServer::POA_ptr
 TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
 {
-  PortableServer::POA_var rt_poa;
+  PortableServer::POA_var rt_poa {};
 
   // Create an RT POA with a lane at the given priority.
-  CORBA::Policy_var priority_model_policy;
-  CORBA::Policy_var lanes_policy;
+  CORBA::Policy_var priority_model_policy {};
+  CORBA::Policy_var lanes_policy {};
 
   CORBA::Policy_var activation_policy =
     this->orb_objects_.root_poa_->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
@@ -121,11 +121,11 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   lanes[0].dynamic_threads = 0;
 
   // Create a thread-pool.
-  CORBA::ULong stacksize = 0;
-  CORBA::Boolean allow_request_buffering = 0;
-  CORBA::ULong max_buffered_requests = 0;
-  CORBA::ULong max_request_buffer_size = 0;
-  CORBA::Boolean allow_borrowing = 0;
+  CORBA::ULong stacksize {};
+  CORBA::Boolean allow_request_buffering {};
+  CORBA::ULong max_buffered_requests {};
+  CORBA::ULong max_request_buffer_size {};
+  CORBA::Boolean allow_borrowing {};
 
   // Create the thread-pool.
   RTCORBA::ThreadpoolId threadpool_id =
@@ -140,7 +140,7 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   lanes_policy =
     this->orb_objects_.rt_orb_->create_threadpool_policy (threadpool_id);
 
-  CORBA::PolicyList poa_policy_list;
+  CORBA::PolicyList poa_policy_list {};
 
   poa_policy_list.length (3);
   poa_policy_list[0] = priority_model_policy;
@@ -214,12 +214,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                                -1);
+            }
           else
-            ACE_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            {
+              ACE_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            }
         }
 
       orb_run_task.thr_mgr ()->wait ();

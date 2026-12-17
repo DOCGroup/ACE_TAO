@@ -123,17 +123,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp = orb->string_to_object(ior);
 
       // one second in TimeT units
       TimeBase::TimeT const second = 10 * TimeBase::TimeT(1000000);
 
-      CORBA::Any timeout_as_any;
+      CORBA::Any timeout_as_any {};
       timeout_as_any <<= TimeBase::TimeT(timeout * second);
 
-      CORBA::Any scope_as_any;
+      CORBA::Any scope_as_any {};
       scope_as_any <<= scope;
 
       TAO::Utils::PolicyList_Destroyer plist(1);
@@ -171,7 +173,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
           root_poa->activate_object (impl.in());
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
 
       Bug_3647_Regression::Middle_var middle =

@@ -53,7 +53,7 @@ int
 Request_Handler::handle_input (ACE_HANDLE fd)
 {
   ACE_TCHAR buffer[BUFSIZ];
-  ACE_TCHAR len = 0;
+  ACE_TCHAR len {};
   ssize_t result = this->peer ().recv (&len, sizeof (ACE_TCHAR));
 
   if (result > 0
@@ -67,13 +67,17 @@ Request_Handler::handle_input (ACE_HANDLE fd)
                   fd,
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
+      {
         ACE_Reactor::instance ()->end_reactor_event_loop ();
+      }
       return 0;
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Request_Handler: %@ peer closed (%H)\n"),
-                static_cast<void *> (this), fd));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%t) Request_Handler: %@ peer closed (%H)\n"),
+                  static_cast<void *> (this), fd));
+    }
   return -1;
 }
 
@@ -86,11 +90,13 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
               this->nr_msgs_rcvd_));
 
   if (this->nr_msgs_rcvd_ != cli_req_no)
-    ACE_ERROR ((LM_ERROR,
-               ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
-               static_cast<void *> (this),
-               cli_req_no,
-               this->nr_msgs_rcvd_));
+    {
+      ACE_ERROR ((LM_ERROR,
+                 ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
+                 static_cast<void *> (this),
+                 cli_req_no,
+                 this->nr_msgs_rcvd_));
+    }
 
   this->destroy ();
   return 0;
@@ -119,10 +125,12 @@ public:
         (&reactor_event_hook);
 
     if (result == -1)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) %p\n"),
-                         ACE_TEXT ("Error handling events")),
-                        0);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("(%t) %p\n"),
+                           ACE_TEXT ("Error handling events")),
+                          0);
+      }
 
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Done handling events.\n")));
@@ -208,9 +216,11 @@ class Client : public ACE_Task_Base
       ACE_SOCK_Connector connect;
 
       if (connect.connect (stream, addr_) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) %p Error while connecting\n"),
-                    ACE_TEXT ("connect")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) %p Error while connecting\n"),
+                      ACE_TEXT ("connect")));
+        }
 
       ACE_TCHAR const *sbuf = ACE_TEXT ("\011shutdown");
 
@@ -219,9 +229,11 @@ class Client : public ACE_Task_Base
                   stream.get_handle ()));
 
       if (stream.send_n (sbuf, (ACE_OS::strlen (sbuf) + 1) * sizeof (ACE_TCHAR)) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) %p\n"),
-                    ACE_TEXT ("send_n")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) %p\n"),
+                      ACE_TEXT ("send_n")));
+        }
 
       stream.close ();
   }
@@ -237,13 +249,15 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor::instance (std::addressof (new_reactor));
 
   ACCEPTOR acceptor;
-  ACE_INET_Addr accept_addr (rendezvous);
+  ACE_INET_Addr const accept_addr (rendezvous);
 
   if (acceptor.open (accept_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Spawning %d server threads...\n"),

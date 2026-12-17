@@ -89,11 +89,13 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
       if (tmp == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\n\nTAO (%P|%t) ")
-                        ACE_TEXT ("SCIOP_Endpoint::set ")
-                        ACE_TEXT ("- %p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SCIOP_Endpoint::set ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
           return -1;
         }
       else
@@ -269,7 +271,7 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
   TAO_SCIOP_Endpoint *latest = this;
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
 
   while (pos != ACE_CString::npos)
     {
@@ -306,10 +308,12 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
         CORBA::string_dup (path.c_str ());
 
       if (TAO_debug_level > 3)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "(%P|%t) Adding path [%C] "
-                    " as preferred path for [%C]\n",
-                    path.c_str (), this->host_.in ()));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "(%P|%t) Adding path [%C] "
+                      " as preferred path for [%C]\n",
+                      path.c_str (), this->host_.in ()));
+        }
 
       pos = tmp.find (latest->host_.in (),
                       pos + length);
@@ -321,7 +325,10 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
           latest->next_ = dynamic_cast<TAO_SCIOP_Endpoint *> (tmp_ep);
 
-          if (latest->next_ == nullptr) return count;
+          if (latest->next_ == nullptr)
+            {
+              return count;
+            }
 
           latest = latest->next_;
           ++count;
@@ -336,7 +343,10 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       latest->next_ =
         dynamic_cast<TAO_SCIOP_Endpoint *> (tmp_ep);
 
-      if (latest->next_ == nullptr) return count;
+      if (latest->next_ == nullptr)
+        {
+          return count;
+        }
 
       latest->next_->preferred_path_.host = (char const *) 0;
       ++count;

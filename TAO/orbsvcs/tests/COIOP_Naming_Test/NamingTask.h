@@ -25,7 +25,7 @@ public:
 private:
   CORBA::ORB_var orb_;
   bool initialized_;
-  CosNaming::NamingContext_var root_;
+  CosNaming::NamingContext_var root_ {};
 };
 
 #endif

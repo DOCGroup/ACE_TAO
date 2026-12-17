@@ -41,7 +41,7 @@ private:
   int iterations_;
 
   /// At least some calls must be successful
-  int successful_calls_;
+  int successful_calls_ {};
 
   /// Implement the Monitor Object Pattern.
   TAO_SYNCH_MUTEX mutex_;

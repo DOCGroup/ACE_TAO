@@ -133,7 +133,7 @@ private:
   ACE_SYNCH_MUTEX_T mutex_;
 
   /// Number of pending writes
-  int pending_writes_;
+  int pending_writes_ {};
 
   /**
    * If true then a thread is changing the collection.  Many

@@ -21,8 +21,8 @@ public:
   int post_run_test () override;
   int valid_test_object (Benchmark_Base *) override;
 private:
-  int n_lwps_;
-  int orig_n_lwps_;
+  int n_lwps_ {};
+  int orig_n_lwps_ {};
 };
 
 ACE_SVC_FACTORY_DECLARE (Performance_Test)

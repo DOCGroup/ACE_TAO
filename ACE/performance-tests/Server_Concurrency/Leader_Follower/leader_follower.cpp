@@ -15,11 +15,11 @@ static size_t burst_size = 10;
 static size_t timeout_between_bursts = 1;
 
 static size_t leader_available = 0;
-static size_t messages_in_this_burst = 0;
-static size_t total_messages_consumed = 0;
+static size_t messages_in_this_burst {};
+static size_t total_messages_consumed {};
 static size_t burst = 1;
 
-static ACE_hrtime_t start_of_burst;
+static ACE_hrtime_t start_of_burst {};
 
 enum DEBUGGING_RANGE
 {
@@ -66,7 +66,7 @@ Leader_Follower_Task::svc ()
         // Wait until there is no leader.
         while (leader_available)
           {
-            int result = this->condition_.wait ();
+            int const result = this->condition_.wait ();
             if (result == -1)
               {
                 ACE_ERROR_RETURN ((LM_ERROR,
@@ -101,7 +101,7 @@ Leader_Follower_Task::svc ()
             {
               ++burst;
               messages_in_this_burst = 0;
-              ACE_Time_Value tv (0, timeout_between_bursts);
+              ACE_Time_Value const tv (0, timeout_between_bursts);
               ACE_OS::sleep (tv);
             }
 
@@ -257,7 +257,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   long flags = THR_BOUND | THR_SCHED_FIFO;
 
   // Create and activate them.
-  size_t i = 0;
+  size_t i {};
   for (i = 0; i < number_of_threads; ++i)
     {
       ACE_NEW_RETURN (leader_followers[i],

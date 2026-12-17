@@ -109,7 +109,7 @@ public:
 
 protected:
   /// timer queue
-  TQ timer_queue_;
+  TQ timer_queue_ {};
 
   // = Set of <Command>s to be executed.
 

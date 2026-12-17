@@ -23,7 +23,7 @@ TAO_EC_Sched_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   CORBA::Object_var tmp =
     this->event_channel_->scheduler ();
 
@@ -171,7 +171,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
                                         e.header.creation_time);
     }
 
-  RtecScheduler::handle_t body_info = qos.dependencies[pos].rt_info;
+  RtecScheduler::handle_t const body_info = qos.dependencies[pos].rt_info;
 
   RtecScheduler::RT_Info_var info =
     scheduler->get (body_info);
@@ -292,7 +292,7 @@ TAO_EC_Sched_Filter_Builder::
     count_children (RtecEventChannelAdmin::ConsumerQOS& qos,
                     CORBA::ULong pos) const
 {
-  CORBA::ULong l = qos.dependencies.length ();
+  CORBA::ULong const l = qos.dependencies.length ();
   CORBA::ULong i;
   for (i = pos; i != l; ++i)
     {

@@ -48,10 +48,10 @@ static constexpr int DEFAULT_ITERATIONS = 5;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config daemon (argv[0]);
+  ACE_Service_Config const daemon (argv[0]);
 
   int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
-  int n_iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_ITERATIONS;
+  int const n_iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_ITERATIONS;
 
   ACE_Barrier tester_barrier (n_threads);
 
@@ -60,7 +60,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (ACE_Thread_Manager::instance ()->spawn_n
       (int(n_threads), ACE_THR_FUNC (tester),
        (void *) &args, THR_NEW_LWP | THR_DETACHED) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
+  }
 
   // Wait for all the threads to reach their exit point.
   ACE_Thread_Manager::instance ()->wait ();

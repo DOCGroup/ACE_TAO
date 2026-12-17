@@ -127,7 +127,7 @@ public:
       {
         while (true)
           {
-            CORBA::Short c = 0;
+            CORBA::Short c {};
             {
               ACE_GUARD_RETURN (ACE_Mutex, ace_mon, this->mutex_, 0);
               c = this->count_++;
@@ -172,7 +172,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 2;
+      }
 
       CORBA::Object_var miop_ref =
         orb->string_to_object (ior_file);
@@ -226,7 +228,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // shutdown the server, after 10 invocations of shutdown() we can be
       // more or less sure that server actually received that call
       for (int i = 0; i < 10; i++)
-        hello->shutdown ();
+        {
+          hello->shutdown ();
+        }
 
       orb->destroy ();
     }

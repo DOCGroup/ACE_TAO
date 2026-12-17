@@ -22,9 +22,9 @@ public:
   char const * ior ();
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   bool initialized_;
-  CORBA::String_var ior_;
+  CORBA::String_var ior_ {};
 };
 
 #endif

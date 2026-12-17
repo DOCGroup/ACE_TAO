@@ -52,28 +52,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
-      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var poa_manager =
       root_poa->the_POAManager();
 
       Publisher_impl publisher (orb.in ());
-      PortableServer::ObjectId_var id = root_poa->activate_object (std::addressof (publisher));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (publisher));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Publisher_var publisher_var = Publisher::_narrow (object.in ());
+      Publisher_var const publisher_var = Publisher::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (publisher_var.in ());
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
@@ -81,10 +85,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // output the ior
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
       if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s\n",
+                             ior_output_file),
+                             1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 
@@ -92,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const pmobj (
         orb->resolve_initial_references ("ORBPolicyManager"));
-      CORBA::PolicyManager_var policy_manager = CORBA::PolicyManager::_narrow (pmobj.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (pmobj.in ());
 
       CORBA::Any orb_level;
       orb_level <<= Messaging::SYNC_NONE;
@@ -105,9 +111,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ThreadPool pool (orb.in ());
       if (pool.activate (THR_NEW_LWP | THR_JOINABLE, 5) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot activate client threads\n"),
+                            1);
+        }
 
       pool.thr_mgr ()->wait ();
 

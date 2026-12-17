@@ -23,7 +23,7 @@
 
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
-CORBA::ULong const TMAX = 64;
+CORBA::ULong constexpr TMAX = 64;
 
 using tested_sequence = bounded_object_reference_sequence<mock_reference, mock_reference_var,TMAX>;
 
@@ -92,7 +92,7 @@ struct Tester
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
 
   try
     {

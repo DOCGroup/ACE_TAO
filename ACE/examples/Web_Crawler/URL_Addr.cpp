@@ -133,9 +133,11 @@ ACE_URL_Addr::ACE_URL_Addr (ACE_URL_Addr const &addr)
     addr_string_len_ (0)
 {
   if (this->set (addr) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("ACE_URL_Addr::ACE_URL_Addr")));
+  }
 }
 
 int
@@ -169,9 +171,11 @@ void
 ACE_URL_Addr::operator= (ACE_URL_Addr const &addr)
 {
   if (this->set (addr) == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("ACE_URL_Addr::ACE_URL_Addr")));
+  }
 }
 
 u_long

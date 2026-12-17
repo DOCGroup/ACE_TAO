@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   try
     {
       int one = 1;
@@ -65,7 +65,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb1->string_to_object (ior);

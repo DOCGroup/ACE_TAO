@@ -75,7 +75,7 @@ public:
 
 private:
   /// Length of the string.
-  size_t len_;
+  size_t len_ {};
 
   /// This actually points into shared/persistent memory.
   ACE_WCHAR_T *rep_ {};

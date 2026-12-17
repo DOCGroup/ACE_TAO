@@ -15,13 +15,13 @@
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 
 // UDP port.
-static const int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 // Maximum message size.
 static int max_message_size = BUFSIZ;
 
 // Number of times to send message of max_message_size.
-static int iterations = 0;
+static int iterations {};
 
 static void
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -67,7 +67,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Make a connection to a logger.
   if (log.open (UDP_PORT, MCAST_ADDR) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n" "open"), -1);
+  }
 
   char *buf;
   ACE_NEW_RETURN (buf, char[max_message_size], -1);
@@ -80,7 +82,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       while (iterations--)
         if (log.log_message (Log_Wrapper::LM_DEBUG, buf) == -1)
-          ACE_ERROR_RETURN ((LM_ERROR, "%p\n" "log"), -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "%p\n" "log"), -1);
+          }
     }
 
   // otherwise, a file has been redirected, or give prompts
@@ -97,9 +101,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int count = 1;;)
         {
           if (user_prompt)
+          {
             ACE_DEBUG ((LM_DEBUG, "\nEnter message ('Q':quit):\n"));
+          }
 
-          ssize_t nbytes = ACE_OS::read (ACE_STDIN, buf, max_message_size);
+          ssize_t const nbytes = ACE_OS::read (ACE_STDIN, buf, max_message_size);
 
           if (nbytes <= 0)
             break; // End of file or error.
@@ -110,14 +116,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (user_prompt)
             {
               if (buf[0] == 'Q' || buf[0] == 'q')
+              {
                 break;
+              }
             }
           else // Keep from overrunning the receiver.
             ACE_OS::sleep (1);
 
           // Send the message to the logger.
           if (log.log_message (Log_Wrapper::LM_DEBUG, buf) == -1)
+          {
             ACE_ERROR_RETURN ((LM_ERROR, "%p\n" "log_message"), -1);
+          }
 
           ACE_DEBUG ((LM_DEBUG, "finished sending message %d\n", count++));
         }

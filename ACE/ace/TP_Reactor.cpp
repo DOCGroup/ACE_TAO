@@ -575,7 +575,9 @@ ACE_TP_Reactor::dispatch_socket_event (ACE_EH_Dispatch_Info &dispatch_info)
   // handling other things.
   int status = 1;
   while (status > 0)
-    status = (event_handler->*callback) (dispatch_info.handle_);
+    {
+      status = (event_handler->*callback) (dispatch_info.handle_);
+    }
 
   // Post process socket event
   return this->post_process_socket_event (dispatch_info, status);

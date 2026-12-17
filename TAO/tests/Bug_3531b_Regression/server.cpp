@@ -97,16 +97,20 @@ ACE_TSS<Worker> *workers_p = nullptr;
 int Worker::svc ()
 {
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread starting up.\n")));
+  }
   // Register this worker
   workers.ts_object (const_cast<Worker*> (this));
-  int retval = 0;
+  int retval {};
   while (!shutdown_ && retval != -1)
     {
       retval = this->process_cmd ();
     }
   if (debug)
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread shutting down.\n")));
+  }
   return retval;
 }
 
@@ -167,7 +171,9 @@ public:
   int handle_events (ACE_Time_Value * = nullptr) override
   {
     if (TAO_debug_level > 10)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Test_Reactor::handle_events\n")));
+    }
     // This is called by client leader threads.  Note, the loop here
     // glosses over the fact that the Leader_Follower code does not
     // work quite the way we want it to.  Namely, this logic:
@@ -248,7 +254,9 @@ public:
   void complete_event (TAO_Leader_Follower &lf)
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Completing event\n")));
+    }
     this->state_changed (TAO_LF_Event::LFS_SUCCESS, lf);
   }
 
@@ -344,7 +352,9 @@ public:
   int execute (Worker *worker) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Shutdown cmd\n")));
+    }
     worker->shutdown (true);
     return 0;
   }
@@ -363,8 +373,10 @@ public:
   int execute (Worker *) override
   {
     if (debug)
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing TSS_Assert(%d,%d,%d) cmd\n"),
-                  elt_count_, clt_count_, leader_available_));
+      {
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing TSS_Assert(%d,%d,%d) cmd\n"),
+                    elt_count_, clt_count_, leader_available_));
+      }
     TAO_Leader_Follower &leader_follower = orb_core_->leader_follower ();
     TAO_ORB_Core_TSS_Resources* tss = orb_core_->get_tss_resources ();
     TSS_ASSERT (tss, leader_follower,
@@ -389,8 +401,10 @@ public:
   int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Wait_For_Event cmd\n")));
-    int retval = lf_.wait_for_event (&event_, &transport_, nullptr);
+    }
+    int const retval = lf_.wait_for_event (&event_, &transport_, nullptr);
     // The worker has probably been shutdown in order for the client
     // leader event loop to exit - reactivate the worker so it from
     // process msgs once we return
@@ -415,7 +429,9 @@ public:
   int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Cond_Signal cmd\n")));
+    }
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard ,this->cond_.mutex (), 0);
     return this->cond_.signal ();
   }
@@ -456,7 +472,9 @@ public:
   int execute (Worker *worker) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Event_Loop_Thread cmd\n")));
+    }
     TAO_LF_Event_Loop_Thread_Helper elt (lf_, lf_strategy_, nullptr);
     while (!worker->shutdown ())
       worker->process_cmd ();
@@ -481,7 +499,9 @@ public:
   int execute (Worker *) override
   {
     if (debug)
+    {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Set_Upcall_Thread cmd\n")));
+    }
     lf_.set_upcall_thread ();
     return 0;
   }
@@ -1057,7 +1077,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // scope TSS holder within main scope
   // so we're certain it gets destroyed before the
   // ACE object manager
-  ACE_TSS<Worker> workers_;
+  ACE_TSS<Worker> workers_ {};
   // provide global access
   workers_p = &workers_;
 

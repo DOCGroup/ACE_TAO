@@ -9,11 +9,15 @@ int restart_test_logging (ACE_TCHAR const *program)
 {
   if (ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM |
                          ACE_Log_Msg::VERBOSE_LITE) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open log_msg failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open log_msg failed")), -1);
+    }
   if (ace_file_stream::instance()->set_output (program, 1) != 0)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("set_output failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("set_output failed")), -1);
+    }
   return 0;
 }
 

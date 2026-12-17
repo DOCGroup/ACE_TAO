@@ -121,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Multicast address is: %s\n",
                   udp_mcast_address));
-      RtecUDPAdmin::UDP_Addr addr;
+      RtecUDPAdmin::UDP_Addr addr {};
       addr.ipaddr = udp_addr.get_ip_address ();
       addr.port   = udp_addr.get_port_number ();
 
@@ -149,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Now we connect the sender as a consumer of events, it will
       // receive any event from any source and send it to the "right"
       // multicast group, as defined by the address server set above:
-      RtecEventChannelAdmin::ConsumerQOS sub;
+      RtecEventChannelAdmin::ConsumerQOS sub {};
       sub.is_gateway = 1;
 
       sub.dependencies.length (1);
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // multicast groups that each receive subscribes to).
       // In a future version the event channel could perform some of
       // those tasks automatically
-      RtecEventChannelAdmin::SupplierQOS pub;
+      RtecEventChannelAdmin::SupplierQOS pub {};
       pub.publications.length (1);
       pub.publications[0].event.header.type   = ACE_ES_EVENT_ANY;
       pub.publications[0].event.header.source = ACE_ES_EVENT_SOURCE_ANY;
@@ -256,7 +256,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Now let us close the Receiver
       receiver->shutdown ();
 
-      int r = mcast_eh.shutdown ();
+      int const r = mcast_eh.shutdown ();
 
       if (r == -1)
         {

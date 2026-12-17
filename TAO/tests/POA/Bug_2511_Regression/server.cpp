@@ -31,7 +31,7 @@ public:
 
   void notexisting () override;
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 test_i::test_i (PortableServer::POA_ptr poa)
@@ -158,7 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::PolicyList policies;
-      CORBA::ULong current_length = 0;
+      CORBA::ULong current_length {};
 
       policies.length (current_length + 1);
       policies[current_length++] =
@@ -192,7 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       testObject->normal();
 
-      bool caught = false;
+      bool caught {};
       try
         {
           testObject->exceptional();

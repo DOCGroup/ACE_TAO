@@ -73,7 +73,7 @@ private:
   Headers_Map_Item map_[MAX_HEADERS];
   Headers_Map_Item garbage_;
 
-  int num_headers_;
+  int num_headers_ {};
 };
 
 /**

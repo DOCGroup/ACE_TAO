@@ -70,7 +70,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
             Demo::BaseUnion bar2 = any_union->bar2 ();
             if (bar2._d () == 2)
               {
-                CORBA::Long l = bar2.l ();
+                CORBA::Long const l = bar2.l ();
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("%P: bar1 has l = %d\n"),
                             l));
@@ -83,7 +83,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
             Demo::BaseUnion defaultBar = any_union->defaultBar ();
             if (defaultBar._d () != 1 && defaultBar._d () != 2)
               {
-                CORBA::Short s = defaultBar.s ();
+                CORBA::Short const s = defaultBar.s ();
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("%P: bar1 has s = %d\n"),
                             s));
@@ -167,10 +167,10 @@ ATC_Test_i::do_value (::CORBA::Any const &a)
 void
 ATC_Test_i::shutdown ()
 {
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
 
-  CORBA::ORB_var def_orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const def_orb = CORBA::ORB_init (argc, argv);
   def_orb->shutdown (false);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%P: shutdown called \n")));

@@ -162,7 +162,9 @@ ACE_TPQ_Entry::call_sleep_hook ()
 
   // if a function has been registered, call it.
   if (this->sleep_hook () != nullptr)
-    this->sleep_hook () (static_cast<void *> (this->proxy ()));
+    {
+      this->sleep_hook () (static_cast<void *> (this->proxy ()));
+    }
   else
     // otherwise, call back the sleep_hook method
     {

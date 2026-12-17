@@ -20,7 +20,7 @@ struct mif_scheduler_traits
   {
     using Importance_t = long;
 
-    long importance_;
+    long importance_ {};
   };
 
   /*
@@ -82,10 +82,10 @@ int MyTask::svc ()
 
   barrier_.wait ();
 
-  long prime_number = 9619899;
+  long const prime_number = 9619899;
 
   ACE_High_Res_Timer timer;
-  ACE_Time_Value elapsed_time;
+  ACE_Time_Value elapsed_time {};
   ACE_Time_Value seconds_tracker(0,0);
 
   ACE_Time_Value one_second (1,0);
@@ -156,24 +156,30 @@ int ACE_TMAIN (int,ACE_TCHAR**)
     {
       flags = THR_BOUND;
       if (mytask1.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                          "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   if (mytask2.activate (flags) == -1)
     {
       flags = THR_BOUND;
       if (mytask2.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                          "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   if (mytask3.activate (flags) == -1)
     {
       flags = THR_BOUND;
       if (mytask3.activate (flags) == -1)
-        ACE_ERROR ((LM_ERROR,
-                        "EC (%P|%t) cannot activate task\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                          "EC (%P|%t) cannot activate task\n"));
+        }
     }
 
   disp->shutdown ();

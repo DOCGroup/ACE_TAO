@@ -265,10 +265,10 @@ protected:
 
   /// Should we write a byte to each page to forceably allocate memory
   /// for this backing store?
-  bool write_each_page_;
+  bool write_each_page_ {};
 
   /// What the minimum bytes of the initial segment should be.
-  size_t minimum_bytes_;
+  size_t minimum_bytes_ {};
 
   /// Name of the backing store where the shared memory pool is kept.
   ACE_TCHAR backing_store_name_[MAXPATHLEN + 1];
@@ -281,7 +281,7 @@ protected:
   bool guess_on_fault_;
 
   /// Security attributes object, only used on NT.
-  LPSECURITY_ATTRIBUTES sa_;
+  LPSECURITY_ATTRIBUTES sa_ {};
 
   /// Protection mode for mmaped file.
   mode_t file_mode_;

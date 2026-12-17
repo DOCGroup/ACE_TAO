@@ -98,10 +98,10 @@ private:
   TAO_ORB_Core *orb_core_ {};
 
   /// Keep track of which kind of target profile that was extracted.
-  CORBA::Short discriminator_;
+  CORBA::Short discriminator_ {};
 
   /// Flag to denote whether the object key has been extracted yet.
-  CORBA::Boolean object_key_extracted_;
+  CORBA::Boolean object_key_extracted_ {};
 
   /// The object key
   TAO::ObjectKey object_key_;
@@ -133,7 +133,7 @@ private:
 
   /// The profile index incase we receive a GIOP::IORAddressingInfo
   /// information
-  CORBA::ULong profile_index_;
+  CORBA::ULong profile_index_ {};
 
   /// The type_id in the IOP::IOR in case we receive the
   /// GIOP::IORAddressingInfo information.

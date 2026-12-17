@@ -155,7 +155,7 @@ namespace
    *
    * @note In/decrement operations are atomic.
    */
-  long service_open_count = 0;
+  long service_open_count {};
 
   /**
    * Part of a condition variable, which helps to ensure non-default
@@ -164,7 +164,7 @@ namespace
    * ORB. Usually, the first ORB to be created is designated the
    * default ORB (reference the CORBA spec)
    */
-  bool is_ubergestalt_ready = false;
+  bool is_ubergestalt_ready {};
 
   char const * resource_factory_args =
     TAO_DEFAULT_RESOURCE_FACTORY_ARGS;
@@ -176,7 +176,7 @@ namespace
 #if (TAO_NEGOTIATE_CODESETS == 1)
   bool negotiate_codesets = true;
 #else
-  bool negotiate_codesets = false;
+  bool negotiate_codesets {};
 #endif /* TAO_NEGOTIATE_CODESETS */
 } // anonymous namespace
 
@@ -215,7 +215,7 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
 {
   {
     // Count of the number of (times we did this for all) ORBs.
-    static int orb_init_count = 0;
+    static int orb_init_count {};
 
     // Using ACE_Static_Object_Lock::instance() precludes ORB_init()
     // from being called within a static object CTOR.
@@ -287,7 +287,7 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
     return -1;
   }
 
-  bool skip_service_config_open = false; // by default we shouldn't
+  bool skip_service_config_open {}; // by default we shouldn't
 
   if (using_global_gestalt_i (tmpargc,
                               tmpargv,
@@ -301,7 +301,7 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
       }
     }
 
-  bool ignore_default_svc_conf_file = false;
+  bool ignore_default_svc_conf_file {};
 
   if (parse_private_args_i (tmpargc,
           tmpargv,
@@ -342,9 +342,11 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
       else
         {
           if (TAO_debug_level > 4)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Did not find default ")
-                        ACE_TEXT ("svc.conf\n")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - Did not find default ")
+                          ACE_TEXT ("svc.conf\n")));
+            }
           status = 0;
         }
     }
@@ -362,20 +364,26 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
     }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Completed initializing the ")
-                ACE_TEXT ("process-wide service context\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - Completed initializing the ")
+                  ACE_TEXT ("process-wide service context\n")));
+    }
 
   if (TAO_debug_level > 4)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization begins\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization begins\n")));
+    }
 
   // Load more ORB-related services
   register_additional_services_i (theone);
 
   if (TAO_debug_level > 4)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization completed\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization completed\n")));
+    }
 
   // Notify all other threads that may be waiting, that the global
   // gestalt has been initialized.
@@ -403,28 +411,34 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
     if (service_open_count == 1)
       {
         if (TAO_debug_level > 4)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - Waiting for the default ")
-                      ACE_TEXT ("ORB to complete the global ")
-                      ACE_TEXT ("initialization\n")));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO (%P|%t) - Waiting for the default ")
+                        ACE_TEXT ("ORB to complete the global ")
+                        ACE_TEXT ("initialization\n")));
+          }
 
       ACE_MT (while (!is_ubergestalt_ready)
       TAO_Ubergestalt_Ready_Condition::instance ()->wait ());
 
         if (TAO_debug_level > 4)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - The default ")
-                      ACE_TEXT ("ORB must have completed the global ")
-                      ACE_TEXT ("initialization...\n")));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO (%P|%t) - The default ")
+                        ACE_TEXT ("ORB must have completed the global ")
+                        ACE_TEXT ("initialization...\n")));
+          }
       }
     else
       {
         if (TAO_debug_level > 4)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - We are%Cthe default ")
-                      ACE_TEXT ("%C ORB ...\n"),
-                      (service_open_count == 0) ? " " : " not ",
-                      TAO_VERSION));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO (%P|%t) - We are%Cthe default ")
+                        ACE_TEXT ("%C ORB ...\n"),
+                        (service_open_count == 0) ? " " : " not ",
+                        TAO_VERSION));
+          }
       }
 
     ++service_open_count;
@@ -440,8 +454,8 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
 
   // Should we skip the ACE_Service_Config::open() method?,
   // e.g., because of -ORBSkipServiceConfigOpen
-  bool skip_service_config_open = false;
-  bool ignore_default_svc_conf_file = false;
+  bool skip_service_config_open {};
+  bool ignore_default_svc_conf_file {};
 
   // Extract any ORB options from the argument vector.
   if (parse_private_args_i (argc,
@@ -464,17 +478,21 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
   int status = parse_global_args_i(argc, argv, global_svc_config_argv, false);
 
   if (status == -1 && TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-    ACE_TEXT ("TAO (%P|%t) - Skipping the process-wide ")
-    ACE_TEXT ("service configuration, service_open_count ")
-    ACE_TEXT ("= %d, status = %d\n"),
-    service_open_count,
-    status));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+      ACE_TEXT ("TAO (%P|%t) - Skipping the process-wide ")
+      ACE_TEXT ("service configuration, service_open_count ")
+      ACE_TEXT ("= %d, status = %d\n"),
+      service_open_count,
+      status));
+    }
 
   if (TAO_debug_level > 2)
-    TAOLIB_DEBUG ((LM_DEBUG,
-    ACE_TEXT ("TAO (%P|%t) - Initializing the ")
-    ACE_TEXT ("orb-specific services\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+      ACE_TEXT ("TAO (%P|%t) - Initializing the ")
+      ACE_TEXT ("orb-specific services\n")));
+    }
 
   if (parse_svcconf_args_i (argc, argv, svc_config_argv) == -1)
   {
@@ -498,17 +516,21 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
       if (errno != ENOENT)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("TAO (%P|%t) - Failed to open ORB-specific ")
-                        ACE_TEXT ("service configuration\n")));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("TAO (%P|%t) - Failed to open ORB-specific ")
+                          ACE_TEXT ("service configuration\n")));
+            }
           return -1;
         }
       else
         {
           if (TAO_debug_level > 4)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Did not find default ")
-                        ACE_TEXT ("svc.conf\n")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - Did not find default ")
+                          ACE_TEXT ("svc.conf\n")));
+            }
           status = 0;
         }
     }
@@ -537,7 +559,7 @@ TAO::ORB::close_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg)
                             -1));
   --service_open_count;
 
-  int result = 0;
+  int result {};
 
   if (pcfg != ACE_Service_Config::global())
     {
@@ -937,7 +959,9 @@ namespace
             arg_shifter.ignore_arg();
 
             if (nullptr != (current_arg = arg_shifter.get_current()))
-              negotiate_codesets = (ACE_OS::atoi (current_arg));
+              {
+                negotiate_codesets = (ACE_OS::atoi (current_arg));
+              }
 
             arg_shifter.ignore_arg();
           }

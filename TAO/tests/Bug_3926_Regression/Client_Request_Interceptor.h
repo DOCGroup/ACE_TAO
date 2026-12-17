@@ -52,18 +52,18 @@ public:
 
 private:
   ///The ID of the ORB this interceptor is registered with.
-  CORBA::String_var orb_id_;
+  CORBA::String_var orb_id_ {};
 
   /// Pseudo-reference to the ORB this interceptor is registered
   /// with.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// Stringified reference to the object the initial request will be
   /// forwarded to by this interceptor.
-  CORBA::String_var forward_str_;
+  CORBA::String_var forward_str_ {};
 };
 
 #endif  /* CLIENT_REQUEST_INTERCEPTOR_H */

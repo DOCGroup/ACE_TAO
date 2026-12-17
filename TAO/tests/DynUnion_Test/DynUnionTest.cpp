@@ -58,7 +58,7 @@ int runDynamic(CORBA::ORB_ptr orb)
     {
       // Create typecode for EventKind.
 
-        CORBA::EnumMemberSeq eseq;
+        CORBA::EnumMemberSeq eseq {};
 
       eseq.length (2);
 

@@ -91,9 +91,11 @@ TAO_DIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       || cdr.read_ushort (this->endpoint_.port_) == 0)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - DIOP_Profile::decode_profile, ")
-                    ACE_TEXT ("error while decoding host/port\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) - DIOP_Profile::decode_profile, ")
+                      ACE_TEXT ("error while decoding host/port\n")));
+        }
       return -1;
     }
 
@@ -126,12 +128,12 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
     }
 
   // Length of host string.
-  CORBA::ULong length_host = 0;
+  CORBA::ULong length_host {};
 
   char const *cp_pos = std::strchr (ior, ':');  // Look for a port
 #if defined (ACE_HAS_IPV6)
   // IPv6 numeric address in host string?
-  bool ipv6_in_host = false;
+  bool ipv6_in_host {};
 
   // Check if this is a (possibly) IPv6 supporting profile containing a
   // decimal IPv6 address representation.
@@ -163,7 +165,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
           if (cp_pos_a[1] == ':')    // Look for a port
             cp_pos = cp_pos_a + 1;
           else
-            cp_pos = nullptr;
+            {
+              cp_pos = nullptr;
+            }
           ipv6_in_host = true; // host string contains full IPv6 numeric address
         }
     }
@@ -219,7 +223,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
       length_host = ACE_Utils::truncate_cast<CORBA::ULong> (cp_pos - ior);
     }
   else
+  {
     length_host = ACE_Utils::truncate_cast<CORBA::ULong> (okd - ior);
+  }
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
@@ -230,7 +236,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
-    ACE_OS::strncpy (tmp.inout (), ior + 1, length_host);
+    {
+      ACE_OS::strncpy (tmp.inout (), ior + 1, length_host);
+    }
   else
 #endif /* ACE_HAS_IPV6 */
   // Skip the trailing '/'
@@ -257,11 +265,13 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
           // initialized.  Just throw an exception.
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - ")
-                        ACE_TEXT ("DIOP_Profile::parse_string_i, ")
-                        ACE_TEXT ("%p\n\n"),
-                        ACE_TEXT ("cannot determine hostname")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("TAO (%P|%t) - ")
+                          ACE_TEXT ("DIOP_Profile::parse_string_i, ")
+                          ACE_TEXT ("%p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
+            }
 
           // @@ What's the right exception to throw here?
           throw ::CORBA::INV_OBJREF (
@@ -271,7 +281,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
                        CORBA::COMPLETED_NO);
         }
       else
+      {
         this->endpoint_.host_ = CORBA::string_dup (tmp_host);
+      }
     }
 
   TAO::ObjectKey ok;
@@ -290,7 +302,9 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   // Make sure we have a TAO_DIOP_Profile.
   if (op == nullptr)
+  {
     return 0;
+  }
 
   // Check endpoints equivalence.
   TAO_DIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
@@ -299,9 +313,13 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
        endp = endp->next_)
     {
       if (endp->is_equivalent (other_endp))
-        other_endp = other_endp->next_;
+        {
+          other_endp = other_endp->next_;
+        }
       else
-        return false;
+        {
+          return false;
+        }
     }
 
   return true;
@@ -311,7 +329,7 @@ CORBA::ULong
 TAO_DIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
-  CORBA::ULong hashval = 0;
+  CORBA::ULong hashval {};
   for (TAO_DIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
@@ -410,7 +428,7 @@ TAO_DIOP_Profile::to_string () const
         {
           // Don't publish scopeid if included.
           ACE_CString tmp (endp->host ());
-          ACE_CString::size_type pos = tmp.find ('%');
+          ACE_CString::size_type const pos = tmp.find ('%');
           if (pos != ACE_CString::npos)
             {
               tmp = tmp.substr (0, pos + 1);
@@ -480,7 +498,9 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   // OCTET SEQUENCE for object key
   if (this->ref_object_key_)
-    encap << this->ref_object_key_->object_key ();
+    {
+      encap << this->ref_object_key_->object_key ();
+    }
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
@@ -490,7 +510,9 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
 
   if (this->version_.major > 1
       || this->version_.minor > 0)
+  {
     this->tagged_components ().encode (encap);
+  }
 }
 
 int
@@ -516,7 +538,7 @@ TAO_DIOP_Profile::encode_endpoints ()
         {
           // Don't publish scopeid if included.
           ACE_CString tmp (endpoint->host ());
-          ACE_CString::size_type pos = tmp.find ('%');
+          ACE_CString::size_type const pos = tmp.find ('%');
           if (pos != ACE_CString::npos)
             {
               tmp = tmp.substr (0, pos + 1);
@@ -524,7 +546,9 @@ TAO_DIOP_Profile::encode_endpoints ()
               endpoints[i].host = tmp.c_str ();
             }
           else
-            endpoints[i].host = tmp.c_str ();
+            {
+              endpoints[i].host = tmp.c_str ();
+            }
         }
       else
 #endif /* ACE_HAS_IPV6 */
@@ -539,7 +563,9 @@ TAO_DIOP_Profile::encode_endpoints ()
   TAO_OutputCDR out_cdr;
   if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) == 0
       || (out_cdr << endpoints) == 0)
+  {
     return -1;
+  }
 
   this->set_tagged_components (out_cdr);
 
@@ -563,14 +589,18 @@ TAO_DIOP_Profile::decode_endpoints ()
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
       if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      {
         return -1;
+      }
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
 
       // Extract endpoints sequence.
       TAO::IIOPEndpointSequence endpoints;
 
       if (! (in_cdr >> endpoints))
+      {
         return -1;
+      }
 
       // Get the priority of the first endpoint (head of the list.
       // It's other data is extracted as part of the standard profile

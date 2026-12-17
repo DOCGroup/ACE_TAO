@@ -117,8 +117,14 @@ void record (double point, hist_t *hist)
 {
   unsigned int bin;
   double incsum;
-  if (point < hist->min) hist->min = point;
-  if (point > hist->max) hist->max = point;
+  if (point < hist->min)
+  {
+    hist->min = point;
+  }
+  if (point > hist->max)
+  {
+    hist->max = point;
+  }
   if (point < hist->first) {
     bin = 0;
     if (hist->max_num_outer > hist->num_outer)
@@ -164,8 +170,14 @@ void report_to(FILE *strm, hist_t *hist) {
     return;
   }
   ACE_OS::fprintf(strm, "\n\n\t\t\t\tHistogram %s\n", hist->name);
-  if (hist->skew) ACE_OS::fprintf(strm, "version: %s\n", HIST_VERSION);
-  else ACE_OS::fprintf(strm, "version: 1.1\n");
+  if (hist->skew)
+    {
+      ACE_OS::fprintf(strm, "version: %s\n", HIST_VERSION);
+    }
+  else
+    {
+      ACE_OS::fprintf(strm, "version: 1.1\n");
+    }
   ACE_OS::fprintf(strm, "minimum: %g\n", hist->min);
   ACE_OS::fprintf(strm, "maximum: %g\n", hist->max);
   ACE_OS::fprintf(strm, "mean: %g\n", mean = hist->sum/hist->num_points);

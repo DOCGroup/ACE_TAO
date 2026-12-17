@@ -17,7 +17,7 @@ void Graph::graph (char *filename, Graphable_Element_List &data)
     }
 
   int l[10];
-  int k = 0;
+  int k {};
   for (Graphable_Element_List::iterator i = data.begin ();
         i != data.end ();
         ++i, ++k )

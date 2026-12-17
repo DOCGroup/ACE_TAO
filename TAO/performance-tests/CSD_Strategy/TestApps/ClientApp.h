@@ -47,7 +47,7 @@ private:
   ACE_TString exe_name_;
   ACE_TString         ior_;
   ClientEngine_Handle engine_;
-  unsigned            client_id_;
+  unsigned            client_id_ {};
   unsigned            num_loops_;
 };
 

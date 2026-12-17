@@ -106,8 +106,8 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
 
-  size_t glob_size = glob->services_count ();
-  size_t loca_size = one->services_count ();
+  size_t const glob_size = glob->services_count ();
+  size_t const loca_size = one->services_count ();
 
   // It is expected to be empty at this point since it is not using
   // the global repo
@@ -192,9 +192,11 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
 // Right! It should not have been global.
   if (oir1 != nullptr)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
                      -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) try local dynamic service"
@@ -207,9 +209,11 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
   // Right! That's local.
   if (oir2 == nullptr)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
                      -1);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Explicitely initialize ORBInitializer_Registry"
@@ -231,9 +235,11 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   // ... and also one of the dependent static services
   if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
       (one.get (), "CodecFactory_Loader"))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                       ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
                      -1);
+  }
 
 
   ACE_DEBUG ((LM_DEBUG,
@@ -285,18 +291,22 @@ testServiceDependency (int, ACE_TCHAR *[])
                                      "_make_TAO_Codeset_Manager_Factory",
                                      ""));
     if (result != 0)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
                        -1);
+    }
 
     TAO_Codeset_Manager_Factory_Base *factory =
       ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance
       (one.get (), "TAO_Codeset");
 
     if (factory == nullptr)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
                         ACE_TEXT ("Expected to obtain an instance successfuly\n")),
                        -1);
+    }
 
     codeset_manager = factory->create ();
     if (codeset_manager == 0)

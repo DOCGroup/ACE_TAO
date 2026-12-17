@@ -14,7 +14,7 @@ Visual_i::normal (CORBA::Long arg)
   ACE_DEBUG ((LM_DEBUG, "Visual::normal called with %d\n", arg));
 
   // retrieve Slot
-  CORBA::Object_var piobj = orb_->resolve_initial_references ("PICurrent");
+  CORBA::Object_var const piobj = orb_->resolve_initial_references ("PICurrent");
   PortableInterceptor::Current_var pi_current =
       PortableInterceptor::Current::_narrow (piobj.in ());
 
@@ -24,7 +24,7 @@ Visual_i::normal (CORBA::Long arg)
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::Any_var retrieved_any;
+  CORBA::Any_var retrieved_any {};
   try
   {
       retrieved_any = pi_current->get_slot(slotId);

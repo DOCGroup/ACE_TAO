@@ -15,7 +15,7 @@ Oneway_Receiver::raise_no_permission ()
 void
 Oneway_Receiver::destroy ()
 {
-  PortableServer::POA_var poa = this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
   PortableServer::ObjectId_var id =
     poa->servant_to_id (this);

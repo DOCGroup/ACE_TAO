@@ -99,7 +99,9 @@ int
 Test_Task::open (void *arg)
 {
   if (ACE_Thread::spawn ((ACE_THR_FUNC) Test_Task::svc, arg) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Thread::spawn"), 0);
+  }
 
   return 0;
 }
@@ -135,7 +137,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_Thread::yield ();
 
           if (Test_Task::max_count_ != 0 )
+          {
             break;
+          }
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) First thread started\n"

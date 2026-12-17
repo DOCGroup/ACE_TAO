@@ -64,9 +64,11 @@ ConnectDisconnect::on_entity_destroyed ()
   this->result_count_++;
 
   if (TAO_debug_level)
-    ACE_DEBUG ((LM_DEBUG,
-                "result_count = %d\n",
-                this->result_count_.value ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "result_count = %d\n",
+                  this->result_count_.value ()));
+    }
 }
 
 int
@@ -190,7 +192,7 @@ ConnectDisconnect::run_test ()
 {
   for (int iterations = 0; iterations < count_; ++iterations)
     {
-      int i = 0;
+      int i {};
 
       for (i = 0; i < this->consumers_; ++i)
         {
@@ -316,7 +318,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {

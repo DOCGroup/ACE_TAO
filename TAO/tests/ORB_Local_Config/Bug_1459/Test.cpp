@@ -8,21 +8,21 @@
 //#define DO_1459_SSLIOP_TEST 1
 
 // UIOP
-const ACE_TCHAR argStrA[] = ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBId ORB-A -ORBSvcConf a.conf");
+constexpr ACE_TCHAR argStrA[] = ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBId ORB-A -ORBSvcConf a.conf");
 
 #if defined (DO_1459_SSLIOP_TEST)
 // SSLIOP
-const ACE_TCHAR argStrB[] = ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBId ORB-B -ORBSvcConf b.conf");
+constexpr ACE_TCHAR argStrB[] = ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBId ORB-B -ORBSvcConf b.conf");
 #endif
 
 // UIPMC
-const ACE_TCHAR argStrC[] = ACE_TEXT ("CCC -ORBGestalt LOCAL -ORBId ORB-C -ORBSvcConf m1.conf");
+constexpr ACE_TCHAR argStrC[] = ACE_TEXT ("CCC -ORBGestalt LOCAL -ORBId ORB-C -ORBSvcConf m1.conf");
 
 // DIOP
-const ACE_TCHAR argStrD[] = ACE_TEXT ("DDD -ORBGestalt LOCAL -ORBId ORB-D -ORBSvcConf d.conf");
+constexpr ACE_TCHAR argStrD[] = ACE_TEXT ("DDD -ORBGestalt LOCAL -ORBId ORB-D -ORBSvcConf d.conf");
 
 // empty file
-const ACE_TCHAR argStrM[] = ACE_TEXT ("MMM -ORBGestalt LOCAL -ORBId ORB-M -ORBSvcConf m.conf");
+constexpr ACE_TCHAR argStrM[] = ACE_TEXT ("MMM -ORBGestalt LOCAL -ORBId ORB-M -ORBSvcConf m.conf");
 
 int
 testBug1459 (int, ACE_TCHAR *[])
@@ -39,9 +39,11 @@ testBug1459 (int, ACE_TCHAR *[])
         CORBA::ORB_init (n, argM.argv ());
 
       if (CORBA::is_nil (ORBM.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 
 #if TAO_HAS_UIOP == 1
       // UIOP
@@ -51,9 +53,11 @@ testBug1459 (int, ACE_TCHAR *[])
         CORBA::ORB_init (n, argA.argv ());
 
       if (CORBA::is_nil (ORBA.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 #endif /* TAO_HAS_UIOP */
 
 #if defined (DO_1459_SSLIOP_TEST)
@@ -76,9 +80,11 @@ testBug1459 (int, ACE_TCHAR *[])
         CORBA::ORB_init (n, argC.argv ());
 
       if (CORBA::is_nil (ORBC.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 
       // DIOP
       ACE_ARGV argD (argStrD);
@@ -87,9 +93,11 @@ testBug1459 (int, ACE_TCHAR *[])
         CORBA::ORB_init (n, argD.argv ());
 
       if (CORBA::is_nil (ORBD.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT("Expected to get an ORB\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             ACE_TEXT("Expected to get an ORB\n")),
+                            -1);
+        }
 
       if (
 // SSLIOP
@@ -184,7 +192,9 @@ testBug1459 (int, ACE_TCHAR *[])
       ORBD->destroy ();
 
       if (error > 0)
+      {
         return -1;
+      }
     }
   catch (CORBA::Exception const &ex)
     {

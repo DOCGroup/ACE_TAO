@@ -66,10 +66,10 @@ protected:
   TAO_Notify_ORB_Objects orb_objects_;
 
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
+  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_ {};
 
   /// This supplier's id.
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   /// Number of Consumers expected to connect.
   int expected_consumer_count_;
@@ -78,7 +78,7 @@ protected:
   CORBA::ORB_var orb_;
 
   // The Supplier Admin
-  CosNotifyChannelAdmin::SupplierAdmin_var admin_;
+  CosNotifyChannelAdmin::SupplierAdmin_var admin_ {};
 
   /// Lock to serialize internal state.
   TAO_SYNCH_MUTEX lock_;
@@ -87,7 +87,7 @@ protected:
   TAO_SYNCH_CONDITION consumers_connected_;
 
   /// Number of consumers connected.
-  int consumer_count_;
+  int consumer_count_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -202,11 +202,11 @@ private:
   CORBA::PolicyManager_var policy_manager_;
   test_var test_;
   ACE_Sample_History history_;
-  ACE_hrtime_t interval_between_calls_;
-  ACE_hrtime_t test_start_;
-  ACE_hrtime_t test_end_;
-  CORBA::ULong missed_start_deadlines_;
-  CORBA::ULong missed_end_deadlines_;
+  ACE_hrtime_t interval_between_calls_ {};
+  ACE_hrtime_t test_start_ {};
+  ACE_hrtime_t test_end_ {};
+  CORBA::ULong missed_start_deadlines_ {};
+  CORBA::ULong missed_end_deadlines_ {};
 
   using Missed_Invocations = ACE_Array_Base<CORBA::ULong>;
   Missed_Invocations missed_start_invocations_;
@@ -215,7 +215,7 @@ private:
   CORBA::PolicyList base_protocol_policy_;
   CORBA::PolicyList test_protocol_policy_;
 
-  CORBA::Long session_id_;
+  CORBA::Long session_id_ {};
 };
 
 Worker::Worker (CORBA::ORB_ptr orb,
@@ -272,17 +272,26 @@ Worker::Worker (CORBA::ORB_ptr orb,
 
   if (ACE_OS::strcmp (test_protocol, ACE_TEXT ("DIOP")) == 0)
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is DIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is DIOP\n"));
+      }
       protocols[0].protocol_type = TAO_TAG_DIOP_PROFILE;
     }
   else if (ACE_OS::strcmp (test_protocol, ACE_TEXT ("SCIOP")) == 0)
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is SCIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is SCIOP\n"));
+      }
       protocols[0].protocol_type = TAO_TAG_SCIOP_PROFILE;
     }
   else
     {
-      if (TAO_debug_level) ACE_DEBUG ((LM_DEBUG, "test protocol is IIOP\n"));
+      if (TAO_debug_level)
+      {
+        ACE_DEBUG ((LM_DEBUG, "test protocol is IIOP\n"));
+      }
       protocols[0].protocol_type = IOP::TAG_INTERNET_IOP;
     }
 
@@ -352,12 +361,14 @@ Worker::print_stats ()
                     made_total_deadlines * 100 / (double) iterations,
                     made_total_deadlines / to_seconds (this->test_end_ - this->test_start_, gsf)));
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "Deadlines made/missed/%% = %d/%d/%.2f%%; Effective Rate = %.2f\n",
-                    made_total_deadlines,
-                    missed_total_deadlines,
-                    made_total_deadlines * 100 / (double) iterations,
-                    made_total_deadlines / to_seconds (this->test_end_ - this->test_start_, gsf)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Deadlines made/missed/%% = %d/%d/%.2f%%; Effective Rate = %.2f\n",
+                      made_total_deadlines,
+                      missed_total_deadlines,
+                      made_total_deadlines * 100 / (double) iterations,
+                      made_total_deadlines / to_seconds (this->test_end_ - this->test_start_, gsf)));
+        }
 
       if (print_missed_invocations)
         {
@@ -452,8 +463,10 @@ void
 Worker::missed_end_deadline (CORBA::ULong invocation)
 {
   if (count_missed_end_deadlines)
-    this->missed_end_invocations_[this->missed_end_deadlines_++] =
-      invocation;
+    {
+      this->missed_end_invocations_[this->missed_end_deadlines_++] =
+        invocation;
+    }
 }
 
 void
@@ -618,9 +631,13 @@ Worker::run ()
             ACE_OS::gethrtime ();
 
           if (test_type == LATENCY)
-            this->history_.sample ((time_after_call - time_before_call) / 2);
+            {
+              this->history_.sample ((time_after_call - time_before_call) / 2);
+            }
           else
+          {
             this->history_.sample (time_after_call - time_before_call);
+          }
 
           if (test_type == PACED)
             {
@@ -725,7 +742,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       worker.run ();
 
       if (print_statistics)
+      {
         worker.print_stats ();
+      }
 
       if (shutdown_server)
         {

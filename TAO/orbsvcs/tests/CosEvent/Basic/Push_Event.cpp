@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "Cannot activate task 11\n"));
         }
 
-      ACE_Time_Value tv (5, 0);
+      ACE_Time_Value const tv (5, 0);
       ACE_OS::sleep (tv);
 
       task_00.stop ();

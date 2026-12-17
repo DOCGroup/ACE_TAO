@@ -85,7 +85,9 @@ Handler::Handler (ACE_Reactor &reactor)
   // Create the pipe.
   int result = this->pipe_.open ();
   if (result != 0)
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("pipe open")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("pipe open")));
+    }
   else
     {
       // Register for input events.
@@ -94,9 +96,11 @@ Handler::Handler (ACE_Reactor &reactor)
                                             this,
                                             ACE_Event_Handler::READ_MASK);
       if (result != 0)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("Can't register pipe for READ")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("Can't register pipe for READ")));
+        }
       else
         {
           this->shutdown_ = 0;
@@ -122,17 +126,21 @@ Handler::handle_input (ACE_HANDLE fd)
                  &message.type_,
                  sizeof (message.type_));
   if (result != static_cast<ssize_t> (sizeof (message.type_)))
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
-                result,
-                ACE_TEXT ("recv 1")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+                  result,
+                  ACE_TEXT ("recv 1")));
+    }
   result =
     ACE::recv_n (fd,
                  &message.size_,
                  sizeof (message.size_));
   if (result != static_cast<ssize_t> (sizeof (message.size_)))
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
-                result,
-                ACE_TEXT ("recv 2")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+                  result,
+                  ACE_TEXT ("recv 2")));
+    }
 
   // On shutdown message, stop the event loop.
   if (message.type_ == Message::SHUTDOWN)
@@ -153,9 +161,11 @@ Handler::handle_input (ACE_HANDLE fd)
                  &message.data_,
                  message.size_);
   if (result != static_cast<ssize_t> (message.size_))
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
-                result,
-                ACE_TEXT ("recv 3")));
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+                  result,
+                  ACE_TEXT ("recv 3")));
+    }
   else
     {
       message.data_[result] = '\0';
@@ -217,9 +227,11 @@ test_reactor_upcall (ACE_Reactor &reactor)
     event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE,
                               number_of_event_loop_threads);
   if (result != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("test_reactor_upcall, activate")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("test_reactor_upcall, activate")));
+    }
 
   // Data message.
   Message data_message;
@@ -241,19 +253,25 @@ test_reactor_upcall (ACE_Reactor &reactor)
                      &data_message.type_,
                      sizeof (data_message.type_));
       if (sent == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): %p\n"), ACE_TEXT ("send 1")));
+      }
       sent =
         ACE::send_n (handler.pipe_.write_handle (),
                      &data_message.size_,
                      sizeof (data_message.size_));
       if (sent == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): %p\n"), ACE_TEXT ("send 2")));
+      }
       sent =
         ACE::send_n (handler.pipe_.write_handle (),
                      &data_message.data_,
                      data_message.size_);
       if (sent == -1)
+      {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): %p\n"), ACE_TEXT ("send 3")));
+      }
     }
 
   // We are done: send shutdown message.
@@ -267,12 +285,16 @@ test_reactor_upcall (ACE_Reactor &reactor)
                               &shutdown_message.type_,
                               sizeof (shutdown_message.type_));
   if (sent == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): %p\n"), ACE_TEXT ("send 4")));
+  }
   sent = ACE::send_n (handler.pipe_.write_handle (),
                       &shutdown_message.size_,
                       sizeof (shutdown_message.size_));
   if (sent == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): %p\n"), ACE_TEXT ("send 5")));
+  }
 
   // Wait for the event loop tasks to exit.
   event_loop_task.wait ();

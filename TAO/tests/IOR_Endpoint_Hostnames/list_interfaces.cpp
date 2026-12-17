@@ -25,12 +25,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 
 #if defined (ACE_HAS_IPV6)
-  int def_type = AF_UNSPEC;
+  int const def_type = AF_UNSPEC;
 #endif /* ACE_HAS_IPV6 */
 
   // network interfaces.
   ACE_INET_Addr *if_addrs {};
-  size_t if_cnt = 0;
+  size_t if_cnt {};
 
   if (ACE::get_ip_interfaces (if_cnt,
                               if_addrs) != 0
@@ -57,16 +57,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
-  size_t lo_cnt = 0;  // Loopback interface count
+  size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (if_addrs[j].is_loopback ())
+    {
       ++lo_cnt;
+    }
 
 #if defined (ACE_HAS_IPV6)
-  size_t ipv4_cnt = 0;
-  size_t ipv4_lo_cnt = 0;
+  size_t ipv4_cnt {};
+  size_t ipv4_lo_cnt {};
   size_t ipv6_ll = 0;
-  bool ipv6_non_ll = false;
+  bool ipv6_non_ll {};
   // Scan for IPv4 interfaces since these should not be included
   // when IPv6-only is selected.
   for (size_t j = 0; j < if_cnt; ++j)
@@ -108,7 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
   // exclude it from the list.
-  bool ignore_lo;
+  bool ignore_lo {};
   if (ipv6_only)
     // only exclude loopback if non-local if exists
     ignore_lo = ipv6_non_ll;
@@ -189,7 +191,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // non-loopback interfaces.
       if (ignore_lo &&
           if_addrs[i].is_loopback ())
+      {
         continue;
+      }
 #endif /* !ACE_HAS_IPV6 */
 
       // Print the address as a string.

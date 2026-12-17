@@ -30,11 +30,13 @@
 Bool_Array::~Bool_Array ()
 {
   if (option[DEBUGGING])
-    ACE_DEBUG ((LM_DEBUG,
-                "\ndumping boolean array information\n"
-                "size = %B\niteration number = %B\nend of array dump\n",
-                static_cast<size_t> (size_),
-                static_cast<size_t> (generation_number_)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\ndumping boolean array information\n"
+                  "size = %B\niteration number = %B\nend of array dump\n",
+                  static_cast<size_t> (size_),
+                  static_cast<size_t> (generation_number_)));
+    }
 }
 
 Bool_Array::Bool_Array ()
@@ -58,10 +60,12 @@ Bool_Array::open (u_long s)
   std::fill_n (this->storage_array_.get (), s, 0UL);
 
   if (option[DEBUGGING])
-    ACE_DEBUG ((LM_DEBUG,
-                "\nbool array size = %B, total bytes = %B\n",
-                static_cast<size_t> (size_),
-                static_cast<size_t> (size_) * sizeof (unsigned long)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nbool array size = %B, total bytes = %B\n",
+                  static_cast<size_t> (size_),
+                  static_cast<size_t> (size_) * sizeof (unsigned long)));
+    }
   return 0;
 }
 
@@ -85,13 +89,17 @@ Bool_Array::reset ()
   if (++generation_number_ == 0)
     {
       if (option[DEBUGGING])
-        ACE_DEBUG ((LM_DEBUG,
-                    "(re-initializing bool_array)..."));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(re-initializing bool_array)..."));
+        }
 
       this->generation_number_ = 1;
       std::fill_n (this->storage_array_.get (), size_, 0UL);
       if (option[DEBUGGING])
-        ACE_DEBUG ((LM_DEBUG,
-                    "done\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "done\n"));
+        }
     }
 }

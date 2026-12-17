@@ -39,14 +39,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in());
-      PortableServer::POAManager_var mgr = poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
       ACE_DEBUG ((LM_INFO,"(%P|%t) ORB initialized\n"));
 
       Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i(orb_.in());
 
-      PortableServer::ServantBase_var base_var = intf_i;
+      PortableServer::ServantBase_var const base_var = intf_i;
       PortableServer::ObjectId_var intfId_var =
         poa->activate_object (base_var.in ());
 

@@ -52,7 +52,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   static char buf[] = "testing socket broadcast service";
 
   if (sd.send (buf, ACE_OS::strlen (buf), broadcast_port_number) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "can't send broadcast"), -1);
+  }
 
   return 0;
 }

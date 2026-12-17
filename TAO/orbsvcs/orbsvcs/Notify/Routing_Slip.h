@@ -164,14 +164,14 @@ private:
   /// Protection for internal information
   TAO_SYNCH_MUTEX internals_;
   /// true when event persistence qos is guaranteed
-  bool is_safe_;
+  bool is_safe_ {};
   /// signalled when is_safe_ goes true
   ACE_SYNCH_CONDITION until_safe_;
 
   /// Smart pointer to this object
   /// Provides continuity between smart pointers and "Routing_Slip::this"
   /// Also lets the Routing_Slip manage its own minimum lifetime.
-  Routing_Slip_Ptr this_ptr_;
+  Routing_Slip_Ptr this_ptr_ {};
 
   /// The event being delivered.
   TAO_Notify_Event::Ptr event_;
@@ -202,7 +202,7 @@ private:
   Delivery_Method_Vec delivery_methods_;
 
   /// How many delivery requests are complete
-  size_t complete_requests_;
+  size_t complete_requests_ {};
 
   /// Pointer to a Routing_Slip_Persistence_Manager
   Routing_Slip_Persistence_Manager * rspm_ {};

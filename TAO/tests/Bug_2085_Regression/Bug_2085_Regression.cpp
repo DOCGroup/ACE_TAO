@@ -12,7 +12,7 @@ test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
   try
     {
       // Get the object reference with the IOR
-      CORBA::Object_var object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
     }
   catch (CORBA::BAD_PARAM const &ex)
     {
@@ -39,7 +39,7 @@ test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
 
   try
     {

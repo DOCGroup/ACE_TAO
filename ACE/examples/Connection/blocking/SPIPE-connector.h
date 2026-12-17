@@ -40,7 +40,7 @@ public:
 private:
   void display_menu ();
 
-  int iterations_;
+  int iterations_ {};
   // No. of buffers to send.
 };
 
@@ -71,7 +71,7 @@ private:
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  int iterations_;
+  int iterations_ {};
   // Number of times to send a buffer.
 
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];

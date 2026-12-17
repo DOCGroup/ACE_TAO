@@ -55,11 +55,11 @@ public:
    */
   /// Counter for how (nested) calls this thread has made to run the
   /// event loop.
-  int event_loop_thread_;
+  int event_loop_thread_ {};
 
   /// Counter for how many times this thread has become a client
   /// leader.
-  int client_leader_thread_;
+  int client_leader_thread_ {};
 
   /// Lane for this thread.
   void *lane_ {};
@@ -69,7 +69,7 @@ public:
 
   // Set to true by the wait_on_lf_no_nested_upcall wait strategy
   // @CJC@  maybe we should use allocate_tss_slot_id() instead?
-  bool upcalls_temporarily_suspended_on_this_thread_;
+  bool upcalls_temporarily_suspended_on_this_thread_ {};
 
   /// Pointer to the ORB core.  Needed to get access to the TSS
   /// cleanup functions for the TSS objects stored in the TSS object

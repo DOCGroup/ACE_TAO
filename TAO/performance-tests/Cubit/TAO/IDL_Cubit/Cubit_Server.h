@@ -65,7 +65,7 @@ private:
   CORBA::String_var factory_id_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_ {};

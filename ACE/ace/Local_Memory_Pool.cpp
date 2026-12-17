@@ -63,9 +63,11 @@ ACE_Local_Memory_Pool::acquire (size_t nbytes,
   std::unique_ptr<char[]> cp (temp);
 
   if (this->allocated_chunks_.insert (cp.get ()) != 0)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) insertion into set failed\n")),
-                      0);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) insertion into set failed\n")),
+                        0);
+    }
 
   return cp.release ();
 }

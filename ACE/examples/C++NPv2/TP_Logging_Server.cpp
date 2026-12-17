@@ -30,13 +30,20 @@ TP_Logging_Handler::handle_close (ACE_HANDLE handle,
   if (handle != ACE_INVALID_HANDLE) {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
     if (queued_count_ == 0)
-      close_now = 1;
+      {
+        close_now = 1;
+      }
     else
+    {
       deferred_close_ = 1;
+    }
   } else {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
     queued_count_--;
-    if (queued_count_ == 0) close_now = deferred_close_;
+    if (queued_count_ == 0)
+    {
+      close_now = deferred_close_;
+    }
   }
 
   if (close_now)

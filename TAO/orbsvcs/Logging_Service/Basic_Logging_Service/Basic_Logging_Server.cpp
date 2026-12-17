@@ -30,9 +30,11 @@ void
 Logging_Svc_Shutdown::operator() (int which_signal)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "Basic_Logging_Service: shutting down on signal %d\n",
-                which_signal));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "Basic_Logging_Service: shutting down on signal %d\n",
+                  which_signal));
+    }
 
   (void) this->svc_.shutdown ();
 }
@@ -42,7 +44,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Basic_Logging_Service service;
+  Basic_Logging_Service service {};
 
   Logging_Svc_Shutdown killer (service);
   Service_Shutdown kill_contractor (killer);

@@ -51,7 +51,7 @@ Alt_Mapping_Client<T>::run_sii_test ()
 
   // Declare the Env
   // Initialize parameters for the test.
-  int check = this->test_object_->init_parameters (this->alt_mapping_test_);
+  int const check = this->test_object_->init_parameters (this->alt_mapping_test_);
 
   if (check == -1)
     {

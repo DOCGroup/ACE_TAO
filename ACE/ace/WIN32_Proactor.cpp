@@ -52,9 +52,11 @@ ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
                                                      0,
                                                      this->number_of_threads_);
   if (this->completion_port_ == nullptr)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("CreateIoCompletionPort")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("CreateIoCompletionPort")));
+    }
 
   this->get_asynch_pseudo_task ().start ();
 }
@@ -593,9 +595,11 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 
         default:
           if (ACE::debug ())
-            ACELIB_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("GetQueuedCompletionStatus")));
+            {
+              ACELIB_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("GetQueuedCompletionStatus")));
+            }
           return -1;
         }
     }
@@ -606,7 +610,9 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 
       // If errors happen, grab the error.
       if (result == FALSE)
-        ACE_OS::set_errno_to_last_error ();
+        {
+          ACE_OS::set_errno_to_last_error ();
+        }
       else
         {
           errno = 0;

@@ -51,7 +51,9 @@ public:
                               int clip_portnum)       // clip port# info?
     {
       if (ip_addr.addr_to_string (ret_string, len, 1) == -1)
-        ACE_OS::strcpy (ret_string, ACE_TEXT ("<?>"));
+        {
+          ACE_OS::strcpy (ret_string, ACE_TEXT ("<?>"));
+        }
       else
         {
           ACE_TCHAR *pc = ACE_OS::strrchr (ret_string, ACE_TEXT (':'));
@@ -166,7 +168,9 @@ ACE_SOCK_Dgram_Mcast::open (ACE_INET_Addr const &mcast_addr,
   // No sanity check?  We should probably flag an error if the user
   // makes multiple calls to open().
   if (this->get_handle () != ACE_INVALID_HANDLE)
+  {
     return 0;
+  }
 
   // Invoke lower-layer ::open.
   if (ACE_SOCK::open (SOCK_DGRAM,
@@ -194,7 +198,9 @@ ACE_SOCK_Dgram_Mcast::open_i (ACE_INET_Addr const &mcast_addr,
                                       SO_REUSEPORT,
                                       &one,
                                       sizeof one) == -1)
+      {
         return -1;
+      }
 #endif /* SO_REUSEPORT */
     }
 
@@ -210,22 +216,30 @@ ACE_SOCK_Dgram_Mcast::open_i (ACE_INET_Addr const &mcast_addr,
         {
           if (bind_addy.set (mcast_addr.get_port_number (), "::",
                              1, AF_INET6) == -1)
-            return -1;
+            {
+              return -1;
+            }
         }
       else
         // Bind to "any" address and explicit port#.
         if (bind_addy.set (mcast_addr.get_port_number ()) == -1)
-          return -1;
+          {
+            return -1;
+          }
 #else
       // Bind to "any" address and explicit port#.
       if (bind_addy.set (mcast_addr.get_port_number ()) == -1)
+      {
         return -1;
+      }
 #endif /* ACE_HAS_IPV6 */
     }
 
   // Bind to the address (which may be INADDR_ANY) and port# (which may be 0)
   if (ACE_SOCK_Dgram::shared_open (bind_addy, bind_addy.get_type ()) == -1)
+  {
     return -1;
+  }
 
   // Cache the actual bound address (which may be INADDR_ANY)
   // and the actual bound port# (which will be a valid, non-zero port#).
@@ -245,7 +259,9 @@ ACE_SOCK_Dgram_Mcast::open_i (ACE_INET_Addr const &mcast_addr,
   if (net_if)
     {
       if (this->set_nic (net_if, mcast_addr.get_type ()))
+      {
         return -1;
+      }
 #if defined (ACE_HAS_ALLOC_HOOKS)
       this->send_net_if_ = static_cast<ACE_TCHAR*>(ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * (ACE_OS::strlen (net_if) + 1)));
 #else
@@ -267,7 +283,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (ACE_BIT_ENABLED (this->opts_, OPT_NULLIFACE_ALL)
       && net_if == nullptr)
     {
-      int family = mcast_addr.get_type ();
+      int const family = mcast_addr.get_type ();
       size_t nr_subscribed = 0;
 
 #if defined (ACE_HAS_GETIFADDRS)
@@ -278,7 +294,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       struct ifaddrs *p_if {};
 
       if (::getifaddrs (&ifap) != 0)
+      {
         return -1;
+      }
 
       // Not every interface is for IP, and not all are up and multicast.
       for (p_if = ifap;
@@ -289,12 +307,16 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
           // interface has no assigned address.
           // If there is an address but it's not the family we want, ignore it.
           if (p_if->ifa_addr == nullptr || p_if->ifa_addr->sa_family != family)
+          {
             continue;
+          }
 
           // Check to see if it's up and supports multicast.
-          unsigned int wanted = IFF_UP | IFF_MULTICAST;
+          unsigned int const wanted = IFF_UP | IFF_MULTICAST;
           if ((p_if->ifa_flags & wanted) != wanted)
+          {
             continue;
+          }
 
           // Sometimes the kernel returns 0.0.0.0 as the interface
           // address, skip those...
@@ -304,7 +326,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
                 reinterpret_cast<sockaddr_in *> (p_if->ifa_addr);
 
               if (addr->sin_addr.s_addr == INADDR_ANY)
+              {
                 continue;
+              }
             }
 #  if defined (ACE_HAS_IPV6)
           else if (p_if->ifa_addr->sa_family == AF_INET6)
@@ -314,7 +338,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
               // Skip the ANY address
               if (IN6_IS_ADDR_UNSPECIFIED(&addr->sin6_addr))
-                continue;
+                {
+                  continue;
+                }
             }
 #  endif /* ACE_HAS_IPV6 */
 
@@ -322,7 +348,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
           if (this->join (mcast_addr,
                           reuse_addr,
                           ACE_TEXT_CHAR_TO_TCHAR(p_if->ifa_name)) == 0)
+          {
             ++nr_subscribed;
+          }
         }
 
       ::freeifaddrs (ifap);
@@ -338,7 +366,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // specify that we don't want to know about multicast addresses. This
       // does not avoid multicastable interfaces and makes the size-check
       // more reliable across varying conditions.
-      DWORD flags = GAA_FLAG_SKIP_MULTICAST;
+      DWORD const flags = GAA_FLAG_SKIP_MULTICAST;
       if ((dwRetVal = ::GetAdaptersAddresses (family,
                                               flags,
                                               0,
@@ -370,7 +398,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       for (; pAddrs; pAddrs = pAddrs->Next)
         {
           if (pAddrs->OperStatus != IfOperStatusUp)
-            continue;
+            {
+              continue;
+            }
 
           // The ACE_SOCK_Dgram::make_multicast_ifaddr (IPv4), called by join(),
           // can only deal with a dotted-decimal address, not an interface name.
@@ -400,10 +430,12 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // doing recursive calls with specific interfaces.
 
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt;
+      size_t if_cnt {};
 
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
-        return -1;
+        {
+          return -1;
+        }
 
       if (if_cnt < 2)
         {
@@ -422,7 +454,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
               // Convert to 0-based for indexing, next loop check.
               if (if_addrs[if_cnt].get_type () != family || if_addrs[if_cnt].is_loopback ())
-                continue;
+                {
+                  continue;
+                }
               char addr_buf[INET6_ADDRSTRLEN];
               if (this->join (mcast_addr,
                               reuse_addr,
@@ -451,7 +485,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
   if (mcast_addr.get_type () == AF_INET6)
     {
       if (this->make_multicast_ifaddr6 (nullptr, mcast_addr, net_if) == -1)
-        return -1;
+        {
+          return -1;
+        }
     }
   else
 #endif /* ACE_HAS_IPV6 - Fall into IPv4-only case */
@@ -460,7 +496,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       if (this->make_multicast_ifaddr (nullptr,
                                        mcast_addr,
                                        net_if) == -1)
+      {
         return -1;
+      }
     }
 
   return 0;
@@ -476,7 +514,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
 
   // If port# is 0, insert bound port# if it is set. (To satisfy lower-level
   // port# validation.)
-  u_short def_port_number = this->send_addr_.get_port_number ();
+  u_short const def_port_number = this->send_addr_.get_port_number ();
   if (subscribe_addr.get_port_number () == 0
       && def_port_number != 0)
     {
@@ -484,7 +522,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
     }
 
   // Check for port# different than bound port#.
-  u_short sub_port_number = mcast_addr.get_port_number ();
+  u_short const sub_port_number = mcast_addr.get_port_number ();
   if (sub_port_number != 0
       && def_port_number != 0
       && sub_port_number != def_port_number)
@@ -522,7 +560,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
     }
 
   // Attempt subscription.
-  int result = this->subscribe_i (subscribe_addr, reuse_addr, net_if);
+  int const result = this->subscribe_i (subscribe_addr, reuse_addr, net_if);
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
   if (result == 0)
@@ -563,7 +601,9 @@ ACE_SOCK_Dgram_Mcast::subscribe_i (ACE_INET_Addr const &mcast_addr,
   // Open the socket IFF this is the first ::subscribe and ::open
   // was not explicitly invoked.
   if (this->open (mcast_addr, net_if, reuse_addr) == -1)
+  {
     return -1;
+  }
 
   // Only do this if net_if == 0, i.e., INADDR_ANY
   if (net_if == nullptr)
@@ -571,20 +611,26 @@ ACE_SOCK_Dgram_Mcast::subscribe_i (ACE_INET_Addr const &mcast_addr,
       int const result = this->subscribe_ifs (mcast_addr, net_if, reuse_addr);
       // Check for error or "short-circuit" return.
       if (result != 0)
+      {
         return result;
+      }
     }
 
 #if defined (ACE_HAS_IPV6)
   if (mcast_addr.get_type () == AF_INET6)
     {
       if (this->make_multicast_ifaddr6 (&mreq6, mcast_addr, net_if) == -1)
-        return -1;
+        {
+          return -1;
+        }
       // Tell IP stack to pass messages sent to this group.
       else if (this->ACE_SOCK::set_option (IPPROTO_IPV6,
                                            IPV6_JOIN_GROUP,
                                            &mreq6,
                                            sizeof mreq6) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       return 0;
     }
@@ -593,13 +639,17 @@ ACE_SOCK_Dgram_Mcast::subscribe_i (ACE_INET_Addr const &mcast_addr,
 
   // Create multicast addr/if struct.
   if (this->make_multicast_ifaddr (&mreq, mcast_addr, net_if) == -1)
-    return -1;
+    {
+      return -1;
+    }
   // Tell IP stack to pass messages sent to this group.
   else if (this->ACE_SOCK::set_option (IPPROTO_IP,
                                        IP_ADD_MEMBERSHIP,
                                        &mreq,
                                        sizeof mreq) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -616,18 +666,22 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
 #if defined (ACE_HAS_IPV6)
       if (mcast_addr.get_type () == AF_INET6)
         {
-          size_t nr_unsubscribed = 0;
+          size_t nr_unsubscribed {};
 # if defined(ACE_LINUX)
           struct if_nameindex *intf = ACE_OS::if_nameindex ();
 
           if (intf == nullptr)
-            return -1;
+            {
+              return -1;
+            }
 
           int index = 0;
           while (intf[index].if_index != 0 || intf[index].if_name != nullptr)
             {
               if (this->leave (mcast_addr, ACE_TEXT_CHAR_TO_TCHAR(intf[index].if_name)) == 0)
-                ++nr_unsubscribed;
+                {
+                  ++nr_unsubscribed;
+                }
 
               ++index;
             }
@@ -667,7 +721,9 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           while (pAddrs)
             {
               if (this->leave (mcast_addr, ACE_TEXT_CHAR_TO_TCHAR(pAddrs->AdapterName)) == 0)
-                ++nr_unsubscribed;
+                {
+                  ++nr_unsubscribed;
+                }
 
               pAddrs = pAddrs->Next;
             }
@@ -690,7 +746,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           // doing recursive calls with specific interfaces.
 
           ACE_INET_Addr *if_addrs {};
-          size_t if_cnt;
+          size_t if_cnt {};
 
           // NOTE - <get_ip_interfaces> doesn't always get all of the
           // interfaces.  In particular, it may not get a PPP interface.  This
@@ -698,15 +754,19 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           // old versions of MSVC.  The reliable way of getting the interface
           // list is available only with MSVC 5 and newer.
           if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
-            return -1;
+            {
+              return -1;
+            }
 
-          size_t nr_unsubscribed = 0;
+          size_t nr_unsubscribed {};
 
           if (if_cnt < 2)
             {
               if (this->leave (mcast_addr,
                                ACE_TEXT ("0.0.0.0")) == 0)
-                ++nr_unsubscribed;
+                {
+                  ++nr_unsubscribed;
+                }
             }
           else
             {
@@ -715,12 +775,16 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
                   --if_cnt;
                   // Convert to 0-based for indexing, next loop check
                   if (if_addrs[if_cnt].get_type () != AF_INET || if_addrs[if_cnt].is_loopback ())
-                    continue;
+                    {
+                      continue;
+                    }
                   char addr_buf[INET6_ADDRSTRLEN];
                   if (this->leave (mcast_addr,
                                    ACE_TEXT_CHAR_TO_TCHAR
                                    (if_addrs[if_cnt].get_host_addr (addr_buf, INET6_ADDRSTRLEN))) == 0)
-                    ++nr_unsubscribed;
+                    {
+                      ++nr_unsubscribed;
+                    }
                 }
             }
 
@@ -739,7 +803,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // doing recursive calls with specific interfaces.
 
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt;
+      size_t if_cnt {};
 
       // NOTE - <get_ip_interfaces> doesn't always get all of the
       // interfaces.  In particular, it may not get a PPP interface.  This
@@ -747,15 +811,19 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // old versions of MSVC.  The reliable way of getting the interface list
       // is available only with MSVC 5 and newer.
       if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
+      {
         return -1;
+      }
 
-      size_t nr_unsubscribed = 0;
+      size_t nr_unsubscribed {};
 
       if (if_cnt < 2)
         {
           if (this->leave (mcast_addr,
                            ACE_TEXT ("0.0.0.0")) == 0)
+          {
             ++nr_unsubscribed;
+          }
         }
       else
         {
@@ -764,12 +832,16 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
               --if_cnt;
               // Convert to 0-based for indexing, next loop check
               if (if_addrs[if_cnt].is_loopback ())
+              {
                 continue;
+              }
               char addr_buf[INET6_ADDRSTRLEN];
               if (this->leave (mcast_addr,
                                ACE_TEXT_CHAR_TO_TCHAR
                                (if_addrs[if_cnt].get_host_addr (addr_buf, INET6_ADDRSTRLEN))) == 0)
+              {
                 ++nr_unsubscribed;
+              }
             }
         }
 
@@ -836,7 +908,9 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_i (ACE_INET_Addr const &mcast_addr,
 
   // Check for error or "short-circuit" return.
   if (result != 0)
+  {
     return result;
+  }
 
 #if defined (ACE_HAS_IPV6)
   if (mcast_addr.get_type () == AF_INET6)
@@ -903,7 +977,7 @@ int
 ACE_SOCK_Dgram_Mcast::clear_subs_list ()
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast::clear_subs_list");
-  int result = 0;
+  int const result = 0;
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
   ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,

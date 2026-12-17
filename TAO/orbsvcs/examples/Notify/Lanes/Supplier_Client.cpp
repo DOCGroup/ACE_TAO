@@ -65,7 +65,7 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 
   poa_manager->activate ();
 
-  CosNotifyChannelAdmin::EventChannel_var ec = this->create_ec ();
+  CosNotifyChannelAdmin::EventChannel_var const ec = this->create_ec ();
 
   // Create a Supplier Admin
   CosNotifyChannelAdmin::AdminID adminid = 0;
@@ -85,23 +85,23 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 CosNotifyChannelAdmin::EventChannel_ptr
 TAO_Notify_Lanes_Supplier_Client::create_ec ()
 {
-  CosNotifyChannelAdmin::EventChannel_var ec;
+  CosNotifyChannelAdmin::EventChannel_var ec {};
 
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf = this->orb_objects_.notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Create an EventChannel
-  CosNotification::QoSProperties qos;
-  CosNotification::AdminProperties admin;
+  CosNotification::QoSProperties qos {};
+  CosNotification::AdminProperties admin {};
 
   // Create an event channel
-  CosNotifyChannelAdmin::ChannelID id;
+  CosNotifyChannelAdmin::ChannelID id {};
 
   ec = ecf->create_channel (qos,
                             admin,
                             id);
 
   // Set the Qos : 2 Lanes
-  NotifyExt::ThreadPoolLanesParams tpl_params;
+  NotifyExt::ThreadPoolLanesParams tpl_params {};
 
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = 0;
@@ -225,12 +225,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)
         {
           if (ACE_OS::last_error () == EPERM)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insufficient privilege to activate ACE_Task.\n")),
+                                -1);
+            }
           else
-            ACE_DEBUG ((LM_ERROR,
-                        ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            {
+              ACE_DEBUG ((LM_ERROR,
+                          ACE_TEXT ("(%t) Task activation at priority %d failed.\n")));
+            }
         }
 
       orb_run_task.thr_mgr ()->wait ();

@@ -49,7 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 template <class BoxT, class UT>
 int box_test1 (BoxT *valuebox, UT val1, UT val2)
 {
-    int fail = 0;
+    int fail {};
     BoxT *valuebox_clone {};
     ACE_NEW_RETURN (valuebox_clone,
                     BoxT (val1),
@@ -116,7 +116,7 @@ int box_test1 (BoxT *valuebox, UT val1, UT val2)
 template <class BoxT, class UT>
 int simple_box_test ()
 {
-    int fail = 0;
+    int fail {};
     BoxT *p {};
     ACE_NEW_RETURN (p,
                     BoxT (101),
@@ -150,7 +150,7 @@ int default_box_test (UT expected)
 template <class BoxT, class UT>
 int box_test_ref (BoxT *valuebox, UT &val1, UT &val2)
 {
-    int fail = 0;
+    int fail {};
     BoxT *p {};
     ACE_NEW_RETURN (p,
                     BoxT (val1),
@@ -172,7 +172,7 @@ int box_test_ref (BoxT *valuebox, UT &val1, UT &val2)
 
 int test_basic ()
 {
-    int fail = 0;
+    int fail {};
 
     // Default initialized valueboxes
     fail += default_box_test<VBlong, CORBA::Long> (0);
@@ -283,7 +283,7 @@ int test_basic ()
 
 int test_basic_invocations (Test * test_object)
 {
-    int fail = 0;
+    int fail {};
 
     VBlong *p1 {};
     VBlong *p2 {};
@@ -362,16 +362,25 @@ int test_basic_invocations (Test * test_object)
   if (p2) p2->_remove_ref ();
   if (p3) p3->_remove_ref ();
 
-  if (mp1) mp1->_remove_ref ();
-  if (mp2) mp2->_remove_ref ();
-  if (mp3) mp3->_remove_ref ();
+  if (mp1)
+  {
+    mp1->_remove_ref ();
+  }
+  if (mp2)
+  {
+    mp2->_remove_ref ();
+  }
+  if (mp3)
+  {
+    mp3->_remove_ref ();
+  }
 
   return fail;
 }
 
 int test_boxed_string()
 {
-  int fail = 0;
+  int fail {};
   char const *string1 = "First-string";
   char const *string2 = "Second-string";
 
@@ -470,7 +479,7 @@ int test_boxed_string()
 
 int test_boxed_string_invocations (Test * test_object)
 {
-    int fail = 0;
+    int fail {};
 
     VBstring *p1 {};
     VBstring *p2 {};
@@ -532,7 +541,7 @@ int test_boxed_string_invocations (Test * test_object)
 //
 int test_boxed_sequence ()
 {
-  int fail = 0;
+  int fail {};
   try
     {
       VBseqlong     *vbseqlong1 {};
@@ -621,7 +630,7 @@ int test_boxed_sequence ()
 
 int test_boxed_sequence_invocations (Test * test_object)
 {
-  int fail = 0;
+  int fail {};
   VBseqlong *p1 {};
   VBseqlong *p2 {};
   VBseqlong *p3 {};
@@ -705,7 +714,7 @@ int test_boxed_sequence_invocations (Test * test_object)
 //
 int test_boxed_struct ()
 {
-  int fail = 0;
+  int fail {};
 
   Fixed_Struct1 *fixed_struct_a = 0;
   ACE_NEW_RETURN (fixed_struct_a,
@@ -803,7 +812,7 @@ int test_boxed_struct ()
 
 int test_boxed_struct_invocations (Test * test_object)
 {
-  int fail = 0;
+  int fail {};
 
   try
     {
@@ -943,7 +952,7 @@ int test_boxed_struct_invocations (Test * test_object)
 //
 int test_boxed_array()
 {
-  int fail = 0;
+  int fail {};
   LongArray la;
   la[0] = 101;
   la[1] = 202;
@@ -1013,7 +1022,7 @@ int test_boxed_array()
 
 int test_boxed_array_invocations (Test * test_object)
 {
-  int fail = 0;
+  int fail {};
 
   try
     {
@@ -1171,7 +1180,7 @@ int test_boxed_array_invocations (Test * test_object)
 //
 int test_boxed_union()
 {
-  int fail = 0;
+  int fail {};
 
   VBfixed_union1 *ptemp {};
   ACE_NEW_RETURN (ptemp,
@@ -1263,7 +1272,7 @@ int test_boxed_union()
 
 int test_boxed_union_invocations (Test * test_object)
 {
-  int fail = 0;
+  int fail {};
 
   try
     {
@@ -1411,7 +1420,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
@@ -1439,7 +1450,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int fail = 0;
+  int fail {};
 
   fail = test_basic ();
 

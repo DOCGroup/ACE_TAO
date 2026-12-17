@@ -58,7 +58,7 @@ Echo_Collocated_ORBInitializer::post_init (
       PortableInterceptor::ClientRequestInterceptor_var
         client_interceptor = interceptor;
 
-      CORBA::Any client_proc_mode_as_any;
+      CORBA::Any client_proc_mode_as_any {};
       client_proc_mode_as_any <<= this->client_processing_mode_;
 
       CORBA::PolicyList policy_list (1);
@@ -88,7 +88,7 @@ Echo_Collocated_ORBInitializer::post_init (
       PortableInterceptor::ServerRequestInterceptor_var
         server_interceptor = interceptor;
 
-      CORBA::Any server_proc_mode_as_any;
+      CORBA::Any server_proc_mode_as_any {};
       server_proc_mode_as_any <<= this->server_processing_mode_;
 
       CORBA::PolicyList policy_list (1);

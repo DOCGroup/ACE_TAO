@@ -523,11 +523,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
                       tq,
                       disable_notify_pipe,
                       notify) == -1)
+      {
         ACELIB_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("ACE_Select_Reactor_T::open ")
                     ACE_TEXT ("failed inside ")
                     ACE_TEXT ("ACE_Select_Reactor_T::CTOR")));
+      }
     }
 }
 
@@ -557,10 +559,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
                   tq,
                   disable_notify_pipe,
                   notify) == -1)
+  {
     ACELIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p\n"),
                 ACE_TEXT ("ACE_Select_Reactor_T::open ")
                 ACE_TEXT ("failed inside ACE_Select_Reactor_T::CTOR")));
+  }
 }
 
 // Close down the ACE_Select_Reactor_T instance, detaching any
@@ -822,12 +826,18 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handle_error ()
   // EINTR.  VxWorks doesn't even bother to always set errno on error
   // in select (specifically, it doesn't return EBADF for bad FDs).
   else
-    return this->check_handles ();
+    {
+      return this->check_handles ();
+    }
 #else
   else if (errno == EBADF)
-    return this->check_handles ();
+    {
+      return this->check_handles ();
+    }
   else
-    return -1;
+    {
+      return -1;
+    }
 #endif  /* __MVS__ || ACE_WIN32 */
 }
 
@@ -1030,7 +1040,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handl
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
   ACE_Errno_Guard error (errno);
   if (this->handler_rep_.find (handle) == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   return this->suspend_set_.rd_mask_.is_set_checked (handle) == 1 ||
          this->suspend_set_.wr_mask_.is_set_checked (handle) == 1 ||
@@ -1341,7 +1353,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // inconsistent in the state of the Reactor and we should avoid
       // the loop.  Please read the comments on bug 2540 for more
       // details.
-      int initial_handle_count = active_handle_count;
+      int const initial_handle_count = active_handle_count;
 
       // Note that we keep track of changes to our state.  If any of
       // the dispatch_*() methods below return -1 it means that the

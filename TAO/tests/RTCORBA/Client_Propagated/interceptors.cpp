@@ -72,15 +72,15 @@ Client_Request_Interceptor::receive_exception (
 {
   if (CORBA::is_nil (this->orb_.in ()))
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       this->orb_ = CORBA::ORB_init (argc, argv,
                                     this->orb_id_.in ());
     }
 
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
-  CORBA::Object_var target = ri->target ();
+  CORBA::Object_var const target = ri->target ();
 
   CORBA::String_var ior =
     this->orb_->object_to_string (target.in ());

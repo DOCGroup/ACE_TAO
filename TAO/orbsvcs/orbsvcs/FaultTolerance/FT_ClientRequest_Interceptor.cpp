@@ -234,7 +234,7 @@ namespace TAO
           // Grab the object group version
           TAO_InputCDR cdr (reinterpret_cast<char const *> (tp->component_data.get_buffer ()),
             tp->component_data.length ());
-          CORBA::Boolean byte_order;
+          CORBA::Boolean byte_order {};
 
           if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
           {

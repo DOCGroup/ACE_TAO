@@ -29,7 +29,7 @@ TAO_RTEventLog_i::TAO_RTEventLog_i (CORBA::ORB_ptr orb,
     poa_ (PortableServer::POA::_duplicate (poa)),
     log_poa_ (PortableServer::POA::_duplicate (log_poa))
 {
-  TAO_EC_Event_Channel_Attributes attr (poa_.in(), poa_.in());
+  TAO_EC_Event_Channel_Attributes const attr (poa_.in(), poa_.in());
 
   ACE_NEW_THROW_EX (this->event_channel_,
                     TAO_EC_Event_Channel(attr),
@@ -80,7 +80,7 @@ TAO_RTEventLog_i::destroy ()
   this->logmgr_i_.remove (this->logid_);
 
   // Deregister with POA.
-  PortableServer::ObjectId_var id = this->log_poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const id = this->log_poa_->servant_to_id (this);
 
   this->log_poa_->deactivate_object (id.in ());
 }

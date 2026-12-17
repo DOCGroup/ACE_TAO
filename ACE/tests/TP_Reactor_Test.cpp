@@ -187,19 +187,25 @@ int
 MyTask::start (int num_threads)
 {
   if (this->create_reactor () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p.\n"),
-                       ACE_TEXT ("unable to create reactor")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p.\n"),
+                         ACE_TEXT ("unable to create reactor")),
+                        -1);
+    }
 
   if (this->activate (THR_NEW_LWP, num_threads) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p.\n"),
-                       ACE_TEXT ("unable to activate thread pool")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p.\n"),
+                         ACE_TEXT ("unable to activate thread pool")),
+                        -1);
+    }
 
   for (; num_threads > 0 ; num_threads--)
-    sem_.acquire ();
+    {
+      sem_.acquire ();
+    }
 
   return 0;
 }
@@ -216,14 +222,18 @@ MyTask::stop ()
     }
 
   if (this->wait () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p.\n"),
-                ACE_TEXT ("unable to stop thread pool")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p.\n"),
+                  ACE_TEXT ("unable to stop thread pool")));
+    }
 
   if (this->delete_reactor () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p.\n"),
-                ACE_TEXT ("unable to delete reactor")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p.\n"),
+                  ACE_TEXT ("unable to delete reactor")));
+    }
 
   return 0;
 }
@@ -336,10 +346,12 @@ Acceptor::start (ACE_INET_Addr const &addr)
   if (ACE_Acceptor<Receiver,ACE_SOCK_ACCEPTOR>::open (addr,
                                                       ACE_Reactor::instance (),
                                                       ACE_NONBLOCK) < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("%p\n"),
-                       ACE_TEXT("Acceptor::start () - open failed")),
-                       0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("%p\n"),
+                         ACE_TEXT("Acceptor::start () - open failed")),
+                         0);
+    }
   return 1;
 }
 
@@ -537,7 +549,7 @@ Receiver::handle_input (ACE_HANDLE h)
 
   ACE_Time_Value tv = ACE_Time_Value::zero;
 
-  int qcount = this->putq (mb, std::addressof (tv));
+  int const qcount = this->putq (mb, std::addressof (tv));
 
   if (qcount <= 0)  // failed to putq
     {
@@ -589,7 +601,7 @@ Receiver::handle_output (ACE_HANDLE h)
   ssize_t res = 0;
   size_t  bytes = 0;
 
-  int     qcount = this->getq (mb, std::addressof (tv));
+  int const qcount = this->getq (mb, std::addressof (tv));
 
   if (mb != nullptr)  // qcount >= 0)
     {
@@ -733,24 +745,28 @@ Connector::start (ACE_INET_Addr const & addr, int num)
 {
   if (ACE_Connector<Sender,ACE_SOCK_CONNECTOR>::open (ACE_Reactor::instance (),
                                                       ACE_NONBLOCK) < 0)
-    ACE_ERROR_RETURN
-      ((LM_ERROR,
-        ACE_TEXT("%p\n"),
-        ACE_TEXT("Connector::start () - open failed")),
-       0);
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR,
+          ACE_TEXT("%p\n"),
+          ACE_TEXT("Connector::start () - open failed")),
+         0);
+    }
 
-  int rc = 0;
+  int const rc = 0;
 
   for (int i = 0 ; i < num ; i++)
     {
       Sender * sender {};
 
       if (ACE_Connector<Sender,ACE_SOCK_CONNECTOR>::connect (sender, addr) < 0)
-        ACE_ERROR_RETURN
-          ((LM_ERROR,
-            ACE_TEXT("%p\n"),
-            ACE_TEXT("Connector::start () - connect failed")),
-           rc);
+        {
+          ACE_ERROR_RETURN
+            ((LM_ERROR,
+              ACE_TEXT("%p\n"),
+              ACE_TEXT("Connector::start () - connect failed")),
+             rc);
+        }
     }
 
   return rc;
@@ -863,7 +879,7 @@ Sender::initiate_write ()
 {
   if ( this->msg_queue ()->message_count () < 20) // flow control
     {
-      size_t nbytes = ACE_OS::strlen (send_buf_);
+      size_t const nbytes = ACE_OS::strlen (send_buf_);
 
       ACE_Message_Block *mb {};
       ACE_NEW_RETURN (mb,
@@ -877,7 +893,7 @@ Sender::initiate_write ()
 
       ACE_Time_Value tv = ACE_Time_Value::zero;
 
-      int qcount =this->putq (mb, std::addressof (tv));
+      int const qcount =this->putq (mb, std::addressof (tv));
 
       if (qcount <= 0)
         {
@@ -1027,7 +1043,7 @@ Sender::handle_output (ACE_HANDLE h)
   ssize_t res=0;
   size_t  bytes=0;
 
-  int     qcount = this->getq (mb , std::addressof (tv));
+  int const qcount = this->getq (mb , std::addressof (tv));
 
   if (mb != nullptr)  // qcount >= 0
     {
@@ -1199,12 +1215,16 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT("Error: (%P | %t):%p\n"),
-                ACE_TEXT("sigemptyset failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT("Error: (%P | %t):%p\n"),
+                  ACE_TEXT("sigemptyset failed")));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
-    ACE_OS::sigaddset (&signal_set, i);
+    {
+      ACE_OS::sigaddset (&signal_set, i);
+    }
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -1263,12 +1283,16 @@ run_main (int argc, ACE_TCHAR *argv[])
           }
 
           if (addr.set (port, host, 1, addr.get_type ()) == -1)
+          {
             ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), host));
+          }
           rc += connector.start (addr, senders);
         }
 
       if (rc > 0)
+      {
         ACE_OS::sleep (seconds);
+      }
     }
 
   task1.stop ();

@@ -66,8 +66,8 @@ void test_impl (
     ACE_TCHAR const *ior,
     bool shutdown)
 {
-  CORBA::Object_var object = orb->string_to_object (ior);
-  Test_var test = Test::_narrow (object.in ());
+  CORBA::Object_var const object = orb->string_to_object (ior);
+  Test_var const test = Test::_narrow (object.in ());
 
   if (CORBA::is_nil (test.in ()))
   {
@@ -95,7 +95,7 @@ void test_remote_calls (CORBA::ORB_ptr orb)
 
 void test_colocated_calls (CORBA::ORB_ptr orb)
 {
-  test_i servant (orb);
+  test_i const servant (orb);
   CORBA::String_var ior =
     servant.create_and_activate_server ();
 

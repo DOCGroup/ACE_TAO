@@ -31,7 +31,7 @@ ETCL_Interpreter::build_tree (char const *constraints)
   Lex_String_Input::reset ((char*)constraints);
 
   yyval.constraint = nullptr;
-  int return_value = ::yyparse ();
+  int const return_value = ::yyparse ();
 
   if (return_value == 0 && yyval.constraint != nullptr)
     {
@@ -52,7 +52,7 @@ ETCL_Interpreter::is_empty_string (char const *str)
 
   if (str != nullptr)
     {
-      int i = 0;
+      int i {};
 
       while (str[i] != '\0')
         {

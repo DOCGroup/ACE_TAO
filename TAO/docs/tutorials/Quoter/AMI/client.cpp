@@ -36,13 +36,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       Quoter::Stock_Factory::_narrow (factory_object.in ());
 
     // Create and activate the handler...
-    int response_count = 0;
+    int response_count {};
     Single_Query_Stock_Handler_i handler_i (&response_count);
     Quoter::AMI_Single_Query_StockHandler_var handler =
       handler_i._this ();
 
     // Send all the requests, careful with error handling
-    int request_count = 0;
+    int request_count {};
     for (int i = 2; i != argc; ++i) {
       try {
         // Get the stock object

@@ -77,7 +77,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Manager manager;
+  Manager manager {};
 
   try
     {
@@ -86,7 +86,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // the command line arguments
       if (parse_args (argc, argv) == -1)
+      {
         return -1;
+      }
 
       manager.make_merged_iors ();
 

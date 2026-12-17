@@ -13,7 +13,7 @@ int
 FactoryDriver::parse_args (int argc, ACE_TCHAR *argv [])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dr:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -61,9 +61,11 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
         orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            -1);
+        }
 
       root_poa_ =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -75,10 +77,12 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
 
       // Initialization of the naming service.
       if (naming_client_.init (orb_.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to initialize "
-                           "the TAO_Naming_Client.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Unable to initialize "
+                             "the TAO_Naming_Client.\n"),
+                            1);
+        }
 
       CosNaming::NamingContext_var context =
         naming_client_.get_context ();

@@ -156,16 +156,16 @@ const ACE_Byte test256_array[] = {
     0,'E',0,0,0,0,0,0,0,0,0,0,0,0,'E',0,
     'F',0,0,0,0,0,0,0,0,0,0,0,0,0,0,'F'
 };
-const size_t BUFF_256_SIZE      = sizeof(test256_array);
+constexpr size_t BUFF_256_SIZE = sizeof(test256_array);
 
 // constants for Test128
-const size_t BUFF_128_SIZE      = 128U;
-const ACE_Byte comp_128_out[]   = {0xFF, 0x00};
+constexpr size_t BUFF_128_SIZE = 128U;
+constexpr ACE_Byte comp_128_out[] = {0xFF, 0x00};
 // constants for Test129
-const size_t BUFF_129_SIZE      = 129U;
-const ACE_Byte comp_129B_char   = 'x';
-const ACE_Byte comp_129A_out[]  = {0xFF, 0x00, 0x00, 0x00};
-const ACE_Byte comp_129B_out[]  = {0xFF, 0x00, 0x00, comp_129B_char};
+constexpr size_t BUFF_129_SIZE = 129U;
+constexpr ACE_Byte comp_129B_char = 'x';
+constexpr ACE_Byte comp_129A_out[] = {0xFF, 0x00, 0x00, 0x00};
+constexpr ACE_Byte comp_129B_out[] = {0xFF, 0x00, 0x00, comp_129B_char};
 
 struct HRTimer : ACE_High_Res_Timer
 {

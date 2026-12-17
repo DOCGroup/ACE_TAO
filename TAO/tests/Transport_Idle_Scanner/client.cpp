@@ -10,7 +10,7 @@
 // Probe without consuming anything. A timeout means the peer is still open.
 bool expect_open (ACE_SOCK_Stream &stream, bool open)
 {
-  char byte;
+  char byte {};
   ACE_Time_Value timeout (0, 100000);
   ssize_t result = stream.recv (&byte, 1, MSG_PEEK, std::addressof (timeout));
   bool actual = result == -1

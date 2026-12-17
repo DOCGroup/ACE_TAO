@@ -17,7 +17,7 @@ Hello::get_string ()
               "(%P|%t) Upcall in process ..\n"));
 
   // Use portable thread IDs
-  ACE_Thread_ID self_ID;
+  ACE_Thread_ID self_ID {};
   // Thread ID from Server
   ACE_Thread_ID this_ID;
   this_ID.id (this->thr_id_);
@@ -40,7 +40,7 @@ Hello::get_string ()
           TAO::ORB_Table * const orb_table =
             TAO::ORB_Table::instance ();
 
-          TAO_ORB_Core_Auto_Ptr tmp (orb_table->find ("server_orb"));
+          TAO_ORB_Core_Auto_Ptr const tmp (orb_table->find ("server_orb"));
           if (tmp.get () == nullptr)
             {
               // We are running on a single ORB and this is an error.

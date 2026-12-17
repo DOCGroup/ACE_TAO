@@ -28,19 +28,19 @@ public:
 
 private:
   /// The timestamp for the first message
-  ACE_hrtime_t start_time_;
+  ACE_hrtime_t start_time_ {};
 
   /// The number of messages received
-  size_t message_count_;
+  size_t message_count_ {};
 
   /// The number of bytes received
-  size_t byte_count_;
+  size_t byte_count_ {};
 
   /// The timestamp for the last message
-  ACE_hrtime_t last_message_time_;
+  ACE_hrtime_t last_message_time_ {};
 
   /// The id for the last message
-  CORBA::ULong last_message_id_;
+  CORBA::ULong last_message_id_ {};
 };
 
 #if defined(_MSC_VER)

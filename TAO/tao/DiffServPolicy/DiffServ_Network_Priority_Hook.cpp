@@ -18,7 +18,7 @@ TAO_DiffServ_Network_Priority_Hook::update_network_priority (
 {
   for (CORBA::ULong i = 0; i < policy_set.num_policies (); i++)
     {
-      CORBA::Policy_var policy = policy_set.get_policy_by_index (i);
+      CORBA::Policy_var const policy = policy_set.get_policy_by_index (i);
 
       if (policy->policy_type () == TAO::NETWORK_PRIORITY_TYPE)
         {

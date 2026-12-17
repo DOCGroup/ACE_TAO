@@ -137,7 +137,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object = poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
   test_var test = test::_narrow (object.in ());
 
@@ -203,7 +203,7 @@ Task::svc ()
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       test_var test =
         test::_narrow (object_act.in ());
@@ -213,14 +213,16 @@ Task::svc ()
                            test.in ());
 
       if (result != 0)
+      {
         return result;
+      }
 
       poa_manager->activate ();
 
-      CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong stacksize {};
+      CORBA::Boolean allow_request_buffering {};
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
 
       RTCORBA::ThreadpoolId threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,
@@ -234,7 +236,7 @@ Task::svc ()
       CORBA::Policy_var threadpool_policy_1 =
         rt_orb->create_threadpool_policy (threadpool_id_1);
 
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean allow_borrowing {};
       RTCORBA::ThreadpoolLanes lanes (1);
       lanes.length (1);
 
@@ -261,7 +263,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       result =
         create_POA_and_register_servant (threadpool_policy_2.in (),
@@ -271,7 +275,9 @@ Task::svc ()
                                          this->orb_.in (),
                                          rt_orb.in ());
       if (result != 0)
+      {
         return result;
+      }
 
       this->orb_->run ();
 

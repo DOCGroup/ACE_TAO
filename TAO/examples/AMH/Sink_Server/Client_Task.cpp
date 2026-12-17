@@ -75,8 +75,10 @@ Client_Task::try_RT_scheduling ()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "client (%P|%t): sched_params failed\n"));
+        }
     }
 }
 
@@ -154,11 +156,11 @@ Client_Task::svc ()
     {
       for (int i = 0; i != this->iterations_; ++i)
         {
-          CORBA::ULongLong start = ACE_OS::gethrtime ();
+          CORBA::ULongLong const start = ACE_OS::gethrtime ();
 
           (void) this->roundtrip_->test_method (start);
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           this->latency_.sample (now - start);
         }
     }

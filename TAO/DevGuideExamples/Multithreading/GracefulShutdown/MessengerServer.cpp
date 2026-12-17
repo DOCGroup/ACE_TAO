@@ -73,7 +73,7 @@ void MessengerServer::schedule_shutdown_timer (int seconds)
   MessengerShutdownTimer * timer = new MessengerShutdownTimer (orb_.in());
 
   // Schedule the timer to shutdown the ORB, with no repeat.
-  ACE_Time_Value tv (static_cast<long> (seconds), 0);
+  ACE_Time_Value const tv (static_cast<long> (seconds), 0);
   std::cout << "Scheduling shutdown timer" << std::endl;
   orb_->orb_core ()->reactor ()->schedule_timer (
     timer, // handler : ACE_Event_Handler *
@@ -153,7 +153,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Parse arguments to determine how we should shutdown.
     if (server->parse_args (argc, argv) != 0)
+    {
       return 1;
+    }
 
     //Get reference to the RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");

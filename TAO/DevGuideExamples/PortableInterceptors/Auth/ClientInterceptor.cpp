@@ -4,7 +4,7 @@
 #include "ace/OS_NS_string.h"
 #include <iostream>
 
-const CORBA::ULong service_ctx_id = 0xdeed;
+constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
 ClientInterceptor::
 ClientInterceptor ()

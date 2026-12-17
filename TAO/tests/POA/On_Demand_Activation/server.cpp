@@ -168,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            i < policies.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies[i];
+          CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
         }
 

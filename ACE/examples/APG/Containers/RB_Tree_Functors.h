@@ -14,7 +14,7 @@ public:
   operator int() const { return val_; };
 
 private:
-  int val_;
+  int val_ {};
 };
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

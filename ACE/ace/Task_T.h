@@ -152,7 +152,7 @@ public: // Should be protected:
   ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *msg_queue_ {};
 
   /// true if should delete Message_Queue, false otherwise.
-  bool delete_msg_queue_;
+  bool delete_msg_queue_ {};
 
   /// Back-pointer to the enclosing module.
   ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod_ {};

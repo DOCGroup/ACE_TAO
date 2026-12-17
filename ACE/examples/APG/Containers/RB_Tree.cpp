@@ -110,7 +110,7 @@ int Tree_Example::remove_all ()
   for (int i = 0; i < 100; i++)
     {
       DataElement * d {};
-      int result = tree_.unbind (i, d);
+      int const result = tree_.unbind (i, d);
       if (result != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

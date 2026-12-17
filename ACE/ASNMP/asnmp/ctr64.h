@@ -91,7 +91,7 @@ public:
   operator ACE_UINT64();
 
 protected:
-  char output_buffer[CTR64OUTBUF];
+  char output_buffer[CTR64OUTBUF] {};
 };
 
 #endif  // CTR64_

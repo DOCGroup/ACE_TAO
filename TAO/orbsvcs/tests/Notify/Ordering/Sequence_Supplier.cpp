@@ -61,7 +61,7 @@ public:
 
 private:
   CORBA::ORB_ptr orb_;
-  bool started_;
+  bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
@@ -150,7 +150,7 @@ SendBatch (int batch_id)
   {
     int id = batch_id * BATCH_SIZE + i;
 
-    CosNotification::StructuredEvent event;
+    CosNotification::StructuredEvent event {};
 
     event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
     event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");

@@ -61,7 +61,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
 int
 Task::svc ()
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::Object_var object =
@@ -87,18 +87,22 @@ Task::svc ()
         RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (priority_policy.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: Priority Model Policy not exposed!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: Priority Model Policy not exposed!\n"),
+                            -1);
+        }
 
       RTCORBA::PriorityModel priority_model =
         priority_policy->priority_model ();
 
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "ERROR: priority_model != "
-                           "RTCORBA::CLIENT_PROPAGATED!\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "ERROR: priority_model != "
+                             "RTCORBA::CLIENT_PROPAGATED!\n"),
+                            -1);
+        }
 
       // Make several invocations, changing the priority of this thread
       // for each.
@@ -127,7 +131,7 @@ Task::svc ()
       CORBA::Short native_priority =
         (max_priority - min_priority) / 2;
 
-      CORBA::Short desired_priority = 0;
+      CORBA::Short desired_priority {};
 
       for (int i = 0; i < 3; ++i)
         {
@@ -180,7 +184,7 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       // Register the interceptors to check for the RTCORBA
@@ -200,7 +204,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return -1;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.

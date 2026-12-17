@@ -30,7 +30,7 @@ Session::svc ()
   /// Automatically decrease the reference count at the end of the
   /// thread
   PortableServer::ServantBase_var auto_decrement (this);
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   try
     {
@@ -136,7 +136,9 @@ Session::start (Test::Session_List const &other_sessions)
   this->barrier_.wait ();
 
   if (this->running_ != 0)
+  {
     return;
+  }
 
   /// None of the threads are running, this session is useless at
   /// this point, report the problem and destroy the local objects
@@ -170,7 +172,9 @@ Session::echo_payload (Test::Payload const &the_payload)
     verbose = (this->expected_messages_ % 10 == 0);
 #endif /* 0 */
     if (this->expected_messages_ < 5)
+    {
       verbose = 1;
+    }
 
     if (verbose)
       {

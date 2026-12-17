@@ -8,7 +8,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const int DEFAULT_ITERATIONS = 100000000;
+static constexpr int DEFAULT_ITERATIONS = 100000000;
 
 enum
 {
@@ -67,7 +67,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // binding).
 
   for (i = 0; i < iterations; i++)
-    test_function ();
+    {
+      test_function ();
+    }
 
   timer.stop ();
 

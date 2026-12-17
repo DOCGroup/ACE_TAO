@@ -131,11 +131,11 @@ TAO_LogMgr_i::create_log_object (DsLogAdmin::LogId id)
 
   servant = create_log_servant (id);
 
-  PortableServer::ServantBase_var safe_servant = servant;
+  PortableServer::ServantBase_var const safe_servant = servant;
   // Transfer ownership to the POA.
 
   // Obtain ObjectId
-  PortableServer::ObjectId_var oid = this->create_objectid (id);
+  PortableServer::ObjectId_var const oid = this->create_objectid (id);
 
   // Register with the poa
   this->log_poa_->activate_object_with_id (oid.in (),

@@ -101,7 +101,9 @@ JAWS_Assoc_Array<KEY,DATA>::remove (KEY const &k)
   int i = this->find_i (k);
 
   if (i == this->maxsize_)
-    return 0;
+    {
+      return 0;
+    }
 
   KEY *&kk = this->k_array_[i];
   DATA *&dd = this->d_array_[i];
@@ -191,7 +193,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::first ()
   for (this->j_ = 0; this->j_ < this->aa_.maxsize_; this->j_++)
     {
       if (this->aa_.k_array_[this->j_] != 0)
-        break;
+        {
+          break;
+        }
     }
   return this->next ();
 }
@@ -203,7 +207,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::last ()
   for (this->i_ = this->aa_.maxsize_; this->i_ > 0; this->i_--)
     {
       if (this->aa_.k_array_[this->i_-1] != 0)
-        break;
+        {
+          break;
+        }
     }
 
   return (this->i_-- > 0);
@@ -218,7 +224,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::next ()
       for (this->j_++; this->j_ < this->aa_.maxsize_; this->j_++)
         {
           if (this->aa_.k_array_[this->j_] != 0)
-            break;
+            {
+              break;
+            }
         }
     }
 
@@ -233,7 +241,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
       for (this->j_ = this->i_; this->i_ > 0; this->i_--)
         {
           if (this->aa_.k_array_[this->i_-1] != 0)
-            break;
+            {
+              break;
+            }
         }
     }
 
@@ -242,7 +252,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
       this->first ();
     }
   else
-    this->i_--;
+    {
+      this->i_--;
+    }
 
   return 1;
 }

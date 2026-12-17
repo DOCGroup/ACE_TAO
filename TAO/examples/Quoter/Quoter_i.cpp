@@ -76,7 +76,9 @@ Quoter_Factory_i::create_quoter (char const *)
   this->next_quoter_ = (this->next_quoter_ + 1) % this->quoter_num_;
 
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "Quoter %d Created\n", this->next_quoter_));
+  }
 
   return my_quoters_[this->next_quoter_]->_this ();
 }
@@ -205,7 +207,9 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
         }
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Quoter copied\n"));
+      }
 
       lifeCycleObject_ptr =
         CosLifeCycle::LifeCycleObject::_duplicate (static_cast<CosLifeCycle::LifeCycleObject_ptr> (quoter_var.in()));
@@ -240,7 +244,9 @@ void
 Quoter_i::remove ()
 {
   if (TAO_debug_level > 0)
+  {
     ACE_DEBUG ((LM_DEBUG, "I have been asked to shut down.\n"));
+  }
 
   TAO_ORB_Core_instance ()->orb ()->shutdown ();
 }

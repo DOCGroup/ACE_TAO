@@ -130,7 +130,7 @@ protected:
   void const *act_;
 
   /// Bytes transferred by this operation.
-  size_t bytes_transferred_;
+  size_t bytes_transferred_ {};
 
   /// Success indicator.
   int success_;
@@ -139,7 +139,7 @@ protected:
   void const *completion_key_ {};
 
   /// Error if operation failed.
-  u_long error_;
+  u_long error_ {};
 };
 
 /**
@@ -698,7 +698,7 @@ private:
 
   /// true  - Accept is registered in ACE_Asynch_Pseudo_Task
   /// false - Accept is deregisted in ACE_Asynch_Pseudo_Task
-  bool flg_open_ ;
+  bool flg_open_ {};
 
   /// Queue of Result pointers that correspond to all the pending
   /// accept operations.
@@ -1221,7 +1221,7 @@ protected:
   /// The address of where the packet came from
   ACE_Addr *remote_address_;
 
-  int addr_len_;
+  int addr_len_ {};
 
   /// The flags used in the read
   int flags_;

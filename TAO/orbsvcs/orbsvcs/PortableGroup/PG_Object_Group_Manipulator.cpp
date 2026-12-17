@@ -67,7 +67,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group_using_id(
     this->poa_->create_reference_with_id (oid.in(),
                                           type_id);
 
-  PortableGroup::TagGroupTaggedComponent tag_component;
+  PortableGroup::TagGroupTaggedComponent tag_component {};
 
   tag_component.component_version.major = static_cast<CORBA::Octet> (1);
   tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
@@ -105,7 +105,7 @@ int TAO::PG_Object_Group_Manipulator::set_primary (
       PortableGroup::ObjectGroup_ptr group,
       CORBA::Object_ptr new_primary) const
 {
-  int sts = this->iorm_->is_primary_set (prop, group);
+  int const sts = this->iorm_->is_primary_set (prop, group);
   if (sts)
   {
     (void)this->iorm_->remove_primary_tag (prop, group);

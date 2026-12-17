@@ -48,7 +48,7 @@ FileImpl::System::open (char const *file_name,
       throw File::IOError ();
     }
 
-  char file_descriptor_buffer[BUFSIZ];
+  char file_descriptor_buffer[BUFSIZ] {};
 
   // convert ACE_HANDLE to a string
   ACE_OS::sprintf (file_descriptor_buffer,
@@ -97,7 +97,7 @@ FileImpl::Descriptor::fd ()
   //
 
   // Get a reference to myself
-  File::Descriptor_var me = this->_this ();
+  File::Descriptor_var const me = this->_this ();
 
   // Get the ObjectId from the reference
   PortableServer::ObjectId_var oid1 =
@@ -114,9 +114,9 @@ FileImpl::Descriptor::fd ()
   // Yet another way of getting our id.
   //
 
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Get the POA Current object reference
   CORBA::Object_var obj =
@@ -148,7 +148,7 @@ FileImpl::Descriptor::fd ()
 CORBA::Long
 FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Octet const *data = &buffer[0];
 
@@ -202,7 +202,7 @@ void
 FileImpl::Descriptor::destroy ()
 {
   // Get the ACE_HANDLE for this object reference
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   // Close the file corresponding to this object reference.
   ACE_OS::close (file_descriptor);

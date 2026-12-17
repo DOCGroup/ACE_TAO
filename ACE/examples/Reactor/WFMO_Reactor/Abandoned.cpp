@@ -26,7 +26,7 @@ public:
 
   ACE_Auto_Event handle_;
   ACE_Process_Mutex *mutex_;
-  int iterations_;
+  int iterations_ {};
 };
 
 static int abandon = 1;
@@ -52,7 +52,7 @@ Event_Handler::handle_signal (int,
                               siginfo_t *s,
                               ucontext_t *)
 {
-  ACE_HANDLE handle = s->si_handle_;
+  ACE_HANDLE const handle = s->si_handle_;
   if (handle == this->handle_.handle ())
     {
       ACE_Reactor::instance ()->register_handler (this,
@@ -91,7 +91,7 @@ Event_Handler::handle_timeout (ACE_Time_Value const &,
       ACE_NEW_RETURN (this->mutex_,
                       ACE_Process_Mutex,
                       -1);
-      int result = ACE_Thread_Manager::instance ()->spawn (&worker, this);
+      int const result = ACE_Thread_Manager::instance ()->spawn (&worker, this);
       ACE_TEST_ASSERT (result != -1);
     }
 

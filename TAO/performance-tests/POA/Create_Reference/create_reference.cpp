@@ -66,8 +66,10 @@ set_rt_scheduling ()
                       "test runs in time-shared class\n"));
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "server (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "server (%P|%t): sched_params failed\n"));
+        }
     }
 }
 
@@ -86,7 +88,7 @@ object_creation_test (PortableServer::POA_ptr poa,
 
   for (int i = 0; i != niterations; ++i)
     {
-      char buf[16];
+      char buf[16] {};
       ACE_OS::sprintf (buf, "Object_%8.8x", i);
       PortableServer::ObjectId_var oid
         (PortableServer::string_to_ObjectId (buf));
@@ -107,7 +109,7 @@ object_creation_test (PortableServer::POA_ptr poa,
             poa->create_reference ("IDL:Test/Simple:1.0");
         }
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       creation.sample (now - start);
     }
 
@@ -135,9 +137,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize the POA.\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Unable to initialize the POA.\n"),
+                            1);
+        }
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -148,7 +152,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::PolicyList policies (1);
       policies.length (1);

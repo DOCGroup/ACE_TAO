@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // First we convert the string into an INET address, then we
       // convert that into the right IDL structure:
-      ACE_INET_Addr udp_addr (udp_mcast_address);
+      ACE_INET_Addr const udp_addr (udp_mcast_address);
       ACE_DEBUG ((LM_DEBUG,
                   "udp mcast address is: %s\n",
                   udp_mcast_address));

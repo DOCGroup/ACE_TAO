@@ -41,7 +41,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_OS::strcmp (data_type, ACE_TEXT("short")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("double")) != 0 &&
             ACE_OS::strcmp (data_type, ACE_TEXT("longlong")) != 0)
+        {
           return -1;
+        }
         break;
 
           case 's':
@@ -445,7 +447,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   Test::double_load dl (sz);
   dl.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   CORBA::Request_var *request;
   ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -475,7 +477,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
           CORBA::ULongLong retval;
           if ((request[j]->return_value () >>= retval) == 1)
             {
-              ACE_hrtime_t now = ACE_OS::gethrtime ();
+              ACE_hrtime_t const now = ACE_OS::gethrtime ();
               history.sample (ACE_HRTIME_TO_U64 (now) - retval);
             }
         }
@@ -524,8 +526,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "test runs in time-shared class\n"));
         }
       else
+      {
         ACE_ERROR ((LM_ERROR,
                     "client (%P|%t): sched_params failed\n"));
+      }
     }
 
   try
@@ -534,7 +538,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var object =
         orb->string_to_object (ior);

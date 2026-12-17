@@ -110,12 +110,16 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Error: (%P|%t):%p\n"),
                 ACE_TEXT ("sigemptyset failed")));
+  }
 
   for (int i = sigmin; i <= sigmax; i++)
+  {
     ACE_OS::sigaddset (&signal_set, i);
+  }
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -280,16 +284,20 @@ MyTask::start (int num_threads,
                size_t max_op)
 {
   if (this->create_proactor (type_proactor, max_op) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p.\n"),
                        ACE_TEXT ("unable to create proactor")),
                       -1);
+  }
 
   if (this->activate (THR_NEW_LWP, num_threads) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p.\n"),
                        ACE_TEXT ("unable to activate thread pool")),
                       -1);
+  }
 
   for (; num_threads > 0; num_threads--)
     {
@@ -311,9 +319,11 @@ MyTask::stop ()
     }
 
   if (this->wait () == -1)
+  {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("%p.\n"),
                 ACE_TEXT ("unable to stop thread pool")));
+  }
 
   return 0;
 }
@@ -497,18 +507,22 @@ TestData::TestData ()
 {
   int i;
   for (i = 0; i < MAX_SERVERS; ++i)
+  {
     this->server_list_[i] = nullptr;
+  }
   for (i = 0; i < MAX_CLIENTS; ++i)
+  {
     this->client_list_[i] = nullptr;
+  }
 }
 
 bool
 TestData::testing_done ()
 {
-  int svr_up = this->servers_.sessions_up_.value ();
-  int svr_dn = this->servers_.sessions_down_.value ();
-  int clt_up = this->clients_.sessions_up_.value ();
-  int clt_dn = this->clients_.sessions_down_.value ();
+  int const svr_up = this->servers_.sessions_up_.value ();
+  int const svr_dn = this->servers_.sessions_down_.value ();
+  int const clt_up = this->clients_.sessions_up_.value ();
+  int const clt_dn = this->clients_.sessions_down_.value ();
 
   if (svr_up == 0 && clt_up == 0)      // No connections up yet
     return false;
@@ -581,16 +595,20 @@ TestData::server_done (Server *s)
       if (this->server_list_[i] == s)
         {
           if (s->id () != i)
+          {
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("Server %d is pos %d in list\n"),
                         s->id (),
                         i));
+          }
           this->server_list_[i] = nullptr;
           break;
         }
     }
   if (i >= MAX_SERVERS)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), s));
+  }
 
   return;
 }
@@ -616,16 +634,20 @@ TestData::client_done (Client *c)
       if (this->client_list_[i] == c)
         {
           if (c->id () != i)
+          {
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("Client %d is pos %d in list\n"),
                         c->id (),
                         i));
+          }
           this->client_list_[i] = nullptr;
           break;
         }
     }
   if (i >= MAX_CLIENTS)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), c));
+  }
 
   return;
 }
@@ -642,13 +664,17 @@ TestData::stop_all ()
     for (i = 0; i < MAX_CLIENTS; ++i)
       {
         if (this->client_list_[i] != nullptr)
+        {
           this->client_list_[i]->cancel ();
+        }
       }
 
     for (i = 0; i < MAX_SERVERS; ++i)
       {
         if (this->server_list_[i] != nullptr)
+        {
           this->server_list_[i]->cancel ();
+        }
       }
   }
   {
@@ -656,13 +682,17 @@ TestData::stop_all ()
     for (i = 0; i < MAX_CLIENTS; ++i)
       {
         if (this->client_list_[i] != nullptr)
+        {
           delete this->client_list_[i];
+        }
       }
 
     for (i = 0; i < MAX_SERVERS; ++i)
       {
         if (this->server_list_[i] != nullptr)
+        {
           delete this->server_list_[i];
+        }
       }
   }
 }
@@ -712,8 +742,10 @@ TestData::report ()
       this->clients_.r_cnt_.value () == 0 ||
       this->servers_.w_cnt_.value () == 0 ||
       this->servers_.r_cnt_.value () == 0   )
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("It appears that this test didn't ")
                 ACE_TEXT ("really do anything. Something is very wrong.\n")));
+  }
 }
 
 // Session set-up struct.
@@ -764,13 +796,17 @@ Master::Master (TestData *tester, ACE_INET_Addr const &recv_addr, int expected)
     recv_in_progress_ (false)
 {
   if (this->sock_.open (recv_addr) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Master socket %p\n"), ACE_TEXT ("open")));
+  }
   else
     {
       if (this->rd_.open (*this, this->sock_.get_handle ()) == -1)
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Master reader %p\n"),
                     ACE_TEXT ("open")));
+      }
       this->mb_ = new ACE_Message_Block (sizeof (Session_Data));
       start_recv ();
     }
@@ -779,7 +815,9 @@ Master::Master (TestData *tester, ACE_INET_Addr const &recv_addr, int expected)
 Master::~Master ()
 {
   if (this->recv_in_progress_)
+  {
     this->rd_.cancel ();
+  }
   this->sock_.close ();
 
   if (this->mb_ != nullptr)
@@ -796,11 +834,13 @@ Master::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
   if (result.success ())
     {
       if (result.bytes_transferred () != sizeof (Session_Data))
+      {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%t) Master session data expected %B bytes; ")
                     ACE_TEXT ("received %B\n"),
                     sizeof (Session_Data),
                     result.bytes_transferred ()));
+      }
       else
         {
           ACE_Message_Block *mb = result.message_block ();
@@ -874,10 +914,14 @@ Master::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
       ACE_Log_Priority prio = LM_ERROR;
 #if defined (ACE_WIN32)
       if (result.error () == ERROR_OPERATION_ABORTED)
-        prio = LM_DEBUG;
+        {
+          prio = LM_DEBUG;
+        }
 #else
       if (result.error () == ECANCELED)
+      {
         prio = LM_DEBUG;
+      }
 #endif /* ACE_WIN32 */
       // Multiple steps to log the error without squashing errno.
       ACE_LOG_MSG->conditional_set (__FILE__,
@@ -889,7 +933,9 @@ Master::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
                         ACE_TEXT ("recv"));
       // If canceled, don't try to restart.
       if (prio == LM_DEBUG)
+      {
         return;
+      }
     }
   this->start_recv ();
 }
@@ -898,14 +944,20 @@ void
 Master::start_recv ()
 {
   if (this->mb_ == nullptr)
+  {
     return;
+  }
 
   size_t unused = 0;
   this->mb_->reset ();
   if (this->rd_.recv (this->mb_, unused, 0) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) Master %p\n"), ACE_TEXT ("recv")));
+  }
   else
+  {
     this->recv_in_progress_ = true;
+  }
 }
 
 Server::Server ()
@@ -935,11 +987,13 @@ Server::~Server ()
               this->total_w_, this->total_snd_,
               this->total_r_, this->total_rcv_));
   if (this->io_count_ != 0)
+  {
     ACE_ERROR ((LM_WARNING,
                 ACE_TEXT ("(%t) Server %d deleted with ")
                 ACE_TEXT ("%d I/O outstanding\n"),
                 this->id_,
                 this->io_count_));
+  }
 
   // This test bounces data back and forth between Clients and Servers.
   // Therefore, if there was significantly more data in one direction, that's
@@ -948,26 +1002,40 @@ Server::~Server ()
   if (this->total_snd_ > this->total_rcv_)
     {
       if (this->total_rcv_ == 0)
+      {
         issue_data_warning = 1;
+      }
       else if (this->total_snd_ / this->total_rcv_ > 2)
+      {
         issue_data_warning = 1;
+      }
     }
   else
     {
       if (this->total_snd_ == 0)
+      {
         issue_data_warning = 1;
+      }
       else if (this->total_rcv_ / this->total_snd_ > 2)
+      {
         issue_data_warning = 1;
+      }
     }
   if (issue_data_warning)
+  {
     ACE_DEBUG ((LM_WARNING,
                 ACE_TEXT ("(%t) Above byte counts look odd; need review\n")));
+  }
 
   if (this->tester_ != nullptr)
+  {
     this->tester_->server_done (this);
+  }
 
   if (this->handle () != ACE_INVALID_HANDLE)
+  {
     ACE_OS::closesocket (this->handle ());
+  }
 
   this->id_ = -1;
   this->handle (ACE_INVALID_HANDLE);
@@ -996,19 +1064,27 @@ Server::go (ACE_HANDLE handle, ACE_INET_Addr const &client)
     ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->lock_);
 
     if (this->ws_.open (*this, this->handle ()) == -1)
+    {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) %p\n"),
                   ACE_TEXT ("Server::ACE_Asynch_Write_Dgram::open")));
+    }
     else if (this->rs_.open (*this, this->handle ()) == -1)
+    {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) %p\n"),
                   ACE_TEXT ("Server::ACE_Asynch_Read_Dgram::open")));
+    }
     else
+    {
       this->initiate_read ();
+    }
   }
 
   if (this->io_count_ > 0)
+  {
     return;
+  }
 
   delete this;     // Error setting up I/O factories
 }
@@ -1017,7 +1093,9 @@ int
 Server::initiate_read ()
 {
   if (this->flg_cancel_ || this->handle () == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
@@ -1132,13 +1210,19 @@ Server::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_Log_Priority prio;
 #if defined (ACE_WIN32)
         if (result.error () == ERROR_OPERATION_ABORTED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #else
         if (result.error () == ECANCELED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #endif /* ACE_WIN32 */
         else
+        {
           prio = LM_ERROR;
+        }
         ACE_LOG_MSG->errnum (result.error ());
         ACE_LOG_MSG->log (prio,
                           ACE_TEXT ("(%t) Server %d; %p\n"),
@@ -1172,15 +1256,21 @@ Server::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         if (this->initiate_write (mb, to_send) == 0)
           {
             if (duplex != 0 && !this->flg_closing_)
+            {
               this->initiate_read ();
+            }
           }
       }
     else
+    {
       mb->release ();
+    }
 
     --this->io_count_;
     if (this->io_count_ > 0)
+    {
       return;
+    }
   }
   delete this;
 }
@@ -1243,13 +1333,19 @@ Server::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_Log_Priority prio;
 #if defined (ACE_WIN32)
         if (result.error () == ERROR_OPERATION_ABORTED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #else
         if (result.error () == ECANCELED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #endif /* ACE_WIN32 */
         else
+        {
           prio = LM_ERROR;
+        }
         ACE_LOG_MSG->errnum (result.error ());
         ACE_LOG_MSG->log (prio,
                           ACE_TEXT ("(%t) Server %d; %p\n"),
@@ -1271,12 +1367,16 @@ Server::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         this->total_snd_ += result.bytes_transferred ();
 
         if (duplex == 0 && !this->flg_closing_)
+        {
           this->initiate_read ();
+        }
       }
 
     --this->io_count_;
     if (this->io_count_ > 0)
+    {
       return;
+    }
   }
   delete this;
 }
@@ -1307,10 +1407,14 @@ Connector::start (ACE_INET_Addr const & addr, int num)
 {
   ACE_OS::sleep(3);  // Let Master get going
   if (num > MAX_CLIENTS)
+  {
     num = MAX_CLIENTS;
+  }
 
   if (num < 0)
+  {
     num = 1;
+  }
 
   int rc = 0;
 
@@ -1318,28 +1422,34 @@ Connector::start (ACE_INET_Addr const & addr, int num)
     {
       ACE_SOCK_CODgram sock;
       if (sock.open (addr) == -1)
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) Starting client %d: %p\n"),
-                          rc,
-                          ACE_TEXT ("open")));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) Starting client %d: %p\n"),
+                            rc,
+                            ACE_TEXT ("open")));
+        }
       ACE_INET_Addr me;
       sock.get_local_addr (me);
-      u_short my_port = ACE_HTONS (me.get_port_number ());
+      u_short const my_port = ACE_HTONS (me.get_port_number ());
       ACE_INT32 my_addr = ACE_HTONL (me.get_ip_address ());
       Session_Data session;
       session.direction_ = 0;     // Start
       session.addr_ = my_addr;
       session.port_ = my_port;
       if (sock.send (&session, sizeof (session)) == -1)
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) Starting client %d: %p\n"),
-                          rc,
-                          ACE_TEXT ("send")));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) Starting client %d: %p\n"),
+                            rc,
+                            ACE_TEXT ("send")));
+        }
       if (sock.recv (&session, sizeof (session)) == -1)
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) Starting client %d: %p\n"),
-                          rc,
-                          ACE_TEXT ("recv")));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) Starting client %d: %p\n"),
+                            rc,
+                            ACE_TEXT ("recv")));
+        }
       ACE_INET_Addr server;
       server.set (session.port_, session.addr_, 0);
       Client *client = this->tester_->client_up ();
@@ -1353,9 +1463,11 @@ Connector::start (ACE_INET_Addr const & addr, int num)
                   server_str));
       sock.close ();
       if (sock.open (server, me) == -1)
-        ACE_ERROR_BREAK ((LM_ERROR,
-                          ACE_TEXT ("(%t) Re-opening %p\n"),
-                          ACE_TEXT ("client")));
+        {
+          ACE_ERROR_BREAK ((LM_ERROR,
+                            ACE_TEXT ("(%t) Re-opening %p\n"),
+                            ACE_TEXT ("client")));
+        }
       client->go (sock.get_handle (), server);
       sock.set_handle (ACE_INVALID_HANDLE);
     }
@@ -1389,10 +1501,12 @@ Client::~Client ()
               this->total_w_, this->total_snd_,
               this->total_r_, this->total_rcv_));
   if (this->io_count_ != 0)
+  {
     ACE_ERROR ((LM_WARNING,
                 ACE_TEXT ("(%t) Client %d deleted with %d I/O outstanding\n"),
                 this->id_,
                 this->io_count_));
+  }
 
   // This test bounces data back and forth between Clients and Servers.
   // Therefore, if there was significantly more data in one direction, that's
@@ -1401,23 +1515,35 @@ Client::~Client ()
   if (this->total_snd_ > this->total_rcv_)
     {
       if (this->total_rcv_ == 0)
+      {
         issue_data_warning = 1;
+      }
       else if (this->total_snd_ / this->total_rcv_ > 2)
+      {
         issue_data_warning = 1;
+      }
     }
   else
     {
       if (this->total_snd_ == 0)
+      {
         issue_data_warning = 1;
+      }
       else if (this->total_rcv_ / this->total_snd_ > 2)
+      {
         issue_data_warning = 1;
+      }
     }
   if (issue_data_warning)
+  {
     ACE_DEBUG ((LM_WARNING,
                 ACE_TEXT ("(%t) Above byte counts look odd; need review\n")));
+  }
 
   if (this->tester_ != nullptr)
+  {
     this->tester_->client_done (this);
+  }
 
   this->id_ = -1;
   if (this->handle () != ACE_INVALID_HANDLE)
@@ -1460,15 +1586,19 @@ Client::go (ACE_HANDLE handle, ACE_INET_Addr const &server)
 
     // Open send and receive factories.
     if (this->ws_.open (*this, handle) == -1)
+    {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Client %d: %p\n"),
                   this->id_,
                   ACE_TEXT ("ACE_Asynch_Write_Dgram::open")));
+    }
     else if (this->rs_.open (*this, handle) == -1)
+    {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Client %d: %p\n"),
                   this->id_,
                   ACE_TEXT ("ACE_Asynch_Read_Dgram::open")));
+    }
     else if (this->initiate_write () == 0)
       {
         if (duplex != 0)    // Start an asynchronous read
@@ -1476,7 +1606,9 @@ Client::go (ACE_HANDLE handle, ACE_INET_Addr const &server)
       }
 
     if (this->io_count_ > 0)
+    {
       return;
+    }
   }
   delete this;
 }
@@ -1485,7 +1617,9 @@ int
 Client::initiate_write ()
 {
   if (this->flg_cancel_ || this->handle () == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
   // stop_writing_ is set to 1 to say "stop". To avoid repeating the
   // close datagram for every echo, only send it once. Sure, there's a risk
@@ -1593,7 +1727,9 @@ int
 Client::initiate_read ()
 {
   if (this->flg_cancel_ || this->handle_ == ACE_INVALID_HANDLE)
+  {
     return -1;
+  }
 
   static size_t const complete_message_length =
     std::strlen (complete_message);
@@ -1774,13 +1910,19 @@ Client::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_Log_Priority prio;
 #if defined (ACE_WIN32)
         if (result.error () == ERROR_OPERATION_ABORTED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #else
         if (result.error () == ECANCELED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #endif /* ACE_WIN32 */
         else
+        {
           prio = LM_ERROR;
+        }
         ACE_LOG_MSG->errnum (result.error ());
         ACE_LOG_MSG->log (prio,
                           ACE_TEXT ("(%t) Client %d; %p\n"),
@@ -1818,7 +1960,9 @@ Client::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
 
     --this->io_count_;
     if (this->io_count_ > 0)
+    {
       return;
+    }
   }
   delete this;
 }
@@ -1900,13 +2044,19 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_Log_Priority prio;
 #if defined (ACE_WIN32)
         if (result.error () == ERROR_OPERATION_ABORTED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #else
         if (result.error () == ECANCELED)
-          prio = LM_DEBUG;
+          {
+            prio = LM_DEBUG;
+          }
 #endif /* ACE_WIN32 */
         else
+        {
           prio = LM_ERROR;
+        }
         ACE_Log_Msg::instance ()->errnum (result.error ());
         ACE_Log_Msg::instance ()->log (prio,
                                        ACE_TEXT ("(%t) Client %d; %p\n"),
@@ -1936,7 +2086,9 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         else
           {
             if (duplex != 0)
-              this->initiate_read ();
+              {
+                this->initiate_read ();
+              }
             else  // half-duplex  write, after write we will start read
               this->initiate_write ();
           }
@@ -1945,7 +2097,9 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
     mb->release ();
     --this->io_count_;
     if (this->io_count_ > 0)
+    {
       return;
+    }
   }
   delete this;
 }
@@ -1987,7 +2141,9 @@ static int
 set_proactor_type (ACE_TCHAR const *ptype)
 {
   if (!ptype)
+  {
     return 0;
+  }
 
   switch (ACE_OS::ace_toupper (*ptype))
     {
@@ -2068,14 +2224,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'c':     // number of clients
         clients = ACE_OS::atoi (get_opt.opt_arg ());
         if (clients > MAX_CLIENTS)
+        {
           clients = MAX_CLIENTS;
+        }
         break;
       case 'o':     // max number of aio for proactor
         max_aio_operations = ACE_OS::atoi (get_opt.opt_arg ());
         break;
       case 't':    //  Proactor Type
         if (set_proactor_type (get_opt.opt_arg ()))
+        {
           break;
+        }
         return print_usage (argc, argv);
       case 'u':
       default:
@@ -2092,7 +2252,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Proactor_UDP_Test"));
 
   if (::parse_args (argc, argv) == -1)
+  {
     return -1;
+  }
 
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
@@ -2120,12 +2282,18 @@ run_main (int argc, ACE_TCHAR *argv[])
       if (both != 0 || host != nullptr)
         {
           if (host == nullptr)
-            host = ACE_LOCALHOST;
+            {
+              host = ACE_LOCALHOST;
+            }
 
           if (addr.set (port, host, 1, addr.get_type ()) == -1)
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), host));
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), host));
+            }
           else
+          {
             rc += connector.start (addr, clients);
+          }
         }
 
       // Wait a few seconds to let things get going, then poll til
@@ -2137,7 +2305,9 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Sleeping til sessions run down.\n")));
   while (!test.testing_done ())
-    ACE_OS::sleep (1);
+    {
+      ACE_OS::sleep (1);
+    }
 
   test.stop_all ();
 

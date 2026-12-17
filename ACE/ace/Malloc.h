@@ -183,13 +183,13 @@ struct ACE_Export ACE_Malloc_Stats
   void dump () const;
 
   /// Coarse-grained unit of allocation.
-  ACE_INT nchunks_;
+  ACE_INT nchunks_ {};
 
   /// Fine-grained unit of allocation.
-  ACE_INT nblocks_;
+  ACE_INT nblocks_ {};
 
   /// Number of blocks in use
-  ACE_INT ninuse_;
+  ACE_INT ninuse_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -267,7 +267,7 @@ public:
                           void *base_addr);
 
     /// Size of this header control block.
-    size_t size_;
+    size_t size_ {};
 
 # if !defined (ACE_MALLOC_PADDING_SIZE)
 #   define ACE_MALLOC_PADDING_SIZE ACE_MALLOC_ROUNDUP (ACE_MALLOC_HEADER_SIZE + sizeof (ACE_Malloc_Header*) + sizeof (size_t), ACE_MALLOC_ALIGN) - (sizeof (ACE_Malloc_Header*) + sizeof (size_t))

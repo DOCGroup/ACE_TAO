@@ -77,7 +77,9 @@ ID_Check_i::check_servant_id (CORBA::Short index)
   ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("\n")));
 
   if (oid->length() != this->oids_[index]->length())
+  {
     return false;
+  }
   for (size_t i = 0; i < oid->length(); i++)
     {
       if (oid[i] != this->oids_[index][i])
@@ -148,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Destroy policies.
       for (CORBA::ULong i = 0; i < policies.length (); ++i)
         {
-          CORBA::Policy_ptr policy = policies[i];
+          CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
         }
 

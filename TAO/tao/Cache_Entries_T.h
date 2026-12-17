@@ -118,7 +118,7 @@ namespace TAO
 
     /// This is an analog for the transport::is_connected(), which is
     /// guarded by a mutex.
-    bool is_connected_;
+    bool is_connected_ {};
   };
 
   /**
@@ -177,7 +177,7 @@ namespace TAO
     transport_descriptor_type *transport_property_ {};
 
     /// Do we need to delete transport_property?
-    bool is_delete_;
+    bool is_delete_ {};
 
     /**
      * This is a supplementary index. Would be set to zero by
@@ -185,7 +185,7 @@ namespace TAO
      * see the documentation of TAO_Transport_Cache_Manager for
      * details.
      */
-    CORBA::ULong index_;
+    CORBA::ULong index_ {};
   };
 }
 

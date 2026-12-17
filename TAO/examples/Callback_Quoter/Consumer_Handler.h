@@ -54,16 +54,16 @@ public:
   ACE_CString stock_name_;
 
   /// the desired price of the stock.
-  int threshold_value_;
+  int threshold_value_ {};
 
   /// Server object ptr.
-  Notifier_var server_;
+  Notifier_var server_ {};
 
   /// The consumer object.
   Consumer_i *consumer_servant_ {};
 
   /// Pointer to the consumer object registered with the ORB.
-  Callback_Quoter::Consumer_var consumer_var_;
+  Callback_Quoter::Consumer_var consumer_var_ {};
 
   /// This method gives the reactor pointer.
   ACE_Reactor *reactor_used () const;
@@ -78,7 +78,7 @@ public:
 
 private:
   /// Our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Function to read the server IOR from a file.
   int read_ior (ACE_TCHAR *filename);
@@ -92,7 +92,7 @@ private:
   int via_naming_service ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;

@@ -85,7 +85,9 @@ TAO_DTP_Thread_Pool_Threads::svc ()
 
   TAO_ORB_Core &orb_core = this->pool_.manager ().orb_core ();
   if (orb_core.has_shutdown ())
+  {
     return 0;
+  }
 
   try
     {
@@ -115,7 +117,7 @@ TAO_DTP_Thread_Pool_Threads::svc ()
 int
 TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
 {
-  CORBA::ORB_ptr orb = orb_core.orb ();
+  CORBA::ORB_ptr const orb = orb_core.orb ();
   // A timeout is specified, run the ORB in an idle loop, if we
   // don't handle any operations for the given timeout we just
   // exit the loop and this thread ends itself.
@@ -219,7 +221,7 @@ TAO_DTP_Thread_Pool::create_initial_threads ()
   // first, create the minimum number of threads as static
   // if the min threads count is -1 that means all threads are static
 
-  size_t count = (size_t)this->definition_.init_threads_;
+  size_t const count = (size_t)this->definition_.init_threads_;
 
   if (TAO_debug_level > 7)
     {
@@ -229,7 +231,7 @@ TAO_DTP_Thread_Pool::create_initial_threads ()
                   count));
     }
 
-  int result = this->create_threads_i (count);
+  int const result = this->create_threads_i (count);
   if (result == 0)
     {
       this->waiter_.activate (THR_NEW_LWP | THR_JOINABLE);
@@ -267,11 +269,13 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
       (int)this->active_count_ < this->definition_.max_threads_)
     {
       if (TAO_debug_level > 7)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
-                    ACE_TEXT ("count = %d, creating new thread\n"),
-                    this->id_,
-                    this->active_count_));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
+                      ACE_TEXT ("count = %d, creating new thread\n"),
+                      this->id_,
+                      this->active_count_));
+        }
 
       if (this->create_threads_i (1))
         {
@@ -293,11 +297,11 @@ int
 TAO_DTP_Thread_Pool::create_threads_i (size_t count)
 {
   // Overwritten parameters.
-  int force_active = 1;
-  long thread_flags = THR_NEW_LWP | THR_DETACHED;
+  int const force_active = 1;
+  long const thread_flags = THR_NEW_LWP | THR_DETACHED;
 
   // Default parameters.
-  int default_grp_id = -1;
+  int const default_grp_id = -1;
   ACE_Task_Base *default_task {};
   ACE_hthread_t *default_thread_handles {};
   void **default_stack {};
@@ -322,8 +326,8 @@ TAO_DTP_Thread_Pool::create_threads_i (size_t count)
     thread_flags |
     orb_core.orb_params ()->thread_creation_flags ();
 
-  int default_priority = 0;
-  int result = 0;
+  int default_priority {};
+  int result {};
   // Activate the threads.
   if (TAO_debug_level > 7)
     {
@@ -438,7 +442,9 @@ TAO_DTP_Thread_Pool_Manager::~TAO_DTP_Thread_Pool_Manager ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    delete (*iterator).int_id_;
+    {
+      delete (*iterator).int_id_;
+    }
 }
 
 void
@@ -447,7 +453,9 @@ TAO_DTP_Thread_Pool_Manager::wait ()
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
-    (*iterator).int_id_->wait ();
+    {
+      (*iterator).int_id_->wait ();
+    }
 }
 
 CORBA::ULong
@@ -539,7 +547,9 @@ TAO_DTP_Thread_Pool_Manager::create_threadpool_helper (TAO_DTP_Thread_Pool *thre
   //
   // Throw exception in case of errors.
   if (result != 0)
+  {
     throw ::CORBA::INTERNAL ();
+  }
 
   //
   // Success.

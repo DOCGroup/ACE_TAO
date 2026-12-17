@@ -22,9 +22,13 @@ DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)
   try
     {
       if (incoming >> result.inout ())
-        ACE_DEBUG ((LM_DEBUG,"Got response: %C\n",result.in()));
+        {
+          ACE_DEBUG ((LM_DEBUG,"Got response: %C\n",result.in()));
+        }
       else
-        ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
+        {
+          ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
+        }
     }
   catch (CORBA::SystemException const &ex)
     {
@@ -61,8 +65,8 @@ DII_ReplyHandler::handle_excep (TAO_InputCDR &incoming,
     }
   else if (reply_status == TAO_AMI_REPLY_SYSTEM_EXCEPTION)
     {
-      CORBA::ULong minor = 0;
-      CORBA::ULong completion = 0;
+      CORBA::ULong minor {};
+      CORBA::ULong completion {};
 
       if ((for_reading >> minor) == 0
           || (for_reading >> completion) == 0)
@@ -98,7 +102,7 @@ DII_ReplyHandler::handle_location_forward (TAO_InputCDR &incoming,
       return;
     }
 
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var  orb = CORBA::ORB_init(argc,argv);
 

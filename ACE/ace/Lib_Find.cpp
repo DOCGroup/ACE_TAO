@@ -52,7 +52,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
       return -1;
     }
   else
+  {
     ACE_OS::strcpy (tempcopy, filename);
+  }
 
   // Insert canonical directory separators.
   ACE_TCHAR *separator_ptr;
@@ -122,12 +124,16 @@ ACE::ldfind (ACE_TCHAR const* filename,
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
   size_t const len_searchfilename = ACE_OS::strlen (searchfilename);
   if (!has_suffix)
-    ACE_OS::strcpy (searchfilename + len_searchfilename, decorator);
+    {
+      ACE_OS::strcpy (searchfilename + len_searchfilename, decorator);
+    }
 
   for (int tag = 1; tag >= 0; tag --)
     {
       if (tag == 0)
-        searchfilename [len_searchfilename] = 0;
+        {
+          searchfilename [len_searchfilename] = 0;
+        }
 
 #endif /* ACE_LD_DECORATOR_STR && !ACE_DISABLE_DEBUG_DLL_CHECK */
       // Use absolute pathname if there is one.
@@ -155,7 +161,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                                 searchfilename,
                                 has_suffix ? ACE_TEXT ("") : dll_suffix);
               if (ACE_OS::access (pathname, F_OK) == 0)
+              {
                 return 0;
+              }
 
               // Second, try matching the filename *with* adding a prefix.
               ACE_OS::snprintf (pathname, maxpathnamelen,
@@ -165,7 +173,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                                 searchfilename,
                                 has_suffix ? ACE_TEXT ("") : dll_suffix);
               if (ACE_OS::access (pathname, F_OK) == 0)
+              {
                 return 0;
+              }
             }
         }
 
@@ -188,7 +198,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
               return -1;
             }
           else if (pathlen > 0)
-            return 0;
+            {
+              return 0;
+            }
 
           // In case not found we should try again with the ACE_DLL_PREFIX
           // prefixed
@@ -207,7 +219,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
               return -1;
             }
           else if (pathlen > 0)
-            return 0;
+            {
+              return 0;
+            }
 #else
           ACE_TCHAR *ld_path {};
 #  if defined ACE_DEFAULT_LD_SEARCH_PATH
@@ -272,7 +286,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                   // We need to do it here rather than anywhere else so
                   // that the loop condition will still work.
                   else if (path_entry[0] == '\0')
-                    path_entry = ACE_TEXT (".");
+                    {
+                      path_entry = ACE_TEXT (".");
+                    }
 
                   // First, try matching the filename *without* adding a
                   // prefix.
@@ -283,7 +299,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                                     searchfilename,
                                     has_suffix ? ACE_TEXT ("") : dll_suffix);
                   if (ACE_OS::access (pathname, F_OK) == 0)
+                  {
                     break;
+                  }
 
                   // Second, try matching the filename *with* adding a
                   // prefix.
@@ -295,7 +313,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                                     searchfilename,
                                     has_suffix ? ACE_TEXT ("") : dll_suffix);
                   if (ACE_OS::access (pathname, F_OK) == 0)
+                  {
                     break;
+                  }
 
                   // Fetch the next item in the path
                   path_entry =
@@ -334,7 +354,9 @@ ACE::ldopen (ACE_TCHAR const *filename,
   if (ACE::ldfind (filename,
                    buf,
                    sizeof (buf) /sizeof (ACE_TCHAR)) == -1)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
     return ACE_OS::fopen (buf, type);
 }
@@ -391,7 +413,9 @@ ACE::get_temp_dir (ACE_TCHAR *buffer, size_t buffer_len)
   // Make sure to return -1 if there is an error
   if ((result == 0 && ::GetLastError () != ERROR_SUCCESS)
       || (result > static_cast<int> (buffer_len)))
-    result = -1;
+    {
+      result = -1;
+    }
 
 #else /* ACE_WIN32 */
 
@@ -412,7 +436,7 @@ ACE::get_temp_dir (ACE_TCHAR *buffer, size_t buffer_len)
 #endif
     }
 
-  size_t len = ACE_OS::strlen (tmpdir);
+  size_t const len = ACE_OS::strlen (tmpdir);
 
   // Check to see if the buffer is large enough for the string,
   // another /, and its null character (hence the + 2)
@@ -446,11 +470,13 @@ ACE::open_temp_file (ACE_TCHAR const *name, int mode, int perm)
                                     | FILE_SHARE_DELETE);
 #else
   // Open it.
-  ACE_HANDLE handle = ACE_OS::open (name, mode, perm);
+  ACE_HANDLE const handle = ACE_OS::open (name, mode, perm);
 #endif /* ACE_WIN32 */
 
   if (handle == ACE_INVALID_HANDLE)
-    return ACE_INVALID_HANDLE;
+    {
+      return ACE_INVALID_HANDLE;
+    }
 
   // Unlink it so that the file will be removed automatically when the
   // process goes away.
@@ -492,7 +518,9 @@ ACE::strsplit_r (char *str,
   char *result {};
 
   if (str != nullptr)
+  {
     next_start = str;
+  }
 
   if (next_start != nullptr)
     {
@@ -526,7 +554,9 @@ ACE::strsplit_r (wchar_t *str,
   wchar_t *result {};
 
   if (str != nullptr)
+  {
     next_start = str;
+  }
 
   if (next_start != nullptr)
     {

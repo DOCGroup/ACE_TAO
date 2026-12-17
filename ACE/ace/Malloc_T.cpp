@@ -93,7 +93,9 @@ ACE_Cached_Allocator<T, ACE_LOCK>::calloc (size_t nbytes,
   ACE_Cached_Mem_Pool_Node<T> *allocated = this->free_list_.remove ();
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
   if (ptr != nullptr)
-    ACE_OS::memset (ptr, initial_value, sizeof (T));
+    {
+      ACE_OS::memset (ptr, initial_value, sizeof (T));
+    }
   return ptr;
 }
 
@@ -109,7 +111,9 @@ template <class T, class ACE_LOCK> void
 ACE_Cached_Allocator<T, ACE_LOCK>::free (void * ptr)
 {
   if (ptr != nullptr)
-    this->free_list_.add (static_cast<ACE_Cached_Mem_Pool_Node<T> *> (ptr)) ;
+    {
+      this->free_list_.add (static_cast<ACE_Cached_Mem_Pool_Node<T> *> (ptr)) ;
+    }
 }
 
 template <class ACE_LOCK>
@@ -169,7 +173,9 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::calloc (size_t nbytes,
   ACE_Cached_Mem_Pool_Node<char> *allocated = this->free_list_.remove ();
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
   if (ptr != nullptr)
-    ACE_OS::memset (ptr, initial_value, chunk_size_);
+    {
+      ACE_OS::memset (ptr, initial_value, chunk_size_);
+    }
   return ptr;
 }
 
@@ -183,7 +189,9 @@ template <class ACE_LOCK> void
 ACE_Dynamic_Cached_Allocator<ACE_LOCK>::free (void * ptr)
 {
   if (ptr != nullptr)
-    this->free_list_.add (static_cast<ACE_Cached_Mem_Pool_Node<char> *> (ptr));
+    {
+      this->free_list_.add (static_cast<ACE_Cached_Mem_Pool_Node<char> *> (ptr));
+    }
 }
 
 ACE_ALLOC_HOOK_DEFINE_Tmcc (ACE_Malloc_T)
@@ -457,10 +465,12 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::open ()
                                      rounded_bytes,
                                      first_time);
   if (this->cb_ptr_ == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("init_acquire failed")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("init_acquire failed")),
+                        -1);
+    }
   else if (first_time)
     {
       // ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) first time in, control block = %@\n"), this->cb_ptr_));
@@ -525,9 +535,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
       this->bad_flag_ = this->open ();
 
       if (this->bad_flag_ == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+        }
     }
 }
 
@@ -549,9 +561,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
 
       this->bad_flag_ = this->open ();
       if (this->bad_flag_ == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+        }
     }
 }
 
@@ -576,9 +590,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
 
   this->bad_flag_ = this->open ();
   if (this->bad_flag_ == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+    }
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
@@ -704,7 +720,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
                                             chunk_bytes);
               void *remap_addr = this->memory_pool_.base_addr ();
               if (remap_addr != nullptr)
-                this->cb_ptr_ = static_cast<ACE_CB *> (remap_addr);
+                {
+                  this->cb_ptr_ = static_cast<ACE_CB *> (remap_addr);
+                }
 
               if (currp != nullptr)
                 {
@@ -727,7 +745,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
                   currp = this->cb_ptr_->freep_;
                 }
               else
-                return nullptr;
+                {
+                  return nullptr;
+                }
                 // Shouldn't do this here because of errors with the wchar ver
                 // This is because ACELIB_ERROR_RETURN converts the __FILE__ to
                 // wchar before printing out.  The compiler will complain
@@ -768,7 +788,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::calloc (size_t nbytes,
   void *ptr = this->malloc (nbytes);
 
   if (ptr != nullptr)
-    ACE_OS::memset (ptr, initial_value, nbytes);
+    {
+      ACE_OS::memset (ptr, initial_value, nbytes);
+    }
 
   return ptr;
 }
@@ -869,7 +891,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_find (char const *name)
            node != nullptr;
            node = node->next_)
         if (std::strcmp (node->name (), name) == 0)
+        {
           return node;
+        }
     }
   ACE_SEH_EXCEPT (this->memory_pool_.seh_selector (GetExceptionInformation ()))
     {
@@ -1070,11 +1094,15 @@ ACE_Malloc_Lock_Adapter_T<ACE_LOCK>::operator () (ACE_TCHAR const *name)
 {
   ACE_LOCK *p {};
   if (name == nullptr)
-    ACE_NEW_RETURN (p, ACE_LOCK (name), nullptr);
+    {
+      ACE_NEW_RETURN (p, ACE_LOCK (name), nullptr);
+    }
   else
-    ACE_NEW_RETURN (p, ACE_LOCK (ACE::basename (name,
-                                                ACE_DIRECTORY_SEPARATOR_CHAR)),
-                    nullptr);
+    {
+      ACE_NEW_RETURN (p, ACE_LOCK (ACE::basename (name,
+                                                  ACE_DIRECTORY_SEPARATOR_CHAR)),
+                      nullptr);
+    }
   return p;
 }
 

@@ -84,13 +84,15 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
   ACE_UNUSED_ARG (sg);
 
   // @@ We still need to implement interval timers...
-  long tid = this->timer_queue_.schedule (eh, act, future_time);
+  long const tid = this->timer_queue_.schedule (eh, act, future_time);
 
   if (tid == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("schedule_timer")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("schedule_timer")),
+                        -1);
+    }
 
   if (this->schedule_ualarm () == -1)
     {
@@ -115,9 +117,11 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::ACE_Async_Timer_Queue_Adapter (ACE_Sig_
                      SA_RESTART);
 
   if (this->sig_handler_.register_handler (SIGALRM, this, std::addressof (sa)) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("register_handler")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("register_handler")));
+    }
 }
 
 // This is the signal handler function for the asynchronous timer
@@ -142,9 +146,13 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::handle_signal (int signum, siginfo_t *,
         // @@ This code should also become smarter to avoid
         // unnecessary calls to ualarm().
         if (this->timer_queue_.is_empty () == 0)
-          return this->schedule_ualarm ();
+          {
+            return this->schedule_ualarm ();
+          }
         else
-          return 0;
+          {
+            return 0;
+          }
         /* NOTREACHED */
       }
     default:
@@ -204,7 +212,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::schedule
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
-  long result = this->timer_queue_->schedule (handler, act, future_time, interval);
+  long const result = this->timer_queue_->schedule (handler, act, future_time, interval);
   this->condition_.signal ();
   return result;
 }
@@ -215,7 +223,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
-  int result = this->timer_queue_->cancel (timer_id, act);
+  int const result = this->timer_queue_->cancel (timer_id, act);
   condition_.signal ();
   return result;
 }

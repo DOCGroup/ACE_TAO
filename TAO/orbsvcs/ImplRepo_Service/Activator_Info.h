@@ -30,7 +30,7 @@ struct Activator_Info
   void reset_runtime();
 
   ACE_CString name;
-  CORBA::Long token;
+  CORBA::Long token {};
   ACE_CString ior;
   ImplementationRepository::Activator_var activator;
 };

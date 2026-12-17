@@ -59,7 +59,7 @@ Factory::delete_object (
     PortableGroup::GenericFactory::FactoryCreationId const &
       fcid)
 {
-  CORBA::ULong my_fcid = 0;
+  CORBA::ULong my_fcid {};
 
   if (fcid >>= my_fcid)
     {

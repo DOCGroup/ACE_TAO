@@ -41,14 +41,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
 
     if (parse_args (argc, argv) != 0)
+    {
         return 1;
+    }
 
     //Get reference to the RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in() );
 
     // Create a configuration structure and set the values
-    TAO_DTP_Definition tp_config;
+    TAO_DTP_Definition tp_config {};
 
     tp_config.min_threads_ = 1;                   // Set low water mark to 1 thread.
     tp_config.init_threads_ = 3;                  // Start 3 threads to start.

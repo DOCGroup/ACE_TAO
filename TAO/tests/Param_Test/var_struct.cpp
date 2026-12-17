@@ -64,7 +64,7 @@ Test_Var_Struct::init_parameters (Param_Test_ptr)
   Generator *gen = GENERATOR::instance (); // value generator
 
   // get some sequence length (not more than 10)
-  CORBA::ULong len = (CORBA::ULong) (gen->gen_long () % 10) + 1;
+  CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % 10) + 1;
 
   this->in_.dbl = 3.14159;
   this->in_.dummy1 = gen->gen_string ();
@@ -117,7 +117,7 @@ Test_Var_Struct::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      Param_Test::Var_Struct_out out (this->out_.out ());
+      Param_Test::Var_Struct_out const out (this->out_.out ());
       this->ret_ = objref->test_var_struct (this->in_,
                                             this->inout_.inout (),
                                             out);
@@ -219,7 +219,9 @@ Test_Var_Struct::print_values ()
                   (this->inout_->seq[i]? (char const *)this->inout_->seq[i]:"<nul>")));
     }
   if (!this->inout_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\ninout struct does not exist\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->out_.ptr () && (i < this->out_->seq.length ()); i++)
     {
@@ -230,7 +232,9 @@ Test_Var_Struct::print_values ()
                   (this->out_->seq[i]? (char const *)this->out_->seq[i]:"<nul>")));
     }
   if (!this->out_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nout struct is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->ret_.ptr () && (i < this->ret_->seq.length ()); i++)
     {
@@ -241,6 +245,8 @@ Test_Var_Struct::print_values ()
                   (this->ret_->seq[i]? (char const *)this->ret_->seq[i]:"<nul>")));
     }
   if (!this->ret_.ptr ())
+  {
     ACE_DEBUG ((LM_DEBUG, "\nret struct is NUL\n"));
+  }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
 }

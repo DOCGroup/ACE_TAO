@@ -57,8 +57,8 @@ protected:
   // get into record-marking, short-reads/writes, etc. so just count the number
   // of bytes it takes to echo the data. Don't care about verifying the
   // content - this is mostly a stress test for multithreaded reactor.
-  size_t echo_cnt_;
-  size_t iter_;
+  size_t echo_cnt_ {};
+  size_t iter_ {};
   unsigned long timer_;
 };
 
@@ -105,13 +105,15 @@ ClientSvcHandler::open (void* factory)
                                                        nullptr,
                                                        MAX_CLIENT_TIMEOUT);
 
-      size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
+      size_t const send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
       if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%t: client h %H, %p\n"),
-                           this->peer ().get_handle(),
-                           ACE_TEXT ("send")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%t: client h %H, %p\n"),
+                             this->peer ().get_handle(),
+                             ACE_TEXT ("send")),
+                            -1);
+        }
       return 0;
     }
 
@@ -153,11 +155,13 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
           }
 
         // Not done yet; send more data and resched timer.
-        size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
+        size_t const send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
         if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %H: %p\n"),
-                             handle, ACE_TEXT ("resending")),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %H: %p\n"),
+                               handle, ACE_TEXT ("resending")),
+                              -1);
+          }
         this->timer_ = reactor ()->schedule_timer (this, nullptr, MAX_CLIENT_TIMEOUT);
       }
     else if (bc == 0) // Socket was closed by server
@@ -175,11 +179,13 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
                           0);
       }
     else
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%t: client h %H: %p\n"),
-                         handle,
-                         ACE_TEXT ("send")),
-                        -1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%t: client h %H: %p\n"),
+                           handle,
+                           ACE_TEXT ("send")),
+                          -1);
+      }
 
     return 0;
 }
@@ -241,10 +247,12 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
                   handle,
                   bc));
       if (-1 == this->peer ().send_n (buffer, bc))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%t: server h %H: %p\n"),
-                           handle, ACE_TEXT ("send")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%t: server h %H: %p\n"),
+                             handle, ACE_TEXT ("send")),
+                            -1);
+        }
     }
   else if (bc == 0 || errno == ECONNRESET) // Socket was closed by client
     {
@@ -263,10 +271,12 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
                         0);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %H: %p\n"),
-                       handle,
-                       ACE_TEXT ("recv")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %H: %p\n"),
+                         handle,
+                         ACE_TEXT ("recv")),
+                        -1);
+    }
 
   return 0;
 }
@@ -285,12 +295,16 @@ disable_signal (int sigmin, int sigmax)
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   sigset_t signal_set;
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("Error: (%P|%t):%p\n"),
-                ACE_TEXT ("sigemptyset failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("sigemptyset failed")));
+    }
 
   for (int i = sigmin; i <= sigmax; i++)
-    ACE_OS::sigaddset (&signal_set, i);
+    {
+      ACE_OS::sigaddset (&signal_set, i);
+    }
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
@@ -320,7 +334,7 @@ event_loop(void *arg)
   disable_signal (SIGPIPE, SIGPIPE);
 
   ACE_Reactor *reactor = static_cast<ACE_Reactor*>(arg);
-  int s = reactor->run_reactor_event_loop();
+  int const s = reactor->run_reactor_event_loop();
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: reactor loop done; status %d\n"), s));
   return ACE_THR_FUNC_RETURN_NULL;

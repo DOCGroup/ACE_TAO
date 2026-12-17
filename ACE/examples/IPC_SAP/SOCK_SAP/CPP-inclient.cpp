@@ -201,21 +201,25 @@ char *
 Options::shared_client_test (u_short port,
                              ACE_SOCK_Stream &cli_stream)
 {
-  ACE_INET_Addr remote_addr (port, this->host_);
+  ACE_INET_Addr const remote_addr (port, this->host_);
 
   ACE_SOCK_Connector con;
 
   if (con.connect (cli_stream,
                    remote_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "connection failed"),
-                      0);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) %p\n",
+                         "connection failed"),
+                        0);
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) connected to %s at port %d\n",
-                remote_addr.get_host_name (),
-                remote_addr.get_port_number ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "(%P|%t) connected to %s at port %d\n",
+                  remote_addr.get_host_name (),
+                  remote_addr.get_port_number ()));
+    }
 
   ACE_INT32 len =
     ACE_HTONL (ACE_Utils::truncate_cast<ACE_INT32> (this->message_len ()));
@@ -275,7 +279,9 @@ Options::oneway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         ACE_OS::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
     else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -333,7 +339,9 @@ Options::twoway_client_test (void *)
     if (ACE_OS::memcmp (request,
                         options->quit_string (),
                         ACE_OS::strlen (options->quit_string ())) == 0)
-      break;
+      {
+        break;
+      }
 
     // Transmit <request> to the server.
     else
@@ -369,8 +377,8 @@ Options::twoway_client_test (void *)
   ACE_Time_Value tv;
 
   timer.elapsed_time_incr (tv);
-  double real_time = (long) tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ();
-  double messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
+  double const real_time = (long) tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ();
+  double const messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) messages = %d\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
@@ -411,10 +419,12 @@ run_client ()
 
   if (ACE_Thread_Manager::instance ()->spawn_n (OPTIONS::instance ()->threads (),
                                                 OPTIONS::instance ()->thr_func ()) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) %p\n",
-                       "spawn_n"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) %p\n",
+                         "spawn_n"),
+                        1);
+    }
   else
     {
       ACE_Thread_Manager::instance ()->wait ();

@@ -36,7 +36,7 @@ void
 TAO_Notify_Lanes_Consumer::connect ()
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var objref = this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
     this->admin_->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT
@@ -54,7 +54,7 @@ TAO_Notify_Lanes_Consumer::connect ()
 
   // Call subscription_change to inform the supplier that this consumer is available.
   CosNotification::EventTypeSeq added (1);
-  CosNotification::EventTypeSeq removed;
+  CosNotification::EventTypeSeq removed {};
 
   added.length (1);
   added[0].domain_name = CORBA::string_dup ("TEST_DOMAIN");
@@ -103,7 +103,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
 
       // The current thread priority and the event priority must match.
       if (event_priority != thread_priority)
-        ACE_DEBUG ((LM_DEBUG, "(%P, %t) Error: Event priority and thread priority are different.\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG, "(%P, %t) Error: Event priority and thread priority are different.\n"));
+        }
 
       // Disconnect from the EC
       this->disconnect ();
@@ -125,9 +127,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
 void
 TAO_Notify_Lanes_Consumer::deactivate ()
 {
-  PortableServer::POA_var poa (this->_default_POA ());
+  PortableServer::POA_var const poa (this->_default_POA ());
 
-  PortableServer::ObjectId_var id (poa->servant_to_id (this));
+  PortableServer::ObjectId_var const id (poa->servant_to_id (this));
 
   poa->deactivate_object (id.in ());
 }

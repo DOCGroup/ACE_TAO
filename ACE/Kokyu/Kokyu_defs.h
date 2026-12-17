@@ -58,18 +58,18 @@ namespace Kokyu
   struct Kokyu_Export Reordering_Queue_Attributes
   {
     Reordering_Queue_Attributes ();
-    unsigned long static_bit_field_mask_;
-    unsigned long static_bit_field_shift_;
+    unsigned long static_bit_field_mask_ {};
+    unsigned long static_bit_field_shift_ {};
     unsigned long dynamic_priority_max_;
     unsigned long dynamic_priority_offset_;
   };
 
   struct Kokyu_Export ConfigInfo
   {
-    Priority_t preemption_priority_;
+    Priority_t preemption_priority_ {};
 
     // OS priority of the dispatching thread associated with the queue
-    Priority_t thread_priority_;
+    Priority_t thread_priority_ {};
 
     // type of dispatching queue
     Dispatching_Type_t dispatching_type_;
@@ -105,10 +105,10 @@ namespace Kokyu
 
   struct Kokyu_Export QoSDescriptor
   {
-    Priority_t preemption_priority_;
-    Deadline_t deadline_;
-    Execution_Time_t execution_time_;
-    Importance_t importance_;
+    Priority_t preemption_priority_ {};
+    Deadline_t deadline_ {};
+    Execution_Time_t execution_time_ {};
+    Importance_t importance_ {};
   };
 
   enum Block_Flag_t {BLOCK, UNBLOCK};

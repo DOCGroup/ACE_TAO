@@ -14,14 +14,16 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
   for (;;)
     {
       if (mb.rd_ptr () == mb.wr_ptr ())
+      {
           break;
+      }
 
       char *p = mb.rd_ptr ();
 
       if (info->end_of_line ()
           && (*p != ' ' && *p != '\t'))
         {
-          int r = this->parse_header_name (info, mb);
+          int const r = this->parse_header_name (info, mb);
           if (r == 1)
           {
             return info->end_of_headers ();
@@ -30,7 +32,7 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
         }
       else
         {
-          int r = this->parse_header_value (info, mb);
+          int const r = this->parse_header_value (info, mb);
           if (r == 1)
             {
               if (info->end_of_headers ())
@@ -87,7 +89,9 @@ JAWS_Parse_Headers::skipset (char const *set, char *start, char *end)
   while (p < end)
     {
       if (ACE_OS::strchr (set, *p) != nullptr)
+      {
         break;
+      }
       p++;
     }
   return p;
@@ -100,7 +104,9 @@ JAWS_Parse_Headers::skipcset (char const *set, char *start, char *end)
   while (p < end)
     {
       if (ACE_OS::strchr (set, *p) == nullptr)
+      {
         break;
+      }
       p++;
     }
   return p;
@@ -303,11 +309,15 @@ JAWS_Header_Info::dump ()
       JAWS_Header_Data *data;
       data = iter.next ();
       if (data != nullptr)
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s -- %s\n",
-                    data->header_name (), data->header_value ()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s -- %s\n",
+                      data->header_name (), data->header_value ()));
+        }
       else
+      {
         ACE_DEBUG ((LM_DEBUG, "NULL ENTRY\n"));
+      }
     }
   ACE_DEBUG ((LM_DEBUG, "== END HEADER INFO DUMP ==\n"));
 }
@@ -377,7 +387,10 @@ JAWS_Header_Info::append_last_header_value (char const *begin, char const *end)
 void
 JAWS_Header_Info::reduce_last_header_value ()
 {
-  if (this->last_header_data_ == nullptr) return;
+  if (this->last_header_data_ == nullptr)
+  {
+    return;
+  }
 
   if (this->last_header_length_ > 0)
     {

@@ -255,7 +255,7 @@ protected:
 
   /// Handle for the completion port. Unix doesnt have completion
   /// ports.
-  ACE_HANDLE completion_port_;
+  ACE_HANDLE completion_port_ {};
 
   /// This number is passed to the @c CreateIOCompletionPort system
   /// call.

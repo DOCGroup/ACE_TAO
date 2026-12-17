@@ -24,7 +24,7 @@ public:
 private:
   NamingTask namingServiceA_;
   NamingTask namingServiceB_;
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   CORBA::Boolean shutdown_ns_;
 };
 

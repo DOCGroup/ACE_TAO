@@ -108,7 +108,7 @@ Test_Bounded_WString::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      CORBA::WString_out str_out (this->out_);
+      CORBA::WString_out const str_out (this->out_);
 
       this->ret_ = objref->test_bounded_wstring (this->in_,
                                                  this->inout_,

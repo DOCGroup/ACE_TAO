@@ -49,8 +49,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
           continue;
         }
       else
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("sleep")), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("sleep")), -1);
+        }
     }
   return 0;
 }

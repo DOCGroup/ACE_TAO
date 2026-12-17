@@ -30,7 +30,7 @@ template <class Servant> int
 Server<Servant>::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:m:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -83,7 +83,7 @@ Server<Servant>::init (char const *servant_name,
   this->argc_ = argc;
   this->argv_ = argv;
 
-  int retval = this->parse_args ();
+  int const retval = this->parse_args ();
 
   if (retval != 0)
     {
@@ -134,7 +134,7 @@ template <class Servant> int
 Server<Servant>::run ()
 {
     // Run the main event loop for the ORB.
-  int ret = this->orb_manager_.run ();
+  int const ret = this->orb_manager_.run ();
 
   if (ret == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -192,8 +192,8 @@ template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("df:k:x"));
-  int c = 0;
-  int result = 0;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

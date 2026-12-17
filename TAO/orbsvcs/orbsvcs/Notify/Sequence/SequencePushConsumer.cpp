@@ -123,8 +123,8 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
 
     Request_Queue completed;
 
-    CORBA::Long pos = 0;
-    TAO_Notify_Method_Request_Event_Queueable * request = nullptr;
+    CORBA::Long pos {};
+    TAO_Notify_Method_Request_Event_Queueable * request {};
     while (pos < batch_size && requests.dequeue_head (request) == 0)
     {
       if (DEBUG_LEVEL > 0)
@@ -145,7 +145,7 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
     ACE_ASSERT (pos > 0);
 
     ace_mon.release ();
-    bool from_timeout = false;
+    bool from_timeout {};
     TAO_Notify_Consumer::DispatchStatus status =
       this->dispatch_batch (batch);
     ace_mon.acquire ();
@@ -173,18 +173,22 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
           if (request->should_retry ())
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                          static_cast <int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
+                            static_cast <int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             requests.enqueue_head (request);
             result = false;
           }
           else
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                          static_cast<int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
+                            static_cast<int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             request->complete ();
             request->release ();
           }
@@ -194,18 +198,22 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
           if (request->should_retry ())
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                          static_cast<int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
+                            static_cast<int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             requests.enqueue_head (request);
             result = false;
           }
           else
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                          static_cast<int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
+                            static_cast<int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             request->complete ();
             request->release ();
           }
@@ -232,18 +240,22 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
           if (request->should_retry ())
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                          static_cast<int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
+                            static_cast<int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             requests.enqueue_head (request);
             result = false;
           }
           else
           {
             if (DEBUG_LEVEL > 0)
-              ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                          static_cast<int> (this->proxy ()->id ()),
-                          request->sequence ()));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
+                            static_cast<int> (this->proxy ()->id ()),
+                            request->sequence ()));
+              }
             request->complete ();
             request->release ();
           }
@@ -265,7 +277,9 @@ TAO_Notify_SequencePushConsumer::enqueue_if_necessary (
   TAO_Notify_Method_Request_Event * request)
 {
   if (DEBUG_LEVEL > 0)
+  {
     ORBSVCS_DEBUG ( (LM_DEBUG, "SequencePushConsumer enqueing event.\n"));
+  }
   this->enqueue_request (request);
 
   size_t mbs = static_cast<size_t>(this->max_batch_size_.value());
@@ -310,7 +324,7 @@ ACE_CString
 TAO_Notify_SequencePushConsumer::get_ior () const
 {
   ACE_CString result;
-  CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance ()->orb ();
+  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
   try
   {
     CORBA::String_var ior = orb->object_to_string (this->push_consumer_.in ());

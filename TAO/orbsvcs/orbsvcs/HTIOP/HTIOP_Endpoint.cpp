@@ -96,11 +96,13 @@ TAO::HTIOP::Endpoint::set (ACE::HTBP::Addr const &addr,
       if (tmp == nullptr)
         {
           if (TAO_debug_level > 0)
+          {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("\n\nTAO (%P|%t) ")
                         ACE_TEXT ("TAO::HTIOP::Endpoint::set ")
                         ACE_TEXT ("- %p\n\n"),
                         ACE_TEXT ("cannot determine hostname")));
+          }
           return -1;
         }
       else
@@ -208,7 +210,9 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   TAO::HTIOP::Endpoint *endpoint =
     dynamic_cast<TAO::HTIOP::Endpoint *> (endpt);
   if (endpoint == nullptr)
+  {
     return 0;
+  }
 
   if (this->htid_.in() && std::strlen (this->htid_.in()))
   {

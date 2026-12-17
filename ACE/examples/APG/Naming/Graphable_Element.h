@@ -40,8 +40,8 @@ public:
 
   // Listing 4 code/ch21
 private:
-  int when_;
-  float temp_;
+  int when_ {};
+  float temp_ {};
 };
 
 using Graphable_Element_List = std::list<Graphable_Element>;

@@ -116,10 +116,10 @@ protected:
   RTCORBA::PriorityMapping *priority_mapping_ {};
 
   /// Count the number of periodic tasks active.
-  int active_task_count_;
+  int active_task_count_ {};
 
   /// Count the number of Jobs active
-  int active_job_count_;
+  int active_job_count_ {};
 };
 
 using ACTIVITY = ACE_Singleton<Activity, ACE_Null_Mutex>;

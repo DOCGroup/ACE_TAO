@@ -145,7 +145,7 @@ Server_i::register_server ()
           // OK, naming context already exists.
         }
 
-      char host_name[MAXHOSTNAMELEN];
+      char host_name[MAXHOSTNAMELEN] {};
       char server_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 
@@ -198,10 +198,12 @@ Server_i::init (int argc,
                                            "time_server");
 
       if (retval == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("%p\n"),
-                           ACE_TEXT("init_child_poa")),
-                           -1);
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT("%p\n"),
+                             ACE_TEXT("init_child_poa")),
+                             -1);
+        }
 
       // Activate the POA Manager.
       this->orb_manager_.activate_poa_manager ();
@@ -242,8 +244,10 @@ Server_i::run ()
   int const retval = this->orb_manager_.run ();
 
   if (retval == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Server_i::run")),
-                      -1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Server_i::run")),
+                        -1);
+    }
   return 0;
 }

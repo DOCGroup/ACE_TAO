@@ -92,12 +92,16 @@ TAO_Marshal_Primitive::append (CORBA::TypeCode_ptr tc,
 
   if (retval == TAO::TRAVERSE_CONTINUE
       && continue_append == 1)
+  {
     return TAO::TRAVERSE_CONTINUE;
+  }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((
-        LM_DEBUG,
-        ACE_TEXT ("TAO_Marshal_Primitive::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((
+          LM_DEBUG,
+          ACE_TEXT ("TAO_Marshal_Primitive::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -127,8 +131,10 @@ TAO_Marshal_Any::append (CORBA::TypeCode_ptr,
   if (retval != TAO::TRAVERSE_CONTINUE)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO_Marshal_Any::append detected error\n")));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("TAO_Marshal_Any::append detected error\n")));
+        }
 
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
     }
@@ -273,7 +279,7 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
   // just need to be able to access such preloaded libraries here as
   // we unmarshal objrefs.
 
-  CORBA::ULong profiles = 0;
+  CORBA::ULong profiles {};
 
   // get the count of profiles that follow. This will tell us the
   // length of the sequence
@@ -284,19 +290,23 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
   // No profiles means a NIL objref.
   while (profiles-- != 0 && continue_append)
     {
-      CORBA::ULong tag = 0;
+      CORBA::ULong tag {};
 
       // get the profile ID tag
       if ((continue_append = (CORBA::Boolean) (src->read_ulong (tag)
                                                ? dest->write_ulong (tag)
                                                : 0))  == 0)
-        continue;
+        {
+          continue;
+        }
 
-      CORBA::ULong length = 0;
+      CORBA::ULong length {};
       if ((continue_append = (CORBA::Boolean) (src->read_ulong (length)
                               ? dest->write_ulong (length)
                               : 0)) == 0)
-        continue;
+        {
+          continue;
+        }
 
       // @@ This can be optimized! Pre-allocating on the destination
       //    and then copying directly into that.
@@ -312,12 +322,16 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
     }
 
   if (continue_append == 1)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((
-        LM_DEBUG,
-        ACE_TEXT ("TAO_Marshal_ObjRef::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((
+          LM_DEBUG,
+          ACE_TEXT ("TAO_Marshal_ObjRef::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -351,8 +365,10 @@ TAO_Marshal_Struct::append (CORBA::TypeCode_ptr  tc,
     }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_Struct::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_Struct::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -362,9 +378,9 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
                            TAO_InputCDR *src,
                            TAO_OutputCDR *dest)
 {
-  CORBA::TypeCode_var discrim_tc = tc->discriminator_type ();
+  CORBA::TypeCode_var const discrim_tc = tc->discriminator_type ();
 
-  CORBA::ULong kind = discrim_tc->kind ();
+  CORBA::ULong const kind = discrim_tc->kind ();
 
   // Save the discriminator value in a temporary variable...
   CORBA::Short short_v = CORBA::Short();
@@ -652,11 +668,15 @@ TAO_Marshal_String::append (CORBA::TypeCode_ptr,
 
   continue_append = dest->append_string (*src);
   if (continue_append == 1)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_TypeCode::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_TypeCode::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -700,7 +720,7 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
       TAO::traverse_status retval =
         TAO::TRAVERSE_CONTINUE;
 
-      CORBA::TCKind kind = tc2->kind ();
+      CORBA::TCKind const kind = tc2->kind ();
 
       switch (kind)
         {
@@ -711,7 +731,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::OCTET_ALIGN, buf) == 0)
               {
                 if (!src->read_octet_array (reinterpret_cast<ACE_CDR::Octet *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -722,7 +744,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::OCTET_ALIGN, buf) == 0)
               {
                 if (!src->read_boolean_array (reinterpret_cast<ACE_CDR::Boolean *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -733,7 +757,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::OCTET_ALIGN, buf) == 0)
               {
                 if (!src->read_char_array (reinterpret_cast<ACE_CDR::Char *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -744,7 +770,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::SHORT_ALIGN, buf) == 0)
               {
                 if (!src->read_short_array (reinterpret_cast<ACE_CDR::Short *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -755,7 +783,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::SHORT_ALIGN, buf) == 0)
               {
                 if (!src->read_ushort_array (reinterpret_cast<ACE_CDR::UShort *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -766,7 +796,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::SHORT_ALIGN, buf) == 0)
               {
                 if (!src->read_wchar_array (reinterpret_cast<ACE_CDR::WChar *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -777,7 +809,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONG_ALIGN, buf) == 0)
               {
                 if (!src->read_long_array (reinterpret_cast<ACE_CDR::Long *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -788,7 +822,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONG_ALIGN, buf) == 0)
               {
                 if (!src->read_ulong_array (reinterpret_cast<ACE_CDR::ULong *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -799,7 +835,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONG_ALIGN, buf) == 0)
               {
                 if (!src->read_float_array (reinterpret_cast<ACE_CDR::Float *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -810,7 +848,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONGLONG_ALIGN, buf) == 0)
               {
                 if (!src->read_double_array (reinterpret_cast<ACE_CDR::Double *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -821,7 +861,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONGLONG_ALIGN, buf) == 0)
               {
                 if (!src->read_longlong_array (reinterpret_cast<ACE_CDR::LongLong *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -832,7 +874,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONGLONG_ALIGN, buf) == 0)
               {
                 if (!src->read_ulonglong_array (reinterpret_cast<ACE_CDR::ULongLong *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -843,7 +887,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
                               ACE_CDR::LONGDOUBLE_ALIGN, buf) == 0)
               {
                 if (!src->read_longdouble_array (reinterpret_cast<ACE_CDR::LongDouble *> (buf), bounds))
-                  retval = TAO::TRAVERSE_STOP;
+                  {
+                    retval = TAO::TRAVERSE_STOP;
+                  }
               }
           }
           break;
@@ -863,9 +909,11 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
     }
   // error exit
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((
-        LM_DEBUG,
-        ACE_TEXT ("marshaling TAO_Marshal_Sequence::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((
+          LM_DEBUG,
+          ACE_TEXT ("marshaling TAO_Marshal_Sequence::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL ();
 }
@@ -879,10 +927,10 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
   CORBA::ULong bounds = tc->length ();
 
   // get element typecode
-  CORBA::TypeCode_var tc2 = tc->content_type ();
+  CORBA::TypeCode_var const tc2 = tc->content_type ();
 
   // For CORBA basic types, the copy can be optimized
-  CORBA::TCKind kind = tc2->kind ();
+  CORBA::TCKind const kind = tc2->kind ();
 
   // Return status.
   TAO::traverse_status retval =
@@ -897,7 +945,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::OCTET_ALIGN, buf) == 0)
           {
             if (!src->read_octet_array (reinterpret_cast<ACE_CDR::Octet *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -908,7 +958,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::OCTET_ALIGN, buf) == 0)
           {
             if (!src->read_boolean_array (reinterpret_cast<ACE_CDR::Boolean *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -919,7 +971,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::OCTET_ALIGN, buf) == 0)
           {
             if (!src->read_char_array (reinterpret_cast<ACE_CDR::Char *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -930,7 +984,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::SHORT_ALIGN, buf) == 0)
           {
             if (!src->read_short_array (reinterpret_cast<ACE_CDR::Short *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -941,7 +997,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::SHORT_ALIGN, buf) == 0)
           {
             if (!src->read_ushort_array (reinterpret_cast<ACE_CDR::UShort *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -952,7 +1010,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::SHORT_ALIGN, buf) == 0)
           {
             if (!src->read_wchar_array (reinterpret_cast<ACE_CDR::WChar *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -963,7 +1023,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONG_ALIGN, buf) == 0)
           {
             if (!src->read_long_array (reinterpret_cast<ACE_CDR::Long *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -974,7 +1036,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONG_ALIGN, buf) == 0)
           {
             if (!src->read_ulong_array (reinterpret_cast<ACE_CDR::ULong *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -985,7 +1049,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONG_ALIGN, buf) == 0)
           {
             if (!src->read_float_array (reinterpret_cast<ACE_CDR::Float *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -996,7 +1062,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONGLONG_ALIGN, buf) == 0)
           {
             if (!src->read_double_array (reinterpret_cast<ACE_CDR::Double *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -1007,7 +1075,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONGLONG_ALIGN, buf) == 0)
           {
             if (!src->read_longlong_array (reinterpret_cast<ACE_CDR::LongLong *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -1018,7 +1088,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONGLONG_ALIGN, buf) == 0)
           {
             if (!src->read_ulonglong_array (reinterpret_cast<ACE_CDR::ULongLong *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -1029,7 +1101,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
                           ACE_CDR::LONGDOUBLE_ALIGN, buf) == 0)
           {
             if (!src->read_longdouble_array (reinterpret_cast<ACE_CDR::LongDouble *> (buf), bounds))
-              retval = TAO::TRAVERSE_STOP;
+              {
+                retval = TAO::TRAVERSE_STOP;
+              }
           }
       }
       break;
@@ -1048,8 +1122,10 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
 
   // error exit
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_Sequence::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_Sequence::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL ();
 }
@@ -1073,11 +1149,15 @@ TAO_Marshal_Alias::append (CORBA::TypeCode_ptr  tc,
 
   if (retval == TAO::TRAVERSE_CONTINUE
       && continue_append == true)
+  {
     return TAO::TRAVERSE_CONTINUE;
+  }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_Alias::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_Alias::append detected error\n")));
+    }
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
 
@@ -1120,11 +1200,15 @@ TAO_Marshal_Except::append (CORBA::TypeCode_ptr  tc,
 
   if (retval == TAO::TRAVERSE_CONTINUE
       && continue_append == 1)
+  {
     return TAO::TRAVERSE_CONTINUE;
+  }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_Except::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_Except::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -1147,11 +1231,15 @@ TAO_Marshal_WString::append (CORBA::TypeCode_ptr,
   continue_append = dest->append_wstring (*src);
 
   if (continue_append == 1)
-    return TAO::TRAVERSE_CONTINUE;
+    {
+      return TAO::TRAVERSE_CONTINUE;
+    }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_WString::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_WString::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -1173,7 +1261,7 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
     {
       this->nested_processing_ = 1;
 
-      CORBA::ULong value_tag;
+      CORBA::ULong value_tag {};
 
       if (!src->read_ulong (value_tag) ||
           !dest->write_ulong (value_tag))
@@ -1259,8 +1347,10 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
     }
 
   if (TAO_debug_level > 0)
-    TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("TAO_Marshal_Value::append detected error\n")));
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("TAO_Marshal_Value::append detected error\n")));
+    }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }

@@ -128,17 +128,23 @@ ACEXML_Print_Handler::notationDecl (ACEXML_Char const *name,
               name));
 
   if (publicID == nullptr)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("SYSTEM %s\n"),
-                systemID));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("SYSTEM %s\n"),
+                  systemID));
+    }
   else if (systemID == nullptr)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("PUBLIC %s\n"),
-                publicID));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("PUBLIC %s\n"),
+                  publicID));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("PUBLIC %s %s\n"),
-                publicID, systemID));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("PUBLIC %s %s\n"),
+                  publicID, systemID));
+    }
 }
 
 void
@@ -152,13 +158,17 @@ ACEXML_Print_Handler::unparsedEntityDecl (ACEXML_Char const *name,
               name));
 
   if (publicID == nullptr)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT (" SYSTEM %s"),
-                systemID));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT (" SYSTEM %s"),
+                  systemID));
+    }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT (" PUBLIC %s %s"),
-                publicID, systemID));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT (" PUBLIC %s %s"),
+                  publicID, systemID));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" NDATA %s\n"),

@@ -94,9 +94,11 @@ Test_Complex_Any::reset_parameters ()
           char *l5_str = gen->gen_string ();
 
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "setting level 5 string = %C\n",
-                        l5_str));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "setting level 5 string = %C\n",
+                          l5_str));
+            }
 
           level4_struct.level5_string = l5_str;
 
@@ -107,27 +109,33 @@ Test_Complex_Any::reset_parameters ()
           char *l9_str = gen->gen_string ();
 
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "setting level 9 string = %C\n",
-                        l9_str));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "setting level 9 string = %C\n",
+                          l9_str));
+            }
 
           level8_struct.level9_string = l9_str;
 
           CORBA::Short l9_bool = ACE_OS::rand () % 2;
 
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "setting level 9 boolean = %d\n",
-                        l9_bool));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "setting level 9 boolean = %d\n",
+                          l9_bool));
+            }
 
           level8_struct.level9_boolean = (CORBA::Boolean) l9_bool;
 
-          CORBA::Short l9_short = gen->gen_short ();
+          CORBA::Short const l9_short = gen->gen_short ();
 
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "setting level 9 short = %d\n",
-                        l9_short));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "setting level 9 short = %d\n",
+                          l9_short));
+            }
 
           level8_struct.level9_short = l9_short;
 
@@ -171,25 +179,39 @@ Test_Complex_Any::check_validity ()
   CORBA::AnySeq const *level2_test_seq {};
 
   if (!(this->in_ >>= level2_in_seq))
+  {
     return 0;
+  }
 
   if (!(this->inout_ >>= level2_test_seq))
+  {
     return 0;
+  }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
+  {
     return 0;
+  }
 
   if (!(this->out_.in () >>= level2_test_seq))
+  {
     return 0;
+  }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
+  {
     return 0;
+  }
 
   if (!(this->ret_.in () >>= level2_test_seq))
+  {
     return 0;
+  }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
+  {
     return 0;
+  }
 
   return 1;
 }
@@ -212,9 +234,13 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
       CORBA::AnySeq const *level3_test_seq {};
 
       if (!((*level2_in_seq)[i] >>= level3_in_seq))
+      {
         return 0;
+      }
       if (!((*level2_comp_seq)[i] >>= level3_test_seq))
+      {
         return 0;
+      }
 
       if (level3_in_seq->length() != level3_test_seq->length())
         {
@@ -229,9 +255,13 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
           Param_Test::level4 const *level4_test_struct {};
 
           if (!((*level3_in_seq)[j] >>= level4_in_struct))
+          {
             return 0;
+          }
           if (!((*level3_test_seq)[j] >>= level4_test_struct))
+          {
             return 0;
+          }
 
           if (std::strcmp (level4_in_struct->level5_string, level4_test_struct->level5_string))
             {
@@ -246,22 +276,34 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
           CORBA::Any const *level7_test_any;
 
           if (!(level4_in_struct->level5_any >>= level6_in_any))
+          {
             return 0;
+          }
           if (!(level4_test_struct->level5_any >>= level6_test_any))
+          {
             return 0;
+          }
 
           if (!((*level6_in_any) >>= level7_in_any))
+          {
             return 0;
+          }
           if (!((*level6_test_any) >>= level7_test_any))
+          {
             return 0;
+          }
 
           Param_Test::level8 const *level8_in_struct {};
           Param_Test::level8 const *level8_test_struct {};
 
           if (!((*level7_in_any) >>= level8_in_struct))
+          {
             return 0;
+          }
           if (!((*level7_test_any) >>= level8_test_struct))
+          {
             return 0;
+          }
 
           if (std::strcmp (level8_in_struct->level9_string, level8_test_struct->level9_string))
             {

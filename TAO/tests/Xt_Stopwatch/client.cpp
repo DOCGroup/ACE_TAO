@@ -7,7 +7,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  XtAppContext app;
+  XtAppContext app {};
   Widget toplevel = XtAppInitialize (&app,
                                      "Start & Stop",
                                      0,
@@ -95,7 +95,7 @@ Client::parse_args (int argc,
 void
 Client::add_callback (Control &ctrl)
 {
-  XtPointer client_data = static_cast<XtPointer> (this);
+  XtPointer const client_data = static_cast<XtPointer> (this);
 
   // Register callbacks, specifying the object's instance pointer as
   // client data.

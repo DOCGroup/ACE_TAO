@@ -141,7 +141,7 @@ TAO_DIOP_Connection_Handler::open (void*)
 
   if (protocol_properties.hop_limit_ >= 0)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       if (this->local_addr_.get_type () == AF_INET6)
         {
@@ -359,7 +359,7 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
 {
   if (tos != this->dscp_codepoint_)
     {
-      int result = 0;
+      int result {};
 #if defined (ACE_HAS_IPV6)
       ACE_INET_Addr local_addr;
       if (this->peer ().get_local_addr (local_addr) == -1)
@@ -431,7 +431,7 @@ TAO_DIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_prio
 
       if (tph != nullptr)
         {
-          CORBA::Long codepoint = tph->get_dscp_codepoint ();
+          CORBA::Long const codepoint = tph->get_dscp_codepoint ();
 
           tos = (int)(codepoint) << 2;
           this->set_tos (tos);

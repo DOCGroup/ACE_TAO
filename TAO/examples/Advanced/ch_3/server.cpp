@@ -20,7 +20,7 @@ Time_impl::get_gmt ()
   time_t time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
 
-  TimeOfDay tod;
+  TimeOfDay tod {};
   tod.hour = time_p->tm_hour;
   tod.minute = time_p->tm_min;
   tod.second = time_p->tm_sec;
@@ -37,7 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize orb
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get reference to Root POA.
       CORBA::Object_var obj
@@ -51,10 +51,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Create an object
-      Time_impl time_servant;
+      Time_impl time_servant {};
 
       // Write its stringified reference to stdout
-      Time_var tm = time_servant._this ();
+      Time_var const tm = time_servant._this ();
       CORBA::String_var str = orb->object_to_string (tm.in ());
       cout << str.in () << endl;
 

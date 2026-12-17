@@ -58,7 +58,7 @@ public:
 private:
   /// Has this LoadAlert servant been alerted of a high load condition
   /// by the LoadManager?
-  CORBA::Boolean alerted_;
+  CORBA::Boolean alerted_ {};
 
   /// Lock used to synchronized access to the LoadAlert state.
   mutable TAO_SYNCH_MUTEX lock_;

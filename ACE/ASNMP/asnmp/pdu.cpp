@@ -183,12 +183,16 @@ char const *Pdu::to_string ()
 int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
 {
    if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > vb_count_))
+   {
       return 0;
+   }
 
    // loop through all vbs_ and assign to params
    int z;
    for (z = 0; z < pvb_count; z++)
-      pvbs[z] = *vbs_[z];
+     {
+       pvbs[z] = *vbs_[z];
+     }
 
    return 1;
 }
@@ -198,7 +202,9 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
 {
    // if invalid then don't destroy
    if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > MAX_VBS))
+   {
      return 0;
+   }
 
    // free up current vbs_
    int z;
@@ -246,7 +252,9 @@ int Pdu::get_vb( Vb &vb, const int index) const
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
+   {
       return 0;
+   }
 
    // asssign it
    vb = *vbs_[index];
@@ -265,7 +273,9 @@ int Pdu::set_vb( Vb &vb, const int index)
 
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
+   {
       return 0;
+   }
 
    // delete what is there
    delete vbs_[index];
@@ -322,7 +332,9 @@ char const *Pdu::agent_error_reason ()
 void set_error_status( Pdu *pdu, const int status)
 {
    if (pdu)
+   {
      pdu->error_status_ = status;
+   }
 }
 
 //=====================[ return the error index ]========================
@@ -335,21 +347,27 @@ int Pdu::get_error_index () const
 void set_error_index( Pdu *pdu, const int index)
 {
    if (pdu)
+   {
      pdu->error_index_ = index;
+   }
 }
 
 //=====================[ clear error status ]=============================
 void clear_error_status (Pdu *pdu)
 {
    if (pdu)
+   {
      pdu->error_status_ = 0;
+   }
 }
 
 //=====================[ clear error index ]==============================
 void clear_error_index (Pdu *pdu)
 {
    if (pdu)
+   {
      pdu->error_index_ = 0;
+   }
 }
 
 //=====================[ return the request id ]==========================
@@ -362,7 +380,9 @@ unsigned long Pdu::get_request_id () const
 void set_request_id( Pdu *pdu, const unsigned long rid)
 {
    if (pdu)
+   {
      pdu->request_id_ = rid;
+   }
 }
 
 //=====================[ returns validity_ of Pdu instance ]===============
@@ -408,7 +428,9 @@ int Pdu::delete_vb( const int p)
 {
    // position has to be in range
    if (( p < 0) || ( p > (vb_count_ - 1)))
+   {
       return 0;
+   }
 
    // safe to remove it
    delete vbs_[ p];

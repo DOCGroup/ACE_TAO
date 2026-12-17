@@ -219,7 +219,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager_var->activate ();
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // We reuse the object_var smart pointer!
       object_var = orb->string_to_object (ior);
@@ -240,7 +242,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         poa_var->activate_object (std::addressof (handler));
 
-      CORBA::Object_var object = poa_var->id_to_reference (id.in ());
+      CORBA::Object_var const object = poa_var->id_to_reference (id.in ());
 
       A::AMI_AMI_TestHandler_var the_handler_var =
         A::AMI_AMI_TestHandler::_narrow (object.in ());

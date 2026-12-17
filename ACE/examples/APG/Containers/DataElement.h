@@ -38,7 +38,7 @@ public:
   static int numOfActiveObjects () { return count_; }
 
  private:
-  int data_;
+  int data_ {};
   static int count_;
 };
 // Listing 1

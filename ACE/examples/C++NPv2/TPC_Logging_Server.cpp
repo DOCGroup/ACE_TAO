@@ -53,7 +53,10 @@ int TPC_Logging_Acceptor::open
   }
   OpenSSL_add_ssl_algorithms ();
   ssl_ctx_ = SSL_CTX_new (SSLv23_server_method ());
-  if (ssl_ctx_ == nullptr) return -1;
+  if (ssl_ctx_ == nullptr)
+  {
+    return -1;
+  }
 
   if (SSL_CTX_use_certificate_file (ssl_ctx_,
                                     TPC_CERTIFICATE_FILENAME,
@@ -78,7 +81,10 @@ int TPC_Logging_Acceptor::handle_close (ACE_HANDLE h,
 
 int TPC_Logging_Acceptor::accept_svc_handler
     (TPC_Logging_Handler *sh) {
-  if (PARENT::accept_svc_handler (sh) == -1) return -1;
+  if (PARENT::accept_svc_handler (sh) == -1)
+  {
+    return -1;
+  }
   SSL_clear (ssl_);  // Reset for new SSL connection.
 #if defined (ACE_WIN32)
   // ACE_WIN32 is the only platform where ACE_HANDLE is not an int.

@@ -49,7 +49,7 @@ struct Tester
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
   Tester x;
   status += x.test_default_constructor ();
 

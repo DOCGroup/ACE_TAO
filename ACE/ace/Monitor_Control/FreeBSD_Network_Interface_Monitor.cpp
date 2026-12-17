@@ -50,10 +50,10 @@ namespace ACE
     void
     FreeBSD_Network_Interface_Monitor::fetch (ACE_UINT64& value) const
     {
-      ACE_UINT64 count = 0;
+      ACE_UINT64 count {};
 
-      int req_name[5];
-      int ifcount;
+      int req_name[5] {};
+      int ifcount {};
       size_t ifcount_len = sizeof (ifcount);
 
       req_name[0] = CTL_NET;

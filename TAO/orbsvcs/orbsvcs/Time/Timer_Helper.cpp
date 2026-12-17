@@ -28,12 +28,12 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
                               void const *)
 {
   int no_of_servers = 0;
-  CORBA::ULongLong sum = 0;
+  CORBA::ULongLong sum {};
 
   // The following are used to keep a track of the inaccuracy
   // in synchronization.
   CORBA::ULongLong lowest_time = ACE_UINT64_LITERAL (0xFFFFFFFFFFFFFFFF);
-  CORBA::ULongLong highest_time  = 0;
+  CORBA::ULongLong highest_time {};
 
   try
     {
@@ -47,16 +47,18 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
             (*value)->universal_time ();
 
           if (TAO_debug_level > 0)
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "\nTime = %Q\nInaccuracy = %Q\nTimeDiff = %d\nstruct.time = %Q\n"
-                        "struct.inacclo = %d\nstruct.inacchi = %d\nstruct.Tdf = %d\n",
-                        UTO_server->time (),
-                        UTO_server->inaccuracy (),
-                        UTO_server->tdf (),
-                        (UTO_server->utc_time ()).time,
-                        (UTO_server->utc_time ()).inacclo,
-                        (UTO_server->utc_time ()).inacchi,
-                        (UTO_server->utc_time ()).tdf));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          "\nTime = %Q\nInaccuracy = %Q\nTimeDiff = %d\nstruct.time = %Q\n"
+                          "struct.inacclo = %d\nstruct.inacchi = %d\nstruct.Tdf = %d\n",
+                          UTO_server->time (),
+                          UTO_server->inaccuracy (),
+                          UTO_server->tdf (),
+                          (UTO_server->utc_time ()).time,
+                          (UTO_server->utc_time ()).inacclo,
+                          (UTO_server->utc_time ()).inacchi,
+                          (UTO_server->utc_time ()).tdf));
+            }
 
           CORBA::ULongLong curr_server_time =
             UTO_server->time ();
@@ -79,9 +81,11 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
         }
 
       if (TAO_debug_level > 0)
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "\nUpdated time from %d servers in the network",
-                    no_of_servers));
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      "\nUpdated time from %d servers in the network",
+                      no_of_servers));
+        }
 
       // Return the average of the times retrieved from the various
       // servers.
@@ -92,8 +96,8 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
       // to minutes.
 
       ACE_OS::tzset ();
-      long arg = ACE_OS::timezone () / 60;
-      CORBA::Short goodarg = static_cast<CORBA::Short> (arg);
+      long const arg = ACE_OS::timezone () / 60;
+      CORBA::Short const goodarg = static_cast<CORBA::Short> (arg);
       clerk_->time_displacement_factor (goodarg);
 
       // Set the inaccuracy.

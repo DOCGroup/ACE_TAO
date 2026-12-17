@@ -46,16 +46,24 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
             {
               ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("consumers")) == 0)
-                this->order_ = 0;
+                {
+                  this->order_ = 0;
+                }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("suppliers")) == 0)
-                this->order_ = 1;
+                {
+                  this->order_ = 1;
+                }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("interleaved")) == 0)
-                this->order_ = 2;
+                {
+                  this->order_ = 2;
+                }
               else
-                ACE_ERROR ((LM_ERROR,
-                            "EC_Connect - invalid choice <%s> for"
-                            " connection order\n",
-                            opt));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              "EC_Connect - invalid choice <%s> for"
+                              " connection order\n",
+                              opt));
+                }
 
               arg_shifter.consume_arg ();
             }
@@ -108,10 +116,10 @@ EC_Connect::connect_consumer (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
     int i)
 {
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
   this->EC_Driver::connect_consumer (consumer_admin,
                                      i);
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   this->consumer_connect_.sample (now - this->start_time_,
                                   now - start);
 }
@@ -121,10 +129,10 @@ EC_Connect::connect_supplier (
     RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
     int i)
 {
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
   this->EC_Driver::connect_supplier (supplier_admin,
                                      i);
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   this->supplier_connect_.sample (now - this->start_time_,
                                   now - start);
 }
@@ -216,26 +224,26 @@ EC_Connect::disconnect_clients ()
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     this->event_channel_->for_suppliers ();
 
-  ACE_hrtime_t start_time = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
   for (int i = 0; i != max; ++i)
     {
       if (i < this->n_suppliers_)
         {
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
           this->suppliers_[i]->disconnect ();
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           this->supplier_disconnect_.sample (now - start_time,
                                              now - start);
         }
       if (i < this->n_consumers_)
         {
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
           this->consumers_[i]->disconnect ();
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           this->consumer_disconnect_.sample (now - start_time,
                                              now - start);
         }
@@ -249,14 +257,14 @@ EC_Connect::disconnect_clients ()
 void
 EC_Connect::disconnect_consumers ()
 {
-  ACE_hrtime_t start_time = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
   for (int i = 0; i < this->n_consumers_; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       this->consumers_[i]->disconnect ();
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       this->consumer_disconnect_.sample (now - start_time,
                                          now - start);
     }
@@ -265,20 +273,22 @@ EC_Connect::disconnect_consumers ()
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"),
                                            gsf);
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Connect (%P|%t) consumers disconnected\n"));
+  }
 }
 
 void
 EC_Connect::disconnect_suppliers ()
 {
-  ACE_hrtime_t start_time = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
   for (int i = 0; i < this->n_suppliers_; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       this->suppliers_[i]->disconnect ();
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       this->supplier_disconnect_.sample (now - start_time,
                                          now - start);
     }
@@ -287,7 +297,9 @@ EC_Connect::disconnect_suppliers ()
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"),
                                            gsf);
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Connect (%P|%t) suppliers disconnected\n"));
+  }
 }
 
 
@@ -310,10 +322,10 @@ ECC_Consumer::connect (
 void
 ECC_Consumer::connect (RtecEventChannelAdmin::ConsumerQOS const &qos, int shutdown_event_type)
 {
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
   this->EC_Consumer::connect (qos,
                               shutdown_event_type);
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   this->connect_time_.sample (now, now - start);
 }
 
@@ -344,10 +356,10 @@ ECC_Supplier::connect (
 void
 ECC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const &qos, int shutdown_event_type)
 {
-  ACE_hrtime_t start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const start = ACE_OS::gethrtime ();
   this->EC_Supplier::connect (qos,
                               shutdown_event_type);
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   this->connect_time_.sample (now, now - start);
 }
 

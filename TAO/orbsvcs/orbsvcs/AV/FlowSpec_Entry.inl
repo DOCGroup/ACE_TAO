@@ -33,7 +33,9 @@ TAO_FlowSpec_Entry::parse_flow_protocol_string (char const *flow_string)
     }
 
   if (ACE_OS::strcmp (flow_string,"") == 0)
+    {
         return 0;
+    }
 
   this->use_flow_protocol_ = 1;
   // do some flow protocol processing.

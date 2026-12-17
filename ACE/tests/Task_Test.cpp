@@ -70,7 +70,9 @@ Barrier_Task::Barrier_Task (ACE_Thread_Manager *thr_mgr,
 {
   // Create worker threads.
   if (this->activate (THR_NEW_LWP, n_threads) == -1)
+  {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("activate failed")));
+  }
 }
 
 // Check to see if it's time to clean up by examining last_thread().
@@ -119,8 +121,8 @@ run_main (int, ACE_TCHAR *[])
   // Set the thread hook!
   ACE_Thread_Hook::thread_hook (new My_Thread_Hook);
 
-  int n_threads = ACE_MAX_THREADS;
-  int n_iterations = ACE_MAX_ITERATIONS;
+  int const n_threads = ACE_MAX_THREADS;
+  int const n_iterations = ACE_MAX_ITERATIONS;
 
   Barrier_Task barrier_task (ACE_Thread_Manager::instance (),
                              n_threads,
@@ -130,10 +132,12 @@ run_main (int, ACE_TCHAR *[])
 
   // Only one of the threads should see a cleanup...
   if (close_cleanups != 1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%d threads saw cleanup indication; ")
-                ACE_TEXT ("should be 1\n"),
-                close_cleanups.value ()));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%d threads saw cleanup indication; ")
+                  ACE_TEXT ("should be 1\n"),
+                  close_cleanups.value ()));
+    }
 
   // Cleanup the thread hook so it doesn't leak.
   delete ACE_Thread_Hook::thread_hook ();

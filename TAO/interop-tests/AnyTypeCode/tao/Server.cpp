@@ -41,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
         {
@@ -57,21 +57,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->register_value_factory (repId.in (), vf.in ());
 
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
-      PortableServer::POAManager_var mgr = poa->the_POAManager ();
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
       PortableServer::Servant_var<ATC_Test_i> servant = new ATC_Test_i ();
-      PortableServer::ObjectId_var oid = poa->activate_object (servant.in ());
+      PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
       obj = poa->id_to_reference (oid.in ());
       CORBA::String_var ior = orb->object_to_string (obj.in ());
 
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
       if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%P Cannot write IOR file: %s\n"),
-                           ior_output_file),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%P Cannot write IOR file: %s\n"),
+                             ior_output_file),
+                             1);
+        }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
       ACE_DEBUG  ( (LM_DEBUG,

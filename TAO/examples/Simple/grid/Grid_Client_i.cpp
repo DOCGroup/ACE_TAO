@@ -31,7 +31,7 @@ Grid_Client_i::parse_args (int argc,
   // Parses some of the options that are specific to this example
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("df:nk:xw:h:p:q:v:"));
 
-  int c = 0;
+  int c {};
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -148,7 +148,9 @@ Grid_Client_i::run (char const *name,
         }
 
       if (client_.do_shutdown () == 1)
+      {
         client_->shutdown ();
+      }
 
       ACE_UNUSED_ARG (ret_val);
     }

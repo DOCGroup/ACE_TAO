@@ -41,20 +41,20 @@ private:
   int parse_args ();
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_ {};
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
   /// The POA for the Nestea Server.
-  PortableServer::POA_var nestea_poa_;
+  PortableServer::POA_var nestea_poa_ {};
 
   /// The POA manager.
-  PortableServer::POAManager_var poa_manager_;
+  PortableServer::POAManager_var poa_manager_ {};
 
   /// The Nestea Bookshelf Server Implementation.
   Nestea_i *server_impl_;

@@ -137,7 +137,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
 {
   int result = 0;
 
-  ACE_TCHAR signum[64];
+  ACE_TCHAR signum[64] {};
   ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
   ACE_ARGV args;

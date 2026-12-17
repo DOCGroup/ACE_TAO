@@ -74,7 +74,7 @@ find_last ()
 
   char search_string[MAX_STRING_SIZE];
   ACE_OS::snprintf (search_string, MAX_STRING_SIZE, "%d", n_entries - 1);
-  ACE_CString cString (search_string);
+  ACE_CString const cString (search_string);
   Element *element_ptr {};
 
   for (ACE_Double_Linked_List_Iterator<Element> iterator (*linked_list_ptr);
@@ -84,7 +84,9 @@ find_last ()
       element_ptr = iterator.next ();
       if (element_ptr)
         if (*element_ptr->value () == cString)
-          return 1;
+          {
+            return 1;
+          }
     }
 
   return 0;
@@ -267,7 +269,7 @@ void
 Time_Calculation ::print_stats ()
 {
   ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time = this->times_;
-  u_int iterations = 1;
+  u_int const iterations = 1;
 
   if (iterations > 0)
     {
@@ -282,7 +284,9 @@ Time_Calculation ::print_stats ()
       double tmp = 0.0;
 
       if (!ACE::is_equal (elapsed_time.real_time, 0.0))
+      {
         tmp = 1000 / elapsed_time.real_time;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\n")
@@ -300,8 +304,10 @@ Time_Calculation ::print_stats ()
                   this->reported_times_));
     }
   else
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("\tNo time stats printed.  Zero iterations or error occurred.\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("\tNo time stats printed.  Zero iterations or error occurred.\n")));
+    }
 }
 
 static int
@@ -411,11 +417,15 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (ACE_Thread_Manager::instance ()->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                               max_wait.msec ()));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                                 max_wait.msec ()));
+        }
       else
-        ACE_OS::perror (ACE_TEXT ("wait"));
+        {
+          ACE_OS::perror (ACE_TEXT ("wait"));
+        }
 
       status = -1;
     }
@@ -424,9 +434,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   time_Calculation.print_stats ();
 
   if (not_upgraded != 0 || upgraded != 0)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("upgraded to not upgraded ratio = %f\n"),
-                (float) upgraded / (float) (not_upgraded + upgraded)));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("upgraded to not upgraded ratio = %f\n"),
+                  (float) upgraded / (float) (not_upgraded + upgraded)));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Number of times, that find was called: %d\n"),
@@ -456,14 +468,18 @@ run_main (int argc, ACE_TCHAR *argv[])
   for (i = 0;
        i < n_writers;
        i++)
-    delete writer_tasks[i];
+    {
+      delete writer_tasks[i];
+    }
 
   delete [] writer_tasks;
 
   for (i = 0;
        i < n_readers;
        i++)
-    delete reader_tasks [i];
+    {
+      delete reader_tasks [i];
+    }
 
   delete [] reader_tasks;
 #else

@@ -53,14 +53,14 @@ TAO_Notify_Lanes_Supplier::run ()
         this->orb_objects_.current_->the_priority ();
 
       // We will send this event.
-      CosNotification::StructuredEvent event;
+      CosNotification::StructuredEvent event {};
 
       // Populate the Priority field so that the consumer can deduce the suppliers priority
       // to do a sanity check when it receives the event.
       CosNotification::PropertySeq& opt = event.header.variable_header;
       opt.length (1);
 
-      CORBA::Any buffer;
+      CORBA::Any buffer {};
       buffer <<= static_cast<CORBA::Short> (thread_priority);
 
       opt[0].name = CORBA::string_dup (CosNotification::Priority);
@@ -94,7 +94,7 @@ void
 TAO_Notify_Lanes_Supplier::connect ()
 {
   // Activate the supplier object.
-  CosNotifyComm::StructuredPushSupplier_var objref = this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
   // Obtain the proxy.
   CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
@@ -124,9 +124,9 @@ TAO_Notify_Lanes_Supplier::disconnect ()
 void
 TAO_Notify_Lanes_Supplier::deactivate ()
 {
-  PortableServer::POA_var poa (this->_default_POA ());
+  PortableServer::POA_var const poa (this->_default_POA ());
 
-  PortableServer::ObjectId_var id (poa->servant_to_id (this));
+  PortableServer::ObjectId_var const id (poa->servant_to_id (this));
 
   poa->deactivate_object (id.in ());
 }

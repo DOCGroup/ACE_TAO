@@ -45,12 +45,12 @@ public:
   CORBA::ULong event_count () const;
 private:
   /// Keep track of the number of events received.
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
 
   /// The proxy
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy_;
 
-  bool valuetype_;
+  bool valuetype_ {};
 };
 
 #endif /* CONSUMER_H */

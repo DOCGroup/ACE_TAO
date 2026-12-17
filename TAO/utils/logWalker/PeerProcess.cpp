@@ -37,7 +37,7 @@ Endpoint::assign (const char *addr, EndpointRole role)
 {
   this->addr_ = addr;
   this->role_ = role;
-  size_t p = addr_.rfind (':');
+  size_t const p = addr_.rfind (':');
   this->port_ = addr_.substring(p+1);
   this->host_ = addr_.substring(0,p);
 
@@ -118,7 +118,7 @@ Transport::close (size_t offset, const ACE_CString &time)
 char *
 PeerProcess::nextIdent (bool is_server)
 {
-  static int count = 0;
+  static int count {};
   char *ident = new char[15];
   ACE_OS::sprintf (ident,"%s_%d", (is_server ? "server" : "client"), count++);
   return ident;
@@ -359,7 +359,7 @@ PeerProcess::owner ()
 void
 PeerProcess::dump_summary (ostream &strm)
 {
-  size_t num_transports = this->transports_.size();
+  size_t const num_transports = this->transports_.size();
 
   if (this->remote_)
     {
@@ -434,7 +434,7 @@ PeerProcess::dump_object_detail (ostream &strm)
       strm << "peer process " << this->ident_;
     }
   strm << ":" << endl;
-  size_t count_inv = 0;
+  size_t count_inv {};
   for (ObjectByIndex::ITERATOR i = this->object_by_index_.begin();
        !i.done();
        i.advance())

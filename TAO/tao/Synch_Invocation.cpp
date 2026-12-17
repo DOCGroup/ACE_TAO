@@ -126,10 +126,12 @@ namespace TAO
                 this->retry_state_->forward_on_exception_increment(FOE_TRANSIENT))
               {
                 if (TAO_debug_level > 0)
-                  TAOLIB_DEBUG ((LM_INFO,
-                              ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                              ACE_TEXT ("remote_twoway retrying on TRANSIENT ")
-                              ACE_TEXT ("exception\n")));
+                  {
+                    TAOLIB_DEBUG ((LM_INFO,
+                                ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                                ACE_TEXT ("remote_twoway retrying on TRANSIENT ")
+                                ACE_TEXT ("exception\n")));
+                  }
                 this->retry_state_->next_profile_retry (*this->stub ());
 #if TAO_HAS_INTERCEPTORS == 1
                 s = this->receive_other_interception ();
@@ -407,10 +409,12 @@ namespace TAO
                 this->retry_state_->forward_on_reply_closed_increment ())
               {
                 if (TAO_debug_level > 4)
-                  TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                              ACE_TEXT ("wait_for_reply, forward profile on ")
-                              ACE_TEXT ("connection closed\n")));
+                  {
+                    TAOLIB_DEBUG ((LM_DEBUG,
+                                ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                                ACE_TEXT ("wait_for_reply, forward profile on ")
+                                ACE_TEXT ("connection closed\n")));
+                  }
                 this->retry_state_->next_profile_retry (*this->stub ());
                 return TAO_INVOKE_RESTART;
               }
@@ -491,10 +495,12 @@ namespace TAO
                 {
                    // permanent condition not given
                     if (TAO_debug_level > 3)
+                      {
                         TAOLIB_DEBUG ((LM_DEBUG,
                                     ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
                                     ACE_TEXT ("check_reply_status: unexpected ")
                                     ACE_TEXT ("LOCATION_FORWARD_PERM reply\n")));
+                      }
 
                    throw ::CORBA::INTERNAL (0, CORBA::COMPLETED_NO);
                 }
@@ -516,7 +522,7 @@ namespace TAO
           // We have received a message with a request to change the
           // addressing mode. First let us read the mode that the
           // server/agent asks for.
-          CORBA::Short addr_mode = 0;
+          CORBA::Short addr_mode {};
 
           if (cdr.read_short (addr_mode) == 0)
             {
@@ -575,9 +581,11 @@ namespace TAO
                      TAO_INVOKE_FAILURE);
 
     if (TAO_debug_level > 3)
-      TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                  ACE_TEXT ("handle_user_exception\n")));
+      {
+        TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                    ACE_TEXT ("handle_user_exception\n")));
+      }
 
     // Pull the exception from the stream.
     CORBA::String_var buf;
@@ -619,9 +627,11 @@ namespace TAO
     Reply_Guard mon (this, TAO_INVOKE_FAILURE);
 
     if (TAO_debug_level > 3)
-      TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                  ACE_TEXT ("handle_system_exception\n")));
+      {
+        TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                    ACE_TEXT ("handle_system_exception\n")));
+      }
 
     CORBA::String_var type_id;
 
@@ -632,16 +642,16 @@ namespace TAO
         throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
       }
 
-    CORBA::ULong minor = 0;
-    CORBA::ULong completion = 0;
+    CORBA::ULong minor {};
+    CORBA::ULong completion {};
 
     if (!(cdr >> minor) || !(cdr >> completion))
       {
         throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
       }
 
-    bool retry_on_exception = false;
-    bool do_forward = false;
+    bool retry_on_exception {};
+    bool do_forward {};
 
     TAO_ORB_Parameters const *orb_params = this->stub ()->orb_core ()->orb_params ();
 
@@ -696,11 +706,13 @@ namespace TAO
         mon.set_status (TAO_INVOKE_RESTART);
 
         if (TAO_debug_level > 4)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                         ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                         ACE_TEXT ("handle_system_exception, profile forwarding ")
-                         ACE_TEXT ("on exception %C \n"),
-                         type_id.in ()));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                           ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                           ACE_TEXT ("handle_system_exception, profile forwarding ")
+                           ACE_TEXT ("on exception %C \n"),
+                           type_id.in ()));
+          }
 
         if (do_forward)
           {
@@ -763,9 +775,11 @@ namespace TAO
     ex->completed (CORBA::CompletionStatus (completion));
 
     if (TAO_debug_level > 4)
-      TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
-                  ACE_TEXT ("handle_system_exception, about to raise\n")));
+      {
+        TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("TAO (%P|%t) - Synch_Twoway_Invocation::")
+                    ACE_TEXT ("handle_system_exception, about to raise\n")));
+      }
 
     mon.set_status (TAO_INVOKE_SYSTEM_EXCEPTION);
 
@@ -819,10 +833,12 @@ namespace TAO
                 this->retry_state_->forward_on_exception_increment(FOE_TRANSIENT))
               {
                 if (TAO_debug_level > 0)
-                  TAOLIB_DEBUG ((LM_INFO,
-                              ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
-                              ACE_TEXT ("remote_oneway retrying on TRANSIENT ")
-                              ACE_TEXT ("exception\n")));
+                  {
+                    TAOLIB_DEBUG ((LM_INFO,
+                                ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
+                                ACE_TEXT ("remote_oneway retrying on TRANSIENT ")
+                                ACE_TEXT ("exception\n")));
+                  }
                 this->retry_state_->next_profile_retry (*this->stub ());
                 return TAO_INVOKE_RESTART;
               }
@@ -879,12 +895,14 @@ namespace TAO
                           if (r->register_handler (eh, ACE_Event_Handler::READ_MASK) == -1)
                             {
                               if (TAO_debug_level > 0)
-                                TAOLIB_ERROR ((LM_ERROR,
-                                            ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
-                                            ACE_TEXT ("remote_oneway transport[%B] ")
-                                            ACE_TEXT ("registration withreactor ")
-                                            ACE_TEXT ("returned an error\n"),
-                                            transport->id ()));
+                                {
+                                  TAOLIB_ERROR ((LM_ERROR,
+                                              ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
+                                              ACE_TEXT ("remote_oneway transport[%B] ")
+                                              ACE_TEXT ("registration withreactor ")
+                                              ACE_TEXT ("returned an error\n"),
+                                              transport->id ()));
+                                }
                             }
                           else
                             {
@@ -898,9 +916,11 @@ namespace TAO
               else
                 {
                   if (TAO_debug_level > 4)
-                    TAOLIB_DEBUG ((LM_DEBUG,
-                                ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
-                                ACE_TEXT ("remote_oneway, queueing message\n")));
+                    {
+                      TAOLIB_DEBUG ((LM_DEBUG,
+                                  ACE_TEXT ("TAO (%P|%t) - Synch_Oneway_Invocation::")
+                                  ACE_TEXT ("remote_oneway, queueing message\n")));
+                    }
 
                   if (transport->format_queue_message (cdr,
                                                        max_wait_time,

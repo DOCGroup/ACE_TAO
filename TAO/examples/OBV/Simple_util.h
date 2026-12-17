@@ -67,7 +67,7 @@ protected:
   FILE *ior_output_file_;
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_ {};
@@ -119,7 +119,7 @@ protected:
   // helper class for getting access to Naming Service.
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};

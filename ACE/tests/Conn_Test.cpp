@@ -93,10 +93,12 @@ Svc_Handler::open (void *)
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("enable")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("enable")),
+                        -1);
+    }
   return 0;
 }
 
@@ -117,9 +119,11 @@ Svc_Handler::send_data ()
 
   for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     if (this->peer ().send_n (c, 1) == -1)
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("send_n")));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) %p\n"),
+                    ACE_TEXT ("send_n")));
+      }
 }
 
 void
@@ -198,16 +202,20 @@ Svc_Handler::recv_data ()
               // since we're going to recycle it for the next
               // iteration).
               if (new_stream.close () == -1)
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) %p\n"),
-                            ACE_TEXT ("close")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("close")));
+                }
               break;
             }
           else if (r_bytes == -1)
             {
               if (errno == EWOULDBLOCK)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
+                }
               else
                 {
                   ACE_ERROR ((LM_ERROR,
@@ -226,9 +234,11 @@ Svc_Handler::close (u_long side)
 {
   // Only run this protocol if we're the write-side (i.e., "1").
   if (side == 1 && this->peer ().close () == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("close_writer")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("close_writer")));
+    }
   // Trigger the shutdown.
   return this->handle_close ();
 }
@@ -267,8 +277,8 @@ void
 timed_blocking_connect (CONNECTOR &con,
                         ACE_INET_Addr const &server_addr)
 {
-  ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
-  ACE_Synch_Options options (ACE_Synch_Options::USE_TIMEOUT, tv);
+  ACE_Time_Value const tv (ACE_DEFAULT_TIMEOUT);
+  ACE_Synch_Options const options (ACE_Synch_Options::USE_TIMEOUT, tv);
 
   Svc_Handler *svc_handler;
   ACE_NEW (svc_handler,
@@ -280,9 +290,11 @@ timed_blocking_connect (CONNECTOR &con,
   if (con.connect (svc_handler,
                    server_addr,
                    options) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("connection failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("connection failed")));
+    }
   else
     {
       // Send the data to the server.
@@ -290,9 +302,11 @@ timed_blocking_connect (CONNECTOR &con,
 
       // Close the connection completely.
       if (svc_handler->close (1) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("close")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("close")));
+        }
     }
 }
 
@@ -307,9 +321,11 @@ blocking_connect (CONNECTOR &con,
   // Perform a blocking connect to the server.
   if (con.connect (svc_handler,
                    server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("connection failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("connection failed")));
+    }
   else
     {
       // Send the data to the server.
@@ -317,9 +333,11 @@ blocking_connect (CONNECTOR &con,
 
       // Close the connection completely.
       if (svc_handler->close (1) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("close")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("close")));
+        }
     }
 }
 
@@ -422,7 +440,7 @@ client (void *arg)
   info.strat_connector_ = &strat_connector;
 
 #if defined (ACE_HAS_THREADS)
-  int n_threads = n_clients;
+  int const n_threads = n_clients;
   ACE_Barrier thread_barrier (n_threads);
   info.barrier_ = &thread_barrier;
 
@@ -433,10 +451,12 @@ client (void *arg)
        (ACE_THR_FUNC) client_connections,
        (void *) &info,
        THR_NEW_LWP) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n%a"),
-                ACE_TEXT ("client thread spawn failed"),
-                1));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n%a"),
+                  ACE_TEXT ("client thread spawn failed"),
+                  1));
+    }
 
   // Wait for the threads to exit.
   client_manager.wait ();
@@ -462,7 +482,7 @@ server (void *arg)
   ACE_INET_Addr cli_addr;
   ACE_TCHAR peer_host[MAXHOSTNAMELEN];
   ACE_Time_Value const tv (ACE_DEFAULT_TIMEOUT);
-  ACE_Synch_Options options (ACE_Synch_Options::USE_TIMEOUT, tv);
+  ACE_Synch_Options const options (ACE_Synch_Options::USE_TIMEOUT, tv);
 
   Svc_Handler *svc_handler;
   ACE_NEW_RETURN (svc_handler,
@@ -546,7 +566,7 @@ spawn_processes (ACCEPTOR *acceptor,
   // on the same port number for clients to connect.
   for (i = 0; i < n_servers; i++)
     {
-      pid_t pid = ACE_OS::fork (ACE_TEXT ("child"));
+      pid_t const pid = ACE_OS::fork (ACE_TEXT ("child"));
       switch (pid)
         {
         case -1:
@@ -559,7 +579,7 @@ spawn_processes (ACCEPTOR *acceptor,
         case 0:             // In the child.
           {
             // Register a signal handler to close down the child.
-            ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGTERM);
+            ACE_Sig_Action const sa ((ACE_SignalHandler) handler, SIGTERM);
             ACE_UNUSED_ARG (sa);
 
             server (static_cast<void *> (acceptor));
@@ -577,9 +597,11 @@ spawn_processes (ACCEPTOR *acceptor,
   for (i = 0; i < n_servers; i++)
     // Shutdown the servers.
     if (ACE_OS::kill (children[i], SIGTERM) == -1)
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p for %d\n"),
-                  ACE_TEXT ("kill"), children[i]));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) %p for %d\n"),
+                    ACE_TEXT ("kill"), children[i]));
+      }
 
   pid_t child;
 
@@ -587,9 +609,11 @@ spawn_processes (ACCEPTOR *acceptor,
     {
       child = ACE_OS::waitpid (0, nullptr, 0);
       if (child != -1)
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) reaping %d\n"),
-                    child));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) reaping %d\n"),
+                      child));
+        }
     }
   while (child != -1);
 
@@ -688,11 +712,15 @@ spawn_threads (ACCEPTOR *acceptor,
   if (ACE_Thread_Manager::instance ()->wait (std::addressof (wait_time)) == -1)
     {
       if (errno == ETIME)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                               max_wait.msec ()));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                                 max_wait.msec ()));
+        }
       else
-        ACE_OS::perror (ACE_TEXT ("wait"));
+        {
+          ACE_OS::perror (ACE_TEXT ("wait"));
+        }
 
       status = -1;
     }
@@ -758,10 +786,12 @@ run_main (int argc, ACE_TCHAR *argv[])
 # if !defined (ACE_LACKS_FORK)
       if (spawn_processes (&acceptor,
                            &server_addr) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("spawn_processes")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("spawn_processes")),
+                            1);
+        }
 # elif defined (ACE_HAS_THREADS)
       status = spawn_threads (&acceptor, &server_addr);
 # else  /* ACE_LACKS_FORK && ! ACE_HAS_THREADS */

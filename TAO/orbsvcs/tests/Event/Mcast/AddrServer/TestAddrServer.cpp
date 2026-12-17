@@ -48,7 +48,7 @@ TestAddrServer_i::get_address (RtecEventComm::EventHeader const& h,
 #if defined (ACE_HAS_IPV6)
   if (addr.get_type () == PF_INET6)
     {
-      RtecUDPAdmin::UDP_Addr_v6 v6;
+      RtecUDPAdmin::UDP_Addr_v6 v6 {};
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(addr.get_addr());
       ACE_OS::memcpy (v6.ipaddr,&in6->sin6_addr,16);
@@ -57,7 +57,7 @@ TestAddrServer_i::get_address (RtecEventComm::EventHeader const& h,
       return;
     }
 #endif /* ACE_HAS_IPV6 */
-  RtecUDPAdmin::UDP_Addr v4;
+  RtecUDPAdmin::UDP_Addr v4 {};
   v4.ipaddr = addr.get_ip_address ();
   v4.port = addr.get_port_number ();
   outaddr.v4_addr (v4);

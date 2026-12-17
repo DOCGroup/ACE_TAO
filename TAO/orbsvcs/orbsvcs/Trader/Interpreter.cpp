@@ -25,13 +25,15 @@ TAO_Interpreter::build_tree (char const *constraints)
                     -1);
 
   TAO_Lex_String_Input::reset ((char*)constraints);
-  int return_value = 0;
+  int return_value {};
 
   yyval.constraint_ = nullptr;
   return_value = ::yyparse ();
 
   if (return_value == 0 && yyval.constraint_ != nullptr)
-    this->root_ = yyval.constraint_;
+    {
+      this->root_ = yyval.constraint_;
+    }
   else
     {
       while (yylex () > 0)
@@ -49,7 +51,7 @@ TAO_Interpreter::is_empty_string (char const *str)
 
   if (str != nullptr)
     {
-      int i = 0;
+      int i {};
       while (str[i] != '\0')
         {
           if (str[i] != ' ')
@@ -61,7 +63,9 @@ TAO_Interpreter::is_empty_string (char const *str)
         }
 
       if (str[i] == '\0')
-        return_value = 1;
+        {
+          return_value = 1;
+        }
     }
 
   return return_value;

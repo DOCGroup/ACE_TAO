@@ -251,8 +251,10 @@ void
 DT_Creator::activate_poa_list ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "DT_Creator::activate_poa_list\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "DT_Creator::activate_poa_list\n"));
+    }
 
   if (poa_count_ > 0)
     {
@@ -277,8 +279,10 @@ void
 DT_Creator::activate_job_list ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "DT_Creator::activate_job_list\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "DT_Creator::activate_job_list\n"));
+    }
 
   Job_i* job;
 
@@ -295,7 +299,9 @@ DT_Creator::activate_job_list ()
       job = job_list_[i];
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Activating job:%C\n", job->name ().c_str ()));
+      }
 
       // find your poa
       PortableServer::POA_var host_poa =
@@ -331,9 +337,11 @@ void
 DT_Creator::activate_schedule ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "Activating schedule, task count = %d\n",
-    dt_count_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "Activating schedule, task count = %d\n",
+      dt_count_));
+    }
 
   Thread_Task* task;
 
@@ -399,9 +407,11 @@ DT_Creator::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to resolve the Naming Service.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to resolve the Naming Service.\n"),
+                        -1);
+    }
 
   this->naming_ =
     CosNaming::NamingContextExt::_narrow (naming_obj.in ());
@@ -493,7 +503,9 @@ DT_Creator::dt_ended ()
     ACE_GUARD (ACE_Lock, ace_mon, *state_lock_);
     --active_dt_count_;
     if (TAO_debug_level > 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "Active dt count = %d\n",active_dt_count_));
+    }
     char buf [BUFSIZ];
     ACE_OS::sprintf (buf,"Active dt count = %d\n",active_dt_count_);
     log [log_index++] = ACE_OS::strdup (buf);
@@ -508,7 +520,9 @@ DT_Creator::job_ended ()
     ACE_GUARD (ACE_Lock, ace_mon, *state_lock_);
     --active_job_count_;
     if (TAO_debug_level > 0)
+    {
       ACE_DEBUG ((LM_DEBUG, "Active job count = %d\n",active_job_count_));
+    }
     char buf [BUFSIZ];
     ACE_OS::sprintf (buf,"Active job count = %d\n",active_job_count_);
     log [log_index++] = ACE_OS::strdup (buf);
@@ -521,10 +535,12 @@ void
 DT_Creator::check_ifexit ()
 {
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-    "Checking exit status Job# = %d DT# = %d\n",
-    active_job_count_,
-    active_dt_count_));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+      "Checking exit status Job# = %d DT# = %d\n",
+      active_job_count_,
+      active_dt_count_));
+    }
 
   static int shutdown = 0;
 

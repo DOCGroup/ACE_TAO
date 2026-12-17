@@ -77,8 +77,10 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
 
   if (update_backing_store_name
       && ACE_OS::strlen (this->backing_store_name_) < sizeof this->backing_store_name_)
+    {
       ACE_OS::strcat (this->backing_store_name_,
                       ACE_TEXT ("_"));
+    }
 }
 
 void *
@@ -174,7 +176,9 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
       || addr < this->local_cb_.mapped_base_
       || addr >= static_cast<void *> (static_cast<char *> (this->local_cb_.mapped_base_)
                           + this->shared_cb_->sh_.mapped_size_))
-    return -1;
+    {
+      return -1;
+    }
 
   // We can solve the problem by committing additional chunks.
   int first_time = 0;
@@ -300,7 +304,9 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
                               map_size,
                               MEM_COMMIT,
                               PAGE_READWRITE) == 0)
-            return -1;
+            {
+              return -1;
+            }
 
           this->shared_cb_->req_base_ = 0;
           this->shared_cb_->mapped_base_ = 0;
@@ -327,7 +333,9 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
                               map_size,
                               MEM_COMMIT,
                               PAGE_READWRITE) == 0)
-            return -1;
+            {
+              return -1;
+            }
           this->local_cb_.mapped_base_ = this->shared_cb_;
           this->local_cb_.sh_.mapped_size_ = map_size;
         }

@@ -16,18 +16,20 @@ static ACE_TCHAR const *const DATA = ACE_TEXT ("hello world\n");
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  u_short logger_port  = argc > 1 ? ACE_OS::atoi (argv[1]) : LOGGER_PORT;
+  u_short const logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : LOGGER_PORT;
   ACE_TCHAR const *logger_host = argc > 2 ? argv[2] : LOGGER_HOST;
 
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;
-  ACE_INET_Addr addr (logger_port, logger_host);
+  ACE_INET_Addr const addr (logger_port, logger_host);
   ACE_Log_Record log_record (LM_DEBUG,
                              ACE_OS::time ((time_t *) 0),
                              ACE_OS::getpid ());
 
   if (connector.connect (logger, addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
+  }
 
   log_record.msg_data (DATA);
   size_t const max_payload_size =
@@ -43,7 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   payload << log_record;
 
   // Get the number of bytes used by the CDR stream.
-  ACE_CDR::ULong length = payload.total_length ();
+  ACE_CDR::ULong const length = payload.total_length ();
 
   // Send a header so the receiver can determine the byte order and
   // size of the incoming CDR stream.
@@ -61,9 +63,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iov[1].iov_len  = length;
 
   if (logger.sendv_n (iov, 2) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+    }
   else if (logger.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "close"), -1);
+    }
 
 #if defined (ACE_WIN32)
   // !!Important, Winsock is broken in that if you don't close

@@ -14,7 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-const int base_type = 20;
+constexpr int base_type = 20;
 
 void
 deactivate_servant (PortableServer::Servant servant)
@@ -457,7 +457,7 @@ RND_Supplier::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "Thread %t started\n"));
   int percent = 10;
-  int niterations = 5000;
+  int const niterations = 5000;
   for (int i = 0; i != niterations; ++i)
     {
       try

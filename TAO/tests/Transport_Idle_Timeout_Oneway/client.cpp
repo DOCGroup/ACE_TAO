@@ -27,9 +27,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     }
 
   if (ior == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) client: -k <IOR> is required\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) client: -k <IOR> is required\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -48,14 +50,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       CORBA::Object_var object = orb->string_to_object (ior);
-      Test::OnewayIdle_var test = Test::OnewayIdle::_narrow (object.in ());
+      Test::OnewayIdle_var const test = Test::OnewayIdle::_narrow (object.in ());
       if (CORBA::is_nil (test.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) Narrow to Test::OnewayIdle failed\n")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) Narrow to Test::OnewayIdle failed\n")),
+                            1);
+        }
 
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%P|%t) Sending oneway ping\n")));
@@ -71,10 +77,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   size));
 
       if (size != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) ERROR: expected client transport cache size 0, got %B\n"),
-                           size),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) ERROR: expected client transport cache size 0, got %B\n"),
+                             size),
+                            1);
+        }
 
       orb->destroy ();
     }

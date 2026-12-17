@@ -47,7 +47,7 @@ transaction::~transaction ()
 int transaction::run ()
 {
   int rc, done = 0;
-  int retry_counter = 0;
+  int retry_counter {};
   ACE_Time_Value to (params_.get_timeout (), 0); // seconds
   ACE_Reactor *reactor = ACE_Reactor::instance ();
 
@@ -97,14 +97,18 @@ int transaction::run (transaction_result *r)
     if (reactor->register_handler (session_.get_handle (),
                                   this,
                                   READ_MASK) == -1)
+    {
         return SNMP_CLASS_INTERNAL_ERROR;
+    }
 
     retry_counter_ = 0;
 
     // register a time handler and a socket with this
     ACE_Time_Value to (params_.get_timeout());
     if (reactor->schedule_timer(this, nullptr, to, to) == -1)
+    {
         return SNMP_CLASS_INTERNAL_ERROR;
+    }
 
     if ((rc = this->send()) < 0)      // send pkt to agent
         return rc;
@@ -140,7 +144,9 @@ int transaction::handle_timeout (ACE_Time_Value const &, void const *)
       }
     else
         if (retry_counter_++ > params_.get_retry())
+        {
             result_->result (this, SNMP_CLASS_TIMEOUT);
+        }
 
     return 0;
 }
@@ -169,7 +175,7 @@ int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
  snmp_version ver;
 
  // return comm str and from address of incoming pdu if requested
- int rc = tmp.get_pdu(pdu, ver);
+ int const rc = tmp.get_pdu(pdu, ver);
  if (comm_str)
    ACE_OS::strcpy(comm_str, (char *)tmp.get_community());
  if (from)
@@ -185,12 +191,12 @@ transaction::transaction (ACE_SOCK_Dgram &io)
 
 int transaction::send ()
 {
-  iovec io = wp_.get_buffer();
+  iovec const io = wp_.get_buffer();
   if (io.iov_len == 0) {
     // NO DATA ?
     return -1;
   }
-  ssize_t rc = session_.send (io.iov_base, io.iov_len, addr_ , 0);
+  ssize_t const rc = session_.send (io.iov_base, io.iov_len, addr_ , 0);
   return rc;
 }
 

@@ -23,7 +23,10 @@ public:
   void
   insert (RecordIdType const &ri, RecordValueType const &rv)
   {
-    if (map_.bind (ri, rv) != 0) throw Duplicate ();
+    if (map_.bind (ri, rv) != 0)
+      {
+        throw Duplicate ();
+      }
   }
 
   bool
@@ -33,7 +36,7 @@ public:
     //
     Map_ &m = const_cast<Map_ &> (map_);
 
-    RecordValueType tmp;
+    RecordValueType tmp {};
 
     return m.find (ri, tmp) == 0;
   }
@@ -45,7 +48,10 @@ public:
 
     typename Map_::ENTRY* entry {};
 
-    if (m.find (ri, entry) != 0) throw NotFound ();
+    if (m.find (ri, entry) != 0)
+      {
+        throw NotFound ();
+      }
 
     return entry->item ();
   }

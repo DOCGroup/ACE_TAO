@@ -109,7 +109,7 @@ private:
 
   CORBA::Policy_var client_protocol_policy_;
 
-  bool are_policies_parsed_ {false};
+  bool are_policies_parsed_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -36,7 +36,7 @@ public:
   // Real test methods.
 
 private:
-  LOCK lock_;
+  LOCK lock_ {};
   //
 };
 

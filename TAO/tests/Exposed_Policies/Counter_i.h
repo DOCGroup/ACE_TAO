@@ -33,7 +33,7 @@ public:
   void shutdown () override;
 
 protected:
-  CORBA::Long count_;
+  CORBA::Long count_ {};
   Policy_Tester *policy_tester_;
 };
 

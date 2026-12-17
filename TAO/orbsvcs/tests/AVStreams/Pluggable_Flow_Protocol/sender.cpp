@@ -101,9 +101,11 @@ Sender::bind_to_receiver ()
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Could not resolve Receiver_MMdevice in Naming service\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Could not resolve Receiver_MMdevice in Naming service\n"),
+                        -1);
+    }
 
   return 0;
 }
@@ -150,9 +152,11 @@ Sender::init (int argc,
   result = this->bind_to_receiver ();
 
   if (result != 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) Error binding to the naming service\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) Error binding to the naming service\n"),
+                        -1);
+    }
 
 
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
@@ -196,9 +200,11 @@ Sender::init (int argc,
                                   flow_spec);
 
   if (bind_result == 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "streamctrl::bind_devs failed\n"),
                       -1);
+  }
 
   return 0;
 }
@@ -214,11 +220,13 @@ Sender::pace_data ()
   inter_frame_time.set (1 / (double) this->frame_rate_);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %d / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %d / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {

@@ -20,18 +20,22 @@ TAO::CSD::Strategy_Base::apply_to (PortableServer::POA_ptr poa)
   if (CORBA::is_nil(poa))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR((LM_ERROR,
-                   ACE_TEXT("(%P|%t) CSD Strategy cannot ")
-                   ACE_TEXT("be applied to a nil POA.\n")));
+        {
+          TAOLIB_ERROR((LM_ERROR,
+                     ACE_TEXT("(%P|%t) CSD Strategy cannot ")
+                     ACE_TEXT("be applied to a nil POA.\n")));
+        }
       return false;
     }
 
   if (!CORBA::is_nil(this->poa_.in()))
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR((LM_ERROR,
-                   ACE_TEXT("(%P|%t) CSD Strategy already ")
-                   ACE_TEXT("applied to a POA.\n")));
+        {
+          TAOLIB_ERROR((LM_ERROR,
+                     ACE_TEXT("(%P|%t) CSD Strategy already ")
+                     ACE_TEXT("applied to a POA.\n")));
+        }
       return false;
     }
 
@@ -42,9 +46,11 @@ TAO::CSD::Strategy_Base::apply_to (PortableServer::POA_ptr poa)
   if (poa_impl == nullptr)
     {
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR((LM_ERROR,
-                   ACE_TEXT("(%P|%t) CSD Strategy cannot ")
-                   ACE_TEXT("be applied to a non CSD POA.\n")));
+        {
+          TAOLIB_ERROR((LM_ERROR,
+                     ACE_TEXT("(%P|%t) CSD Strategy cannot ")
+                     ACE_TEXT("be applied to a non CSD POA.\n")));
+        }
       return false;
     }
 
@@ -68,7 +74,7 @@ TAO::CSD::Strategy_Base::apply_to (PortableServer::POA_ptr poa)
     }
 
   // Set the CSD Strategy_Base on the strategy proxy object owned by the POA.
-  bool strategy_set = false;
+  bool strategy_set {};
   try
     {
       poa_impl->set_csd_strategy (this);

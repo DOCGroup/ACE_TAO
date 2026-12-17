@@ -33,7 +33,7 @@ void
 Echo_Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.receive_request_service_contexts from "
@@ -48,7 +48,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   }
 
   // retrieve the context
-  IOP::ServiceId id = ::service_id;
+  IOP::ServiceId const id = ::service_id;
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (id);
 

@@ -39,19 +39,19 @@ private:
   Client<Grid_Factory> client_;
 
   /// Height of the grid.
-  CORBA::Short height_;
+  CORBA::Short height_ {};
 
   /// Width of the grid.
-  CORBA::Short width_;
+  CORBA::Short width_ {};
 
   /// Cell identifier in which a value meeds to be stored.
-  CORBA::Short setx_;
+  CORBA::Short setx_ {};
 
   /// Cell identifier in which a value meeds to be stored.
-  CORBA::Short sety_;
+  CORBA::Short sety_ {};
 
   /// The value that needs to be stored in the cell.
-  CORBA::Long value_;
+  CORBA::Long value_ {};
 };
 
 #endif /* TIME_CLIENT_I_H */

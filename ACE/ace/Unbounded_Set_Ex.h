@@ -356,7 +356,7 @@ private:
   NODE *head_ {};
 
   /// Current size of the set.
-  size_t cur_size_;
+  size_t cur_size_ {};
 
   /// Allocation strategy of the set.
   ACE_Allocator *allocator_ {};

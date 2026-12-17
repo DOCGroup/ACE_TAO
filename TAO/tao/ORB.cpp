@@ -833,7 +833,9 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
             ACE_OS::getenv (env_service_port[mcast_service_id]);
 
           if (port_number != nullptr)
-            port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+            {
+              port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+            }
           else
           {
             port = default_service_port[mcast_service_id];
@@ -1109,9 +1111,9 @@ namespace TAO
     ACE_Arg_Shifter arg_shifter (command_line.get_argc (),
                                  command_line.get_TCHAR_argv ());
 
-    size_t opt_len = ACE_OS::strlen (orb_opt);
+    size_t const opt_len = ACE_OS::strlen (orb_opt);
 
-    bool found = false;
+    bool found {};
     while (arg_shifter.is_anything_left ())
       {
         ACE_TCHAR const *current_arg = arg_shifter.get_current ();
@@ -1186,7 +1188,7 @@ namespace TAO
       size_t const shared_len = ACE_OS::strlen(shared);
       if (ACE_OS::strncmp (arg, shared, shared_len) == 0)
         {
-          ACE_TString orbid (orbconfig_string.substr (shared_len));
+          ACE_TString const orbid (orbconfig_string.substr (shared_len));
 
           // Get ORB Core
           TAO_ORB_Core_Auto_Ptr oc (TAO::ORB_Table::instance ()->find (
@@ -1195,10 +1197,12 @@ namespace TAO
               return oc->configuration ();
 
           if (TAO_debug_level > 0)
+            {
               TAOLIB_ERROR ((LM_ERROR,
               ACE_TEXT ("ERROR: Unable to find ORB: %s. Invalid shared ")
               ACE_TEXT ("configuration argument \"%s\"\n"),
                 orbid.c_str (), arg));
+            }
 
           throw ::CORBA::BAD_PARAM
             (CORBA::SystemException::_tao_minor_code
@@ -1209,9 +1213,11 @@ namespace TAO
 
       // Unknown value
       if (TAO_debug_level > 0)
+        {
             TAOLIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("ERROR: -ORBGestalt unknown value <%s>\n"),
                         orbconfig_string.c_str()));
+        }
 
       throw ::CORBA::BAD_PARAM
           (CORBA::SystemException::_tao_minor_code
@@ -1365,7 +1371,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
     oc.get ()->orbinitializer_registry ();
 
   PortableInterceptor::SlotId slotid = 0;
-  size_t pre_init_count = 0;
+  size_t pre_init_count {};
 
   if (orbinitializer_registry != nullptr)
     {
@@ -1518,10 +1524,12 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       if (CORBA::is_nil (obj) || obj->_stubobj () == nullptr)
         {
           if (TAO_debug_level > 0)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Nil object reference or TAO_Stub ")
-                        ACE_TEXT ("pointer is zero when converting\n")
-                        ACE_TEXT ("object reference to URL IOR.\n")));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("Nil object reference or TAO_Stub ")
+                          ACE_TEXT ("pointer is zero when converting\n")
+                          ACE_TEXT ("object reference to URL IOR.\n")));
+            }
 
           throw ::CORBA::MARSHAL (
             CORBA::SystemException::_tao_minor_code (
@@ -1543,9 +1551,11 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
         }
 
       if (TAO_debug_level > 0)
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
-                    ACE_TEXT ("object. No or only unknown profiles.\n")));
+        {
+          TAOLIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
+                      ACE_TEXT ("object. No or only unknown profiles.\n")));
+        }
 
       throw ::CORBA::MARSHAL (
         CORBA::SystemException::_tao_minor_code (
@@ -1582,9 +1592,13 @@ CORBA::ORB::string_to_object (char const *str)
     }
 
   if (ACE_OS::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
-    return this->ior_string_to_object (str + sizeof ior_prefix - 1);
+    {
+      return this->ior_string_to_object (str + sizeof ior_prefix - 1);
+    }
   else
+  {
     return this->url_ior_string_to_object (str);
+  }
 }
 
 #if defined (ACE_USES_WCHAR)
@@ -1659,7 +1673,7 @@ CORBA::ORB::ior_string_to_object (char const *str)
 
   char *buffer = mb.rd_ptr ();
   char const *tmp = str;
-  size_t len = 0;
+  size_t len {};
 
   while (tmp [0] && tmp [1])
     {

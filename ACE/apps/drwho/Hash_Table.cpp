@@ -60,8 +60,10 @@ Hash_Table::get_each_entry ()
 Hash_Table::~Hash_Table ()
 {
   if (Options::get_opt (Options::DEBUGGING))
-    ACE_DEBUG ((LM_DEBUG,
-                "disposing Hash_Table\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "disposing Hash_Table\n"));
+    }
 
   for (int i = 0; i < this->hash_table_size; i++)
     for (Protocol_Record *prp = this->hash_table[i];

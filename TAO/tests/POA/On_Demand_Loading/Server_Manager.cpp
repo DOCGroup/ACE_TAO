@@ -55,7 +55,9 @@ Server_i::write_iors_to_file (char const *first_ior,
 {
   // No filename was specified; simply return
   if (ior_output_file_ == 0)
+  {
     return 0;
+  }
 
   ACE_TCHAR ior_output_file_1[BUFSIZ];
   ACE_TCHAR ior_output_file_2[BUFSIZ];
@@ -170,9 +172,11 @@ Server_i::create_poa (char const *name,
 
       // Servant Retention Policy.
       if (servant_retention_policy == 1)
-        policies_[3] =
-          root_poa_->create_servant_retention_policy
-          (PortableServer::RETAIN);
+        {
+          policies_[3] =
+            root_poa_->create_servant_retention_policy
+            (PortableServer::RETAIN);
+        }
 
       if (servant_retention_policy == 0)
         policies_[3] =
@@ -193,7 +197,7 @@ Server_i::create_poa (char const *name,
            i < policies_.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies_[i];
+          CORBA::Policy_ptr const policy = policies_[i];
           policy->destroy ();
         }
     }

@@ -231,7 +231,9 @@ IOP::TaggedProfile *
 TAO_Profile::create_tagged_profile ()
 {
   if (this->tagged_profile_created_)
+  {
     return this->tagged_profile_;
+  }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,
@@ -429,7 +431,7 @@ TAO_Profile::get_policies (CORBA::PolicyList &pl)
                                tagged_component.component_data.length ());
 
           // Extract the Byte Order
-          CORBA::Boolean byte_order;
+          CORBA::Boolean byte_order {};
 
           if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
             {
@@ -493,9 +495,11 @@ TAO_Profile::get_policies (CORBA::PolicyList &pl)
                       // spec. ptc/99-05-03 we just ignore these
                       // un-understood policies.
                       if (TAO_debug_level >= 5)
-                        TAOLIB_DEBUG ((LM_DEBUG,
-                                    ACE_TEXT ("The IOR contains unsupported ")
-                                    ACE_TEXT ("policies.\n")));
+                        {
+                          TAOLIB_DEBUG ((LM_DEBUG,
+                                      ACE_TEXT ("The IOR contains unsupported ")
+                                      ACE_TEXT ("policies.\n")));
+                        }
                     }
                 }
               catch (::CORBA::Exception const &ex)
@@ -506,9 +510,11 @@ TAO_Profile::get_policies (CORBA::PolicyList &pl)
                   // just ignore these un-understood policies.
 
                   if (TAO_debug_level >= 5)
-                    ex._tao_print_exception (
-                      ACE_TEXT ("IOR contains ")
-                      ACE_TEXT ("unsupported policies."));
+                    {
+                      ex._tao_print_exception (
+                        ACE_TEXT ("IOR contains ")
+                        ACE_TEXT ("unsupported policies."));
+                    }
                 }
             }
         }
@@ -666,7 +672,7 @@ TAO_Profile::parse_string (char const *ior)
 CORBA::Boolean
 TAO_Profile::is_equivalent (TAO_Profile const *other)
 {
-  CORBA::Boolean result = false;
+  CORBA::Boolean result {};
   if (other)
     {
       TAO_Service_Callbacks::Profile_Equivalence callback
@@ -899,7 +905,7 @@ operator<< (TAO_OutputCDR &cdr, TAO_opaque const &x)
 CORBA::Boolean
 operator>> (TAO_InputCDR &cdr, TAO_opaque &x)
 {
-  CORBA::ULong length;
+  CORBA::ULong length {};
   cdr.read_ulong (length);
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)

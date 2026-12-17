@@ -38,7 +38,7 @@ public:
   CORBA::Short id () override;
 
 private:
-  short id_;
+  short id_ {};
 };
 
 My_Test_Object::My_Test_Object (CORBA::Short id)
@@ -266,7 +266,9 @@ MT_Test::svc ()
     }
 
   if (name_service.in () == 0)
+  {
     return -1;
+  }
 
   // Bind the object.
   try
@@ -302,8 +304,10 @@ MT_Test::svc ()
           CORBA::Short id = result_object->id ();
 
           if (id == CosNaming_Client::OBJ1_ID)
-            ACE_DEBUG ((LM_DEBUG,
-                        "Resolved name OK in thread %t\n"));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Resolved name OK in thread %t\n"));
+            }
         }
     }
   catch (CosNaming::NamingContext::NotFound const &)
@@ -428,7 +432,9 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
         {
           CORBA::Short id = result_object->id ();
           if (id == CosNaming_Client::OBJ1_ID)
+          {
             ACE_DEBUG ((LM_DEBUG, "Resolved name OK\n"));
+          }
         }
 
       // Unbind the object from the Naming Context.
@@ -493,16 +499,20 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
         Test_Object::_narrow (result_obj_ref.in ());
 
       if (CORBA::is_nil (result_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Problems with resolving foo in Tree Test - nil object ref.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Problems with resolving foo in Tree Test - nil object ref.\n"),
+                            -1);
+        }
 
       CORBA::Short id = result_object->id ();
 
       if (id != CosNaming_Client::OBJ1_ID)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Problems with resolving foo in Tree Test - wrong id.\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Problems with resolving foo in Tree Test - wrong id.\n"),
+                            -1);
+        }
 
       // Unbind the object from the Naming Context and bind it back
       // in.
@@ -527,9 +537,11 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       if (CORBA::is_nil (result_object.in ())
           || !(obj_id == CosNaming_Client::OBJ1_ID))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Problems in the Tree Test\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Problems in the Tree Test\n"),
+                            -1);
+        }
 
       My_Test_Object *impl2 =
         new My_Test_Object (CosNaming_Client::OBJ2_ID);
@@ -546,9 +558,11 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       if (CORBA::is_nil (result_object.in ())
           || !( obj_id == CosNaming_Client::OBJ2_ID))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Problems with rebind in Tree Test\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Problems with rebind in Tree Test\n"),
+                            -1);
+        }
     }
 
   catch (CORBA::Exception const &ex)
@@ -713,12 +727,16 @@ Exceptions_Test::not_found_test (TAO_Naming_Client &root_context)
       if (ex.why == CosNaming::NamingContext::missing_node &&
           ex.rest_of_name.length () == 1
           && std::strcmp (ex.rest_of_name[0].id.in (), "bar") == 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 1) works properly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 1) works properly\n"));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 1)"
-                    " - parameters aren't set correctly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 1)"
+                      " - parameters aren't set correctly\n"));
+        }
     }
   catch (CORBA::Exception const &)
     {
@@ -747,12 +765,16 @@ Exceptions_Test::not_found_test2 (TAO_Naming_Client &root_context)
           && ex.rest_of_name.length () == 2
           && std::strcmp (ex.rest_of_name[0].id.in (), "level3_context") == 0
           && std::strcmp (ex.rest_of_name[1].id.in (), "foo") == 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 2) works properly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 2) works properly\n"));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 2)"
-                    " - parameters aren't set correctly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 2)"
+                      " - parameters aren't set correctly\n"));
+        }
     }
   catch (CORBA::Exception const &)
     {
@@ -782,12 +804,16 @@ Exceptions_Test::not_found_test3 (TAO_Naming_Client &root_context)
           && ex.rest_of_name.length () == 2
           && std::strcmp (ex.rest_of_name[0].id.in (), "foo") == 0
           && std::strcmp (ex.rest_of_name[1].id.in (), "foo") == 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 3) works properly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 3) works properly\n"));
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "NotFound  exception (case 3)"
-                    " - parameters aren't set correctly\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "NotFound  exception (case 3)"
+                      " - parameters aren't set correctly\n"));
+        }
     }
   catch (CORBA::Exception const &)
     {
@@ -837,9 +863,11 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
       if (CORBA::is_nil (iter.in ())
           || bindings_list->length () != 1
           || bindings_list[0u].binding_type != CosNaming::nobject)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "CosNaming::list does not function properly\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "CosNaming::list does not function properly\n"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "First binding: %s\n",
                   bindings_list[0u].binding_name[0u].id.in ()));
@@ -848,9 +876,11 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Binding_var binding;
       iter->next_one (binding.out ());
       if (binding->binding_type != CosNaming::nobject)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "CosNaming::next_one does not function properly\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "CosNaming::next_one does not function properly\n"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "Second binding: %s\n",
                   binding->binding_name[0].id.in ()));
@@ -859,9 +889,11 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
       if (bindings_list->length () != 2
           || bindings_list[0u].binding_type != CosNaming::nobject
           || bindings_list[1u].binding_type != CosNaming::nobject)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "CosNaming::BindingIterator does not function properly\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "CosNaming::BindingIterator does not function properly\n"),
+                            -1);
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "Third binding: %s\n"
                   "Fourth binding: %s\n",
@@ -872,9 +904,11 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
       // should return false.
       CORBA::Boolean result = iter->next_one (binding.out ());
       if (result)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "CosNaming::BindingIterator does not function properly\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "CosNaming::BindingIterator does not function properly\n"),
+                            -1);
+        }
       iter->destroy ();
     }
   catch (CORBA::Exception const &ex)
@@ -1038,9 +1072,11 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
         CosNaming::NamingContext::_narrow (obj.in ());
 
       if (CORBA::is_nil (level1_context.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot narrow object to Naming Context\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot narrow object to Naming Context\n"),
+                            -1);
+        }
 
       //  Resolve for <level2> context through the persistent ior we
       // got from part 1 of this test.
@@ -1056,7 +1092,9 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
 
       // Make sure we got the same answer through both methods.
       if (obj2->_is_equivalent (obj.in ()))
+      {
         ACE_DEBUG ((LM_DEBUG, "Persistent Naming test (part 2) OK.\n"));
+      }
     }
   catch (CORBA::Exception const &ex)
     {

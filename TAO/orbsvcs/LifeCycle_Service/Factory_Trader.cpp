@@ -29,7 +29,7 @@ Factory_Trader::Factory_Trader (int debug_level)
 {
   try
     {
-      int argc = 0;
+      int argc {};
       // create the trader
       this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, nullptr);
       this->support_Attributes_ptr_ = std::addressof (trader_ptr_->support_attributes ());
@@ -189,13 +189,19 @@ Factory_Trader::query (char const * constraint)
               object_ptr = CORBA::Object::_duplicate (offerSeq_var[0u].reference.in());
 
               if (CORBA::is_nil (object_ptr))
-                ORBSVCS_ERROR_RETURN ((LM_ERROR,"Factory_Trader::query: Object reference is nil.\n"), 0);
+                {
+                  ORBSVCS_ERROR_RETURN ((LM_ERROR,"Factory_Trader::query: Object reference is nil.\n"), 0);
+                }
               else
                 if (this->debug_level_ >= 2)
+                {
                   ORBSVCS_DEBUG ((LM_DEBUG, "Factory_Trader::query: Received a proper object reference.\n"));
+                }
             }
           else
+          {
             ORBSVCS_ERROR ((LM_ERROR, "Factory_Trader::query: OfferSequence.length is smaller than 1.\n"));
+          }
         }
       return object_ptr;
     }

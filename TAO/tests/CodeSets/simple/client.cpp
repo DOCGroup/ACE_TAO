@@ -69,7 +69,7 @@ make_wstring (const char *str)
 // Client
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
 
   try
     {
@@ -78,7 +78,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get IOR from command line (or file)
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // The first arg should be the IOR
       CORBA::Object_var object =

@@ -19,15 +19,17 @@
 static int
 test_write (TAO_OutputCDR &cdr, int n)
 {
-  CORBA::Long l = 0xdeadbeef;
+  CORBA::Long const l = 0xdeadbeef;
 
   for (int i = 0; i < n; ++i)
     {
       if (cdr.write_long (l) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "write_long[%d] failed\n",
-                           i),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "write_long[%d] failed\n",
+                             i),
+                            1);
+        }
     }
 
   return 0;
@@ -36,15 +38,17 @@ test_write (TAO_OutputCDR &cdr, int n)
 static int
 test_read (TAO_InputCDR &cdr, int n)
 {
-  CORBA::Long xl;
+  CORBA::Long xl {};
 
   for (int i = 0; i < n; ++i)
     {
       if (cdr.read_long (xl) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "read_long[%d] failed\n",
-                           i),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "read_long[%d] failed\n",
+                             i),
+                            1);
+        }
     }
 
   return 0;
@@ -109,7 +113,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_High_Res_Timer writing;
       ACE_High_Res_Timer reading;
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "\nx= %d\n", x));
+      }
 
       for (int i = 0; i < n; ++i)
         {
@@ -130,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           reading.stop_incr ();
         }
-      double m = n * x;
+      double const m = n * x;
 
       ACE_Time_Value wtv;
       writing.elapsed_time_incr (wtv);
@@ -144,11 +150,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       rusecs *= static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_USECS);
       rusecs += rtv.usec ();
 
-      double write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
-      double read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
+      double const write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
+      double const read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
       if (!quiet)
-        ACE_OS::printf ("AVE: %d %f %f\n",
-                        x, write_average, read_average);
+        {
+          ACE_OS::printf ("AVE: %d %f %f\n",
+                          x, write_average, read_average);
+        }
     }
   return 0;
 }

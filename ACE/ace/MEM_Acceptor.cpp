@@ -59,8 +59,10 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor (ACE_MEM_Addr const &remote_sap,
                   reuse_addr,
                   backlog,
                   protocol) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
+    }
 }
 
 int
@@ -122,7 +124,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 
       if (remote_sap != nullptr)
         {
-          ACE_INET_Addr temp (&inet_addr, len);
+          ACE_INET_Addr const temp (&inet_addr, len);
           remote_sap->set_port_number (temp.get_port_number ());
         }
     }
@@ -177,7 +179,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
   ACE_OS::unlink (buf);
 
   new_stream.disable (ACE_NONBLOCK);
-  ACE_HANDLE new_handle = new_stream.get_handle ();
+  ACE_HANDLE const new_handle = new_stream.get_handle ();
 
   // Protocol negociation:
   //   Tell the client side what level of signaling strategy
@@ -191,17 +193,21 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 #endif /* ACE_WIN32 || !_ACE_USE_SV_SEM */
   if (ACE::send (new_handle, &client_signaling,
                  sizeof (ACE_INT16)) == -1)
-    ACELIB_ERROR_RETURN ((LM_DEBUG,
-                       ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_DEBUG,
+                         ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
+                        -1);
+    }
 
   //   Now we get the signaling strategy the client support.
   if (ACE::recv (new_handle, &client_signaling,
                  sizeof (ACE_INT16)) == -1)
-    ACELIB_ERROR_RETURN ((LM_DEBUG,
-                       ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
-                       ACE_TEXT ("accept")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_DEBUG,
+                         ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
+                         ACE_TEXT ("accept")),
+                        -1);
+    }
 
   // Ensure minimum buffer size
   if (this->malloc_options_.minimum_bytes_ < ACE_MEM_STREAM_MIN_BUFFER)
@@ -245,7 +251,7 @@ ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream new_stream,
 {
   ACE_TRACE ("ACE_MEM_Acceptor::shared_accept_finish ()");
 
-  ACE_HANDLE new_handle = new_stream.get_handle ();
+  ACE_HANDLE const new_handle = new_stream.get_handle ();
 
   // Check to see if we were originally in blocking mode, and if so,
   // set the <new_stream>'s handle and <this> handle to be in blocking

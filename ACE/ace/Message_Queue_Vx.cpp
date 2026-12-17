@@ -66,7 +66,9 @@ ACE_Message_Queue_Vx::ACE_Message_Queue_Vx (size_t max_messages,
   ACE_TRACE ("ACE_Message_Queue_Vx::ACE_Message_Queue_Vx");
 
   if (this->open (max_messages_, max_message_length_, ns) == -1)
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("open")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("open")));
+    }
 }
 
 ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx ()
@@ -74,7 +76,9 @@ ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx ()
   ACE_TRACE ("ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx");
 
   if (this->tail_ != nullptr  &&  this->close () == -1)
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("close")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("close")));
+    }
 }
 
 // Don't bother locking since if someone calls this function more than
@@ -276,7 +280,9 @@ ACE_Message_Queue_Vx::enqueue_i (ACE_Message_Block *new_item)
     // Should always take this branch.
     return this->enqueue_head_i (new_item);
   else
-    ACE_NOTSUP_RETURN (-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
 }
 
 int

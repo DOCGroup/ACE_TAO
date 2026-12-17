@@ -49,7 +49,7 @@ CachedRequestTable::get_state (FtRtecEventChannelAdmin::CachedOptionResults &sta
 {
   state.length(table_.current_size());
   TableImpl::iterator last = table_.end();
-  int i = 0;
+  int i {};
 
   for (TableImpl::iterator first = table_.begin();
     first != last;
@@ -89,13 +89,17 @@ retrieve_ft_request_context(
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
 
   if ((cdr >> ft_request_service_context) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 }
 
 FTRT::TransactionDepth
@@ -120,13 +124,17 @@ get_transaction_depth_context(
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   FTRT::TransactionDepth result;
   if ((cdr >> result) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return result;
 }
@@ -147,12 +155,16 @@ get_sequence_number_context(
   CORBA::Boolean byte_order;
 
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   if ((cdr >> result) == 0)
+  {
     throw CORBA::BAD_PARAM ();
+  }
 
   return result;
 }

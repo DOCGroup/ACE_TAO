@@ -55,7 +55,7 @@ public:
      num_fragments_ (0)
     {}
   int last_received_;
-  size_t num_fragments_;
+  size_t num_fragments_ {};
   TAO_AV_frame_info frame_info;
   ACE_Ordered_MultiSet<TAO_SFP_Fragment_Node> fragment_set_;
 };

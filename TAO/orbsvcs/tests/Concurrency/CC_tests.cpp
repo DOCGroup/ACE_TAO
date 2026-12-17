@@ -32,9 +32,11 @@ CC_Test::create_lock_set ()
         this->naming_service_->get_lock_set_factory ()->create ();
 
       if (CORBA::is_nil (lock_set))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "null lock set objref returned by factory\n"),
-                          0);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "null lock set objref returned by factory\n"),
+                            0);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -82,7 +84,7 @@ Test_Single_Lock_With_Mode::~Test_Single_Lock_With_Mode ()
 int
 Test_Single_Lock_With_Mode::run (int /* times_to_run */)
 {
-  CORBA::Boolean lock_not_held;
+  CORBA::Boolean lock_not_held {};
 
   CosConcurrencyControl::LockSet_ptr cc_lock_set_ = create_lock_set ();
 
@@ -104,9 +106,11 @@ Test_Single_Lock_With_Mode::run (int /* times_to_run */)
           return CC_FAIL;
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s lock held\n",
-                    get_lock_mode_name (mode_)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s lock held\n",
+                      get_lock_mode_name (mode_)));
+        }
 
       cc_lock_set_->unlock (mode_);
       ACE_DEBUG ((LM_DEBUG,
@@ -116,9 +120,11 @@ Test_Single_Lock_With_Mode::run (int /* times_to_run */)
       lock_not_held = cc_lock_set_->try_lock (mode_);
 
       if (lock_not_held)
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s lock not held\n",
-                    get_lock_mode_name (mode_)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s lock not held\n",
+                      get_lock_mode_name (mode_)));
+        }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -259,7 +265,7 @@ Test_Release_Not_Held_Lock::~Test_Release_Not_Held_Lock ()
 int
 Test_Release_Not_Held_Lock::run (int /* times_to_run */)
 {
-  CORBA::Boolean lock_not_held;
+  CORBA::Boolean lock_not_held {};
 
   // Create the lock set
   CosConcurrencyControl::LockSet_ptr cc_lock_set_ = create_lock_set ();
@@ -283,9 +289,11 @@ Test_Release_Not_Held_Lock::run (int /* times_to_run */)
           return CC_FAIL;
         }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s lock held\n",
-                    get_lock_mode_name (mode_)));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s lock held\n",
+                      get_lock_mode_name (mode_)));
+        }
 
       // release the lock
       cc_lock_set_->unlock (mode_);

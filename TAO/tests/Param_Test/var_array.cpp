@@ -86,7 +86,7 @@ Test_Var_Array::run_sii_test (Param_Test_ptr objref)
 {
   try
     {
-      Param_Test::Var_Array_out out_arr (this->out_.out ());
+      Param_Test::Var_Array_out const out_arr (this->out_.out ());
       this->ret_ = objref->test_var_array (this->in_,
                                            this->inout_,
                                            out_arr);
@@ -108,7 +108,9 @@ Test_Var_Array::check_validity ()
       this->compare (this->in_, this->ret_.in ()))
     return 1;
   else
+  {
     return 0;
+  }
 }
 
 CORBA::Boolean
@@ -124,7 +126,9 @@ Test_Var_Array::compare (const Param_Test::Var_Array_slice *a1,
   for (CORBA::ULong i=0; i < Param_Test::DIM2; i++)
     {
       if (std::strcmp (a1[i].in (), a2[i].in ()))
+      {
         return 0;
+      }
     }
   return 1; // success
 }

@@ -66,7 +66,7 @@
 
 size_t MULTIPLY_FACTOR = 10;
 using Profiler = double (*) (size_t);
-static bool do_exec_after_fork = false;
+static bool do_exec_after_fork {};
 
 /// do nothing thread function
 #if defined (ACE_HAS_WTHREADS)
@@ -100,7 +100,7 @@ prof_ace_process (size_t iteration)
 
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
       pid_t result;
 
       for (size_t c = 0; c < iteration; c++)
@@ -111,9 +111,13 @@ prof_ace_process (size_t iteration)
           ptimer.stop ();
 
           if (result == -1)
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "process.spawn"), -1);
+            }
           else if (!do_exec_after_fork && result == 0)
-            ACE_OS::exit (0) ;
+            {
+              ACE_OS::exit (0) ;
+            }
           else
             {
               ptimer.elapsed_time (et);
@@ -137,7 +141,7 @@ prof_fork (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       iteration *= MULTIPLY_FACTOR;
 
@@ -180,7 +184,7 @@ prof_native_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -224,7 +228,7 @@ prof_ace_os_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -236,7 +240,9 @@ prof_ace_os_thread (size_t iteration)
                                     nullptr,
                                     THR_SUSPENDED,
                                     nullptr) == -1)
-              ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+              }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -263,7 +269,7 @@ prof_tm_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -274,7 +280,9 @@ prof_tm_thread (size_t iteration)
                                                         (ACE_THR_FUNC) ace_empty,
                                                         nullptr,
                                                         THR_SUSPENDED) == -1)
+          {
             ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
+          }
 
           ptimer.stop ();
           ptimer.elapsed_time (et);
@@ -302,7 +310,7 @@ prof_mutex_base (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -392,9 +400,11 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     {
       double time = profiler (iteration);
       if (time > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Average performance of %d iterations of %C: %.0f usec\n",
-                    iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Average performance of %d iterations of %C: %.0f usec\n",
+                      iteration * MULTIPLY_FACTOR, profile_name, time * 1e6));
+        }
     }
   return 0;
 }

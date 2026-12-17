@@ -47,7 +47,7 @@ int
 TAO::SSLIOP::Transport::handle_input (TAO_Resume_Handle &rh,
                                       ACE_Time_Value *max_wait_time)
 {
-  int result = 0;
+  int result {};
 
   // Set up the SSLIOP::Current object.
   TAO::SSLIOP::State_Guard ssl_state_guard (this->connection_handler_, result);
@@ -167,11 +167,13 @@ TAO::SSLIOP::Transport::send_message (TAO_OutputCDR &stream,
   if (n == -1)
     {
       if (TAO_debug_level)
+      {
         ORBSVCS_ERROR ((LM_ERROR,
                     ACE_TEXT ("TAO (%P|%t) - SSLIOP_Transport::send_message, ")
                     ACE_TEXT ("closing transport %B after fault %p\n"),
                     this->id (),
                     ACE_TEXT ("send_message ()\n")));
+      }
 
       return -1;
     }

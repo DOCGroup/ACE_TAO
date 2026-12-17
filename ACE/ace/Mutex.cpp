@@ -63,9 +63,13 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
       if (fd == ACE_INVALID_HANDLE)
         {
           if (errno == EEXIST)
-            fd = ACE_OS::shm_open (name, O_RDWR | O_CREAT, mode);
+            {
+              fd = ACE_OS::shm_open (name, O_RDWR | O_CREAT, mode);
+            }
           else
+          {
             return;
+          }
         }
       else
         {
@@ -93,7 +97,9 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
                                       0));
       ACE_OS::close (fd);
       if (this->process_lock_ == MAP_FAILED)
+      {
         return;
+      }
 
       if (this->lockname_
           && ACE_OS::mutex_init (this->process_lock_,
@@ -112,7 +118,9 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
   if (type == USYNC_PROCESS)
     {
       if (name)
-        this->lockname_ = ACE_OS::strdup (name);
+        {
+          this->lockname_ = ACE_OS::strdup (name);
+        }
       else
         {
           size_t const un_len = (ACE_UNIQUE_NAME_LEN + 1) * sizeof (ACE_TCHAR);
@@ -140,8 +148,10 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
 #endif /* ACE_MUTEX_PROCESS_LOCK_IS_MUTEX */
 
   if (ACE_OS::mutex_init (&this->lock_, type, name, arg) != 0)
-    ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                   ACE_TEXT ("ACE_Mutex::ACE_Mutex")));
+    {
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Mutex::ACE_Mutex")));
+    }
 }
 
 ACE_Mutex::~ACE_Mutex ()

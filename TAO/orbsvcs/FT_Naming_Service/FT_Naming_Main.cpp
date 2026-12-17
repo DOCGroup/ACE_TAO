@@ -26,9 +26,11 @@ void
 Naming_Svc_Shutdown::operator() (int which_signal)
 {
   if (TAO_debug_level > 0)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("FT Name Service: shutting down on signal %d\n"),
-                which_signal));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("FT Name Service: shutting down on signal %d\n"),
+                  which_signal));
+    }
   (void) this->ns_.shutdown ();
 }
 

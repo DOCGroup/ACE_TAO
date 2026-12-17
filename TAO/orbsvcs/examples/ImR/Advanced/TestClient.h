@@ -30,7 +30,7 @@ private:
   ACE_TCHAR          pauseType_;
   int                startupPause_;
   int                threadCount_;
-  int                instance_;
+  int                instance_ {};
   int                iterations_;
   int                requestCount_;
   bool               randomRequests_;

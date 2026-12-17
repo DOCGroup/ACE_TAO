@@ -42,7 +42,7 @@ CORBA::Object_ptr
 make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version,
            CORBA::Object_ptr ref)
 {
-  FT::TagFTGroupTaggedComponent ft_tag_component;
+  FT::TagFTGroupTaggedComponent ft_tag_component {};
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
   iors.length (1);
@@ -101,9 +101,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Panic: nil RootPOA\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -128,7 +130,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -141,9 +145,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       my_poa->activate_object_with_id (server_id.in (), hello_impl);
 
-      CORBA::Object_var hello = my_poa->id_to_reference (server_id.in ());
+      CORBA::Object_var const hello = my_poa->id_to_reference (server_id.in ());
 
-      CORBA::String_var ior = orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Get a ref to the IORManipulation object
       CORBA::Object_var IORM =

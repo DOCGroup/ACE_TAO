@@ -22,9 +22,9 @@ public:
   void shutdown () override;
 
 private:
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"

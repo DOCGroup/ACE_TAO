@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //criticality is crucial since it propagates from
       //consumer to supplier.
       ACE_Time_Value tv (0,0);
-      TimeBase::TimeT tmp;
+      TimeBase::TimeT tmp {};
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
       scheduler->set (consumer1_rt_info,
                       RtecScheduler::VERY_LOW_CRITICALITY,
@@ -365,10 +365,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Pushing events\n"));
 
-      ACE_hthread_t thr_handle;
+      ACE_hthread_t thr_handle {};
       ACE_Thread::self (thr_handle);
 
-      int prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
+      int const prio = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO);
       ACE_OS::thr_setprio (thr_handle, prio);
 
 //     // Generate a few events....

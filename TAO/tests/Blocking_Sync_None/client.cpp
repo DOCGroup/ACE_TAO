@@ -46,7 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
@@ -55,10 +57,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Blocking_Sync_None::_narrow (tmp.in ());
 
       if (CORBA::is_nil (blocking_sync_none.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "ERROR: Nil reference in Blocking_Sync_None reference <%s>\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_DEBUG,
+                             "ERROR: Nil reference in Blocking_Sync_None reference <%s>\n",
+                             ior),
+                            1);
+        }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("PolicyCurrent");
@@ -92,10 +96,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       payload.length (payload_length);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test running . . .\n"));
-      int blocked_calls = 0;
+      int blocked_calls {};
       for (int i = 0; i != iterations; ++i)
         {
-          ACE_Time_Value start = ACE_OS::gettimeofday ();
+          ACE_Time_Value const start = ACE_OS::gettimeofday ();
 
           blocking_sync_none->slow_operation (payload,
                                               sleep_microseconds);

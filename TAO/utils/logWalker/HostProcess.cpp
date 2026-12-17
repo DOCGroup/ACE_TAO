@@ -211,8 +211,10 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
     peer->server_addr() : peer->last_client_addr();
   int result = this->by_addr_.bind (addr,peer);
   if (result < 0)
-    ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %s result = %d,  %p\n",
-                addr.addr_.c_str(), result, "by_addr_.bind"));
+    {
+      ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %s result = %d,  %p\n",
+                  addr.addr_.c_str(), result, "by_addr_.bind"));
+    }
 
   PeerNode *node = new PeerNode (handle,peer);
   this->by_handle_.insert_tail(node);
@@ -242,11 +244,11 @@ void
 HostProcess::dump_summary (ostream &strm)
 {
   strm << "Host process " << this->proc_name_ << " pid(" << this->pid_ << ") from logfile " << this->logfile_name_ <<  endl;
-  size_t num = this->listen_endpoints_.size();
+  size_t const num = this->listen_endpoints_.size();
   if (num > 0)
     {
       strm << "  listening on ";
-      size_t count = 0;
+      size_t count {};
       for (ACE_DLList_Iterator <Endpoint> t_iter (this->listen_endpoints_);
            !t_iter.done();
            t_iter.advance())
@@ -287,10 +289,10 @@ void
 HostProcess::dump_thread_summary (ostream &strm)
 {
   this->dump_ident (strm, "thread summary:");
-  long total_sent = 0;
-  long total_recv = 0;
-  size_t total_bytes_sent = 0;
-  size_t total_bytes_recv = 0;
+  long total_sent {};
+  long total_recv {};
+  size_t total_bytes_sent {};
+  size_t total_bytes_recv {};
   for (ACE_DLList_Iterator <Thread> t_iter (this->threads_);
        !t_iter.done();
        t_iter.advance())
@@ -409,8 +411,8 @@ void
 HostProcess::dump_peer_summary (ostream &strm)
 {
   this->dump_ident (strm, "peer processes:");
-  size_t num_servers = 0;
-  size_t num_clients = 0;
+  size_t num_servers {};
+  size_t num_clients {};
   strm << " total peers: " << this->by_addr_.current_size() << endl;
   for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); i++)
     {
