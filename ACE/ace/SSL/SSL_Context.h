@@ -72,13 +72,13 @@ private:
 //
 // Since we need an extern "C" function pointer as a parameter to be stored
 // in the class and handled by member functions, we are forced to declare
-// a typedef of that extern "C" function pointer that we can then use.
+// a type alias of that extern "C" function pointer that we can then use.
 // Again unfortunatly you also are not allowed to simply add the extern "C"
-// to the typedef itself, instead you have to place the typedef declaration
+// to the alias itself, instead you have to place the alias declaration
 // inside an extern "C" block, thus:
 
 extern "C" {
-  typedef int (*extern_C_CallBackVerify_t) (int, X509_STORE_CTX *);
+  using extern_C_CallBackVerify_t = int (*) (int, X509_STORE_CTX *);
 }
 
 /**

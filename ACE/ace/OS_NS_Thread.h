@@ -43,15 +43,15 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 # if defined (ACE_WIN32)
-typedef DWORD ACE_thread_t;
-typedef HANDLE ACE_hthread_t;
+using ACE_thread_t = DWORD;
+using ACE_hthread_t = HANDLE;
 /// Native TSS key type.
-typedef DWORD ACE_OS_thread_key_t;
+using ACE_OS_thread_key_t = DWORD;
 /// Application TSS key type (use this type except in TSS emulation).
 #   if defined (ACE_HAS_TSS_EMULATION)
-      typedef u_int ACE_thread_key_t;
+      using ACE_thread_key_t = u_int;
 #   else  /* ! ACE_HAS_TSS_EMULATION */
-      typedef ACE_OS_thread_key_t ACE_thread_key_t;
+      using ACE_thread_key_t = ACE_OS_thread_key_t;
 #   endif /* ! ACE_HAS_TSS_EMULATION */
 # endif /* ACE_WIN32 */
 
@@ -60,11 +60,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 # if !defined (ACE_HAS_POSIX_SEM) && defined (ACE_USES_FIFO_SEM)
 
 extern "C" {
-  typedef struct
+  struct ACE_sema_t
   {
     char* name_;
     ACE_HANDLE fd_[2];
-  } ACE_sema_t;
+  };
 }
 
 #endif /* !ACE_HAS_POSIX_SEM && ACE_USES_FIFO_SEM */
@@ -137,32 +137,32 @@ extern "C" {
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef SEM_ID ACE_mutex_t;
+using ACE_mutex_t = SEM_ID;
 /// Implement ACE_thread_mutex_t with ACE_mutex_t because VxWorks has
 /// just one process.
-typedef ACE_mutex_t ACE_thread_mutex_t;
+using ACE_thread_mutex_t = ACE_mutex_t;
 #     if !defined (ACE_HAS_POSIX_SEM)
 // Use VxWorks semaphores, wrapped ...
-typedef struct
+struct ACE_sema_t
 {
   /// Semaphore handle.  This is allocated by VxWorks.
   SEM_ID sema_;
 
   /// Name of the semaphore:  always NULL with VxWorks.
   char *name_;
-} ACE_sema_t;
+};
 #     endif /* !ACE_HAS_POSIX_SEM */
-typedef ACE_VX_TASK_ID ACE_thread_t;
-typedef ACE_VX_TASK_ID ACE_hthread_t;
+using ACE_thread_t = ACE_VX_TASK_ID;
+using ACE_hthread_t = ACE_VX_TASK_ID;
 /// The ACE TSS emulation requires an unsigned key type for efficiency.
 /// The POSIX implementation uses @c u_int, so the types are compatible.
 /// Native TSS key type.
-typedef u_int ACE_OS_thread_key_t;
+using ACE_OS_thread_key_t = u_int;
 /// Application TSS key type (use this type except in TSS emulation).
 #   if defined (ACE_HAS_TSS_EMULATION)
-      typedef u_int ACE_thread_key_t;
+      using ACE_thread_key_t = u_int;
 #   else  /* ! ACE_HAS_TSS_EMULATION */
-      typedef ACE_OS_thread_key_t ACE_thread_key_t;
+      using ACE_thread_key_t = ACE_OS_thread_key_t;
 #   endif /* ! ACE_HAS_TSS_EMULATION */
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -171,9 +171,9 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef CRITICAL_SECTION ACE_thread_mutex_t;
+using ACE_thread_mutex_t = CRITICAL_SECTION;
 
-typedef struct
+struct ACE_mutex_t
 {
   /// Either USYNC_THREAD or USYNC_PROCESS
   int type_;
@@ -182,13 +182,13 @@ typedef struct
     HANDLE proc_mutex_;
     CRITICAL_SECTION thr_mutex_;
   };
-} ACE_mutex_t;
+};
 
 /// Wrapper for NT Events.
-typedef HANDLE ACE_event_t;
+using ACE_event_t = HANDLE;
 
 #     if defined (ACE_WIN32)
-typedef HANDLE ACE_sema_t;
+using ACE_sema_t = HANDLE;
 #     endif /* defined (ACE_WIN32) */
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -220,22 +220,22 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 #     define THR_SCOPE_SYSTEM        0
 #   elif defined (ACE_INTEGRITY)
 #     if !defined (ACE_HAS_PTHREADS)
-typedef Task ACE_thread_t;
-typedef Task ACE_hthread_t;
-typedef u_int ACE_OS_thread_key_t;
+using ACE_thread_t = Task;
+using ACE_hthread_t = Task;
+using ACE_OS_thread_key_t = u_int;
 #       if defined (ACE_HAS_TSS_EMULATION)
-typedef u_int ACE_thread_key_t;
+using ACE_thread_key_t = u_int;
 #       else /* !ACE_HAS_TSS_EMULATION */
-typedef ACE_OS_thread_key_t ACE_thread_key_t;
+using ACE_thread_key_t = ACE_OS_thread_key_t;
 #       endif
 
-typedef Semaphore ACE_sema_t;
+using ACE_sema_t = Semaphore;
 
 // We just use a counting semaphore with value of 1 as a mutex
-typedef ACE_sema_t ACE_mutex_t;
+using ACE_mutex_t = ACE_sema_t;
 
 // Implement thread mutex with mutex?
-typedef ACE_mutex_t ACE_thread_mutex_t;
+using ACE_thread_mutex_t = ACE_mutex_t;
 
 #       define THR_CANCEL_DISABLE      0
 #       define THR_CANCEL_ENABLE       0
@@ -296,7 +296,7 @@ private:
   // Using std::map caused a memory issue, so we're using an array.
   // Downside is the number of threads is fixed.
   // May try ACE's map.
-  typedef TaskInfo TSS_Table[ACE_MAX_NUM_THREADS];
+  using TSS_Table = TaskInfo[ACE_MAX_NUM_THREADS];
 
 public:
   /// Return a reference to the TSS base address of a given thread.
@@ -368,7 +368,7 @@ private:
 
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
 
-typedef CONDITION_VARIABLE ACE_cond_t;
+using ACE_cond_t = CONDITION_VARIABLE;
 
 #   elif defined (ACE_LACKS_COND_T)
 
@@ -675,7 +675,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // These are dummies needed for class OS.h
-typedef int ACE_cond_t;
+using ACE_cond_t = int;
 struct ACE_Export ACE_condattr_t
 {
   int type;
@@ -684,23 +684,23 @@ struct ACE_Export ACE_mutexattr_t
 {
   int type;
 };
-typedef int ACE_mutex_t;
-typedef int ACE_thread_mutex_t;
-typedef int ACE_recursive_thread_mutex_t;
-typedef int ACE_recursive_mutex_state;
+using ACE_mutex_t = int;
+using ACE_thread_mutex_t = int;
+using ACE_recursive_thread_mutex_t = int;
+using ACE_recursive_mutex_state = int;
 #   if !defined (ACE_HAS_POSIX_SEM) && !defined (ACE_USES_FIFO_SEM)
-typedef int ACE_sema_t;
+using ACE_sema_t = int;
 #   endif /* !ACE_HAS_POSIX_SEM && !ACE_USES_FIFO_SEM */
-typedef int ACE_rwlock_t;
-typedef int ACE_thread_t;
-typedef int ACE_hthread_t;
+using ACE_rwlock_t = int;
+using ACE_thread_t = int;
+using ACE_hthread_t = int;
 /// Native TSS key type.
-typedef unsigned int ACE_OS_thread_key_t;
+using ACE_OS_thread_key_t = unsigned int;
 /// Application TSS key type (use this type except in TSS emulation).
 #   if defined (ACE_HAS_TSS_EMULATION)
-      typedef u_int ACE_thread_key_t;
+      using ACE_thread_key_t = u_int;
 #   else  /* ! ACE_HAS_TSS_EMULATION */
-      typedef ACE_OS_thread_key_t ACE_thread_key_t;
+      using ACE_thread_key_t = ACE_OS_thread_key_t;
 #   endif /* ! ACE_HAS_TSS_EMULATION */
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -800,9 +800,9 @@ class ACE_Sched_Params;
 class ACE_Time_Value;
 
 #if defined (ACE_WIN32)
-typedef int ACE_idtype_t;
-typedef DWORD ACE_id_t;
-typedef int ACE_pri_t;
+using ACE_idtype_t = int;
+using ACE_id_t = DWORD;
+using ACE_pri_t = int;
 #   define ACE_SELF (0)
 #else /* !defined (ACE_WIN32) */
   using ACE_idtype_t = int;

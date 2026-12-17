@@ -35,11 +35,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //pbrandao:as Linux has this 2 structs separeted we "link it" here
-typedef struct _linux_atm_addr
+struct ATM_Addr
 {
   struct sockaddr_atmsvc sockaddratmsvc;
   struct atm_sap atmsap;
-} ATM_Addr;
+};
 #else
 using ATM_Addr = int;
 #endif /* ACE_HAS_FORE_ATM_XTI/ACE_HAS_FORE_ATM_WS2/ACE_HAS_LINUX_ATM */

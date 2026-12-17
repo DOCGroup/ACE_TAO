@@ -364,7 +364,7 @@ ACE_Stack_Trace::generate_trace (ssize_t, size_t)
 //@TODO: Test with WCHAR
 //@TODO: Need a common CriticalSection since dbghelp is not thread-safe
 
-typedef struct _dbghelp_functions
+struct dbghelp_functions
 {
   HMODULE hMod; //our handle to dbghelp.dll
 
@@ -401,7 +401,7 @@ typedef struct _dbghelp_functions
 
   using SymCleanup_t = BOOL (WINAPI *) (HANDLE hProc);
   SymCleanup_t SymCleanup;
-} dbghelp_functions;
+};
 
 #  pragma warning (push)
 #  pragma warning (disable:4706)

@@ -509,14 +509,14 @@
 
 #if defined (ACE_WIN32)
 
-typedef HANDLE ACE_HANDLE;
-typedef SOCKET ACE_SOCKET;
+using ACE_HANDLE = HANDLE;
+using ACE_SOCKET = SOCKET;
 # define ACE_INVALID_HANDLE INVALID_HANDLE_VALUE
 
 #else /* ! ACE_WIN32 */
 
-typedef int ACE_HANDLE;
-typedef ACE_HANDLE ACE_SOCKET;
+using ACE_HANDLE = int;
+using ACE_SOCKET = ACE_HANDLE;
 # define ACE_INVALID_HANDLE -1
 
 #endif /* ACE_WIN32 */
@@ -527,11 +527,11 @@ typedef ACE_HANDLE ACE_SOCKET;
 // anything (INTEGRITY).
 #if defined (ACE_VXWORKS) && !defined (ACE_HAS_PTHREADS)
 # include /**/ <taskLib.h>
-typedef int ACE_THR_FUNC_RETURN;
+using ACE_THR_FUNC_RETURN = int;
 #define ACE_THR_FUNC_RETURN_NULL 0
 # define ACE_HAS_INTEGRAL_TYPE_THR_FUNC_RETURN
 #elif defined (ACE_WIN32)
-typedef DWORD ACE_THR_FUNC_RETURN;
+using ACE_THR_FUNC_RETURN = DWORD;
 #define ACE_THR_FUNC_RETURN_NULL 0
 # define ACE_HAS_INTEGRAL_TYPE_THR_FUNC_RETURN
 #elif defined (ACE_INTEGRITY) && !defined (ACE_HAS_PTHREADS)
@@ -539,28 +539,28 @@ typedef DWORD ACE_THR_FUNC_RETURN;
 // For INTEGRITY, we are also using Task API in which entry point function doesn't return.
 // This is used by ACE's internal thread adapter function but will be ignored by
 // the actual entry point passed to INTEGRITY's and INTEGRITY-178 Task calls.
-typedef int ACE_THR_FUNC_RETURN;
+using ACE_THR_FUNC_RETURN = int;
 #define ACE_THR_FUNC_RETURN_NULL 0
 #else
-typedef void* ACE_THR_FUNC_RETURN;
+using ACE_THR_FUNC_RETURN = void *;
 #define ACE_THR_FUNC_RETURN_NULL nullptr
 #endif /* ACE_VXWORKS */
-typedef ACE_THR_FUNC_RETURN (*ACE_THR_FUNC)(void *);
+using ACE_THR_FUNC = ACE_THR_FUNC_RETURN (*)(void *);
 
 #ifdef __cplusplus
 extern "C" {
 #endif  /* __cplusplus */
-typedef void (*ACE_THR_C_DEST)(void *);
+using ACE_THR_C_DEST = void (*)(void *);
 #ifdef __cplusplus
 }
 #endif  /* __cplusplus */
-typedef void (*ACE_THR_DEST)(void *);
+using ACE_THR_DEST = void (*)(void *);
 
 // Now some platforms have special requirements...
 # if defined (ACE_VXWORKS) && !defined (ACE_HAS_PTHREADS)
-typedef FUNCPTR ACE_THR_FUNC_INTERNAL;  // where typedef int (*FUNCPTR) (...)
+using ACE_THR_FUNC_INTERNAL = FUNCPTR;  // where typedef int (*FUNCPTR) (...)
 # else
-typedef ACE_THR_FUNC ACE_THR_FUNC_INTERNAL;
+using ACE_THR_FUNC_INTERNAL = ACE_THR_FUNC;
 # endif /* ACE_VXWORKS */
 
 # ifdef __cplusplus
@@ -568,9 +568,9 @@ extern "C"
 {
 # endif  /* __cplusplus */
 # if defined (ACE_VXWORKS) && !defined (ACE_HAS_PTHREADS)
-typedef FUNCPTR ACE_THR_C_FUNC;  // where typedef int (*FUNCPTR) (...)
+using ACE_THR_C_FUNC = FUNCPTR;  // where typedef int (*FUNCPTR) (...)
 # else
-typedef ACE_THR_FUNC_RETURN (*ACE_THR_C_FUNC)(void *);
+using ACE_THR_C_FUNC = ACE_THR_FUNC_RETURN (*)(void *);
 # endif /* ACE_VXWORKS */
 # ifdef __cplusplus
 }

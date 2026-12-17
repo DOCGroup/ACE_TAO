@@ -32,7 +32,7 @@
 // if building with another calling convention, such as __stdcall.
 #if defined (ACE_WIN32) && defined (_MSC_VER)
 extern "C" {
-  typedef int (__cdecl *ACE_COMPARE_FUNC)(void const *, void const *);
+  using ACE_COMPARE_FUNC = int (__cdecl *)(void const *, void const *);
 }
 #else
 extern "C" {

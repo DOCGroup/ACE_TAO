@@ -101,7 +101,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 #if defined (ACE_WIN32)
 #  if defined (_FILE_OFFSET_BITS) && (_FILE_OFFSET_BITS == 64)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-typedef unsigned __int64 ACE_QWORD;
+using ACE_QWORD = unsigned __int64;
 inline ACE_QWORD ACE_Make_QWORD (DWORD lo, DWORD hi) { return ACE_QWORD (lo) | (ACE_QWORD (hi) << 32); }
 inline DWORD ACE_Low_DWORD  (ACE_QWORD q) { return (DWORD) q; }
 inline DWORD ACE_High_DWORD (ACE_QWORD q) { return (DWORD) (q >> 32); }

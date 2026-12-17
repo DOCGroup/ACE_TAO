@@ -14,7 +14,7 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef const struct strbuf *ACE_STRBUF_TYPE;
+using ACE_STRBUF_TYPE = const struct strbuf *;
 
 ACE_INLINE
 ACE_Str_Buf::ACE_Str_Buf (void *b, int l, int max)

@@ -579,7 +579,7 @@ ACE_OS::vaswprintf_emulation(wchar_t **bufp, const wchar_t *format, va_list argp
 #if defined (ACE_HAS_VSNPRINTF_EMULATION)
 
 #ifdef ACE_LACKS_WCHAR_H
-  typedef int wint_t;
+  using wint_t = int;
 #elif !defined ACE_LACKS_WCHAR_STD_NAMESPACE
   using std::wint_t;
 # ifndef ACE_LACKS_WCSRTOMBS

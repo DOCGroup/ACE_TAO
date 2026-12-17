@@ -1311,8 +1311,7 @@ private:
   /// false - Accept is deregisted in ACE_Asynch_Pseudo_Task
   bool flg_open_ ;
 
-  typedef ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>
-          MAP_MANAGER;
+  using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>;
 
   /// Map of Result pointers that correspond to all the accepts
   /// pending.

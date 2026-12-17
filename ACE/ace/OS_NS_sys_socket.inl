@@ -23,11 +23,11 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_VOIDPTR_SOCKOPT)
-typedef void *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = void *;
 #elif defined (ACE_HAS_CHARPTR_SOCKOPT)
-typedef char *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char *;
 #else
-typedef char const *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char const *;
 #endif /* ACE_HAS_VOIDPTR_SOCKOPT */
 
 ACE_INLINE ACE_HANDLE

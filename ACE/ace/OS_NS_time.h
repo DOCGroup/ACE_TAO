@@ -135,13 +135,13 @@ inline double ace_difftime (time_t t1, time_t t0)
 }
 
 #if defined (ACE_WIN32)
-typedef unsigned __int64 ACE_hrtime_t;
+using ACE_hrtime_t = unsigned __int64;
 #elif defined (_TNS_R_TARGET)
-typedef long long ACE_hrtime_t;
+using ACE_hrtime_t = long long;
 #else /* !ACE_WIN32 */
 #  if defined (ACE_HAS_HI_RES_TIMER)
   /* hrtime_t is defined on systems (Suns) with ACE_HAS_HI_RES_TIMER */
-  typedef hrtime_t ACE_hrtime_t;
+  using ACE_hrtime_t = hrtime_t;
 #  else  /* ! ACE_HAS_HI_RES_TIMER */
   using ACE_hrtime_t = ACE_UINT64;
 #  endif /* ! ACE_HAS_HI_RES_TIMER */

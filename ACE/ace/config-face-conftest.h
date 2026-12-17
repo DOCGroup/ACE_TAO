@@ -74,17 +74,17 @@
 #define FD_CLR(x, y)
 #define FD_ISSET(x ,y) 0
 #define ACE_FDS_BITS __0
-typedef long fd_mask;
+using fd_mask = long;
 
 #define FIONBIO 0x5421
 
-typedef unsigned long uintptr_t;
+using uintptr_t = unsigned long;
 
 #define __FACE_CONFORM____PTRDIFF_T__
-typedef long ptrdiff_t;
+using ptrdiff_t = long;
 
 #define __FACE_CONFORM____INTPTR_T__
-typedef long intptr_t;
+using intptr_t = long;
 
 #include "ace/config-posix.h"
 #include "ace/config-g++-common.h"
