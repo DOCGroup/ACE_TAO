@@ -186,97 +186,39 @@ Oid& Oid::operator+=( char const *a)
 }
 
 /// Compare two OIDs for equality.
-bool operator==( Oid const &lhs, Oid const &rhs)
+bool operator== (Oid const &lhs, Oid const &rhs)
 {
-  // ensure same len, then use left_comparison
-  if (rhs.length() != lhs.length())
-  {
-    return false;
-  }
-  if( lhs.left_comparison( rhs.length(), rhs) == 0)
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return lhs.length () == rhs.length () && lhs.left_comparison (rhs.length (), rhs) == 0;
 }
 
 /// Compare two OIDs for inequality.
-bool operator!=( Oid const &lhs,Oid const &rhs)
+bool operator!= (Oid const &lhs, Oid const &rhs)
 {
-  return (!(lhs == rhs));
+  return !(lhs == rhs);
 }
 
 /// Compare two OIDs for ordering.
-bool operator<( Oid const &lhs,Oid const &rhs)
+bool operator< (Oid const &lhs, Oid const &rhs)
 {
-  int result;
-
-  // call left_comparison with the current
-  // Oidx, Oidy and len of Oidx
-  if ((result = lhs.left_comparison( rhs.length(), rhs)) < 0)
-    {
-      return true;
-    }
-  else if (result > 0)
-    {
-      return false;
-    }
-
-  else{
-    // if here, equivalent substrings, call the shorter one <
-    if (lhs.length() < rhs.length())
-      {
-        return true;
-      }
-    else
-    {
-      return false;
-    }
-  }
+  return lhs.left_comparison ((std::max) (lhs.length (), rhs.length ()), rhs) < 0;
 }
 
 /// Compare two OIDs for less-than-or-equal ordering.
-bool operator<=( Oid const &x,Oid const &y)
+bool operator<= (Oid const &lhs, Oid const &rhs)
 {
-  if ( (x < y) || (x == y) )
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return !(rhs < lhs);
 }
 
 /// Compare two OIDs for greater-than ordering.
-bool operator>( Oid const &x,Oid const &y)
+bool operator> (Oid const &lhs, Oid const &rhs)
 {
-  // just invert existing <=
-  if (!(x<=y))
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return rhs < lhs;
 }
 
 /// Compare two OIDs for greater-than-or-equal ordering.
-bool operator>=( Oid const &x,Oid const &y)
+bool operator>= (Oid const &lhs, Oid const &rhs)
 {
-  // just invert existing <
-  if (!(x<y))
-    {
-      return true;
-    }
-  else
-  {
-    return false;
-  }
+  return !(lhs < rhs);
 }
 
 /// Return the WinSNMP OID representation.
@@ -527,59 +469,33 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 
 /// Compare the requested number of leftmost sub-identifiers.
 /// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
-int Oid::left_comparison( const unsigned long n, Oid const &o) const
+int Oid::left_comparison (unsigned long n, Oid const &o) const
 {
-  unsigned long z;
-  unsigned long len = n;
-  int reduced_len = 0;
-
-  // 1st case they both are null
-  if (( len==0)&&( this->smival.value.oid.len==0))
-  {
-    return 0;  // equal
-  }
-
-  if (len == 0)
-  {
-    return 1;                         // ! equal
-  }
-
-  // only compare for the minimal length
-  if (len > this->smival.value.oid.len) {
-    len = this->smival.value.oid.len;
-    reduced_len = 1;
-  }
-  if (len > o.smival.value.oid.len) {
-    len = o.smival.value.oid.len;
-    reduced_len = 1;
-  }
-
-  z = 0;
-  while(z < len) {
-    if ( this->smival.value.oid.ptr[z] < o.smival.value.oid.ptr[z])
+  SmiUINT32 const lhs_length = smival.value.oid.len;
+  SmiUINT32 const rhs_length = o.smival.value.oid.len;
+  if (n == 0)
     {
-      return -1;                              // less than
+      return lhs_length == 0 ? 0 : 1;
     }
-    if ( this->smival.value.oid.ptr[z] > o.smival.value.oid.ptr[z])
-    {
-      return 1;                               // greater than
-    }
-    ++z;
-  }
 
-  // if we truncated the len then these may not be equal
-  if (reduced_len) {
-    if (this->smival.value.oid.len < o.smival.value.oid.len)
+  SmiUINT32 const count = (std::min) ({n, lhs_length, rhs_length});
+  for (SmiUINT32 i = 0; i < count; ++i)
     {
-      return -1;
+      if (smival.value.oid.ptr[i] < o.smival.value.oid.ptr[i])
+        {
+          return -1;
+        }
+      if (smival.value.oid.ptr[i] > o.smival.value.oid.ptr[i])
+        {
+          return 1;
+        }
     }
-    if (this->smival.value.oid.len > o.smival.value.oid.len)
-    {
-      return 1;
-    }
-  }
-  return 0;                                 // equal
 
+  if (count < n && lhs_length != rhs_length)
+    {
+      return lhs_length < rhs_length ? -1 : 1;
+    }
+  return 0;
 }
 
 /// Compare the requested number of rightmost sub-identifiers.

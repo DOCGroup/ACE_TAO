@@ -219,7 +219,16 @@ static void OidTest()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Oid:(5.6.7.8.9.10) [%s]\n",
     d2.to_string()));
 
-  // test out max Oid string...
+  Oid const empty;
+  Oid const prefix ("1.3");
+  Oid const extension ("1.3.6");
+  Oid const greater ("1.4");
+  ACE_TEST_ASSERT (empty < prefix && prefix > empty);
+  ACE_TEST_ASSERT (prefix < extension && extension > prefix);
+  ACE_TEST_ASSERT (prefix != extension && !(extension <= prefix));
+  ACE_TEST_ASSERT (extension < greater && !(extension >= greater));
+  ACE_TEST_ASSERT (extension.left_comparison (2, prefix) == 0);
+  ACE_TEST_ASSERT (extension.left_comparison (3, prefix) == 1);
 
   // relational operators oid,oid
   ACE_TEST_ASSERT(d2 == d2);
