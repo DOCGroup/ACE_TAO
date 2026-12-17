@@ -26,6 +26,11 @@ namespace TAO
     public virtual ::CORBA::LocalObject
   {
   public:
+    CompressorFactory () = delete;
+    CompressorFactory (CompressorFactory const &) = delete;
+    CompressorFactory &operator= (CompressorFactory const &) = delete;
+    CompressorFactory (CompressorFactory &&) = delete;
+    CompressorFactory &operator= (CompressorFactory &&) = delete;
     CompressorFactory (::Compression::CompressorId compressor_id);
 
     ::Compression::CompressorId compressor_id () override;
@@ -35,11 +40,6 @@ namespace TAO
 
   private:
     ::Compression::CompressorId const compressor_id_;
-
-    CompressorFactory (CompressorFactory const &) = delete;
-    CompressorFactory &operator= (CompressorFactory const &) = delete;
-    CompressorFactory (CompressorFactory &&) = delete;
-    CompressorFactory &operator= (CompressorFactory &&) = delete;
   };
 }
 

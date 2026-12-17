@@ -68,9 +68,12 @@ class ACE_Svc_Export Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_
 public:
   /// Initialize the peer.
   Peer_Handler ();
-
   /// Shutdown the Peer.
   ~Peer_Handler () override;
+  Peer_Handler (Peer_Handler const &) = delete;
+  Peer_Handler (Peer_Handler &&) = delete;
+  Peer_Handler &operator= (Peer_Handler const &) = delete;
+  Peer_Handler &operator= (Peer_Handler &&) = delete;
 
   /// Initialize the handler when called by
   /// <ACE_Acceptor::handle_input>.
@@ -160,6 +163,10 @@ class ACE_Svc_Export Peer_Acceptor : public ACE_Acceptor<Peer_Handler, ACE_SOCK_
 public:
   /// Default initialization.
   Peer_Acceptor ();
+  Peer_Acceptor (Peer_Acceptor const &) = delete;
+  Peer_Acceptor (Peer_Acceptor &&) = delete;
+  Peer_Acceptor &operator= (Peer_Acceptor const &) = delete;
+  Peer_Acceptor &operator= (Peer_Acceptor &&) = delete;
 
   /// Start the acceptor on the specified port.
   int start (u_short);

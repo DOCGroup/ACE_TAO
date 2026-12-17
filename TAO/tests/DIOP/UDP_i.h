@@ -28,11 +28,12 @@
 class UDP_i: public POA_UDP
 {
 public:
-  /// Constructor
   UDP_i (CORBA::ORB_ptr o);
-
-  /// Destructor
   ~UDP_i () override;
+  UDP_i (UDP_i const &) = delete;
+  UDP_i (UDP_i &&) = delete;
+  UDP_i &operator= (UDP_i const &) = delete;
+  UDP_i &operator= (UDP_i &&) = delete;
 
   void invoke (char const *client_name,
                UDP_ptr udpHandler,

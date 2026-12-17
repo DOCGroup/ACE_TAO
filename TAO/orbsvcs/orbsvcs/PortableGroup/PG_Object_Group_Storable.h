@@ -40,6 +40,7 @@ namespace TAO
     : public PG_Object_Group
   {
   public:
+    PG_Object_Group_Storable () = delete;
     /**
      * This constructor is suitable for creating an object group from
      * scratch.
@@ -65,8 +66,9 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory);
-
     ~PG_Object_Group_Storable () override;
+    PG_Object_Group_Storable (PG_Object_Group_Storable &&) = delete;
+    PG_Object_Group_Storable &operator= (PG_Object_Group_Storable &&) = delete;
 
   public:
     /**
@@ -125,7 +127,6 @@ namespace TAO
   private:
     /////////////////////////
     // Forbidden methods
-    PG_Object_Group_Storable ();
     PG_Object_Group_Storable (PG_Object_Group_Storable const & rhs);
     PG_Object_Group_Storable & operator = (PG_Object_Group_Storable const & rhs);
 

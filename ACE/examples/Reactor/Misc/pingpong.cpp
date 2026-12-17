@@ -51,6 +51,10 @@ class Ping_Pong : public ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t>
 {
 public:
   Ping_Pong (char b[], ACE_HANDLE f);
+  Ping_Pong (Ping_Pong const &) = delete;
+  Ping_Pong (Ping_Pong &&) = delete;
+  Ping_Pong &operator= (Ping_Pong const &) = delete;
+  Ping_Pong &operator= (Ping_Pong &&) = delete;
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_output (ACE_HANDLE) override;

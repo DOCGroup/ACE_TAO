@@ -31,6 +31,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Log_Serv_Export TAO_LogRecordStore
 {
 public:
+  TAO_LogRecordStore (TAO_LogRecordStore const &) = delete;
+  TAO_LogRecordStore (TAO_LogRecordStore &&) = delete;
+  TAO_LogRecordStore &operator= (TAO_LogRecordStore const &) = delete;
+  TAO_LogRecordStore &operator= (TAO_LogRecordStore &&) = delete;
   virtual ~TAO_LogRecordStore ();
 
   /// Initialization.
@@ -199,12 +203,6 @@ public:
 
 protected:
   TAO_LogRecordStore ();
-
-private:
-  TAO_LogRecordStore (TAO_LogRecordStore const &) = delete;
-  TAO_LogRecordStore (TAO_LogRecordStore &&) = delete;
-  TAO_LogRecordStore &operator= (TAO_LogRecordStore const &) = delete;
-  TAO_LogRecordStore &operator= (TAO_LogRecordStore &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

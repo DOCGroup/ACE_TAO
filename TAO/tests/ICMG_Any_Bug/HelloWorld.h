@@ -11,7 +11,10 @@ class HelloWorld
 {
 public:
   HelloWorld ();
-  /// Constructor
+  HelloWorld (HelloWorld const &) = delete;
+  HelloWorld (HelloWorld &&) = delete;
+  HelloWorld &operator= (HelloWorld const &) = delete;
+  HelloWorld &operator= (HelloWorld &&) = delete;
 
   char * get_string () override;
 };

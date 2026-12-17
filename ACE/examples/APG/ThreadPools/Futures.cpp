@@ -93,6 +93,10 @@ public:
   Worker (IManager *manager)
     : manager_ (manager), queue_ (msg_queue ())
   { }
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   int perform (ACE_Method_Request *req)
   {
@@ -150,6 +154,10 @@ public:
   {
     ACE_TRACE ("Manager");
   }
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   int perform (ACE_Method_Request *req)
   {

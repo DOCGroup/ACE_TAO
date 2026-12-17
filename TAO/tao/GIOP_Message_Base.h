@@ -43,10 +43,14 @@ class TAO_ServerRequest;
 class TAO_Export TAO_GIOP_Message_Base
 {
 public:
+  TAO_GIOP_Message_Base () = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base &&) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base &&) = delete;
   TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
                          TAO_Transport * transport,
                          size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
-
   ~TAO_GIOP_Message_Base ();
 
   /// Initialize the underlying state object based on the @a major and

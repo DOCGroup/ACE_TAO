@@ -25,6 +25,10 @@ public:
                  char const *mcast_addr,
                  long time_interval = 0);
   ~Server_Events () override;
+  Server_Events (Server_Events const &) = delete;
+  Server_Events (Server_Events &&) = delete;
+  Server_Events &operator= (Server_Events const &) = delete;
+  Server_Events &operator= (Server_Events &&) = delete;
 
   int handle_input (ACE_HANDLE fd) override;
   int handle_timeout (ACE_Time_Value const &tv,

@@ -38,10 +38,14 @@ class TAO_PrivateConnectionPolicy;
 class TAO_RTCORBA_Export TAO_RT_Stub : public TAO_Stub
 {
 public:
+  TAO_RT_Stub () = delete;
+  TAO_RT_Stub (TAO_RT_Stub const &) = delete;
+  TAO_RT_Stub (TAO_RT_Stub &&) = delete;
+  TAO_RT_Stub &operator = (TAO_RT_Stub const &) = delete;
+  TAO_RT_Stub &operator = (TAO_RT_Stub &&) = delete;
   TAO_RT_Stub (char const *repository_id,
                TAO_MProfile const &profiles,
                TAO_ORB_Core *orb_core);
-
   ~TAO_RT_Stub () override;
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
@@ -106,12 +110,6 @@ private:
   CORBA::Policy_var client_protocol_policy_;
 
   bool are_policies_parsed_ {false};
-
-private:
-  TAO_RT_Stub (TAO_RT_Stub const &) = delete;
-  TAO_RT_Stub (TAO_RT_Stub &&) = delete;
-  TAO_RT_Stub &operator = (TAO_RT_Stub const &) = delete;
-  TAO_RT_Stub &operator = (TAO_RT_Stub &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

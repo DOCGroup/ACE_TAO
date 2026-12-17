@@ -29,18 +29,17 @@ class TAO_Strategies_Export TAO_LFU_Connection_Purging_Strategy:
                             public TAO_Connection_Purging_Strategy
 {
 public:
-  explicit TAO_LFU_Connection_Purging_Strategy (int cache_maximum);
-
-  /// Called when accessing an item from the cache
-  void update_item (TAO_Transport& transport) override;
-
-private:
+  TAO_LFU_Connection_Purging_Strategy () = delete;
   TAO_LFU_Connection_Purging_Strategy (TAO_LFU_Connection_Purging_Strategy const &) = delete;
   TAO_LFU_Connection_Purging_Strategy &operator= (
     TAO_LFU_Connection_Purging_Strategy const &) = delete;
   TAO_LFU_Connection_Purging_Strategy (TAO_LFU_Connection_Purging_Strategy &&) = delete;
   TAO_LFU_Connection_Purging_Strategy &operator= (
     TAO_LFU_Connection_Purging_Strategy &&) = delete;
+  explicit TAO_LFU_Connection_Purging_Strategy (int cache_maximum);
+
+  /// Called when accessing an item from the cache
+  void update_item (TAO_Transport& transport) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

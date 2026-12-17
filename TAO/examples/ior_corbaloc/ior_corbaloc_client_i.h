@@ -15,9 +15,12 @@
 class IOR_corbaloc_Client_i
 {
  public:
-  // = Constructor and destructor.
   IOR_corbaloc_Client_i ();
   ~IOR_corbaloc_Client_i ();
+  IOR_corbaloc_Client_i (IOR_corbaloc_Client_i const &) = delete;
+  IOR_corbaloc_Client_i &operator= (IOR_corbaloc_Client_i const &) = delete;
+  IOR_corbaloc_Client_i (IOR_corbaloc_Client_i &&) = delete;
+  IOR_corbaloc_Client_i &operator= (IOR_corbaloc_Client_i &&) = delete;
 
   /// Execute the client example code.
   int run ();

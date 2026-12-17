@@ -33,6 +33,10 @@ class Quit_Handler : public ACE_Sig_Adapter
 {
 public:
   Quit_Handler ();
+  Quit_Handler (Quit_Handler const &) = delete;
+  Quit_Handler (Quit_Handler &&) = delete;
+  Quit_Handler &operator= (Quit_Handler const &) = delete;
+  Quit_Handler &operator= (Quit_Handler &&) = delete;
   int handle_input (ACE_HANDLE fd) override;
 };
 

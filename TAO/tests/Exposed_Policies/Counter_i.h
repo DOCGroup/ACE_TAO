@@ -17,6 +17,10 @@ public:
   // = Ctor-Dtor Declaration
   Counter_Servant (Policy_Tester *policy_tester);
   ~Counter_Servant () override = default;
+  Counter_Servant (Counter_Servant const &) = delete;
+  Counter_Servant (Counter_Servant &&) = delete;
+  Counter_Servant &operator= (Counter_Servant const &) = delete;
+  Counter_Servant &operator= (Counter_Servant &&) = delete;
 
   // = Counter Interface Methods Overloading.
 

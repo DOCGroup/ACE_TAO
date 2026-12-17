@@ -23,7 +23,11 @@ public:
                CORBA::ULong event_size,
                CORBA::ORB_ptr orb,
                Messaging::SyncScope sync_scope,
-               ACE_CString const &ident);
+               ACE_CString const& ident);
+  Client_Task (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
 
   /// Thread entry point
   int svc () override;

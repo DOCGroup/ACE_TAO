@@ -63,6 +63,10 @@ per_iteration (const ACE_hrtime_t elapsed /* nanoseconds */)
 class Basic_Test
 {
 public:
+  // Require the timer reference.
+  Basic_Test () = delete;
+  Basic_Test (Basic_Test &&) = delete;
+  Basic_Test &operator= (Basic_Test &&) = delete;
   Basic_Test (ACE_High_Res_Timer &timer,
               ACE_hrtime_t empty_iteration_time);
   virtual ~Basic_Test ();
@@ -91,9 +95,6 @@ protected:
 private:
   ACE_High_Res_Timer &timer_;
   ACE_hrtime_t empty_iteration_time_;
-
-  // Require the timer reference.
-  Basic_Test ();
 
   // Force construction of independent instances by prohibiting copying.
   Basic_Test (Basic_Test const &);
@@ -136,6 +137,10 @@ Basic_Test::print_iteration_time (const char *message)
 class Empty_Iteration_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Empty_Iteration_Test () = delete;
+  Empty_Iteration_Test (Empty_Iteration_Test &&) = delete;
+  Empty_Iteration_Test &operator= (Empty_Iteration_Test &&) = delete;
   Empty_Iteration_Test (ACE_High_Res_Timer &timer) : Basic_Test (timer, 0) {}
   ~Empty_Iteration_Test () override {};
 
@@ -147,9 +152,6 @@ public:
     }
 
 private:
-  // Require the timer reference.
-  Empty_Iteration_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Empty_Iteration_Test (Empty_Iteration_Test const &);
   Empty_Iteration_Test &operator= (Empty_Iteration_Test const &);
@@ -176,6 +178,10 @@ Empty_Iteration_Test::run ()
 class Inline_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Inline_Call_Test () = delete;
+  Inline_Call_Test (Inline_Call_Test &&) = delete;
+  Inline_Call_Test &operator= (Inline_Call_Test &&) = delete;
   Inline_Call_Test (ACE_High_Res_Timer &timer,
                     ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -184,9 +190,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Inline_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Inline_Call_Test (Inline_Call_Test const &);
   Inline_Call_Test &operator= (Inline_Call_Test const &);
@@ -213,6 +216,10 @@ Inline_Call_Test::run ()
 class Noninline_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Noninline_Call_Test () = delete;
+  Noninline_Call_Test (Noninline_Call_Test &&) = delete;
+  Noninline_Call_Test &operator= (Noninline_Call_Test &&) = delete;
   Noninline_Call_Test (ACE_High_Res_Timer &timer,
                        ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -221,9 +228,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Noninline_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Noninline_Call_Test (Noninline_Call_Test const &);
   Noninline_Call_Test &operator= (Noninline_Call_Test const &);
@@ -250,6 +254,10 @@ Noninline_Call_Test::run ()
 class Inline_Member_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Inline_Member_Call_Test () = delete;
+  Inline_Member_Call_Test (Inline_Member_Call_Test &&) = delete;
+  Inline_Member_Call_Test &operator= (Inline_Member_Call_Test &&) = delete;
   Inline_Member_Call_Test (ACE_High_Res_Timer &timer,
                            ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -258,9 +266,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Inline_Member_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Inline_Member_Call_Test (Inline_Member_Call_Test const &);
   Inline_Member_Call_Test &operator= (Inline_Member_Call_Test const &);
@@ -285,6 +290,10 @@ Inline_Member_Call_Test::run ()
 class Noninline_Member_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Noninline_Member_Call_Test () = delete;
+  Noninline_Member_Call_Test (Noninline_Member_Call_Test &&) = delete;
+  Noninline_Member_Call_Test &operator= (Noninline_Member_Call_Test &&) = delete;
   Noninline_Member_Call_Test (ACE_High_Res_Timer &timer,
                               ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -293,9 +302,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Noninline_Member_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_Call_Test (Noninline_Member_Call_Test const &);
   Noninline_Member_Call_Test &operator= (Noninline_Member_Call_Test const &);
@@ -320,6 +326,8 @@ Noninline_Member_Call_Test::run ()
 class Inline_Member_With_Virtual_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Inline_Member_With_Virtual_Call_Test () = delete;
   Inline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -328,9 +336,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Inline_Member_With_Virtual_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Inline_Member_With_Virtual_Call_Test (
     const Inline_Member_With_Virtual_Call_Test &);
@@ -357,6 +362,8 @@ Inline_Member_With_Virtual_Call_Test::run ()
 class Noninline_Member_With_Virtual_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Noninline_Member_With_Virtual_Call_Test () = delete;
   Noninline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                            ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -365,9 +372,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Noninline_Member_With_Virtual_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_With_Virtual_Call_Test
     (Noninline_Member_With_Virtual_Call_Test const &);
@@ -394,6 +398,8 @@ Noninline_Member_With_Virtual_Call_Test::run ()
 class Virtual_Member_Optimizable_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Virtual_Member_Optimizable_Call_Test () = delete;
   Virtual_Member_Optimizable_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -402,9 +408,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Virtual_Member_Optimizable_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Virtual_Member_Optimizable_Call_Test (
     const Virtual_Member_Optimizable_Call_Test &);
@@ -433,6 +436,10 @@ Virtual_Member_Optimizable_Call_Test::run ()
 class Virtual_Member_Call_Test : public Basic_Test
 {
 public:
+  // Require the timer reference.
+  Virtual_Member_Call_Test () = delete;
+  Virtual_Member_Call_Test (Virtual_Member_Call_Test &&) = delete;
+  Virtual_Member_Call_Test &operator= (Virtual_Member_Call_Test &&) = delete;
   Virtual_Member_Call_Test (ACE_High_Res_Timer &timer,
                             ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
@@ -441,9 +448,6 @@ public:
   void run () override;
 
 private:
-  // Require the timer reference.
-  Virtual_Member_Call_Test ();
-
   // Force construction of independent instances by prohibiting copying.
   Virtual_Member_Call_Test (Virtual_Member_Call_Test const &);
   Virtual_Member_Call_Test &operator= (Virtual_Member_Call_Test const &);

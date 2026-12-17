@@ -21,9 +21,11 @@ class Sender_i
 public:
   Sender_i (CORBA::ORB_ptr orb,
             CORBA::ULong no);
-
-  ///Destructor
   ~Sender_i () override;
+  Sender_i (Sender_i const &) = delete;
+  Sender_i (Sender_i &&) = delete;
+  Sender_i &operator= (Sender_i const &) = delete;
+  Sender_i &operator= (Sender_i &&) = delete;
 
   // = The skeleton methods
   void active_objects (CORBA::Short ao) override;

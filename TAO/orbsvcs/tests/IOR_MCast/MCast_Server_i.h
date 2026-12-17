@@ -6,6 +6,10 @@
 class MCast_Server_i : public POA_MCast::Server {
 public:
   MCast_Server_i ();
+  MCast_Server_i (MCast_Server_i const&) = delete;
+  MCast_Server_i (MCast_Server_i&&) = delete;
+  MCast_Server_i& operator= (MCast_Server_i const&) = delete;
+  MCast_Server_i& operator= (MCast_Server_i&&) = delete;
 
   // Simple method just to see that the client contacted the
   // server. If it does, true is returned.

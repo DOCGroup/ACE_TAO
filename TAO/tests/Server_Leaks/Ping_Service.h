@@ -9,8 +9,11 @@ class Ping_Service
   : public virtual POA_Test::Ping_Service
 {
 public:
-  /// Constructor
   Ping_Service (CORBA::ORB_ptr orb);
+  Ping_Service (Ping_Service const &) = delete;
+  Ping_Service (Ping_Service &&) = delete;
+  Ping_Service &operator= (Ping_Service const &) = delete;
+  Ping_Service &operator= (Ping_Service &&) = delete;
 
   // = The skeleton methods
   void ping () override;

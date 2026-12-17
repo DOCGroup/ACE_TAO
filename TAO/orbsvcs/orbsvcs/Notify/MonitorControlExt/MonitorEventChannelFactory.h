@@ -30,7 +30,6 @@ public:
   /// Construct a named event channel factory and associate various
   /// statistic objects with it in the statistic registry
   TAO_MonitorEventChannelFactory (char const* name);
-
   /// Remove the factory name from the factory names statistic
   ~TAO_MonitorEventChannelFactory () override;
 
@@ -70,6 +69,10 @@ private:
   public:
     Unbinder (Map& map, ACE_CString const &name);
     ~Unbinder ();
+    Unbinder (Unbinder const&) = delete;
+    Unbinder (Unbinder&&) = delete;
+    Unbinder& operator= (Unbinder const&) = delete;
+    Unbinder& operator= (Unbinder&&) = delete;
     void release ();
 
   private:

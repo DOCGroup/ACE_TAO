@@ -33,6 +33,10 @@
 class TAO_RTSched_Export ACE_Scheduler
 {
 public:
+  ACE_Scheduler (const ACE_Scheduler &) = delete;
+  ACE_Scheduler (ACE_Scheduler &&) = delete;
+  ACE_Scheduler &operator= (const ACE_Scheduler &) = delete;
+  ACE_Scheduler &operator= (ACE_Scheduler &&) = delete;
   using mode_t = u_int;
 
   using handle_t = RtecScheduler::handle_t;
@@ -228,8 +232,8 @@ public:
 
   /// provide the thread priority and queue type for the given priority level
   virtual int dispatch_configuration (Preemption_Priority const &p_priority,
-                                      OS_Thread_Priority &priority,
-                                      Dispatching_Type &d_type);
+                                      OS_Thread_Priority& priority,
+                                      Dispatching_Type & d_type);
 
 protected:
   ACE_Scheduler ();
@@ -278,12 +282,6 @@ private:
   mode_t mode_;
   status_t status_;
   u_int output_level_;
-
-  // the following functions are not implememented
-  ACE_Scheduler (const ACE_Scheduler &) = delete;
-  ACE_Scheduler (ACE_Scheduler &&) = delete;
-  ACE_Scheduler &operator= (const ACE_Scheduler &) = delete;
-  ACE_Scheduler &operator= (ACE_Scheduler &&) = delete;
 };
 
 using Scheduler = ACE_Scheduler;

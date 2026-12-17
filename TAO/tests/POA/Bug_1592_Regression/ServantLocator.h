@@ -39,8 +39,11 @@ class ServantLocator
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   ServantLocator (CORBA::ORB_ptr orb);
+  ServantLocator (ServantLocator const &) = delete;
+  ServantLocator &operator= (ServantLocator const &) = delete;
+  ServantLocator (ServantLocator &&) = delete;
+  ServantLocator &operator= (ServantLocator &&) = delete;
 
   PortableServer::Servant preinvoke (
     PortableServer::ObjectId const &oid,
@@ -57,7 +60,6 @@ public:
 
   bool error_status_;
 protected:
-  /// Destructor.
   ~ServantLocator () override;
 
 private:

@@ -13,7 +13,16 @@ public:
 
   MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
-  MessageImpl (::Message::AddrList &address, char const *user, char const *subject, char const *txt);
+  MessageImpl(
+    ::Message::AddrList &address,
+    char const* user,
+    char const* subject,
+    char const* txt
+    );
+  MessageImpl (MessageImpl const &) = delete;
+  MessageImpl (MessageImpl &&) = delete;
+  MessageImpl &operator= (MessageImpl const &) = delete;
+  MessageImpl &operator= (MessageImpl &&) = delete;
 
   ::CORBA::ValueBase *_copy_value () override;
 

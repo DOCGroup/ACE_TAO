@@ -63,6 +63,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Message_Queue : public ACE_Message_Queue_Base
 {
 public:
+  void operator= (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
+  ACE_Message_Queue (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
   friend class ACE_Message_Queue_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
   friend class ACE_Message_Queue_Reverse_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
 
@@ -111,6 +113,8 @@ public:
 
   /// Releases all resources from the message queue and marks it deactivated.
   ~ACE_Message_Queue () override;
+  ACE_Message_Queue (ACE_Message_Queue &&) = delete;
+  ACE_Message_Queue &operator= (ACE_Message_Queue &&) = delete;
 
   /**
    * Releases all resources from the message queue but does not mark it
@@ -626,11 +630,6 @@ protected:
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   ACE::Monitor_Control::Size_Monitor *monitor_;
 #endif
-
-private:
-  // = Disallow these operations.
-  void operator= (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
-  ACE_Message_Queue (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
 };
 
 /// Default thread-safe message queue type.
@@ -787,13 +786,17 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Dynamic_Message_Queue : public ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
+
+  void operator= (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
+  ACE_Dynamic_Message_Queue (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Strategy & message_strategy,
                              size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                              size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                              ACE_Notification_Strategy * = nullptr);
-
   /// Close down the message queue and release all resources.
   ~ACE_Dynamic_Message_Queue () override;
+  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue &&) = delete;
+  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue &&) = delete;
 
   /**
    * Detach all messages with status given in the passed flags from
@@ -900,11 +903,6 @@ protected:
   ACE_Dynamic_Message_Strategy &message_strategy_;
 
 private:
-  // = Disallow public access to these operations.
-
-  void operator= (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
-  ACE_Dynamic_Message_Queue (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
-
   // provide definitions for these (just call base class method),
   // but make them private so they're not accessible outside the class
 
@@ -1524,7 +1522,6 @@ public:
   ACE_Message_Queue_Ex_N (size_t high_water_mark = ACE_Message_Queue_Base::DEFAULT_HWM,
                           size_t low_water_mark = ACE_Message_Queue_Base::DEFAULT_LWM,
                           ACE_Notification_Strategy * ns = nullptr);
-
   /// Close down the message queue and release all resources.
   virtual ~ACE_Message_Queue_Ex_N ();
 

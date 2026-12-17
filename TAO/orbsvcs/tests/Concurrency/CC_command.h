@@ -28,6 +28,10 @@ class CC_Command
 {
  public:
   virtual ~CC_Command();
+  CC_Command (CC_Command const&) = delete;
+  CC_Command (CC_Command&&) = delete;
+  CC_Command& operator= (CC_Command const&) = delete;
+  CC_Command& operator= (CC_Command&&) = delete;
 
   /// Abstract execute method
   virtual int execute() = 0;
@@ -70,10 +74,7 @@ class CC_Command
 class CC_Start_Cmd : public CC_Command
 {
  public:
-  /// Constructor
   CC_Start_Cmd (char const *config_file_name);
-
-  /// Destructor
   ~CC_Start_Cmd() override;
 
   /// Start the child process. The current version does not wait for the
@@ -97,10 +98,7 @@ private:
 class CC_CreateLockSet_Cmd : public CC_Command
 {
  public:
-  /// Constructor
   CC_CreateLockSet_Cmd (char const *lock_set_name);
-
-  /// Destructor
   ~CC_CreateLockSet_Cmd () override;
 
   /// Executes the command, i.e. creates the lock set and binds the name
@@ -123,10 +121,8 @@ private:
 class CC_Lock_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
-  CC_Lock_Cmd(char const* lock_set_name, CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
+  CC_Lock_Cmd(char const *lock_set_name,
+              CosConcurrencyControl::lock_mode mode);
   ~CC_Lock_Cmd() override;
 
   /// Executes the command, i.e. looks up the lock set with the requested
@@ -152,10 +148,8 @@ private:
 class CC_UnLock_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
-  CC_UnLock_Cmd(char const* lock_set_name, CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
+  CC_UnLock_Cmd(char const *lock_set_name,
+                CosConcurrencyControl::lock_mode mode);
   ~CC_UnLock_Cmd() override;
 
   /**
@@ -184,10 +178,8 @@ private:
 class CC_TryLock_Cmd:public CC_Command
 {
  public:
-  /// Constructor
-  CC_TryLock_Cmd(char const* lock_set_name, CosConcurrencyControl::lock_mode mode);
-
-  /// Destructor
+  CC_TryLock_Cmd(char const *lock_set_name,
+                 CosConcurrencyControl::lock_mode mode);
   ~CC_TryLock_Cmd() override;
 
   /**
@@ -216,12 +208,9 @@ private:
 class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
-  /// Constructor
-  CC_ChangeMode_Cmd (char const* lock_set_name,
+  CC_ChangeMode_Cmd (char const *lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
-
-  /// Destructor
   ~CC_ChangeMode_Cmd() override;
 
   /**
@@ -254,10 +243,7 @@ private:
 class CC_Sleep_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
   CC_Sleep_Cmd(int seconds);
-
-  /// Destructor.
   ~CC_Sleep_Cmd() override;
 
   /// Executes the command.
@@ -280,10 +266,7 @@ class CC_Sleep_Cmd:public CC_Command
 class CC_Repeat_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
   CC_Repeat_Cmd(int times);
-
-  /// Destructor.
   ~CC_Repeat_Cmd() override;
 
   /// Executes the command.
@@ -305,10 +288,7 @@ class CC_Repeat_Cmd:public CC_Command
 class CC_Wait_Cmd:public CC_Command
 {
  public:
-  /// Constructor.
   CC_Wait_Cmd (char const *prompt);
-
-  /// Destructor.
   ~CC_Wait_Cmd() override;
 
   /// Executes the command.
@@ -331,10 +311,7 @@ private:
 class CC_Excep_Cmd : public CC_Command
 {
  public:
-  /// Constructor.
   CC_Excep_Cmd (char const *excep);
-
-  /// Destructor.
   ~CC_Excep_Cmd() override;
 
   /**
@@ -360,10 +337,7 @@ private:
 class CC_Dummy_Cmd: public CC_Command
 {
  public:
-  /// Constructor.
   CC_Dummy_Cmd();
-
-  /// Destructor.
   ~CC_Dummy_Cmd() override;
 
   /// Executes the command, i.e. does nothing.
@@ -383,10 +357,7 @@ class CC_Dummy_Cmd: public CC_Command
 class CC_Print_Cmd: public CC_Command
 {
 public:
-  /// Constructor.
   CC_Print_Cmd (char const *message);
-
-  /// Destructor.
   ~CC_Print_Cmd() override;
 
   /// Executes the command.
@@ -409,10 +380,7 @@ private:
 class CC_Lookup_Cmd:public CC_Command
 {
 public:
-  /// Constructor
   CC_Lookup_Cmd (char const *lock_set_name);
-
-  /// Destructor
   ~CC_Lookup_Cmd() override;
 
   /// Executes the command, i.e. looks up the lock set with the requested
@@ -436,10 +404,7 @@ private:
 class CC_CommandElem
 {
  public:
-  /// Constructor.
   CC_CommandElem (CC_Command *cmd, CC_CommandElem *next);
-
-  /// Destructor.
   ~CC_CommandElem();
 
   /// Returns a pointer to the command in this element
@@ -472,9 +437,11 @@ class CC_CommandList
 {
  public:
   CC_CommandList();
-
-  /// Destructor.
   ~CC_CommandList();
+  CC_CommandList (CC_CommandList const&) = delete;
+  CC_CommandList (CC_CommandList&&) = delete;
+  CC_CommandList& operator= (CC_CommandList const&) = delete;
+  CC_CommandList& operator= (CC_CommandList&&) = delete;
 
   /// Adds the command to the list
   int add(CC_Command *cmd);

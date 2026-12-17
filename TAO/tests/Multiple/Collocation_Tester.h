@@ -23,10 +23,12 @@ struct Quote
 class Collocation_Tester
 {
 public:
-  // -- Constructor/Destructors --
   Collocation_Tester (CORBA::Object_ptr object);
-
   ~Collocation_Tester ();
+  Collocation_Tester (Collocation_Tester const &) = delete;
+  Collocation_Tester (Collocation_Tester &&) = delete;
+  Collocation_Tester &operator= (Collocation_Tester const &) = delete;
+  Collocation_Tester &operator= (Collocation_Tester &&) = delete;
 
   // -- Command --
   /// Runs the test.

@@ -285,7 +285,6 @@ public:
   };
 
   ACE_WFMO_Reactor_Handler_Repository (ACE_WFMO_Reactor &wfmo_reactor);
-
   virtual ~ACE_WFMO_Reactor_Handler_Repository ();
 
   /// Initialize the repository of the appropriate @a size.
@@ -635,6 +634,8 @@ private:
 class ACE_Export ACE_WFMO_Reactor : public ACE_Reactor_Impl
 {
 public:
+  ACE_WFMO_Reactor (const ACE_WFMO_Reactor &) = delete;
+  ACE_WFMO_Reactor &operator = (const ACE_WFMO_Reactor &) = delete;
   friend class ACE_WFMO_Reactor_Handler_Repository;
   friend class ACE_WFMO_Reactor_Test;
 
@@ -702,6 +703,8 @@ public:
 
   /// Close down the ACE_WFMO_Reactor and release all of its resources.
   virtual ~ACE_WFMO_Reactor ();
+  ACE_WFMO_Reactor (ACE_WFMO_Reactor &&) = delete;
+  ACE_WFMO_Reactor &operator= (ACE_WFMO_Reactor &&) = delete;
 
   /// @name Event loop drivers
   /// @{
@@ -1351,10 +1354,6 @@ protected:
   /// This flag is used to keep track of whether we are actively handling
   /// events or not.
   sig_atomic_t deactivated_;
-
-private:
-  ACE_WFMO_Reactor (const ACE_WFMO_Reactor &) = delete;
-  ACE_WFMO_Reactor &operator = (const ACE_WFMO_Reactor &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

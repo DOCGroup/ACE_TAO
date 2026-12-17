@@ -202,7 +202,6 @@ public:
 #endif /* USING_QUANTIFY */
       }
   }
-
   ~stats ()
   {
     if (this->quantify_)
@@ -225,6 +224,10 @@ public:
                 this->test_name_));
     print_stats (elapsed_time);
   }
+  stats (stats const&) = delete;
+  stats& operator= (stats const&) = delete;
+  stats (stats&&) = delete;
+  stats& operator= (stats&&) = delete;
 
 private:
   // Profile timer

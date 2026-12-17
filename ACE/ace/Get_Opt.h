@@ -36,6 +36,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Get_Opt
 {
 public:
+  ACE_Get_Opt (const ACE_Get_Opt &) = delete;
+  ACE_Get_Opt &operator= (const ACE_Get_Opt &) = delete;
+  ACE_Get_Opt (ACE_Get_Opt &&) = delete;
+  ACE_Get_Opt &operator= (ACE_Get_Opt &&) = delete;
   /// Mutually exclusive ordering values.
   enum
   {
@@ -378,7 +382,6 @@ private:
     ACE_Get_Opt_Long_Option (ACE_TCHAR const *name,
                              int has_arg,
                              int val = 0);
-
     ~ACE_Get_Opt_Long_Option ();
 
     bool operator < (ACE_Get_Opt_Long_Option const &rhs);
@@ -419,11 +422,6 @@ private:
 
   /// Set last_option.
   void last_option (ACE_TString const &s);
-
-  ACE_Get_Opt (const ACE_Get_Opt &) = delete;
-  ACE_Get_Opt &operator= (const ACE_Get_Opt &) = delete;
-  ACE_Get_Opt (ACE_Get_Opt &&) = delete;
-  ACE_Get_Opt &operator= (ACE_Get_Opt &&) = delete;
 
 private:
   /// Holds the option string.

@@ -62,6 +62,11 @@ private:
 class TAO_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
+  TAO_Thread_Pool_Threads () = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
+  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
+  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads &&) = delete;
   explicit TAO_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
   /// Method executed when a thread is spawned.
@@ -80,12 +85,6 @@ protected:
 
   /// Lane to which this thread belongs to.
   TAO_Thread_Lane &lane_;
-
-private:
-  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads const &) = delete;
-  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads const &) = delete;
-  TAO_Thread_Pool_Threads (TAO_Thread_Pool_Threads &&) = delete;
-  TAO_Thread_Pool_Threads &operator= (TAO_Thread_Pool_Threads &&) = delete;
 };
 
 /**
@@ -99,19 +98,18 @@ private:
 class TAO_Dynamic_Thread_Pool_Threads : public TAO_Thread_Pool_Threads
 {
 public:
-  explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
-
-protected:
-  /// Do the real work
-  int run (TAO_ORB_Core &orb_core) override;
-
-private:
+  TAO_Dynamic_Thread_Pool_Threads () = delete;
   TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads const &) = delete;
   TAO_Dynamic_Thread_Pool_Threads &operator= (
     TAO_Dynamic_Thread_Pool_Threads const &) = delete;
   TAO_Dynamic_Thread_Pool_Threads (TAO_Dynamic_Thread_Pool_Threads &&) = delete;
   TAO_Dynamic_Thread_Pool_Threads &operator= (
     TAO_Dynamic_Thread_Pool_Threads &&) = delete;
+  explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
+
+protected:
+  /// Do the real work
+  int run (TAO_ORB_Core &orb_core) override;
 };
 
 class TAO_Thread_Pool;
@@ -134,7 +132,6 @@ public:
                    CORBA::ULong dynamic_threads,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
   ~TAO_Thread_Lane ();
 
   /// Open the lane.
@@ -256,6 +253,7 @@ class TAO_Thread_Pool_Manager;
 class TAO_RTCORBA_Export TAO_Thread_Pool
 {
 public:
+  TAO_Thread_Pool () = delete;
   /// Constructor (for pools without lanes).
   TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
                    CORBA::ULong id,
@@ -280,8 +278,11 @@ public:
                    CORBA::ULong max_request_buffer_size,
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
-
   ~TAO_Thread_Pool ();
+  TAO_Thread_Pool (TAO_Thread_Pool const &) = delete;
+  TAO_Thread_Pool &operator= (TAO_Thread_Pool const &) = delete;
+  TAO_Thread_Pool (TAO_Thread_Pool &&) = delete;
+  TAO_Thread_Pool &operator= (TAO_Thread_Pool &&) = delete;
 
   /// Open the pool.
   void open ();
@@ -352,7 +353,6 @@ class TAO_RTCORBA_Export TAO_Thread_Pool_Manager
 {
 public:
   explicit TAO_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_Thread_Pool_Manager ();
 
   /// Finalize the resources.

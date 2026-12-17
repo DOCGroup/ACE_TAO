@@ -17,8 +17,11 @@ public:
               Foo_ptr foo,
               Callback_ptr callback,
               bool         collocated = false);
-
   ~ClientTask() override;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask &operator= (ClientTask const &) = delete;
+  ClientTask &operator= (ClientTask &&) = delete;
 
   virtual int open(void* x = 0);
   int svc() override;

@@ -27,6 +27,10 @@ class Protocol_Manager
 public:
   Protocol_Manager ();
   virtual ~Protocol_Manager ();
+  Protocol_Manager (Protocol_Manager const &) = delete;
+  Protocol_Manager (Protocol_Manager &&) = delete;
+  Protocol_Manager &operator= (Protocol_Manager const &) = delete;
+  Protocol_Manager &operator= (Protocol_Manager &&) = delete;
 
   virtual int encode (char *packet, int &total_bytes) = 0;
   virtual int decode (char *packet, int &total_bytes) = 0;

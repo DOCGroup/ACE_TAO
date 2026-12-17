@@ -48,9 +48,12 @@ namespace CORBA
 class TAO_Notify_Serv_Export TAO_Notify_Event_Manager : public TAO_Notify_Refcountable
 {
 public:
-  using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Event_Manager>;
+  TAO_Notify_Event_Manager (TAO_Notify_Event_Manager const&) = delete;
+  TAO_Notify_Event_Manager& operator= (TAO_Notify_Event_Manager const&) = delete;
+  TAO_Notify_Event_Manager (TAO_Notify_Event_Manager&&) = delete;
+  TAO_Notify_Event_Manager& operator= (TAO_Notify_Event_Manager&&) = delete;
+  using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Event_Manager >;
   TAO_Notify_Event_Manager ();
-
   virtual ~TAO_Notify_Event_Manager ();
 
   void release() override;
@@ -103,11 +106,6 @@ protected:
   void un_publish (TAO_Notify_ProxyConsumer* proxy_consumer, TAO_Notify_EventTypeSeq const& seq, TAO_Notify_EventTypeSeq& last_seq);
 
 private:
-  TAO_Notify_Event_Manager (TAO_Notify_Event_Manager const&) = delete;
-  TAO_Notify_Event_Manager& operator= (TAO_Notify_Event_Manager const&) = delete;
-  TAO_Notify_Event_Manager (TAO_Notify_Event_Manager&&) = delete;
-  TAO_Notify_Event_Manager& operator= (TAO_Notify_Event_Manager&&) = delete;
-
   /// Consumer Map
   std::unique_ptr<TAO_Notify_Consumer_Map> consumer_map_;
 

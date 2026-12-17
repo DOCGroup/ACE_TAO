@@ -82,6 +82,7 @@ class AST_Type;
 class TAO_IDL_FE_Export UTL_ExceptList : public UTL_List
 {
 public:
+  UTL_ExceptList () = delete;
   UTL_ExceptList (AST_Type *s,
                   UTL_ExceptList *cdr);
 
@@ -120,6 +121,7 @@ class TAO_IDL_FE_Export UTL_ExceptlistActiveIterator
   : public UTL_ListActiveIterator
 {
 public:
+  UTL_ExceptlistActiveIterator () = delete;
   explicit UTL_ExceptlistActiveIterator (UTL_ExceptList *s);
 
   /// Get the current item.

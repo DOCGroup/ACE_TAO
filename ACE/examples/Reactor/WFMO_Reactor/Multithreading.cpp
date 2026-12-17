@@ -79,9 +79,11 @@ class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
 public:
   Task_Handler (size_t number_of_handles,
                 size_t concurrent_threads);
-
-  /// Destructor.
   ~Task_Handler () override;
+  Task_Handler (Task_Handler const &) = delete;
+  Task_Handler (Task_Handler &&) = delete;
+  Task_Handler &operator= (Task_Handler const &) = delete;
+  Task_Handler &operator= (Task_Handler &&) = delete;
 
   /// Called when object is removed from the ACE_Reactor
   int handle_close (ACE_HANDLE handle,

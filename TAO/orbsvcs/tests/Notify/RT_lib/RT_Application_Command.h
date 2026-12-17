@@ -24,9 +24,11 @@ class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_Application_Command : public
 {
 public:
   TAO_Notify_Tests_RT_Application_Command ();
-
-  /// Destructor
   ~TAO_Notify_Tests_RT_Application_Command () override;
+  TAO_Notify_Tests_RT_Application_Command (TAO_Notify_Tests_RT_Application_Command const&) = delete;
+  TAO_Notify_Tests_RT_Application_Command (TAO_Notify_Tests_RT_Application_Command&&) = delete;
+  TAO_Notify_Tests_RT_Application_Command& operator= (TAO_Notify_Tests_RT_Application_Command const&) = delete;
+  TAO_Notify_Tests_RT_Application_Command& operator= (TAO_Notify_Tests_RT_Application_Command&&) = delete;
 
   void handle_init () override;
 };

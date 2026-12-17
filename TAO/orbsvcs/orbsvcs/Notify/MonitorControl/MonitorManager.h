@@ -44,6 +44,10 @@ private:
   {
   public:
     ORBTask ();
+    ORBTask (ORBTask const&) = delete;
+    ORBTask (ORBTask&&) = delete;
+    ORBTask& operator= (ORBTask const&) = delete;
+    ORBTask& operator= (ORBTask&&) = delete;
     int svc () override;
 
     TAO_SYNCH_MUTEX mutex_;

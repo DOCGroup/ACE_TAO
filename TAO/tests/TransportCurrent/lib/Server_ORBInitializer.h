@@ -26,6 +26,10 @@ namespace Test
   public:
     Server_ORBInitializer (PortableInterceptor::ServerRequestInterceptor_ptr interceptor);
     ~Server_ORBInitializer () override;
+    Server_ORBInitializer (Server_ORBInitializer const &) = delete;
+    Server_ORBInitializer (Server_ORBInitializer &&) = delete;
+    Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;
+    Server_ORBInitializer &operator= (Server_ORBInitializer &&) = delete;
 
     void pre_init(PortableInterceptor::ORBInitInfo*) override;
 

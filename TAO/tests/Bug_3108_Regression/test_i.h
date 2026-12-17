@@ -6,8 +6,11 @@ class test_i :
 public POA_test
 {
 public:
-  /// Constructor.
   test_i (CORBA::ORB_ptr orb);
+  test_i (test_i const &) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i &&) = delete;
 
   /// Test method.
   CORBA::Long test_method () override;

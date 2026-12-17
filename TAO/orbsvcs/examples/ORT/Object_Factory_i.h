@@ -21,6 +21,10 @@ class Object_Factory_i : public virtual POA_Gateway::Object_Factory
  public:
   Object_Factory_i (CORBA::ORB_ptr orb,
                     PortableServer::POA_ptr gateway_poa);
+  Object_Factory_i (Object_Factory_i const &) = delete;
+  Object_Factory_i (Object_Factory_i &&) = delete;
+  Object_Factory_i &operator= (Object_Factory_i const &) = delete;
+  Object_Factory_i &operator= (Object_Factory_i &&) = delete;
 
   CORBA::Object_ptr
     create_object (char const *interface_repository_id,

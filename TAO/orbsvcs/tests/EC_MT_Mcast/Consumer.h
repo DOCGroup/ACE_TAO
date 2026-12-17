@@ -15,6 +15,10 @@ class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
   Consumer ();
+  Consumer (Consumer const&) = delete;
+  Consumer (Consumer&&) = delete;
+  Consumer& operator= (Consumer const&) = delete;
+  Consumer& operator= (Consumer&&) = delete;
   // Constructor
 
   /// Connects to the Event Channel.

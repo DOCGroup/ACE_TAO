@@ -28,6 +28,10 @@ class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Worker (IManager *manager) : manager_(manager) { }
+  Worker (Worker const &) = delete;
+  Worker (Worker &&) = delete;
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
 
   int svc () override
   {
@@ -93,6 +97,10 @@ public:
   {
     ACE_TRACE ("Manager::Manager");
   }
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   int svc () override
   {

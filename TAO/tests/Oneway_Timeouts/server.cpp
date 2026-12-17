@@ -33,8 +33,11 @@ public:
   {
     this->start_ = ACE_High_Res_Timer::gettimeofday_hr ();
   }
-
   ~Tester_i () override = default;
+  Tester_i (Tester_i const &) = delete;
+  Tester_i &operator= (Tester_i const &) = delete;
+  Tester_i (Tester_i &&) = delete;
+  Tester_i &operator= (Tester_i &&) = delete;
 
   void test (CORBA::Long id) override
   {

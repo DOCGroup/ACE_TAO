@@ -35,6 +35,10 @@ class TAO_DIOP_Connection_Handler;
 class TAO_Strategies_Export TAO_DIOP_Endpoint : public TAO_Endpoint
 {
 public:
+  TAO_DIOP_Endpoint (TAO_DIOP_Endpoint const &) = delete;
+  TAO_DIOP_Endpoint &operator= (TAO_DIOP_Endpoint const &) = delete;
+  TAO_DIOP_Endpoint (TAO_DIOP_Endpoint &&) = delete;
+  TAO_DIOP_Endpoint &operator= (TAO_DIOP_Endpoint &&) = delete;
   friend class TAO_DIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
@@ -54,7 +58,6 @@ public:
   TAO_DIOP_Endpoint (char const *host,
                      CORBA::UShort port,
                      CORBA::Short priority);
-
   ~TAO_DIOP_Endpoint () override = default;
 
   // See Endpoint.h for the base interface.
@@ -97,11 +100,6 @@ public:
   /// @}
 
 private:
-  TAO_DIOP_Endpoint (TAO_DIOP_Endpoint const &) = delete;
-  TAO_DIOP_Endpoint &operator= (TAO_DIOP_Endpoint const &) = delete;
-  TAO_DIOP_Endpoint (TAO_DIOP_Endpoint &&) = delete;
-  TAO_DIOP_Endpoint &operator= (TAO_DIOP_Endpoint &&) = delete;
-
   /// Helper method for setting INET_Addr.
   int set (ACE_INET_Addr const &addr,
            int use_dotted_decimal_addresses);

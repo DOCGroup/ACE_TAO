@@ -36,11 +36,13 @@ namespace TAO_Notify
 class TAO_Notify_Serv_Export Random_File : public ACE_FILE
 {
 public:
-  /// The constructor.
-  Random_File ();
-
+  Random_File();
   /// The destructor, which closes the open file.
-  ~Random_File ();
+  ~Random_File();
+  Random_File (Random_File const &) = delete;
+  Random_File (Random_File &&) = delete;
+  Random_File &operator= (Random_File const &) = delete;
+  Random_File &operator= (Random_File &&) = delete;
 
   /// Open a file with default permissions.
   bool open(ACE_TCHAR const* filename, size_t block_size = 512);

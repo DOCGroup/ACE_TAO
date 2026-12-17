@@ -29,6 +29,10 @@ class ACE_Svc_Export Event_Channel : public ACE_Event_Handler
 public:
   Event_Channel ();
   ~Event_Channel () override;
+  Event_Channel (Event_Channel const &) = delete;
+  Event_Channel (Event_Channel &&) = delete;
+  Event_Channel &operator= (Event_Channel const &) = delete;
+  Event_Channel &operator= (Event_Channel &&) = delete;
 
   /// Open the channel.
   virtual int open (void * = nullptr);

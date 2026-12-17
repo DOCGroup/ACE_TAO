@@ -10,9 +10,12 @@ class  Test_Simple_Test_i
 public:
   //Constructor
   Test_Simple_Test_i ();
-
   //Destructor
   ~Test_Simple_Test_i () override;
+  Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;
+  Test_Simple_Test_i (Test_Simple_Test_i &&) = delete;
+  Test_Simple_Test_i &operator= (Test_Simple_Test_i const &) = delete;
+  Test_Simple_Test_i &operator= (Test_Simple_Test_i &&) = delete;
 
   void test_method (::CORBA::ULong &error_count) override;
 };
@@ -24,6 +27,10 @@ class Hello
 public:
   Hello (CORBA::ORB_ptr orb,
          ACE_thread_t thr_id);
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
 
   // = The skeleton methods
   void test_basic_arg (::CORBA::Long basic) override;

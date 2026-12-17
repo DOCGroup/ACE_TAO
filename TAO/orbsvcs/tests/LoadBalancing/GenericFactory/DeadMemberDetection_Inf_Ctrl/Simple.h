@@ -14,7 +14,10 @@ class Simple
 {
 public:
   Simple (int server_id);
-  /// Constructor
+  Simple (Simple const &) = delete;
+  Simple &operator= (Simple const &) = delete;
+  Simple (Simple &&) = delete;
+  Simple &operator= (Simple &&) = delete;
 
   /// Default _non_existent: always returns false.
   CORBA::Boolean _non_existent () override;
