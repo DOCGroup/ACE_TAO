@@ -163,7 +163,7 @@ protected:
   /// Handle signal events.
   SIG_HANDLER sig_handler_;
 
-  /// Keeps track of whether we need to delete the handler in the
+  /// Whether the destructor deletes the handler.
   int delete_handler_;
 
   // = Get/set underlying handle.
