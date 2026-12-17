@@ -12,7 +12,7 @@ main_orb (void *)
     {
       int argc = 0;
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       orb->destroy ();
     }

@@ -288,7 +288,7 @@ TAO_ETCL_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
 TAO_ETCL_Literal_Constraint
 TAO_ETCL_Literal_Constraint::operator+ (TAO_ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -316,7 +316,7 @@ TAO_ETCL_Literal_Constraint::operator+ (TAO_ETCL_Literal_Constraint const &rhs)
 TAO_ETCL_Literal_Constraint
 TAO_ETCL_Literal_Constraint::operator- (TAO_ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -344,7 +344,7 @@ TAO_ETCL_Literal_Constraint::operator- (TAO_ETCL_Literal_Constraint const &rhs)
 TAO_ETCL_Literal_Constraint
 TAO_ETCL_Literal_Constraint::operator* (TAO_ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -372,7 +372,7 @@ TAO_ETCL_Literal_Constraint::operator* (TAO_ETCL_Literal_Constraint const &rhs)
 TAO_ETCL_Literal_Constraint
 TAO_ETCL_Literal_Constraint::operator/ (TAO_ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type widest_type = this->widest_type (rhs);
+  Literal_Type const widest_type = this->widest_type (rhs);
 
   switch (widest_type)
     {
@@ -427,13 +427,13 @@ Literal_Type
 TAO_ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 {
   Literal_Type rhs_type = rhs.expr_type ();
-  Literal_Type return_value = rhs_type;
+  Literal_Type const return_value = rhs_type;
 
   if (rhs_type == ACE_ETCL_COMPONENT)
     {
       TAO_ETCL_Literal_Constraint const &actual =
         dynamic_cast<TAO_ETCL_Literal_Constraint const &> (rhs);
-      CORBA::TypeCode_var tc = actual.any_->type ();
+      CORBA::TypeCode_var const tc = actual.any_->type ();
       rhs_type = TAO_ETCL_Literal_Constraint::comparable_type (tc.in ());
       return return_value;
     }

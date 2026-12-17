@@ -166,7 +166,7 @@ int TextListener::play_message (ACE_FILE_Addr &addr)
     ACE_ERROR_RETURN
       ((LM_ERROR, ACE_TEXT ("Invalid message type %d\n"),
         type->get_codec ()), -1);
-  int rval = this->play_message (temp);
+  int const rval = this->play_message (temp);
   file->remove ();
   return rval;
 }

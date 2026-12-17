@@ -82,14 +82,14 @@ Server<Servant>::init (char const *servant_name,
   this->argc_ = argc;
   this->argv_ = argv;
 
-  int retval = this->parse_args ();
+  int const retval = this->parse_args ();
 
   if (retval != 0)
     {
       return retval;
     }
 
-  CORBA::ORB_var orb = this->orb_manager_.orb ();
+  CORBA::ORB_var const orb = this->orb_manager_.orb ();
 
   // Stash our ORB pointer for later reference.
   this->servant_.orb (orb.in ());

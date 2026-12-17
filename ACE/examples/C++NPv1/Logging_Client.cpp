@@ -102,7 +102,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (!gets (user_input))
       break;
 
-    ACE_Time_Value now (ACE_OS::gettimeofday ());
+    ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
     log_record.msg_data (user_input);
     if (logging_client.send (log_record) == -1)
@@ -119,7 +119,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (!cin || cin.eof ()) break;
 
-    ACE_Time_Value now (ACE_OS::gettimeofday ());
+    ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
     log_record.msg_data (user_input.c_str ());
     if (logging_client.send (log_record) == -1)

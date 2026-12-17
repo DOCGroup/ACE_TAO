@@ -10,7 +10,7 @@
 #include "helper.h"
 #include "ace/OS_NS_ctype.h"
 
-const CORBA::ULong TEST_BUFSIZE = 128;
+CORBA::ULong constexpr TEST_BUFSIZE = 128;
 
 Generator::Generator ()
 {

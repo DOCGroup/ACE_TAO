@@ -63,7 +63,7 @@ Sig_Handler::Sig_Handler ()
   // internal demuxing table, but doesn't cause it to dispatch the
   // event handler directly.  Instead, we use the signal handler to do
   // this.
-  ACE_Reactor_Mask mask = ACE_Event_Handler::NULL_MASK;
+  ACE_Reactor_Mask const mask = ACE_Event_Handler::NULL_MASK;
   if (ACE_Reactor::instance ()->register_handler (this, mask) == -1)
     ACE_ERROR ((LM_ERROR,
                 "%p\n%a",
@@ -232,7 +232,7 @@ int
 STDIN_Handler::handle_input (ACE_HANDLE handle)
 {
   char buf[BUFSIZ];
-  ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
+  ssize_t const n = ACE_OS::read (handle, buf, sizeof buf);
 
   switch (n)
     {
@@ -252,7 +252,7 @@ STDIN_Handler::handle_input (ACE_HANDLE handle)
       break;
     default:
       {
-        ssize_t result = ACE::write_n (ACE_STDOUT, buf, n);
+        ssize_t const result = ACE::write_n (ACE_STDOUT, buf, n);
 
         if (result != n)
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -361,7 +361,7 @@ Message_Handler::handle_input (ACE_HANDLE)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config daemon (argv [0]);
+  ACE_Service_Config const daemon (argv [0]);
 
   // Optionally start the alarm.
   if (argc > 1)

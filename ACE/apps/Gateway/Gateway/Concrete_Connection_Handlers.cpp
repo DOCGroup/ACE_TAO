@@ -24,7 +24,7 @@ Consumer_Handler::handle_input (ACE_HANDLE)
   // Do not set FAILED state at here, just at real failed place.
 
   char buf[BUFSIZ];
-  ssize_t received = this->peer ().recv (buf, sizeof buf);
+  ssize_t const received = this->peer ().recv (buf, sizeof buf);
 
   switch (received)
     {
@@ -65,7 +65,7 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
   // Event_List and ask the ACE_Reactor to inform us (via
   // handle_output()) when it is possible to try again.
 
-  ssize_t n = this->send (event);
+  ssize_t const n = this->send (event);
 
   if (n == -1)
     {
@@ -117,7 +117,7 @@ Consumer_Handler::send (ACE_Message_Block *event)
               event->length (),
               this->connection_id ()));
 
-  ssize_t len = event->length ();
+  ssize_t const len = event->length ();
   ssize_t n = this->peer ().send (event->rd_ptr (), len);
 
   if (n <= 0)
@@ -684,7 +684,7 @@ Thr_Consumer_Handler::svc ()
            // satisfy original design.
            )
         {
-          ACE_Time_Value tv (this->timeout ());
+          ACE_Time_Value const tv (this->timeout ());
 
           ACE_ERROR ((LM_ERROR,
                       "(%t) reattempting connection, sec = %d\n",
@@ -798,7 +798,7 @@ Thr_Supplier_Handler::svc ()
            // satisfy original design.
            )
         {
-          ACE_Time_Value tv (this->timeout ());
+          ACE_Time_Value const tv (this->timeout ());
           ACE_ERROR ((LM_ERROR,
                       "(%t) reattempting connection, sec = %d\n",
                       tv.sec ()));

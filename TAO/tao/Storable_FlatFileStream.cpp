@@ -248,7 +248,7 @@ TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
   ACE_UNUSED_ARG (start);
   ACE_UNUSED_ARG (len);
 #else
-  bool shared = std::strcmp(mode_.c_str(), "r") == 0;
+  bool const shared = std::strcmp(mode_.c_str(), "r") == 0;
   result = -1;
   bool retry = false;
   for (int attempts = this->retry_on_ebadf_ ? 2 : 1;
@@ -751,7 +751,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
       dir = rpath;
     }
   size_t match = 0;
-  size_t dirlen = std::strlen(dir);
+  size_t const dirlen = std::strlen(dir);
   struct mntent *ent = nullptr;
   char const *fname = "/etc/mtab";
   FILE *mt = ::setmntent(fname,"r");

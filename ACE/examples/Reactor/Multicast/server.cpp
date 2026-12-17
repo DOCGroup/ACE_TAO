@@ -61,8 +61,8 @@ private:
   int last_sequence_number_;
 };
 
-static const char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
-static const int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
+static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
+static constexpr int UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 static constexpr int DURATION = 5;
 
 ACE_HANDLE

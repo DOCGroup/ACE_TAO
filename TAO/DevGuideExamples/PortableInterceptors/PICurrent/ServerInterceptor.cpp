@@ -3,8 +3,8 @@
 #include "ace/OS_NS_string.h"
 #include <iostream>
 
-const IOP::ServiceId service_id = 0xdeed;
-const unsigned int num_allowed_users = 4;
+constexpr IOP::ServiceId service_id = 0xdeed;
+constexpr unsigned int num_allowed_users = 4;
 static char const* allowed_users[num_allowed_users+1] =
   {"Ron Klein", "Scott Case", "Mark Hodge", "Greg Black", nullptr};
 char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
@@ -48,7 +48,7 @@ ServerInterceptor::receive_request (
   std::cout << "Calling receive_request()." << std::endl;
 
   if (ri->target_is_a(restricted_interfaces[0])){
-    IOP::ServiceId id = service_id;
+    IOP::ServiceId const id = service_id;
     // Check that the request service context can be retrieved.
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (id);

@@ -17,8 +17,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Client_ORBInitializer,
                   -1);  // No exceptions yet!
 
-  PortableInterceptor::ORBInitializer_var initializer_var1 = initializer1;
-  PortableInterceptor::ORBInitializer_var initializer_var2 = initializer2;
+  PortableInterceptor::ORBInitializer_var const initializer_var1 = initializer1;
+  PortableInterceptor::ORBInitializer_var const initializer_var2 = initializer2;
 
   try
     {
@@ -26,7 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (initializer_var2.in ());
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
     }
   catch (CORBA::NO_MEMORY const &)
     {

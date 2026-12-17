@@ -76,7 +76,7 @@ ACE_Token_Manager::get_token (ACE_Token_Proxy *proxy,
 
   ACE_GUARD (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_);
 
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
 
   if (collection_.find (name, proxy->token_) == -1)
     // We did not find one in the collection.
@@ -225,7 +225,7 @@ ACE_Token_Manager::release_token (ACE_Tokens *&token)
     {
       // No one has the token, so we can delete it and remove it from
       // our collection.  First, let's get it from the collection.
-      TOKEN_NAME token_name (token->name ());
+      TOKEN_NAME const token_name (token->name ());
 
       ACE_Tokens *temp {};
 

@@ -121,7 +121,7 @@ setup_policies (CORBA::ORB_ptr orb, test_ptr object)
   else
     {
       policy_list.length (1);
-      TimeBase::TimeT rt_timeout = 10 * 1000 * timeout;
+      TimeBase::TimeT const rt_timeout = 10 * 1000 * timeout;
 
       CORBA::Any rt_timeout_any;
       rt_timeout_any <<= rt_timeout;
@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -181,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (IOR);
 
       // Try to narrow the object reference to a <test> reference.
-      test_var test_object_no_policy = test::_narrow (object.in ());
+      test_var const test_object_no_policy = test::_narrow (object.in ());
 
       // Setup buffering and timeout
       test_var test_object = setup_policies (orb.in (),
@@ -232,7 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (shutdown_server)
         {
           ACE_DEBUG ((LM_DEBUG,"client killing server\n"));
-          long now = ACE_OS::gettimeofday ().msec ();
+          long const now = ACE_OS::gettimeofday ().msec ();
           test_object_no_policy->shutdown (now);
         }
 

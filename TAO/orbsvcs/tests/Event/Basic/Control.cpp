@@ -8,8 +8,8 @@
 #include "orbsvcs/Event/EC_Event_Channel.h"
 #include "orbsvcs/Event/EC_Default_Factory.h"
 
-const int event_type = 20;
-const int event_source = 10;
+constexpr int event_type = 20;
+constexpr int event_source = 10;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

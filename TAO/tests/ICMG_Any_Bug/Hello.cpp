@@ -18,7 +18,7 @@ Hello::get_helloworld ()
   PortableServer::ObjectId_var id =
     this->poa_->activate_object (hello_world);
 
-  CORBA::Object_var object = this->poa_->id_to_reference (id.in ());
+  CORBA::Object_var const object = this->poa_->id_to_reference (id.in ());
 
   Test::HelloWorld_var hw = Test::HelloWorld::_narrow (object.in ());
   return hw._retn ();

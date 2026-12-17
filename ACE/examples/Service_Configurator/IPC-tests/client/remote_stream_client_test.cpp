@@ -61,7 +61,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   parse_args (argc, argv);
-  ACE_INET_Addr sa (port_number, host_name);
+  ACE_INET_Addr const sa (port_number, host_name);
   void *cp {};
   char buf[BUFSIZ];
   int n;

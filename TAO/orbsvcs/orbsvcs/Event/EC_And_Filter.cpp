@@ -55,7 +55,7 @@ TAO_EC_And_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin (); i != end; ++i)
     {
-      int n = (*i)->filter (event, qos_info);
+      int const n = (*i)->filter (event, qos_info);
       if (n == 0)
       {
         return 0;
@@ -78,7 +78,7 @@ TAO_EC_And_Filter::filter_nocopy (RtecEventComm::EventSet& event,
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin (); i != end; ++i)
     {
-      int n = (*i)->filter_nocopy (event, qos_info);
+      int const n = (*i)->filter_nocopy (event, qos_info);
       if (n == 0)
       {
         return 0;
@@ -126,7 +126,7 @@ TAO_EC_And_Filter::max_event_size () const
        i != end;
        ++i)
     {
-      CORBA::ULong c = (*i)->max_event_size ();
+      CORBA::ULong const c = (*i)->max_event_size ();
       if (n < c)
       {
         n = c;

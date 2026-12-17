@@ -60,8 +60,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       options.command_line (ACE_TEXT ("%s a"), argv[0]);
       ACE_Process processa, processb;
 
-      pid_t pida = processa.spawn (options);
-      pid_t pidb = processb.spawn (options);
+      pid_t const pida = processa.spawn (options);
+      pid_t const pidb = processb.spawn (options);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Spawned processes; pids %d:%d\n"),

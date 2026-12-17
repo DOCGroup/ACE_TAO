@@ -294,7 +294,7 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
                         int ops)
 {
   int result;
-  ACE_Select_Reactor_Handle_Set preserved_handle_set = handle_set;
+  ACE_Select_Reactor_Handle_Set const preserved_handle_set = handle_set;
 
   // Call regular bit_ops
   if ((result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops)) == -1)
@@ -492,7 +492,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_QtReactor::remove_handler_i");
 
-  int result = ACE_Select_Reactor::remove_handler_i (handle, mask);
+  int const result = ACE_Select_Reactor::remove_handler_i (handle, mask);
   // Destroy notifiers only when there is no handler for the handle.
   if ( !ACE_Select_Reactor::find_handler( handle ) )
     {

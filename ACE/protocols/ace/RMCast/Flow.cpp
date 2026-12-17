@@ -24,7 +24,7 @@ namespace ACE_RMCast
   {
     if (Data const* data = static_cast<Data const*> (m->find (Data::id)))
     {
-      ACE_Time_Value now_time (ACE_OS::gettimeofday ());
+      ACE_Time_Value const now_time (ACE_OS::gettimeofday ());
 
       Lock l (mutex_);
       sample_bytes_ += data->size ();
@@ -35,7 +35,7 @@ namespace ACE_RMCast
       }
       else
       {
-        ACE_Time_Value delta (now_time - sample_start_time_);
+        ACE_Time_Value const delta (now_time - sample_start_time_);
 
         if (delta > ACE_Time_Value (0, 2000))
         {
@@ -53,19 +53,19 @@ namespace ACE_RMCast
           !ACE::is_equal (current_tput_, 0.0) &&
           current_tput_ > cap_tput_)
       {
-        double dev = (current_tput_ - cap_tput_) / current_tput_;
+        double const dev = (current_tput_ - cap_tput_) / current_tput_;
 
         // cerr << "deviation: " << dev << endl;
 
         // Cap decay algorithm.
         //
         {
-          ACE_Time_Value delta (now_time - nak_time_);
+          ACE_Time_Value const delta (now_time - nak_time_);
 
-          unsigned long msec = delta.msec ();
+          unsigned long const msec = delta.msec ();
 
-          double x = msec / -16000.0;
-          double y = 1.0 * exp (x);
+          double const x = msec / -16000.0;
+          double const y = 1.0 * exp (x);
           cap_tput_ = cap_tput_ / y;
 
           // cerr << "cap decay: " << cap_tput_ << " bytes/usec" << endl;
@@ -103,7 +103,7 @@ namespace ACE_RMCast
         //     << " for " << nak->count () << " sns." << endl;
 
 
-        ACE_Time_Value nak_time (ACE_OS::gettimeofday ());
+        ACE_Time_Value const nak_time (ACE_OS::gettimeofday ());
 
         Lock l (mutex_);
 

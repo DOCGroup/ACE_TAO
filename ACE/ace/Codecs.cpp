@@ -19,11 +19,11 @@ namespace
      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   // The padding character used in the encoding
-  ACE_Byte const pad = '=';
+  constexpr ACE_Byte pad = '=';
 
   // Number of columns per line of encoded output (Can have a maximum
   // value of 76).
-  int const max_columns = 72;
+  constexpr int max_columns = 72;
 }
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

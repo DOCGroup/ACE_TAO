@@ -121,7 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Sample_History history (niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
       CORBA::Request_var *request;
       ACE_NEW_RETURN (request, CORBA::Request_var[burst], 1);
@@ -150,14 +150,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               CORBA::ULongLong retval;
               if ((request[j]->return_value () >>= retval) == 1)
                 {
-                  ACE_hrtime_t now = ACE_OS::gethrtime ();
+                  ACE_hrtime_t const now = ACE_OS::gethrtime ();
                   history.sample (ACE_HRTIME_TO_U64(now) - retval);
                 }
             }
         }
       delete[] request;
 
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

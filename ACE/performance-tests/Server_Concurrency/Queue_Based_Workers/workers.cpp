@@ -76,7 +76,7 @@ Worker_Task::svc ()
   for (;;)
     {
       ACE_Message_Block *mb {};
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -167,7 +167,7 @@ IO_Task::svc ()
   // Data messages.
   while (number_of_messages > 0)
     {
-      ACE_hrtime_t start_of_burst = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start_of_burst = ACE_OS::gethrtime ();
 
       for (i = 1;
            i <= burst_size && number_of_messages > 0;
