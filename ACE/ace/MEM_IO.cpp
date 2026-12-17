@@ -185,6 +185,7 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
   //  size_t baselen = ACE_OS::strlen (basename);
 
   // Build the semaphore and mutex names.
+  // FIXME: Check that the generated names fit in their buffers.
   ACE_OS::strcpy (server_sema, basename);
   ACE_OS::strcat (server_sema, ACE_TEXT ("_sema_to_server"));
   ACE_OS::strcpy (client_sema, basename);

@@ -145,7 +145,7 @@ public:
   ssize_t sendv_n (const iovec iov[],
                    int n) const;
 
-  /// Receive an @c iovec of size @a n to the file.
+  /// On POSIX, calls readv() once and may read fewer bytes than requested.
   ssize_t recvv_n (iovec iov[],
                    int n) const;
 

@@ -75,7 +75,7 @@ public:
 #endif /* ACE_HAS_THREADS */
 
 private:
-  /// errno_ and lineno_ are thread-specific data, so they need no lock.
+  // errno_ and lineno_ are thread-specific data, so they need no lock.
   int errno_ {};
   int lineno_ {};
 

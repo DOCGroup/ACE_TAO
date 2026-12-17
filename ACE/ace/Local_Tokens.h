@@ -228,7 +228,7 @@ public:
 #endif /* ACE_NO_TSS_TOKENS */
 
 private:
-  /// Arguments passed to the ACE_TPQ_Entry constructor in make_TSS_TYPE.
+  // Arguments passed to the ACE_TPQ_Entry constructor in make_TSS_TYPE.
 
   /// Proxy.
   ACE_Token_Proxy const *proxy_;

@@ -30,7 +30,7 @@ protected:
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
-  /// representing @c constraints from the tokens returned by it.
+  /// representing @a preferences from the tokens returned by it.
   int build_tree (char const *preferences);
 
   static int is_empty_string (char const* str);

@@ -57,7 +57,7 @@ public:
   /// Pass the q event to the @c Consumer.
   void push (Event_Comm::Event const &event) override;
 
-  /// Disconnect the @a Consumer from the @a Notifier, giving it the
+  /// Disconnect the @c Consumer from the @c Notifier, giving it the
   /// @a reason.
   void disconnect (char const *reason) override;
 

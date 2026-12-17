@@ -936,6 +936,7 @@ public:
                                  ACE_Notification_Strategy * = nullptr);
 
   /// Factory method for a dynamically prioritized (by time to deadline) ACE_Dynamic_Message_Queue
+  /// The optional notification strategy is notified when queue conditions change.
   /// @param hwm The high water mark for queued messages.
   /// @param lwm The low water mark for queued messages.
   /// @param static_bit_field_mask Default mask for 10 low-order static bits.
@@ -952,6 +953,7 @@ public:
                                    u_long dynamic_priority_offset =  0x200000UL);
 
   /// Factory method for a dynamically prioritized (by laxity) ACE_Dynamic_Message_Queue
+  /// The optional notification strategy is notified when queue conditions change.
   /// @param hwm The high water mark for queued messages.
   /// @param lwm The low water mark for queued messages.
   /// @param static_bit_field_mask Default mask for 10 low-order static bits.

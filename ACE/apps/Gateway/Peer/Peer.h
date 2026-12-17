@@ -181,7 +181,7 @@ private:
   /// Factor out common code for initializing the @c Peer_Acceptor.
   int open_acceptor (u_short port);
 
-  /// Handler used by the acceptor. Peer_Acceptor::close() calls its destroy() method.
+  /// Handler allocated once by the acceptor. close() calls its destroy() method.
   Peer_Handler *peer_handler_ {};
 
   /// Our acceptor addr.
@@ -217,10 +217,10 @@ private:
   /// Factor out common code for initializing the @c Peer_Connector.
   int open_connector (Peer_Handler *&ph, u_short port);
 
-  /// Manually allocated handler; ACE_Connector and the reactor use it while connected.
+  /// Consumer handler connected to a gatewayd.
   Peer_Handler *consumer_peer_handler_ {};
 
-  /// Manually allocated handler; ACE_Connector and the reactor use it while connected.
+  /// Supplier handler connected to a gatewayd.
   Peer_Handler *supplier_peer_handler_ {};
 };
 
