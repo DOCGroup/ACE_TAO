@@ -90,7 +90,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
       CORBA::Octet *buffer =
         CORBA::OctetSeq::allocbuf (username_size + 1);
 
-      ACE_OS::memcpy (buffer,
+      std::memcpy (buffer,
                       username,
                       username_size + 1);
 

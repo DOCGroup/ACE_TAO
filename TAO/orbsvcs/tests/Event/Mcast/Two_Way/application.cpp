@@ -223,7 +223,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
 
   // Get hostname & process id, i.e., identity of this application.
   pid_t pid = ACE_OS::getpid ();
-  ACE_OS::memcpy (this->hostname_and_pid_,
+  std::memcpy (this->hostname_and_pid_,
                   &pid,
                   sizeof (pid));
 
@@ -430,7 +430,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
 
           this->heartbeats_[size].pid = pid;
           this->heartbeats_[size].total = 1;
-          ACE_OS::memcpy (this->heartbeats_[size].hostname,
+          std::memcpy (this->heartbeats_[size].hostname,
                           host,
                           ACE_OS::strlen (host) + 1);
         }

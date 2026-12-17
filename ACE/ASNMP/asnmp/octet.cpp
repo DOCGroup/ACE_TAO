@@ -63,7 +63,7 @@ int copy_octet_smi(SmiVALUE& smi, int size, char const *src, int& valid_flag)
     delete [] smi.value.string.ptr;
 
   ACE_NEW_RETURN(smi.value.string.ptr, SmiBYTE[size], 1);
-  ACE_OS::memcpy( smi.value.string.ptr, src, size);
+  std::memcpy( smi.value.string.ptr, src, size);
   smi.value.string.len = size;
   valid_flag = 1;
   return 0;
@@ -325,9 +325,9 @@ OctetStr &OctetStr::operator+= (char const *a)
   // total len of octet
   nlen =  slen + (size_t) smival.value.string.len;
   ACE_NEW_RETURN(tmp, SmiBYTE [ nlen], *this);
-  ACE_OS::memcpy ( tmp, smival.value.string.ptr,
+  std::memcpy ( tmp, smival.value.string.ptr,
                    (size_t) smival.value.string.len);
-  ACE_OS::memcpy( tmp + smival.value.string.len, a, (size_t) slen);
+  std::memcpy( tmp + smival.value.string.len, a, (size_t) slen);
   // delete the original
   if ( smival.value.string.ptr )
      reset_octet_smi(smival);
@@ -350,9 +350,9 @@ OctetStr &OctetStr::operator+= (OctetStr const &octetstr)
   nlen =  slen + (size_t) smival.value.string.len;
   // get mem needed
   ACE_NEW_RETURN(tmp, SmiBYTE[ nlen], *this);
-  ACE_OS::memcpy ( tmp, smival.value.string.ptr,
+  std::memcpy ( tmp, smival.value.string.ptr,
                    (size_t) smival.value.string.len);
-  ACE_OS::memcpy( tmp + smival.value.string.len, octetstr.data(),
+  std::memcpy( tmp + smival.value.string.len, octetstr.data(),
                   (size_t) slen);
   if ( smival.value.string.ptr )
       reset_octet_smi(smival);
@@ -367,7 +367,7 @@ OctetStr& OctetStr::operator+=( const char c)
     SmiBYTE  *tmp;
     // get the memory needed plus one extra byte
     ACE_NEW_RETURN(tmp, SmiBYTE[ smival.value.string.len + 1], *this);
-    ACE_OS::memcpy ( tmp, smival.value.string.ptr,
+    std::memcpy ( tmp, smival.value.string.ptr,
                 (size_t) smival.value.string.len); // len of original
     tmp[ smival.value.string.len ] = c;         // assign in byte
     if ( smival.value.string.ptr )      // delete the original
@@ -478,7 +478,7 @@ char const *OctetStr::to_string ()
 
   ACE_NEW_RETURN(output_buffer, char[smival.value.string.len + 1], "");
   if (smival.value.string.len)
-    ACE_OS::memcpy(output_buffer, smival.value.string.ptr,
+    std::memcpy(output_buffer, smival.value.string.ptr,
                    (int) smival.value.string.len);
   output_buffer[smival.value.string.len] = '\0';
   return output_buffer;

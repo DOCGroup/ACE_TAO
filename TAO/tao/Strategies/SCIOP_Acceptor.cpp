@@ -298,7 +298,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
   ACE_NEW_RETURN(tmp_host, char[hostname_length + 1], -1);
   tmp_host_auto.reset(tmp_host);
-  ACE_OS::memcpy (tmp_host, address, hostname_length);
+  std::memcpy (tmp_host, address, hostname_length);
   tmp_host[hostname_length] = '\0';
 
   // There may be multiple hostnames.  Parse them.

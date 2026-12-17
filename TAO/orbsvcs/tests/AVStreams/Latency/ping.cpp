@@ -7,6 +7,7 @@
 #include "ace/Stats.h"
 #include "ace/Throughput_Stats.h"
 #include <memory>
+#include <cstring>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("ping.ior");
 char const *protocol = "RTP/UDP";
@@ -233,7 +234,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
               return 0;
             }
 
-          ACE_OS::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
+          std::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
 
           ACE_hrtime_t now = ACE_OS::gethrtime ();
           if (recv_base == 0)

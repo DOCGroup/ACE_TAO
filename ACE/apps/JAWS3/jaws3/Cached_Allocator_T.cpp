@@ -2,13 +2,14 @@
 #define JAWS_CACHED_ALLOCATOR_T_CPP
 
 #include "jaws3/Cached_Allocator_T.h"
+#include <cstring>
 
 template <class T, class ACE_LOCK> char *
 JAWS_Cached_Allocator<T, ACE_LOCK>::get_next_pool (char *pool)
 {
   char *next {};
   char *next_indirect = pool + (this->pool_size_);
-  ACE_OS::memcpy (&next, next_indirect, sizeof (char *));
+  std::memcpy (&next, next_indirect, sizeof (char *));
   return next;
 }
 
@@ -16,7 +17,7 @@ template <class T, class ACE_LOCK> void
 JAWS_Cached_Allocator<T, ACE_LOCK>::set_next_pool (char *pool, char *next_pool)
 {
   char *next_indirect = pool + (this->pool_size_);
-  ACE_OS::memcpy (next_indirect, &next_pool, sizeof (char *));
+  std::memcpy (next_indirect, &next_pool, sizeof (char *));
 }
 
 template <class T, class ACE_LOCK> void

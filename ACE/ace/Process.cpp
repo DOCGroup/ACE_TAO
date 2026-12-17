@@ -1029,7 +1029,7 @@ ACE_Process_Options::setenv_i (ACE_TCHAR *assignment,
     return -1;
 
   // Copy the new environment string.
-  ACE_OS::memcpy (environment_buf_ + environment_buf_index_,
+  std::memcpy (environment_buf_ + environment_buf_index_,
                   assignment,
                   len * sizeof (ACE_TCHAR));
 

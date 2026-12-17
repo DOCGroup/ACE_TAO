@@ -7,6 +7,7 @@
 #include "ace/OS_NS_string.h"
 #include <algorithm>
 #include <memory>
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/String_Base.inl"
@@ -142,7 +143,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
       this->buf_len_ = new_buf_len;
       this->release_ = true;
       this->len_ = len;
-      ACE_OS::memcpy (this->rep_, s, len * sizeof (ACE_CHAR_T));
+      std::memcpy (this->rep_, s, len * sizeof (ACE_CHAR_T));
       this->rep_[len] = 0;
     }
   else // Case 2. No memory allocation is necessary.
@@ -173,7 +174,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
         }
       else
         {
-          ACE_OS::memcpy (this->rep_, s, len * sizeof (ACE_CHAR_T));
+          std::memcpy (this->rep_, s, len * sizeof (ACE_CHAR_T));
           this->rep_[len] = 0;
           this->len_ = len;
         }
@@ -224,7 +225,7 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_B
     if (this->buf_len_ >= this->len_ + slen + 1)
     {
       // Copy in data from new string.
-      ACE_OS::memcpy (this->rep_ + this->len_, s, slen * sizeof (ACE_CHAR_T));
+      std::memcpy (this->rep_ + this->len_, s, slen * sizeof (ACE_CHAR_T));
     }
     else // case 2. Memory reallocation is needed
     {
@@ -237,9 +238,9 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_B
         static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
 
       // Copy memory from old string into new string.
-      ACE_OS::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));
+      std::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));
 
-      ACE_OS::memcpy (t + this->len_, s, slen * sizeof (ACE_CHAR_T));
+      std::memcpy (t + this->len_, s, slen * sizeof (ACE_CHAR_T));
 
       if (this->buf_len_ != 0 && this->release_)
         {

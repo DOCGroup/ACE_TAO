@@ -88,7 +88,7 @@ ACE_Message_Block::copy (char const *buf, size_t n)
     }
   else
     {
-      (void) ACE_OS::memcpy (this->wr_ptr (),
+      (void) std::memcpy (this->wr_ptr (),
                              buf,
                              n);
       this->wr_ptr (n);
@@ -114,7 +114,7 @@ ACE_Message_Block::copy (char const *buf)
     }
   else
     {
-      (void) ACE_OS::memcpy (this->wr_ptr (),
+      (void) std::memcpy (this->wr_ptr (),
                              buf,
                              buflen);
       this->wr_ptr (buflen);
@@ -227,7 +227,7 @@ ACE_Data_Block::size (size_t length)
                             static_cast<char *> (this->allocator_strategy_->malloc (length)),
                             -1);
 
-      ACE_OS::memcpy (buf,
+      std::memcpy (buf,
                       this->base_,
                       this->cur_size_);
       if (ACE_BIT_DISABLED (this->flags_,
@@ -667,7 +667,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
       size_t const wr_offset = mb.wr_ptr_ - (start - mb.base ());
 
       // Copy wr_offset amount of data in to <this->data_block>
-      (void) ACE_OS::memcpy (this->wr_ptr (),
+      (void) std::memcpy (this->wr_ptr (),
                              start,
                              wr_offset);
 
@@ -1156,7 +1156,7 @@ ACE_Data_Block::clone (ACE_Message_Block::Message_Flags mask) const
   // new block by only copying cur_size_ bytes.
   if (nb != nullptr)
     {
-      ACE_OS::memcpy (nb->base_,
+      std::memcpy (nb->base_,
                       this->base_,
                       this->cur_size_);
     }

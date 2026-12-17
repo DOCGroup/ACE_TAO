@@ -8,6 +8,7 @@
 #include "tao/TSS_Resources.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -40,7 +41,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           guid.length (sizeof(size_t));
 
           size_t temp = ++TAO_RTScheduler_Current::guid_counter;
-          ACE_OS::memcpy (guid.get_buffer (),
+          std::memcpy (guid.get_buffer (),
                           &temp,
                           sizeof(size_t));
 
@@ -321,12 +322,12 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
   RTScheduling::Current::IdType guid;
   guid.length (sizeof (size_t));
-  ACE_OS::memcpy (guid.get_buffer (),
+  std::memcpy (guid.get_buffer (),
                   guid_var->get_buffer (),
                   sizeof (size_t));
 
   size_t id;
-  ACE_OS::memcpy (&id,
+  std::memcpy (&id,
                   guid.get_buffer (),
                   guid.length ());
 

@@ -353,7 +353,7 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
 
       // Extract out just the host part of the address.
       size_t len = port_separator_loc - address;
-      ACE_OS::memcpy (tmp_host, address, len);
+      std::memcpy (tmp_host, address, len);
       tmp_host[len] = '\0';
 
       specified_hostname = tmp_host;

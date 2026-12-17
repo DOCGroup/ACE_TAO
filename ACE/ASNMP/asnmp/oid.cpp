@@ -67,7 +67,7 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
     ACE_NEW(ptr, char [size]);
 
     // sz should be in StrToOid?
-    ACE_OS::memcpy( (void *)ptr, dotted_oid_string, size);
+    std::memcpy( (void *)ptr, dotted_oid_string, size);
   }
 
   size_t byte_counter;
@@ -181,7 +181,7 @@ void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
     delete [] smival.value.oid.ptr;
 
   ACE_NEW(smival.value.oid.ptr, SmiUINT32[ oid_len]);
-  ACE_OS::memcpy((SmiLPBYTE) smival.value.oid.ptr,
+  std::memcpy((SmiLPBYTE) smival.value.oid.ptr,
                  (SmiLPBYTE) raw_oid,
                  (size_t) (oid_len * sizeof(SmiUINT32)));
   smival.value.oid.len = oid_len;
@@ -431,7 +431,7 @@ Oid& Oid::operator+=( Oid const &o)
   ACE_NEW_RETURN(new_oid,
         SmiUINT32[ smival.value.oid.len + o.smival.value.oid.len], *this);
   if (smival.value.oid.ptr) {
-    ACE_OS::memcpy((SmiLPBYTE) new_oid,
+    std::memcpy((SmiLPBYTE) new_oid,
                    (SmiLPBYTE) smival.value.oid.ptr,
                    (size_t) (smival.value.oid.len*sizeof(SmiUINT32)));
 
@@ -441,7 +441,7 @@ Oid& Oid::operator+=( Oid const &o)
   // out with the old, in with the new...
   smival.value.oid.ptr = new_oid;
 
-  ACE_OS::memcpy((SmiLPBYTE) &new_oid[smival.value.oid.len],
+  std::memcpy((SmiLPBYTE) &new_oid[smival.value.oid.len],
                  (SmiLPBYTE) o.smival.value.oid.ptr,
                  (size_t) (o.smival.value.oid.len*sizeof(SmiUINT32)));
 
@@ -556,7 +556,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
   // TODO: make tmp autoptr type delete [] temp to prevent leak
 
   // copy in the temp data
-  ACE_OS::memcpy((SmiLPBYTE) dstOid->ptr, (SmiLPBYTE) temp,
+  std::memcpy((SmiLPBYTE) dstOid->ptr, (SmiLPBYTE) temp,
          (size_t) (index*sizeof(SmiUINT32)));
 
   // set the len of the oid
@@ -577,7 +577,7 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
     return -1;
 
   // copy source to destination
-  ACE_OS::memcpy((SmiLPBYTE) dstOid->ptr,
+  std::memcpy((SmiLPBYTE) dstOid->ptr,
                  (SmiLPBYTE) srcOid->ptr,
                  (size_t) (srcOid->len * sizeof(SmiUINT32)));
 

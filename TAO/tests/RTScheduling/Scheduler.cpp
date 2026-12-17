@@ -2,6 +2,7 @@
 #include "tao/ORB.h"
 #include "ace/Atomic_Op.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
+#include <cstring>
 
 TAO_Scheduler::TAO_Scheduler (CORBA::ORB_ptr orb)
 {
@@ -96,7 +97,7 @@ TAO_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
   srv_con.context_id = Client_Interceptor::SchedulingInfo;
   srv_con.context_data.length (sizeof (size_t));
   RTScheduling::Current::IdType_var id = this->current_->id ();
-  ACE_OS::memcpy (srv_con.context_data.get_buffer (),
+  std::memcpy (srv_con.context_data.get_buffer (),
                   id->get_buffer (),
                   sizeof (size_t));
   request_info->add_request_service_context (srv_con,
@@ -117,7 +118,7 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
       serv_cxt = request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
 
       size_t gu_id;
-      ACE_OS::memcpy (&gu_id,
+      std::memcpy (&gu_id,
                       serv_cxt->context_data.get_buffer (),
                       serv_cxt->context_data.length ());
 
@@ -130,7 +131,7 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                RTScheduling::Current::IdType);
 
       guid->length (sizeof (size_t));
-      ACE_OS::memcpy (guid->get_buffer (),
+      std::memcpy (guid->get_buffer (),
                       serv_cxt->context_data.get_buffer (),
                       sizeof (size_t));
 

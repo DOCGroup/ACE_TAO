@@ -185,7 +185,7 @@ TAO_ECG_Complex_Address_Server::get_address (
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(src_addr.get_addr());
-      ACE_OS::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr,&in6->sin6_addr,16);
       v6.port = src_addr.get_port_number();
       addr.v6_addr (v6);
       return;

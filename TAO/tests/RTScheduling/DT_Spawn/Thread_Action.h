@@ -3,6 +3,7 @@
 
 #include "tao/RTScheduling/RTScheduler.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/SString.h"
 
@@ -39,7 +40,7 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
 
   size_t count = 0;
   RTScheduling::Current::IdType_var id = tmp->current->id ();
-  ACE_OS::memcpy (&count,
+  std::memcpy (&count,
                   id->get_buffer (),
                   id->length ());
 

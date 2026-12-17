@@ -3,6 +3,7 @@
 #include "tao/ORB.h"
 #include "Thread_Action.h"
 #include "ace/Thread_Manager.h"
+#include <cstring>
 #include "ace/SString.h"
 
 int
@@ -72,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       size_t count = 0;
       RTScheduling::Current::IdType_var id = current->id ();
-      ACE_OS::memcpy (&count,
+      std::memcpy (&count,
                       id->get_buffer (),
                       id->length ());
 

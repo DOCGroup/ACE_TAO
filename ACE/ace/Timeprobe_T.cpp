@@ -2,6 +2,7 @@
 #define ACE_TIMEPROBE_T_CPP
 
 #include "ace/config-all.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -154,7 +155,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::increase_size (u_long size)
 
       if (this->max_size_ > 0)
         {
-          ACE_OS::memcpy (temp,
+          std::memcpy (temp,
                           this->timeprobes_,
                           this->max_size_ * sizeof (ACE_timeprobe_t));
 

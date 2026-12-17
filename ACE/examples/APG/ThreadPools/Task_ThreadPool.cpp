@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/OS_NS_string.h"
@@ -43,7 +44,7 @@ private:
   {
     ACE_TRACE ("Workers::process_message");
     int msgId;
-    ACE_OS::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
+    std::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
     mb->release ();
 
     ACE_DEBUG ((LM_DEBUG,
@@ -129,7 +130,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       ACE_NEW_RETURN
         (mb, ACE_Message_Block(sizeof(int)), -1);
 
-      ACE_OS::memcpy (mb->wr_ptr (), &i, sizeof(int));
+      std::memcpy (mb->wr_ptr (), &i, sizeof(int));
 
       ACE_OS::sleep (tv);
 

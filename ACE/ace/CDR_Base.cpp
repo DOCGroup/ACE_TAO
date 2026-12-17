@@ -512,7 +512,7 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
   char *start = ACE_ptr_align_binary (db->base (),
                                       ACE_CDR::MAX_ALIGNMENT);
 
-  ACE_OS::memcpy (start, mb->rd_ptr (), mb_len);
+  std::memcpy (start, mb->rd_ptr (), mb_len);
   mb->data_block (db);
 
   // Setting the data block on the mb resets the read and write
@@ -641,13 +641,13 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
             }
         }
 #if defined (ACE_LITTLE_ENDIAN)
-      ACE_OS::memcpy (rhs_ptr, this->ld, sizeof (this->ld));
+      std::memcpy (rhs_ptr, this->ld, sizeof (this->ld));
       ACE_CDR::swap_16 (rhs_ptr, this->ld);
 #endif
     }
   else
     {
-      ACE_OS::memcpy(this->ld,
+      std::memcpy(this->ld,
                      reinterpret_cast<char const*> (std::addressof (rhs)), sizeof (rhs));
     }
   return *this;
@@ -740,7 +740,7 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
     }
   else
     {
-      ACE_OS::memcpy(lhs_ptr, this->ld, sizeof (ret));
+      std::memcpy(lhs_ptr, this->ld, sizeof (ret));
     }
 
   // This bit of code is unnecessary.  However, this code is
@@ -945,7 +945,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_octets (Octet const *array, int len,
   unsigned int scale)
 {
   Fixed f;
-  ACE_OS::memcpy (f.value_ + 16 - len, array, len);
+  std::memcpy (f.value_ + 16 - len, array, len);
   ACE_OS::memset (f.value_, 0, 16 - len);
   f.scale_ = static_cast<Octet> (scale);
 

@@ -1,5 +1,6 @@
 #include "ace/OS_NS_string.h"
 #include <memory>
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -75,7 +76,7 @@ ACE_INLINE void
 ACE_Active_Map_Manager_Key::decode (void const *data)
 {
   // Copy the information from the user buffer into the key.
-  ACE_OS::memcpy (std::addressof (this->key_data_),
+  std::memcpy (std::addressof (this->key_data_),
                   data,
                   sizeof this->key_data_);
 }
@@ -84,7 +85,7 @@ ACE_INLINE void
 ACE_Active_Map_Manager_Key::encode (void *data) const
 {
   // Copy the key data to the user buffer.
-  ACE_OS::memcpy (data,
+  std::memcpy (data,
                   std::addressof (this->key_data_),
                   sizeof this->key_data_);
 }

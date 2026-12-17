@@ -45,6 +45,7 @@
 #include "asnmp/snmp.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Global_Macros.h"
+#include <cstring>
 
 /*
  * parse_int - pulls a long out of an ASN int type.
@@ -329,7 +330,7 @@ u_char * asn1::parse_string( u_char     *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)string, (char *)bufp,  static_cast<int> (asn_length));
+  std::memcpy((char *)string, (char *)bufp,  static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -368,7 +369,7 @@ u_char * asn1::build_string( u_char *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((u_char *)data,(u_char *)string, strlength);
+  std::memcpy((u_char *)data,(u_char *)string, strlength);
   *datalength -= strlength;
   return data + strlength;
 }
@@ -495,7 +496,7 @@ u_char * asn1::parse_length( u_char *data,
       return nullptr;
     }
     // fixed
-    ACE_OS::memcpy((char *)length, (char *)data + 1, (int)lengthbyte);
+    std::memcpy((char *)length, (char *)data + 1, (int)lengthbyte);
     *length = ACE_NTOHL(*length);
     *length >>= (8 * ((sizeof *length) - lengthbyte));
     return data + lengthbyte + 1;
@@ -700,7 +701,7 @@ u_char *asn1::build_objid( u_char *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)data, (char *)buf,  asnlength);
+  std::memcpy((char *)data, (char *)buf,  asnlength);
   *datalength -= asnlength;
   return data + asnlength;
 }
@@ -809,7 +810,7 @@ u_char *asn1::parse_bitstring( u_char *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)string,(char *)bufp,  static_cast<int> (asn_length));
+  std::memcpy((char *)string,(char *)bufp,  static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -850,7 +851,7 @@ u_char *asn1::build_bitstring( u_char *data,
     return nullptr;
   }
   // fixed
-  ACE_OS::memcpy((char *)data,(char *)string, strlength);
+  std::memcpy((char *)data,(char *)string, strlength);
   *datalength -= strlength;
   return data + strlength;
 }
@@ -1078,7 +1079,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
   ACE_NEW(vars->name, oid[(name_length)]);
 
   // fixed
-  ACE_OS::memcpy((char *)vars->name,(char *)name, name_length * sizeof(oid));
+  std::memcpy((char *)vars->name,(char *)name, name_length * sizeof(oid));
   vars->name_length = name_length;
 
   // hook in the SMI value
@@ -1105,7 +1106,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.string,
                 u_char[(unsigned)smival->value.string.len]);
         vars->val_len = (int) smival->value.string.len;
-        ACE_OS::memcpy( (u_char *) vars->val.string,
+        std::memcpy( (u_char *) vars->val.string,
                        (u_char *) smival->value.string.ptr,
                        static_cast<unsigned> (smival->value.string.len));
       }
@@ -1117,7 +1118,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->type = (u_char) smival->syntax;
         vars->val_len = (int) smival->value.oid.len * sizeof(oid);
         ACE_NEW(vars->val.objid, oid[(unsigned)vars->val_len]);
-        ACE_OS::memcpy((u_long *)vars->val.objid,
+        std::memcpy((u_long *)vars->val.objid,
                        (u_long *)smival->value.oid.ptr,
                        static_cast<unsigned> (vars->val_len));
       }
@@ -1133,7 +1134,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.integer, long);
         vars->val_len = sizeof(long);
         templong = (long) smival->value.uNumber;
-        ACE_OS::memcpy( (long*) vars->val.integer,
+        std::memcpy( (long*) vars->val.integer,
                        (long*) &templong,
                        sizeof(long));
       }
@@ -1146,7 +1147,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.integer, long);
         vars->val_len = sizeof(long);
         templong = (long) smival->value.sNumber;
-        ACE_OS::memcpy( (long*) vars->val.integer,
+        std::memcpy( (long*) vars->val.integer,
                        (long*) &templong,
                        sizeof(long));
       }
@@ -1158,7 +1159,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->type = ( u_char) smival->syntax;
         ACE_NEW(vars->val.counter64, counter64);
         vars->val_len = sizeof(struct counter64);
-        ACE_OS::memcpy( (struct counter64*) vars->val.counter64,
+        std::memcpy( (struct counter64*) vars->val.counter64,
                        (SmiLPCNTR64) &(smival->value.hNumber),
                        sizeof( SmiCNTR64));
       }
@@ -1352,7 +1353,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
   {
     return -1;
   }
-  ACE_OS::memcpy( (char *)cp, (char *)packet,totallength);
+  std::memcpy( (char *)cp, (char *)packet,totallength);
   totallength += cp - buf;
 
   length = *out_length;
@@ -1457,7 +1458,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  ACE_OS::memcpy((char *)cp, (char *)buf, totallength);
+  std::memcpy((char *)cp, (char *)buf, totallength);
   totallength += cp - packet;
 
   length = SNMP_MSG_LENGTH;
@@ -1474,7 +1475,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  ACE_OS::memcpy((char *)cp, (char *)packet, totallength);
+  std::memcpy((char *)cp, (char *)packet, totallength);
   totallength += cp - buf;
 
   length = *out_length;
@@ -1494,7 +1495,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  ACE_OS::memcpy((char *)cp, (char *)buf, totallength);
+  std::memcpy((char *)cp, (char *)buf, totallength);
   totallength += cp - packet;
   *out_length = totallength;
 
@@ -1621,7 +1622,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   }
 
   // copy the returned community name
-  ACE_OS::memcpy( (u_char *) community_name,
+  std::memcpy( (u_char *) community_name,
                  (u_char *) community,
                  community_length);
   community_len = (long) community_length;
@@ -1691,7 +1692,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                    oid[pdu->enterprise_length*sizeof(oid)],-1);
 
     // fixed
-    ACE_OS::memcpy((char *)pdu->enterprise,(char *)objid,
+    std::memcpy((char *)pdu->enterprise,(char *)objid,
                    pdu->enterprise_length * sizeof(oid));
 
     // get source address
@@ -1768,7 +1769,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     ACE_NEW_RETURN(op, oid[(unsigned)vp->name_length * sizeof(oid)], -1);
 
     // fixed
-    ACE_OS::memcpy((char *)op, (char *)objid, vp->name_length * sizeof(oid));
+    std::memcpy((char *)op, (char *)objid, vp->name_length * sizeof(oid));
     vp->name = op;
 
     len = SNMP_MSG_LENGTH;
@@ -1807,7 +1808,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
       ACE_NEW_RETURN(vp->val.objid, oid[(unsigned)vp->val_len*sizeof(oid)], -1);
 
       // fixed
-      ACE_OS::memcpy((char *)vp->val.objid,
+      std::memcpy((char *)vp->val.objid,
                      (char *)objid,
                      vp->val_len * sizeof(oid));
       break;

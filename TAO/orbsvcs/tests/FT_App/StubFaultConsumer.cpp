@@ -51,7 +51,7 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
             char[repNameLen + 1]);
           if ( this->replicaIorBuffer_ != nullptr)
           {
-            ACE_OS::memcpy(this->replicaIorBuffer_, repNames, repNameLen+1);
+            std::memcpy(this->replicaIorBuffer_, repNames, repNameLen+1);
 
             // tokenize the string on ','
             // into iorReplicaFiles_

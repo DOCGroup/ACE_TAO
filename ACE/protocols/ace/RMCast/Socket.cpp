@@ -23,6 +23,7 @@
 
 #include "Socket.h"
 #include <memory>
+#include <cstring>
 
 /*
 #include <iostream>
@@ -224,7 +225,7 @@ namespace ACE_RMCast
 
       ssize_t r (static_cast<ssize_t> (d->size () < s ? d->size () : s));
 
-      ACE_OS::memcpy (buf, d->buf (), r);
+      std::memcpy (buf, d->buf (), r);
 
       return r;
     }

@@ -430,7 +430,7 @@ namespace ACE_TMCast
               throw Group::InsufficienSpace ();
             }
 
-            ACE_OS::memcpy (msg, data->payload (), data->size ());
+            std::memcpy (msg, data->payload (), data->size ());
 
             return data->size ();
           }

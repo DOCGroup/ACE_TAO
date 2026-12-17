@@ -15,6 +15,7 @@
 #include "CrashPoint.h"
 #include "StateUpdate.h"
 #include "ReplicaController.h"
+#include <cstring>
 
 
 // State slot.
@@ -293,7 +294,7 @@ ReplicaController::send_reply (
        mb != nullptr;
        mb = mb->cont ())
   {
-    ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+    std::memcpy (buf, mb->rd_ptr (), mb->length ());
     buf += mb->length ();
   }
 
@@ -356,7 +357,7 @@ ReplicaController::send_reply (
            mb != nullptr;
            mb = mb->cont ())
       {
-        ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+        std::memcpy (buf, mb->rd_ptr (), mb->length ());
         buf += mb->length ();
       }
     }

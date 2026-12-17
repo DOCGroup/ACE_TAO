@@ -220,17 +220,17 @@ ICP_get (unsigned long   id, char const *attr, void *          value, size_t len
     } else if (std::strcmp(attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
-        ACE_OS::memcpy(
+        std::memcpy(
             value, &pos->second.nominal_temp,
             (std::min)(len, sizeof(pos->second.nominal_temp))
         );
     } else if (std::strcmp (attr, "temperature") == 0) {
         long temp = actual_temp(pos);
-        ACE_OS::memcpy(value, &temp, (std::min) (len, sizeof(temp)));
+        std::memcpy(value, &temp, (std::min) (len, sizeof(temp)));
     } else if (std::strcmp (attr, "MIN_TEMP") == 0) {
-        ACE_OS::memcpy(value, &MIN_TEMP, (std::min) (len, sizeof(MIN_TEMP)));
+        std::memcpy(value, &MIN_TEMP, (std::min) (len, sizeof(MIN_TEMP)));
     } else if (std::strcmp (attr, "MAX_TEMP") == 0) {
-        ACE_OS::memcpy(value, &MAX_TEMP, (std::min) (len, sizeof(MAX_TEMP)));
+        std::memcpy(value, &MAX_TEMP, (std::min) (len, sizeof(MAX_TEMP)));
     } else {
         return -1;                          // No such attribute
     }
@@ -264,7 +264,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
         short temp;
-        ACE_OS::memcpy(&temp, value, sizeof(temp));
+        std::memcpy(&temp, value, sizeof(temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
             return -1;
         pos->second.nominal_temp = temp;

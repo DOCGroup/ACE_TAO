@@ -37,7 +37,7 @@ Log_Wrapper::open (const int port, char const *mcast_addr)
   if ((host_info = ACE_OS::gethostbyname (host_data.nodename)) == 0)
     return -1;
   else
-    ACE_OS::memcpy ((char *) std::addressof (this->log_msg_.host),
+    std::memcpy ((char *) std::addressof (this->log_msg_.host),
                     (char *) host_info->h_addr,
                     host_info->h_length);
 

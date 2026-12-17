@@ -15,6 +15,7 @@
 #include "tao/CDR.h"
 #include "testC.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 static int
 test_write_octet (TAO_OutputCDR &cdr,
@@ -216,7 +217,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Long l = 0xdeadbeef;
       for (int i = 0; i < hi / static_cast<int> (sizeof (l)); ++i)
         {
-          ACE_OS::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
+          std::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
         }
 
       if (run (buf, hi,

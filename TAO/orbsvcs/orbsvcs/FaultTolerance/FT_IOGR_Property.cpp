@@ -9,6 +9,7 @@
 #include "tao/CDR.h"
 
 #include <memory>
+#include <cstring>
 #include "tao/debug.h"
 
 #if !defined (__ACE_INLINE__)
@@ -221,7 +222,7 @@ TAO_FT_IOGR_Property::set_primary (
        mb != nullptr;
        mb = mb->cont ())
     {
-      ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+      std::memcpy (buf, mb->rd_ptr (), mb->length ());
       buf += mb->length ();
     }
 
@@ -278,7 +279,7 @@ TAO_FT_IOGR_Property::encode_properties (
        i != nullptr;
        i = i->cont ())
     {
-      ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
+      std::memcpy (buf, i->rd_ptr (), i->length ());
       buf += i->length ();
     }
 

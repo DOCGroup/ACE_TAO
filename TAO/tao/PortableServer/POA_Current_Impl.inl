@@ -1,4 +1,5 @@
 #include "tao/SystemException.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -31,7 +32,7 @@ namespace TAO
           this->object_id_.length (id_size);
 
           // Get the buffer and copy the new object id in it's place.
-          ACE_OS::memcpy (this->object_id_.get_buffer (),
+          std::memcpy (this->object_id_.get_buffer (),
                           id.get_buffer (), id_size);
         }
       else

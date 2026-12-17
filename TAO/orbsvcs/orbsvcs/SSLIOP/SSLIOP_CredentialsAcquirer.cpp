@@ -48,7 +48,7 @@ TAO_SSLIOP_PASSWORD_CALLBACK_NAME (char *buf,
       // Truncate the password if necessary.
       copy_len = (copy_len > size) ? size : copy_len;
 
-      ACE_OS::memcpy (buf, password, copy_len);
+      std::memcpy (buf, password, copy_len);
 
       // NULL terminate the truncated password.
       if (copy_len > size)

@@ -2,6 +2,7 @@
 
 #include "TestAddrServer.h"
 #include "tao/SystemException.h"
+#include <cstring>
 
 TestAddrServer_i::TestAddrServer_i (const ACE_INET_Addr& addr,
                                     const ACE_INET_Addr& addr6)
@@ -51,7 +52,7 @@ TestAddrServer_i::get_address (RtecEventComm::EventHeader const& h,
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(addr.get_addr());
-      ACE_OS::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr,&in6->sin6_addr,16);
       v6.port = addr.get_port_number ();
       outaddr.v6_addr (v6);
       return;

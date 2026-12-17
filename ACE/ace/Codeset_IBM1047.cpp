@@ -8,6 +8,7 @@
  */
 
 #include "ace/Codeset_IBM1047.h"
+#include <cstring>
 
 #if defined (ACE_HAS_EBCDIC)
 
@@ -183,7 +184,7 @@ ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out, ACE_CDR::Char const *
   char *buf {};
   if (this->adjust (out, len, 1, buf) == 0)
     {
-      ACE_OS::memcpy (buf, x, len);
+      std::memcpy (buf, x, len);
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         buf[i] = from_IBM1047[buf[i]];
@@ -325,7 +326,7 @@ ACE_ISO8859_IBM1047::write_char_array (ACE_OutputCDR &out,
 
   if (this->adjust (out, len, 1, buf) == 0)
     {
-      ACE_OS::memcpy (buf, x, len);
+      std::memcpy (buf, x, len);
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         buf[i] = to_IBM1047[buf[i]];

@@ -4,6 +4,7 @@
 #define ACE_RMCAST_PROTOCOL_H
 
 #include <memory>
+#include <cstring>
 #include "ace/Bound_Ptr.h"
 
 #include "ace/Vector_T.h"
@@ -551,7 +552,7 @@ namespace ACE_RMCast
       if (size_)
       {
         buf_ = reinterpret_cast<char*> (operator new (capacity_));
-        ACE_OS::memcpy (buf_, buf, size_);
+        std::memcpy (buf_, buf, size_);
       }
 
       Profile::size (calculate_size ());
@@ -582,7 +583,7 @@ namespace ACE_RMCast
       if (size_)
       {
         buf_ = reinterpret_cast<char*> (operator new (capacity_));
-        ACE_OS::memcpy (buf_, d.buf_, size_);
+        std::memcpy (buf_, d.buf_, size_);
       }
 
       Profile::size (calculate_size ());

@@ -757,7 +757,7 @@ namespace { // helpers for vsnprintf_emulation
       if (n == 0)
         return;
       size_t const m = n > this->avail_ ? this->avail_ : n;
-      ACE_OS::memcpy (this->buf_, s, m);
+      std::memcpy (this->buf_, s, m);
       this->buf_ += m;
       this->avail_ -= m;
       this->written_ += n;

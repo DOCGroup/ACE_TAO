@@ -4,6 +4,7 @@
 #include "ace/Mem_Map.h"
 #include "ace/Log_Msg.h"
 #include "IO_Test.h"
+#include <cstring>
 
 #if !defined(ACE_WIN32)
 
@@ -221,7 +222,7 @@ Mmap2_Test::run_test (int iterations,
       this->tm_.start ();
 
       while (--iterations >= 0)
-        ACE_OS::memcpy (dst, src, size);
+        std::memcpy (dst, src, size);
 
       this->tm_.stop ();
     }

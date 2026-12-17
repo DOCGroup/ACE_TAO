@@ -29,7 +29,7 @@ ServerIORInterceptor::establish_components (
 
   CORBA::Octet *buf = myTag.component_data.get_buffer();
 
-  ACE_OS::memcpy (buf, permission, len + 1);
+  std::memcpy (buf, permission, len + 1);
 
   // add tagged component
   info->add_ior_component (myTag);

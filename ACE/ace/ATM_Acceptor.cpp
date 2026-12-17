@@ -1,4 +1,5 @@
 #include "ace/ATM_Acceptor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_ATM)
 
@@ -54,7 +55,7 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
   }
 
   laddr = static_cast<struct sockaddr_atm *> (local_addr.get_addr ());
-  ACE_OS::memcpy ((void *)& (laddr -> satm_number),
+  std::memcpy ((void *)& (laddr -> satm_number),
  (void *)&addr,
                  ATM_ADDR_SIZE - 1);
 

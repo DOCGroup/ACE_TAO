@@ -4,6 +4,7 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -123,7 +124,7 @@ ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst,
     delete_rep_ (false)
 {
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
-  ACE_OS::memcpy (this->rep_, src, bytes);
+  std::memcpy (this->rep_, src, bytes);
 }
 
 u_long

@@ -10,6 +10,7 @@
 
 #include "wchar_reference.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
@@ -63,7 +64,7 @@ void
 wchar_reference::assign_warray (short key,
                                 ACE_OS::WChar *warray)
 {
-  ACE_OS::memcpy(warray,
+  std::memcpy(warray,
                  wchar_reference::ref_warray[key],
                  10*(sizeof(ACE_OS::WChar))
                  );

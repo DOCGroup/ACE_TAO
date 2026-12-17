@@ -5,6 +5,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/ARGV.inl"
@@ -387,7 +388,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
             {
               len = ACE_OS::strlen (arg->arg_);
               // Copy the argument into buf_
-              ACE_OS::memcpy ((void *) ptr,
+              std::memcpy ((void *) ptr,
                               (const void *) (arg->arg_),
                               len * sizeof (CHAR_TYPE));
               // Move the pointer down.
@@ -399,7 +400,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
         {
           len = ACE_OS::strlen (arg->arg_);
           // Copy the argument into buf_
-          ACE_OS::memcpy ((void *) ptr,
+          std::memcpy ((void *) ptr,
                           (const void *) (arg->arg_),
                           len * sizeof (CHAR_TYPE));
           // Move the pointer down.

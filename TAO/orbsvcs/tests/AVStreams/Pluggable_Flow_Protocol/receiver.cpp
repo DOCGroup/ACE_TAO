@@ -2,6 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 #include <memory>
+#include <cstring>
 
 static FILE *output_file = 0;
 // File handle of the file into which received data is written.
@@ -55,7 +56,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   frame->rd_ptr (frame_size);
 
   ACE_hrtime_t stamp;
-  ACE_OS::memcpy (&stamp, frame->rd_ptr (), sizeof (stamp));
+  std::memcpy (&stamp, frame->rd_ptr (), sizeof (stamp));
 
   ACE_UINT64 usec = stamp;
   ACE_UINT32 val_1 = ACE_CU64_TO_CU32 (usec);

@@ -85,7 +85,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
         if (result == 0)
         {
-          ACE_OS::memcpy (node->node,
+          std::memcpy (node->node,
               adapter.adapt.adapter_address,
               6);
           return 0;
@@ -145,7 +145,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   ACE_OS::close (handle);
 
-  ACE_OS::memcpy (node->node,
+  std::memcpy (node->node,
                   sa->sa_data,
                   6);
 
@@ -214,7 +214,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   ACE_OS::close (handle);
 
-  ACE_OS::memcpy (node->node,
+  std::memcpy (node->node,
                   sa->sa_data,
                   6);
 
@@ -256,7 +256,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
               struct sockaddr_dl* sdl =
                 (struct sockaddr_dl *) &ifr->ifr_addr;
 
-              ACE_OS::memcpy (node->node,
+              std::memcpy (node->node,
                               LLADDR(sdl),
                               6);
             }
@@ -307,7 +307,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
       if (addr->sdl_alen >= sizeof node->node)
         {
-          ACE_OS::memcpy (node->node, LLADDR (addr), sizeof node->node);
+          std::memcpy (node->node, LLADDR (addr), sizeof node->node);
           ACE_NETDB_CLEANUP;
           return 0;
         }
@@ -399,7 +399,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
       (*result)[i].ai_addrlen = sizeof (sockaddr_in);
       (*result)[i].ai_addr = reinterpret_cast<sockaddr *> (addr_storage) + i;
       (*result)[i].ai_addr->sa_family = AF_INET;
-      ACE_OS::memcpy (std::addressof (addr_storage[i].sin_addr), host->h_addr_list[i],
+      std::memcpy (std::addressof (addr_storage[i].sin_addr), host->h_addr_list[i],
                       (std::min) (size_t (host->h_length), sizeof (in_addr)));
       if (i < n - 1)
         (*result)[i].ai_next = (*result) + i + 1;
@@ -450,7 +450,7 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
     {
       if (host_len > 0)
         {
-          ACE_OS::memcpy (host, hp->h_name, host_len - 1);
+          std::memcpy (host, hp->h_name, host_len - 1);
           host[host_len - 1] = '\0';
         }
       return EAI_OVERFLOW;

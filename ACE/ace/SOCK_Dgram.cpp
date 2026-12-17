@@ -496,7 +496,7 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 
       for (i = 0; i < n && copyn > 0; i++)
         {
-          ACE_OS::memcpy (iov[i].iov_base, ptr,
+          std::memcpy (iov[i].iov_base, ptr,
                           // iov_len is int on some platforms, size_t on others
                           copyn > (int) iov[i].iov_len
                             ? static_cast<size_t> (iov[i].iov_len)
@@ -820,7 +820,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
 #endif /* ACE_WIN32 || !ACE_LACKS_IF_NAMETOINDEX */
 
   // now set the multicast address
-  ACE_OS::memcpy (&lmreq.ipv6mr_multiaddr,
+  std::memcpy (&lmreq.ipv6mr_multiaddr,
                   &((sockaddr_in6 *) mcast_addr.get_addr ())->sin6_addr,
                   sizeof (in6_addr));
 

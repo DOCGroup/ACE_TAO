@@ -2,6 +2,7 @@
 #include "tao/RTScheduling/Request_Interceptor.h"
 #include "test.h"
 #include <atomic>
+#include <cstring>
 
 std::atomic<long> server_guid_counter;
 
@@ -141,7 +142,7 @@ Fixed_Priority_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_p
   IOP::ServiceContext* srv_con = new IOP::ServiceContext;
   srv_con->context_id = Client_Interceptor::SchedulingInfo;
   srv_con->context_data.length (sizeof (size_t));
-  ACE_OS::memcpy (srv_con->context_data.get_buffer (),
+  std::memcpy (srv_con->context_data.get_buffer (),
                   guid->get_buffer (),
                   sizeof (size_t));
   request_info->add_request_service_context (*srv_con,
@@ -181,7 +182,7 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
       // Generate GUID.
       guid->length (sizeof(size_t));
 
-      ACE_OS::memcpy (guid->get_buffer (),
+      std::memcpy (guid->get_buffer (),
                       &gu_id,
                       sizeof(size_t));
 

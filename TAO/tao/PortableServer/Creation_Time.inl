@@ -1,4 +1,5 @@
 #include "tao/orbconf.h"        /* For POA_NO_TIMESTAMP definition. */
+#include <cstring>
 #include <memory>
 #include "ace/OS_NS_string.h"
 
@@ -27,7 +28,7 @@ namespace TAO
     ACE_INLINE void
     Creation_Time::creation_time (void const *creation_time)
     {
-      ACE_OS::memcpy (std::addressof (this->time_stamp_),
+      std::memcpy (std::addressof (this->time_stamp_),
                       creation_time,
                       Creation_Time::creation_time_length ());
     }

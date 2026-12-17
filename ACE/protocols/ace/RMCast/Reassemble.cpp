@@ -1,6 +1,7 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "Reassemble.h"
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 namespace ACE_RMCast
 {
@@ -53,7 +54,7 @@ namespace ACE_RMCast
 
           Data_ptr& new_data = e->int_id_;
 
-          ACE_OS::memcpy (new_data->buf () + new_data->size (),
+          std::memcpy (new_data->buf () + new_data->size (),
                           data->buf (),
                           data->size ());
 

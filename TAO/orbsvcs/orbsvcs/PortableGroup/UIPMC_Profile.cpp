@@ -631,7 +631,7 @@ TAO_UIPMC_Profile::create_tagged_profile ()
            i != encap.end ();
            i = i->next ())
         {
-          ACE_OS::memcpy (buffer, i->rd_ptr (), i->length ());
+          std::memcpy (buffer, i->rd_ptr (), i->length ());
           buffer += i->length ();
         }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
@@ -714,7 +714,7 @@ TAO_UIPMC_Profile::update_cached_group_component ()
        iterator = iterator->cont ())
     {
       size_t i_length = iterator->length ();
-      ACE_OS::memcpy (buf, iterator->rd_ptr (), i_length);
+      std::memcpy (buf, iterator->rd_ptr (), i_length);
 
       buf += i_length;
     }

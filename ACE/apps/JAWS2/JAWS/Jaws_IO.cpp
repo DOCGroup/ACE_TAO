@@ -15,6 +15,7 @@
 
 #include "ace/Asynch_IO.h"  //for ACE_Asynch_Write_Stream
 #include <algorithm>
+#include <cstring>
 
 JAWS_IO::JAWS_IO ()
   : handle_ (ACE_INVALID_HANDLE),
@@ -122,7 +123,7 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
       stream.set_handle (ioh->handle ());
 
       int const bytes_to_memcpy = (std::min) (entire_length, initial_data_length);
-      ACE_OS::memcpy (handle.address (), initial_data, bytes_to_memcpy);
+      std::memcpy (handle.address (), initial_data, bytes_to_memcpy);
 
       int bytes_to_read = entire_length - bytes_to_memcpy;
 
@@ -414,7 +415,7 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
 
   if (result == ACE_Filecache_Handle::ACE_SUCCESS)
     {
-      ACE_OS::memcpy (handle->address (),
+      std::memcpy (handle->address (),
                       initial_data,
                       initial_data_length);
 

@@ -46,7 +46,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
                         static_cast<char *> (this->allocator ()->malloc (std::strlen(name)+1)),
                         char,
                         std::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, std::strlen (name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
@@ -73,7 +73,7 @@ ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
                         static_cast<char *> (alloc->malloc(std::strlen(name)+1)),
                         char,
                         std::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, std::strlen (name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
@@ -119,7 +119,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char * name)
                         static_cast<char *> (this->allocator ()->malloc (std::strlen(name)+1)),
                         char,
                         std::strlen(name)+1);
-  ACE_OS::memcpy (name_tmp, name, std::strlen (name)+1);
+  std::memcpy (name_tmp, name, std::strlen (name)+1);
 
   if (name_)
   {

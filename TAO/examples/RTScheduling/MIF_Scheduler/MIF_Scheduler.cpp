@@ -2,6 +2,7 @@
 #include "tao/RTScheduling/Request_Interceptor.h"
 #include "test.h"
 #include <atomic>
+#include <cstring>
 
 std::atomic<long> server_guid_counter;
 
@@ -209,7 +210,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
   size_t count = 0;
   RTScheduling::Current::IdType_var guid = this->current_->id ();
 
-  ACE_OS::memcpy (&count,
+  std::memcpy (&count,
                   guid->get_buffer (),
                   guid->length ());
 
@@ -320,7 +321,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
   int importance = sched_param_var->importance ();
   CORBA::OctetSeq int_buf (sizeof (importance));
   int_buf.length (int_buf.maximum ());
-  ACE_OS::memcpy (int_buf.get_buffer (),
+  std::memcpy (int_buf.get_buffer (),
                   &importance,
                   sizeof (importance));
 
@@ -400,7 +401,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                RTScheduling::Current::IdType);
 
       guid->length (sizeof(size_t));
-      ACE_OS::memcpy (guid->get_buffer (),
+      std::memcpy (guid->get_buffer (),
                       serv_cxt->context_data.get_buffer (),
                       sizeof (size_t));
 
@@ -423,7 +424,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
         }
 
       int importance = 0;
-      ACE_OS::memcpy (&importance,
+      std::memcpy (&importance,
                       int_buf.get_buffer (),
                       sizeof (importance));
 

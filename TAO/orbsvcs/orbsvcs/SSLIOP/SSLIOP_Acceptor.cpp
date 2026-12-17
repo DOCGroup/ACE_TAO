@@ -201,7 +201,7 @@ TAO::SSLIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
            mb != nullptr;
            mb = mb->cont ())
         {
-          ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+          std::memcpy (buf, mb->rd_ptr (), mb->length ());
           buf += mb->length ();
         }
 
@@ -309,7 +309,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                i != nullptr;
                i = i->cont ())
             {
-              ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
+              std::memcpy (buf, i->rd_ptr (), i->length ());
               buf += i->length ();
             }
 

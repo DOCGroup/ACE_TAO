@@ -6,6 +6,7 @@
 #include <ace/Synch.h>
 #include <ace/SOCK_Dgram_Mcast.h>
 #include <ace/Refcounted_Auto_Ptr.h>
+#include <cstring>
 #include <memory>
 
 
@@ -24,8 +25,8 @@ namespace ACE_TMCast
               size_t size)
         : size_ (size)
     {
-      ACE_OS::memcpy (std::addressof (header_), header, sizeof (Protocol::MessageHeader));
-      ACE_OS::memcpy (payload_, payload, size_);
+      std::memcpy (std::addressof (header_), header, sizeof (Protocol::MessageHeader));
+      std::memcpy (payload_, payload, size_);
     }
 
     Protocol::MessageHeader const&

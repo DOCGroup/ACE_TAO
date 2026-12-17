@@ -1,4 +1,5 @@
 #include "tao/PortableServer/PortableServer_WFunctions.h"
+#include <cstring>
 
 #include "ace/OS_NS_string.h"
 
@@ -22,7 +23,7 @@ namespace PortableServer
     CORBA::Octet *buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
     // Copy contents
-    ACE_OS::memcpy (buffer, string, buffer_size);
+    std::memcpy (buffer, string, buffer_size);
 
     // Create a new ID
     PortableServer::ObjectId *id {};
@@ -52,7 +53,7 @@ namespace PortableServer
     CORBA::WChar* string = CORBA::wstring_alloc (string_length);
 
     // Copy the data
-    ACE_OS::memcpy (string,
+    std::memcpy (string,
                     id.get_buffer (),
                     id.length ());
 

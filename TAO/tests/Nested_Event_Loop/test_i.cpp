@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 server_i::server_i (CORBA::ORB_ptr orb)
@@ -41,7 +42,7 @@ server_i::run_no_ops (client_ptr remote_partner,
       act act_for_iterations (sizeof_pointer_to_iterations);
       act_for_iterations.length (sizeof_pointer_to_iterations);
 
-      ACE_OS::memcpy (act_for_iterations.get_buffer (),
+      std::memcpy (act_for_iterations.get_buffer (),
                       &pointer_to_iterations,
                       sizeof_pointer_to_iterations);
 
@@ -53,7 +54,7 @@ server_i::run_no_ops (client_ptr remote_partner,
       act act_for_flag (sizeof_pointer_to_flag);
       act_for_flag.length (sizeof_pointer_to_flag);
 
-      ACE_OS::memcpy (act_for_flag.get_buffer (),
+      std::memcpy (act_for_flag.get_buffer (),
                       &pointer_to_flag,
                       sizeof_pointer_to_flag);
 
@@ -74,13 +75,13 @@ server_i::no_op (client_ptr remote_partner,
 {
   CORBA::ULong *pointer_to_iterations {};
 
-  ACE_OS::memcpy (&pointer_to_iterations,
+  std::memcpy (&pointer_to_iterations,
                   act_for_iterations.get_buffer (),
                   act_for_iterations.length ());
 
   CORBA::ULong *pointer_to_flag {};
 
-  ACE_OS::memcpy (&pointer_to_flag,
+  std::memcpy (&pointer_to_flag,
                   act_for_flag.get_buffer (),
                   act_for_flag.length ());
 

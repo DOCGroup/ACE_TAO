@@ -3,6 +3,7 @@
 #include "orbsvcs/PortableGroup/UIPMC_Mcast_Transport.h"
 
 #include "ace/OS_NS_sys_time.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -48,7 +49,7 @@ namespace TAO_PG
     ACE_NEW_RETURN (new_data.buf,
                     char[len],
                     -1);
-    ACE_OS::memcpy (new_data.buf, data, len);
+    std::memcpy (new_data.buf, data, len);
     new_data.len = len;
 
     if (is_last)
@@ -124,7 +125,7 @@ namespace TAO_PG
         Fragment f = { nullptr, 0 };
         this->fragments_.find (id, f);
 
-        ACE_OS::memcpy (buf, f.buf, f.len);
+        std::memcpy (buf, f.buf, f.len);
         buf += f.len;
       }
   }
