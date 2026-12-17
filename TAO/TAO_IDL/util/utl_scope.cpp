@@ -117,8 +117,6 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-//  Constructors.
-
 UTL_Scope::UTL_Scope ()
   : pd_scope_node_type (AST_Decl::NT_module)
 {

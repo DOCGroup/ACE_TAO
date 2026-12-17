@@ -27,9 +27,7 @@ public:
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor (char const *orb_id);
-  // ctor.
   ~Client_Request_Interceptor () override;
-  // dtor.
 
   char * name () override;
   // Canonical name of the interceptor.
@@ -49,6 +47,7 @@ public:
 private:
   const char *myname_;
 
+  /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
   CORBA::String_var orb_id_;
   // The ID of the ORB where this interceptor was created, usually
   // obtained from the ORBInitInfo

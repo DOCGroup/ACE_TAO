@@ -24,7 +24,6 @@ Command<RECEIVER, ACTION>::Command (RECEIVER &recvr,
 {
 }
 
-// destructor
 template <class RECEIVER, class ACTION>
 Command<RECEIVER, ACTION>::~Command () = default;
 

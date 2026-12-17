@@ -205,6 +205,7 @@ static void
 run_svc (ACE_HANDLE handle)
 {
   Ping_Pong *callback {};
+  // The reactor calls handle_close(), which deletes the registered handler.
   ACE_NEW (callback,
            Ping_Pong (ACE_TEXT_ALWAYS_CHAR (string_name),
                       handle));

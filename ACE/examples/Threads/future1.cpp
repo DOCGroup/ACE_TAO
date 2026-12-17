@@ -182,7 +182,6 @@ private:
   Scheduler *scheduler_;
 };
 
-// Constructor.
 Scheduler::Scheduler (const char *newname,
                       Scheduler *new_scheduler)
 {

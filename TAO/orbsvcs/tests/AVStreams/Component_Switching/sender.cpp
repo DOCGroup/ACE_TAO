@@ -17,7 +17,6 @@ using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 int g_shutdown = 0;
 /// Flag set when a signal is raised.
 
-// constructor.
 Signal_Handler::Signal_Handler ()
 {
 }
@@ -326,7 +325,7 @@ Sender::pace_data ()
 
           if (n == 0)
             {
-              /// At end of file break the loop and end the sender.
+              // At end of file break the loop and end the sender.
               if (TAO_debug_level > 0)
               {
                 ACE_DEBUG ((LM_DEBUG,"Handle_Start:End of file\n"));
@@ -374,8 +373,8 @@ Sender::pace_data ()
                                   wait_time.msec ()));
                     }
 
-                  /// Run the orb for the wait time so the sender can
-                  /// continue other orb requests.
+                  // Run the orb for the wait time so the sender can
+                  // continue other orb requests.
                   TAO_AV_CORE::instance ()->orb ()->run (wait_time);
                 }
             }

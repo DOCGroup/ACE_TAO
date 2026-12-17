@@ -4,7 +4,6 @@
 
 ior_mcast_Client_i::ior_mcast_Client_i ()
 {
-  // Constructor
 }
 
 int

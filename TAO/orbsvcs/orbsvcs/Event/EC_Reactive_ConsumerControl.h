@@ -44,10 +44,9 @@ class TAO_EC_Reactive_ConsumerControl;
 class TAO_RTEvent_Serv_Export TAO_EC_ConsumerControl_Adapter : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_EC_ConsumerControl_Adapter (TAO_EC_Reactive_ConsumerControl *adaptee);
 
-  // = Documented in ACE_Event_Handler.
+  // Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg = nullptr) override;
 
@@ -73,8 +72,6 @@ public:
                                    ACE_Time_Value const &timeout,
                                    TAO_EC_Event_Channel_Base *event_channel,
                                    CORBA::ORB_ptr orb);
-
-  /// Destructor.
   virtual ~TAO_EC_Reactive_ConsumerControl () override;
 
   /// Receive the timeout from the adapter

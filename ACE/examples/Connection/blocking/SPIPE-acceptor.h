@@ -58,6 +58,7 @@ public:
   int fini () override;
   // Close down the server.
 
+  /// Run the interactive service.
   virtual int svc ();
 
 private:

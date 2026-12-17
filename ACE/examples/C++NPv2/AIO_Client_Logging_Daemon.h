@@ -28,7 +28,7 @@ public:
   AIO_Input_Handler &operator= (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler &operator= (AIO_Input_Handler &&) = delete;
 
-  // Called by ACE_Asynch_Acceptor when a client connects.
+  /// Called by ACE_Asynch_Acceptor when a client connects.
   void open (ACE_HANDLE new_handle,
              ACE_Message_Block &message_block) override;
 
@@ -57,15 +57,15 @@ public:
   AIO_Output_Handler &operator= (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler &operator= (AIO_Output_Handler &&) = delete;
 
-  // Entry point into the <AIO_Output_Handler>.
+  /// Entry point into the @c AIO_Output_Handler.
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
-  // Hook method called when server connection is established.
+  /// Hook method called when server connection is established.
   void open (ACE_HANDLE new_handle,
              ACE_Message_Block &message_block) override;
 
-  // A trivial implementation that is needed to suppress compile
-  // warnings/errors.
+  /// A trivial implementation that is needed to suppress compile
+  /// warnings/errors.
   int open (void *args) override
   {
     return ACE_Task<ACE_NULL_SYNCH>::open (args);
@@ -78,7 +78,7 @@ protected:
   ACE_Asynch_Write_Stream writer_;
   int can_write_;    // Safe to begin send a log record?
 
-  // Initiate the send of a log record
+  /// Initiate the send of a log record
   void start_write (ACE_Message_Block *mblk = nullptr);
 
   // Handle disconnects from the logging server.
@@ -111,8 +111,8 @@ public:
   AIO_CLD_Connector &operator= (AIO_CLD_Connector const &) = delete;
   AIO_CLD_Connector &operator= (AIO_CLD_Connector &&) = delete;
 
-  // Hook method to detect failure and validate peer before
-  // opening handler.
+  /// Hook method to detect failure and validate peer before
+  /// opening handler.
   int validate_connection
     (ACE_Asynch_Connect::Result const & result,
      ACE_INET_Addr const &remote, ACE_INET_Addr const & local) override;
@@ -125,7 +125,7 @@ protected:
   void handle_time_out
     (ACE_Time_Value const&, void const *) override;
 
-  // Template method to create a new handler
+  /// Template method to create a new handler
   AIO_Output_Handler *make_handler () override
     { return OUTPUT_HANDLER::instance (); }
 

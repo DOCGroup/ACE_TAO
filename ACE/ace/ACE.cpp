@@ -2957,8 +2957,8 @@ ACE::fork (ACE_TCHAR const *program_name,
             }
         }
       else
-        // child didn't call exit(); perhaps it received a signal?
         {
+          // child didn't call exit(); perhaps it received a signal?
           errno = EINTR;
         }
 

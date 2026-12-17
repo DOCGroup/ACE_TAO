@@ -135,8 +135,8 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
           guess_on_fault_ = options->guess_on_fault_;
         }
       else
-        // If no options are specified, default to true.
         {
+          // If no options are specified, default to true.
           guess_on_fault_ = true;
         }
 #endif /* (defined (ACE_HAS_SIGINFO_T) && !defined (ACE_LACKS_SI_ADDR)) || defined (ACE_WIN32) */

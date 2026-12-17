@@ -8,7 +8,6 @@
 class Test_i : public POA_Test
 {
 public:
-   /// Constructor
    Test_i (CORBA::ORB_ptr orb);
 
   Test_i (Test_i const &) = delete;

@@ -14,10 +14,7 @@ class Factory
   : public virtual POA_Test::Factory
 {
 public:
-  /// Constructor
   Factory (CORBA::ORB_ptr orb);
-
-  /// The skeleton methods
 
   Test::Simple_ptr create_simple_object () override;
 

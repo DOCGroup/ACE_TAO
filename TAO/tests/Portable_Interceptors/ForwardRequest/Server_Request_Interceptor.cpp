@@ -57,6 +57,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
 
   if (!response_expected)
     {
+      // A one-way request.
       return;
     }
 
@@ -90,6 +91,7 @@ Server_Request_Interceptor::receive_request (
 
   if (!response_expected)
     {
+      // A one-way request.
       return;
     }
 
@@ -172,6 +174,7 @@ Server_Request_Interceptor::send_other (
 
   if (!response_expected)
     {
+      // A one-way request.
       return;
     }
 

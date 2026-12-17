@@ -25,11 +25,11 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Activates the handler after a connection is established.
   int open (void * = nullptr) override;
-  // Activate the handler when connection is established.
 
+  /// Handles a failed connection attempt.
   int close (u_long flags = 0) override;
-  // Called on failed connection attempt.
 
   // = Demultiplexing hooks.
   int handle_output (ACE_HANDLE) override;
@@ -62,21 +62,20 @@ class IPC_Client : public ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>
   //   This class illustrates how the <ACE_Connector> works.
 public:
   IPC_Client ();
-  // Constructor.
   ~IPC_Client () override;
   IPC_Client (IPC_Client const &) = delete;
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
-  // Destructor.
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
+  /// Destroys the IPC client.
   int fini () override;
-  // Destroy the IPC client.
 
+  /// Runs the client service.
   virtual int svc ();
 
 private:

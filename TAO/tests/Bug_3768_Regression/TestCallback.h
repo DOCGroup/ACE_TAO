@@ -33,7 +33,6 @@ class TestCallback
   : public virtual POA_Test::TestCallback
 {
 public:
-  /// Constructor
   TestCallback (CORBA::ORB_ptr orb);
   TestCallback (TestCallback const &) = delete;
   TestCallback (TestCallback &&) = delete;

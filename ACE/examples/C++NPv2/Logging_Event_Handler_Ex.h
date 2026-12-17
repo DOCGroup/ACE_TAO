@@ -38,16 +38,16 @@ public:
 
   int open () override; // Activate the event handler.
 
-  // Called by a reactor when logging events arrive.
+  /// Called by a reactor when logging events arrive.
   int handle_input (ACE_HANDLE) override;
 
-  // Called when a timeout expires to check if the client has
-  // been idle for an excessive amount of time.
+  /// Called when a timeout expires to check if the client has
+  /// been idle for an excessive amount of time.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *act) override;
 
-  // Called when this object is destroyed, e.g., when it's
-  // removed from a reactor.
+  /// Called when this object is destroyed, e.g., when it's
+  /// removed from a reactor.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = 0) override;
 };

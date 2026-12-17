@@ -19,11 +19,9 @@ class BasicLog_Test
   { MAX_LOG_SIZE = 8192 };
 
   BasicLog_Test();
-  // constructor
   ~BasicLog_Test();
   BasicLog_Test (BasicLog_Test &&) = delete;
   BasicLog_Test &operator= (BasicLog_Test &&) = delete;
-  // destructor
 
   int init(int argc, ACE_TCHAR *argv[]);
 
@@ -56,6 +54,8 @@ delete_records (CORBA::ULongLong numberOfRecords);
   // 3. write a record to the log.
   // 4. Catch exception DsLogAdmin::LogLocked
 
+  /// Verifies that a maximum size below the current log size raises InvalidParam,
+  /// then increases the maximum size and attempts another write.
   int test_logSize();
 
   /// Checks the record count before and after compaction at the specified

@@ -22,7 +22,6 @@ QoS_Util::QoS_Util (int argc,
            ACE_INET_Addr (ACE_DEFAULT_SERVER_PORT));
 }
 
-// destructor.
 QoS_Util::~QoS_Util ()
 {
   delete this->mult_session_addr_;

@@ -40,8 +40,6 @@ namespace ACE
 
               /// Constructor; creates an HTTP request with given method, URI and version.
               Request(ACE_CString const& method, ACE_CString const& uri, ACE_CString const& version);
-
-              /// Destructor
               ~Request () override;
 
               /// Reset the request object

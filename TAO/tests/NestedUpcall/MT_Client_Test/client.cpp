@@ -39,7 +39,6 @@ MT_Client_Task::svc ()
     return this->mT_Client_.run ();
 }
 
-// Constructor.
 MT_Client::MT_Client ()
   : object_key_ (0),
     iterations_ (1)

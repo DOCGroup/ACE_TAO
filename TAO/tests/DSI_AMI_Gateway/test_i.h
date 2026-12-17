@@ -42,7 +42,7 @@ public:
   void shutdown () override;
 
 private:
-  // The ORB
+  /// The ORB.
   CORBA::ORB_var orb_ {};
   CORBA::Long  vlong_ {};
 };

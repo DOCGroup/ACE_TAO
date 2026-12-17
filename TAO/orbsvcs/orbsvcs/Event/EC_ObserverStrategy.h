@@ -54,7 +54,6 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_ObserverStrategy
 {
 public:
-  /// Destructor
   virtual ~TAO_EC_ObserverStrategy ();
 
   /// The basic methods to support the EC strategies.
@@ -119,8 +118,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Basic_ObserverStrategy :
 public:
   TAO_EC_Basic_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                  ACE_Lock* lock);
-
-  /// Destructor
   virtual ~TAO_EC_Basic_ObserverStrategy () override;
 
   // = The TAO_EC_ObserverStrategy methods.
@@ -228,8 +225,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_ObserverStrategy :
 public:
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
-
-  /// Destructor
   virtual ~TAO_EC_Reactive_ObserverStrategy () override;
 
 protected:
@@ -257,7 +252,6 @@ class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Supplier_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   virtual void work (TAO_EC_ProxyPushSupplier *supplier) override;
@@ -270,7 +264,6 @@ class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Consumer_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   virtual void work (TAO_EC_ProxyPushConsumer *consumer) override;

@@ -86,7 +86,7 @@ public:
                        SET_HANDLE set_handle = nullptr,
                        IO_HANDLER except = nullptr);
 
-  /// Close down and delete the <op_handler>
+  /// Close down and delete the @c op_handler
   ~ACE_Event_Handler_T () override;
 
   // = Override all the ACE_Event_Handler methods.
@@ -163,8 +163,7 @@ protected:
   /// Handle signal events.
   SIG_HANDLER sig_handler_;
 
-  /// Keeps track of whether we need to delete the handler in the
-  /// destructor.
+  /// Whether the destructor deletes the handler.
   int delete_handler_;
 
   // = Get/set underlying handle.

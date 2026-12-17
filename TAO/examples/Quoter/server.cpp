@@ -63,7 +63,7 @@ Quoter_Server::init (int argc,
                             -1);
         }
 
-      // Copy them, because parse_args expects them there.
+      // Save the remaining arguments in argc_ and argv_ for parse_args().
       this->argc_ = argc;
       int i;
 
