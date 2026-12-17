@@ -380,13 +380,9 @@ int run_main (int, ACE_TCHAR *[])
 
   for (int i=0; ipv4_addresses[i] != nullptr; ++i)
     {
-      struct in_addr addrv4;
-      ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-      ACE_UINT32 addr32;
-
-      ACE_OS::inet_pton (AF_INET, ipv4_addresses[i], &addrv4);
-
-      ACE_OS::memcpy (&addr32, &addrv4, sizeof (addr32));
+      in_addr addrv4 {};
+      ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, ipv4_addresses[i], &addrv4) == 1);
+      ACE_UINT32 const addr32 = addrv4.s_addr;
 
       status |= !(addr.set (80, ipv4_addresses[i]) == 0);
       status |= check_type_consistency (addr);
@@ -395,14 +391,14 @@ int run_main (int, ACE_TCHAR *[])
       ** Now check to make sure get_ip_address matches and get_host_addr
       ** matches.
       */
-      if (addr.get_ip_address () != ACE_HTONL (addr32))
+      if (addr.get_ip_address () != ACE_NTOHL (addr32))
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Error: %C failed get_ip_address() check\n")
                       ACE_TEXT ("0x%x != 0x%x\n"),
                       ipv4_addresses[i],
                       addr.get_ip_address (),
-                      ACE_HTONL (addr32)));
+                      ACE_NTOHL (addr32)));
           status = 1;
         }
 
@@ -486,7 +482,7 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
 
-      if (addr.get_ip_address () != ACE_HTONL (addr32))
+      if (addr.get_ip_address () != ACE_NTOHL (addr32))
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("ACE_INET_Addr::set_addr() ")
@@ -610,14 +606,7 @@ int run_main (int, ACE_TCHAR *[])
 
   for (int i=0; loopback_addresses[i].name != nullptr; ++i)
     {
-      struct in_addr addrv4;
-      ACE_UINT32 addr32 = 0;
-
-      ACE_OS::inet_pton (AF_INET, loopback_addresses[i].name, &addrv4);
-
-      ACE_OS::memcpy (&addr32, &addrv4, sizeof (addr32));
-
-      addr.set (80, loopback_addresses[i].name);
+      ACE_TEST_ASSERT (addr.set (80, loopback_addresses[i].name) == 0);
 
       if (addr.is_loopback() != loopback_addresses[i].loopback)
         {

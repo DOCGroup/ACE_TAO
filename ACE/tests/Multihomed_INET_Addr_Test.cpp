@@ -15,6 +15,7 @@
 #include "ace/OS_NS_arpa_inet.h"
 
 #include <cstring>
+#include <iterator>
 
 int run_main (int, ACE_TCHAR *[])
 {
@@ -41,29 +42,20 @@ int run_main (int, ACE_TCHAR *[])
     "42.12.44.9"
   };
 
-  // ... and as you can see, there are 5 of them
-  size_t const num_secondaries = 5;
+  constexpr size_t num_secondaries = std::size (secondary_dotted_decimals);
 
-  // We also need the primary address and the secondary addresses
-  // in ACE_UINT32 format in host byte order
-  ACE_UINT32 primary_addr32;
-  ACE_UINT32 secondary_addr32[5];
+  // The numeric-address overload takes IPv4 addresses in host byte order.
+  in_addr primary {};
+  ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, primary_dotted_decimal, &primary) == 1);
+  ACE_UINT32 const primary_addr32 = ACE_NTOHL (primary.s_addr);
 
-  {
-    struct in_addr addrv4;
-    ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-    ACE_OS::inet_pton (AF_INET, primary_dotted_decimal, &addrv4);
-    ACE_OS::memcpy (&primary_addr32, &addrv4, sizeof (primary_addr32));
-    primary_addr32 = ACE_NTOHL(primary_addr32);
-  }
-
-  for (i = 0; i < num_secondaries; ++i) {
-    struct in_addr addrv4;
-    ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-    ACE_OS::inet_pton (AF_INET, secondary_dotted_decimals[i], &addrv4);
-    ACE_OS::memcpy (&secondary_addr32[i], &addrv4, sizeof (primary_addr32));
-    secondary_addr32[i] = ACE_NTOHL(secondary_addr32[i]);
-  }
+  ACE_UINT32 secondary_addr32[num_secondaries];
+  for (i = 0; i < num_secondaries; ++i)
+    {
+      in_addr secondary {};
+      ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, secondary_dotted_decimals[i], &secondary) == 1);
+      secondary_addr32[i] = ACE_NTOHL (secondary.s_addr);
+    }
 
   // Test subject
   ACE_Multihomed_INET_Addr addr;
