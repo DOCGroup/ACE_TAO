@@ -39,6 +39,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
             as.ignore_arg ();
           }
         }
+        }
 
       if (failPrePostInit_ < 3)
         {

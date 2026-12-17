@@ -79,6 +79,7 @@ char * Messenger_i::receive_list (::demo::value::idl::Node *node)
       {
         break;
       }
+      }
 
       nodes.push_back (x);
       x = x->next ();
