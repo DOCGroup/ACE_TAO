@@ -11,7 +11,6 @@
 # include "ace/OS_NS_string.h"
 #include <memory>
 
-// Constructor.
 
 template <class Servant>
 Server<Servant>::Server ()
@@ -143,7 +142,6 @@ Server<Servant>::register_name ()
   return -1;
 }
 
-// Constructor.
 
 template <class InterfaceObj, class Var>
 Client<InterfaceObj, Var>::Client ()

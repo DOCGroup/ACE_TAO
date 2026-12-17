@@ -43,7 +43,6 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_EC_SupplierControl
 {
 public:
-  /// Constructor.
   TAO_EC_SupplierControl ();
 
   /// Destructor.

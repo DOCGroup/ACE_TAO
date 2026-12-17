@@ -9,7 +9,6 @@
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
-// constructor.
 Signal_Handler::Signal_Handler ()
 {
 }

@@ -4,7 +4,6 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-// Constructor.
 Server_i::Server_i ()
   : ior_output_file_ (0),
     ins_ (0)

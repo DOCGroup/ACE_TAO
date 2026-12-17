@@ -31,13 +31,10 @@ template <class TYPE>
 class TAO_Notify_PropertyBase_T
 {
 public:
-  /// Constructor
   TAO_Notify_PropertyBase_T (char const *name, TYPE const& initial);
 
-  /// Constructor
   TAO_Notify_PropertyBase_T (char const* name);
 
-  /// Copy Constructor
   TAO_Notify_PropertyBase_T (TAO_Notify_PropertyBase_T const &rhs);
 
   /// Destructor
@@ -87,10 +84,8 @@ template <class TYPE>
 class TAO_Notify_Property_T : public TAO_Notify_PropertyBase_T<TYPE>
 {
 public:
-  /// Constructor
   TAO_Notify_Property_T (char const *name, TYPE const& initial);
 
-  /// Constructor
   TAO_Notify_Property_T (char const* name);
 
   /// Init this Property from the sequence.
@@ -111,10 +106,8 @@ template <class TYPE>
 class TAO_Notify_StructProperty_T
 {
 public:
-  /// Constructor
   TAO_Notify_StructProperty_T (char const *name, TYPE const& initial);
 
-  /// Constructor
   TAO_Notify_StructProperty_T (char const* name);
 
   /// Init this Property from the sequence.

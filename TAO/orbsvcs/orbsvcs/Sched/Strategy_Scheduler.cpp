@@ -21,7 +21,6 @@ using COMP_FUNC = int (*) (void const*, void const*);
 // class ACE_Strategy_Scheduler member functions //
 ///////////////////////////////////////////////////
 
-// = Constructor.
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

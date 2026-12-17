@@ -68,7 +68,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   : public TAO_RT_Info_Ex
 {
   TAO_RT_Info_Tuple ();
-  // Default Constructor.
 
   TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
   // Constructor from an RT_Info.

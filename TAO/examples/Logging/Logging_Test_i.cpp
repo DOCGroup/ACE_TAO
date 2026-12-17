@@ -9,7 +9,6 @@
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_sys_time.h"
 
-  // Constructor
   Logger_Client::Logger_Client ()
 {
   // Do nothing

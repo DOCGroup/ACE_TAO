@@ -32,7 +32,6 @@
 class interop_WChar_Passer_i : public virtual POA_interop::WChar_Passer
 {
 public:
-  //Constructor
   interop_WChar_Passer_i (CORBA::ORB_ptr o, int verbose);
   //Destructor
   ~interop_WChar_Passer_i () override;

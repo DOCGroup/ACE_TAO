@@ -27,7 +27,6 @@ class Supplier
 {
 public:
   Supplier ();
-  // Constructor
   ~Supplier ();
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
@@ -69,7 +68,6 @@ class Filter_StructuredPushSupplier
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
-  // Constructor.
 
   /// Connects the supplier to the EventChannel and creates a proxy.
   void connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);

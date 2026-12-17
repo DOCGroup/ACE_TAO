@@ -174,7 +174,6 @@ Server<Servant>::run ()
   return 0;
 }
 
-// Constructor.
 template <class ServerInterface>
 Client<ServerInterface>::Client ()
   : ior_ ("")

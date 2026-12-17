@@ -72,7 +72,6 @@ class TAO_LB_LoadMinimum
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   TAO_LB_LoadMinimum (PortableServer::POA_ptr poa);
 
   /**

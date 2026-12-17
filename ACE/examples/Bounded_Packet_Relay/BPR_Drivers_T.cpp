@@ -20,7 +20,6 @@
 #include "ace/OS_NS_unistd.h"
 
 
-// Constructor.
 
 template <class TQ>
 Bounded_Packet_Relay_Driver<TQ>::Bounded_Packet_Relay_Driver ()

@@ -23,7 +23,6 @@
 class CM_Client : public Comm_Manager
 {
 public:
-  /// Constructor.
   CM_Client ();
 
   /// Destructor.

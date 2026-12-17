@@ -21,7 +21,6 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
   AddrServer (ACE_INET_Addr const &addr);
-  // Constructor
 
   // = The RtecUDPAdmin::AddrServer methods
   void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr_out addr) override;

@@ -17,7 +17,6 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  //Constructor
   Messenger_i (unsigned int seconds_to_wait = 0,
                CORBA::Boolean throw_exception = 0);
   //Destructor

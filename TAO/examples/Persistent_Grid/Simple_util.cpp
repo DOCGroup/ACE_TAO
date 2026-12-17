@@ -8,7 +8,6 @@
 #include <memory>
 # include "ace/OS_NS_string.h"
 
-// Constructor.
 
 template <class Servant>
 Server<Servant>::Server ()
@@ -148,7 +147,6 @@ Server<Servant>::run ()
 //      Client code Starts here
 ////////////////////////////////////////////////////////////////
 
-// Constructor.
 template <class InterfaceObj, class Var>
 Client<InterfaceObj, Var>::Client ()
   : ior_ (0)

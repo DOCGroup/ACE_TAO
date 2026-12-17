@@ -942,20 +942,17 @@ namespace tao_yy {
       /// Alias to Base.
       typedef Base super_type;
 
-      /// Default constructor.
       basic_symbol () YY_NOEXCEPT
         : value ()
       {}
 
 #if 201103L <= YY_CPLUSPLUS
-      /// Move constructor.
       basic_symbol (basic_symbol&& that)
         : Base (std::move (that))
         , value (std::move (that.value))
       {}
 #endif
 
-      /// Copy constructor.
       basic_symbol (const basic_symbol& that);
       /// Constructor for valueless symbols.
       basic_symbol (typename Base::kind_type t);
@@ -1012,15 +1009,12 @@ namespace tao_yy {
       /// The symbol kind as needed by the constructor.
       typedef token_kind_type kind_type;
 
-      /// Default constructor.
       by_kind () YY_NOEXCEPT;
 
 #if 201103L <= YY_CPLUSPLUS
-      /// Move constructor.
       by_kind (by_kind&& that) YY_NOEXCEPT;
 #endif
 
-      /// Copy constructor.
       by_kind (const by_kind& that) YY_NOEXCEPT;
 
       /// Constructor from (external) token numbers.
@@ -1206,16 +1200,13 @@ namespace tao_yy {
     /// Type access provider for state based symbols.
     struct by_state
     {
-      /// Default constructor.
       by_state () YY_NOEXCEPT;
 
       /// The symbol kind as needed by the constructor.
       typedef state_type kind_type;
 
-      /// Constructor.
       by_state (kind_type s) YY_NOEXCEPT;
 
-      /// Copy constructor.
       by_state (const by_state& that) YY_NOEXCEPT;
 
       /// Record that this symbol is empty.

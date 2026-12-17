@@ -146,7 +146,6 @@ Checkpoint_i::shutdown ()
 }
 
 
-// Constructor.
 
 Checkpoint_i::Checkpoint_i ()
 {

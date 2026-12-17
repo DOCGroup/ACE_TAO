@@ -33,7 +33,6 @@ public:
                    ACEXML_Char const *path_name,
                    unsigned short port = ACE_DEFAULT_HTTP_PORT);
 
-  /// Copy constructor.
   ACEXML_URL_Addr (ACEXML_URL_Addr const &addr);
 
   /// Essentially the copy constructor.

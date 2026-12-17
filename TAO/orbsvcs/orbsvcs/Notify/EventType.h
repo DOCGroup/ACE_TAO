@@ -33,7 +33,6 @@ public:
   TAO_Notify_EventType ();
   TAO_Notify_EventType (char const *domain_name, char const *type_name);
   TAO_Notify_EventType (CosNotification::EventType const& event_type);
-  // Constructor
 
   virtual ~TAO_Notify_EventType ();
 

@@ -60,7 +60,6 @@ Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
 }
 
 //---------------[ Vb::Vb( const Vb &vb) ]-----------------------------
-// copy constructor
 Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
 {
    *this = vb;

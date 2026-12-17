@@ -224,7 +224,6 @@ class ECM_Local_Federation
 public:
   ECM_Local_Federation (ECM_Federation *federation,
                         ECM_Driver *driver);
-  // Constructor.
   ~ECM_Local_Federation ();
   ECM_Local_Federation (ECM_Local_Federation const&) = delete;
   ECM_Local_Federation (ECM_Local_Federation&&) = delete;

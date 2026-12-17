@@ -44,7 +44,6 @@ public:
   explicit TAO_ETCL_Literal_Constraint (char const *str);
   explicit TAO_ETCL_Literal_Constraint (CORBA::Any* any);
 
-  /// Copy constructors
   TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Constraint const &lit);
   TAO_ETCL_Literal_Constraint (ETCL_Literal_Constraint const* lit);
 

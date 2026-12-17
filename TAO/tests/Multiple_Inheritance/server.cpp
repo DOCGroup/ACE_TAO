@@ -10,7 +10,6 @@ static ACE_TCHAR *ior_output_file = 0;
 Multiple_Inheritance_i::Multiple_Inheritance_i ()
 {
   // Sun/CC 5.0 crashes if there is no explicit default
-  // constructor
   // Default constructor, do nothin..
 }
 

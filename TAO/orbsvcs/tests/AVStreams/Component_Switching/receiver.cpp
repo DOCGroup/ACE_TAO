@@ -11,7 +11,6 @@ static FILE *output_file {};
 static int done = 0;
 /// Flag set when a signal is raised.
 
-// constructor.
 Signal_Handler::Signal_Handler ()
 {
 }

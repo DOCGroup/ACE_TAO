@@ -36,7 +36,6 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Simple_Mcast_EH
 public:
   /// Initialization and termination methods.
   //@{
-  /// Constructor.
   /// Messages received by this EH will be forwarded to the <recv>.
   /*
    * See comments for <receiver_> data member on why raw pointer is

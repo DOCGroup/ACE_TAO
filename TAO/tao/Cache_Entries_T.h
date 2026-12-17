@@ -61,10 +61,8 @@ namespace TAO
 
     Cache_IntId_T ();
 
-    /// Constructor.
     Cache_IntId_T (transport_type *transport);
 
-    /// Copy constructor.
     Cache_IntId_T (Cache_IntId_T const & rhs);
 
     ~Cache_IntId_T ();

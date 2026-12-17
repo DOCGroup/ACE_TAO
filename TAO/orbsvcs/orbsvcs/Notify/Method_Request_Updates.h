@@ -36,7 +36,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates
   , public TAO_Notify_Method_Request_Queueable
 {
 public:
-  /// Constructor
   TAO_Notify_Method_Request_Updates (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor
@@ -62,7 +61,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates_No_Copy
   , public TAO_Notify_Method_Request
 {
 public:
-  /// Constructor
   TAO_Notify_Method_Request_Updates_No_Copy (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor

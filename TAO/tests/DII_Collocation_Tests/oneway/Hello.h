@@ -8,7 +8,6 @@ class  Test_Simple_Test_i
   : public virtual POA_Test::Simple_Test
 {
 public:
-  //Constructor
   Test_Simple_Test_i ();
   //Destructor
   ~Test_Simple_Test_i () override;

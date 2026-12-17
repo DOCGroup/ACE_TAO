@@ -56,7 +56,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // Constructor
 
   // Task_Base methods.
   int svc () override;

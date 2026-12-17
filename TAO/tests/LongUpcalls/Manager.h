@@ -13,7 +13,6 @@ public:
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
-  // Constructor
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,

@@ -22,7 +22,6 @@ class Basic_Logging_Service
 
 public:
   Basic_Logging_Service ();
-  // Constructor.
 
   ~Basic_Logging_Service () override;
   // Destructor.

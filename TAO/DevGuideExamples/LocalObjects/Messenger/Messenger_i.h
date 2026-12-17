@@ -12,7 +12,6 @@ class  Messenger_i : public virtual Messenger,
          public virtual ::CORBA::LocalObject
 {
 public:
-  //Constructor
   Messenger_i ();
   //Destructor
   ~Messenger_i () override;

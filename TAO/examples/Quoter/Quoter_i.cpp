@@ -84,7 +84,6 @@ Quoter_Factory_i::create_quoter (char const *)
 }
 
 
-// Constructor
 
 Quoter_i::Quoter_i (const char *name,
                     const unsigned char use_LifeCycle_Service,

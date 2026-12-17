@@ -20,7 +20,6 @@
 class TAO_Notify_ORB_Objects
 {
 public:
-  /// Constructor
   TAO_Notify_ORB_Objects ();
 
   /// Destructor

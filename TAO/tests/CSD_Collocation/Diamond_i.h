@@ -10,10 +10,8 @@
 class Top_i : public POA_Diamond::Top
 {
 public:
-  /// Constructor and destructor.
   Top_i ();
   ~Top_i () override;
-  // Ctor and dtor.
 
   /// Returns the shape of this object.
   char * shape () override;
@@ -22,10 +20,8 @@ public:
 class Left_i : public POA_Diamond::Left
 {
 public:
-  /// Constructor and destructor.
   Left_i ();
   ~Left_i () override;
-  // Ctor, dtor.
 
   /// Returns the shape of this object.
   char * shape () override;
@@ -37,10 +33,8 @@ public:
 class Right_i : public POA_Diamond::Right
 {
 public:
-  /// Constructor and destructor.
   Right_i ();
   ~Right_i () override;
-  // Ctor, dtor.
 
   /// Returns the shape of this object.
   char * shape () override;
@@ -56,10 +50,8 @@ public:
 class Buttom_i : public POA_Diamond::Buttom
 {
 public:
-  /// Constructor and destructor.
   Buttom_i ();
   ~Buttom_i () override;
-  // Ctor, dtor.
 
   /// Returns the shape of this object.
   char * shape () override;

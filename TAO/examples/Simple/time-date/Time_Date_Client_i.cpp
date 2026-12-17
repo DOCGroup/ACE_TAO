@@ -4,7 +4,6 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
 Time_Date_Client_i::Time_Date_Client_i ()
 {
 }

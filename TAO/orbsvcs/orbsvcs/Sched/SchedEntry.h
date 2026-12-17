@@ -89,7 +89,6 @@ public:
                            INTERNAL_ERROR,
                            UNRECOGNIZED_INFO_TYPE};
 
-  // Constructor.
   Task_Entry ();
   ~Task_Entry ();
   Task_Entry (Task_Entry const &) = delete;

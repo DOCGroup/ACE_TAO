@@ -256,7 +256,6 @@ private:
 class ACE_Export ACE_Handle_Set_Iterator
 {
 public:
-  /// Constructor.
   ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs);
   ACE_Handle_Set_Iterator () = delete;
   ~ACE_Handle_Set_Iterator () = default;

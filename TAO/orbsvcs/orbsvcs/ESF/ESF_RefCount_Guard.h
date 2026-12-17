@@ -34,7 +34,6 @@ template<class T>
 class TAO_ESF_RefCount_Guard
 {
 public:
-  /// Constructor
   TAO_ESF_RefCount_Guard (T &refcount);
 
   ~TAO_ESF_RefCount_Guard ();

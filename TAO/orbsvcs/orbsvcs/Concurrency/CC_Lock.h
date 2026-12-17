@@ -110,7 +110,6 @@ private:
 class TAO_Concurrency_Serv_Export CC_LockModeIterator
 {
 public:
-  /// Default constructor
   CC_LockModeIterator();
 
   /// Destructor

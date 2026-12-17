@@ -70,7 +70,6 @@ class TAO_LB_LeastLoaded
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   TAO_LB_LeastLoaded (PortableServer::POA_ptr poa);
 
   /**

@@ -30,7 +30,6 @@ Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }
 
-// copy constructor
 Gauge32::Gauge32 (Gauge32 const &g)
   : SnmpUInt32 (g)
 { this->smival.value.uNumber = g.smival.value.uNumber;

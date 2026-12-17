@@ -588,7 +588,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Constructor
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
   ACE_Double_Linked_List_Iterator_Base (const

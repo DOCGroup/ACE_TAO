@@ -37,7 +37,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Event_Serv_Export TAO_CEC_Dispatching_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  /// Constructor
   TAO_CEC_Dispatching_Task (ACE_Thread_Manager *thr_manager = nullptr);
 
   TAO_CEC_Dispatching_Task (TAO_CEC_Dispatching_Task const &) = delete;
@@ -89,7 +88,6 @@ public:
 class TAO_Event_Serv_Export TAO_CEC_Shutdown_Task_Command : public TAO_CEC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_CEC_Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
   TAO_CEC_Shutdown_Task_Command (TAO_CEC_Shutdown_Task_Command const &) = delete;

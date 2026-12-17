@@ -22,7 +22,6 @@ public:
   // of TAO_PropertySet.
 
   TAO_PropertySet_Tester ();
-  // Constructor.
   ~TAO_PropertySet_Tester ();
   TAO_PropertySet_Tester (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester const&) = delete;
@@ -87,7 +86,6 @@ private:
 };
 
 
-// Constructor.
 TAO_PropertySet_Tester::TAO_PropertySet_Tester ()
 {
 }

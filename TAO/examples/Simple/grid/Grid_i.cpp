@@ -8,7 +8,6 @@ Grid_i::ushort_min (CORBA::UShort a, CORBA::UShort b)
   return a > b ? b : a;
 }
 
-// Default constructor.
 Grid_i::Grid_i ()
   : width_ (0),
     height_ (0),
@@ -17,7 +16,6 @@ Grid_i::Grid_i ()
   //no-op
 }
 
-//  Constructor.
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y)
   : width_ (x),
@@ -162,7 +160,6 @@ Grid_Factory_i::shutdown ()
   this->orb_->shutdown ();
 }
 
-// Constructor
 Grid_Factory_i::Grid_Factory_i ()
 {
 }

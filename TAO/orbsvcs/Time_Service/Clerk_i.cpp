@@ -10,7 +10,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-// Constructor.
 Clerk_i::Clerk_i () = default;
 
 // Destructor.

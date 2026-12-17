@@ -9,7 +9,6 @@ class Roundtrip
   : public virtual POA_Test::Roundtrip
 {
 public:
-  /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
 
   Test::Timestamp test_method (Test::Timestamp send_time,

@@ -27,7 +27,6 @@ class Notify_Logging_Service
 
  public:
   Notify_Logging_Service ();
-  // Constructor.
 
   ~Notify_Logging_Service () override;
   // Destructor.

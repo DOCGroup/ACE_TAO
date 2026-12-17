@@ -57,7 +57,6 @@ public:
   Hash_Token<TYPE> *next_ {};
 };
 
-// Default constructor
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK>
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::ACE_Timer_Hash_Upcall ()

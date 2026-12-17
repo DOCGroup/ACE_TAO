@@ -36,7 +36,6 @@ public:
   Event_Server (Event_Server &&) = delete;
   Event_Server &operator= (Event_Server const &) = delete;
   Event_Server &operator= (Event_Server &&) = delete;
-  // Constructor.
 
   /// Run the event loop for the Event Server.
   int svc ();

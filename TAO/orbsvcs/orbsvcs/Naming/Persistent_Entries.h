@@ -166,10 +166,8 @@ class TAO_Naming_Serv_Export TAO_Persistent_Index_ExtId
 public:
   TAO_Persistent_Index_ExtId ();
 
-  /// Constructor.
   TAO_Persistent_Index_ExtId (char const *poa_id);
 
-  /// Copy constructor.
   TAO_Persistent_Index_ExtId (TAO_Persistent_Index_ExtId const &rhs);
 
   ~TAO_Persistent_Index_ExtId ();

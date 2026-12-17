@@ -8,7 +8,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 
-// Constructor.
 Server_i::Server_i () = default;
 
 // Destructor.

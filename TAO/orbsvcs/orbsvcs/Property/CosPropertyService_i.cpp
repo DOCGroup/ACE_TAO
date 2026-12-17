@@ -67,7 +67,6 @@ CosProperty_Hash_Value::CosProperty_Hash_Value (CosProperty_Hash_Value const & s
 CosProperty_Hash_Value::~CosProperty_Hash_Value ()
 = default;
 
-// Constructor.
 TAO_PropertySetFactory::TAO_PropertySetFactory () = default;
 
 // Destructor.

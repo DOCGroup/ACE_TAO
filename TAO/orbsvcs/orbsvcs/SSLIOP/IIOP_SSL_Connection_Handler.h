@@ -40,7 +40,6 @@ namespace TAO
   class IIOP_SSL_Connection_Handler : public TAO_IIOP_Connection_Handler
   {
   public:
-    /// Constructor.
     IIOP_SSL_Connection_Handler (ACE_Thread_Manager* t = nullptr);
     IIOP_SSL_Connection_Handler (TAO_ORB_Core *orb_core);
 

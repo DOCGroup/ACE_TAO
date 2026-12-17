@@ -40,7 +40,6 @@ class TAO_Property_Serv_Export CosProperty_Hash_Key
   //     ACE_Hash_Map_Manager.
 public:
   CosProperty_Hash_Key ();
-  // Default constructor.
 
   CosProperty_Hash_Key (char const * & name);
   // Constructor from a const string.
@@ -70,7 +69,6 @@ class TAO_Property_Serv_Export CosProperty_Hash_Value
 {
 public:
   CosProperty_Hash_Value ();
-  // Default constructor.
 
   /// Constructs a value from a property value and mode.
   CosProperty_Hash_Value (CORBA::Any const & any,
@@ -104,7 +102,6 @@ public:
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory ();
-  // Constructor.
   ~TAO_PropertySetFactory () override;
 
   /// Creates a property set without initial properties.
@@ -141,7 +138,6 @@ public:
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory();
-  // Constructor.
   ~TAO_PropertySetDefFactory () override;
 
   /// Creates a property-set definition without initial properties.
@@ -271,7 +267,6 @@ public:
   TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
   TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
   TAO_PropertySetDef ();
-  // Constructor.
 
   TAO_PropertySetDef (CosPropertyService::PropertyTypes const allowed_property_types,
                       CosPropertyService::PropertyDefs const allowed_property);
@@ -331,7 +326,6 @@ public:
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
-  // Constructor.
   ~TAO_PropertyNamesIterator () override;
   // Destructor.
 
@@ -371,7 +365,6 @@ public:
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator (TAO_PropertySet &property_set);
-  // Constructor.
   ~TAO_PropertiesIterator () override;
   // Destructor.
 

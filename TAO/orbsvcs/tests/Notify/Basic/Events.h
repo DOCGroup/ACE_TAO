@@ -24,7 +24,6 @@ class Events;
 class Event_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  /// Constructor.
   Event_StructuredPushConsumer (Events *test_client);
 
   // = StructuredPushSupplier methods.
@@ -37,7 +36,6 @@ protected:
 class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
-  /// Constructor.
   Event_StructuredPushSupplier (Events * test_client);
 
   /// Destructor.

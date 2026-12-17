@@ -11,7 +11,6 @@
 class Messenger_i : public virtual POA_Messenger
 {
 public:
-  //Constructor
   Messenger_i (CORBA::ORB_ptr orb);
   //Destructor
   ~Messenger_i () override;

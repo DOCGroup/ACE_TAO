@@ -1,6 +1,5 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Default constructors.
 //
 // Note: don't explicitly initialize "instance_", because TYPE may not
 // have a default constructor.  Let the compiler figure it out . . .

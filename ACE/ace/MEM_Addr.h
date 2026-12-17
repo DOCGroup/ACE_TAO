@@ -30,7 +30,6 @@ class ACE_Export ACE_MEM_Addr : public ACE_Addr
 public:
   ACE_MEM_Addr ();
 
-  /// Copy constructor.
   ACE_MEM_Addr (ACE_MEM_Addr const &);
 
   /// Assignment operator

@@ -23,7 +23,6 @@ class Event_Logging_Service
 
 public:
   Event_Logging_Service ();
-  // Constructor.
 
   ~Event_Logging_Service () override;
   // Destructor.

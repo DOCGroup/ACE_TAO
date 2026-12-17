@@ -19,7 +19,6 @@ class BasicLog_Test
   { MAX_LOG_SIZE = 8192 };
 
   BasicLog_Test();
-  // constructor
   ~BasicLog_Test();
   BasicLog_Test (BasicLog_Test &&) = delete;
   BasicLog_Test &operator= (BasicLog_Test &&) = delete;

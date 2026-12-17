@@ -28,7 +28,6 @@ public:
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
-  // Constructor
 
   int run (int argc, ACE_TCHAR* argv[]);
   // Run the test

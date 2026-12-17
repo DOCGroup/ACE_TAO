@@ -34,10 +34,8 @@ class ACEXML_Export ACEXML_Attribute
 public:
   friend class ACEXML_AttributesImpl;
 
-  /// Default constructor.
   ACEXML_Attribute ();
 
-  /// Copy constructor.
   ACEXML_Attribute (ACEXML_Attribute const &attr);
 
   /// Initialize all attribute fields.

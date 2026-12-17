@@ -8,7 +8,6 @@
 class MessengerServer
 {
 public:
-  //Constructor
   MessengerServer (CORBA::ORB_ptr orb);
   //Destructor
   virtual ~MessengerServer ();

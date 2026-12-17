@@ -9,7 +9,6 @@ class Peer
   : public virtual POA_Test::Peer
 {
 public:
-  /// Constructor
   Peer (CORBA::ORB_ptr orb);
   Peer (Peer const &) = delete;
   Peer (Peer &&) = delete;

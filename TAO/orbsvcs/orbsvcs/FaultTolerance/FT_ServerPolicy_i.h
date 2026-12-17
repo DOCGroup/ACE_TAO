@@ -27,7 +27,6 @@ class TAO_FT_Heart_Beat_Enabled_Policy
   , public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_FT_Heart_Beat_Enabled_Policy (CORBA::Boolean const boolean);
 
   TAO_FT_Heart_Beat_Enabled_Policy (

@@ -63,7 +63,6 @@ public:
   ACE_URL_Property (ACE_UINT16 const *name,
                     ACE_UINT16 const *value);
 
-  /// Copy constructor.
   ACE_URL_Property (ACE_URL_Property const &p);
 
   /// Destructor.

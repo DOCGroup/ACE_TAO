@@ -21,7 +21,6 @@ class Simple_Test;
 class Event_AnyPushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
-  /// Constructor.
   Event_AnyPushConsumer (Simple_Test *test_client);
 
   // = PushSupplier methods
@@ -34,7 +33,6 @@ protected:
 class Event_AnyPushSupplier : public TAO_Notify_Tests_PushSupplier
 {
 public:
-  /// Constructor.
   Event_AnyPushSupplier (Simple_Test * test_client);
 
   /// Destructor.

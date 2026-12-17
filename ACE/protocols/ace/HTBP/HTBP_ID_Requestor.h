@@ -30,7 +30,6 @@ namespace ACE
     class HTBP_Export ID_Requestor
     {
     public:
-      /// Constructor.
       ID_Requestor (Environment * = nullptr);
 
       /// Accessor to HTID

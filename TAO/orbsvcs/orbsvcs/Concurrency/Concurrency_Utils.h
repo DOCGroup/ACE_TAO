@@ -32,7 +32,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Concurrency_Serv_Export TAO_Concurrency_Server
 {
 public:
-  ///Default constructor.
   TAO_Concurrency_Server ();
 
   /// Takes the POA under which to register the Concurrency Service

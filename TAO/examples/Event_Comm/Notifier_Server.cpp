@@ -4,7 +4,6 @@
 #include "tao/ORB_Core.h"
 #include <memory>
 
-// Constructor.
 Notifier_Server::Notifier_Server ()
 {
 }

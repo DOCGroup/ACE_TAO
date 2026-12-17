@@ -17,7 +17,6 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-// Constructor
 NContextExt_Client_i::NContextExt_Client_i ()
 {
 }

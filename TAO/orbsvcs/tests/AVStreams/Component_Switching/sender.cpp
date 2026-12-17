@@ -17,7 +17,6 @@ using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 int g_shutdown = 0;
 /// Flag set when a signal is raised.
 
-// constructor.
 Signal_Handler::Signal_Handler ()
 {
 }

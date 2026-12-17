@@ -13,7 +13,6 @@ public:
   AMI_Manager (AMI_Manager &&) = delete;
   AMI_Manager &operator= (AMI_Manager const &) = delete;
   AMI_Manager &operator= (AMI_Manager &&) = delete;
-  // Constructor
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,

@@ -43,7 +43,6 @@ class ASNMP_Export TimeTicks : public SnmpUInt32
 public:
   TimeTicks (unsigned long const i = 0);
 
-  /// copy constructor
   TimeTicks (TimeTicks const &t);
 
   /// destructor

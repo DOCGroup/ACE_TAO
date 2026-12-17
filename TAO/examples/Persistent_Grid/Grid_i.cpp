@@ -1,6 +1,5 @@
 #include "Grid_i.h"
 
-// Default constructor.
 
 Grid_i::Grid_i ()
   : width_ (0),
@@ -10,7 +9,6 @@ Grid_i::Grid_i ()
   //no-op
 }
 
-//  Constructor.
 
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y,
@@ -145,7 +143,6 @@ Grid_i::set_pool (pool_t *pool)
 {
   this->pool_t_ = pool;
 }
-// Constructor
 
 Grid_Factory_i::Grid_Factory_i ()
   : orb_ (0),

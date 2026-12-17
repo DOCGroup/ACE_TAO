@@ -51,7 +51,6 @@ class TAO_LB_LoadAverage
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   TAO_LB_LoadAverage (PortableServer::POA_ptr poa);
 
   /**

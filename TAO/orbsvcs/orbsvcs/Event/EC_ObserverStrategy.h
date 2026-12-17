@@ -257,7 +257,6 @@ class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Supplier_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   virtual void work (TAO_EC_ProxyPushSupplier *supplier) override;
@@ -270,7 +269,6 @@ class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 {
 public:
-  /// Constructor
   TAO_EC_Accumulate_Consumer_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   virtual void work (TAO_EC_ProxyPushConsumer *consumer) override;

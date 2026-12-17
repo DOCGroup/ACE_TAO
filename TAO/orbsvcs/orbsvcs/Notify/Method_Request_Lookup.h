@@ -49,10 +49,8 @@ public:
     TAO_InputCDR & cdr);
 
 protected:
-  /// Constructor
   TAO_Notify_Method_Request_Lookup (TAO_Notify_Event const * event, TAO_Notify_ProxyConsumer * proxy);
 
-  /// Constructor
   TAO_Notify_Method_Request_Lookup (TAO_Notify::Delivery_Request_Ptr const& delivery, TAO_Notify_ProxyConsumer * proxy);
 
   /// Execute the dispatch operation.

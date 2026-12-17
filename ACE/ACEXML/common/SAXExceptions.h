@@ -33,7 +33,6 @@ public:
   /// Assignment operator
   ACEXML_SAXException& operator= (ACEXML_SAXException const& src);
 
-  /// Copy constructor.
   ACEXML_SAXException (ACEXML_SAXException const &ex);
 
   /// Destructor.
@@ -75,7 +74,6 @@ class ACEXML_Export ACEXML_SAXNotSupportedException
 public:
   ACEXML_SAXNotSupportedException ();
 
-  /// Copy constructor.
   ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex);
 
   /// Assignment operator
@@ -119,7 +117,6 @@ public:
   /// Constructor with an initializing exception message.
   ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg);
 
-  /// Copy constructor.
   ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex);
 
   /// Assignment operator.
@@ -160,7 +157,6 @@ public:
   /// Constructor with an initializing exception message.
   ACEXML_SAXParseException (ACEXML_Char const *msg);
 
-  /// Copy constructor.
   ACEXML_SAXParseException (ACEXML_SAXParseException const &ex);
 
   /// Assignment operator.

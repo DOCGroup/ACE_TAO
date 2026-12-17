@@ -8,7 +8,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Default constructor
 CC_LockSetFactory::CC_LockSetFactory ()
 {
 }

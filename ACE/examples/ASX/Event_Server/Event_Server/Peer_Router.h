@@ -68,7 +68,6 @@ public:
   Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
   Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
   Peer_Router_Context (u_short port);
-  // Constructor.
 
   /// Remove the peer handler associated with the routing key.
   virtual int unbind_peer (ROUTING_KEY);

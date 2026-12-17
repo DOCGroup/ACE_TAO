@@ -49,7 +49,6 @@ private:
 class Server
 {
 public:
-  /// Constructor
   Server ();
 
   /// Destructor.

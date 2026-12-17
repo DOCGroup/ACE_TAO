@@ -53,7 +53,6 @@ class TAO_EC_Reactive_SupplierControl;
 class TAO_RTEvent_Serv_Export TAO_EC_SupplierControl_Adapter : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_EC_SupplierControl_Adapter (TAO_EC_Reactive_SupplierControl *adaptee);
 
   /// Documented in ACE_Event_Handler.

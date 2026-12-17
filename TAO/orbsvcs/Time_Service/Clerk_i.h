@@ -30,7 +30,6 @@ public:
     DEFAULT_SERVER_COUNT = 8
   };
 
-  /// Constructor.
   Clerk_i ();
 
   /// Destructor.

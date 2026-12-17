@@ -23,7 +23,6 @@ class My_Test_Object :
   public virtual POA_Test_Object
 {
 public:
-  /// Constructor.
   My_Test_Object (CORBA::Short id = 0);
 
   /// Destructor.
@@ -58,7 +57,6 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-// Constructor.
 CosNaming_Client::CosNaming_Client ()
   : argc_ (0),
     argv_ (0),

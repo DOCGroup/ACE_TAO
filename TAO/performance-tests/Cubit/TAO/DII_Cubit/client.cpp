@@ -138,7 +138,6 @@ private:
   ACE_HANDLE f_handle_;
 };
 
-// Constructor
 DII_Cubit_Client::DII_Cubit_Client ()
   : loop_count_ (DEFAULT_LOOP_COUNT),
     shutdown_ (0),

@@ -9,7 +9,6 @@
 #include "ace/OS_NS_string.h"
 #include <cstring>
 
-// Constructor.
 Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
                                                     &dgram_mcast_qos,
                                                     ACE_QoS_Session *qos_session)

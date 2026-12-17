@@ -34,7 +34,6 @@ protected:
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
-  /// Constructor.
   SequencePushSupplier (Sequence * test_client);
 
   /// Destructor.

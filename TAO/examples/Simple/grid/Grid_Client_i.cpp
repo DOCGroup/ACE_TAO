@@ -6,7 +6,6 @@
 
 // This is the interface program that accesses the remote object
 
-// Constructor.
 Grid_Client_i::Grid_Client_i ()
   : height_ (0),
     width_ (0),

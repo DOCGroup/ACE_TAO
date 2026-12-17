@@ -10,7 +10,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Constructor.
 TAO_Time_Service_Server::TAO_Time_Service_Server ()
 {
 }
