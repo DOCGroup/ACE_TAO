@@ -254,60 +254,41 @@ ACE_OS::wcsnicmp_emulation (wchar_t const *s, wchar_t const *t, size_t len)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSPBRK)
 wchar_t *
-ACE_OS::wcspbrk_emulation (const wchar_t *string,
-                           const wchar_t *charset)
+ACE_OS::wcspbrk_emulation (wchar_t const *string, wchar_t const *charset)
 {
-  const wchar_t *scanp {};
-  int c, sc;
-
-  while ((c = *string++) != 0)
-    {
-      for (scanp = charset; (sc = *scanp++) != 0;)
-        if (sc == c)
-          {
-            return const_cast<wchar_t *> (string - 1);
-          }
-    }
-
-  return nullptr;
+  wchar_t const *match = string + ACE_OS::strcspn (string, charset);
+  return *match != L'\0' ? const_cast<wchar_t *> (match) : nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSPBRK */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSRCHR)
-const wchar_t *
-ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
+namespace
 {
-  const wchar_t *p = s + ACE_OS::strlen (s);
-
-  while (*p != static_cast<wchar_t> (c))
-    if (p == s)
+  template <typename Char>
+  Char *find_last_wchar (Char *string, wchar_t c)
+  {
+    Char *last {};
+    do
       {
-        return nullptr;
-      }
-    else
-      {
-        --p;
-      }
+        if (*string == c)
+          {
+            last = string;
+          }
+      } while (*string++ != L'\0');
+    return last;
+  }
+}
 
-  return p;
+wchar_t const *
+ACE_OS::wcsrchr_emulation (wchar_t const *s, wint_t c)
+{
+  return find_last_wchar (s, static_cast<wchar_t> (c));
 }
 
 wchar_t *
 ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 {
-  wchar_t *p = s + ACE_OS::strlen (s);
-
-  while (*p != static_cast<wchar_t> (c))
-    if (p == s)
-      {
-        return nullptr;
-      }
-    else
-      {
-        --p;
-      }
-
-  return p;
+  return find_last_wchar (s, static_cast<wchar_t> (c));
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSRCHR */
 
