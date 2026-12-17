@@ -191,13 +191,19 @@ string_emulation_test ()
     // Test memchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing memchr\n")));
 
-    char const *memchr1 = "abcdefghijklmnopqrstuvwxyz";
+    char const memchr1[] = "abcdefghijklmnopqrstuvwxyz";
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (static_cast<void const *> (nullptr),
                                 'a',
                                 0) == nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, 'a', sizeof (memchr1)) != nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, '1', sizeof (memchr1)) == nullptr);
+
+    char bytes[] = "abca";
+    void *const match = ACE_OS::memchr (bytes, 'a', sizeof bytes);
+    ACE_TEST_ASSERT (match == bytes);
+    ACE_TEST_ASSERT (ACE_OS::memchr (bytes + 1, 'a', 2) == nullptr);
+    ACE_TEST_ASSERT (ACE_OS::memchr (static_cast<void *> (nullptr), 'a', 0) == nullptr);
 
     // Test strchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr\n")));

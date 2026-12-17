@@ -2,45 +2,44 @@
 // Perhaps they should be moved.  dhinton
 #include "ace/OS_NS_wchar.h"
 #include "ace/os_include/os_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE void const *
 ACE_OS::memchr (void const *s, int c, size_t len)
 {
-  return ::memchr (s, c, len);
+  return len == 0 ? nullptr : std::memchr (s, c, len);
 }
 
 ACE_INLINE void *
 ACE_OS::memchr (void *s, int c, size_t len)
 {
-  return const_cast<void *> (ACE_OS::memchr (static_cast<void const *> (s),
-                                             c,
-                                             len));
+  return len == 0 ? nullptr : std::memchr (s, c, len);
 }
 
 ACE_INLINE int
 ACE_OS::memcmp (void const *t, void const *s, size_t len)
 {
-  return ::memcmp (t, s, len);
+  return std::memcmp (t, s, len);
 }
 
 ACE_INLINE void *
 ACE_OS::memcpy (void *t, void const *s, size_t len)
 {
-  return ::memcpy (t, s, len);
+  return std::memcpy (t, s, len);
 }
 
 ACE_INLINE void *
 ACE_OS::memmove (void *t, void const *s, size_t len)
 {
-  return ::memmove (t, s, len);
+  return std::memmove (t, s, len);
 }
 
 ACE_INLINE void *
 ACE_OS::memset (void *s, int c, size_t len)
 {
-  return ::memset (s, c, len);
+  return std::memset (s, c, len);
 }
 
 ACE_INLINE char *
@@ -255,8 +254,8 @@ ACE_OS::strncpy (char *s, char const *t, size_t len)
     }
 
   size_t const copy_len = ACE_OS::strnlen (t, len);
-  ACE_OS::memcpy (s, t, copy_len);
-  ACE_OS::memset (s + copy_len, 0, len - copy_len);
+  std::memcpy (s, t, copy_len);
+  std::memset (s + copy_len, 0, len - copy_len);
   return s;
 }
 
