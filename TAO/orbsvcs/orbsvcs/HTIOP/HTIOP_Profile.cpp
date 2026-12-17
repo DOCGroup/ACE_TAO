@@ -13,7 +13,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 
-static const char the_prefix[] = "htiop";
+static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -307,7 +307,7 @@ TAO::HTIOP::Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  static const char digits [] = "0123456789";
+  static constexpr char digits [] = "0123456789";
 
   ACE_OS::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
@@ -397,7 +397,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   {
     return -1;
   }
-  size_t length = out_cdr.total_length ();
+  size_t const length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = TAO_TAG_ENDPOINTS;

@@ -178,7 +178,7 @@ query_aio_completions ()
       // Analyze error and return values. Return values are
       // actually <errno>'s associated with the <aio_> call
       // corresponding to aiocb_ptr.
-      int error_code = aio_error (aiocb_ptr);
+      int const error_code = aio_error (aiocb_ptr);
       if (error_code == -1)
         {
           perror ("Error:Invalid control block was sent to <aio_error> for compleion querying\n");
@@ -195,7 +195,7 @@ query_aio_completions ()
         }
 
       // No error occurred in the AIO operation.
-      int nbytes = aio_return (aiocb_ptr);
+      int const nbytes = aio_return (aiocb_ptr);
       if (nbytes == -1)
         {
           perror ("Error:Invalid control block was send to <aio_return>\n");

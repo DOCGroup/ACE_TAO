@@ -27,7 +27,7 @@ Client_Task::svc ()
 
       for (int i = 0; i != this->iterations_; ++i)
         {
-          int retval = this->one_iteration ();
+          int const retval = this->one_iteration ();
 
           if (retval != 0)
             successful_calls++;

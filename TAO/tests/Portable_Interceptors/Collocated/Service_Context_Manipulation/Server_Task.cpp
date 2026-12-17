@@ -37,7 +37,7 @@ Server_Task::svc ()
 
      Visual_i *vi {};
      ACE_NEW_RETURN (vi, Visual_i (sorb_.in ()), 1);
-     PortableServer::ServantBase_var server_impl = vi;
+     PortableServer::ServantBase_var const server_impl = vi;
 
      PortableServer::ObjectId_var id =
        root_poa->activate_object (server_impl.in ());

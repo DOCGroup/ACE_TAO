@@ -236,7 +236,7 @@ producer (Thread_Pool &thread_pool)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_THREADS;
   n_iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : n_iterations;
   manual = argc > 3 ? 1 : 0;
 

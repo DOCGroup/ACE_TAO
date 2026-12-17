@@ -410,9 +410,9 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
 #if (TAO_HAS_MINIMUM_POA == 0) &&  !defined (CORBA_E_MICRO)
 
-  iteratable_poa_name ipn (folded_name);
+  iteratable_poa_name const ipn (folded_name);
   iteratable_poa_name::iterator iterator = ipn.begin ();
-  iteratable_poa_name::iterator end = ipn.end ();
+  iteratable_poa_name::iterator const end = ipn.end ();
 
   TAO_Root_POA *parent = this->root_;
   if (parent == nullptr || parent->name () != *iterator)
@@ -617,7 +617,7 @@ TAO_Object_Adapter::open ()
   policies.validate_policies (this->validator (), this->orb_core_);
 
   // Construct a new POA
-  TAO_Root_POA::String root_poa_name (TAO_DEFAULT_ROOTPOA_NAME);
+  TAO_Root_POA::String const root_poa_name (TAO_DEFAULT_ROOTPOA_NAME);
   this->root_ =
     this->servant_dispatcher_->create_Root_POA (root_poa_name,
                                                 poa_manager.in (),
@@ -633,7 +633,7 @@ TAO_Object_Adapter::open ()
   this->root_->_add_ref ();
 
   // Lock access for the duration of this transaction.
-  TAO::Portable_Server::POA_Guard poa_guard (*this->root_);
+  TAO::Portable_Server::POA_Guard const poa_guard (*this->root_);
 
   // Iterate over the registered IOR interceptors so that they may be
   // given the opportunity to add tagged components to the profiles

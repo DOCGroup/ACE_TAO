@@ -84,7 +84,7 @@ Object_A_Server::init (int argc,
 int
 Object_A_Server::run ()
 {
-  int r = this->orb_manager_.run ();
+  int const r = this->orb_manager_.run ();
 
   if (r == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

@@ -512,7 +512,7 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
                        CORBA::ULong stack_size)
 {
   // Activate thread.
-  long default_flags = THR_NEW_LWP | THR_JOINABLE;
+  long const default_flags = THR_NEW_LWP | THR_JOINABLE;
   long flags =
     default_flags |
     this->orb_->orb_params ()->scope_policy () |

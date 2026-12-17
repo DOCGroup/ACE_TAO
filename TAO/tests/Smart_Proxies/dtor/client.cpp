@@ -80,7 +80,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The following sleep is a hack to make sure the above oneway
       // request gets sent before we exit. Otherwise, at least on
       // Windows XP, the server may not even get the request.
-      ACE_Time_Value tv (0, 100000);
+      ACE_Time_Value const tv (0, 100000);
       ACE_OS::sleep (tv);
     }
     // here we should get the smart proxy destructor printout

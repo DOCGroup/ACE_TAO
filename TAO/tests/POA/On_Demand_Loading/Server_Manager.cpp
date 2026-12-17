@@ -193,7 +193,7 @@ Server_i::create_poa (char const *name,
            i < policies_.length ();
            ++i)
         {
-          CORBA::Policy_ptr policy = policies_[i];
+          CORBA::Policy_ptr const policy = policies_[i];
           policy->destroy ();
         }
     }

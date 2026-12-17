@@ -404,7 +404,7 @@ RR_Object_Group::resolve ()
 {
   CORBA::Object_var obj;
 
-  size_t group_size = members_.current_size ();
+  size_t const group_size = members_.current_size ();
   if (group_size == 0)
   {
     throw Load_Balancer::no_such_member ();

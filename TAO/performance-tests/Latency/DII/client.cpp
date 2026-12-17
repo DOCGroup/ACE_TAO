@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Sample_History history (niterations);
 
-      ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
       for (int i = 0; i < niterations; ++i)
         {
           ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -125,11 +125,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           request->set_return_type (CORBA::_tc_ulonglong);
           request->invoke ();
 
-          ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           history.sample (now - start);
         }
 
-      ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

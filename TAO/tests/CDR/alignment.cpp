@@ -22,7 +22,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       ACE_CDR::mb_align (std::addressof (mb));
       mb.wr_ptr (i);
 
-      CORBA::Double dbl = i;
+      CORBA::Double const dbl = i;
 
       TAO_OutputCDR cdr;
       cdr.write_ulong (i); // length

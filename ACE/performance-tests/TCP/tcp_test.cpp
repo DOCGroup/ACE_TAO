@@ -31,12 +31,12 @@
 #include <math.h>
 
 // Global variables (evil).
-static const u_short DEFPORT = 5050;
-static const int MAXPKTSZ = 65536;
-static const int DEFPKTSZ = 64;
-static const int DEFITERATIONS = 1000;
-static const int DEFINTERVAL = 0;
-static const int DEFAULT_THRNO = 10;
+static constexpr u_short DEFPORT = 5050;
+static constexpr int MAXPKTSZ = 65536;
+static constexpr int DEFPKTSZ = 64;
+static constexpr int DEFITERATIONS = 1000;
+static constexpr int DEFINTERVAL = 0;
+static constexpr int DEFAULT_THRNO = 10;
 
 static char sbuf[MAXPKTSZ];
 static char rbuf[MAXPKTSZ];

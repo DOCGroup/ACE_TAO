@@ -58,7 +58,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
       throw ::CORBA::INTF_REPOS ();
     }
 
-  CORBA::Contained_var result = repo->lookup_id (repo_id);
+  CORBA::Contained_var const result = repo->lookup_id (repo_id);
 
   if (CORBA::is_nil (result.in ()))
     {
@@ -113,7 +113,7 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
 
   // Get the parameters (if any) from the OperationDef, and for each
   // parameter add a corresponding entry to the result.
-  CORBA::ParDescriptionSeq_var params = opDef->params ();
+  CORBA::ParDescriptionSeq_var const params = opDef->params ();
 
   CORBA::ULong paramCount = params->length ();
 

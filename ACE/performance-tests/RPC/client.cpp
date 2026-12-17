@@ -46,15 +46,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
   ACE_Throughput_Stats throughput;
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i != nsamples; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       int p = 0;
       (void) ping_1 (&p, cl);
 
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       throughput.sample (end - test_start,
                          end - start);

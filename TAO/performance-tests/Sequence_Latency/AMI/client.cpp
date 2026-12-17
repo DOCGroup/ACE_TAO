@@ -305,7 +305,7 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
   Test::AMI_RoundtripHandler_var rth =
           Test::AMI_RoundtripHandler::_duplicate (roundtrip_handler);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
 
   for (int i = 0; i != niterations; ++i)
          {

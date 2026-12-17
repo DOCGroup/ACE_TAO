@@ -135,7 +135,7 @@ run_main (int, ACE_TCHAR *[])
   }
 
   // wait all threads
-  int wait_result=ACE_Thread_Manager::instance()->wait();
+  int const wait_result=ACE_Thread_Manager::instance()->wait();
   if (wait_result==-1)
   {
     ACE_ERROR((LM_ERROR,

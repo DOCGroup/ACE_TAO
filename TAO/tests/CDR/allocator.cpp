@@ -150,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int* argument_sizes;
       ACE_NEW_RETURN (argument_sizes, int[max_arguments], 1);
 
-      int n = ACE_OS::rand_r (&seed) % max_arguments + 1;
+      int const n = ACE_OS::rand_r (&seed) % max_arguments + 1;
       for (int k = 0; k < n; ++k)
         argument_sizes[k] = ACE_OS::rand_r (&seed) % max_argument_size + 1;
 

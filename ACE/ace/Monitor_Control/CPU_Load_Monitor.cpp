@@ -53,10 +53,10 @@ namespace ACE
 #endif
 
 #if defined (ACE_LINUX)
-      double delta_idle = this->idle_ - this->prev_idle_;
+      double const delta_idle = this->idle_ - this->prev_idle_;
       double total =
         this->user_ + this->wait_ + this->kernel_ + this->idle_;
-      double delta_total = total - this->prev_total_;
+      double const delta_total = total - this->prev_total_;
 
       if (ACE::is_equal (delta_total, 0.0))
         {
@@ -65,7 +65,7 @@ namespace ACE
           return;
         }
 
-      double percent_cpu_load = 100.0 - (delta_idle / delta_total * 100.0);
+      double const percent_cpu_load = 100.0 - (delta_idle / delta_total * 100.0);
 
       /// Stores value and timestamp with thread-safety.
       this->receive (percent_cpu_load);

@@ -270,7 +270,7 @@ TAO_COIOP_Acceptor::parse_options (char const *str)
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  ACE_CString options (str);
+  ACE_CString const options (str);
 
   size_t len = options.length ();
 

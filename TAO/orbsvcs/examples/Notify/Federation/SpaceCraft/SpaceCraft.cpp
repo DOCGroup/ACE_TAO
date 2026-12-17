@@ -30,7 +30,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    ORB_var orb (ORB_init (argc, argv));
+    ORB_var const orb (ORB_init (argc, argv));
 
     if (argc < 2)
     {
@@ -45,9 +45,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj (
       orb->resolve_initial_references ("RootPOA"));
 
-    PortableServer::POA_var root_poa (PortableServer::POA::_narrow (obj.in ()));
+    PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (obj.in ()));
 
-    PortableServer::POAManager_var poa_manager (root_poa->the_POAManager ());
+    PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
     poa_manager->activate ();
 
@@ -86,8 +86,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Create and install the filter. We want to reduce the amount
     // of discovery messages that are propagated between space crafts.
     //
-    FilterFactory_var filter_factory (channel->default_filter_factory ());
-    Filter_var filter (filter_factory->create_filter ("EXTENDED_TCL"));
+    FilterFactory_var const filter_factory (channel->default_filter_factory ());
+    Filter_var const filter (filter_factory->create_filter ("EXTENDED_TCL"));
 
     ConstraintExpSeq constraints (1);
     constraints.length (1);
@@ -146,7 +146,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Create the Channel <=> Constellation gate.
     //
-    ACE_INET_Addr constellation_addr ("224.1.1.1:10000");
+    ACE_INET_Addr const constellation_addr ("224.1.1.1:10000");
     Gate constellation_gate (constellation_addr, channel.in ());
 
     orb->run ();

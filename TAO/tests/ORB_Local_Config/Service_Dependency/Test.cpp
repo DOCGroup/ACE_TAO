@@ -106,8 +106,8 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
 
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
 
-  size_t glob_size = glob->services_count ();
-  size_t loca_size = one->services_count ();
+  size_t const glob_size = glob->services_count ();
+  size_t const loca_size = one->services_count ();
 
   // It is expected to be empty at this point since it is not using
   // the global repo

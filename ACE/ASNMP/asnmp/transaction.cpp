@@ -169,7 +169,7 @@ int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
  snmp_version ver;
 
  // return comm str and from address of incoming pdu if requested
- int rc = tmp.get_pdu(pdu, ver);
+ int const rc = tmp.get_pdu(pdu, ver);
  if (comm_str)
    ACE_OS::strcpy(comm_str, (char *)tmp.get_community());
  if (from)
@@ -185,12 +185,12 @@ transaction::transaction (ACE_SOCK_Dgram &io)
 
 int transaction::send ()
 {
-  iovec io = wp_.get_buffer();
+  iovec const io = wp_.get_buffer();
   if (io.iov_len == 0) {
     // NO DATA ?
     return -1;
   }
-  ssize_t rc = session_.send (io.iov_base, io.iov_len, addr_ , 0);
+  ssize_t const rc = session_.send (io.iov_base, io.iov_len, addr_ , 0);
   return rc;
 }
 

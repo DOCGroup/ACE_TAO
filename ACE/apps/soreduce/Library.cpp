@@ -200,7 +200,7 @@ Library::set_path (char const *p)
     path = abspath;
   }
 
-  ACE_CString::size_type pathsep = path.rfind('/');
+  ACE_CString::size_type const pathsep = path.rfind('/');
 
   if (pathsep == ACE_CString::npos) {
     path_ = ".";
@@ -296,7 +296,7 @@ Library::write_export_list (int show_ref_counts)
   if (num_modules_ < 1)
     return;
 
-  ACE_CString excludedfilename = path_ + "/excluded_modules";
+  ACE_CString const excludedfilename = path_ + "/excluded_modules";
   ACE_CString rcpath = path_ + "/usage_metrics";
 
   ofstream exclusions (excludedfilename.c_str());

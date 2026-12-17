@@ -216,7 +216,7 @@ CosNaming_Client::init (int argc, ACE_TCHAR **argv)
         return -1;
       }
 
-      CORBA::ORB_var orb = this->orbmgr_.orb ();
+      CORBA::ORB_var const orb = this->orbmgr_.orb ();
       return this->naming_client_.init (orb.in ());
     }
   catch (CORBA::Exception const &ex)
@@ -307,7 +307,7 @@ MT_Test::svc ()
 
       if (!CORBA::is_nil (result_object.in ()))
         {
-          CORBA::Short id = result_object->id ();
+          CORBA::Short const id = result_object->id ();
 
           if (id == CosNaming_Client::OBJ1_ID)
             ACE_DEBUG ((LM_DEBUG,
@@ -368,7 +368,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (test_obj_impl);
 
-      CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
+      CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
       test_ref_ =
         Test_Object::_narrow (object_act.in ());
@@ -426,7 +426,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (test_obj_impl);
 
-      CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
+      CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
       Test_Object_var test_obj_ref =
         Test_Object::_narrow (object_act.in ());
@@ -450,7 +450,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
         Test_Object::_narrow (result_obj_ref.in ());
       if (!CORBA::is_nil (result_object.in ()))
         {
-          CORBA::Short id = result_object->id ();
+          CORBA::Short const id = result_object->id ();
           if (id == CosNaming_Client::OBJ1_ID)
             ACE_DEBUG ((LM_DEBUG, "Resolved name OK\n"));
         }
@@ -502,7 +502,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
-      Test_Object_var obj1 = Test_Object::_narrow (object_act.in ());
+      Test_Object_var const obj1 = Test_Object::_narrow (object_act.in ());
       impl1->_remove_ref ();
 
       CosNaming::Name obj_name;
@@ -571,7 +571,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       object_act = this->poa_->id_to_reference (id_act.in ());
 
-      Test_Object_var obj2 = Test_Object::_narrow (object_act.in ());
+      Test_Object_var const obj2 = Test_Object::_narrow (object_act.in ());
 
       impl2->_remove_ref ();
 
@@ -939,7 +939,7 @@ Binding Type = %d\n", bindings_list->length (), bindings_list[0u].binding_type),
 
       // We already iterated over all the bindings, so the following
       // should return false.
-      CORBA::Boolean result = iter->next_one (binding.out ());
+      CORBA::Boolean const result = iter->next_one (binding.out ());
       if (result)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "CosNaming::BindingIterator does not function properly\n"),

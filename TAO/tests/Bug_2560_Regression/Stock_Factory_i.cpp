@@ -10,9 +10,9 @@ Quoter_Stock_Factory_i::Quoter_Stock_Factory_i ()
   PortableServer::Servant_var<Quoter_Stock_i> servant2 =
     new Quoter_Stock_i ("MSFT", "Microsoft, Inc.", 91);
 
-  PortableServer::POA_var poa1 = servant1->_default_POA ();
+  PortableServer::POA_var const poa1 = servant1->_default_POA ();
   CORBA::String_var str = servant1->symbol ();
-  PortableServer::ObjectId_var oid1 = PortableServer::string_to_ObjectId (str.in ());
+  PortableServer::ObjectId_var const oid1 = PortableServer::string_to_ObjectId (str.in ());
   poa1->activate_object_with_id (oid1.in (), servant1.in ());
   CORBA::Object_var obj = poa1->id_to_reference (oid1.in ());
   ref1_ = Quoter::Stock::_narrow (obj.in ());
