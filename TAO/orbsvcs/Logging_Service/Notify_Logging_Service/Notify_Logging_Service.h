@@ -92,7 +92,6 @@ protected:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
-  /// Number of worker threads.
   int nthreads_ {};
   // Number of worker threads.
 };

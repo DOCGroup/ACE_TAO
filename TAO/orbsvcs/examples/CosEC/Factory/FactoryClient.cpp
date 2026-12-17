@@ -58,7 +58,6 @@ protected:
   CORBA::ORB_var orb_ {};
   // The ORB that we use.
 
-  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_ {};
   // Handle to the name service.
 

@@ -35,7 +35,6 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   // Destructor.
 
-  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
   // Run the test
 
@@ -88,7 +87,6 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
   // The proxy that we are connected to.
 
-  /// This supplier's ID.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
   // This supplier's id.
 

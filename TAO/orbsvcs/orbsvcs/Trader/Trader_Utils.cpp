@@ -330,7 +330,6 @@ TAO_Property_Evaluator::property_type (int index)
   else
     // TypeCode is self-evident at this point.
     {
-      // TypeCode is self-evident at this point.
       prop_type = this->props_[index].value.type ();
     }
 

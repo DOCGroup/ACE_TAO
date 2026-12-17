@@ -99,7 +99,6 @@ private:
   size_t message_size_;
   // Size of a message.
 
-  /// Initial number of items in the queue.
   size_t initial_queue_length_ {};
   // Initial number of items in the queue.
 

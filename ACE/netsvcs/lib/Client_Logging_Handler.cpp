@@ -459,11 +459,9 @@ protected:
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Called when service is linked.
 
-  /// Called when service is unlinked.
   int fini () override;
   // Called when service is unlinked.
 
-  /// Called to determine info about the service.
   int info (ACE_TCHAR **strp, size_t length) const override;
   // Called to determine info about the service.
 

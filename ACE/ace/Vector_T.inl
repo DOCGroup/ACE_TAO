@@ -93,7 +93,6 @@ ACE_Vector_Iterator<T, DEFAULT_SIZE>::advance ()
   else
     // Already finished iterating.
     {
-      // Already finished iterating.
       return 0;
     }
 }

@@ -373,7 +373,6 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
   else
     // We didn't find it, so let's bind it!
     {
-      // We didn't find it, so let's bind it!
       return this->bind_i (ext_id,
                            int_id);
     }

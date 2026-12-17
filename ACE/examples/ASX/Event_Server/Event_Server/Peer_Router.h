@@ -37,7 +37,6 @@ public:
   // Called by the ACE_Acceptor::handle_input() to activate this
   // object.
 
-  /// Receive input from a peer.
   int handle_input (ACE_HANDLE) override;
   // Receive input from a peer.
 

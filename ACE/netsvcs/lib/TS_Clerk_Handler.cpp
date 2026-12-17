@@ -564,8 +564,6 @@ ACE_TS_Clerk_Processor::initiate_connection (ACE_TS_Clerk_Handler *handler,
             // Failures on synchronous connects are reported as errors
             // so that the caller can decide how to proceed.
             {
-              // Failures on synchronous connects are reported as errors
-              // so that the caller can decide how to proceed.
               return -1;
             }
         }

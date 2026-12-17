@@ -66,7 +66,6 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
   else
     // Some really bad error.
     {
-      // Some really bad error.
       throw ::CORBA::INTERNAL ();
     }
 }

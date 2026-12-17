@@ -113,7 +113,6 @@ private:
     // A member function pointer that serves as a factory to create a
     // request that is passed back to the client.
 
-    /// Name of the operation we're dispatching (used for debugging).
     char const *description_;
     // Name of the operation we're dispatching (used for debugging).
   };

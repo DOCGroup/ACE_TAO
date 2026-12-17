@@ -36,8 +36,6 @@ Consumer_Router::open (void *)
     // Nothing to do since this side is primarily used to transmit to
     // Consumers, rather than receive.
     {
-      // Nothing to do since this side is primarily used to transmit to
-      // Consumers, rather than receive.
       return 0;
     }
 }
@@ -130,10 +128,6 @@ Consumer_Router::put (ACE_Message_Block *mb,
     // queue them up and run them in a separate thread to avoid taxing
     // the main thread.
     {
-      // Queue up the message to processed by <Consumer_Router::svc>
-      // Since we don't expect to be getting many of these messages, we
-      // queue them up and run them in a separate thread to avoid taxing
-      // the main thread.
       return this->putq (mb);
     }
 }

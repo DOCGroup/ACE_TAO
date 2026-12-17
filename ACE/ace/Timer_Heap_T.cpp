@@ -531,7 +531,6 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reheap_down (
       else
         // We've found our location in the heap.
         {
-          // We've found our location in the heap.
           break;
         }
     }

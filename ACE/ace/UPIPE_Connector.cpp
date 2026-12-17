@@ -97,10 +97,6 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
         // connection anymore since we're linked via the Message_Queue
         // now.
         {
-          // Close down the new_stream at this point in order to
-          // conserve handles.  Note that we don't need the SPIPE
-          // connection anymore since we're linked via the Message_Queue
-          // now.
           new_stream.ACE_SPIPE::close ();
         }
       return static_cast<int> (result);

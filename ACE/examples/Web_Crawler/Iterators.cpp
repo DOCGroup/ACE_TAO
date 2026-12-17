@@ -118,7 +118,6 @@ HTTP_Header_Iterator::next (ACE_CString &line)
               else
                 // We're at the end of the line.
                 {
-                  // We're at the end of the line.
                   this->url_.stream ().seek (1);
                 }
 

@@ -412,7 +412,6 @@ TAO_Hash_Naming_Context::resolve (CosNaming::Name const &n)
       else
         // The first name component wasn't bound to a NamingContext.
         {
-          // The first name component wasn't bound to a NamingContext.
           throw CosNaming::NamingContext::NotFound(
             CosNaming::NamingContext::not_context,
             n);

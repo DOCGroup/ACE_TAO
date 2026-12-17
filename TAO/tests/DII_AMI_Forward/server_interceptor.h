@@ -34,7 +34,6 @@ public:
 
   void forward_reference (CORBA::Object_ptr forward_location);
 
-  /// Canonical name of the interceptor.
   char * name () override;
   // Canonical name of the interceptor.
 

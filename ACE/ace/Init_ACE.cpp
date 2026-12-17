@@ -31,7 +31,6 @@ ACE::fini ()
       else
         // Wait for remaining fini () calls.
         {
-          // Wait for remaining fini () calls.
           return 1;
         }
     }
@@ -39,8 +38,6 @@ ACE::fini ()
     // More ACE::fini () calls than ACE::init () calls.  Bad
     // application!
     {
-      // More ACE::fini () calls than ACE::init () calls.  Bad
-      // application!
       return -1;
     }
 }

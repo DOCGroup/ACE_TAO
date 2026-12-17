@@ -83,7 +83,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   bool operator < (TAO_RT_Info_Tuple const &t);
   // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
-  /// Index of the tuple in the operation's ordered available rates.
   u_long rate_index {};
   // Index of the tuple in the operation's ordered available rates
 };

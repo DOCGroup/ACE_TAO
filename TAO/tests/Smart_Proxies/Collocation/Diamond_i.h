@@ -89,7 +89,6 @@ public:
   CORBA::Long width () override;
   // Return the width of the stuff.
 
-  /// Return the name of the object.
   char * name () override;
   // Return the name of the object.
 };

@@ -27,7 +27,6 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
-  /// Activate the handler when connection is established.
   int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
@@ -41,7 +40,6 @@ public:
 private:
   void display_menu ();
 
-  /// No. of buffers to send.
   int iterations_ {};
   // No. of buffers to send.
 };
@@ -61,14 +59,12 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
-  /// Destroy the IPC client.
   int fini () override;
   // Destroy the IPC client.
 
   /// Run the svc.
   virtual int svc ();
 
-  /// Report connection errors.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   // Report connection errors.
 
@@ -76,7 +72,6 @@ private:
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  /// Number of times to send a buffer.
   int iterations_ {};
   // Number of times to send a buffer.
 

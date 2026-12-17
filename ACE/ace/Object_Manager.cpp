@@ -960,7 +960,6 @@ ACE_Static_Object_Lock::instance ()
   else
     // Return the preallocated ACE_STATIC_OBJECT_LOCK.
     {
-      // Return the preallocated ACE_STATIC_OBJECT_LOCK.
       return
         ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_STATIC_OBJECT_LOCK);
