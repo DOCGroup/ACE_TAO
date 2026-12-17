@@ -101,7 +101,7 @@ Oid::Oid ( Oid const &oid)
 }
 
 
-/// Construct an OID from raw integer values.
+// Construct an OID from raw integer values.
 Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
 {
   set_null();
@@ -192,7 +192,7 @@ void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
   smival.value.oid.len = oid_len;
 }
 
-/// Append a dotted string to this OID.
+// Append a dotted string to this OID.
 Oid& Oid::operator+=( char const *a)
 {
   unsigned long n;

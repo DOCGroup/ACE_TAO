@@ -435,10 +435,7 @@ public:
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
-  /**
-   * Always returns 0 since the stack is unbounded.
-   */
+  /// Always returns 0 since the stack is unbounded.
   int is_full () const;
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)

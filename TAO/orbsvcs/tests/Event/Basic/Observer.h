@@ -87,7 +87,7 @@ public:
   void print_args () const override;
   void print_usage () override;
 
-  /// Run the suppliers for this test.
+  /// Set up gateways to peer event channels and run the suppliers.
   void execute_test () override;
   void run_cleanup () override;
 

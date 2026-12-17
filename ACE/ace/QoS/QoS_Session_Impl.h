@@ -84,7 +84,7 @@ public:
   /// Get the RAPI file descriptor for RSVP events.
   ACE_HANDLE rsvp_events_handle () override;
 
-  /// Set the last QoS event.
+  /// Set the last RAPI event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
   /// Get the last RAPI event.

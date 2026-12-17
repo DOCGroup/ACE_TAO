@@ -16,7 +16,7 @@ Notify_Push_Consumer::Notify_Push_Consumer (const char* name,
 , consumerFilter_(consumerFilter)
 , supplierFilter_(supplierFilter)
 {
-  // By sending multiples of 9, all group/type combinations are covered evenly.
+  // Calculate the expected event count. Multiples of 9 cover all group/type combinations evenly.
   ACE_ASSERT (sent % 9 == 0);
 
   // The supplier side filters combine group != 0 and type != 0, while the

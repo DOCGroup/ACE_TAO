@@ -47,14 +47,9 @@ protected:
 
   /// Forward reader messages up the stream and queue writer messages for broadcast.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
-  // Called by the <SUPPLIER_HANDLER> to pass a message to the Router.
-  // The Router queues up this message, which is then processed in the
-  // <svc> method in a separate thread.
 
   /// Dequeue writer messages and broadcast them to suppliers.
   int svc () override;
-  // Runs in a separate thread to dequeue messages and pass them up
-  // the stream.
 
   int info (ACE_TCHAR **info_string, size_t length) const override;
   // Dynamic linking hook.

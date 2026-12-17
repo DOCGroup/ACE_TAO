@@ -60,7 +60,7 @@ public:
   // Task_Base methods.
   int svc () override;
 
-  /// Returns the kind of exception received by the worker.
+  /// Returns a bitmask of the exception kinds received by the worker.
   int received_ex_kind () const;
 
   /// Returns the number of exceptions received by the worker.

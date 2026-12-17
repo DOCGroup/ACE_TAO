@@ -21,7 +21,7 @@ Log_Wrapper::Log_Wrapper ()
 
 Log_Wrapper::~Log_Wrapper () = default;
 
-/// Sets the host address in the log record.
+/// Sets the host address in the log record and joins the multicast group.
 int
 Log_Wrapper::open (const int port, char const *mcast_addr)
 {

@@ -60,7 +60,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                   any_val,
                                                   CosPropertyService::fixed_readonly);
 
-      // The factory servant is also retained by the RootPOA after _this ().
+      // Create and register the PropertySet factory.
       TAO_PropertySetFactory *propset_factory_impl {};
       ACE_NEW_RETURN (propset_factory_impl,
                       TAO_PropertySetFactory,

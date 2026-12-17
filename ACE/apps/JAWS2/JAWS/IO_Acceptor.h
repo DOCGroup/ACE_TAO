@@ -102,11 +102,9 @@ public:
 
   /// Open an asynchronous passive listener.
   int open (ACE_INET_Addr const &address, int backlog = 20) override;
-  // Initiate an asynchronous passive connection
 
   /// Adopt a listener socket.
   int open (ACE_HANDLE const &socket) override;
-  // Initiate an asynchronous passive connection
 
   virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
   // This initiates a new asynchronous accept through the AcceptEx call.

@@ -44,14 +44,9 @@ protected:
 
   /// Broadcast reader messages to consumers and queue writer messages for forwarding.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
-  // Called by the <Peer_Handler> to pass a message to the
-  // <Consumer_Router>.  The <Consumer_Router> queues up this message,
-  // which is then processed in the <svc> method in a separate thread.
 
   /// Dequeue writer messages and forward them down the stream.
   int svc () override;
-  // Runs in a separate thread to dequeue messages and pass them up
-  // the stream.
 
   // = Dynamic linking hooks.
   int info (ACE_TCHAR **info_string, size_t length) const override;
