@@ -28,7 +28,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   if (argc > 1)
-    rendezvous = argv[1];
+    {
+      rendezvous = argv[1];
+    }
 
   ACE_OS::fdetach (ACE_TEXT_ALWAYS_CHAR (rendezvous));
   ACE_SPIPE_Addr addr (rendezvous);
@@ -44,7 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Block waiting for client I/O events (handle interrupts).
       while (ACE_OS::poll (poll_array, width) == -1 && errno == EINTR)
-        continue;
+        {
+          continue;
+        }
 
       // Handle pending logging messages first (s_handle + 1 is
       // guaranteed to be lowest client descriptor).
@@ -104,7 +108,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           poll_array[n_handle].fd = n_handle;
 
           if (n_handle >= width)
-            width = n_handle + 1;
+            {
+              width = n_handle + 1;
+            }
         }
     }
 

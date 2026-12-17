@@ -67,7 +67,9 @@ ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
 {
   for (;*string ; ++string)
     if (*string == c)
-      return const_cast<wchar_t *> (string);
+      {
+        return const_cast<wchar_t *> (string);
+      }
 
   return nullptr;
 }
@@ -80,7 +82,9 @@ ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
 {
   while (*string1 == *string2++)
     if (*string1++ == 0)
-      return 0;
+      {
+        return 0;
+      }
   return (*string1 - *--string2);
 }
 #endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCMP */
@@ -109,7 +113,9 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
     {
       for (rej_scan = reject; *rej_scan; rej_scan++)
         if (*scan == *rej_scan)
-          return count;
+          {
+            return count;
+          }
 
       count++;
     }
@@ -138,13 +144,21 @@ ACE_OS::wcsicmp_emulation (const wchar_t *s, const wchar_t *t)
   // against the end-of-string NUL.
 
   if (*scan1 == '\0' && *scan2 == '\0')
-    return 0;
+    {
+      return 0;
+    }
   else if (*scan1 == '\0')
-    return -1;
+    {
+      return -1;
+    }
   else if (*scan2 == '\0')
-    return 1;
+    {
+      return 1;
+    }
   else
-    return ACE_OS::ace_tolower (*scan1) - ACE_OS::ace_towlower (*scan2);
+    {
+      return ACE_OS::ace_tolower (*scan1) - ACE_OS::ace_towlower (*scan2);
+    }
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSICMP */
 
@@ -197,14 +211,20 @@ ACE_OS::wcsncmp_emulation (ACE_WCHAR_T const *s1,
                            size_t len)
 {
   if (len == 0)
-    return 0;
+    {
+      return 0;
+    }
 
   do
     {
       if (*s1 != *s2++)
-        return (*s1 - *--s2);
+        {
+          return (*s1 - *--s2);
+        }
       if (*s1++ == 0)
-        break;
+        {
+          break;
+        }
     } while (--len != 0);
 
   return 0;
@@ -258,20 +278,30 @@ ACE_OS::wcsnicmp_emulation (const wchar_t *s,
     }
 
   if (count > len)
+  {
     return 0;
+  }
 
   // The following case analysis is necessary so that characters which
   // look negative collate low against normal characters but high
   // against the end-of-string NUL.
 
   if (*scan1 == '\0' && *scan2 == '\0')
-    return 0;
+    {
+      return 0;
+    }
   else if (*scan1 == '\0')
-    return -1;
+    {
+      return -1;
+    }
   else if (*scan2 == '\0')
-    return 1;
+    {
+      return 1;
+    }
   else
-    return ACE_OS::ace_towlower (*scan1) - ACE_OS::ace_towlower (*scan2);
+    {
+      return ACE_OS::ace_towlower (*scan1) - ACE_OS::ace_towlower (*scan2);
+    }
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSNICMP */
 
@@ -287,7 +317,9 @@ ACE_OS::wcspbrk_emulation (const wchar_t *string,
     {
       for (scanp = charset; (sc = *scanp++) != 0;)
         if (sc == c)
-          return const_cast<wchar_t *> (string - 1);
+          {
+            return const_cast<wchar_t *> (string - 1);
+          }
     }
 
   return nullptr;
@@ -302,7 +334,9 @@ ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
 
   while (*p != static_cast<wchar_t> (c))
     if (p == s)
-      return nullptr;
+      {
+        return nullptr;
+      }
     else
       p--;
 
@@ -316,7 +350,9 @@ ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 
   while (*p != static_cast<wchar_t> (c))
     if (p == s)
-      return nullptr;
+      {
+        return nullptr;
+      }
     else
       p--;
 

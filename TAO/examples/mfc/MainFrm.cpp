@@ -46,7 +46,9 @@ CMainFrame::~CMainFrame() = default;
 int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
   if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (!m_wndToolBar.CreateEx(this, TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE |
                                    CBRS_TOP | CBRS_GRIPPER | CBRS_TOOLTIPS |
@@ -77,7 +79,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
   if( !CFrameWnd::PreCreateWindow(cs) )
-    return FALSE;
+    {
+      return FALSE;
+    }
   // TODO: Modify the Window class or styles here by modifying
   //  the CREATESTRUCT cs
 

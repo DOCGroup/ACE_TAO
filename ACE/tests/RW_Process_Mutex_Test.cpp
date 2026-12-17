@@ -70,7 +70,9 @@ Time_Range::overlaps (Time_Range const &other) const
   // process unlocks and a waiter immediately locks.
   if ((this->start_ >= other.start_ && this->start_ < other.stop_) ||
       (this->stop_ > other.start_ && this->stop_ < other.stop_))
+  {
     return true;
+  }
   return false;
 }
 
@@ -110,7 +112,9 @@ Child::any_overlaps (Child const &other) const
       for (int j = 0; j < other.range_count_ && !overlap; ++j)
         {
           if (this->ranges_[i].overlaps (other.ranges_[j]))
+          {
             overlap = true;
+          }
         }
     }
   return overlap;
@@ -400,9 +404,13 @@ run_main (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("RW_Process_Mutex_Test-child-%d"), mypid);
       ACE_START_TEST (lognm);
       if (child_nr == 0)
-        writer ();
+        {
+          writer ();
+        }
       else
-        reader (child_nr);
+        {
+          reader (child_nr);
+        }
       ACE_END_LOG;
     }
   else
@@ -495,11 +503,15 @@ run_main (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("Report from child %d; %b bytes\n"),
                           report.child_, bytes));
               if (report.child_ == 0)
-                writer.add_range (report.range_);
+                {
+                  writer.add_range (report.range_);
+                }
               else
                 {
                   if (report.child_ >= 1 && report.child_ < Nr_Processes)
-                    readers[report.child_ - 1].add_range (report.range_);
+                    {
+                      readers[report.child_ - 1].add_range (report.range_);
+                    }
                   else
                     ACE_ERROR ((LM_ERROR,
                                 ACE_TEXT ("Report from out-of-range child #%d\n"),
@@ -518,7 +530,9 @@ run_main (int argc, ACE_TCHAR *argv[])
           for (i = 0; i < Nr_Processes; i++)
             {
               if (children[i] == nullptr)
-                continue;
+                {
+                  continue;
+                }
               ACE_exitcode child_status;
               // See if the child has exited.
               int wait_result = children[i]->wait (poll, &child_status);

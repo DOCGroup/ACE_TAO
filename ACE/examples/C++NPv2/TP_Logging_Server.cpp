@@ -40,7 +40,9 @@ TP_Logging_Handler::handle_close (ACE_HANDLE handle,
   }
 
   if (close_now)
+  {
     return Logging_Event_Handler::handle_close ();
+  }
   return 0;
 }
 

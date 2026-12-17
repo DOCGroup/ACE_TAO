@@ -66,11 +66,17 @@ BS_Client::insert (char const *key_name, int)
       Protocol_Record *prp = sorted_buffer[mid];
       int cmp = std::strcmp (key_name, prp->get_login ());
       if (cmp == 0)
-        return prp;
+        {
+          return prp;
+        }
       else if (cmp < 0)
-        hi = mid - 1;
+        {
+          hi = mid - 1;
+        }
       else
+      {
         lo = mid + 1;
+      }
     }
 
   return 0;
@@ -84,7 +90,9 @@ BS_Client::get_each_entry ()
        prp != nullptr;
        prp = Binary_Search::get_each_entry ())
     if (prp->get_drwho_list () != nullptr)
-      return prp;
+      {
+        return prp;
+      }
 
   return nullptr;
 }

@@ -121,9 +121,13 @@ Driver::run ()
                                          this->objref_.in(),
                                          new Test_Short);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -134,9 +138,13 @@ Driver::run ()
                                              this->objref_.in(),
                                              new Test_ULongLong);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -147,9 +155,13 @@ Driver::run ()
                                                     this->objref_.in(),
                                                     new Test_Unbounded_String);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -160,9 +172,13 @@ Driver::run ()
                                                   this->objref_.in(),
                                                   new Test_Bounded_String);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -173,9 +189,13 @@ Driver::run ()
                                                      this->objref_.in(),
                                                      new Test_Unbounded_WString);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -186,9 +206,13 @@ Driver::run ()
                                                    this->objref_.in(),
                                                    new Test_Bounded_WString);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -199,9 +223,13 @@ Driver::run ()
                                                 this->objref_.in(),
                                                 new Test_Fixed_Struct);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -212,9 +240,13 @@ Driver::run ()
                                                    this->objref_.in(),
                                                    new Test_String_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -225,9 +257,13 @@ Driver::run ()
                                                            this->objref_.in(),
                                                            new Test_Bounded_String_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -238,9 +274,13 @@ Driver::run ()
                                                     this->objref_.in(),
                                                     new Test_WString_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -251,9 +291,13 @@ Driver::run ()
                                                             this->objref_.in(),
                                                             new Test_Bounded_WString_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -264,9 +308,13 @@ Driver::run ()
                                               this->objref_.in(),
                                               new Test_Var_Struct);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -277,9 +325,13 @@ Driver::run ()
                                                  this->objref_.in(),
                                                  new Test_Nested_Struct);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -290,9 +342,13 @@ Driver::run ()
                                                     this->objref_.in(),
                                                     new Test_Recursive_Struct);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -303,9 +359,13 @@ Driver::run ()
                                                  this->objref_.in(),
                                                  new Test_Objref_Struct);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -316,9 +376,13 @@ Driver::run ()
                                                    this->objref_.in(),
                                                    new Test_Struct_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
 
         Param_Test_Client<Test_Unbounded_Struct_Sequence> *client2 = new
@@ -328,9 +392,13 @@ Driver::run ()
            new Test_Unbounded_Struct_Sequence);
 
         if (opt->invoke_type () == Options::SII)
-          retstatus = client2->run_sii_test ();
+          {
+            retstatus = client2->run_sii_test ();
+          }
         else
+        {
           retstatus = client2->run_dii_test ();
+        }
         delete client2;
       }
       break;
@@ -341,9 +409,13 @@ Driver::run ()
                                                            this->objref_.in (),
                                                            new Test_Bounded_Struct_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -354,9 +426,13 @@ Driver::run ()
                                                   this->objref_.in (),
                                                   new Test_Array_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -367,9 +443,13 @@ Driver::run ()
                                                           this->objref_.in (),
                                                           new Test_Bounded_Array_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -380,9 +460,13 @@ Driver::run ()
                                           this->objref_.in (),
                                           new Test_ObjRef);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -393,9 +477,13 @@ Driver::run ()
                                             this->objref_.in(),
                                             new Test_TypeCode);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -406,9 +494,13 @@ Driver::run ()
                                        this->objref_.in(),
                                        new Test_Any);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -419,9 +511,13 @@ Driver::run ()
                                                    this->objref_.in(),
                                                    new Test_ObjRef_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -432,9 +528,13 @@ Driver::run ()
                                           this->objref_.in(),
                                           new Test_AnySeq);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -445,9 +545,13 @@ Driver::run ()
                                                   this->objref_.in(),
                                                   new Test_Short_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -458,9 +562,13 @@ Driver::run ()
                                                           this->objref_.in(),
                                                           new Test_Bounded_Short_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -471,9 +579,13 @@ Driver::run ()
                                                  this->objref_.in(),
                                                  new Test_Long_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -484,9 +596,13 @@ Driver::run ()
                                                          this->objref_.in(),
                                                          new Test_Bounded_Long_Sequence);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -497,9 +613,13 @@ Driver::run ()
                                                this->objref_.in(),
                                                new Test_Fixed_Array);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -510,9 +630,13 @@ Driver::run ()
                                              this->objref_.in(),
                                              new Test_Var_Array);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -523,9 +647,13 @@ Driver::run ()
                                              this->objref_.in(),
                                              new Test_Exception);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -536,9 +664,13 @@ Driver::run ()
                                              this->objref_.in(),
                                              new Test_Big_Union);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -549,9 +681,13 @@ Driver::run ()
                                              this->objref_.in(),
                                              new Test_Small_Union);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -562,9 +698,13 @@ Driver::run ()
                                                    this->objref_.in(),
                                                    new Test_Recursive_Union);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -575,9 +715,13 @@ Driver::run ()
                                                this->objref_.in(),
                                                new Test_Complex_Any);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;
@@ -588,9 +732,13 @@ Driver::run ()
                                                  this->objref_.in(),
                                                  new Test_Multdim_Array);
         if (opt->invoke_type () == Options::SII)
-          retstatus = client->run_sii_test ();
+          {
+            retstatus = client->run_sii_test ();
+          }
         else
+        {
           retstatus = client->run_dii_test ();
+        }
         delete client;
       }
       break;

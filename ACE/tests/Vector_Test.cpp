@@ -29,7 +29,9 @@ int run_main (int, ACE_TCHAR *[])
   size_t i;
 
   for (i = 0; i < TOP; ++i)
-    vector.push_back (i);
+    {
+      vector.push_back (i);
+    }
 
   ACE_TEST_ASSERT (vector.size () == TOP);
   ACE_DEBUG ((LM_DEBUG,
@@ -59,7 +61,9 @@ int run_main (int, ACE_TCHAR *[])
                 iter_count, TOP));
 
   for (i = 0; i < (TOP - LEFT); ++i)
-    vector.pop_back ();
+    {
+      vector.pop_back ();
+    }
 
   ACE_TEST_ASSERT (vector.size () == LEFT);
   ACE_DEBUG ((LM_DEBUG,
@@ -113,7 +117,9 @@ int run_main (int, ACE_TCHAR *[])
   // 1, 1, 1, 1, 1, 1, 1, 1,
   // 1, 1, 1, 1, 1, 1, 1, 1,
   for (i = 0; i < boundary; ++i)
-    vector2.push_back (FILLER1);
+    {
+      vector2.push_back (FILLER1);
+    }
 
   // we throw almost everything away.
   vector2.resize (1, 0);
@@ -125,7 +131,9 @@ int run_main (int, ACE_TCHAR *[])
   // 2, 2, 2, 2, 2, 2, 2, 2,
   // 2,
   for (i = 0; i < boundary; ++i)
-    vector2.push_back (FILLER2);
+    {
+      vector2.push_back (FILLER2);
+    }
 
   // now we check the result
   ACE_TEST_ASSERT (vector2[0] == FILLER1);

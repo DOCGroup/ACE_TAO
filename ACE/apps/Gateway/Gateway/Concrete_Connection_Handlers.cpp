@@ -104,7 +104,9 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
       return 0;
     }
   else
+  {
     return n;
+  }
 }
 
 ssize_t
@@ -119,7 +121,9 @@ Consumer_Handler::send (ACE_Message_Block *event)
   ssize_t n = this->peer ().send (event->rd_ptr (), len);
 
   if (n <= 0)
-    return errno == EWOULDBLOCK ? 0 : n;
+    {
+      return errno == EWOULDBLOCK ? 0 : n;
+    }
   else if (n < len)
     {
       // Re-adjust pointer to skip over the part we did send.
@@ -542,9 +546,13 @@ int
 Thr_Consumer_Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask m)
 {
   if (in_thread_)
-    return 0;
+    {
+      return 0;
+    }
   else
+  {
     return Consumer_Handler::handle_close (h, m);
+  }
 }
 
 // This method should be called only when the Consumer shuts down
@@ -704,9 +712,13 @@ int
 Thr_Supplier_Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask m)
 {
   if (in_thread_)
-    return 0;
+    {
+      return 0;
+    }
   else
+  {
     return Supplier_Handler::handle_close (h, m);
+  }
 }
 
 int
@@ -762,7 +774,9 @@ Thr_Supplier_Handler::svc ()
       // input.
 
       while (this->Supplier_Handler::handle_input () != -1)
-        continue;
+        {
+          continue;
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) shutting down threaded Supplier_Handler %d on handle %H\n",

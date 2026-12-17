@@ -62,9 +62,13 @@ TAO_Naming_Loader::fini ()
 {
   // Remove the Naming Service.
   if (this->naming_server_ == nullptr)
-    return 0;
+    {
+      return 0;
+    }
   else
-    return this->naming_server_->fini ();
+    {
+      return this->naming_server_->fini ();
+    }
 }
 
 CORBA::Object_ptr
@@ -83,7 +87,9 @@ TAO_Naming_Loader::create_object (CORBA::ORB_ptr orb,
       // Initializes the Naming Service. Returns -1
       // on an error.
       if (this->naming_server_->init_with_orb (argc, argv, orb) == -1)
+      {
         return CORBA::Object::_nil ();
+      }
     }
 
   return CORBA::Object::_nil ();

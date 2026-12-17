@@ -26,13 +26,21 @@ ImplementationRepository::ActivationMode
 ImR_Utils::stringToActivationMode (ACE_CString const& s)
   {
     if (s == "NORMAL")
+    {
       return ImplementationRepository::NORMAL;
+    }
     if (s == "MANUAL")
+    {
       return ImplementationRepository::MANUAL;
+    }
     if (s == "PER_CLIENT")
+    {
       return ImplementationRepository::PER_CLIENT;
+    }
     if (s == "AUTO_START")
+    {
       return ImplementationRepository::AUTO_START;
+    }
 
     return ImplementationRepository::NORMAL;
   }
@@ -88,7 +96,9 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
         continue;
       start += NAMETAG.length();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
+      {
         continue;
+      }
       ret[idx].name = entry.substr (start, pos - start).c_str();
 
 
@@ -96,7 +106,9 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
         continue;
       start += VALTAG.length ();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
+      {
         continue;
+      }
       ret[idx].value = entry.substr (start, pos - start).c_str();
     }
 }
@@ -147,7 +159,9 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
         continue;
       start += NAMETAG.length();
       if ((pos = entry.find (ENDTAG, start + 1)) == ACE_CString::npos)
+      {
         continue;
+      }
       ret[idx] = entry.substr (start, pos - start).c_str();
     }
 

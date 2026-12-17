@@ -18,7 +18,9 @@ print_array_in_reverse (char *array,
                         int size)
 {
   if (size <= 0)
+  {
     return;
+  }
 
   size--;
 

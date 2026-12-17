@@ -86,7 +86,9 @@ Activator_NT_Service::svc ()
           report_status (SERVICE_STOPPED);
         }
         if (status != -1)
+          {
             return 0;
+          }
     }
   catch (CORBA::SystemException const& sysex)
     {

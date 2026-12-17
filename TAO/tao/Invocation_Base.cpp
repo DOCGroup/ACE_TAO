@@ -92,7 +92,9 @@ namespace TAO
           }
 
         if (this->reply_status_ == GIOP::LOCATION_FORWARD)
+        {
           return TAO_INVOKE_RESTART;
+        }
 
         this->cri_adapter_->pushTSC (this->stub_->orb_core ());
       }
@@ -127,7 +129,9 @@ namespace TAO
           }
 
         if (this->reply_status_ == GIOP::LOCATION_FORWARD)
+        {
           return TAO_INVOKE_RESTART;
+        }
       }
     else if (sri_adapter_)
       {
@@ -159,7 +163,9 @@ namespace TAO
           }
 
         if (this->reply_status_ == GIOP::LOCATION_FORWARD)
+        {
           return TAO_INVOKE_RESTART;
+        }
       }
     else if (sri_adapter_)
       {
@@ -226,9 +232,13 @@ namespace TAO
   Invocation_Base::exception (CORBA::Exception *exception)
   {
     if (CORBA::SystemException::_downcast (exception) != nullptr)
-      this->invoke_status_ = TAO::TAO_INVOKE_SYSTEM_EXCEPTION;
+      {
+        this->invoke_status_ = TAO::TAO_INVOKE_SYSTEM_EXCEPTION;
+      }
     else if (CORBA::UserException::_downcast (exception) != nullptr)
-      this->invoke_status_ = TAO::TAO_INVOKE_USER_EXCEPTION;
+      {
+        this->invoke_status_ = TAO::TAO_INVOKE_USER_EXCEPTION;
+      }
 
     this->forwarded_to_ = CORBA::Object::_nil ();
     this->reply_status_ = GIOP::NO_EXCEPTION;

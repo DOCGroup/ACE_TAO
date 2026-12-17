@@ -146,10 +146,14 @@ JAWS_Assoc_Array<KEY,DATA>::find_i (KEY const &k)
       if (kk)
         {
           if (*kk == k)
-            return i;
+            {
+              return i;
+            }
         }
       else if (j == this->maxsize_)
-        j = i;
+        {
+          j = i;
+        }
     }
   return j;
 }
@@ -234,7 +238,9 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
     }
 
   if (this->i_ == 0)
-    this->first ();
+    {
+      this->first ();
+    }
   else
     this->i_--;
 

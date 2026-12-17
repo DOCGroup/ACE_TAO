@@ -111,7 +111,9 @@ void
 ACE::HTBP::Channel::register_notifier (ACE_Reactor *r)
 {
   if (r == nullptr)
+  {
     return;
+  }
   if (this->notifier_ == nullptr)
     {
       ACE_NEW (this->notifier_,ACE::HTBP::Notifier(this));
@@ -173,11 +175,15 @@ ACE::HTBP::Channel::load_buffer ()
         ACE::handle_read_ready (this->ace_stream().get_handle(),
                                 &ACE_Time_Value::zero);
       if (nread == -1 && errno == ETIME)
+      {
         errno = EWOULDBLOCK;
+      }
     }
   if (nread != -1)
-    nread = this->ace_stream().recv (this->leftovers_.wr_ptr(),
-                                     this->leftovers_.space()-1);
+    {
+      nread = this->ace_stream().recv (this->leftovers_.wr_ptr(),
+                                       this->leftovers_.space()-1);
+    }
   if (nread < 1)
     {
       if (nread == 0 || (errno != EWOULDBLOCK && errno != EAGAIN))
@@ -200,7 +206,9 @@ int
 ACE::HTBP::Channel::flush_buffer ()
 {
   if (this->session_)
+  {
     return this->session_->flush_outbound_queue();
+  }
   return 0;
 }
 
@@ -214,7 +222,9 @@ int
 ACE::HTBP::Channel::recv_ack ()
 {
   if (load_buffer() == -1)
+  {
     return -1;
+  }
   return this->filter_->recv_ack(this);
 }
 
@@ -298,7 +308,9 @@ ACE::HTBP::Channel::pre_recv()
       if (this->load_buffer() == -1 && this->leftovers_.length() == 0)
         {
           if (errno != EWOULDBLOCK)
-            this->state_ = Closed;
+            {
+              this->state_ = Closed;
+            }
           if (ACE::debug())
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%P|%t) ACE::HTBP::Channel::pre_recv ")
@@ -339,7 +351,9 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* 
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1 && this->leftovers_.length() == 0)
+  {
     return -1;
+  }
   if (this->leftovers_.length() > 0)
     {
       result = (std::min) (n,this->leftovers_.length());
@@ -355,7 +369,9 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* 
       result += this->ace_stream_.recv(buf, n, flags, timeout);
     }
   if (result > 0)
+  {
     data_consumed((size_t)result);
+  }
   return result;
 }
 
@@ -365,7 +381,9 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
+  {
     return -1;
+  }
 
   result = 0;
   if (this->leftovers_.length() > 0)
@@ -383,7 +401,9 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
     }
 
   if (result > 0)
+  {
     this->data_consumed((size_t)result);
+  }
   return result;
 }
 
@@ -393,7 +413,9 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
+  {
     return -1;
+  }
 
   if (this->leftovers_.length())
     {
@@ -421,10 +443,14 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
         result += this->ace_stream_.recvv(iov2,ndx,timeout);
     }
   else
+  {
     result = this->ace_stream_.recvv(iov,iovcnt,timeout);
+  }
 
   if (result > 0)
+  {
     this->data_consumed((size_t)result);
+  }
   return result;
 }
 
@@ -433,7 +459,9 @@ ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
+  {
     return -1;
+  }
   if (ACE::debug())
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("ACE::HTBP::Channel::recvv ")
@@ -453,10 +481,14 @@ ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
       this->leftovers_.length(0);
     }
   else
+  {
     result = this->ace_stream_.recvv(io_vec,timeout);
+  }
 
   if (result > 0)
+  {
     this->data_consumed((size_t)result);
+  }
   return result;
 }
 
@@ -465,12 +497,18 @@ ACE::HTBP::Channel::send (const void *buf, size_t n, int flags, ACE_Time_Value c
 {
   ssize_t result = 0;
   if (this->filter_->send_data_header(n,this) == -1)
+  {
     return -1;
+  }
   result = this->ace_stream_.send(buf,n,flags,timeout);
   if (result == -1)
+  {
     return -1;
+  }
   if (this->filter_->send_data_trailer(this) == -1)
+  {
     return -1;
+  }
   return result;
 }
 
@@ -483,12 +521,18 @@ ACE::HTBP::Channel::send (const void *buf, size_t n, ACE_Time_Value const* timeo
                        ACE_TEXT ("(%P|%t) ACE::HTBP::Channel::send: filter ")
                        ACE_TEXT ("is null\n")),-1);
   if (this->filter_->send_data_header(n,this) == -1)
+  {
     return -1;
+  }
   result = this->ace_stream_.send (buf,n,timeout);
   if (result == -1)
+  {
     return -1;
+  }
   if (this->filter_->send_data_trailer(this) == -1)
+  {
     return -1;
+  }
   return result;
 }
 
@@ -496,7 +540,9 @@ ssize_t
 ACE::HTBP::Channel::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* timeout)
 {
   if (this->ace_stream_.get_handle() == ACE_INVALID_HANDLE)
+  {
     this->session_->inbound();
+  }
 
   ssize_t result = 0;
   size_t n = 0;

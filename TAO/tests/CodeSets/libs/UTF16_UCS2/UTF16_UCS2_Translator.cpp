@@ -190,7 +190,9 @@ UTF16_UCS2_Translator::read_wchar_array (ACE_InputCDR & cdr,
       return 1;
     }
   else
+  {
     return this->read_wchar_array_i (cdr, x, length);
+  }
 }
 
 ACE_CDR::Boolean
@@ -214,7 +216,9 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
       unsigned char tcsize = static_cast <unsigned char>
                                               (len * ACE_UTF16_CODEPOINT_SIZE);
       if (this->write_1 (cdr, &tcsize))
-        return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        {
+          return this->write_array(cdr, &buffer, tcsize, 1, 1);
+        }
       else
         return 0;
     }

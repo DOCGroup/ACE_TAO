@@ -700,7 +700,9 @@ yynewstate:
 
   yyn = yypact[yystate];
   if (yyn == YYFLAG)
+  {
     goto yydefault;
+  }
 
   /* Not known => get a lookahead token if don't already have one.  */
 
@@ -748,7 +750,9 @@ yynewstate:
 
   yyn += yychar1;
   if (yyn < 0 || yyn > YYLAST || yycheck[yyn] != yychar1)
+  {
     goto yydefault;
+  }
 
   yyn = yytable[yyn];
 
@@ -781,7 +785,9 @@ yynewstate:
 
   /* Discard the token being shifted unless it is eof.  */
   if (yychar != YYEOF)
+  {
     yychar = YYEMPTY;
+  }
 
   *++yyvsp = yylval;
 #ifdef YYLSP_NEEDED
@@ -799,7 +805,9 @@ yydefault:
 
   yyn = yydefact[yystate];
   if (yyn == 0)
+  {
     goto yyerrlab;
+  }
 
 /* Do a reduction.  yyn is the number of a rule to reduce with.  */
 yyreduce:
@@ -1091,7 +1099,9 @@ case 70:
   if (yystate >= 0 && yystate <= YYLAST && yycheck[yystate] == *yyssp)
     yystate = yytable[yystate];
   else
+  {
     yystate = yydefgoto[yyn - YYNTBASE];
+  }
 
   goto yynewstate;
 
@@ -1205,11 +1215,15 @@ yyerrhandle:
 
   yyn = yypact[yystate];
   if (yyn == YYFLAG)
+  {
     goto yyerrdefault;
+  }
 
   yyn += YYTERROR;
   if (yyn < 0 || yyn > YYLAST || yycheck[yyn] != YYTERROR)
+  {
     goto yyerrdefault;
+  }
 
   yyn = yytable[yyn];
   if (yyn < 0)

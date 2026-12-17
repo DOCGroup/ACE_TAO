@@ -107,7 +107,9 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
+      {
         return -1;
+      }
 
       if (this->server_key_ == 0)
         ACE_ERROR_RETURN ((LM_ERROR,

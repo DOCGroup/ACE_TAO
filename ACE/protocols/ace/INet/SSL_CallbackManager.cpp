@@ -108,7 +108,9 @@ namespace ACE
             return size;
           }
         else
+        {
           return 0;
+        }
       }
 
   }

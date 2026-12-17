@@ -53,7 +53,9 @@ FilterClient::run ()
     { // if we still need to wait for events, run the orb.
       while (!this->done_)
         if (this->orb_->work_pending ())
+        {
           this->orb_->perform_work ();
+        }
     }
 }
 
@@ -94,7 +96,9 @@ FilterClient::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
+  {
     throw CORBA::UNKNOWN ();
+  }
 
   this->naming_context_ =
     CosNaming::NamingContext::_narrow (naming_obj.in ());

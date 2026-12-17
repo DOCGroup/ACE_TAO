@@ -105,7 +105,9 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
                         0);
 
       if (this->shutdown_flagged_)
-        break;
+        {
+          break;
+        }
 
       while (!sched_queue_modified_)
         {
@@ -128,7 +130,9 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
                         0);
 
       if (this->ready_queue_.current_size () <= 0)
-        continue;
+        {
+          continue;
+        }
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):Sched Queue contents===>\n"));
@@ -208,7 +212,9 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
   item->thread_handle (thr_handle);
 
   if (this->ready_queue_.insert (item) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,

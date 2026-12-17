@@ -94,12 +94,16 @@ ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entr
   ACE_Token_Queue_Entry *prev {};
 
   if (this->head_ == nullptr)
+  {
     return;
+  }
 
   for (curr = this->head_;
        curr != nullptr && curr != entry;
        curr = curr->next_)
-    prev = curr;
+    {
+      prev = curr;
+    }
 
   if (curr == nullptr)
     // Didn't find the entry...
@@ -114,7 +118,9 @@ ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entr
   // We need to update the tail of the list if we've deleted the last
   // entry.
   if (curr->next_ == nullptr)
+  {
     this->tail_ = prev;
+  }
 }
 
 //
@@ -149,12 +155,16 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
 
       ACE_Token::ACE_Token_Queue_Entry *insert_after = this->head_;
       while (requeue_position-- && insert_after->next_ != nullptr)
-        insert_after = insert_after->next_;
+        {
+          insert_after = insert_after->next_;
+        }
 
       entry.next_ = insert_after->next_;
 
       if (entry.next_ == nullptr)
+      {
         this->tail_ = std::addressof (entry);
+      }
 
       insert_after->next_ = std::addressof (entry);
     }
@@ -263,7 +273,9 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
           // Note, this should obey whatever thread-specific interrupt
           // policy is currently in place...
           if (errno == EINTR)
+          {
             continue;
+          }
 
 #if defined (ACE_TOKEN_DEBUGGING)
           cerr << '(' << ACE_Thread::self () << ')'
@@ -275,9 +287,13 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
           // We come here if a timeout occurs or some serious
           // ACE_Condition object error.
           if (errno == ETIME)
-            timed_out = true;
+            {
+              timed_out = true;
+            }
           else
-            error = true;
+            {
+              error = true;
+            }
 
           // Stop the loop.
           break;
@@ -409,7 +425,9 @@ ACE_Token::renew (int requeue_position,
           // Note, this should obey whatever thread-specific interrupt
           // policy is currently in place...
           if (errno == EINTR)
+          {
             continue;
+          }
 
 #if defined (ACE_TOKEN_DEBUGGING)
           cerr << '(' << ACE_Thread::self () << ')'
@@ -421,9 +439,13 @@ ACE_Token::renew (int requeue_position,
           // We come here if a timeout occurs or some serious
           // ACE_Condition object error.
           if (errno == ETIME)
-            timed_out = true;
+            {
+              timed_out = true;
+            }
           else
-            error = true;
+            {
+              error = true;
+            }
 
           // Stop the loop.
           break;
@@ -482,7 +504,9 @@ ACE_Token::release ()
 
   // Nested release...
   if (this->nesting_level_ > 0)
-    --this->nesting_level_;
+    {
+      --this->nesting_level_;
+    }
   else
     {
       //

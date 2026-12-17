@@ -351,7 +351,9 @@ run_main (int, ACE_TCHAR *[])
 #else
   char const *root = ACE_OS::getenv ("top_srcdir");
   if (root == nullptr)
+  {
     root = ACE_OS::getenv ("ACE_ROOT");
+  }
   if (root != nullptr)
     {
       TestDir = ACE_TEXT_CHAR_TO_TCHAR (root);
@@ -367,13 +369,19 @@ run_main (int, ACE_TCHAR *[])
   int status = 0;
 
   if (-1 == dirent_test ())
+  {
     status = -1;
+  }
 
   if (-1 == dirent_selector_test ())
+  {
     status = -1;
+  }
 
   if (-1 == dirent_recurse_test ())
+  {
     status = -1;
+  }
 
   ACE_END_TEST;
   return status;

@@ -387,7 +387,9 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::close ()
     ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance_i ();
 
   if (singleton)
-    singleton->cleanup ();
+    {
+      singleton->cleanup ();
+    }
 }
 
 // Pointer to the Singleton instance.

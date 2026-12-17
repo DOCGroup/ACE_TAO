@@ -78,13 +78,19 @@ ACE_Thread::spawn_n (ACE_thread_t thread_ids[],
       if (result == 0)
         {
           if (thread_ids != nullptr)
+          {
             thread_ids[i] = t_id;
+          }
           if (thread_handles != nullptr)
+          {
             thread_handles[i] = t_handle;
+          }
         }
       else
         // Bail out if error occurs.
-        break;
+        {
+          break;
+        }
     }
 
   return i;

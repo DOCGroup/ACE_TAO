@@ -25,7 +25,9 @@ load_file (Vector &vector,
 {
   std::ifstream is (filename);
   if (!is)
-    throw "Cannot open file";
+    {
+      throw "Cannot open file";
+    }
 
   while (is && !is.eof ())
     {

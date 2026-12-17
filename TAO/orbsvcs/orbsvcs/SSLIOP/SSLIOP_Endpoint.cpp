@@ -100,7 +100,9 @@ TAO_SSLIOP_Endpoint::operator= (TAO_SSLIOP_Endpoint const &other)
 TAO_SSLIOP_Endpoint::~TAO_SSLIOP_Endpoint ()
 {
   if (this->destroy_iiop_endpoint_)
+  {
     delete this->iiop_endpoint_;
+  }
 }
 
 int
@@ -113,7 +115,9 @@ TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
     + sizeof ('\0');
 
   if (length < actual_len)
+  {
     return -1;
+  }
 
   ACE_OS::sprintf (buffer,
                    "%s:%d",
@@ -137,7 +141,9 @@ TAO_SSLIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   TAO_SSLIOP_Endpoint *const endpoint = dynamic_cast<TAO_SSLIOP_Endpoint *> (endpt);
 
   if (!endpoint)
+  {
     return false;
+  }
 
   ::Security::EstablishTrust const t = endpoint->trust ();
 
@@ -163,7 +169,9 @@ TAO_SSLIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     return false;
 
   if (std::strcmp (this->iiop_endpoint ()->host (), endpoint->iiop_endpoint ()->host ()) != 0)
+  {
     return false;
+  }
 
   return true;
 }
@@ -181,7 +189,9 @@ TAO_SSLIOP_Endpoint::duplicate ()
                   nullptr);
 
   if (this->credentials_set_)
+  {
     endpoint->set_sec_attrs (this->qop_,this->trust_, this->credentials_.in());
+  }
 
   endpoint->iiop_endpoint (this->iiop_endpoint_, true);
   endpoint->hash_val_ = this->hash_val_;
@@ -196,7 +206,9 @@ TAO_SSLIOP_Endpoint::hash ()
   // it is possible this test to pass, but then have the hash reset
   // before the value is returned.
   if (this->hash_val_ != 0)
+  {
     return this->hash_val_;
+  }
 
   // Do this with no locks held, as it may try to acquire it, too.
   ACE_INET_Addr const &oaddr = this->object_addr();
@@ -208,7 +220,9 @@ TAO_SSLIOP_Endpoint::hash ()
                       this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
+    {
       return this->hash_val_;
+    }
 
 
     // Note that we are not using the underlying IIOP endpoint's hash
@@ -270,7 +284,9 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
                                     TAO::SSLIOP::OwnCredentials_ptr const c)
 {
   if (this->credentials_set_)
+  {
     return;
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX,
              guard,
@@ -278,7 +294,9 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
 
   // double-check
   if (this->credentials_set_)
+  {
     return;
+  }
 
   this->qop_ = q;
   this->trust_ = t;
@@ -350,7 +368,9 @@ TAO_SSLIOP_Synthetic_Endpoint::duplicate ()
                   nullptr);
 
   if (this->credentials_set())
+  {
     endpoint->set_sec_attrs (this->qop (),this->trust (), this->credentials ());
+  }
 
   endpoint->iiop_endpoint (this->iiop_endpoint (), true);
   endpoint->hash_val_ = this->hash ();

@@ -308,13 +308,19 @@ test_aio_calls ()
                       -1);
 
   if (setup_signal_delivery () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (issue_aio_calls () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (query_aio_completions () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return 0;
 }

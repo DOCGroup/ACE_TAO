@@ -70,8 +70,10 @@ SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
 // general assignment from any Value
 SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
 {
-  if (this == std::addressof (in_val))        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
+    {
       return *this;
+    }
 
   valid_flag = 0;               // will get set true if really valid
   if (in_val.valid())
@@ -172,8 +174,10 @@ SnmpInt32 &SnmpInt32::operator= (SnmpInt32 const &uli)
 // general assignment from any Value
 SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
 {
-  if (this == std::addressof (in_val))        // handle assignment from itself
+  if ( this == std::addressof (in_val) )        // handle assignment from itself
+    {
       return *this;
+    }
 
   valid_flag = 0;               // will get set true if really valid
   if (in_val.valid())

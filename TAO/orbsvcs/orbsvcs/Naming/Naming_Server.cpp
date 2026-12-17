@@ -217,7 +217,9 @@ TAO_Naming_Server::parse_args (int argc,
       case 's':
         size = ACE_OS::atoi (get_opts.opt_arg ());
         if (size >= 0)
+        {
           this->context_size_ = size;
+        }
         break;
       case 'm':
         this->multicast_ = ACE_OS::atoi(get_opts.opt_arg ());
@@ -328,7 +330,9 @@ TAO_Naming_Server::init_with_orb (int argc,
       result = this->parse_args (argc, argv);
 
       if (result < 0)
+      {
         return result;
+      }
 
       // Get the POA object.
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
@@ -423,7 +427,9 @@ TAO_Naming_Server::init_with_orb (int argc,
 #endif /* CORBA_E_MICRO */
 
       if (result == -1)
+      {
         return result;
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -660,13 +666,17 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                 ACE_OS::getenv ("NameServicePort");
 
               if (port_number != nullptr)
+              {
                 port = static_cast<u_short> (ACE_OS::atoi (port_number));
+              }
             }
 
           // Port wasn't specified on the command-line or in environment -
           // use the default.
           if (port == 0)
+          {
             port = TAO_DEFAULT_NAME_SERVER_REQUEST_PORT;
+          }
 
           // Instantiate a handler which will handle client requests for
           // the root Naming Context ior, received on the multicast port.
@@ -679,7 +689,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               if (this->ior_multicast_->init (this->iors_[ROOT].ior_.c_str (),
                                               mde.c_str (),
                                               TAO_SERVICEID_NAMESERVICE) == -1)
+              {
                 return -1;
+              }
             }
           else
             {
@@ -907,10 +919,14 @@ TAO_Naming_Server::write(size_t ndx) const
 {
   IOR_Bundle const *b = bundle_at(ndx);
   if (b == nullptr)
+  {
     return -1;
+  }
 
   if (b->filename_.length() == 0)
+  {
     return 0;
+  }
 
   if (b->ior_.length() == 0)
     {
@@ -947,7 +963,9 @@ TAO_Naming_Server::assign (size_t ndx, bool take, CORBA::Object_ptr obj)
 {
   IOR_Bundle *b = this->bundle_at(ndx);
   if (b == nullptr)
+  {
     return;
+  }
 
   b->ref_ = take ? obj : CORBA::Object::_duplicate (obj);
   CORBA::String_var ior = this->orb_->object_to_string (b->ref_.in());

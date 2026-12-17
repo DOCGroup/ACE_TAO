@@ -42,9 +42,13 @@ test_i::method (CORBA::Long client_id,
   ACE_OS::sleep (this->nap_time_);
 
   if (lane)
-    thread_count = lane->current_threads ();
+    {
+      thread_count = lane->current_threads ();
+    }
   else
+  {
     thread_count = 0;
+  }
 
   return iteration;
 }

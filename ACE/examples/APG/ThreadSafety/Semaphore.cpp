@@ -18,7 +18,9 @@ public:
   int svc () override
   {
     while (!is_closed ())
-      consume_item ();
+      {
+        consume_item ();
+      }
     return 0;
   }
 
