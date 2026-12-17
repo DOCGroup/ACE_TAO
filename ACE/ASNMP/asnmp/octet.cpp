@@ -29,6 +29,7 @@
 #include <cerrno>
 #include <cstdio>
 #include <cstring>
+#include <limits>
 #include <memory>
 #include <new>
 #include <utility>
@@ -365,95 +366,51 @@ bool operator>= (OctetStr const &lhs, char const *rhs)
 
 OctetStr &OctetStr::operator+= (char const *a)
 {
-  size_t const slen = a != nullptr ? std::strlen (a) : 0;
-  size_t nlen {};
-
-  // get len of string
-  if (slen == 0)
-  {
-    return *this;
-  }
-
-  // total len of octet
-  nlen =  slen + (size_t) smival.value.string.len;
-  std::unique_ptr<SmiBYTE[]> tmp {new (std::nothrow) SmiBYTE[nlen]};
-  if (!tmp)
-    {
-      errno = ENOMEM;
-      return *this;
-    }
-  if (smival.value.string.len)
-  {
-    std::memcpy (tmp.get (), smival.value.string.ptr, smival.value.string.len);
-  }
-  std::memcpy (tmp.get () + smival.value.string.len, a, slen);
-  // delete the original
-  if ( smival.value.string.ptr )
-  {
-    reset_octet_smi(smival);
-  }
-  smival.value.string.ptr = tmp.release ();
-  smival.value.string.len = nlen;
-  return *this;
+  return this->append (a, a ? std::strlen (a) : 0);
 }
 
 OctetStr &OctetStr::operator+= (OctetStr const &octetstr)
 {
-  size_t slen {};
-  size_t nlen {};
-
-  if (!octetstr.validity ||
-      !(slen = (size_t)octetstr.length()))
-  {
-    return *this;
-  }
-
-  // total len of octet
-  nlen =  slen + (size_t) smival.value.string.len;
-  // get mem needed
-  std::unique_ptr<SmiBYTE[]> tmp {new (std::nothrow) SmiBYTE[nlen]};
-  if (!tmp)
-    {
-      errno = ENOMEM;
-      return *this;
-    }
-  if (smival.value.string.len)
-  {
-    std::memcpy (tmp.get (), smival.value.string.ptr, smival.value.string.len);
-  }
-  std::memcpy (tmp.get () + smival.value.string.len, octetstr.data (), slen);
-  if ( smival.value.string.ptr )
-  {
-    reset_octet_smi(smival);
-  }
-  smival.value.string.ptr = tmp.release ();
-  smival.value.string.len = nlen;
-  return *this;
+  return this->append (octetstr.data (), octetstr.validity ? octetstr.length () : 0);
 }
 
 OctetStr &OctetStr::operator+= (char c)
 {
-    size_t const new_size = smival.value.string.len + 1;
-    // get the memory needed plus one extra byte
-    std::unique_ptr<SmiBYTE[]> tmp {new (std::nothrow) SmiBYTE[new_size]};
-    if (!tmp)
-      {
-        errno = ENOMEM;
-        return *this;
-      }
-    if (smival.value.string.len)
-    {
-      std::memcpy (tmp.get (), smival.value.string.ptr, smival.value.string.len);
-    }
-    tmp[smival.value.string.len] = static_cast<SmiBYTE> (c);
-    if ( smival.value.string.ptr )      // delete the original
-      {
-        reset_octet_smi(smival);
-      }
+  return this->append (std::addressof (c), 1);
+}
 
-    smival.value.string.ptr = tmp.release ();
-    ++smival.value.string.len;          // up the len
-    return *this;
+OctetStr &OctetStr::append (void const *bytes, size_t count)
+{
+  if (count == 0)
+    {
+      return *this;
+    }
+
+  size_t const old_length = this->length ();
+  if (count > (std::numeric_limits<SmiUINT32>::max) () - old_length
+      || count > (std::numeric_limits<size_t>::max) () - old_length)
+    {
+      errno = ENOMEM;
+      return *this;
+    }
+
+  size_t const new_length = old_length + count;
+  std::unique_ptr<SmiBYTE[]> data (new (std::nothrow) SmiBYTE[new_length]);
+  if (!data)
+    {
+      errno = ENOMEM;
+      return *this;
+    }
+
+  if (old_length != 0)
+    {
+      std::memcpy (data.get (), smival.value.string.ptr, old_length);
+    }
+  std::memcpy (data.get () + old_length, bytes, count);
+  delete [] smival.value.string.ptr;
+  smival.value.string.ptr = data.release ();
+  smival.value.string.len = static_cast<SmiUINT32> (new_length);
+  return *this;
 }
 
 int OctetStr::left_comparison (long n, OctetStr const &o) const

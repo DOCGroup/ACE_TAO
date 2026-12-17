@@ -98,7 +98,7 @@ public:
   /// append operator, appends a string
   OctetStr &operator+= (char const *a);
 
-  /// appends an int
+  /// Append a single byte.
   OctetStr &operator+= (char c);
 
   /// append one octetStr to another
@@ -140,6 +140,9 @@ protected:
   /// The SmiVALUE C structure owns the octet array through its raw pointer.
   std::unique_ptr<char[]> output_buffer {};
   int validity {};
+
+private:
+  OctetStr &append (void const *bytes, size_t count);
 };
 
 #endif // OCTET_CLS_

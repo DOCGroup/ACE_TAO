@@ -148,7 +148,15 @@ static void TestOctet()
   o6 = "";
   o6 += str;
   o6 += '#';
-  ACE_TEST_ASSERT(o6[0] == static_cast<SmiBYTE> ('A'));
+  ACE_TEST_ASSERT (o6.length () == std::strlen (str) + 1);
+  ACE_TEST_ASSERT (std::memcmp (o6.data (), str, std::strlen (str)) == 0);
+  ACE_TEST_ASSERT (o6.data ()[o6.length () - 1] == '#');
+
+  OctetStr binary ("a");
+  binary += '\0';
+  binary += binary;
+  ACE_TEST_ASSERT (binary.length () == 4);
+  ACE_TEST_ASSERT (std::memcmp (binary.data (), "a\0a\0", 4) == 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o6(\"str\") [%s]\n",
     o6.to_string()));
 
