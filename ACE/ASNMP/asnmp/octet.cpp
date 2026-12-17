@@ -27,7 +27,7 @@
 #include "asnmp/octet.h"    // include definition for octet class
 #include "ace/OS_NS_ctype.h"
 #include <cerrno>
-#include <cstdio>
+#include <algorithm>
 #include <cstring>
 #include <limits>
 #include <memory>
@@ -567,79 +567,48 @@ SnmpSyntax &OctetStr::operator= (SnmpSyntax &val)
 
 char const *OctetStr::to_string_hex ()
 {
-  int cnt {};
-  char char_buf[80] {};           // holds ASCII representation of data
-  char *buf_ptr {};
-  char *line_ptr {};
-  int storageNeeded {};
-  int local_len = static_cast<int> (smival.value.string.len);
-  SmiBYTE *bytes = smival.value.string.ptr;
+  constexpr size_t columns = 16;
+  constexpr char digits[] = "0123456789ABCDEF";
+#if defined (ACE_WIN32)
+  constexpr char newline[] = "\r\n";
+#else
+  constexpr char newline[] = "\n";
+#endif
+  constexpr size_t row_size = 2 + columns * 3 + 3 + columns + sizeof (newline) - 1;
+  size_t const length = this->length ();
+  size_t const rows = length / columns + (length % columns != 0);
+  if (rows > ((std::numeric_limits<size_t>::max) () - 1) / row_size)
+    {
+      errno = ENOMEM;
+      return "";
+    }
 
-  storageNeeded = (int) ((smival.value.string.len/16)+1) * 72 + 1;
-
-  std::unique_ptr<char[]> new_buffer {new (std::nothrow) char[storageNeeded]};
+  std::unique_ptr<char[]> new_buffer (new (std::nothrow) char[rows * row_size + 1]);
   if (!new_buffer)
     {
       errno = ENOMEM;
       return "";
     }
 
-  line_ptr = new_buffer.get ();
-  line_ptr[0] = '\0';
-
-    /*----------------------------------------*/
-    /* processing loop for entire data buffer */
-    /*----------------------------------------*/
-  while (local_len > 0) {
-    cnt      = 16;        /* print 16 bytes per line */
-    buf_ptr  = char_buf;
-    std::sprintf (line_ptr, "  ");
-    line_ptr += 2;  /* indent */
-
-      /*-----------------------*/
-      /* process a single line */
-      /*-----------------------*/
-    while (cnt-- > 0 && local_len-- > 0) {
-      std::sprintf (line_ptr, "%2.2X ", static_cast<unsigned int> (*bytes));
-
-      line_ptr +=3;   /* the display of a byte always 3 chars long */
-      if (ACE_OS::ace_isprint(*bytes))
+  char *out = new_buffer.get ();
+  for (size_t offset = 0; offset < length;)
+    {
+      size_t const count = (std::min) (columns, length - offset);
+      out = std::fill_n (out, 2, ' ');
+      char * const ascii = out + columns * 3 + 3;
+      for (size_t i = 0; i < count; ++i)
         {
-          std::sprintf (buf_ptr, "%c", *bytes);
+          SmiBYTE const byte = smival.value.string.ptr[offset + i];
+          *out++ = digits[byte >> 4];
+          *out++ = digits[byte & 0x0f];
+          *out++ = ' ';
+          ascii[i] = ACE_OS::ace_isprint (byte) ? static_cast<char> (byte) : '.';
         }
-      else
-      {
-        std::sprintf (buf_ptr, ".");
-      }
-      ++bytes;
-      ++buf_ptr;
+      std::fill (out, ascii, ' ');
+      out = std::copy_n (newline, sizeof (newline) - 1, ascii + count);
+      offset += count;
     }
-    ++cnt;
-
-       /*----------------------------------------------------------*/
-       /* this is to make sure that the ASCII displays line up for */
-       /* incomplete lines of hex                                  */
-       /*----------------------------------------------------------*/
-    while (cnt-- > 0) {
-      std::sprintf (line_ptr, "   ");
-      line_ptr += 3;
-    }
-
-      /*------------------------------------------*/
-      /* append the ASCII display to the Hex line */
-      /*------------------------------------------*/
-
-// TODO: verify ACE_OS:: on NT works like this or not
-
-#if defined(ACE_WIN32)
-  char const *fmt = "   %s\r\n";
-#else
-    char const *fmt = "   %s\n";
-#endif // ACE_WIN32
-
-    std::sprintf (line_ptr, fmt, char_buf);
-    line_ptr += 3 + std::strlen (char_buf);
-  }
+  *out = '\0';
 
   output_buffer = std::move (new_buffer);
   return output_buffer.get ();

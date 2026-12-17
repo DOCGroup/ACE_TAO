@@ -31,6 +31,7 @@ DAMAGES.
 
 #include <cstring>
 #include <memory>
+#include <string>
 #include <utility>
 #include "ace/OS_main.h"
 #include "asnmp/octet.h"
@@ -82,6 +83,16 @@ static void TestOctet()
   ACE_TEST_ASSERT (std::strcmp (o1.to_string_hex (), "") == 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"\") [%s]\n",
     o1.to_string()));
+  OctetStr dump ("0123456789ABCDEF\0", 17);
+#if defined (ACE_WIN32)
+  char const newline[] = "\r\n";
+#else
+  char const newline[] = "\n";
+#endif
+  std::string const first_row = "  30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46    0123456789ABCDEF";
+  std::string const second_row = "  00 " + std::string (48, ' ') + ".";
+  ACE_TEST_ASSERT (first_row + newline + second_row + newline == dump.to_string_hex ());
+
   o1.set_data (reinterpret_cast<SmiBYTE const *> (str));
   ACE_TEST_ASSERT (o1.length () == std::strlen (str));
   ACE_TEST_ASSERT (std::memcmp (str, o1.data (), o1.length ()) == 0);
