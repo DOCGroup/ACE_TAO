@@ -13,8 +13,8 @@
 
 #include <cstddef>
 
-constexpr size_t NUM_KEYS = 1;
-constexpr size_t WARRAY_LENGTH = 10;
+inline constexpr size_t NUM_KEYS = 1;
+inline constexpr size_t WARRAY_LENGTH = 10;
 
 #include "ace/OS_NS_wchar.h"
 

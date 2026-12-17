@@ -20,7 +20,7 @@
 
 // Default size of the ACE Reactor.
 #if defined (FD_SETSIZE)
-   int const ACE_FD_SETSIZE = FD_SETSIZE;
+   inline constexpr int ACE_FD_SETSIZE = FD_SETSIZE;
 #else /* !FD_SETSIZE */
 #  define ACE_FD_SETSIZE FD_SETSIZE
 #endif /* ACE_FD_SETSIZE */

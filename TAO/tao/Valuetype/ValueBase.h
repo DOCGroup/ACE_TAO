@@ -355,17 +355,17 @@ namespace CORBA
  */
 namespace TAO_OBV_GIOP_Flags
 {
-  constexpr CORBA::Long Value_tag_base = 0x7fffff00L;
-  constexpr CORBA::Long Value_tag_sigbits = 0x7fffff00L;
-  constexpr CORBA::Long Codebase_url = 1;
-  constexpr CORBA::Long Type_info_sigbits = 6;
-  constexpr CORBA::Long Type_info_none = 0;
-  constexpr CORBA::Long Type_info_single = 2;
-  constexpr CORBA::Long Type_info_list = 6;
-  constexpr CORBA::Long Chunking_tag_sigbits = 8;
+  inline constexpr CORBA::Long Value_tag_base = 0x7fffff00L;
+  inline constexpr CORBA::Long Value_tag_sigbits = 0x7fffff00L;
+  inline constexpr CORBA::Long Codebase_url = 1;
+  inline constexpr CORBA::Long Type_info_sigbits = 6;
+  inline constexpr CORBA::Long Type_info_none = 0;
+  inline constexpr CORBA::Long Type_info_single = 2;
+  inline constexpr CORBA::Long Type_info_list = 6;
+  inline constexpr CORBA::Long Chunking_tag_sigbits = 8;
   /// Indirection tag (0xffffffff).
-  constexpr CORBA::Long Indirection_tag = -1;
-  constexpr CORBA::Long Null_tag = 0;
+  inline constexpr CORBA::Long Indirection_tag = -1;
+  inline constexpr CORBA::Long Null_tag = 0;
 
   TAO_OBV_GIOP_FLAGS_INLINE_FUNCTION CORBA::Boolean is_null_ref          (CORBA::Long tag);
   TAO_OBV_GIOP_FLAGS_INLINE_FUNCTION CORBA::Boolean is_value_tag         (CORBA::Long tag);

@@ -23,7 +23,7 @@
 
 #include "asnmp/smival.h"
 
-constexpr size_t INTOUTBUF = 3 * sizeof (long) + 2;
+inline constexpr size_t INTOUTBUF = 3 * sizeof (long) + 2;
 
 /// @name Integer classes.
 /// These classes wrap integers in Value objects to provide a consistent

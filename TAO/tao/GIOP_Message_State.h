@@ -113,13 +113,13 @@ private:
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-constexpr size_t TAO_GIOP_MESSAGE_HEADER_LEN = 12;
-constexpr size_t TAO_GIOP_MESSAGE_SIZE_OFFSET = 8;
-constexpr size_t TAO_GIOP_MESSAGE_FLAGS_OFFSET = 6;
-constexpr size_t TAO_GIOP_MESSAGE_TYPE_OFFSET  = 7;
-constexpr size_t TAO_GIOP_VERSION_MINOR_OFFSET = 5;
-constexpr size_t TAO_GIOP_VERSION_MAJOR_OFFSET = 4;
-constexpr size_t TAO_GIOP_MESSAGE_FRAGMENT_HEADER = 4;
+inline constexpr size_t TAO_GIOP_MESSAGE_HEADER_LEN = 12;
+inline constexpr size_t TAO_GIOP_MESSAGE_SIZE_OFFSET = 8;
+inline constexpr size_t TAO_GIOP_MESSAGE_FLAGS_OFFSET = 6;
+inline constexpr size_t TAO_GIOP_MESSAGE_TYPE_OFFSET  = 7;
+inline constexpr size_t TAO_GIOP_VERSION_MINOR_OFFSET = 5;
+inline constexpr size_t TAO_GIOP_VERSION_MAJOR_OFFSET = 4;
+inline constexpr size_t TAO_GIOP_MESSAGE_FRAGMENT_HEADER = 4;
 
 #if defined (__ACE_INLINE__)
 # include "tao/GIOP_Message_State.inl"

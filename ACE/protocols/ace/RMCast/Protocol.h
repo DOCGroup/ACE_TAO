@@ -33,7 +33,7 @@ namespace ACE_RMCast
   //
   /// Maximum size of service profiles (Part, SN, etc.), including size fields
   /// and the message size.
-  unsigned short const max_service_size = 60;
+  inline constexpr unsigned short max_service_size = 60;
 
   //
   //

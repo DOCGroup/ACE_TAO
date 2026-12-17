@@ -31,11 +31,11 @@ namespace TAO_LB
    * Defaults defined by the Load Balancing specification.
    */
   /// @{
-  constexpr CORBA::Float LA_DEFAULT_TOLERANCE = 1;
-  constexpr CORBA::Float LA_DEFAULT_DAMPENING = 0;
-  constexpr CORBA::Float LA_DEFAULT_PER_BALANCE_LOAD = 0;
+  inline constexpr CORBA::Float LA_DEFAULT_TOLERANCE = 1;
+  inline constexpr CORBA::Float LA_DEFAULT_DAMPENING = 0;
+  inline constexpr CORBA::Float LA_DEFAULT_PER_BALANCE_LOAD = 0;
 
-  constexpr CORBA::Float LA_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.8f;
+  inline constexpr CORBA::Float LA_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.8f;
   /// @}
 
 }

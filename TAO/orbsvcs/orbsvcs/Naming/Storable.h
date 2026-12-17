@@ -19,9 +19,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-constexpr int szInt = sizeof(int);
-constexpr int szChar = sizeof(char);
-constexpr int szBool = sizeof(int);
+inline constexpr int szInt = sizeof(int);
+inline constexpr int szChar = sizeof(char);
+inline constexpr int szBool = sizeof(int);
 
 class TAO_NS_Persistence_Header
 {

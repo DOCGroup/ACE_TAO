@@ -24,7 +24,7 @@
 
 #include "asnmp/integer.h"
 
-constexpr size_t TICKOUTBUF = 3 * sizeof (unsigned long) + 12;
+inline constexpr size_t TICKOUTBUF = 3 * sizeof (unsigned long) + 12;
 
 /**
  * @class TimeTicks

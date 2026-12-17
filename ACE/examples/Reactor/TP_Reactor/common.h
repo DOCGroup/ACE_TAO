@@ -12,12 +12,12 @@
 /**
  * The port number used by client and server.
  */
-static constexpr int PORT = 4711;
+inline constexpr int PORT = 4711;
 
 /**
  * The base size. 0x100000 = 1 MiB
  */
-static constexpr int BASE = 0x100000;
+inline constexpr int BASE = 0x100000;
 
 /**
  * The timeout value for connections. (30 seconds)

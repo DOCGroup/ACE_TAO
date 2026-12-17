@@ -16,7 +16,7 @@
 #include <array>
 #include <cstddef>
 
-constexpr size_t test_max_consumers = 10;
+inline constexpr size_t test_max_consumers = 10;
 
 /**
  * @class TAO_Notify_ThreadPool_Supplier

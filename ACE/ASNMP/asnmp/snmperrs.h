@@ -102,7 +102,7 @@
 
 /// ASCII strings returned by Snmp::error().
 /// @note Changes to these strings require rebuilding the ASNMP library.
-static char const * pErrs[] = {
+inline constexpr char const *pErrs[] = {
   "Success",                                                  // 0
   "SNMP: Response PDU Too Big",                               // 1
   "SNMP: Variable does not exist",                            // 2
@@ -125,7 +125,7 @@ static char const * pErrs[] = {
   "SNMP: Unknown error code",                                 // Always last
 };
 
-static char const * nErrs[] = {
+inline constexpr char const *nErrs[] = {
   // General:
   // 0  SNMP_CLASS_SUCCESS
   "ASNMP: Success",

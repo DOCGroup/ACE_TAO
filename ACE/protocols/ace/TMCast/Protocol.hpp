@@ -7,7 +7,7 @@ namespace ACE_TMCast
 {
   namespace Protocol
   {
-    constexpr unsigned long MEMBER_ID_LENGTH = 38;
+    inline constexpr unsigned long MEMBER_ID_LENGTH = 38;
 
     struct MemberId
     {
@@ -22,11 +22,11 @@ namespace ACE_TMCast
 
     using TransactionStatus = unsigned char;
 
-    constexpr TransactionStatus TS_BEGIN    = 1;
-    constexpr TransactionStatus TS_COMMIT   = 2;
-    constexpr TransactionStatus TS_ABORT    = 3;
-    constexpr TransactionStatus TS_COMMITED = 4;
-    constexpr TransactionStatus TS_ABORTED  = 5;
+    inline constexpr TransactionStatus TS_BEGIN    = 1;
+    inline constexpr TransactionStatus TS_COMMIT   = 2;
+    inline constexpr TransactionStatus TS_ABORT    = 3;
+    inline constexpr TransactionStatus TS_COMMITED = 4;
+    inline constexpr TransactionStatus TS_ABORTED  = 5;
 
     struct Transaction
     {
@@ -54,7 +54,7 @@ namespace ACE_TMCast
       //TransactionList transaction_list;
     };
 
-    constexpr unsigned long MAX_MESSAGE_SIZE = 768;
+    inline constexpr unsigned long MAX_MESSAGE_SIZE = 768;
 
     constexpr unsigned long
     MAX_PAYLOAD_SIZE = MAX_MESSAGE_SIZE - sizeof (MessageHeader);
@@ -64,18 +64,18 @@ namespace ACE_TMCast
     //
 
     /// Synchronization period in microseconds.
-    constexpr unsigned long SYNC_PERIOD = 30000;
+    inline constexpr unsigned long SYNC_PERIOD = 30000;
 
     /// Voting frame in synchronization periods.
-    constexpr unsigned short VOTING_FRAME = 4;
+    inline constexpr unsigned short VOTING_FRAME = 4;
     /// Separation frame in synchronization periods.
-    constexpr unsigned short SEPARATION_FRAME = 5;
+    inline constexpr unsigned short SEPARATION_FRAME = 5;
 
     // FATAL_SILENCE_FRAME in SYNC_PERIOD's
     // Generally it's a good idea to set it to < VOTING_FRAME + SEPARATION_FRAME
     //
 
-    constexpr short FATAL_SILENCE_FRAME = VOTING_FRAME + SEPARATION_FRAME - 2;
+    inline constexpr short FATAL_SILENCE_FRAME = VOTING_FRAME + SEPARATION_FRAME - 2;
 
     // short const FATAL_SILENCE_FRAME = 10000;
 

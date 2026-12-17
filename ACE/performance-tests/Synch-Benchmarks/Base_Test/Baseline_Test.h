@@ -11,7 +11,7 @@
 #include "ace/svc_export.h"
 #include "ace/Barrier.h"
 
-constexpr size_t DEFAULT_ITERATIONS = 1000000;
+inline constexpr size_t DEFAULT_ITERATIONS = 1000000;
 
 enum class Baseline_Yield_Method
 {

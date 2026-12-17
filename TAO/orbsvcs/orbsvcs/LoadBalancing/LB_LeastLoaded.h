@@ -30,11 +30,11 @@ namespace TAO_LB
    * Defaults defined by the Load Balancing specification.
    */
   /// @{
-  constexpr CORBA::Float LL_DEFAULT_CRITICAL_THRESHOLD = 0;
-  constexpr CORBA::Float LL_DEFAULT_REJECT_THRESHOLD = 0;
-  constexpr CORBA::Float LL_DEFAULT_TOLERANCE = 1;
-  constexpr CORBA::Float LL_DEFAULT_DAMPENING = 0;
-  constexpr CORBA::Float LL_DEFAULT_PER_BALANCE_LOAD = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_CRITICAL_THRESHOLD = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_REJECT_THRESHOLD = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_TOLERANCE = 1;
+  inline constexpr CORBA::Float LL_DEFAULT_DAMPENING = 0;
+  inline constexpr CORBA::Float LL_DEFAULT_PER_BALANCE_LOAD = 0;
   /// @}
 
   /**
@@ -55,7 +55,7 @@ namespace TAO_LB
    * will be selected at random.
    */
   /// Default load difference cutoff is 1%.
-  constexpr CORBA::Float LL_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.01f;
+  inline constexpr CORBA::Float LL_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.01f;
   /// @}
 }
 

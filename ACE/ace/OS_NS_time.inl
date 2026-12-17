@@ -8,7 +8,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Both asctime_r and ctime_r need 26 characters including the terminator.
-static constexpr int ctime_buf_size = 26;
+inline constexpr int ctime_buf_size = 26;
 
 ACE_INLINE char *
 ACE_OS::asctime (const struct tm *t)

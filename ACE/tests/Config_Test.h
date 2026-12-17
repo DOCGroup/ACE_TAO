@@ -10,7 +10,7 @@
 
 #include "ace/Configuration.h"
 
-const int TEST_MAX_STRING = 256;
+inline constexpr int TEST_MAX_STRING = 256;
 
 class Config_Test
 {

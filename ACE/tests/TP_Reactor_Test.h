@@ -17,8 +17,8 @@
 #include "ace/Svc_Handler.h"
 #include "ace/Recursive_Thread_Mutex.h"
 
-const  size_t MAX_SENDERS = 1000;
-const  size_t MAX_RECEIVERS = 1000;
+inline constexpr size_t MAX_SENDERS = 1000;
+inline constexpr size_t MAX_RECEIVERS = 1000;
 
 //   Receiver and Acceptor
 // forward declaration

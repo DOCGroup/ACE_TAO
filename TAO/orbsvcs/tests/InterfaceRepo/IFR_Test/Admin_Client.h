@@ -17,7 +17,7 @@
 #include "tao/IFR_Client/IFR_BasicC.h"
 #include "tao/ORB.h"
 
-constexpr size_t NUMBER_OF_TESTS = 11;
+inline constexpr size_t NUMBER_OF_TESTS = 11;
 
 /**
  * @class Admin_Client
