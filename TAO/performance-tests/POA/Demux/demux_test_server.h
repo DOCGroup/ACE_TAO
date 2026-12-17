@@ -23,9 +23,12 @@ class Demux_Test_Server
 {
 public:
   Demux_Test_Server ();
-
   /// dtor
   ~Demux_Test_Server ();
+  Demux_Test_Server (Demux_Test_Server const &) = delete;
+  Demux_Test_Server &operator= (Demux_Test_Server const &) = delete;
+  Demux_Test_Server (Demux_Test_Server &&) = delete;
+  Demux_Test_Server &operator= (Demux_Test_Server &&) = delete;
 
   /// Execute client code.
   int run ();

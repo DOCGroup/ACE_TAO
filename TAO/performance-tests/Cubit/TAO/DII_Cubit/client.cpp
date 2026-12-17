@@ -44,12 +44,12 @@ const int NUMBER_OF_TESTS = 10;
 class DII_Cubit_Client
 {
 public:
-  // = Constructor and destructor.
-  /// Constructor.
   DII_Cubit_Client ();
-
-  /// Destructor.
   ~DII_Cubit_Client ();
+  DII_Cubit_Client (DII_Cubit_Client const &) = delete;
+  DII_Cubit_Client (DII_Cubit_Client &&) = delete;
+  DII_Cubit_Client &operator= (DII_Cubit_Client const &) = delete;
+  DII_Cubit_Client &operator= (DII_Cubit_Client &&) = delete;
 
   /// Initialize the ORB and gets the Cubit objref.
   int init (int argc, ACE_TCHAR **argv);

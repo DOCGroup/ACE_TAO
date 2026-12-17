@@ -16,6 +16,10 @@ class ImR_Locator_ORB_Runner;
 class Locator_Export ImR_Locator_Loader : public TAO_Object_Loader
 {
 public:
+  ImR_Locator_Loader (const ImR_Locator_Loader &) = delete;
+  ImR_Locator_Loader &operator = (const ImR_Locator_Loader &) = delete;
+  ImR_Locator_Loader (ImR_Locator_Loader &&) = delete;
+  ImR_Locator_Loader &operator = (ImR_Locator_Loader &&) = delete;
   ImR_Locator_Loader() = default;
   ~ImR_Locator_Loader();
 
@@ -34,11 +38,6 @@ private:
   ImR_Locator_i service_;
   Options opts_;
   std::unique_ptr<ImR_Locator_ORB_Runner> runner_;
-private:
-  ImR_Locator_Loader (const ImR_Locator_Loader &) = delete;
-  ImR_Locator_Loader &operator = (const ImR_Locator_Loader &) = delete;
-  ImR_Locator_Loader (ImR_Locator_Loader &&) = delete;
-  ImR_Locator_Loader &operator = (ImR_Locator_Loader &&) = delete;
 };
 
 ACE_FACTORY_DECLARE (Locator, ImR_Locator_Loader)

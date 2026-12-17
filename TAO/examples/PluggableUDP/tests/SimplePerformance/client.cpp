@@ -58,8 +58,11 @@ class Client
 {
 public:
   Client (Simple_Server_ptr server, ACE_UINT32 niterations);
-
   virtual ~Client () {};
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   /// The thread entry point.
   virtual int svc ();

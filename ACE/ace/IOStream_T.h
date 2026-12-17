@@ -111,10 +111,13 @@ public:
    * on STREAM.
    */
   ACE_IOStream (u_int streambuf_size = ACE_STREAMBUF_SIZE);
-
   /// We have to get rid of the <streambuf_> ourselves since we gave it
   /// to the <iostream> base class;
   ~ACE_IOStream () override;
+  ACE_IOStream (ACE_IOStream const &) = delete;
+  ACE_IOStream (ACE_IOStream &&) = delete;
+  ACE_IOStream &operator= (ACE_IOStream const &) = delete;
+  ACE_IOStream &operator= (ACE_IOStream &&) = delete;
 
   /// The only ambiguity in the multiple inheritance is the @c close()
   /// function.
@@ -221,11 +224,8 @@ protected:
   /// the interface to the underlying STREAM.
   ACE_Streambuf_T<STREAM> *streambuf_;
 
-private:
-  /// These functions are private so that they cannot be used by the
-  /// application programmer. This is necessary because streambuf_ will
-  /// be buffering IO on the STREAM object. If used, these functions can
-  /// get the data stream out of sync.
+public:
+  /// Direct I/O bypasses streambuf_ and can put the buffered stream out of sync.
   ssize_t send (...) = delete;
   ssize_t recv (...) = delete;
   ssize_t send_n (...) = delete;

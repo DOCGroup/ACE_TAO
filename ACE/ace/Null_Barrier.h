@@ -17,11 +17,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Null_Barrier
 {
 public:
+  void operator= (const ACE_Null_Barrier &) = delete;
+  ACE_Null_Barrier (const ACE_Null_Barrier &) = delete;
   /// Initialize the barrier to synchronize <count> threads.
   ACE_Null_Barrier (unsigned int,
                     char const * = nullptr,
                     void * = nullptr) {}
-
   ~ACE_Null_Barrier () = default;
 
   /// Block the caller until all @c count threads have called @c wait and
@@ -33,10 +34,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   //ACE_ALLOC_HOOK_DECLARE;
-
-private:
-  void operator= (const ACE_Null_Barrier &) = delete;
-  ACE_Null_Barrier (const ACE_Null_Barrier &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -14,6 +14,10 @@ class MySignalHandler : public ACE_Event_Handler
 public:
   MySignalHandler () : ACE_Event_Handler()
   { }
+  MySignalHandler (MySignalHandler const &) = delete;
+  MySignalHandler (MySignalHandler &&) = delete;
+  MySignalHandler &operator= (MySignalHandler const &) = delete;
+  MySignalHandler &operator= (MySignalHandler &&) = delete;
 
   // Listing A code/ch11
   int handle_signal (int signum, siginfo_t *siginfo = nullptr, ucontext_t * = nullptr) override

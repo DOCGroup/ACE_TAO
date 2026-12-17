@@ -23,11 +23,12 @@
 class Load_Balancing_Service
 {
 public:
-  /// Default constructor.
   Load_Balancing_Service ();
-
-  /// Destructor.
   ~Load_Balancing_Service ();
+  Load_Balancing_Service (Load_Balancing_Service const &) = delete;
+  Load_Balancing_Service (Load_Balancing_Service &&) = delete;
+  Load_Balancing_Service &operator= (Load_Balancing_Service const &) = delete;
+  Load_Balancing_Service &operator= (Load_Balancing_Service &&) = delete;
 
   /// Initialize the @c Load_Balancing_Service: initializes the ORB, parses
   /// arguments, creates a servant ...

@@ -299,10 +299,13 @@ public:
    */
   ACE_Service_Config (ACE_TCHAR const program_name[],
                       ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
-
   /// Perform user-specified close activities and remove dynamic
   /// memory.
   virtual ~ACE_Service_Config ();
+  ACE_Service_Config (ACE_Service_Config const &) = delete;
+  ACE_Service_Config &operator= (ACE_Service_Config const &) = delete;
+  ACE_Service_Config (ACE_Service_Config &&) = delete;
+  ACE_Service_Config &operator= (ACE_Service_Config &&) = delete;
 
 private:
   /**
@@ -698,12 +701,12 @@ private:
 class ACE_Export ACE_Service_Config_Guard
 {
 public:
-  ACE_Service_Config_Guard (ACE_Service_Gestalt* psg);
-  ~ACE_Service_Config_Guard ();
-
-private:
   ACE_Service_Config_Guard(const ACE_Service_Config_Guard&) = delete;
   ACE_Service_Config_Guard& operator= (const ACE_Service_Config_Guard&) = delete;
+  ACE_Service_Config_Guard (ACE_Service_Gestalt* psg);
+  ~ACE_Service_Config_Guard ();
+  ACE_Service_Config_Guard (ACE_Service_Config_Guard &&) = delete;
+  ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard &&) = delete;
 
 private:
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> saved_;

@@ -52,6 +52,10 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
+      CredentialsCurator (CredentialsCurator const &) = delete;
+      CredentialsCurator (CredentialsCurator &&) = delete;
+      CredentialsCurator &operator= (CredentialsCurator const &) = delete;
+      CredentialsCurator &operator= (CredentialsCurator &&) = delete;
       using _ptr_type = CredentialsCurator_ptr;
       using _var_type = CredentialsCurator_var;
       using _out_type = CredentialsCurator_out;
@@ -123,11 +127,6 @@ namespace TAO
       ~CredentialsCurator () override;
 
     private:
-      CredentialsCurator (CredentialsCurator const &) = delete;
-      CredentialsCurator (CredentialsCurator &&) = delete;
-      CredentialsCurator &operator= (CredentialsCurator const &) = delete;
-      CredentialsCurator &operator= (CredentialsCurator &&) = delete;
-
       /// Lock used to synchronize access to underlying tables.
       TAO_SYNCH_MUTEX lock_;
 

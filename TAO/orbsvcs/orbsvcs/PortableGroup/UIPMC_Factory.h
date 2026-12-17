@@ -28,6 +28,10 @@ class TAO_PortableGroup_Export TAO_UIPMC_Protocol_Factory : public TAO_Protocol_
 public:
   TAO_UIPMC_Protocol_Factory ();
   ~TAO_UIPMC_Protocol_Factory () override = default;
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory (TAO_UIPMC_Protocol_Factory &&) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory const &) = delete;
+  TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory &&) = delete;
 
   // = Service Configurator hooks.
   /// Dynamic linking hook

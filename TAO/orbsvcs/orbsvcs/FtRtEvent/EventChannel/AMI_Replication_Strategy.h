@@ -26,6 +26,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class AMI_Replication_Strategy : public Replication_Strategy
 {
 public:
+  AMI_Replication_Strategy(AMI_Replication_Strategy const&) = delete;
+  AMI_Replication_Strategy(AMI_Replication_Strategy&&) = delete;
+  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy const&) = delete;
+  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy&&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
@@ -41,12 +45,8 @@ public:
   int acquire_read () override;
   int acquire_write () override;
   int release () override;
-private:
-  AMI_Replication_Strategy(AMI_Replication_Strategy const&) = delete;
-  AMI_Replication_Strategy(AMI_Replication_Strategy&&) = delete;
-  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy const&) = delete;
-  AMI_Replication_Strategy& operator=(AMI_Replication_Strategy&&) = delete;
 
+private:
   bool mt_;
 };
 

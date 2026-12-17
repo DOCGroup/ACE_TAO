@@ -27,8 +27,11 @@ class EC_Master
 {
 public:
   EC_Master ();
-
   virtual ~EC_Master ();
+  EC_Master (EC_Master const &) = delete;
+  EC_Master &operator= (EC_Master const &) = delete;
+  EC_Master (EC_Master &&) = delete;
+  EC_Master &operator= (EC_Master &&) = delete;
 
   /// Execute the test.
   virtual int run (int argc, ACE_TCHAR* argv[]);
@@ -71,9 +74,11 @@ public:
                CORBA::ORB_ptr orb,
                PortableServer::POA_ptr root_poa,
                int id);
-
-  /// Destructor
   ~EC_Observer () override;
+  EC_Observer (EC_Observer const &) = delete;
+  EC_Observer &operator= (EC_Observer const &) = delete;
+  EC_Observer (EC_Observer &&) = delete;
+  EC_Observer &operator= (EC_Observer &&) = delete;
 
   // = The EC_Driver methods
   /// add some command line args to enable/disable observerions

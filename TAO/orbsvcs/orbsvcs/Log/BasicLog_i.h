@@ -43,6 +43,10 @@ class TAO_Log_Serv_Export TAO_BasicLog_i :
   public POA_DsLogAdmin::BasicLog
 {
 public:
+  TAO_BasicLog_i (TAO_BasicLog_i const &) = delete;
+  TAO_BasicLog_i (TAO_BasicLog_i &&) = delete;
+  TAO_BasicLog_i &operator= (TAO_BasicLog_i const &) = delete;
+  TAO_BasicLog_i &operator= (TAO_BasicLog_i &&) = delete;
   TAO_BasicLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   TAO_LogMgr_i &logmgr_i,
@@ -66,11 +70,6 @@ protected:
   ~TAO_BasicLog_i () override;
 
 private:
-  TAO_BasicLog_i (TAO_BasicLog_i const &) = delete;
-  TAO_BasicLog_i (TAO_BasicLog_i &&) = delete;
-  TAO_BasicLog_i &operator= (TAO_BasicLog_i const &) = delete;
-  TAO_BasicLog_i &operator= (TAO_BasicLog_i &&) = delete;
-
   /// POA.
   PortableServer::POA_var poa_;
 };

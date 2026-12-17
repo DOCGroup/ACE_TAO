@@ -43,9 +43,12 @@ public:
   /// Construct a named event channel and associate various
   /// statistic objects with it in the statistic registry.
   TAO_MonitorEventChannel (char const* name);
-
   /// Remove the statistics for this event channel.
   ~TAO_MonitorEventChannel () override;
+  TAO_MonitorEventChannel (TAO_MonitorEventChannel const&) = delete;
+  TAO_MonitorEventChannel (TAO_MonitorEventChannel&&) = delete;
+  TAO_MonitorEventChannel& operator= (TAO_MonitorEventChannel const&) = delete;
+  TAO_MonitorEventChannel& operator= (TAO_MonitorEventChannel&&) = delete;
 
   /// Return the name of this event channel.
   ACE_CString const &name () const;

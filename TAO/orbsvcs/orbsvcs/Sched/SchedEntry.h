@@ -42,13 +42,9 @@ public:
   using Info_Type = RtecScheduler::Info_Type_t;
   using Dependency_Type = RtecScheduler::Dependency_Type_t;
 
-    /// Constructor.
   Dispatch_Entry_Link (Dispatch_Entry &d);
 
-    /// Copy constructor.
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
-
-    /// Destructor.
   ~Dispatch_Entry_Link ();
 
   /// Less than comparison operator.
@@ -95,8 +91,11 @@ public:
 
   // Constructor.
   Task_Entry ();
-
   ~Task_Entry ();
+  Task_Entry (Task_Entry const &) = delete;
+  Task_Entry (Task_Entry &&) = delete;
+  Task_Entry &operator= (Task_Entry const &) = delete;
+  Task_Entry &operator= (Task_Entry &&) = delete;
 
   // Merges dispatches according to info type, update
   // relevant scheduling characteristics for this entry.

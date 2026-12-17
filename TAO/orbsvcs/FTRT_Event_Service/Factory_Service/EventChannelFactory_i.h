@@ -17,6 +17,10 @@
 class EventChannelFactory_i : public POA_PortableGroup::GenericFactory
 {
 public:
+  EventChannelFactory_i (EventChannelFactory_i const &) = delete;
+  EventChannelFactory_i &operator= (EventChannelFactory_i const &) = delete;
+  EventChannelFactory_i (EventChannelFactory_i &&) = delete;
+  EventChannelFactory_i &operator= (EventChannelFactory_i &&) = delete;
   EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr);
 
   CORBA::Object_ptr create_object (
@@ -27,11 +31,6 @@ public:
   void delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
 
 private:
-  EventChannelFactory_i (EventChannelFactory_i const &) = delete;
-  EventChannelFactory_i &operator= (EventChannelFactory_i const &) = delete;
-  EventChannelFactory_i (EventChannelFactory_i &&) = delete;
-  EventChannelFactory_i &operator= (EventChannelFactory_i &&) = delete;
-
   CORBA::Object_ptr create_process (
     char * process,
     PortableGroup::Criteria const &the_criteria,

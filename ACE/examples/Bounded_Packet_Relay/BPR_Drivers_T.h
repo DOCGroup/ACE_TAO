@@ -41,11 +41,12 @@ template <class TQ>
 class Bounded_Packet_Relay_Driver
 {
 public:
-  /// Constructor.
   Bounded_Packet_Relay_Driver ();
-
-  /// Destructor.
   virtual ~Bounded_Packet_Relay_Driver ();
+  Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
+  Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;
+  Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver const &) = delete;
+  Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver &&) = delete;
 
   /// Breaks up the input string buffer into pieces and executes the
   /// appropriate method to handle that operation.

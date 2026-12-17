@@ -48,6 +48,10 @@ public:
   SimpleImpl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {}
+  SimpleImpl (SimpleImpl const &) = delete;
+  SimpleImpl (SimpleImpl &&) = delete;
+  SimpleImpl &operator= (SimpleImpl const &) = delete;
+  SimpleImpl &operator= (SimpleImpl &&) = delete;
 
   // implementation of corba interface
   char * op1 (char const * name,

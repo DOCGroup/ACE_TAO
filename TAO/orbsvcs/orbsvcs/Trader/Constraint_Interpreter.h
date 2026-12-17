@@ -46,8 +46,8 @@ public:
    * Constraint exception if the constraint given has syntax errors or
    * semantic errors, such as mismatched types.
    */
-  TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *constraints);
-
+  TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
+                              char const* constraints);
   ~TAO_Constraint_Interpreter ();
 
   /// @name Constraint evaluation
@@ -77,15 +77,20 @@ public:
 class TAO_Trading_Serv_Export TAO_Preference_Interpreter : public TAO_Interpreter
 {
 public:
-  TAO_Preference_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts, char const *preference);
+  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
+  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
+  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
+  TAO_Preference_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
+                              char const* preference);
 
   /**
     * Parse the preference string, determining first if it's
     * valid. Throw an IllegalPreference exception if the preference
     * doesn't conform to the BNF grammar for preferences.
     */
-  TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *preference);
-
+  TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
+                              char const* preference);
   ~TAO_Preference_Interpreter ();
 
   void order_offer (CosTrading::Offer* offer,
@@ -125,11 +130,6 @@ public:
   using Ordered_Offers = ACE_Unbounded_Queue<Preference_Info>;
 
 private:
-  TAO_Preference_Interpreter (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter& operator= (const TAO_Preference_Interpreter&) = delete;
-  TAO_Preference_Interpreter (TAO_Preference_Interpreter&&) = delete;
-  TAO_Preference_Interpreter& operator= (TAO_Preference_Interpreter&&) = delete;
-
   /// The ordered list of offers.
   Ordered_Offers offers_;
 };

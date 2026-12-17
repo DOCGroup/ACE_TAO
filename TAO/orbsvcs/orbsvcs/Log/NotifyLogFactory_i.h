@@ -39,14 +39,16 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
+  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i const &) = delete;
+  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i &&) = delete;
+  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i const &) = delete;
+  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i &&) = delete;
   /// @name Initialization and termination
   /// @{
   /// Constructor - default.
   TAO_NotifyLogFactory_i ();
 
-  /// Constructor.
   TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
-
   ~TAO_NotifyLogFactory_i () override;
   /// @}
 
@@ -151,12 +153,6 @@ protected:
 
   /// The EventChannelFactory used to create an EventChannel.
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
-
-private:
-  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i const &) = delete;
-  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i &&) = delete;
-  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i const &) = delete;
-  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

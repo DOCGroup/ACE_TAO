@@ -21,8 +21,11 @@ public:
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
-
   ~JAWS_Hash_Bucket_Item ();
+  JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item const &) = delete;
+  JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item &&) = delete;
+  JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item const &) = delete;
+  JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item &&) = delete;
   // Destructor.
 
   EXT_ID ext_id_;
@@ -53,6 +56,10 @@ class JAWS_Hash_Bucket_DLCStack
 public:
   JAWS_Hash_Bucket_DLCStack (ACE_Allocator *alloc = nullptr);
   ~JAWS_Hash_Bucket_DLCStack ();
+  JAWS_Hash_Bucket_DLCStack (JAWS_Hash_Bucket_DLCStack const &) = delete;
+  JAWS_Hash_Bucket_DLCStack (JAWS_Hash_Bucket_DLCStack &&) = delete;
+  JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack const &) = delete;
+  JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack &&) = delete;
 
   int is_empty () const;
   // Returns 1 if the container is empty, otherwise returns 0.
@@ -83,6 +90,10 @@ class JAWS_Hash_Bucket_DLCStack_Iterator
 {
 public:
   JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_HASH_BUCKET_DLCSTACK const &dlcstack);
+  JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_Hash_Bucket_DLCStack_Iterator const &) = delete;
+  JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_Hash_Bucket_DLCStack_Iterator &&) = delete;
+  JAWS_Hash_Bucket_DLCStack_Iterator &operator= (JAWS_Hash_Bucket_DLCStack_Iterator const &) = delete;
+  JAWS_Hash_Bucket_DLCStack_Iterator &operator= (JAWS_Hash_Bucket_DLCStack_Iterator &&) = delete;
 
   /// Move to the first element and clear the done flag; return 0 if empty.
   int first ();
@@ -126,6 +137,10 @@ public:
   int open (ACE_Allocator *alloc = nullptr);
 
   ~JAWS_Hash_Bucket_Manager ();
+  JAWS_Hash_Bucket_Manager (JAWS_Hash_Bucket_Manager const &) = delete;
+  JAWS_Hash_Bucket_Manager (JAWS_Hash_Bucket_Manager &&) = delete;
+  JAWS_Hash_Bucket_Manager &operator= (JAWS_Hash_Bucket_Manager const &) = delete;
+  JAWS_Hash_Bucket_Manager &operator= (JAWS_Hash_Bucket_Manager &&) = delete;
   int close ();
 
   int find (EXT_ID const &ext_id) const;

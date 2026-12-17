@@ -47,6 +47,10 @@ public:
   /// name of the file being retrieved from the web server.
   Callback_Handler (char const *pathname,
                     Web_Server::Callback_ptr callback);
+  Callback_Handler (Callback_Handler const&) = delete;
+  Callback_Handler (Callback_Handler&&) = delete;
+  Callback_Handler& operator= (Callback_Handler const&) = delete;
+  Callback_Handler& operator= (Callback_Handler&&) = delete;
 
   /// The callback for this reply handler.
   void next_chunk () override;

@@ -39,6 +39,10 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
+      AccessDecision (AccessDecision const &) = delete;
+      AccessDecision (AccessDecision &&) = delete;
+      AccessDecision &operator= (AccessDecision const &) = delete;
+      AccessDecision &operator= (AccessDecision &&) = delete;
       /*! Constructor */
       AccessDecision ();
       ~AccessDecision () override;
@@ -73,11 +77,6 @@ namespace TAO
                           ::CORBA::OctetSeq const & object_id) override;
 
     private:
-      AccessDecision (AccessDecision const &) = delete;
-      AccessDecision (AccessDecision &&) = delete;
-      AccessDecision &operator= (AccessDecision const &) = delete;
-      AccessDecision &operator= (AccessDecision &&) = delete;
-
       /*!
        * This is the default value that's returned from access_allowed()
        * when the access table doesn't contain an entry for the reference.
@@ -146,7 +145,10 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
+      SecurityManager (SecurityManager const &) = delete;
+      SecurityManager (SecurityManager &&) = delete;
+      SecurityManager &operator= (SecurityManager const &) = delete;
+      SecurityManager &operator= (SecurityManager &&) = delete;
       SecurityManager (/* not sure what's needed yet */);
 
       /**
@@ -175,11 +177,6 @@ namespace TAO
       ~SecurityManager () override;
 
     private:
-      SecurityManager (SecurityManager const &) = delete;
-      SecurityManager (SecurityManager &&) = delete;
-      SecurityManager &operator= (SecurityManager const &) = delete;
-      SecurityManager &operator= (SecurityManager &&) = delete;
-
       /// The ORB-specific SecurityLevel2::PrincipalAuthenticator
       /// reference.
       // Except we're not going to have one of these right now

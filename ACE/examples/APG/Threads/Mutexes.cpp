@@ -9,6 +9,10 @@ class HA_Device_Repository
 {
 public:
   HA_Device_Repository () = default;
+  HA_Device_Repository (HA_Device_Repository const &) = delete;
+  HA_Device_Repository (HA_Device_Repository &&) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
+  HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
   void update_device (int device_id)
   {
@@ -31,6 +35,10 @@ public:
 
   HA_CommandHandler (HA_Device_Repository& rep) : rep_(rep)
   { }
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
+  HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 
   int svc () override
   {

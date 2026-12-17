@@ -41,8 +41,11 @@ class TAO_FT_ClientORB_Export TAO_FT_Invocation_Endpoint_Selector :
 {
 public:
   TAO_FT_Invocation_Endpoint_Selector ();
-
   ~TAO_FT_Invocation_Endpoint_Selector () override;
+  TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector& operator= (TAO_FT_Invocation_Endpoint_Selector const&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector (TAO_FT_Invocation_Endpoint_Selector&&) = delete;
+  TAO_FT_Invocation_Endpoint_Selector& operator= (TAO_FT_Invocation_Endpoint_Selector&&) = delete;
 
   /// Implementation for FT. Please refer to
   /// $TAO_ROOT/tao/Invocation_Endpoint_Selectors.h  for details of

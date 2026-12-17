@@ -55,6 +55,9 @@ namespace TAO
   class TAO_Export Profile_Transport_Resolver
   {
   public:
+    Profile_Transport_Resolver () = delete;
+    Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
+    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
     /**
      * With @a block we tell whether this resolved should always deliver
      * a connection by blocking or unblock before the connection is
@@ -66,7 +69,6 @@ namespace TAO
     Profile_Transport_Resolver (CORBA::Object *p,
                                 TAO_Stub *stub,
                                 bool block = true);
-
     ~Profile_Transport_Resolver ();
 
     /// Method where the bunch of the action takes place.

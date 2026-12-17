@@ -36,11 +36,14 @@ namespace TAO
     //////////////////////
     // non-CORBA interface
   public:
+    FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
+    FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
+    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i const &) = delete;
+    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i &&) = delete;
     /**
      * Default constructor.
      */
     FT_FaultNotifier_i ();
-
     ~FT_FaultNotifier_i () override;
 
     /**
@@ -112,11 +115,6 @@ namespace TAO
     void _remove_ref () override;
 
   private:
-    FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
-    FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
-    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i const &) = delete;
-    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i &&) = delete;
-
     /**
      * Write this notifier's IOR to a file
      */

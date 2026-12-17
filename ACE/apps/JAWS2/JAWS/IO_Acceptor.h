@@ -32,6 +32,10 @@ class JAWS_Export JAWS_IO_Acceptor
 public:
   JAWS_IO_Acceptor ();
   virtual ~JAWS_IO_Acceptor ();
+  JAWS_IO_Acceptor (JAWS_IO_Acceptor const &) = delete;
+  JAWS_IO_Acceptor (JAWS_IO_Acceptor &&) = delete;
+  JAWS_IO_Acceptor &operator= (JAWS_IO_Acceptor const &) = delete;
+  JAWS_IO_Acceptor &operator= (JAWS_IO_Acceptor &&) = delete;
 
   virtual int open (ACE_INET_Addr const &address, int backlog = 20);
 
@@ -89,6 +93,10 @@ class JAWS_Export JAWS_IO_Asynch_Acceptor : public JAWS_IO_Acceptor
 public:
   JAWS_IO_Asynch_Acceptor ();
   ~JAWS_IO_Asynch_Acceptor () override;
+  JAWS_IO_Asynch_Acceptor (JAWS_IO_Asynch_Acceptor const &) = delete;
+  JAWS_IO_Asynch_Acceptor (JAWS_IO_Asynch_Acceptor &&) = delete;
+  JAWS_IO_Asynch_Acceptor &operator= (JAWS_IO_Asynch_Acceptor const &) = delete;
+  JAWS_IO_Asynch_Acceptor &operator= (JAWS_IO_Asynch_Acceptor &&) = delete;
 
   int open (ACE_INET_Addr const &address, int backlog = 20) override;
   // Initiate an asynchronous passive connection

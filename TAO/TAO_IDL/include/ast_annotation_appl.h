@@ -23,6 +23,7 @@
 class TAO_IDL_FE_Export AST_Annotation_Appl : public virtual AST_Annotation_Decl
 {
 public:
+  AST_Annotation_Appl () = delete;
   /**
    * Store Optional Annotation Parameters
    */
@@ -45,7 +46,6 @@ public:
    * Create an Annotation using it's name and parameters
    */
   AST_Annotation_Appl (UTL_ScopedName *name, Params *params);
-
   ~AST_Annotation_Appl () override;
   AST_Annotation_Appl (AST_Annotation_Appl const &) = delete;
   AST_Annotation_Appl (AST_Annotation_Appl &&) = delete;

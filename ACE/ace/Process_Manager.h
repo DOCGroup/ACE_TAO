@@ -127,6 +127,10 @@ public:
   /// Destructor releases all resources and does not wait for processes
   /// to exit.
   ~ACE_Process_Manager () override;
+  ACE_Process_Manager (ACE_Process_Manager const &) = delete;
+  ACE_Process_Manager (ACE_Process_Manager &&) = delete;
+  ACE_Process_Manager &operator= (ACE_Process_Manager const &) = delete;
+  ACE_Process_Manager &operator= (ACE_Process_Manager &&) = delete;
 
   /// @}
 

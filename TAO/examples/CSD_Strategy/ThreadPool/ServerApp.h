@@ -10,6 +10,10 @@ class ServerApp
   public:
     ServerApp();
     ~ServerApp();
+    ServerApp (ServerApp const &) = delete;
+    ServerApp (ServerApp &&) = delete;
+    ServerApp & operator= (ServerApp const &) = delete;
+    ServerApp & operator= (ServerApp &&) = delete;
 
     int run(int argc, ACE_TCHAR* argv[]);
 

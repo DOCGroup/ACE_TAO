@@ -19,6 +19,10 @@ public:
   /// Create the task...
   MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
         int use_callbacks);
+  MTD_Task (MTD_Task const &) = delete;
+  MTD_Task (MTD_Task&&) = delete;
+  MTD_Task& operator= (MTD_Task const &) = delete;
+  MTD_Task& operator= (MTD_Task&&) = delete;
 
   // = Check the ACE_Task_Base documentation.
   int svc () override;

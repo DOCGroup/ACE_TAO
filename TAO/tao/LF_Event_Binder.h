@@ -27,9 +27,11 @@ class TAO_LF_Follower;
 class TAO_Export TAO_LF_Event_Binder
 {
 public:
+  TAO_LF_Event_Binder () = delete;
   TAO_LF_Event_Binder (TAO_LF_Event *event, TAO_LF_Follower *folloer);
-
   ~TAO_LF_Event_Binder ();
+  TAO_LF_Event_Binder (TAO_LF_Event_Binder &&) = delete;
+  TAO_LF_Event_Binder &operator= (TAO_LF_Event_Binder &&) = delete;
 
 private:
   void operator= (TAO_LF_Event_Binder const &);

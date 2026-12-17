@@ -23,9 +23,12 @@
 class Nestea_Client_i
 {
 public:
-  // = Constructor and destructor.
   Nestea_Client_i ();
   ~Nestea_Client_i ();
+  Nestea_Client_i (Nestea_Client_i const &) = delete;
+  Nestea_Client_i &operator= (Nestea_Client_i const &) = delete;
+  Nestea_Client_i (Nestea_Client_i &&) = delete;
+  Nestea_Client_i &operator= (Nestea_Client_i &&) = delete;
 
   /// Execute client example code.
   int run ();

@@ -42,11 +42,13 @@ class TAO_PortableGroup_Export TAO_PG_GenericFactory
   : public virtual PortableGroup::GenericFactory
 {
 public:
-  /// Constructor.
-  TAO_PG_GenericFactory (TAO_PG_ObjectGroupManager &object_group_map, TAO_PG_PropertyManager &property_manager);
-
-  /// Destructor.
+  TAO_PG_GenericFactory (TAO_PG_ObjectGroupManager & object_group_map,
+                         TAO_PG_PropertyManager & property_manager);
   ~TAO_PG_GenericFactory () override;
+  TAO_PG_GenericFactory (TAO_PG_GenericFactory const &) = delete;
+  TAO_PG_GenericFactory (TAO_PG_GenericFactory &&) = delete;
+  TAO_PG_GenericFactory & operator= (TAO_PG_GenericFactory const &) = delete;
+  TAO_PG_GenericFactory & operator= (TAO_PG_GenericFactory &&) = delete;
 
   /**
    * @name TAO_LoadBalancer::GenericFactory methods

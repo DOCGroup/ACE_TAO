@@ -31,7 +31,6 @@ public:
   ACEXML_Debug_Attribute_Builder ();
 
   ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs);
-
   ~ACEXML_Debug_Attribute_Builder () override;
 
   /**
@@ -113,8 +112,11 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attributes_Builder
 {
 public:
   ACEXML_Debug_Attributes_Builder ();
-
   ~ACEXML_Debug_Attributes_Builder () override;
+  ACEXML_Debug_Attributes_Builder (ACEXML_Debug_Attributes_Builder const &) = delete;
+  ACEXML_Debug_Attributes_Builder (ACEXML_Debug_Attributes_Builder &&) = delete;
+  ACEXML_Debug_Attributes_Builder &operator= (ACEXML_Debug_Attributes_Builder const &) = delete;
+  ACEXML_Debug_Attributes_Builder &operator= (ACEXML_Debug_Attributes_Builder &&) = delete;
 
   /**
    * Set the element name that the attribute builder applies.

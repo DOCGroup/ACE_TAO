@@ -51,7 +51,6 @@ class ACE_Intrusive_List
 {
 public:
   ACE_Intrusive_List () = default;
-
   ~ACE_Intrusive_List () = default;
 
   /// @name Boundary conditions
@@ -95,14 +94,8 @@ public:
    */
   void unsafe_remove (T *node);
 
-private:
-  /** @name Disallow copying
-   *
-   */
-  //@{
   ACE_Intrusive_List (const ACE_Intrusive_List<T> &) = delete;
   ACE_Intrusive_List<T>& operator= (const ACE_Intrusive_List<T> &) = delete;
-  //@}
 
 private:
   /// Head of the list

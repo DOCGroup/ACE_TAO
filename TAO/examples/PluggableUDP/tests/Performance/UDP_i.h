@@ -19,11 +19,12 @@
 class UDP_i: public POA_UDP
 {
 public:
-  /// Constructor
   UDP_i ();
-
-  /// Destructor
   ~UDP_i () override;
+  UDP_i (UDP_i const &) = delete;
+  UDP_i &operator= (UDP_i const &) = delete;
+  UDP_i (UDP_i &&) = delete;
+  UDP_i &operator= (UDP_i &&) = delete;
 
   void setResponseHandler (UDP_ptr udpHandler) override;
 

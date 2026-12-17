@@ -18,6 +18,10 @@ class Hash_Table : public Search_Struct
 public:
   Hash_Table ();
   ~Hash_Table () override;
+  Hash_Table (Hash_Table const &) = delete;
+  Hash_Table &operator= (Hash_Table const &) = delete;
+  Hash_Table (Hash_Table &&) = delete;
+  Hash_Table &operator= (Hash_Table &&) = delete;
   Protocol_Record *insert (char const *key_name,
                            int max_len = MAXUSERIDNAMELEN) override = 0;
   Protocol_Record *get_next_entry () override;

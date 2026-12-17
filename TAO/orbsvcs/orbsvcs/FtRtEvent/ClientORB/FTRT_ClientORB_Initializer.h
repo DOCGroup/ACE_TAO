@@ -31,6 +31,10 @@ class FTRT_ClientORB_Initializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  FTRT_ClientORB_Initializer (FTRT_ClientORB_Initializer const &) = delete;
+  FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer const &) = delete;
+  FTRT_ClientORB_Initializer (FTRT_ClientORB_Initializer &&) = delete;
+  FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer &&) = delete;
   /// Priority mapping types
   FTRT_ClientORB_Initializer (int transaction_depth);
 
@@ -39,11 +43,6 @@ public:
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
-  FTRT_ClientORB_Initializer (FTRT_ClientORB_Initializer const &) = delete;
-  FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer const &) = delete;
-  FTRT_ClientORB_Initializer (FTRT_ClientORB_Initializer &&) = delete;
-  FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer &&) = delete;
-
   PortableInterceptor::ClientRequestInterceptor_var client_interceptor_;
 };
 

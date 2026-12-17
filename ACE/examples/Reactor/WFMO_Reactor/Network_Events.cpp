@@ -30,8 +30,11 @@
 class Network_Handler : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
   Network_Handler (ACE_SOCK_Stream &s);
+  Network_Handler (Network_Handler const &) = delete;
+  Network_Handler (Network_Handler &&) = delete;
+  Network_Handler &operator= (Network_Handler const &) = delete;
+  Network_Handler &operator= (Network_Handler &&) = delete;
 
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE handle,
@@ -106,6 +109,10 @@ class Network_Listener : public ACE_Event_Handler
 public:
   Network_Listener ();
   ~Network_Listener () override;
+  Network_Listener (Network_Listener const &) = delete;
+  Network_Listener (Network_Listener &&) = delete;
+  Network_Listener &operator= (Network_Listener const &) = delete;
+  Network_Listener &operator= (Network_Listener &&) = delete;
 
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE handle,
