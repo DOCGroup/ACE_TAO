@@ -15,7 +15,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_Proxy::TAO_Notify_Proxy () = default;
+TAO_Notify_Proxy::TAO_Notify_Proxy ()
+  : updates_off_ (0)
+{
+}
 
 TAO_Notify_Proxy::~TAO_Notify_Proxy () = default;
 
@@ -58,7 +61,8 @@ TAO_Notify_Proxy::types_changed (TAO_Notify_EventTypeSeq const& added, TAO_Notif
 {
   // return if the updates for this proxy are turned off or
   // if all the updates in the channel are switched off.
-  if (this->updates_off_ || !TAO_Notify_PROPERTIES::instance()->updates ())
+  if (this->updates_off_ == 1 || TAO_Notify_PROPERTIES::instance()->updates () == 0)
+  {
     return;
   }
 
@@ -94,11 +98,11 @@ TAO_Notify_Proxy::obtain_types (CosNotifyChannelAdmin::ObtainInfoMode mode, TAO_
   if (mode == CosNotifyChannelAdmin::NONE_NOW_UPDATES_ON ||
       mode == CosNotifyChannelAdmin::ALL_NOW_UPDATES_ON)
     {
-      this->updates_off_ = false;
+      this->updates_off_ = 0;
     }
   else
     {
-      this->updates_off_ = true;
+      this->updates_off_ = 1;
     }
 
   return event_type_seq._retn ();
