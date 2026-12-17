@@ -155,7 +155,7 @@ Test_Supplier::svc ()
 
       // Now copy over each byte.
       char* base = mb.data_block ()->base ();
-      for(CORBA::ULong i = 0; i < (CORBA::ULong)this->event_size_; i++)
+      for(CORBA::ULong i = 0; i < static_cast<CORBA::ULong> (this->event_size_); i++)
         {
           event[0].data.payload[i] = base[i];
         }

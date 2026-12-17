@@ -84,19 +84,19 @@ static void  TestCounter()
    delete c8;
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c1(\"\") [%u]\n",
-    (unsigned long)c1));
+    static_cast<unsigned long> (c1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c2(\"%u\") [%u]\n",
-    l, (unsigned long)c2));
+    l, static_cast<unsigned long> (c2)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c3(\"%u\") [%u]\n",
-    nl, (unsigned long)c3));
+    nl, static_cast<unsigned long> (c3)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c4(\"%u\") [%u]\n",
-    ul, (unsigned long)c4));
+    ul, static_cast<unsigned long> (c4)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c5(\"%u\") [%u]\n",
-    i, (unsigned long)c5));
+    i, static_cast<unsigned long> (c5)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c6(\"%u\") [%u]\n",
-    ni, (unsigned long)c6));
+    ni, static_cast<unsigned long> (c6)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) c7(\"%u\") [%u]\n",
-    ui, (unsigned long)c7));
+    ui, static_cast<unsigned long> (c7)));
 
   // assignent
   c1 = c2;  // obj

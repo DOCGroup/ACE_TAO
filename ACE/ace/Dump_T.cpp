@@ -20,7 +20,7 @@ ACE_Dumpable_Adapter<Concrete>::~ACE_Dumpable_Adapter ()
 
 template <class Concrete>
 ACE_Dumpable_Adapter<Concrete>::ACE_Dumpable_Adapter (Concrete const *t)
-  : ACE_Dumpable ((void const *) t), this_ (t)
+  : ACE_Dumpable (static_cast<void const *> (t)), this_ (t)
 {
   ACE_TRACE ("ACE_Dumpable_Adapter<Concrete>::ACE_Dumpable_Adapter");
 }
@@ -28,7 +28,7 @@ ACE_Dumpable_Adapter<Concrete>::ACE_Dumpable_Adapter (Concrete const *t)
 template <class Concrete> Concrete *
 ACE_Dumpable_Adapter<Concrete>::operator->() const
 {
-  return (Concrete *) this->this_;
+  return const_cast<Concrete *> (this->this_);
 }
 
 template <class Concrete> void

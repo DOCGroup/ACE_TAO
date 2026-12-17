@@ -63,7 +63,7 @@ test_i::method ()
 
   /// Get the lane attribute in TSS.
     TAO_Thread_Lane *lane =
-      (TAO_Thread_Lane *) tss->lane_;
+      static_cast<TAO_Thread_Lane *> (tss->lane_);
 
     if (debug)
       {

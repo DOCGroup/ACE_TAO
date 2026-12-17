@@ -16,7 +16,7 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
   JAWS_Event_Result fake_bad_result (0, JAWS_Event_Result::JE_ERROR);
 
   // Retrieve context
-  TeraSS_Data *tdata = (TeraSS_Data *) data;
+  TeraSS_Data *tdata = static_cast<TeraSS_Data *> (data);
 
   ACE_FILE_Addr file_addr (tdata->mb ().rd_ptr ());
   ACE_FILE_Connector file_connector;
@@ -43,7 +43,7 @@ TeraSS_State_WRITE::transition ( JAWS_Event_Result const &result
 {
   // Clean up FILE.
 
-  ((ACE_FILE_IO *) act)->close ();
+  (static_cast<ACE_FILE_IO *> (act))->close ();
 
   // In the WRITE state, move to DONE state if success, ERROR if error.
 

@@ -12,7 +12,7 @@ TeraSS_State_PARSE::service (JAWS_Event_Completer *ec, void *data)
   JAWS_Event_Result fake_bad_result (0, JAWS_Event_Result::JE_ERROR);
 
   // Parse the request.
-  TeraSS_Data *tdata = (TeraSS_Data *) data;
+  TeraSS_Data *tdata = static_cast<TeraSS_Data *> (data);
   char *p = tdata->mb ().rd_ptr ();
   while (p < tdata->mb ().wr_ptr () && *p != '\r' && *p != '\n')
     p++;

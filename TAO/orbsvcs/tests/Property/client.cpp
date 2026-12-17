@@ -188,7 +188,7 @@ Client::test_get_all_property_names ()
           for (CORBA::ULong ni = 0; ni < len; ni++)
             ACE_DEBUG ((LM_DEBUG,
                         "%s\n",
-                        (char const *) names_var [ni]));
+                        static_cast<char const*> (names_var [ni])));
         }
 
       // Iterate thru and print out the names in the iterator, if any.
@@ -270,7 +270,7 @@ Client::test_get_properties ()
               // Print the name.
               ACE_DEBUG ((LM_DEBUG,
                           "%s : ",
-                          (char const *) properties [pi].property_name.in ()));
+                          static_cast<char const*> (properties [pi].property_name.in ())));
 
               // Print the value.
               CORBA::Char    char_val;

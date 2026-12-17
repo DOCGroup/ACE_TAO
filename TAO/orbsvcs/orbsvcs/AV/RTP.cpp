@@ -54,7 +54,7 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
 
   ACE_OS::memcpy(this->packet_, buffer, length);
 
-  for (int j=0; j<(int)this->cc(); j++)
+  for (int j=0; j<static_cast<int> (this->cc()); j++)
     {
       this->host_byte_order_csrc_list_[j] = ntohl(*(ACE_UINT32*)&buffer[index]);
       index+=4;
@@ -525,7 +525,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  (char *)iov[0].iov_base,      // data
+                                  static_cast<char *> (iov[0].iov_base),      // data
                                   data_size),                   // data size
                                   -1);
 
@@ -583,7 +583,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  (char *)iov[0].iov_base,      // data
+                                  static_cast<char *> (iov[0].iov_base),      // data
                                   data_size),                   // data size
                                   -1);
 
