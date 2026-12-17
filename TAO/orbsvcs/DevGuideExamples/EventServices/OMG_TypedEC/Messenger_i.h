@@ -23,7 +23,6 @@ public:
                CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                int event_limit);
 
-  //Destructor
   ~Messenger_i () override;
 
   Messenger_i (Messenger_i const &) = delete;

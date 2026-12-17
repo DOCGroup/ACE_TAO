@@ -67,7 +67,6 @@ public:
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
-  // Destructor.
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;

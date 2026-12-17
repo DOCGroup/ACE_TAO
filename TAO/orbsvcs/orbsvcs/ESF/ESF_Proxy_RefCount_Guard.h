@@ -41,7 +41,6 @@ public:
                                 EVENT_CHANNEL *ec,
                                 PROXY *proxy);
 
-  /// Destructor
   ~TAO_ESF_Proxy_RefCount_Guard ();
 
 protected:

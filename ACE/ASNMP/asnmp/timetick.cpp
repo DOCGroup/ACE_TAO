@@ -37,7 +37,6 @@ TimeTicks::TimeTicks (TimeTicks const &t)
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
-// destructor
 TimeTicks::~TimeTicks()
 {
 }

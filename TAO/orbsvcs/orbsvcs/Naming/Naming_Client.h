@@ -40,7 +40,6 @@ public:
    */
   int init (CORBA::ORB_ptr orb, ACE_Time_Value *timeout = nullptr);
 
-  /// Destructor.
   ~TAO_Naming_Client ();
 
   /// Returns a pointer to the root Naming Context.

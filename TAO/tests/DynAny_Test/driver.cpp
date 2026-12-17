@@ -58,7 +58,6 @@ Driver::Driver ()
 {
 }
 
-// destructor
 Driver::~Driver ()
 {
   if (this->orb_.in () != 0)

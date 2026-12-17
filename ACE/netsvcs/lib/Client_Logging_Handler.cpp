@@ -467,7 +467,6 @@ protected:
 
   /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
-  // Factory that always returns the <handler_>.
 
   // = Scheduling hooks.
   int suspend () override;

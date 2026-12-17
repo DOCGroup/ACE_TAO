@@ -47,7 +47,6 @@ namespace TAO
       /// target the supplied servant.
       explicit TP_Cancel_Visitor(PortableServer::Servant servant);
 
-      /// Virtual Destructor.
       ~TP_Cancel_Visitor() override;
 
       /// Returns true to continue visitation.  Returns false to stop

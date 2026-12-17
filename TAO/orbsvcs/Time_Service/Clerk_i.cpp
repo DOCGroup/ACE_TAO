@@ -12,7 +12,6 @@
 
 Clerk_i::Clerk_i () = default;
 
-// Destructor.
 Clerk_i::~Clerk_i () = default;
 
 // Reads the Time Service Server iors from a file instead of using a

@@ -35,7 +35,6 @@ public:
 
   ACEXML_SAXException (ACEXML_SAXException const &ex);
 
-  /// Destructor.
   ~ACEXML_SAXException () override;
 
   /// Throw the exception.
@@ -82,7 +81,6 @@ public:
   /// Constructor which accepts an informational message
   ACEXML_SAXNotSupportedException (ACEXML_Char const* msg);
 
-  /// Destructor.
   ~ACEXML_SAXNotSupportedException () override;
 
   /// Throw the exception.
@@ -122,7 +120,6 @@ public:
   /// Assignment operator.
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
 
-  /// Destructor.
   ~ACEXML_SAXNotRecognizedException () override;
 
   /// Throw the exception.
@@ -162,7 +159,6 @@ public:
   /// Assignment operator.
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
 
-  /// Destructor.
   ~ACEXML_SAXParseException () override;
 
   /// Throw the exception.

@@ -19,7 +19,6 @@ public:
   Demux_Test_i &operator= (Demux_Test_i const &) = delete;
   Demux_Test_i (Demux_Test_i &&) = delete;
   Demux_Test_i &operator= (Demux_Test_i &&) = delete;
-  // dtor
 
   /// Returns the default POA of this servant.
   PortableServer::POA_ptr _default_POA (/*env*/) override

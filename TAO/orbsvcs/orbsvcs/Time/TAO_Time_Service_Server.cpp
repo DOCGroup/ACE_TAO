@@ -14,7 +14,6 @@ TAO_Time_Service_Server::TAO_Time_Service_Server ()
 {
 }
 
-// Destructor.
 TAO_Time_Service_Server::~TAO_Time_Service_Server ()
 = default;
 

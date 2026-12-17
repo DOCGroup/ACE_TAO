@@ -24,7 +24,6 @@ public:
   Basic_Logging_Service ();
 
   ~Basic_Logging_Service () override;
-  // Destructor.
 
   Basic_Logging_Service (Basic_Logging_Service const &) = delete;
   Basic_Logging_Service (Basic_Logging_Service &&) = delete;

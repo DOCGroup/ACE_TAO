@@ -72,7 +72,6 @@ public:
   /// Assignment operator.
   void operator= (ACE_URL_Addr const &addr);
 
-  /// Destructor.
   ~ACE_URL_Addr ();
 
   /**

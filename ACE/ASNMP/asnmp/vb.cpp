@@ -66,7 +66,6 @@ Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
 }
 
 //---------------[ Vb::~Vb() ]------------------------------------------
-// destructor
 // if the vb has a oid or an octect string then
 // the associated memory needs to be freed
 Vb::~Vb()

@@ -16,7 +16,6 @@ Test_Wrapper<T>::Test_Wrapper (T* t)
 {
 }
 
-// Destructor
 template <class T>
 Test_Wrapper<T>::~Test_Wrapper ()
 {

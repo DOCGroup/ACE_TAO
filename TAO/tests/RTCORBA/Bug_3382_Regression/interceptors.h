@@ -29,7 +29,6 @@ public:
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
-  // dtor.
 
   /// Returns the canonical interceptor name.
   char * name () override;

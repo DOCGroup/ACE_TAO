@@ -5,7 +5,6 @@ INS_i::INS_i ()
 {
 }
 
-// Destructor
 INS_i::~INS_i ()
 {
 }

@@ -33,7 +33,6 @@ public:
 
   TAO_Notify_Timer_Reactor ();
 
-  /// Destructor
   ~TAO_Notify_Timer_Reactor () override;
 
   /// Schedule a timer

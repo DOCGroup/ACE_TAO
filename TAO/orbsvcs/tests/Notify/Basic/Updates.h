@@ -38,7 +38,6 @@ class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSup
 public:
   Updates_StructuredPushSupplier (Updates * test_client);
 
-  /// Destructor.
   ~Updates_StructuredPushSupplier () override;
 
   /// Subscription change is conveyed here.

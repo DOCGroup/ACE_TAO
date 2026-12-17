@@ -63,7 +63,6 @@ public:
   ECM_Federation (ECM_Federation&&) = delete;
   ECM_Federation& operator= (ECM_Federation const&) = delete;
   ECM_Federation& operator= (ECM_Federation&&) = delete;
-  // Dtor
 
   /// Returns the federation name.
   char const* name () const;
@@ -229,7 +228,6 @@ public:
   ECM_Local_Federation (ECM_Local_Federation&&) = delete;
   ECM_Local_Federation& operator= (ECM_Local_Federation const&) = delete;
   ECM_Local_Federation& operator= (ECM_Local_Federation&&) = delete;
-  // Destructor
 
   /// Connects the supplier and consumer.
   void open (int event_count,

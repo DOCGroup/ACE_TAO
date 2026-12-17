@@ -10,7 +10,6 @@
 
 Server_i::Server_i () = default;
 
-// Destructor.
 Server_i::~Server_i () = default;
 
 // Parse the command-line arguments and set options.

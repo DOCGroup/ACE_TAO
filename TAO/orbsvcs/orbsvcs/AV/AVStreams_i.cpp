@@ -3452,7 +3452,6 @@ TAO_MMDevice::remove_fdev (char const *flow_name)
     }
 }
 
-// destructor.
 TAO_MMDevice::~TAO_MMDevice ()
 {
   delete this->stream_ctrl_;

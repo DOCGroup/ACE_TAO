@@ -7,7 +7,6 @@ UDP_i::UDP_i ()
 {
 }
 
-// Destructor
 UDP_i::~UDP_i ()
 {
 }

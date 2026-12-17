@@ -49,7 +49,6 @@ Checkpoint_Client_i::Checkpoint_Client_i ()
   //no-op
 }
 
-//Destructor.
 Checkpoint_Client_i::~Checkpoint_Client_i ()
 {
   //no-op

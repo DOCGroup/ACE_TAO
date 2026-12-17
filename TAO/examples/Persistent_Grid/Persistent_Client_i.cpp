@@ -11,7 +11,6 @@ Persistent_Client_i::Persistent_Client_i ()
   //no-op
 }
 
-//Destructor.
 Persistent_Client_i::~Persistent_Client_i ()
 {
   //no-op

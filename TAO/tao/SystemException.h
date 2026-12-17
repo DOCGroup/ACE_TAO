@@ -84,7 +84,6 @@ namespace CORBA
      */
     SystemException (SystemException const & src);
 
-    /// Destructor.
     ~SystemException () override = default;
 
     /// Get the minor status.

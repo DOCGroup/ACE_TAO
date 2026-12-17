@@ -25,7 +25,6 @@ public:
   Echo_Client_Request_Interceptor (char const *orb_id);
 
   ~Echo_Client_Request_Interceptor () override;
-  // dtor.
 
   char * name () override;
   // Canonical name of the interceptor.

@@ -26,7 +26,6 @@ class Server_i
 public:
   Server_i ();
 
-  /// Destructor.
   ~Server_i ();
 
   Server_i (Server_i const &) = delete;

@@ -73,7 +73,6 @@ public:
   TAO_CEC_Dispatch_Command (ACE_Data_Block*,
                            ACE_Allocator *mb_allocator = nullptr);
 
-  /// Destructor
   ~TAO_CEC_Dispatch_Command () override;
 
   TAO_CEC_Dispatch_Command (TAO_CEC_Dispatch_Command const &) = delete;

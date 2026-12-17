@@ -55,7 +55,6 @@ class TAO_ESF_Peer_Admin : public TAO_ESF_Proxy_Admin<EVENT_CHANNEL,PROXY,INTERF
 public:
   TAO_ESF_Peer_Admin (EVENT_CHANNEL *ec);
 
-  /// destructor
   ~TAO_ESF_Peer_Admin () override;
 
   /**

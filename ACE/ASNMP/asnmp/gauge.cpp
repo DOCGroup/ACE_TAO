@@ -37,7 +37,6 @@ Gauge32::Gauge32 (Gauge32 const &g)
      valid_flag = 1;
 }
 
-// destructor
 Gauge32::~Gauge32()
 {
 }

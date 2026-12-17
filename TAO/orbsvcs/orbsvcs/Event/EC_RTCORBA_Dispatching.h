@@ -36,7 +36,6 @@ public:
                               RTCORBA::PriorityMapping *mapping,
                               RTCORBA::Current_ptr current);
 
-  /// Destructor
   ~TAO_EC_RTCORBA_Dispatching () override;
 
   // = The EC_Dispatching methods.

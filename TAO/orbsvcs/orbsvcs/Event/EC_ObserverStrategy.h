@@ -54,7 +54,6 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_ObserverStrategy
 {
 public:
-  /// Destructor
   virtual ~TAO_EC_ObserverStrategy ();
 
   /// The basic methods to support the EC strategies.
@@ -120,7 +119,6 @@ public:
   TAO_EC_Basic_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                  ACE_Lock* lock);
 
-  /// Destructor
   virtual ~TAO_EC_Basic_ObserverStrategy () override;
 
   // = The TAO_EC_ObserverStrategy methods.
@@ -229,7 +227,6 @@ public:
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
 
-  /// Destructor
   virtual ~TAO_EC_Reactive_ObserverStrategy () override;
 
 protected:

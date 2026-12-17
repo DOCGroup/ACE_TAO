@@ -6,7 +6,6 @@
 Demux_Test_i::Demux_Test_i ()
 {}
 
-// dtor
 Demux_Test_i::~Demux_Test_i ()
 {}
 

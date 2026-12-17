@@ -53,7 +53,6 @@ ACE_QoS_Decorator::ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
            ACE_QoS_Event_Handler (this->decorator_base_));
 }
 
-// Destructor.
 ACE_QoS_Decorator::~ACE_QoS_Decorator ()
 {
   delete this->decorator_base_;

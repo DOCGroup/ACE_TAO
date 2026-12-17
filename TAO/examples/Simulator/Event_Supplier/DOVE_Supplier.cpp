@@ -37,7 +37,6 @@ DOVE_Supplier::DOVE_Supplier ()
     }
 }
 
-// Destructor.
 
 DOVE_Supplier::~DOVE_Supplier ()
 {

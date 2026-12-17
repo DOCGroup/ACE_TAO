@@ -17,7 +17,6 @@ IOR_corbaname_Client_i::IOR_corbaname_Client_i ()
 {
 }
 
-// Destructor
 IOR_corbaname_Client_i::~IOR_corbaname_Client_i ()
 {
 }

@@ -27,7 +27,6 @@ class TAO_RT_Notify_Export TAO_RT_Notify_Service : public TAO_CosNotify_Service
 public:
   TAO_RT_Notify_Service ();
 
-  /// Destructor
   ~TAO_RT_Notify_Service () override;
 
   /// Init the service.

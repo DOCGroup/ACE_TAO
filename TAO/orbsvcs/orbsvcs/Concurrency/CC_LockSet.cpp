@@ -54,7 +54,6 @@ CC_LockSet::Init ()
     }
 }
 
-// Destructor
 
 CC_LockSet::~CC_LockSet ()
 {

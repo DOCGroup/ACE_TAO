@@ -43,7 +43,6 @@ public:
    */
   TAO_ECG_Simple_Mcast_EH (TAO_ECG_Dgram_Handler *recv);
 
-  /// Destructor.
   virtual ~TAO_ECG_Simple_Mcast_EH () override;
 
   /// Join the specified multicast group and register itself with the

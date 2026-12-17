@@ -29,7 +29,6 @@ class Notify_Logging_Service
   Notify_Logging_Service ();
 
   ~Notify_Logging_Service () override;
-  // Destructor.
 
   Notify_Logging_Service (Notify_Logging_Service const &) = delete;
   Notify_Logging_Service (Notify_Logging_Service &&) = delete;

@@ -31,7 +31,6 @@ ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy
 }
 
 
-// = Virtual destructor.
 
 ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler ()
 {
@@ -737,7 +736,6 @@ ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
 }
 
 
-// = Virtual destructor.
 
 ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy ()
 {
@@ -890,7 +888,6 @@ ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
 }
 
 
-// = Virtual destructor.
 
 ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy ()
 {
@@ -999,7 +996,6 @@ ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
 }
 
 
-// = Virtual destructor
 
 ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy ()
 {
@@ -1125,7 +1121,6 @@ ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
 }
 
 
-// = Virtual destructor.
 
 ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy ()
 {
@@ -1262,7 +1257,6 @@ ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
 }
 
 
-// = Virtual destructor.
 
 ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy ()
 {

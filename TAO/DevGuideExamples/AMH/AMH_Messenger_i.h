@@ -18,7 +18,6 @@ class  AMH_Messenger_i : public virtual POA_DevGuide::AMH_Messenger
 {
 public:
   AMH_Messenger_i ();
-  //Destructor
   ~AMH_Messenger_i () override;
   AMH_Messenger_i (AMH_Messenger_i const &) = delete;
   AMH_Messenger_i (AMH_Messenger_i &&) = delete;

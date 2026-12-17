@@ -25,7 +25,6 @@ TAO249_ServerRequest_Interceptor2 ();
   TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 const &) = delete;
   TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 &&) = delete;
 
-/// Destructor.
 ~TAO249_ServerRequest_Interceptor2 () override;
 
   /**

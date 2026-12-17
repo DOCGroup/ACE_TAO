@@ -22,7 +22,6 @@ class BasicLog_Test
   ~BasicLog_Test();
   BasicLog_Test (BasicLog_Test &&) = delete;
   BasicLog_Test &operator= (BasicLog_Test &&) = delete;
-  // destructor
 
   int init(int argc, ACE_TCHAR *argv[]);
 

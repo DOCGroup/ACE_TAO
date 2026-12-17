@@ -46,7 +46,6 @@ namespace TAO
     public:
       Protocol_Factory ();
 
-      /// Destructor.
       ~Protocol_Factory () override;
 
       /// @name Service Configurator hooks

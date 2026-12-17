@@ -8,7 +8,6 @@ AccountManager_i::AccountManager_i () :
 {
 }
 
-// Destructor
 AccountManager_i::~AccountManager_i ()
 {
 }

@@ -49,7 +49,6 @@ public:
   TAO_Notify_Event &operator= (TAO_Notify_Event const &) = delete;
   TAO_Notify_Event &operator= (TAO_Notify_Event &&) = delete;
 
-  /// Destructor
   ~TAO_Notify_Event () override;
 
   /// Translate Any to Structured

@@ -82,7 +82,6 @@ public:
   /// Assignment operator.
   void operator= (ACEXML_URL_Addr const &addr);
 
-  /// Destructor.
   ~ACEXML_URL_Addr () override;
 
   /**

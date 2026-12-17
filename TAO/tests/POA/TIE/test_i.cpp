@@ -10,7 +10,6 @@ Tie_i::Tie_i (CORBA::Long value)
 {
 }
 
-// Destructor
 Tie_i::~Tie_i ()
 {
 }

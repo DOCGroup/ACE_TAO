@@ -161,7 +161,6 @@ DII_Cubit_Client::DII_Cubit_Client ()
   this->op_array_[9] = &DII_Cubit_Client::cube_mixin;
 }
 
-// Destructor
 DII_Cubit_Client::~DII_Cubit_Client ()
 {
 }

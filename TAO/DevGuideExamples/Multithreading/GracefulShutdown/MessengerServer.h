@@ -9,7 +9,6 @@ class MessengerServer
 {
 public:
   MessengerServer (CORBA::ORB_ptr orb);
-  //Destructor
   virtual ~MessengerServer ();
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;

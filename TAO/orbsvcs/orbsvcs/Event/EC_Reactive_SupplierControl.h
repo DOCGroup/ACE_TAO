@@ -82,7 +82,6 @@ public:
                                    TAO_EC_Event_Channel_Base *event_channel,
                                    CORBA::ORB_ptr orb);
 
-  /// Destructor.
   virtual ~TAO_EC_Reactive_SupplierControl () override;
 
   /// Receive the timeout from the adapter

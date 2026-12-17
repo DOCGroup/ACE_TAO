@@ -8,7 +8,6 @@ Time_Client_i::Time_Client_i ()
   //no-op
 }
 
-//Destructor.
 Time_Client_i::~Time_Client_i ()
 {
   //no-op

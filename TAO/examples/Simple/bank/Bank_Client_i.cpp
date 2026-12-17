@@ -10,7 +10,6 @@ Bank_Client_i::Bank_Client_i ()
   //no-op
 }
 
-//Destructor.
 Bank_Client_i::~Bank_Client_i ()
 {
   //no-op

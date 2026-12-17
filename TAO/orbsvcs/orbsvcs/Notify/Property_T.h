@@ -37,7 +37,6 @@ public:
 
   TAO_Notify_PropertyBase_T (TAO_Notify_PropertyBase_T const &rhs);
 
-  /// Destructor
   ~TAO_Notify_PropertyBase_T ();
 
   /// Equality comparison operator.

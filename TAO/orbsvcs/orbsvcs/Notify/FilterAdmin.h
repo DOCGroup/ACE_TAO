@@ -34,7 +34,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
  public:
   TAO_Notify_FilterAdmin ();
 
-  /// Destructor
   ~TAO_Notify_FilterAdmin () override;
 
   // = match operation on all the filters

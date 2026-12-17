@@ -23,7 +23,6 @@ public:
   RTEvent_Logging_Service ();
 
   ~RTEvent_Logging_Service () override;
-  // Destructor.
 
   RTEvent_Logging_Service (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service (RTEvent_Logging_Service &&) = delete;

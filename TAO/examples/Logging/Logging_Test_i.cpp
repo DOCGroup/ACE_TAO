@@ -14,7 +14,6 @@
   // Do nothing
 }
 
-// Destructor
 Logger_Client::~Logger_Client ()
 {
   // Do nothing

@@ -13,7 +13,6 @@ class  Messenger_i : public virtual Messenger,
 {
 public:
   Messenger_i ();
-  //Destructor
   ~Messenger_i () override;
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;

@@ -132,7 +132,6 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (char const *flowname,
   this->set_direction (direction);
 }
 
-// Destructor.
 TAO_FlowSpec_Entry::~TAO_FlowSpec_Entry ()
 {
   if (this->delete_peer_addr_)

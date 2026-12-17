@@ -77,7 +77,6 @@ class TAO_Export TAO_Default_Endpoint_Selector
   : public TAO_Invocation_Endpoint_Selector
 {
 public:
-  /// Destructor.
   ~TAO_Default_Endpoint_Selector () override;
 
   void select_endpoint (TAO::Profile_Transport_Resolver *r,

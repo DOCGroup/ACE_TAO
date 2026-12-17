@@ -19,7 +19,6 @@ Server<Servant>::Server ()
   this->servant_ = tmp;
 }
 
-// Destructor.
 template <class Servant>
 Server<Servant>::~Server ()
 {

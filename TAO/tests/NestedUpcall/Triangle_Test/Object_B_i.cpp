@@ -14,7 +14,6 @@ Object_B_i::Object_B_i ()
 {
 }
 
-// DTOR
 Object_B_i::~Object_B_i ()
 {
 }

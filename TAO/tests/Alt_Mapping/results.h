@@ -28,7 +28,6 @@ public:
   /// ctor
   Results ();
 
-  /// destructor
   ~Results ();
 
   /// prints the time stats

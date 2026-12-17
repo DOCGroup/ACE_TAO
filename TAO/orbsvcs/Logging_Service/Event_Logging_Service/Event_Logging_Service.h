@@ -25,7 +25,6 @@ public:
   Event_Logging_Service ();
 
   ~Event_Logging_Service () override;
-  // Destructor.
 
   Event_Logging_Service (Event_Logging_Service const &) = delete;
   Event_Logging_Service (Event_Logging_Service &&) = delete;

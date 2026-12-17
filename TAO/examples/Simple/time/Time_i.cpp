@@ -5,7 +5,6 @@ Time_i::Time_i ()
 {
 }
 
-// Destructor
 Time_i::~Time_i ()
 {
 }

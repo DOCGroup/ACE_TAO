@@ -34,7 +34,6 @@ Text_Input_Device_Wrapper::Text_Input_Device_Wrapper (ACE_Thread_Manager *input_
 {
 }
 
-// Destructor.
 
 Text_Input_Device_Wrapper::~Text_Input_Device_Wrapper () = default;
 
@@ -467,7 +466,6 @@ BPR_Handler_Base::BPR_Handler_Base (Bounded_Packet_Relay &relay,
 {
 }
 
-// Destructor.
 
 BPR_Handler_Base::~BPR_Handler_Base () = default;
 
@@ -504,7 +502,6 @@ Send_Handler::Send_Handler (u_long send_count,
 {
 }
 
-// Destructor.
 
 Send_Handler::~Send_Handler () = default;
 
@@ -588,7 +585,6 @@ Termination_Handler::Termination_Handler (Bounded_Packet_Relay &relay,
 {
 }
 
-// Destructor.
 
 Termination_Handler::~Termination_Handler () = default;
 
@@ -627,7 +623,6 @@ Thread_Bounded_Packet_Relay_Driver::Thread_Bounded_Packet_Relay_Driver (Bounded_
 {
 }
 
-// Destructor.
 
 Thread_Bounded_Packet_Relay_Driver::~Thread_Bounded_Packet_Relay_Driver () = default;
 

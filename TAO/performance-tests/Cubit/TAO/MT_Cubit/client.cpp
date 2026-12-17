@@ -79,7 +79,6 @@ Client_i::Client_i ()
 {
 }
 
-// Destructor.
 
 Client_i::~Client_i ()
 {

@@ -209,7 +209,6 @@ namespace TAO
     public:
       TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp);
 
-      /// Destructor.
       ~TAO_SSLIOP_Synthetic_Endpoint () override;
 
       /**

@@ -113,7 +113,6 @@ public:
   TAO_LB_LoadMinimum & operator= (TAO_LB_LoadMinimum &&) = delete;
 
 protected:
-  /// Destructor.
   ~TAO_LB_LoadMinimum () override;
 
   /// Retrieve the least loaded location from the given list of

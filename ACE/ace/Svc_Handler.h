@@ -77,7 +77,6 @@ public:
                    ACE_Message_Queue<SYNCH_TRAITS> *mq = nullptr,
                    ACE_Reactor *reactor = ACE_Reactor::instance ());
 
-  /// Destructor.
   ~ACE_Svc_Handler () override;
 
   /// Activate the client handler.  This is typically called by the

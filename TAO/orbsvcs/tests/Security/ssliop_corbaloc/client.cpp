@@ -25,7 +25,6 @@ class My_Test_Object :
 public:
   My_Test_Object (CORBA::Short id = 0);
 
-  /// Destructor.
   ~My_Test_Object () override = default;
 
   // = Interface implementation accessor methods.

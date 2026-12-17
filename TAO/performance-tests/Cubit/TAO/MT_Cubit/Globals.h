@@ -168,7 +168,6 @@ class MT_Priority
 public:
   MT_Priority ();
 
-  /// Destructor.
   virtual ~MT_Priority ();
 
   /// Sets the priority of the high priority thread.

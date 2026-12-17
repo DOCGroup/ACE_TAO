@@ -32,7 +32,6 @@ public:
 
   Clerk_i ();
 
-  /// Destructor.
   ~Clerk_i ();
 
   Clerk_i (Clerk_i const &) = delete;

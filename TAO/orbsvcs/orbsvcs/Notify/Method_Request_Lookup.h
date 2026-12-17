@@ -39,7 +39,6 @@ public:
   /// an arbitrary code (Octet) to identify this type of request in persistent storage
   enum {persistence_code = 2};
 
-  /// Destructor
   ~TAO_Notify_Method_Request_Lookup () override;
 
   /// Static method used to reconstruct a Method Request Dispatch
@@ -84,7 +83,6 @@ public:
     TAO_Notify::Delivery_Request_Ptr & request,
     TAO_Notify_ProxyConsumer * proxy_consumer);
 
-  /// Destructor
   ~TAO_Notify_Method_Request_Lookup_Queueable () override;
 
   /// Execute the Request
@@ -109,7 +107,6 @@ public:
     TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);
 
-  /// Destructor
   ~TAO_Notify_Method_Request_Lookup_No_Copy () override;
 
   /// Execute the Request

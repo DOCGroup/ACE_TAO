@@ -60,7 +60,6 @@ Checkpoint_i::Checkpoint_i ()
 {
 }
 
-// Destructor.
 Checkpoint_i::~Checkpoint_i ()
 {
 }

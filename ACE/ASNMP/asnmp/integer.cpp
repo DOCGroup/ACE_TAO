@@ -137,7 +137,6 @@ SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   valid_flag = 1;
 }
 
-// destructor
 SnmpInt32::~SnmpInt32()
 {
 }

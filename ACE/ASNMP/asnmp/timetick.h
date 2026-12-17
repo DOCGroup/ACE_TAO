@@ -45,7 +45,6 @@ public:
 
   TimeTicks (TimeTicks const &t);
 
-  /// destructor
   ~TimeTicks() override;
 
   /// syntax type

@@ -39,7 +39,6 @@ public:
   TAO_Concurrency_Server (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
 
-  /// Destructor.
   ~TAO_Concurrency_Server ();
 
   /// Initialize the concurrency server under the given ORB and POA.

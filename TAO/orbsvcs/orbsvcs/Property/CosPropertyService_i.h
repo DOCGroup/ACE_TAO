@@ -52,7 +52,6 @@ public:
   CosProperty_Hash_Key &operator= (CosProperty_Hash_Key const &) = default;
 
   virtual ~CosProperty_Hash_Key ();
-  // Destructor.
 
   /// Compares keys for hash-table lookup.
   virtual bool operator == (CosProperty_Hash_Key const & hash_key) const;
@@ -275,7 +274,6 @@ public:
   TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
   // This is also for the factory.
   ~TAO_PropertySetDef () override;
-  // Destructor.
 
   /// Returns the property types supported by this set. An empty sequence
   /// means unrestricted types unless allowed properties are specified.
@@ -327,7 +325,6 @@ public:
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
   ~TAO_PropertyNamesIterator () override;
-  // Destructor.
 
   /// Resets the iterator to the first property name, if one exists.
   void reset () override;
@@ -366,7 +363,6 @@ public:
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator (TAO_PropertySet &property_set);
   ~TAO_PropertiesIterator () override;
-  // Destructor.
 
   /// Resets the iterator to the first property, if one exists.
   void reset () override;

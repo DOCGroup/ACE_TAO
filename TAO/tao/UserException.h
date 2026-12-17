@@ -35,7 +35,6 @@ namespace CORBA
   public:
     UserException (UserException const &rhs);
 
-    /// Destructor.
     ~UserException () override = default;
 
     UserException &operator= (UserException const &rhs);

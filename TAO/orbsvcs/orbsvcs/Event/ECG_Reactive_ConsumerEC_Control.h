@@ -67,7 +67,6 @@ public:
                                        TAO_EC_Gateway_IIOP* gateway,
                                        CORBA::ORB_ptr orb);
 
-  /// Destructor.
   virtual ~TAO_ECG_Reactive_ConsumerEC_Control () override;
 
   /// Receive the timeout from the adapter

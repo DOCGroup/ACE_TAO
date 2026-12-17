@@ -24,7 +24,6 @@ Grid_i::Grid_i (CORBA::Short x,
 {
 }
 
-// Default destructor.
 Grid_i::~Grid_i ()
 {
 }
@@ -164,7 +163,6 @@ Grid_Factory_i::Grid_Factory_i ()
 {
 }
 
-// Destructor
 Grid_Factory_i::~Grid_Factory_i ()
 {
 }

@@ -65,7 +65,6 @@ public:
 
   ACE_URL_Property (ACE_URL_Property const &p);
 
-  /// Destructor.
   ~ACE_URL_Property ();
 
   /// Assignment operator.
@@ -147,7 +146,6 @@ public:
   /// Copy ctor.
   ACE_URL_Offer (ACE_URL_Offer const &o);
 
-  /// Default destructor.
   ~ACE_URL_Offer ();
 
   /// Assignment operator.

@@ -27,7 +27,6 @@ public:
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester (TAO_PropertySet_Tester&&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester&&) = delete;
-  // Destructor.
 
   /// Defines a char, short, long, float, and string property.
   int test_define_property ();
@@ -69,7 +68,6 @@ public:
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester&&) = delete;
-  // Destructor.
 
   /// Advances through all names in the PropertySet and prints them.
   int test_next_one ();
@@ -90,7 +88,6 @@ TAO_PropertySet_Tester::TAO_PropertySet_Tester ()
 {
 }
 
-// Destructor.
 TAO_PropertySet_Tester::~TAO_PropertySet_Tester ()
 {
 }
@@ -358,7 +355,6 @@ TAO_PropertyNamesIterator_Tester::TAO_PropertyNamesIterator_Tester (TAO_Property
 {
 }
 
-// Destructor.
 TAO_PropertyNamesIterator_Tester::~TAO_PropertyNamesIterator_Tester ()
 {
 }

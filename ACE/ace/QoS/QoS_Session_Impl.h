@@ -31,7 +31,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_RAPI_Session : public ACE_QoS_Session
 {
 public:
-  /// Default destructor.
   ~ACE_RAPI_Session () override;
 
   /// Error handling for RSVP callback
@@ -152,7 +151,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_GQoS_Session : public ACE_QoS_Session
 {
 public:
-  /// Default destructor.
   ~ACE_GQoS_Session () override;
 
   /// This is a session ID generator. It does a lot more than expected

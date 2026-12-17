@@ -208,5 +208,4 @@ TAO_FT_Naming_Service::fini ()
   return 0;
 }
 
-// Destructor.
 TAO_FT_Naming_Service::~TAO_FT_Naming_Service () = default;

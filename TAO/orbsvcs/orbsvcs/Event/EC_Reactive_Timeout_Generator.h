@@ -37,7 +37,6 @@ public:
   /// If @a reactor is 0 then we use the reactor in the ORB singleton.
   TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = nullptr);
 
-  /// destructor
   virtual ~TAO_EC_Reactive_Timeout_Generator () override;
 
   // = The TAO_EC_Timeout_Generator methods.

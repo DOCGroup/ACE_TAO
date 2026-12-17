@@ -17,7 +17,6 @@ Grid_Client_i::Grid_Client_i ()
   //no-op
 }
 
-//Destructor.
 Grid_Client_i::~Grid_Client_i ()
 {
   //no-op

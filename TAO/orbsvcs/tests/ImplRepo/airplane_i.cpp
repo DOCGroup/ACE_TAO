@@ -10,7 +10,6 @@ Airplane_i::Airplane_i ()
 }
 
 
-// Destructor
 
 Airplane_i::~Airplane_i ()
 {

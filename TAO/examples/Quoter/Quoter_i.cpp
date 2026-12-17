@@ -19,7 +19,6 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
 }
 
 
-// Destructor
 
 Quoter_Factory_i::~Quoter_Factory_i ()
 {
@@ -95,7 +94,6 @@ Quoter_i::Quoter_i (const char *name,
 }
 
 
-// Destructor
 
 Quoter_i::~Quoter_i ()
 {

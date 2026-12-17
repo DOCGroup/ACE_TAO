@@ -7,7 +7,6 @@ class PACKAGE TORBThread : public TThread
 public:
   __fastcall TORBThread (CORBA::ORB_ptr orb);
 
-  // Destructor.
   __fastcall ~TORBThread () override;
 
 protected:

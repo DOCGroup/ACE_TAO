@@ -47,7 +47,6 @@ public:
   TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Constraint const &lit);
   TAO_ETCL_Literal_Constraint (ETCL_Literal_Constraint const* lit);
 
-  /// Destructor.
   ~TAO_ETCL_Literal_Constraint () override;
 
   /// Assignment operator.

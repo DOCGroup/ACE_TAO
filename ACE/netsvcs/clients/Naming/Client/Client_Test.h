@@ -16,15 +16,12 @@ public:
 
   /// Caches the reactor and registers this object with it.
   int open ();
-  // Cache reactor and then register self with reactor
 
   /// Closes things down and frees resources.
   int close ();
-  // Close things down and free up resources.
 
   /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
-  // Handle user entered commands
 
   /// Prints the available name options.
   void list_options ();

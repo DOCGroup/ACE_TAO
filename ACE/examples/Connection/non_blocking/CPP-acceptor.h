@@ -50,7 +50,6 @@ public:
   IPC_Server (IPC_Server &&) = delete;
   IPC_Server &operator= (IPC_Server const &) = delete;
   IPC_Server &operator= (IPC_Server &&) = delete;
-  // Destructor.
 
   // = Demultiplexing hooks.
   int handle_close (ACE_HANDLE handle,

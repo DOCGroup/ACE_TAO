@@ -60,7 +60,6 @@ class Handler : public POA_A::AMI_AMI_TestHandler
 public:
   Handler () {};
 
-  /// Destructor.
     ~Handler () override {};
 
   void foo (CORBA::Long ami_return_val,

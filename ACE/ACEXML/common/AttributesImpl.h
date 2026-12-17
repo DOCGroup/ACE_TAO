@@ -45,7 +45,6 @@ public:
                     ACEXML_Char const *type,
                     ACEXML_Char const *value);
 
-  /// Destructor.
   ~ACEXML_Attribute ();
 
   /// Set all members.

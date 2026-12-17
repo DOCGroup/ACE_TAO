@@ -61,7 +61,6 @@ TAO_RT_Info_Ex::TAO_RT_Info_Ex (RtecScheduler::RT_Info const &info)
 }
 
 
-// Destructor.
 TAO_RT_Info_Ex::~TAO_RT_Info_Ex ()
 {
 }

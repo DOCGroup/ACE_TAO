@@ -32,7 +32,6 @@ public:
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
-  // Destructor.
 
   int run (int argc, ACE_TCHAR *argv[]);
   // Run the test
@@ -90,7 +89,6 @@ protected:
 
   // = Protected Methods
   ~Filter_StructuredPushSupplier () override;
-  // Destructor
 
   // = NotifySubscribe
   void subscription_change (

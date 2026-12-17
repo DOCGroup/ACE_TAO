@@ -12,7 +12,6 @@ class  Test_i : public virtual POA_Test
 public:
   Test_i (CORBA::ORB_ptr orb);
 
-  //Destructor
   ~Test_i () override;
 
   void arm () override;

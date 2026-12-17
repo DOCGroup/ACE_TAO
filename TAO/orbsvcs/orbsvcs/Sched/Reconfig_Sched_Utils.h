@@ -39,7 +39,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   // Constructor from an RT_Info
   // (also serves as a copy constructor).
   virtual ~TAO_RT_Info_Ex ();
-  // Destructor.
 
   void operator = (RtecScheduler::RT_Info const &);
 
@@ -73,7 +72,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   // Constructor from an RT_Info.
   // (also serves as a copy constructor).
   ~TAO_RT_Info_Tuple () override;
-  // Destructor.
 
   /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);

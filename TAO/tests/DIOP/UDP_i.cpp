@@ -5,7 +5,6 @@ UDP_i::UDP_i (CORBA::ORB_ptr o) :
 {
 }
 
-// Destructor
 UDP_i::~UDP_i ()
 {
 }

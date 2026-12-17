@@ -18,7 +18,6 @@ Server<Servant>::Server ()
 {
 }
 
-// Destructor.
 template <class Servant>
 Server<Servant>::~Server ()
 {

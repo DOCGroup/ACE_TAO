@@ -47,7 +47,6 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Activation_Manager : public TAO_No
 public:
   TAO_Notify_Tests_Activation_Manager ();
 
-  /// Destructor
   virtual ~TAO_Notify_Tests_Activation_Manager ();
 
   /// Interface impl.

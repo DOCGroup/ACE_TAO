@@ -17,7 +17,6 @@ MT_Object_i::MT_Object_i ()
 {
 }
 
-// DTOR
 MT_Object_i::~MT_Object_i ()
 {
 }

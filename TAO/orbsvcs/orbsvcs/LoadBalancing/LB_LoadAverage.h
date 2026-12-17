@@ -92,7 +92,6 @@ public:
   TAO_LB_LoadAverage & operator= (TAO_LB_LoadAverage &&) = delete;
 
 protected:
-  /// Destructor.
   ~TAO_LB_LoadAverage () override;
 
   /// Return the effective load.

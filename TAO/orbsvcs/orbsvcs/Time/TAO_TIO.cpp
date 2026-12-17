@@ -9,7 +9,6 @@ TAO_TIO::TAO_TIO (TimeBase::TimeT lower,
   this->attr_time_interval.upper_bound = upper;
 }
 
-// Destructor.
 TAO_TIO::~TAO_TIO ()
 = default;
 

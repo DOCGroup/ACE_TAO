@@ -112,7 +112,6 @@ class TAO_Concurrency_Serv_Export CC_LockModeIterator
 public:
   CC_LockModeIterator();
 
-  /// Destructor
   ~CC_LockModeIterator();
 
   /// Reset the iterator to the first element

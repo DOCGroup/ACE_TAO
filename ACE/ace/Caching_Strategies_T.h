@@ -107,7 +107,6 @@ public:
   ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = nullptr,
                                 bool delete_implementation = false);
 
-  /// Destructor.
   ~ACE_Caching_Strategy_Adapter () override;
 
   /// Accessor method for the timer attributes.
