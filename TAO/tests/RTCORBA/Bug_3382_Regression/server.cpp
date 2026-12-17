@@ -143,7 +143,7 @@ Task::svc ()
 
       object = this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
 
       object =

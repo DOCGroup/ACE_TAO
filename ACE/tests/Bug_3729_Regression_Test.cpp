@@ -33,7 +33,7 @@ int run_main (int, ACE_TCHAR *[])
 
   for (int i = 0; mcast_addresses[i].addr_; ++i)
     {
-      ACE_INET_Addr addr (mcast_addresses[i].addr_);
+      ACE_INET_Addr const addr (mcast_addresses[i].addr_);
 
       if (addr.is_multicast () != mcast_addresses[i].is_multicast_)
         {

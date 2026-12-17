@@ -56,7 +56,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
       // We must allocate a string here to ensure that the
       // name is still available by the time the
       // ACE_Service_Type_Dynamic_Guard is destructed.
-      ACE_TString name = active_info->name ();
+      ACE_TString const name = active_info->name ();
       ACE_Service_Type_Dynamic_Guard dummy (
         *ACE_Service_Config::current ()->current_service_repository (),
         name.c_str ());

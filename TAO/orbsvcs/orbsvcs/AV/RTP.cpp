@@ -442,7 +442,7 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
       samples_per_usec = samples_per_sec/1000000.0;
 
-      ACE_Time_Value now = ACE_OS::gettimeofday();
+      ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
@@ -514,7 +514,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
       // set the ssrc on the control object so the RTCP traffic can be matched
       // to the RTP traffic
       rtcp_prot_obj->ssrc(this->ssrc_);
-      ACE_UINT16 data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
+      ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -566,13 +566,13 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
 
       samples_per_usec = samples_per_sec/1000000.0;
 
-      ACE_Time_Value now = ACE_OS::gettimeofday();
+      ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
                        ((double)now.usec () * samples_per_usec) +
                        this->timestamp_offset_);
-      ACE_UINT16 data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
+      ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -626,7 +626,7 @@ TAO_AV_RTP_Object::TAO_AV_RTP_Object (TAO_AV_Callback *callback,
   this->timestamp_offset_ = ACE_OS::rand ();
 
   char buf [BUFSIZ];
-  int result = ACE_OS::hostname (buf, BUFSIZ);
+  int const result = ACE_OS::hostname (buf, BUFSIZ);
   unsigned long ipaddr = 0;
   if (result == 0)
     ipaddr = ACE_OS::inet_addr (buf);

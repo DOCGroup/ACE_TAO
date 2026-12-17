@@ -148,7 +148,7 @@ JAWS_Reactive_IO::transmit ( ACE_HANDLE handle
 void
 JAWS_IO_Reactive_Handler::open ()
 {
-  int result = ACE_Reactor::instance ()->notify (this);
+  int const result = ACE_Reactor::instance ()->notify (this);
 
   if (result < 0)
   {
@@ -495,7 +495,7 @@ JAWS_IO_Reactive_Transmit::handle_output_source (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Transmit::handle_output_trailer (ACE_HANDLE handle)
 {
-  int result = this->handle_output_mb (handle, this->trailer_);
+  int const result = this->handle_output_mb (handle, this->trailer_);
 
   if (result == 0 && this->trailer_ == nullptr)
     {
@@ -513,7 +513,7 @@ JAWS_IO_Reactive_Transmit::handle_output_trailer (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Transmit::handle_output_mb ( ACE_HANDLE handle , ACE_Message_Block *&mb)
 {
-  ssize_t count = ACE::send (handle, mb->rd_ptr (), mb->length ());
+  ssize_t const count = ACE::send (handle, mb->rd_ptr (), mb->length ());
 
   if (count <= 0 && this->bytes_ == 0)
     {

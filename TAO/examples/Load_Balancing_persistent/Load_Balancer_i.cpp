@@ -258,8 +258,8 @@ Object_Group_Factory_i::make_group (int random, char const *id)
 
   // Calculate and allocate the memory we need to store this name to
   // object binding.
-  size_t id_len = std::strlen (id) + 1;
-  size_t kind_len = std::strlen (ior.in ()) + 1;
+  size_t const id_len = std::strlen (id) + 1;
+  size_t const kind_len = std::strlen (ior.in ()) + 1;
 
   char *ptr = static_cast<char *> (this->mem_pool_->malloc (id_len + kind_len));
 

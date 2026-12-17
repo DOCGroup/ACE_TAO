@@ -44,7 +44,7 @@ TAO_DII_Arguments_Converter_Impl::convert_request (
   TAO_OutputCDR output;
   for (CORBA::ULong i = 0; i < sz; ++i)
     {
-      CORBA::NamedValue_ptr theitem = lst->item (i);
+      CORBA::NamedValue_ptr const theitem = lst->item (i);
 
       if (!(theitem->value ()->impl ()->marshal_value (output)))
         {

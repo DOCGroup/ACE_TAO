@@ -13,7 +13,7 @@
 #include "orbsvcs/miopC.h"
 #include "orbsvcs/PortableGroupC.h"
 
-static const char the_prefix[] = "miop";
+static constexpr char the_prefix[] = "miop";
 
 // UIPMC doesn't support object keys, so send profiles by default in the
 // GIOP 1.2 target specification.
@@ -410,7 +410,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       string = pos + 1;
     }
 
-  size_t mcast_addr_len = mcast_addr.length ();
+  size_t const mcast_addr_len = mcast_addr.length ();
   if (ACE_OS::strspn (mcast_addr.c_str (),
                       ".:0123456789ABCDEFabcdef") != mcast_addr_len)
     {
@@ -701,7 +701,7 @@ TAO_UIPMC_Profile::update_cached_group_component ()
       return;
     }
 
-  size_t length = out_cdr.total_length ();
+  size_t const length = out_cdr.total_length ();
 
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = IOP::TAG_GROUP;

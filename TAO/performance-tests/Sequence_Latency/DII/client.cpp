@@ -334,7 +334,7 @@ test_longlong_seq (CORBA::Object_var const object)
   Test::longlong_load ll (sz);
   ll.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
       ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -348,11 +348,11 @@ test_longlong_seq (CORBA::Object_var const object)
       request->set_return_type (CORBA::_tc_ulonglong);
       request->invoke ();
 
-      ACE_hrtime_t now = ACE_OS::gethrtime ();
+      ACE_hrtime_t const now = ACE_OS::gethrtime ();
       history.sample (now - start);
     }
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 

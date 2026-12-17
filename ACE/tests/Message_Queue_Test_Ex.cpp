@@ -279,7 +279,7 @@ MQ_Ex_N_Tester::test_enqueue_tail ()
     }
 
   // prepare
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   timer->start ();
   // Send with just one call
   for (int i = 0; i < limit; ++i)
@@ -333,7 +333,7 @@ MQ_Ex_N_Tester::test_enqueue_head ()
   // prepare
   int i, j, k = 0;
 
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   timer->start ();
 
   // Send/receive the messages.
@@ -553,7 +553,7 @@ MQ_Ex_N_Tester::sender (void *args)
     {
       return (ACE_THR_FUNC_RETURN) -1;
     }
-  int limit = max_messages / chain_limit;
+  int const limit = max_messages / chain_limit;
   tester_barrier.wait ();
   timer->start ();
   // Send/receive the messages.

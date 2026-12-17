@@ -80,7 +80,7 @@ namespace ACE
         size_t bytes_in = 0;
 
         // blocking (with or without timeout) or non-blocking?
-        bool no_wait = timeout && (*timeout == ACE_Time_Value::zero);
+        bool const no_wait = timeout && (*timeout == ACE_Time_Value::zero);
 
         recv_cnt = this->peer ().recv_n (buffer,
                                          rdlen <= sizeof(buffer) ? rdlen : sizeof(buffer),
@@ -381,7 +381,7 @@ namespace ACE
               }
 
             // normalize to total nr of char_size elements available in mb [+ mb_remain]
-            size_t total_char_len = ((mb->length () + copy_len)/ char_size) * char_size;
+            size_t const total_char_len = ((mb->length () + copy_len)/ char_size) * char_size;
             // what was the max we could copy?
             size_t max_copy_len = (total_char_len > char_length) ?
                                         char_length :

@@ -625,7 +625,7 @@ namespace ACE
                   {
                     sis >> port_lo;
 
-                    u_short port = port_hi*256 + port_lo;
+                    u_short const port = port_hi*256 + port_lo;
                     addr.set (port, sos_host.str ().c_str ());
                     return true;
                   }
@@ -641,10 +641,10 @@ namespace ACE
 
         ACE::IOS::CString_IStream sis (str);
         sis.ignore (str.length (), '(');
-        int ch = sis.get ();
+        int const ch = sis.get ();
         if (ch != eof_)
           {
-            int delim = ch;
+            int const delim = ch;
             sis.ignore (str.length (), delim);
             sis.ignore (str.length (), delim);
             if (sis.peek () != eof_)
@@ -667,7 +667,7 @@ namespace ACE
           {
             return false;
           }
-        u_short port = addr.get_port_number ();
+        u_short const port = addr.get_port_number ();
         // can we use the RFC 2428 extensions?
         if (this->session ()->supports_ftp_extensions ())
           {

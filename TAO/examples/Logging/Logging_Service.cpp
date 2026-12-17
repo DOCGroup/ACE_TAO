@@ -12,7 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int ret = log_server.init (argc, argv);
+      int const ret = log_server.init (argc, argv);
       if (ret == -1)
         {
           return 1;

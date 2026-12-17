@@ -63,7 +63,7 @@ ClientTask::svc()
 
       this->foo_->op2(i);
 
-      CORBA::Long value = this->foo_->op3();
+      CORBA::Long const value = this->foo_->op3();
 
       ACE_DEBUG((LM_DEBUG,
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",

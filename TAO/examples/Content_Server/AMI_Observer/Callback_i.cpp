@@ -237,7 +237,7 @@ Callback_i::spawn_viewer ()
                      viewer,
                      this->file_.get_path_name ());
 
-  pid_t result = ACE_Process_Manager::instance ()->spawn (opts);
+  pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
   switch (result)
     {

@@ -33,7 +33,7 @@ TAO_Monitor_Init::create_object (CORBA::ORB_ptr orb,
       PortableServer::ObjectId_var id =
         poa->activate_object (servant);
 
-      PortableServer::ServantBase_var safe_servant = servant;
+      PortableServer::ServantBase_var const safe_servant = servant;
       obj = servant->_this ();
 
       return obj._retn ();

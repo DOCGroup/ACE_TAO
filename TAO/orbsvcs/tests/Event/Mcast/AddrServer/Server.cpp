@@ -18,7 +18,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_TCHAR const* ior_file_name = ACE_TEXT ("as.ior");
       char const* address = "224.6.6.1";
       char const* address6 = "FF01::ABCD";
-      u_short port = 12345;
+      u_short const port = 12345;
 
       for (int i = 0; argv[i] != nullptr; i++)
         {

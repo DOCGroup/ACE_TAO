@@ -68,7 +68,7 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
   // Cannot go from void* to function pointer directly. Cast the void*
   // to long first.
   void *symbol = dll->symbol (create_symbol_.c_str ());
-  intptr_t function = reinterpret_cast<intptr_t> (symbol);
+  intptr_t const function = reinterpret_cast<intptr_t> (symbol);
 
   SERVANT_FACTORY servant_creator =
     reinterpret_cast<SERVANT_FACTORY> (function);

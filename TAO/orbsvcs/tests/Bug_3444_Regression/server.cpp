@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (server_obj,
                       Server_impl(orb.in()),
                       -1);
-      PortableServer::ServantBase_var owner (server_obj);
+      PortableServer::ServantBase_var const owner (server_obj);
 
       CORBA::String_var ior;
       if (uipmc_url)

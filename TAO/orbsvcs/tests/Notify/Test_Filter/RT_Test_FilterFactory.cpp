@@ -20,7 +20,7 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_p
 
   PortableServer::ObjectId_var id = filter_poa->activate_object (this);
 
-  CORBA::Object_var object = filter_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = filter_poa->id_to_reference (id.in ());
 
   CosNotifyFilter::FilterFactory_var filter = CosNotifyFilter::FilterFactory::_narrow (object.in ());
 

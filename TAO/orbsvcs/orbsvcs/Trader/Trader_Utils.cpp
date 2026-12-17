@@ -137,7 +137,7 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
     {
       // Expand the policy sequence, and copy in the policy name into
       // the new element.
-      CORBA::ULong length = this->policies_.length ();
+      CORBA::ULong const length = this->policies_.length ();
       this->num_policies_++;
 
       if (length < this->num_policies_)
@@ -618,9 +618,9 @@ TAO_Policies::ulong_prop (POLICY_TYPE pol) const
       // Extract the desired policy value.
       CosTrading::Policy const* policy = this->policies_[pol];
       CosTrading::PolicyValue const& value = policy->value;
-      CORBA::TypeCode_var type = value.type ();
+      CORBA::TypeCode_var const type = value.type ();
 
-      CORBA::Boolean equal_ulong = type->equal (CORBA::_tc_ulong);
+      CORBA::Boolean const equal_ulong = type->equal (CORBA::_tc_ulong);
 
       if (!equal_ulong)
         {
@@ -945,7 +945,7 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
       // We always require a hop count.
       if (i == HOP_COUNT)
         {
-          CORBA::ULong count = this->hop_count ();
+          CORBA::ULong const count = this->hop_count ();
 
           new_policy.name = POLICY_NAMES[HOP_COUNT];
           new_policy.value <<= count - 1;

@@ -573,7 +573,7 @@ namespace TAO
   int
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::close_i (Connection_Handler_Set &handlers)
   {
-    HASH_MAP_ITER end_iter = this->cache_map_.end ();
+    HASH_MAP_ITER const end_iter = this->cache_map_.end ();
 
     for (HASH_MAP_ITER iter = this->cache_map_.begin ();
          iter != end_iter;
@@ -600,7 +600,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::blockable_client_transports_i (
     Connection_Handler_Set &h)
   {
-    HASH_MAP_ITER end_iter = this->cache_map_.end ();
+    HASH_MAP_ITER const end_iter = this->cache_map_.end ();
 
     for (HASH_MAP_ITER iter = this->cache_map_.begin ();
          iter != end_iter;
@@ -639,7 +639,7 @@ namespace TAO
   bool
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_available_i (HASH_MAP_ENTRY const &entry)
   {
-    Cache_Entries_State entry_state = entry.int_id_.recycle_state ();
+    Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
     bool result = (entry_state == ENTRY_IDLE_AND_PURGABLE);
 
     if (result && entry.int_id_.transport () != nullptr)
@@ -688,7 +688,7 @@ namespace TAO
   bool
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_connecting_i (HASH_MAP_ENTRY const &entry)
   {
-    Cache_Entries_State entry_state = entry.int_id_.recycle_state ();
+    Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
     bool result = (entry_state == ENTRY_CONNECTING);
 
     if (!result && entry.int_id_.transport () != nullptr)

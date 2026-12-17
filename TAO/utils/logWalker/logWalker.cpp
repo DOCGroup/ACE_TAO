@@ -153,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "supply either output file "
                                "or directory but not both\n"), 0);
-          bool split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
+          bool const split = ACE_OS::strcasecmp (argv[i], ACE_TEXT("-dd")) == 0;
           session.make_dir (ACE_TEXT_ALWAYS_CHAR(argv[++i]), split);
           continue;
         }

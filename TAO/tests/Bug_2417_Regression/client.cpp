@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -74,10 +74,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-      Subscriber_var subscriber_var = Subscriber::_narrow (object.in ());
+      Subscriber_var const subscriber_var = Subscriber::_narrow (object.in ());
 
       object = orb->string_to_object (ior);
-      Publisher_var publisher = Publisher::_narrow (object.in ());
+      Publisher_var const publisher = Publisher::_narrow (object.in ());
 
       publisher->subscribe (subscriber_var.in ());
 

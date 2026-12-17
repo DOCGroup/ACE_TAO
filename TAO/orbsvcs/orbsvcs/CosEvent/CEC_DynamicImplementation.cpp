@@ -48,7 +48,7 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
           request->arguments (list);
 
           // Populate the TypedEvent with the list and operation name.
-          TAO_CEC_TypedEvent typed_event (list, request->operation () );
+          TAO_CEC_TypedEvent const typed_event (list, request->operation () );
 
           // Pass the TypedEvent to the TypedProxyPushConsumer
           this->typed_pp_consumer_->invoke (typed_event);

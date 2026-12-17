@@ -57,8 +57,8 @@ FOO_ClientRequestInterceptor::send_request (
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::ULong maximum   = component->component_data.maximum ();
-  CORBA::ULong length    = component->component_data.length ();
+  CORBA::ULong const maximum = component->component_data.maximum ();
+  CORBA::ULong const length = component->component_data.length ();
   CORBA::Octet *buffer = component->component_data.get_buffer ();
   CORBA::Boolean release = 0;  // TaggedComponent retains ownership.
 

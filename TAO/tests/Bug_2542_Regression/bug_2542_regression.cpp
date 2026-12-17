@@ -13,14 +13,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         IOP::CodecFactory::_narrow (object.in ());
       IOP::Encoding encoding {IOP::ENCODING_CDR_ENCAPS, 1, 2};
 
-      IOP::Codec_var codec = codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
       CORBA::Any any_o;
       Value *value = new OBV_Value;
       any_o <<= &value;
 
-      CORBA::OctetSeq_var bin = codec->encode (any_o);
-      CORBA::Any_var any_n = codec->decode (bin.in ());
+      CORBA::OctetSeq_var const bin = codec->encode (any_o);
+      CORBA::Any_var const any_n = codec->decode (bin.in ());
     }
   catch (CORBA::Exception const &ex)
     {

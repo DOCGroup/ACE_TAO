@@ -83,7 +83,7 @@ public:
       this->completion_key_ = completion_key;
       this->error_ = error;
 
-      size_t to_go = --Completions_To_Go;
+      size_t const to_go = --Completions_To_Go;
 
       // Print the completion details.
       ACE_DEBUG ((LM_DEBUG,

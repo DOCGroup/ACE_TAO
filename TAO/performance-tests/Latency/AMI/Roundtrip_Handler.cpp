@@ -24,7 +24,7 @@ Roundtrip_Handler::test_method (Test::Timestamp send_time)
 {
   --this->pending_callbacks_;
 
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
   this->latency_stats_.sample (now - send_time);
 }
 

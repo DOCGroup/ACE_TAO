@@ -227,7 +227,7 @@ int
 TAO_DTP_Config::parse_long (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, long &value)
 {
   ACE_TCHAR *str {};
-  int result = this->parse_string (curarg, argc, argv, match, str);
+  int const result = this->parse_string (curarg, argc, argv, match, str);
   if (result < 1)
   {
     return result;
@@ -247,7 +247,7 @@ int
 TAO_DTP_Config::parse_bool (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, bool &value)
 {
   long num;
-  int result = this->parse_long (curarg, argc, argv, match, num);
+  int const result = this->parse_long (curarg, argc, argv, match, num);
   if (result < 1)
   {
     return result;

@@ -42,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
 
-      Test::Hello_var hello = Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i {}; i < 5; ++i)
         {
-          CORBA::String_var the_string = hello->get_string ();
+          CORBA::String_var const the_string = hello->get_string ();
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%s>\n",
                       the_string.in ()));

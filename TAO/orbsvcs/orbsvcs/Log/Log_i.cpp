@@ -889,7 +889,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
     {
       // retval == 1 => log store reached max size.
 
-      int retval = this->recordstore_->log (reclist[i]);
+      int const retval = this->recordstore_->log (reclist[i]);
 
       if (retval == 1)
         {
@@ -1252,12 +1252,12 @@ TAO_Log_i::validate_log_qos (DsLogAdmin::QoSList const & qos)
   // validate properties..
   for (CORBA::ULong i = 0; i < qos.length (); ++i)
     {
-      DsLogAdmin::QoSType qostype = qos[i];
+      DsLogAdmin::QoSType const qostype = qos[i];
       if (qostype != DsLogAdmin::QoSNone &&
           qostype != DsLogAdmin::QoSFlush &&
           qostype != DsLogAdmin::QoSReliability)
         {
-          CORBA::ULong len = denied.length();
+          CORBA::ULong const len = denied.length();
           denied.length(len + 1);
           denied[len] = qostype;
         }

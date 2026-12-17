@@ -31,7 +31,7 @@ Object_Factory_i::create_first ()
   PortableServer::ObjectId_var id =
     root_poa->activate_object (first_impl);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
   Two_Objects_Test::First_var first =
     Two_Objects_Test::First::_narrow (object.in ());
@@ -61,7 +61,7 @@ Object_Factory_i::create_second ()
   PortableServer::ObjectId_var id =
     root_poa->activate_object (second_impl);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
   Two_Objects_Test::Second_var second =
     Two_Objects_Test::Second::_narrow (object.in ());

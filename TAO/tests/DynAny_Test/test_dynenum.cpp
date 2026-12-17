@@ -197,7 +197,7 @@ Test_DynEnum::run_test ()
 
         member1->set_as_string ("TE_FOURTH");
 
-        CORBA::ULong ul_out1 = member1->get_as_ulong ();
+        CORBA::ULong const ul_out1 = member1->get_as_ulong ();
 
         if (ul_out1 == 4)
           {

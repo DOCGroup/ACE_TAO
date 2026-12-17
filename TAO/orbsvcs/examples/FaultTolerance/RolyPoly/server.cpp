@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       RolyPoly_i (orb.in ()),
                       1);
 
-      PortableServer::ServantBase_var owner_transfer (roly_poly_impl);
+      PortableServer::ServantBase_var const owner_transfer (roly_poly_impl);
 
       RolyPoly_var t =
         roly_poly_impl->_this ();

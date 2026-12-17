@@ -29,7 +29,7 @@ Client_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payl
 {
   if (max_depth > 0)
   {
-    Test::Peer_var me = this->_this ();
+    Test::Peer_var const me = this->_this ();
 
     Test::Payload return_data;
 

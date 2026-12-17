@@ -16,8 +16,8 @@ Session::alt_addrs_;
 Session::Session ()
   : split_details_ (false)
 {
-  ACE_CString n ("localhost");
-  ACE_CString v ("127.0.0.1");
+  ACE_CString const n ("localhost");
+  ACE_CString const v ("127.0.0.1");
   this->alt_addrs_.bind (n,v);
 }
 
@@ -78,8 +78,8 @@ Session::alternate_address (const char *addrspec)
   {
     return;
   }
-  ACE_CString name (addrspec,(equal - addrspec));
-  ACE_CString value (equal+1);
+  ACE_CString const name (addrspec,(equal - addrspec));
+  ACE_CString const value (equal+1);
   Session::alt_addrs_.bind(name,value);
 }
 
@@ -87,7 +87,7 @@ bool
 Session::is_equivalent (const ACE_CString &primary,
                         const ACE_CString &alternate)
 {
-  ACE_CString test(primary);
+  ACE_CString const test(primary);
   ACE_CString alt;
   if (Session::alt_addrs_.find(test,alt) == 0)
     {
@@ -104,8 +104,8 @@ Session::default_service (const char *addrspec)
   {
     return;
   }
-  ACE_CString name (addrspec,(equal - addrspec));
-  Endpoint ep (equal+1);
+  ACE_CString const name (addrspec,(equal - addrspec));
+  Endpoint const ep (equal+1);
 
   static long next_def_pid = 0;
   --next_def_pid;
@@ -243,7 +243,7 @@ Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, cons
 void
 Session::dump ()
 {
-  bool single = !this->has_dir();
+  bool const single = !this->has_dir();
   ostream *strm = this->stream_for(0);
   // report session metrics
 
