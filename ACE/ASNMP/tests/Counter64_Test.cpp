@@ -69,6 +69,15 @@ DAMAGES.
 
 static void TestCounter64()
 {
+  Counter64 assigned;
+  assigned = ACE_UINT64 {0x100000002ULL};
+  ACE_TEST_ASSERT (assigned.high () == 1 && assigned.low () == 2);
+  ACE_TEST_ASSERT (assigned.to_long_double () == 4294967298.0L);
+  ACE_TEST_ASSERT (std::strcmp (assigned.to_string (), "0x100000002") == 0);
+  assigned = ACE_UINT64 {0xffffffffULL};
+  ACE_TEST_ASSERT (assigned.high () == 0 && assigned.low () == 0xffffffffUL);
+  ACE_TEST_ASSERT (std::strcmp (assigned.to_string (), "4294967295") == 0);
+
 #if !defined (ACE_WIN32)
   constexpr unsigned long ul = ULONG_MAX;
   constexpr LLONG ll = static_cast<LLONG> (0x7fffffffffffffffLL);

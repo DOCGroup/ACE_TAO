@@ -41,8 +41,7 @@ Counter64::Counter64 (unsigned long hiparm, unsigned long loparm)
 Counter64::Counter64 (ACE_UINT64 llw)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
-  smival.value.hNumber.hipart = static_cast<unsigned long> (llw >> 32);
-  smival.value.hNumber.lopart = static_cast<unsigned long> (llw & 0xffffffffULL);
+  *this = llw;
 }
 
 Counter64::Counter64 (Counter64 const &ctr64)
@@ -136,9 +135,9 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 /// Overloaded assignment.
 Counter64 &Counter64::operator= (ACE_UINT64 rhs)
 {
-   smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
-   smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
-   return *this;
+  smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
+  smival.value.hNumber.lopart = static_cast<ACE_UINT32> (rhs);
+  return *this;
 }
 
 /// Overloaded assignment.
