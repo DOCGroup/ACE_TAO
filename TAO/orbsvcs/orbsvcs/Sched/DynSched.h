@@ -104,8 +104,8 @@ public:
     /// public dtor
   virtual ~ACE_DynScheduler ();
 
-  // = Utility function for outputting the textual
-  //   representation of a status_t value.
+  /// Utility function for outputting the textual
+  /// representation of a status_t value.
   static char const * status_message (status_t status);
 
   /// Utility function for creating an entry for determining
@@ -478,10 +478,10 @@ private:
     /// minimum frame size for guaranteed schedulable tasks
   u_long critical_set_frame_size_; /* 100 nanosec */
 
-    /// total utilization for all tasks
+  /// total utilization for all tasks
   double utilization_ {};
 
-    /// minimum frame size for guaranteed schedulable tasks
+  /// Total utilization of the critical set.
   double critical_set_utilization_ {};
 
     /**

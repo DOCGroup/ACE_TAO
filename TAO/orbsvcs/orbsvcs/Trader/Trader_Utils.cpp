@@ -328,8 +328,8 @@ TAO_Property_Evaluator::property_type (int index)
       prop_type = CORBA::TypeCode::_duplicate (dp_struct->returned_type.in ());
     }
   else
-    // TypeCode is self-evident at this point.
     {
+      // TypeCode is self-evident at this point.
       prop_type = this->props_[index].value.type ();
     }
 

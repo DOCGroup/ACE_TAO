@@ -126,8 +126,7 @@ namespace CORBA
     ContextList &operator= (ContextList &&) = delete;
     ContextList () = default;
 
-    /// Constructor - initialize given a length and an array of
-    /// strings.
+    /// Initialize from an array of strings.
     ContextList (CORBA::ULong len, char **ctx_list);
     ~ContextList ();
 

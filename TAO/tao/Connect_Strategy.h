@@ -48,7 +48,6 @@ class TAO_LF_Event;
 class TAO_Export TAO_Connect_Strategy
 {
 public:
-  /// Constructor
   TAO_Connect_Strategy (TAO_ORB_Core *orb);
 
   virtual ~TAO_Connect_Strategy () = default;

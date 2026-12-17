@@ -36,15 +36,15 @@ public:
   // Initialization method.
   virtual int open (const ACE_INET_Addr &local_addr);
 
-  // Called by a reactor when there's a new connection to accept.
+  /// Called by a reactor when there's a new connection to accept.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
 
-  // Called when this object is destroyed, e.g., when it's
-  // removed from a reactor.
+  /// Called when this object is destroyed, e.g., when it's
+  /// removed from a reactor.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = 0) override;
 
-  // Return the passive-mode socket's I/O handle.
+  /// Return the passive-mode socket's I/O handle.
   ACE_HANDLE get_handle () const override
     { return acceptor_.get_handle (); };
 

@@ -31,8 +31,6 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
     }
 }
 
-// Destructor.
-
 TAO_Time_Service_Clerk::~TAO_Time_Service_Clerk ()
 = default;
 

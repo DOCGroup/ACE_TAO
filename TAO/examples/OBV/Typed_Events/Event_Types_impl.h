@@ -245,6 +245,7 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
  private:
   Event_List_Link *get_next_link () override;
 
+  /// Attach a chain at the end.
   void attach_next_link (Event_List_Link *chain) override;
 };
 

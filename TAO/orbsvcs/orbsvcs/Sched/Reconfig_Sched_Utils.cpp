@@ -61,7 +61,6 @@ TAO_RT_Info_Ex::TAO_RT_Info_Ex (RtecScheduler::RT_Info const &info)
 }
 
 
-// Destructor.
 TAO_RT_Info_Ex::~TAO_RT_Info_Ex ()
 {
 }
@@ -149,7 +148,6 @@ TAO_RT_Info_Ex::enabled_state ()
 // struct TAO_RT_Info_Tuple //
 //////////////////////////////
 
-// Default Constructor.
 TAO_RT_Info_Tuple::TAO_RT_Info_Tuple ()
   : rate_index (0)
 {
@@ -642,8 +640,6 @@ TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor () = default
 ///////////////////////////
 // TAO_RSE_Reset_Visitor //
 ///////////////////////////
-
-// Constructor.
 
 TAO_RSE_Reset_Visitor::TAO_RSE_Reset_Visitor ()
 {

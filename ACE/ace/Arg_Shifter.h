@@ -169,11 +169,11 @@ public:
   /// Returns the number of args left to see in the vector.
   int is_anything_left () const;
 
-  /// Returns 1 if there's a next item in the vector and it begins with
+  /// Returns true if there's a next item in the vector and it begins with
   /// '-'.
   int is_option_next () const;
 
-  /// Returns 1 if there's a next item in the vector and it doesn't
+  /// Returns true if there's a next item in the vector and it doesn't
   /// begin with '-'.
   int is_parameter_next () const;
 
@@ -196,7 +196,7 @@ private:
   /// The array in which the arguments are reordered.
   CHAR_TYPE **argv_;
 
-  /// The element in <temp_> we're currently examining.
+  /// The element in @c temp_ we're currently examining.
   int current_index_ {};
 
   /// The index of @c argv_ in which we'll stick the next unknown

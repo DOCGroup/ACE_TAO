@@ -815,9 +815,7 @@ TAO_IIOP_Profile::decode_endpoints ()
           return -1;
         }
 
-      // Get the priority of the first endpoint (head of the list.
-      // It's other data is extracted as part of the standard profile
-      // decoding.
+      // The profile body supplies the primary address. Its priority is in the first entry.
       this->endpoint_.priority (endpoints[0].priority);
 
       // Use information extracted from the tagged component to

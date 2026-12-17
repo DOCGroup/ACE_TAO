@@ -30,7 +30,7 @@ public:
   Grid_Factory_i& operator= (Grid_Factory_i&&) = delete;
   Grid_Factory_i& operator= (Grid_Factory_i const&) = delete;
 
-  /// This function creates and returns a <Grid>.
+  /// This function creates and returns a @c Grid.
   Grid_ptr make_grid (CORBA::Short,
                       CORBA::Short) override;
 
@@ -113,7 +113,8 @@ private:
   /// Height of the grid.
   CORBA::Short height_ {};
 
-  /// Pointer to the matrix.  This is organized as an "array of arrays."
+  /// Pointers into persistent mapped storage, organized as an array of arrays.
+  /// Keep this representation because it is persisted in the memory pool.
   CORBA::Long **array_ {};
 
   ///Pointer to the memory pool..

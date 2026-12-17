@@ -111,10 +111,11 @@ private:
   /// is used or not.
   int use_naming_service_;
 
-  /// Reference to the input_event_handler.
+  /// The reactor uses this handler after registration; removal is managed
+  /// through remove_stdin_handler.
   Consumer_Input_Handler *consumer_input_handler_ {};
 
-  /// Reference to the signal_event_handler.
+  /// The signal handler deletes itself from handle_close.
   Consumer_Signal_Handler *consumer_signal_handler_ {};
 
   /// Is the example interactive?

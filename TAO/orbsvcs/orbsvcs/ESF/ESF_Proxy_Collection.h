@@ -121,7 +121,6 @@ template<class PROXY>
 class TAO_ESF_Proxy_Collection
 {
 public:
-  /// destructor
   virtual ~TAO_ESF_Proxy_Collection ();
 
   /**

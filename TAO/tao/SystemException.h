@@ -74,7 +74,6 @@ namespace CORBA
   class TAO_Export SystemException : public Exception
   {
   public:
-    /// Copy constructor.
     /**
      * @note This constructor should be protected, but VC7.1 at
      *       warning level 4 complains about the inaccessible copy
@@ -84,8 +83,6 @@ namespace CORBA
      *       copy.
      */
     SystemException (SystemException const & src);
-
-    /// Destructor.
     ~SystemException () override = default;
 
     /// Get the minor status.
@@ -134,8 +131,6 @@ namespace CORBA
 
   protected:
     SystemException ();
-
-    /// Assignment operator.
     SystemException & operator= (SystemException const &src);
 
     /// Constructor using a repository id.

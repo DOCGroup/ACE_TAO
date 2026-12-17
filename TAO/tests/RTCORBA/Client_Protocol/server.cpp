@@ -14,7 +14,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
   Test_i (CORBA::ORB_ptr orb);
-  // ctor
 
   void test_method () override;
 
@@ -23,6 +22,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
+  /// ORB used to shut down the server.
   CORBA::ORB_var orb_;
 };
 

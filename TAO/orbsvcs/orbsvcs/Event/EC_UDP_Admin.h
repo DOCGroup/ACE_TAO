@@ -33,10 +33,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Simple_AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
-  /// Constructor
   TAO_EC_Simple_AddrServer (CORBA::UShort port);
-
-  /// Destructor
   virtual ~TAO_EC_Simple_AddrServer () override;
 
   // = The RtecUDPAdmin::AddrServer methods

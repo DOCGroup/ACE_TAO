@@ -131,7 +131,7 @@ public:
   /// Accessor for the Proxy that we're connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
 
-  // public data member for evaluating the results of subscription.
+  /// Public data member for evaluating the results of subscription.
   CosNotification::EventTypeSeq expected_subscription_ {};
 protected:
   /// The proxy that we are connected to.

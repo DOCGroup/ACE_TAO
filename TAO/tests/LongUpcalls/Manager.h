@@ -13,7 +13,6 @@ public:
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
-  // Constructor
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,
@@ -37,6 +36,7 @@ public:
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
 
+  /// Run the worker thread.
   int svc () override;
   // The service method
 

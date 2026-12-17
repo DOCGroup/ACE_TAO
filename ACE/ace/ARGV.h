@@ -287,10 +287,10 @@ private:
   /// Number of arguments in the ARGV array.
   int argc_ {};
 
-  /// The array of string arguments.
+  /// The array of argument strings returned by argv().
   CHAR_TYPE **argv_ {};
 
-  /// Buffer containing the argv contents.
+  /// Buffer containing the argument text generated from the queue.
   CHAR_TYPE *buf_ {};
 
   /// Total length of the arguments in the queue, not counting

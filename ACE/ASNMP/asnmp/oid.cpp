@@ -101,10 +101,7 @@ Oid::Oid ( Oid const &oid)
 }
 
 
-//=============[Oid::Oid( const unsigned long *raw_oid, int oid_len) ]====
-// constructor using raw numeric form
-//
-// copy the integer values into the private member
+// Construct an OID from raw integer values.
 Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
 {
   set_null();
@@ -195,15 +192,7 @@ void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
   smival.value.oid.len = oid_len;
 }
 
-//==============[Oid:: operator += const char *a ]=========================
-// append operator, appends a string
-//
-// allocate some space for a max oid string
-// extract current string into space
-// concat new string
-// free up existing oid
-// make a new oid from string
-// delete allocated space
+// Append a dotted string to this OID.
 Oid& Oid::operator+=( char const *a)
 {
   unsigned long n;

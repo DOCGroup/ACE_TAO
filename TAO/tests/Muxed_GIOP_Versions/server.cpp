@@ -91,7 +91,6 @@ public:
   SelfClient (SelfClient &&) = delete;
   SelfClient &operator= (SelfClient const &) = delete;
   SelfClient &operator= (SelfClient &&) = delete;
-  // ctor
 
   int svc () override;
   // The thread entry point.

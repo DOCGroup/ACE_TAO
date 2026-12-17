@@ -36,7 +36,6 @@ template<class Adaptee>
 class TAO_ESF_Busy_Lock_Adapter
 {
 public:
-  /// Constructor
   TAO_ESF_Busy_Lock_Adapter (Adaptee* adaptee);
 
   /**

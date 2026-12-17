@@ -46,10 +46,7 @@ namespace TAO_Notify
                               ACE_SYNCH_NULL_MUTEX>;
 
   public:
-    /// Constructor
     Reconnection_Registry (Topology_Parent & parent);
-
-    /// Destructor
     ~Reconnection_Registry () override;
 
     /// @name Normal operation

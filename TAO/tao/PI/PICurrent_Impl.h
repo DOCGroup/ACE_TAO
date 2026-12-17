@@ -97,7 +97,7 @@ namespace TAO
     PICurrent_Impl *pop_;
     PICurrent_Impl *push_ {};
 
-    /// Array of CORBA::Anys that is the underlying "slot table."
+    /// CORBA::Any values in the underlying "slot table."
     Table slot_table_;
 
     /// Access to logical copy from a PICurrent_Impl in another
