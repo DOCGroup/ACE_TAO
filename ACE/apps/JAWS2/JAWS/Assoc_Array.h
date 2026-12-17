@@ -16,6 +16,7 @@ public:
   JAWS_Assoc_Array &operator= (JAWS_Assoc_Array const &) = delete;
   JAWS_Assoc_Array &operator= (JAWS_Assoc_Array &&) = delete;
 
+  /// Return the index from @c find_i() for @a k.
   int index (KEY const &k);
 
   /// Return the data associated with key k, or nullptr if not found.
@@ -37,6 +38,8 @@ public:
   // Destroys all keys and associated data.
 
 protected:
+  /// Return the matching index, an available insertion index, or maxsize_ if
+  /// the table is full.
   int find_i (KEY const &k);
   // If k points to an associated data item, then this function
   // returns the index into the arrays that hold it.  Otherwise, it

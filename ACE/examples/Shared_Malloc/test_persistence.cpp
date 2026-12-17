@@ -79,6 +79,8 @@ public:
   }
 
 private:
+  // This raw pointer targets text allocated inside the persistent ACE_Malloc
+  // pool; std::string would store a process-local heap pointer in the record.
   char *name_ {};
   // Employee name.
 

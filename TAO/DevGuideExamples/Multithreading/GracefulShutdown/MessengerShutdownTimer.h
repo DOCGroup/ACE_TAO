@@ -7,7 +7,6 @@
 class MessengerShutdownTimer : public ACE_Event_Handler
 {
 public:
-  // Constructor
   MessengerShutdownTimer (CORBA::ORB_ptr orb);
   MessengerShutdownTimer (MessengerShutdownTimer const &) = delete;
   MessengerShutdownTimer (MessengerShutdownTimer &&) = delete;

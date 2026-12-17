@@ -68,7 +68,6 @@ public:
   Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
   Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
   Peer_Router_Context (u_short port);
-  // Constructor.
 
   /// Remove the peer handler associated with the routing key.
   virtual int unbind_peer (ROUTING_KEY);
@@ -113,6 +112,7 @@ private:
   PEER_MAP peer_map_;
   // Map used to keep track of active peers.
 
+  /// Number of references held by the consumer and supplier routers.
   int reference_count_ {};
   // Keep track of when we can delete ourselves.
 

@@ -8,9 +8,7 @@
 class MessengerServer
 {
 public:
-  //Constructor
   MessengerServer (CORBA::ORB_ptr orb);
-  //Destructor
   virtual ~MessengerServer ();
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;
@@ -20,7 +18,7 @@ public:
   // parse arguments
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
-  // run the ORB's event loop continuously
+  /// run the ORB's event loop continuously
   void run ();
 
   /// run the ORB's event loop for some number of seconds

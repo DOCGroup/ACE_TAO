@@ -887,7 +887,7 @@ namespace TAO
     int current_size = 0;
     int const cache_maximum = this->purging_strategy_->cache_maximum ();
 
-    // set sorted_set to 0.  This signifies nothing to purge.
+    // Set sorted_set to nullptr. This signifies nothing to purge.
     sorted_set = nullptr;
 
     // Do we need to worry about cache purging?

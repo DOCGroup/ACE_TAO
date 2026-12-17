@@ -399,7 +399,6 @@ directly_recursive_valuetype_typecodefactory_test (CORBA::ORB_ptr /* orb */,
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
-  /// Constructor.
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))

@@ -31,7 +31,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_RAPI_Session : public ACE_QoS_Session
 {
 public:
-  /// Default destructor.
   ~ACE_RAPI_Session () override;
 
   /// Error handling for RSVP callback
@@ -84,10 +83,10 @@ public:
   /// Get the RAPI file descriptor for RSVP events.
   ACE_HANDLE rsvp_events_handle () override;
 
-  ///Set the RAPI event that last occurred
+  /// Set the last RAPI event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
-  ///Get the RAPI event that last occurred
+  /// Get the last RAPI event.
   RSVP_Event_Type rsvp_event_type () override;
 
   /// Get the destination address for this RAPI session.
@@ -152,7 +151,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_GQoS_Session : public ACE_QoS_Session
 {
 public:
-  /// Default destructor.
   ~ACE_GQoS_Session () override;
 
   /// This is a session ID generator. It does a lot more than expected
@@ -219,11 +217,11 @@ public:
   /// Get the file descriptor of the underlying socket.
   ACE_HANDLE rsvp_events_handle () override;
 
+  /// Set the last QoS event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
-  ///Set the RAPI event that last occurred
 
+  /// Get the last QoS event.
   RSVP_Event_Type rsvp_event_type () override;
-  ///Get the RAPI event that last occurred
 
   /// GQoS version.
   int version () override;

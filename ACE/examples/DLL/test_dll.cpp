@@ -41,6 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
+  // Destroy the plugin object before unloading its DLL.
   {
     std::unique_ptr<Magazine> magazine (mc ());
 
@@ -75,6 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
+  // Destroy the plugin object before unloading its DLL.
   {
     std::unique_ptr<Magazine> magazine (mc ());
 

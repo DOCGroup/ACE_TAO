@@ -40,8 +40,6 @@ class TAO_Property_Serv_Export CosProperty_Hash_Key
   //     ACE_Hash_Map_Manager.
 public:
   CosProperty_Hash_Key ();
-  // Default constructor.
-
   CosProperty_Hash_Key (char const * & name);
   // Constructor from a const string.
 
@@ -53,7 +51,6 @@ public:
   CosProperty_Hash_Key &operator= (CosProperty_Hash_Key const &) = default;
 
   virtual ~CosProperty_Hash_Key ();
-  // Destructor.
 
   /// Compares keys for hash-table lookup.
   virtual bool operator == (CosProperty_Hash_Key const & hash_key) const;
@@ -70,7 +67,6 @@ class TAO_Property_Serv_Export CosProperty_Hash_Value
 {
 public:
   CosProperty_Hash_Value ();
-  // Default constructor.
 
   /// Constructs a value from a property value and mode.
   CosProperty_Hash_Value (CORBA::Any const & any,
@@ -104,9 +100,9 @@ public:
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory ();
-  // Constructor.
   ~TAO_PropertySetFactory () override;
 
+  /// Creates a property set without initial properties.
   CosPropertyService::PropertySet_ptr create_propertyset () override;
 
   /// Creates a property set constrained by allowed property types and values.
@@ -140,9 +136,9 @@ public:
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory();
-  // Constructor.
   ~TAO_PropertySetDefFactory () override;
 
+  /// Creates a property-set definition without initial properties.
   CosPropertyService::PropertySetDef_ptr create_propertysetdef () override;
 
   /// Creates a property-set definition with constraints.
@@ -269,8 +265,6 @@ public:
   TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
   TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
   TAO_PropertySetDef ();
-  // Constructor.
-
   TAO_PropertySetDef (CosPropertyService::PropertyTypes const allowed_property_types,
                       CosPropertyService::PropertyDefs const allowed_property);
   // The factory uses this constructor.
@@ -278,7 +272,6 @@ public:
   TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
   // This is also for the factory.
   ~TAO_PropertySetDef () override;
-  // Destructor.
 
   /// Returns the property types supported by this set. An empty sequence
   /// means unrestricted types unless allowed properties are specified.
@@ -329,9 +322,7 @@ public:
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
-  // Constructor.
   ~TAO_PropertyNamesIterator () override;
-  // Destructor.
 
   /// Resets the iterator to the first property name, if one exists.
   void reset () override;
@@ -369,9 +360,7 @@ public:
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator (TAO_PropertySet &property_set);
-  // Constructor.
   ~TAO_PropertiesIterator () override;
-  // Destructor.
 
   /// Resets the iterator to the first property, if one exists.
   void reset () override;

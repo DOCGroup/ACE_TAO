@@ -14,7 +14,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
 
-// Constructor.
 Supplier::Supplier ()
   : ior_ (0),
     use_naming_service_ (1),

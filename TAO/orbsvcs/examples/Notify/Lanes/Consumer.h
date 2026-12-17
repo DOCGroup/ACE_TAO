@@ -48,10 +48,10 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  // POA.
+  /// POA.
   PortableServer::POA_var default_POA_ {};
 
-  // The Consumer Admin
+  /// The Consumer Admin.
   CosNotifyChannelAdmin::ConsumerAdmin_var admin_ {};
 
   /// The Type the Consumer should subscribe to.

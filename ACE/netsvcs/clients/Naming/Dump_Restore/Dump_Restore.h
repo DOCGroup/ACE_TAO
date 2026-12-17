@@ -25,6 +25,7 @@ public:
   Dump_Restore &operator= (Dump_Restore const &) = delete;
   Dump_Restore &operator= (Dump_Restore &&) = delete;
 
+  /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 

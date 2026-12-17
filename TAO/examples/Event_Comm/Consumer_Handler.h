@@ -64,10 +64,10 @@ private:
   /// The @c Consumer implementation.
   Consumer_i receiver_i_;
 
-  /// Pointer to an IDL <Consumer> proxy object.
+  /// Pointer to an IDL @c Consumer proxy object.
   Event_Comm::Consumer_var receiver_ {};
 
-  /// Pointer to an IDL <Notifier> proxy object.
+  /// Pointer to an IDL @c Notifier proxy object.
   Event_Comm::Notifier_var notifier_ {};
 
   /// An instance of the name client used for resolving the factory

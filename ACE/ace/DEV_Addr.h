@@ -39,7 +39,6 @@ public:
   /// Create a ACE_Addr from a ACE_DEV pathname.
   void set (ACE_TCHAR const *devname);
 
-  /// Assignment operator.
   ACE_DEV_Addr &operator= (ACE_DEV_Addr const &);
 
   /// Return a pointer to the address.

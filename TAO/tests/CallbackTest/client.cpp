@@ -105,6 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (callback_impl,
                       Callback(orb.in ()),
                       1);
+      // The servant var adopts this allocation and keeps it alive through POA activation.
       PortableServer::ServantBase_var owner_transfer (callback_impl);
 
       PortableServer::ObjectId_var id =

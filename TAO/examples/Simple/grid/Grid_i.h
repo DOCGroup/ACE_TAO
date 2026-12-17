@@ -86,7 +86,7 @@ public:
   Grid_Factory_i (Grid_Factory_i &&) = delete;
   Grid_Factory_i &operator= (Grid_Factory_i &&) = delete;
 
-  /// This function creates and returns a <Grid>.
+  /// This function creates and returns a @c Grid.
   Grid_ptr make_grid (CORBA::Short,
                       CORBA::Short) override;
 

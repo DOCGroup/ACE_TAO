@@ -66,8 +66,6 @@ using QUIT_HANDLER = ACE_Singleton<ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t
 // Specialize a Logging Acceptor.
 using Logging_Acceptor = ACE_Acceptor<Logging_Handler, ACE_SOCK_ACCEPTOR>;
 
-// Default constructor.
-
 Logging_Handler::Logging_Handler () = default;
 
 int

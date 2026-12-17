@@ -42,6 +42,7 @@ public:
   Test_Supplier& operator= (Test_Supplier const&) = delete;
   Test_Supplier& operator= (Test_Supplier&&) = delete;
 
+  /// Connect this supplier to the event channel.
   void open (char const* name,
              int event_a, int event_b,
              int message_count,
@@ -109,6 +110,7 @@ public:
   Test_Consumer& operator= (Test_Consumer const&) = delete;
   Test_Consumer& operator= (Test_Consumer&&) = delete;
 
+  /// Connect this consumer to the event channel.
   void open (char const* name,
              int event_a, int event_b,
              RtecEventChannelAdmin::EventChannel_ptr ec);

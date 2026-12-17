@@ -278,7 +278,6 @@ ACE_INLINE
 Dispatch_Entry_Link::~Dispatch_Entry_Link ()
 {
 }
-  // dtor
 
 ACE_INLINE bool
 Dispatch_Entry_Link::operator < (Dispatch_Entry_Link const &d) const

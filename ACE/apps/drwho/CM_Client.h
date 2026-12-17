@@ -23,10 +23,7 @@
 class CM_Client : public Comm_Manager
 {
 public:
-  /// Constructor.
   CM_Client ();
-
-  /// Destructor.
   ~CM_Client () override;
 
   int mux (char *packet, int &packet_length) override = 0;
