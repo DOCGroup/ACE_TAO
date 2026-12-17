@@ -87,6 +87,7 @@ int QueueExample::runHeapUnboundedQueue ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN(elem, DataElement (i), -1);
+      // The ACE queue stores a raw pointer; this example owns the queued elements.
       queue.enqueue_head (elem);
     }
 

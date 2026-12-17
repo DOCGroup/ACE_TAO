@@ -59,6 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      // Keep the raw servant pointer until ownership transfers to ServantBase_var.
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),

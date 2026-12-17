@@ -19,6 +19,7 @@ MessageImpl::_copy_value ()
       text_ ()
     ),
     ::CORBA::NO_MEMORY ());
+  // The valuetype API transfers ownership of the copied value to its caller.
   return ret_val;
 }
 

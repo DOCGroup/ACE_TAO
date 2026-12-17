@@ -66,7 +66,7 @@ NContextExt_Client_i::parse_args ()
 char *
 NContextExt_Client_i::get_name ()
 {
-  // USe time (NULL) to produce the seed:
+  // Use time to produce the seed.
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   const int len = 10;

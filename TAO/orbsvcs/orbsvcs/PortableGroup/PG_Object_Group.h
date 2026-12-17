@@ -69,8 +69,8 @@ namespace TAO
       /// TRUE if this is primary member
       CORBA::Boolean is_primary_ {};
 
-      ///////////////
-      // Methods
+      /// @name Methods
+      /// @{
 
       /// Construct an application-supplied member.
       MemberInfo (CORBA::Object_ptr member, PortableGroup::Location const & location);
@@ -82,6 +82,7 @@ namespace TAO
         PortableGroup::GenericFactory_ptr factory,
         PortableGroup::GenericFactory::FactoryCreationId factory_id);
       ~MemberInfo();
+      /// @}
     };
 
     using MemberMapMutex = TAO_SYNCH_MUTEX;
@@ -100,6 +101,8 @@ namespace TAO
       MemberMapMutex>;
 
   public:
+    /// @name Construction and destruction
+    /// @{
     /**
      * @@TODO DOC
      */
@@ -251,6 +254,8 @@ namespace TAO
     virtual char const * get_name ();
 
   private:
+    /// @name Implementation methods
+    /// @{
     int increment_version ();
 
     void distribute_iogr ();
@@ -261,8 +266,11 @@ namespace TAO
     virtual PortableGroup::ObjectGroup_ptr add_member_to_iogr(CORBA::Object_ptr member);
 
     void clear_members_map ();
+    /// @}
 
   private:
+    /// @name Disabled operations
+    /// @{
     PG_Object_Group ();
     PG_Object_Group (const PG_Object_Group & rhs);
     PG_Object_Group & operator = (const PG_Object_Group & rhs);
@@ -330,7 +338,8 @@ namespace TAO
      */
     char* group_name_;
 
-    // group members
+    /// The map stores raw pointers; PG_Object_Group owns and deletes each
+    /// MemberInfo when a member is removed or the group is destroyed.
     MemberMap members_;
 
     PortableGroup::Location primary_location_;
@@ -344,6 +353,7 @@ namespace TAO
     PortableGroup::InitialNumberMembersValue initial_number_members_ {};
     PortableGroup::MinimumNumberMembersValue minimum_number_members_ {};
     PortableGroup::FactoryInfos group_specific_factories_;
+    /// @}
   };
 } // namespace TAO
 

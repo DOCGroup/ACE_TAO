@@ -46,6 +46,7 @@ private:
   AST_Structure *pd_full_definition;
   // The structure this is a forward declaration of.
 
+  /// The dummy structure while this forward declaration owns it.
   std::unique_ptr<AST_Structure> owned_full_definition_;
 
   /// The full-definition pointer alone does not indicate completeness.

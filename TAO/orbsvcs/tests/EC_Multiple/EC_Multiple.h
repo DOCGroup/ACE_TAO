@@ -42,6 +42,7 @@ public:
   Test_Supplier& operator= (Test_Supplier const&) = delete;
   Test_Supplier& operator= (Test_Supplier&&) = delete;
 
+  /// Connect this supplier to the event channel.
   void open (char const* name,
              int event_a, int event_b,
              int message_count,
@@ -68,6 +69,7 @@ public:
   RtecEventComm::EventSourceID supplier_id () const;
 
 private:
+  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this supplier in callbacks.
@@ -109,6 +111,7 @@ public:
   Test_Consumer& operator= (Test_Consumer const&) = delete;
   Test_Consumer& operator= (Test_Consumer&&) = delete;
 
+  /// Connect this consumer to the event channel.
   void open (char const* name,
              int event_a, int event_b,
              RtecEventChannelAdmin::EventChannel_ptr ec);
@@ -122,6 +125,7 @@ public:
   void disconnect_push_consumer () override;
 
 private:
+  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this consumer in callbacks.

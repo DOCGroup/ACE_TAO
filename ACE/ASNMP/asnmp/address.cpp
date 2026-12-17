@@ -84,8 +84,7 @@ bool operator==( Address const &lhs, Address const &rhs)
     return false;
 }
 
-//-----------------------------------------------------------------------
-// overloaded equivlence operator, are two addresses equal?
+/// Overloaded inequality operator, are two addresses unequal?
 bool operator!=( Address const &lhs, Address const &rhs)
 {
   return (!( lhs == rhs));
@@ -102,7 +101,7 @@ bool operator>( Address const &lhs, Address const &rhs)
     return false;
 }
 
-// overloaded >= operator, is a1 > a2
+/// Overloaded >= operator, is a1 greater than or equal to a2?
 bool operator>=( Address const &lhs,Address const &rhs)
 {
   if (( lhs > rhs) || ( lhs == rhs))
@@ -115,7 +114,7 @@ bool operator>=( Address const &lhs,Address const &rhs)
     }
 }
 
-// overloaded < operator, is a1 <= a2
+/// Overloaded <= operator, is a1 less than or equal to a2?
 bool operator<=( Address const &lhs,Address const &rhs)
 {
   if (( lhs < rhs) || ( lhs == rhs))
@@ -139,8 +138,7 @@ bool operator<( Address const &lhs, Address const &rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// equivlence operator overloaded, are an address and a string equal?
+/// Overloaded equivalence operator, are an address and a string equal?
 bool operator==( Address const &lhs,char const *rhs)
 {
   if (!rhs && !lhs.valid())
@@ -155,15 +153,13 @@ bool operator==( Address const &lhs,char const *rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// not equal operator overloaded, are an address and a string not equal?
+/// Overloaded inequality operator, are an address and a string unequal?
 bool operator!=( Address const &lhs,char const *rhs)
 {
   return (!( lhs == rhs));
 }
 
-//------------------------------------------------------------------
-// overloaded > , is a > inaddr
+/// Overloaded > operator, is an address greater than a string?
 bool operator>( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -174,8 +170,7 @@ bool operator>( Address const &lhs,char const *rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// overloaded >= , is a >= inaddr
+/// Overloaded >= operator, is an address greater than or equal to a string?
 bool operator>=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -186,8 +181,7 @@ bool operator>=( Address const &lhs,char const *rhs)
     return false;
 }
 
-//-----------------------------------------------------------------
-// overloaded < , are an address and a string equal?
+/// Overloaded < operator, is an address less than a string?
 bool operator<( Address const &lhs,char const *rhs)
 {
   if (!rhs)
@@ -198,8 +192,7 @@ bool operator<( Address const &lhs,char const *rhs)
     return false;
 }
 
-//-----------------------------------------------------------------
-// overloaded <= , is a <= inaddr
+/// Overloaded <= operator, is an address less than or equal to a string?
 bool operator<=( Address const &lhs,char const *rhs)
 {
   if (!rhs)

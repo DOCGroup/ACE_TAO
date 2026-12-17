@@ -18,12 +18,14 @@ public:
   /// Return 1 if the shutdown message has been received already
   int shutdown_received ();
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   Test::Process_ptr create_new_process () override;
 
   void noop () override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

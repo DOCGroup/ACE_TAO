@@ -16,7 +16,7 @@ Notify_Push_Consumer::Notify_Push_Consumer (const char* name,
 , consumerFilter_(consumerFilter)
 , supplierFilter_(supplierFilter)
 {
-  // Calculate the expected number.
+  // By sending multiples of 9, all group/type combinations are covered evenly.
   ACE_ASSERT (sent % 9 == 0);
 
   // The supplier side filters combine group != 0 and type != 0, while the
@@ -111,7 +111,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
     CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxysupplier.in ());
   this->proxy_->connect_structured_push_consumer (objref.in ());
 
-  // give ownership to POA
+  // The POA owns the activated servant.
   this->_remove_ref ();
 }
 

@@ -53,6 +53,7 @@ public:
                             RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) override;
 
+  /// @}
 private:
   /// Use our own thread manager.
   ACE_Thread_Manager thread_manager_;

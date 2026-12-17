@@ -34,7 +34,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // Create PropertySetDef object and register.
+      // These raw servant pointers become borrowed after _this () activates
+      // the servants; the RootPOA retains them.
       TAO_PropertySetDef *propsetdef_impl {};
       ACE_NEW_RETURN (propsetdef_impl,
                       TAO_PropertySetDef,
@@ -60,7 +61,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                   any_val,
                                                   CosPropertyService::fixed_readonly);
 
-      // Create PropertySet factory and then register.
+      // The factory servant is also retained by the RootPOA after _this ().
       TAO_PropertySetFactory *propset_factory_impl {};
       ACE_NEW_RETURN (propset_factory_impl,
                       TAO_PropertySetFactory,

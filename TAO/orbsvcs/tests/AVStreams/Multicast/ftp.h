@@ -82,6 +82,7 @@ public:
   Client &operator= (Client &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]);
   int run ();
+  /// Borrowed handle; Client retains ownership through its File_Ptr member.
   FILE *file ();
   char *flowname ();
   TAO_StreamCtrl *streamctrl ();

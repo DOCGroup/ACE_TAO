@@ -1098,7 +1098,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // does *not* copy the timers, it just deletes the existing timer
   // queue ....
   main_reactor->timer_queue(tq.get());
-  // ... the reactor does not assume ownership
+  // The reactor borrows this timer queue; tq keeps it alive through the test.
 
   /**
    * Stop_Handler's is supposed to stop the activity of all

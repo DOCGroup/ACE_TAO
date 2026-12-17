@@ -126,8 +126,7 @@ namespace CORBA
     ContextList &operator= (ContextList &&) = delete;
     ContextList () = default;
 
-    /// Constructor - initialize given a length and an array of
-    /// strings.
+    /// Initialize from an array of strings.
     ContextList (CORBA::ULong len, char **ctx_list);
     ~ContextList ();
 
@@ -149,7 +148,7 @@ namespace CORBA
     /// Duplicate a string and add it to the list.
     void add (char *ctx);
 
-    /// Add and consume a string to the list.
+    /// Transfer ownership of a string to the list.
     void add_consume (char *ctx);
 
     /// Return the typecode at slot i. Raises the "Bounds" exception.
@@ -171,7 +170,7 @@ namespace CORBA
     /// Reference counter.
     std::atomic<uint32_t> refcount_ { 1 };
 
-    /// Internal list of typecodes.
+    /// Owns strings duplicated by add() or transferred by add_consume().
     ACE_Unbounded_Queue<char *> ctx_list_;
   };
 } // End CORBA namespace.

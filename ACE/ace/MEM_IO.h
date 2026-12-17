@@ -81,6 +81,7 @@ public:
 
     ACE_MEM_SAP_Node *read ();
   private:
+    /// Queue and allocator are owned by the shared-memory delivery strategy.
     MQ_Struct *mq_ {};
     ACE_MEM_SAP::MALLOC_TYPE *malloc_ {};
   };
@@ -273,13 +274,13 @@ private:
   /// Actual deliverying mechanism.
   ACE_MEM_SAP *deliver_strategy_;
 
-  /// Internal pointer for support recv/send.
+  /// Buffer currently leased from the delivery strategy; release it through that strategy.
   ACE_MEM_SAP_Node *recv_buffer_ {};
 
-  /// Record the current total buffer size of <recv_buffer_>.
+  /// Record the current total buffer size of @c recv_buffer_.
   ssize_t buf_size_ {};
 
-  /// Record the current read pointer location in <recv_buffer_>.
+  /// Record the current read pointer location in @c recv_buffer_.
   ssize_t cur_offset_ {};
 };
 

@@ -42,6 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
+      // Keep the typed pointer while the CORBA var owns the initializer.
       PortableInterceptor::ORBInitializer_var initializer =
         temp_initializer;
 

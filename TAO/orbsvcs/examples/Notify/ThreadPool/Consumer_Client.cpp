@@ -95,6 +95,7 @@ TAO_Notify_ThreadPool_Consumer_Client::_init ()
   PortableServer::POA_var rt_poa = this->create_rt_poa ();
 
   // Create a Consumer
+  // The POA retains ownership of this servant after implicit activation.
   this->consumer_ = new TAO_Notify_ThreadPool_Consumer (this->orb_objects_);
 
   // Initialize it.

@@ -9,6 +9,7 @@ public:
   Smart_Test_Factory &operator= (Smart_Test_Factory const &) = delete;
   Smart_Test_Factory &operator= (Smart_Test_Factory &&) = delete;
 
+  /// This method will create the smart_proxy.
   Test_ptr create_proxy (Test_ptr proxy) override;
   // This method will create the smart_proxy.
 };
@@ -22,6 +23,7 @@ public:
   Smart_Test_Proxy &operator= (Smart_Test_Proxy const &) = delete;
   Smart_Test_Proxy &operator= (Smart_Test_Proxy &&) = delete;
 
+  /// "Smartify" the method call!
   CORBA::Short method (CORBA::Short boo) override;
   // "Smartify" the method call!
 

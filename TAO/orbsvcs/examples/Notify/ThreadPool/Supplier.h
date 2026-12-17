@@ -52,6 +52,7 @@ protected:
 
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent const& event);
+  /// @}
 
   ~TAO_Notify_ThreadPool_Supplier () override;
 
@@ -60,10 +61,13 @@ protected:
         CosNotification::EventTypeSeq const & added,
         CosNotification::EventTypeSeq const& removed) override;
 
-  // = StructuredPushSupplier method
+  /// @name StructuredPushSupplier method
+  /// @{
   void disconnect_structured_push_supplier () override;
-  /// = Data members
+  /// @}
 
+  /// @name Data members
+  /// @{
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
 

@@ -68,7 +68,7 @@ public:
   /// Accumulate the throughput statistics into <throughput>
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
@@ -100,13 +100,15 @@ public:
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier&&) = delete;
 
-  // = The ACE_Task_Base methods....
+  /// @name ACE_Task_Base operations
+  /// @{
   int svc () override;
+  /// @}
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
@@ -134,6 +136,7 @@ public:
   Notify_Throughput (Notify_Throughput&&) = delete;
   Notify_Throughput& operator= (Notify_Throughput const&) = delete;
   Notify_Throughput& operator= (Notify_Throughput&&) = delete;
+  /// @}
 
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 
@@ -201,7 +204,8 @@ protected:
 
   int nthreads_;
 
-  // = Helpers to signal done.
+  /// @name Completion state
+  /// @{
   /// how many peers are done.
   int peer_done_count_ {};
 

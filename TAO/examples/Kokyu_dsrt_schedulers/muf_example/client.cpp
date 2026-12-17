@@ -45,6 +45,7 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
+  // Borrowed from main; workers finish before the scheduler is shut down.
   MUF_Scheduler *scheduler_;
   TimeBase::TimeT deadline_;
   TimeBase::TimeT estimated_initial_execution_time_;

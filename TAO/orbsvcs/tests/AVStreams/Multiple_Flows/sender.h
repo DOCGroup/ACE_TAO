@@ -88,9 +88,11 @@ private:
   AVStreams::MMDevice_var receiver_mmdevice_;
 
   /// The sender MMDevice.
+  /// Non-owning; ServantBase_var and the POA manage the servant reference.
   TAO_MMDevice *sender_mmdevice_ {};
 
   /// Stream controller
+  /// Non-owning; ServantBase_var and the stream controller manage the servant reference.
   TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
@@ -115,5 +117,6 @@ private:
   ACE_Message_Block mb_;
 
   /// Protocol object corresponding to the transport protocol selected.
+  /// Non-owning protocol objects managed by the AVStreams framework.
   ProtocolObject_Set protocol_object_;
 };

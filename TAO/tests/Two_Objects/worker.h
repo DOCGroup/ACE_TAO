@@ -15,7 +15,7 @@ public:
   Worker & operator= (Worker const &) = delete;
   Worker & operator= (Worker &&) = delete;
 
-  // The thread entry point.
+  /// The thread entry point.
   int svc () override;
 
 

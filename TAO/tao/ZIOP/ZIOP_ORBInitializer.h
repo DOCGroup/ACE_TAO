@@ -54,12 +54,13 @@ public:
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-  //@}
+  /// @}
 
 private:
   /// Register policy factories.
   void register_policy_factories (PortableInterceptor::ORBInitInfo_ptr info);
 
+  /// Borrowed from the loader that registered this ORB initializer.
   TAO_ZIOP_Loader *loader_;
 };
 

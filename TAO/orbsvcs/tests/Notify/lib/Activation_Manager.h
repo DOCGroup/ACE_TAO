@@ -53,7 +53,7 @@ public:
   /// Interface impl.
   void start () override;
 
-  /// Register Supplier
+  /// Registers a supplier.
   void _register (TAO_Notify_Tests_Periodic_Supplier *supplier, char const *obj_name);
   /// Registers a consumer.
   void _register (TAO_Notify_Tests_Periodic_Consumer *consumer, char const *obj_name);
@@ -83,7 +83,7 @@ public:
   // Dump stats gathered during exec..
   void dump_stats (int dump_samples);
 
-  // Returns 0 if the file could be opened for write.
+  /// Opens the output file for writing and returns 0 on success.
   int ior_output_file (ACE_TCHAR const *file_name);
 
   /// Stores the file name used to read the peer's IOR and returns 0.

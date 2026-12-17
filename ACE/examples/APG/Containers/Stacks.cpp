@@ -92,6 +92,7 @@ int StackExample::runFixedStack ()
     {
       DataElement* elem {};
       ACE_NEW_RETURN (elem, DataElement (k), -1);
+      // ACE_Fixed_Stack stores raw pointers; this example deletes each pointee.
       fstack.push (elem);    // Push the element on the stack.
     }
 
@@ -116,7 +117,7 @@ int StackExample::runUnboundedStack ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
-      // Push the element on both stacks.
+      // Both ACE stacks hold borrowed raw pointers; this example owns each element.
       ustack.push (elem);
       privateStack_.push (elem);
     }

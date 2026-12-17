@@ -15,7 +15,7 @@ public:
   Sleep_Service& operator= (Sleep_Service const&) = delete;
   Sleep_Service& operator= (Sleep_Service&&) = delete;
 
-  // = The skeleton methods
+  /// The skeleton methods
   void go_to_sleep (CORBA::ULong microseconds) override;
 
   void shutdown () override;

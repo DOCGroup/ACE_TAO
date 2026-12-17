@@ -40,7 +40,7 @@ public:
   /// Copy constructor.
   ACEXML_Attribute (ACEXML_Attribute const &attr);
 
-  /// Initialize all constructor.
+  /// Initialize all attribute fields.
   ACEXML_Attribute (ACEXML_Char const *uri,
                     ACEXML_Char const *localName,
                     ACEXML_Char const *qName,

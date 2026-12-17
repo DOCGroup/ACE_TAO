@@ -58,6 +58,7 @@ namespace ACE
             private:
               using sock_stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE>;
 
+              /// The session holds an ACE event-handler reference to this connection.
               connection_type* connection_ {};
               sock_stream_type* sock_stream_;
           };

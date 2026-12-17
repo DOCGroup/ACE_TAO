@@ -18,6 +18,7 @@ public:
   Receiver ();
   ~Receiver () override;
 
+  /// Called after a new connection has been accepted.
   void open (ACE_HANDLE handle,
              ACE_Message_Block &message_block) override;
   // This is called after the new connection has been accepted.
@@ -30,8 +31,7 @@ protected:
   // complete.
 
   void handle_write_file (ACE_Asynch_Write_File::Result const &result) override;
-  // This is called when an asynchronous <write> to the file
-  // completes.
+  /// @}
 
 private:
   /// Initiates an asynchronous read operation on the socket.

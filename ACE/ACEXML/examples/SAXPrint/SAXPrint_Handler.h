@@ -32,7 +32,8 @@ public:
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler &&) = delete;
 
-  // Methods inherit from ACEXML_ContentHandler.
+  /// @name ACEXML_ContentHandler operations
+  /// @{
 
   /*
    * Receive notification of character data.
@@ -101,8 +102,10 @@ public:
    */
   void startPrefixMapping (ACEXML_Char const *prefix,
                            ACEXML_Char const *uri) override;
+  /// @}
 
-  // *** Methods inherit from ACEXML_DTDHandler.
+  /// @name ACEXML_DTDHandler operations
+  /// @{
 
   /*
    * Receive notification of a notation declaration event.
@@ -118,6 +121,7 @@ public:
                            ACEXML_Char const *publicId,
                            ACEXML_Char const *systemId,
                            ACEXML_Char const *notationName) override;
+  /// @}
 
   // Methods inherit from ACEXML_EnitityResolver.
 
@@ -127,7 +131,8 @@ public:
   ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
                                      ACEXML_Char const *systemId) override;
 
-  // Methods inherit from ACEXML_ErrorHandler.
+  /// @name ACEXML_ErrorHandler operations
+  /// @{
 
   /*
    * Receive notification of a recoverable error.
@@ -143,6 +148,7 @@ public:
    * Receive notification of a warning.
    */
   void warning (ACEXML_SAXParseException &exception) override;
+  /// @}
 
   void inc_indent ();
   void dec_indent ();

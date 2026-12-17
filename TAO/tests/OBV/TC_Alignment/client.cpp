@@ -67,6 +67,7 @@ run_test (test_ptr objref,
   CORBA::Boolean status {};
   CORBA::Long member_value {};
 
+  // The extracted value pointer is owned by result and remains valid for this scope.
   switch (offset)
   {
     case 1:

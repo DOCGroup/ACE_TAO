@@ -218,6 +218,7 @@ run_main (int, ACE_TCHAR *[])
       }
     MyNode **i_n {};
     ACE_Unbounded_Set_Iterator<MyNode*> ubs3_iter (ubs3.begin ());
+    // The set stores non-owning pointers; delete each pointee after iteration.
     for (; ubs3_iter.next (i_n); ++ubs3_iter)
       {
         delete *i_n;

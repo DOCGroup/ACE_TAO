@@ -15,10 +15,12 @@ public:
   Test::Octet_Seq *get_big_reply (CORBA::ULong size) override;
   void big_request (::Test::Octet_Seq const &octet_in) override;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   char *get_string (char const *mystring) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

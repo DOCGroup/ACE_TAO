@@ -281,7 +281,8 @@ class ACE_Strategy_Acceptor
   : public ACE_Acceptor <SVC_HANDLER, PEER_ACCEPTOR>
 {
 public:
-  // Useful STL-style traits.
+  /// @name Strategy types
+  /// @{
   using creation_strategy_type = ACE_Creation_Strategy<SVC_HANDLER>;
   using accept_strategy_type = ACE_Accept_Strategy<SVC_HANDLER, PEER_ACCEPTOR>;
   using concurrency_strategy_type = ACE_Concurrency_Strategy<SVC_HANDLER>;
@@ -293,6 +294,7 @@ public:
   using ACCEPT_STRATEGY = ACE_Accept_Strategy<SVC_HANDLER, PEER_ACCEPTOR>;
   using CONCURRENCY_STRATEGY = ACE_Concurrency_Strategy<SVC_HANDLER>;
   using SCHEDULING_STRATEGY = ACE_Scheduling_Strategy<SVC_HANDLER>;
+  /// @}
 
   /// Default constructor.
   ACE_Strategy_Acceptor (ACE_TCHAR const service_name[] = nullptr,
@@ -488,8 +490,10 @@ protected:
   /// true if {Acceptor} created the scheduling strategy and thus should
   /// delete it, else false.
   bool delete_scheduling_strategy_ {};
+  /// @}
 
-  // = Service information objects.
+  /// @name Service information
+  /// @{
 
   /// Name of the service.
   ACE_TCHAR *service_name_ {};
@@ -500,6 +504,7 @@ protected:
   /// Address that the {Strategy_Acceptor} uses to listen for
   /// connections.
   typename PEER_ACCEPTOR::PEER_ADDR service_addr_;
+  /// @}
 };
 
 /**
@@ -578,6 +583,7 @@ public:
                       ACE_Synch_Options const &synch_options = ACE_Synch_Options::defaults,
                       bool restart = true,
                       bool reset_new_handle = false);
+  /// @}
 
   /// Cancel a oneshot acceptor that was started asynchronously.
   virtual int cancel ();

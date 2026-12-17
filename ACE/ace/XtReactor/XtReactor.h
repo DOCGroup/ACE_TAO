@@ -36,7 +36,7 @@ public:
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
-  /// Pointer to next node in the linked list.
+  /// Non-owning link to the next node; ACE_XtReactor deletes list nodes.
   ACE_XtReactorID *next_ {};
 };
 
@@ -60,7 +60,8 @@ public:
   XtAppContext context () const;
   void context (XtAppContext);
 
-  // = Timer operations.
+  /// @name Timer operations
+  /// @{
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -73,6 +74,7 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
+  /// @}
 
 protected:
   // = Register timers/handles with Xt.
@@ -81,7 +83,7 @@ protected:
                           ACE_Event_Handler *handler,
                           ACE_Reactor_Mask mask) override;
 
-  /// Register a set of <handlers>.
+  /// Register the set of @a handles.
   int register_handler_i (ACE_Handle_Set const &handles,
                           ACE_Event_Handler *handler,
                           ACE_Reactor_Mask mask) override;
@@ -90,14 +92,14 @@ protected:
   int remove_handler_i (ACE_HANDLE handle,
                         ACE_Reactor_Mask mask) override;
 
-  /// Remove a set of <handles>.
+  /// Remove the set of @a handles.
   int remove_handler_i (ACE_Handle_Set const &handles,
                         ACE_Reactor_Mask) override;
 
-  /// Suspend the <Event_Handler> associated with @a handle
+  /// Suspend the @c ACE_Event_Handler associated with @a handle.
   int suspend_i (ACE_HANDLE handle) override;
 
-  /// Resume the <Event_Handler> associated with @a handle
+  /// Resume the @c ACE_Event_Handler associated with @a handle.
   int resume_i (ACE_HANDLE handle) override;
 
   /// Synchronize XtInputHandler for @a handle
@@ -115,7 +117,9 @@ protected:
                                        ACE_Select_Reactor_Handle_Set &,
                                        ACE_Time_Value *);
 
+  /// Context borrowed from the X toolkit application.
   XtAppContext context_ {};
+  /// Head of the manually managed linked list.
   ACE_XtReactorID *ids_ {};
   XtIntervalId timeout_ {};
 
@@ -124,7 +128,8 @@ private:
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  // = Integrate with the X callback function mechanism.
+  /// @name Xt callbacks
+  /// @{
   static void TimerCallbackProc (XtPointer closure, XtIntervalId *id);
   static void InputCallbackProc (XtPointer closure, int* source, XtInputId *id);
 

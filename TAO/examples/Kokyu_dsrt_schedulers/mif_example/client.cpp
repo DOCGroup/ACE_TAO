@@ -42,6 +42,7 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
+  // Borrowed from main; workers finish before the scheduler is shut down.
   MIF_Scheduler *scheduler_;
   CORBA::Short importance_;
   CORBA::Long server_load_;

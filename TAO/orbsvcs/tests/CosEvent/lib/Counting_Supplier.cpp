@@ -189,6 +189,7 @@ CEC_Pull_Counting_Supplier::pull ()
   CORBA::Any event {};
   event <<= CORBA::Long(0);
 
+  // The CORBA operation transfers ownership of the returned Any.
   return new CORBA::Any (event);
 }
 
@@ -215,6 +216,7 @@ CEC_Pull_Counting_Supplier::try_pull (CORBA::Boolean_out has_event)
   CORBA::Any event;
   event <<= CORBA::Long(0);
 
+  // CORBA takes ownership of the returned Any.
   return new CORBA::Any (event);
 }
 

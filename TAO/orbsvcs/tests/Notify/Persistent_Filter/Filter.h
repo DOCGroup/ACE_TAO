@@ -190,11 +190,13 @@ protected:
         CosNotification::EventTypeSeq const & added,
         CosNotification::EventTypeSeq const & removed) override;
 
-  // = StructuredPushSupplier methods
+  /// @name StructuredPushConsumer operations
+  /// @{
   void push_structured_event (
         CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
+  /// @}
 };
 
  /**
@@ -234,13 +236,17 @@ protected:
 
   virtual ~Filter_StructuredPushSupplier ();
 
-  // = NotifySubscribe
+  /// @name NotifySubscribe operations
+  /// @{
   void subscription_change (
         CosNotification::EventTypeSeq const & added,
         CosNotification::EventTypeSeq const & removed) override;
+  /// @}
 
-  // = StructuredPushSupplier method
+  /// @name StructuredPushSupplier operations
+  /// @{
   void disconnect_structured_push_supplier () override;
+  /// @}
 };
 
 #if defined(_MSC_VER)

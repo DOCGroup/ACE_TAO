@@ -68,7 +68,7 @@ public:
   ACEXML_NS_CONTEXT *pop ();
 
 private:
-  /// Internal stack structure to hold namespace context.
+  /// Owns contexts passed to push; pop transfers ownership back to the caller.
   ACE_Unbounded_Stack<ACEXML_NS_CONTEXT*> stack_;
 };
 

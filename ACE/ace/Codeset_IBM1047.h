@@ -41,7 +41,7 @@ public:
   /// Virtual destruction
   ~ACE_IBM1047_ISO8859 () override = default;
 
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// Documented in $ACE_ROOT/ace/CDR_Stream.h.
   ACE_CDR::Boolean read_char (ACE_InputCDR &,
                               ACE_CDR::Char &) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,
@@ -85,7 +85,7 @@ public:
   /// Virtual destruction
   ~ACE_ISO8859_IBM1047 () override = default;
 
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// Documented in $ACE_ROOT/ace/CDR_Stream.h.
   ACE_CDR::Boolean read_char (ACE_InputCDR &,
                               ACE_CDR::Char &) override;
   ACE_CDR::Boolean read_string (ACE_InputCDR &,

@@ -22,6 +22,7 @@ public:
   void registerHello (::Test::Hello_ptr h) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

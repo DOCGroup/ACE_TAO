@@ -78,6 +78,7 @@ public:
             ALLOCATOR *alloc);
 
   int close (ALLOCATOR *alloc);
+  /// @}
 };
 
 /**

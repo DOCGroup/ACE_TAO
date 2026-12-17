@@ -131,6 +131,7 @@ public:
    * and does nothing if the pointer is null.
    */
   int modify_device_settings (void *logging) override;
+  /// @}
 
 private:
   /// This value holds the logging level.
@@ -197,6 +198,7 @@ public:
   /// Reports statistics for the previous transmission (if one is not
   /// in progress).
   int report_stats (void *);
+  /// @}
 
   /// Shuts down the task.
   int shutdown (void *);
@@ -208,10 +210,10 @@ private:
   /// How many microseconds are in a second.
   const int usecs_;
 
-  /// The bounded packet relay.
+  /// Borrowed bounded packet relay.
   Bounded_Packet_Relay *relay_ {};
 
-  /// The timer queue implementation.
+  /// Borrowed timer queue implementation.
   Thread_Timer_Queue *queue_ {};
 
   /// The thread timer queue test driver.

@@ -106,6 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
+      // ServantBase_var owns this servant; the raw pointer is borrowed for the callback check.
       Callback *callback_impl {};
       ACE_NEW_RETURN (callback_impl,
                       Callback (),

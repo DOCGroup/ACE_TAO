@@ -541,6 +541,8 @@ rev_dfs_status (TAO_Reconfig_Scheduler_Entry::DFS_Status ds)
   this->rev_dfs_status_ = ds;
 }
 
+/// Accessor for flag indicating whether node is a thread
+/// delineator.
 
 // Accessor for flag indicating whether node is a thread
 // delineator.
@@ -560,6 +562,8 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator (int i)
   this->is_thread_delineator_ = i;
 }
 
+/// Accessor for flag indicating whether node has unresolved remote
+/// dependencies.
 
 // Accessor for flag indicating whether node has unresolved remote
 // dependencies.
@@ -580,6 +584,8 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (int i)
   this->has_unresolved_remote_dependencies_ = i;
 }
 
+/// Accessor for flag indicating whether node has unresolved local
+/// dependencies.
 
 // Accessor for flag indicating whether node has unresolved local
 // dependencies.

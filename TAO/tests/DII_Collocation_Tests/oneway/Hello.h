@@ -32,7 +32,8 @@ public:
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void test_basic_arg (::CORBA::Long basic) override;
 
   void test_unbounded_string_arg (char const *message) override;
@@ -74,6 +75,7 @@ public:
   char * test_unbounded_string (char const *s1, char *&s2, CORBA::String_out s3);
 
   void shutdown () override;
+  /// @}
 
   CORBA::ULong error_count () const;
 

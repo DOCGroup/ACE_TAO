@@ -41,6 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
                         CORBA::NO_MEMORY ());
+      // The CORBA wrapper owns the factory; the raw pointer is borrowed below.
       CORBA::ValueFactoryBase_var const vtp_factory_owner = vtp_factory;
 
       orb->register_value_factory (vtp_factory->tao_repository_id (),
@@ -71,6 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       ACE_NEW_RETURN (server_impl,
                       A_i (orb.in (), vtp_factory),
                       -1);
+      // ServantBase_var takes ownership of the raw servant pointer.
       PortableServer::ServantBase_var safe (server_impl);
 
       PortableServer::ObjectId_var id =

@@ -193,6 +193,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
                           policies);
 
   test_i *servant {};
+  // ServantBase_var assumes ownership immediately below.
   ACE_NEW_THROW_EX (servant,
                     test_i (orb,
                             poa.in ()),
@@ -277,6 +278,7 @@ rt_poa (CORBA::ORB_ptr orb,
                           policies);
 
   test_i *servant {};
+  // ServantBase_var assumes ownership immediately below.
   ACE_NEW_THROW_EX (servant,
                     test_i (orb,
                             poa.in ()),

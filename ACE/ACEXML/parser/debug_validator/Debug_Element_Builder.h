@@ -104,6 +104,7 @@ private:
 
   ACEXML_Element_Tree_List_Node *root_;
 
+  /// Non-owning stack of list nodes owned by root_.
   ACEXML_Element_Tree_List_Stack active_list_;
 };
 

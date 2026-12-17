@@ -46,6 +46,7 @@ public:
   virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr) override;
 
+  /// @}
 private:
   CORBA::UShort port_;
 };

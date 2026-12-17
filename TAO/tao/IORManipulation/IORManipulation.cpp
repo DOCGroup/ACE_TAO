@@ -51,7 +51,7 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
 
   for (i = 1; i < iors.length () ; i++)
     {
-      // this gets a copy of the MProfile, hence the auto_ptr;
+      // This creates a copy of the MProfile, so keep it under unique ownership.
       tmp_pfiles.reset (iors[i]->_stubobj ()->make_profiles ());
 
       // check to see if any of the profiles in tmp_pfiles are already

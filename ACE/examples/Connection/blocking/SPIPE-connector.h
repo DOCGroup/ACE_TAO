@@ -16,7 +16,8 @@
 class Peer_Handler : public ACE_Svc_Handler<ACE_SPIPE_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  // = Initialization
+  /// @name Initialization
+  /// @{
 
   Peer_Handler (int iterations = 0);
   // <iterations> is the number of buffers to send.  If <iterations>
@@ -27,19 +28,23 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Activate the handler when connection is established.
   int open (void * = nullptr) override;
-  // Activate the handler when connection is established.
+  /// @}
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE handle = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+  /// @}
 
   ACE_HANDLE get_handle () const override;
 
 private:
   void display_menu ();
 
+  /// No. of buffers to send.
   int iterations_ {};
   // No. of buffers to send.
 };
@@ -47,7 +52,8 @@ private:
 class IPC_Client : public ACE_Connector<Peer_Handler, ACE_SPIPE_CONNECTOR>
 {
 public:
-  // Initialization
+  /// @name Initialization
+  /// @{
   IPC_Client ();
   ~IPC_Client () override;
   IPC_Client (IPC_Client const &) = delete;
@@ -55,15 +61,21 @@ public:
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
 
-  // = Dynamic linking hooks.
+  /// @}
+  /// @name Dynamic linking hooks
+  /// @{
+  /// Initialize the IPC client.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
+  /// Destroy the IPC client.
   int fini () override;
-  // Destroy the IPC client.
+  /// @}
 
+  /// Run the svc.
   virtual int svc ();
 
+  /// Report connection errors.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   // Report connection errors.
 
@@ -71,6 +83,7 @@ private:
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
+  /// Number of times to send a buffer.
   int iterations_ {};
   // Number of times to send a buffer.
 

@@ -94,6 +94,7 @@ TAO_Notify_ThreadPool_Supplier_Client::_init ()
   ACE_ASSERT (!CORBA::is_nil (supplier_admin.in ()));
 
   // Create a Supplier
+  // The POA retains ownership of this servant after implicit activation.
   this->supplier_ = new TAO_Notify_ThreadPool_Supplier (this->orb_objects_);
 
   // Initialize it.

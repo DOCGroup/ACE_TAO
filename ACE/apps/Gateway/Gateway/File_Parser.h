@@ -44,7 +44,7 @@ public:
   /// Destructor.
   virtual ~File_Parser ();
 
-  // = Open and Close the file specified
+  /// Open or close the configured input file.
   int open (ACE_TCHAR const filename[]);
   int close ();
 

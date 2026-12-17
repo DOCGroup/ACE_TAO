@@ -54,6 +54,7 @@ public:
   virtual TAO_EC_Scheduling_Strategy*
       create_scheduling_strategy (TAO_EC_Event_Channel_Base*) override;
 
+  /// @}
 private:
   int disp_sched_policy_;
   int disp_sched_scope_;

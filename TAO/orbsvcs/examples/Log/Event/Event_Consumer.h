@@ -44,7 +44,7 @@ public:
   // The skeleton methods.
 
 private:
-  // = Data Members
+  /// Number of events received.
   CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 

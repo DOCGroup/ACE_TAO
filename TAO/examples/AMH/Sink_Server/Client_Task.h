@@ -53,6 +53,7 @@ private:
   ACE_Basic_Stats latency_;
 
   int &argc_;
+  /// Borrowed from the process entry point; valid until the client tasks finish.
   ACE_TCHAR **argv_;
   const ACE_TCHAR *ior_;
   int iterations_ {};

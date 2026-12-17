@@ -104,6 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Manual_Event manual_event;
 
+      // The ServantBase_var below takes ownership of the raw servant pointer.
       Sender_i *sender {};
       ACE_NEW_RETURN (sender,
                       Sender_i (no_clients,

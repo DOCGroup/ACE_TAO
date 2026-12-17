@@ -160,6 +160,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
 
+  // ACE_Connector owns this handler and may destroy it through close() on failure.
   Peer_Handler *ph {};
 
   ACE_NEW_RETURN (ph,

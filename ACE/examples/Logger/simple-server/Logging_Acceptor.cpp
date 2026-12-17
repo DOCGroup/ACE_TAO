@@ -51,6 +51,7 @@ Logging_Acceptor::handle_input (ACE_HANDLE)
   // associations.
   int const reset_new_handle = this->reactor ()->uses_event_associations ();
 
+  // The unique_ptr owns the handler until registration succeeds.
   if (this->peer_acceptor_.accept (svc_handler->peer (), // stream
                                    nullptr, // remote address
                                    nullptr, // timeout

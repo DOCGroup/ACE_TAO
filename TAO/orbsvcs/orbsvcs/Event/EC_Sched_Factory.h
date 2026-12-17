@@ -50,6 +50,7 @@ public:
   virtual TAO_EC_Scheduling_Strategy*
       create_scheduling_strategy (TAO_EC_Event_Channel_Base*) override;
 
+  /// @}
 private:
 };
 

@@ -25,13 +25,16 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Activates the handler after a connection is established.
   int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
+  /// Handles a failed connection attempt.
   int close (u_long flags = 0) override;
   // Called on failed connection attempt.
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_output (ACE_HANDLE) override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
@@ -74,9 +77,11 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
+  /// Destroys the IPC client.
   int fini () override;
-  // Destroy the IPC client.
+  /// @}
 
+  /// Runs the client service.
   virtual int svc ();
 
 private:

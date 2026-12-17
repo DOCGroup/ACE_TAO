@@ -29,6 +29,7 @@ public:
   CORBA::Long echo (CORBA::Long x,
                     CORBA::Long msecs) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

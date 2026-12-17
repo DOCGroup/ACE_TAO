@@ -109,6 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create task.
+      // Transfer the task pointer to the reference-counted locator owner below.
       Task *task {};
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),

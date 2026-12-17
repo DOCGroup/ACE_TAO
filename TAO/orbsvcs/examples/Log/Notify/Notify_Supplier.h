@@ -35,6 +35,7 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   // Destructor.
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
   // Run the test
 
@@ -71,6 +72,7 @@ class Filter_StructuredPushSupplier
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier &&) = delete;
   // Constructor.
 
+  /// Connects the supplier to the EventChannel and creates a proxy.
   void connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin);
   // Connect the Supplier to the EventChannel.
   // Creates a new proxy supplier and connects to it.
@@ -86,6 +88,7 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
   // The proxy that we are connected to.
 
+  /// This supplier's ID.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
   // This supplier's id.
 

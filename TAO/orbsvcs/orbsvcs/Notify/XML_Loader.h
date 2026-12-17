@@ -40,9 +40,7 @@ public:
   /// the file is complete and valid.
   bool open (ACE_TString const &file_name);
 
-  ///////////////////////////////////
-  // Override Topology_Loader methods
-  // see Topology_Loader.h for documentation
+  /// Overrides the Topology_Loader operation.
   void load (Topology_Object *root) override;
 
 
@@ -55,6 +53,7 @@ public:
     ACEXML_Attributes *atts) override;
 
   void endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name) override;
+  /// @}
 
 private:
   /// The name of the file from which data is read.

@@ -51,6 +51,7 @@ Handler::handle_timeout (ACE_Time_Value const &current_time,
                   static_cast<unsigned long> (delay.sec ()),
                   static_cast<unsigned long> (delay.usec ()));
   // Notice this delete is protected.
+  // The timer queue owns and deletes this one-shot handler after its callback.
   delete this;
   return 0;
 }

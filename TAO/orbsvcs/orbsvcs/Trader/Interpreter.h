@@ -30,7 +30,7 @@ protected:
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
-  /// representing <constraints> from the tokens returned by it.
+  /// representing @c constraints from the tokens returned by it.
   int build_tree (char const *preferences);
 
   static int is_empty_string (char const* str);
@@ -45,7 +45,7 @@ public:
   TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
 
 private:
-  /// This mutex protects the <build_tree> method from reentrance.
+  /// This mutex protects the @c build_tree method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;
 };
 

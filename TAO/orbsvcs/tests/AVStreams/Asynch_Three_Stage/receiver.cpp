@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include <memory>
 
-// File handle of the file into which received data is written.
+// Borrowed by the callback; ACE_TMAIN owns the file for the whole ORB run.
 static FILE *output_file {};
 
 // Flag to tell us if we are done or not.

@@ -29,6 +29,7 @@ public:
   // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
+  /// Close hook.
   int close (u_long) override;
   // Close hook.
   CORBA::ORB_var orb_;

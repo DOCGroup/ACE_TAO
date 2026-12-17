@@ -24,8 +24,10 @@ public:
   /// Constructor.
   Event_AnyPushConsumer (Simple_Test *test_client);
 
-  // = PushSupplier methods
+  /// @name PushConsumer operations
+  /// @{
   void push (CORBA::Any const &data) override;
+  /// @}
 
 protected:
   Simple_Test * test_client_;
@@ -47,9 +49,11 @@ protected:
 class Simple_Test : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code
+  /// @name Initialization and termination
+  /// @{
   Simple_Test ();
   ~Simple_Test () override;
+  /// @}
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]) override;

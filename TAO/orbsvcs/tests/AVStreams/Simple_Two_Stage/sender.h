@@ -81,10 +81,10 @@ private:
   /// The receiver MMDevice that the sender connects to.
   AVStreams::MMDevice_var receiver_mmdevice_;
 
-  /// The sender MMDevice.
+  /// Sender servant pointer, borrowed after ownership transfers to the POA.
   TAO_MMDevice *sender_mmdevice_ {};
 
-  /// Stream controller
+  /// Stream controller servant pointer, borrowed after ownership transfers to the POA.
   TAO_StreamCtrl *streamctrl_ {};
 
   /// Number of frames sent.
@@ -108,7 +108,7 @@ private:
   /// Message block into which data is read from a file and then sent.
   ACE_Message_Block mb_;
 
-  /// Protocol object corresponding to the transport protocol selected.
+  /// Protocol object borrowed from the AVStreams endpoint strategy.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// Destination Address.

@@ -46,6 +46,7 @@ public:
   // = Event_Handler methods.
   int handle_input (ACE_HANDLE) override;
   int handle_exception (ACE_HANDLE) override;
+  /// @}
 
   using TID = ACE_CString;
 

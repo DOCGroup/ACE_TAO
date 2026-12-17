@@ -179,6 +179,7 @@ namespace TAO
 
     /// A collection of property sets indexed by type_id.
     Properties_Map properties_map_;
+    /// @}
   };
 } //namespace TAO_PG
 

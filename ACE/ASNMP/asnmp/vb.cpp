@@ -77,9 +77,7 @@ Vb::~Vb()
 }
 
 
-//--------------[ Vb::valid() ]-----------------------------------------
-// returns validity of a Vb object
-// must have a valid oid and value
+/// Return whether this variable binding has a valid OID and value.
 int Vb::valid () const
 {
    if ( iv_vb_oid_.valid() && (iv_vb_value_ && iv_vb_value_->valid()) )
@@ -348,7 +346,7 @@ SmiUINT32 Vb::get_syntax ()
   }
 }
 
-// return the printabel value
+/// Return the printable value.
 char const *Vb::to_string_value ()
 {
   if (iv_vb_value_)

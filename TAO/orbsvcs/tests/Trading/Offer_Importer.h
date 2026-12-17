@@ -27,6 +27,7 @@ public:
   // bootstrapped-to trader.
 
 private:
+  /// Query the bootstrapped trader using the supplied policies.
   void perform_queries_with_policies (TAO_Policy_Creator const & policy_manager);
 
   /// Display query results.

@@ -109,6 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       test_impl (orb.in (),
                       current.in ()),
                       -1);
+      // The servant var owns this reference; test_i is borrowed by the POA calls below.
       PortableServer::ServantBase_var safe (test_i);
 
       PortableServer::ObjectId_var id;

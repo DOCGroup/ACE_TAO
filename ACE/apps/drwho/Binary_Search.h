@@ -55,6 +55,7 @@ public:
   static int name_compare (const void *, const void *);
 
 protected:
+  /// Borrowed iterator into sorted_record_.
   Protocol_Record **current_ptr_ {};
   int current_index_ {};
 

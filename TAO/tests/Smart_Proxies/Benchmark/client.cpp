@@ -128,6 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           Smart_Test_Factory,
                           -1);
 
+          // The factory registers itself and is owned by the proxy adapter.
           ACE_UNUSED_ARG (test_factory);
         }
 

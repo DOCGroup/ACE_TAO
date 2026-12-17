@@ -57,7 +57,7 @@ public:
   /// @}
 
 private:
-  /// Stack of properties.
+  /// Manually linked properties; owned here only when delete_properties_ is true.
   TAO_RT_Transport_Descriptor_Property *property_list_ {};
 
   /// Flag to delete properties.

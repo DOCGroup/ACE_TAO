@@ -33,8 +33,8 @@ public:
   /// Default constructor.
   ACE_TS_Server_Handler (ACE_Thread_Manager * = nullptr);
 
-  /// Activate this instance of the <ACE_TS_Server_Handler> (called by the
-  /// <ACE_Strategy_Acceptor>).
+  /// Activate this instance of @c ACE_TS_Server_Handler (called by the
+  /// @c ACE_Strategy_Acceptor).
   int open (void * = nullptr) override;
 
 protected:
@@ -69,12 +69,13 @@ protected:
   /// Return the underlying <ACE_HANDLE>.
   ACE_HANDLE get_handle () const override;
 
-  /// Callback method invoked by the <ACE_Reactor> when client events
+  /// Callback method invoked by the @c ACE_Reactor when client events
   /// arrive.
   int handle_input (ACE_HANDLE) override;
 
   /// Enable clients to limit the amount of time they wait.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
+  /// @}
 
 private:
   /// Cache request from the client.

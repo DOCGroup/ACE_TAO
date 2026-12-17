@@ -123,6 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //target->tick();
       //target->tock();
 
+      // The POA borrows this stack servant until orb->run() returns.
       Middle_i middle (orb.in (), target.in ());
       if (middle.parse_args (argc, argv))
         {

@@ -35,6 +35,7 @@ public:
 
   // = The CosEventComm::PushSupplier methods
 
+  /// The skeleton method.
   void disconnect_push_supplier () override;
   // The skeleton methods.
 

@@ -296,9 +296,8 @@ public:
 
   ~ACE_Reactive_Strategy () override;
 
-  // = Factory method.
-  /// Activate the @a svc_handler by registering it with the <Reactor>
-  /// and then calling it's <open> hook.
+  /// Activate the @a svc_handler by registering it with the @c Reactor
+  /// and then calling it's @c open hook.
   int activate_svc_handler (SVC_HANDLER *svc_handler,
                             void *arg = nullptr) override;
 
@@ -634,7 +633,8 @@ public:
 
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;
@@ -669,7 +669,8 @@ public:
 
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;

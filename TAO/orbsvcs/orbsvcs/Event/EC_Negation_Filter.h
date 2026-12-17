@@ -63,6 +63,7 @@ public:
   virtual int add_dependencies (RtecEventComm::EventHeader const& header,
                                 TAO_EC_QOS_Info const &qos_info) override;
 
+  /// @}
 private:
   /// The child
   TAO_EC_Filter* child_;

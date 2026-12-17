@@ -579,6 +579,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -628,6 +629,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -678,6 +680,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{

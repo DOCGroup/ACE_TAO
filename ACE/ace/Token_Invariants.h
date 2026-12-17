@@ -52,6 +52,7 @@ public:
 
   /// Copy.
   ACE_Mutex_Invariants &operator= (ACE_Mutex_Invariants const &rhs) = default;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -94,6 +95,7 @@ public:
 
   /// Copy.
   ACE_RWLock_Invariants &operator= (ACE_RWLock_Invariants const &rhs) = default;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -133,6 +135,7 @@ public:
 
   /// Updates internal database.
   void releasing (ACE_Token_Proxy const *proxy);
+  /// @}
 
   // = Explicit methods.  These to not require actual proxies in order
   // to test a scenario.
@@ -154,6 +157,7 @@ public:
 
   /// Updates internal database.
   void rwlock_releasing (ACE_TCHAR const *token_name);
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;

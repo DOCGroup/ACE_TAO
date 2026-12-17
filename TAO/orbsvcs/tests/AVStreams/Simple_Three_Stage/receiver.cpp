@@ -2,6 +2,7 @@
 #include "ace/Get_Opt.h"
 #include <memory>
 
+// Borrowed from the receiver's unique_ptr while the ORB processes stream callbacks.
 static FILE *output_file {};
 // File handle of the file into which received data is written.
 

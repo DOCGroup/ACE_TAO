@@ -55,8 +55,10 @@ public:
   virtual void run_test ();
   // The actual implementation of the test
 
-  // = The Task_Base methods
+  /// @name ACE_Task_Base methods
+  /// @{
   int svc () override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

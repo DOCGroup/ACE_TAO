@@ -23,6 +23,7 @@ public:
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
 
+  /// Entry point into this task.
   int put (ACE_Message_Block *msg,
            ACE_Time_Value * = nullptr) override;
   // Entry point into this task.

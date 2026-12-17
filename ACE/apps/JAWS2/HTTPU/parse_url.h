@@ -54,6 +54,7 @@ private:
   void set_port_from_scheme ();
 
 private:
+  /// Owns the buffer; the remaining string members point into it.
   char *url_;
 
   char const *scheme_;

@@ -10,6 +10,7 @@ Hello::get_any (CORBA::Any const & the_any)
 {
   CORBA::Any *retval {};
 
+  // The caller takes ownership of this newly allocated Any.
   ACE_NEW_THROW_EX (retval,
                     CORBA::Any (the_any),
                     CORBA::NO_MEMORY ());

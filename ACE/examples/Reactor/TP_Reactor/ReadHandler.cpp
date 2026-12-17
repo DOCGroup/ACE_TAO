@@ -152,6 +152,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
 int ReadHandler::handle_close(ACE_HANDLE, ACE_Reactor_Mask) {
   ACE_TRACE("ReadHandler::handle_close(ACE_HANDLE, ACE_Reactor_Mask)");
 
+    // The reactor close callback deletes this self-owned handler.
     delete this;
     return 0;
 }

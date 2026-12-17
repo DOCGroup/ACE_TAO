@@ -17,6 +17,8 @@
 /// The various config files have the same effect of loading 5
 /// new service objects.
 
+/// Returns the service configuration filename for the current character
+/// encoding. The files all load the same five service objects.
 ACE_TCHAR const *
 file_Service_Config_Test ()
 {

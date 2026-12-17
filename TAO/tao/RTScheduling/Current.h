@@ -146,6 +146,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
 
 private:
   RTCORBA::Current_var rt_current_;
+  /// Borrowed from the ORB; the ORB owns the core.
   TAO_ORB_Core* orb_ {};
   DT_Hash_Map dt_hash_;
 };
@@ -267,6 +268,7 @@ public:
 
 private:
   RTScheduling::Scheduler_var scheduler_;
+  /// Borrowed from the ORB; the ORB owns the core.
   TAO_ORB_Core* orb_ {};
   RTScheduling::Current::IdType guid_ {};
   CORBA::String_var name_;
@@ -276,6 +278,7 @@ private:
   /// Links this context to the prior TSS context; cleanup_current manages the
   /// allocated contexts in this chain.
   TAO_RTScheduler_Current_i* previous_current_ {};
+  /// Borrowed from the enclosing TAO_RTScheduler_Current.
   DT_Hash_Map* dt_hash_ {};
 };
 
@@ -303,6 +306,7 @@ public:
   int svc () override;
 
 private:
+  /// The ORB outlives a spawned scheduling task.
   TAO_ORB_Core* orb_ {};
   TAO_RTScheduler_Current_i* current_ {};
   RTScheduling::ThreadAction_var start_;

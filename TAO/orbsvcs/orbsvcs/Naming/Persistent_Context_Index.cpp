@@ -161,6 +161,7 @@ TAO_Persistent_Context_Index::init (size_t context_size)
   else
     // CASE 2:Recreate all Naming Contexts.
     {
+      // CASE 2:Recreate all Naming Contexts.
       status = recreate_all ();
     }
 

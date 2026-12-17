@@ -32,6 +32,7 @@ public:
   Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor &&) = delete;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
   // Canonical name of the interceptor.
 
@@ -67,6 +68,7 @@ public:
   Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor &&) = delete;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
   // Canonical name of the interceptor.
 
@@ -102,6 +104,7 @@ public:
   Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
   // Canonical name of the interceptor.
 
@@ -137,6 +140,7 @@ public:
   Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor &&) = delete;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
   // Canonical name of the interceptor.
 

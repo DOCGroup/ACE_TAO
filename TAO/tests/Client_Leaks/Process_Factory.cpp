@@ -22,6 +22,7 @@ Process_Factory::create_new_process ()
                     Startup_Callback,
                     CORBA::NO_MEMORY ());
 
+  // The servant var owns the callback until the POA deactivates it.
   PortableServer::ServantBase_var owner_transfer (startup_callback_impl);
 
   CORBA::Object_var poa_object =

@@ -142,7 +142,7 @@ protected:
   /// multiple @c remove calls, e.g., explicitly and implicitly in the
   /// destructor.  This flag isn't protected by a lock, so make sure
   /// that you don't have multiple threads simultaneously calling
-  /// <remove> on the same object, which is a bad idea anyway...
+  /// @c remove on the same object, which is a bad idea anyway...
   bool removed_ {};
 
   /// Keeps track of whether to unlink the underlying file in the

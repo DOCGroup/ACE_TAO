@@ -154,9 +154,11 @@ class RedGreen_Test
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
+  /// Non-owning pointers; their references are held by the POA.
   RedGreen_Test_StructuredPushConsumer* normal_consumer_ {};
   RedGreen_Test_StructuredPushConsumer* slow_consumer_ {};
 
+  /// Non-owning pointer; its reference is held by the POA.
   RedGreen_Test_StructuredPushSupplier* supplier_ {};
 };
 
@@ -184,7 +186,7 @@ public:
   /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
@@ -255,10 +257,10 @@ public:
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent& event);
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 

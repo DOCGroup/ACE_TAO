@@ -28,6 +28,7 @@ Server<Servant>::~Server ()
 
 // Parse the command-line arguments and set options.
 
+/// Parses command-line arguments and sets the options.
 template <class Servant> int
 Server<Servant>::parse_args ()
 {

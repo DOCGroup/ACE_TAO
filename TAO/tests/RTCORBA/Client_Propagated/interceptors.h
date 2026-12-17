@@ -49,6 +49,7 @@ public:
 private:
   const char *myname_;
 
+  /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
   CORBA::String_var orb_id_;
   // The ID of the ORB where this interceptor was created, usually
   // obtained from the ORBInitInfo

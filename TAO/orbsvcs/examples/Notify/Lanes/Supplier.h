@@ -58,10 +58,13 @@ protected:
         CosNotification::EventTypeSeq const & added,
         CosNotification::EventTypeSeq const& removed) override;
 
-  // = StructuredPushSupplier method
+  /// @name StructuredPushSupplier method
+  /// @{
   void disconnect_structured_push_supplier () override;
-  /// = Data members
+  /// @}
 
+  /// @name Data members
+  /// @{
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
 
@@ -77,7 +80,7 @@ protected:
   // The ORB that we use.
   CORBA::ORB_var orb_;
 
-  // The Supplier Admin
+  /// The Supplier Admin.
   CosNotifyChannelAdmin::SupplierAdmin_var admin_ {};
 
   /// Lock to serialize internal state.
@@ -88,6 +91,7 @@ protected:
 
   /// Number of consumers connected.
   int consumer_count_ {};
+  /// @}
 };
 
 #include /**/ "ace/post.h"

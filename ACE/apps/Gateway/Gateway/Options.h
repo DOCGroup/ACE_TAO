@@ -25,7 +25,7 @@
 class ACE_Svc_Export Options
 {
 public:
-  // = Options that can be enabled/disabled.
+  /// Options that can be enabled or disabled.
   enum
   {
     /// Threading strategies.
@@ -70,7 +70,8 @@ public:
   ACE_Lock_Adapter<ACE_SYNCH_MUTEX> *locking_strategy () const;
 
   /// Set the locking strategy used for serializing access to the
-  /// reference count in <ACE_Message_Block>.
+  /// reference count in @c ACE_Message_Block.
+  /// Takes ownership of the supplied strategy.
   void locking_strategy (ACE_Lock_Adapter<ACE_SYNCH_MUTEX> *);
 
   /// Number of seconds after connection establishment to report

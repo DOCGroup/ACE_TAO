@@ -631,7 +631,7 @@ private:
   /// Status of operation (-1 means failure, >= 0 means success).
   int status_ {};
 
-  /// Type of error that occurred (see <sys/errno.h>).
+  /// Type of error that occurred (see @c sys/errno.h).
   int errnum_ {};
 
   /// Line number where the error occurred.
@@ -756,9 +756,11 @@ private:
 
   //friend void ACE_OS::cleanup_tss (const u_int);
 
-  // = Disallow these operations.
+  /// @name Disabled copy operations
+  /// @{
   ACE_Log_Msg &operator= (ACE_Log_Msg const &);
   ACE_Log_Msg (ACE_Log_Msg const &);
+  /// @}
 };
 
 #ifdef ACE_LACKS_VA_FUNCTIONS
@@ -777,19 +779,19 @@ class ACE_Export ACE_Log_Formatter
 public:
   ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt);
 
-  // Notes:
-  // - ACE_OS::snprintf() is assumed to work.  The fallback to ACE_OS::sprintf()
-  ///  is not implemented.
-  // - Other than special cases (listed below), the names of the parameters
-  //   indicate which formatters they are used for (pct_c => %c).
-  // - size_t (%B), ssize_t (%b), and time_t (%:) will use one of the
-  //   other overloads (int, INT64, UINT64) depending on the platform.
-  // - ACE_HANDLE (%H) is formatted as a pointer on Windows and as an int on
-  //   other platforms.
-  // - %*s (etc) uses the int or uint overloads for the size argument.
-  // - No support for ACE_USES_WCHAR has been attempted.
-  // - Not all platform-specific features from the varargs implementation have
-  //   been ported over to this implementation.
+  /// @note
+  /// - ACE_OS::snprintf() is assumed to work.  The fallback to ACE_OS::sprintf()
+  ///   is not implemented.
+  /// - Other than special cases (listed below), the names of the parameters
+  ///   indicate which formatters they are used for (pct_c => %c).
+  /// - size_t (%B), ssize_t (%b), and time_t (%:) will use one of the
+  ///   other overloads (int, INT64, UINT64) depending on the platform.
+  /// - ACE_HANDLE (%H) is formatted as a pointer on Windows and as an int on
+  ///   other platforms.
+  /// - %*s (etc) uses the int or uint overloads for the size argument.
+  /// - No support for ACE_USES_WCHAR has been attempted.
+  /// - Not all platform-specific features from the varargs implementation have
+  ///   been ported over to this implementation.
 
   ACE_Log_Formatter &operator, (int pct_adiRS);
 

@@ -27,6 +27,7 @@ public:
   void method (CORBA::ULong request_number) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB.

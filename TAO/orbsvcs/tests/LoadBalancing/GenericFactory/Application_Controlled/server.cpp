@@ -21,6 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (lb_server.create_object_group () == -1)
         return 1;
 
+      // ServantBase_var takes ownership; these raw pointers are borrowed aliases.
       Basic *basic_servant1 {};
       Basic *basic_servant2 {};
       Basic *basic_servant3 {};

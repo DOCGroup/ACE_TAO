@@ -38,8 +38,8 @@ class Custom_Handler
         virtual int on_timeout (ACE_Time_Value const &current_time, void const *arg);
 
     private:
-        // Store the expected time of expiration, it is used to print a nice
-        // message saying how much delay was at the actual expiration time.
+        /// Store the expected time of expiration, it is used to print a nice
+        /// message saying how much delay was at the actual expiration time.
         ACE_Time_Value expires_ {};
 
         // Store an "id" for the Handler, which is only use to print better
@@ -68,7 +68,7 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall const &) = delete;
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
 
-        // This method is called when a timer is registered.
+        /// This method is called when a timer is registered.
         int registration (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
 
         /// This method is called before the timer expires.

@@ -54,7 +54,7 @@ public:
   TAO_Offer_Database ();
   ~TAO_Offer_Database ();
 
-  /// Add an offer of type @ type and generate a CosTrading::OfferId
+  /// Take ownership of an offer of type @ type and generate a CosTrading::OfferId
   /// for it. Returns 0 on failure.
   CosTrading::OfferId insert_offer (char const *type, CosTrading::Offer* offer);
 
@@ -83,6 +83,8 @@ public:
     LOCK_TYPE lock_;
   };
 
+  /// The database explicitly manages the lifetime of each map entry.
+  /// Entries are stored by pointer because they contain noncopyable locks.
   using Offer_Database = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                                   Offer_Map_Entry*,
                                                   ACE_Hash<CORBA::String_var>,

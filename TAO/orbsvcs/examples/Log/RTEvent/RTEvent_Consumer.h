@@ -38,14 +38,17 @@ public:
 
   // = The RtecEventComm::PushConsumer methods
 
+  /// The skeleton methods.
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
   // The skeleton methods.
 
 private:
+  /// Number of events received.
   CORBA::ULong event_count_ {};
   // Keep track of the number of events received.
 
+  /// The orb, just a pointer because the ORB does not outlive the run() method.
   CORBA::ORB_ptr orb_ {};
   // The orb, just a pointer because the ORB does not outlive the
   // run() method...

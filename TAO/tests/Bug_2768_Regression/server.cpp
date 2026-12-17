@@ -39,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      //get the root poa
+      // Get the root POA.
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var oid =
       PortableServer::string_to_ObjectId ("Messenger");
 
-      //activate the object for the given id
+      // The POA borrows this stack servant for the lifetime of the event loop.
       Messenger_i messenger (orb.in ());
       poa->activate_object_with_id (oid.in (), std::addressof (messenger));
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());

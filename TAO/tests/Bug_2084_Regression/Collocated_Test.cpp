@@ -89,6 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       argc = orb_args.argc ();
       for (int i = 1; i < argc; ++i)
         {
+          // ACE_ARGV owns the copied arguments; its indexed accessor is const.
           argv[i] = const_cast<ACE_TCHAR*> (orb_args[i]);
         }
       ACE_Argv_Type_Converter catc (argc, argv);

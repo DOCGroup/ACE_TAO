@@ -77,7 +77,8 @@ public:
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
 
-  // UIPMC Additions - Begin
+  /// @name UIPMC additions
+  /// @{
   ACE_INET_Addr const &addr () const;
 
   void addr (ACE_INET_Addr const &addr);
@@ -100,7 +101,7 @@ protected:
   /// This is always the local address for the connector.
   ACE_INET_Addr local_addr_;
 
-  // Should we listen on all interfaces
+  /// Should we listen on all interfaces?
   bool listen_on_all_ {};
 
   /// Which interfaces are to be listening for the group address
@@ -112,7 +113,7 @@ protected:
    */
   int release_os_resources () override;
   int handle_write_ready (ACE_Time_Value const *timeout) override;
-  //@}
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

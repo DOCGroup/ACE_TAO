@@ -37,6 +37,7 @@ private:
   // Compiled representation of the regular expression (see
   // regexpr(3g)).
 
+  /// Object reference for the consumer.
   Event_Comm::Consumer_ptr consumer_ {};
   // Object reference for the <Event_Comm::Consumer>.
 };

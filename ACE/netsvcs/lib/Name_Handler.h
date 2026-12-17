@@ -59,7 +59,8 @@ public:
   int open (void * = nullptr) override;
 
 protected:
-  // = Helper routines for the operations exported to clients.
+  /// @name Helper routines for the operations exported to clients.
+  /// @{
 
   /// Give up waiting (e.g., when a timeout occurs or a client shuts
   /// down unexpectedly).
@@ -82,8 +83,7 @@ protected:
   /// Special kind of reply
   virtual int send_request (ACE_Name_Request &);
 
-  // = Demultiplexing hooks.
-  /// Return the underlying <ACE_HANDLE>.
+  /// Return the underlying @c ACE_HANDLE.
   ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the @c ACE_Reactor when client events
@@ -92,6 +92,7 @@ protected:
 
   /// Enable clients to limit the amount of time they wait for a name.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
+  /// @}
 
   /// Ensure dynamic allocation...
   ~ACE_Name_Handler ();
@@ -114,6 +115,7 @@ private:
     // A member function pointer that serves as a factory to create a
     // request that is passed back to the client.
 
+    /// Name of the operation we're dispatching (used for debugging).
     char const *description_;
     // Name of the operation we're dispatching (used for debugging).
   };

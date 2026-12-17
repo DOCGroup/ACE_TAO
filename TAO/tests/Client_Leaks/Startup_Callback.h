@@ -15,15 +15,17 @@ public:
   Startup_Callback &operator= (Startup_Callback const &) = delete;
   Startup_Callback &operator= (Startup_Callback &&) = delete;
 
-  /// Return 1 if the process has started already
+  /// Return true if the process has started already
   /**
    * If the process has started then @c the_process returns the object
    * reference for the new process
    */
   int process_has_started (Test::Process_out the_process);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void started (Test::Process_ptr the_process) override;
+  /// @}
 
 private:
   /// Synchronize changes to the internal data

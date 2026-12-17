@@ -35,14 +35,18 @@ public:
   Logging_Handler &operator= (Logging_Handler const &) = delete;
   Logging_Handler &operator= (Logging_Handler &&) = delete;
 
-  // = Hooks for opening and closing handlers.
+  /// @name Hooks for opening and closing handlers
+  /// @{
   int open (void *) override;
+  /// @}
 
 protected:
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_input (ACE_HANDLE) override;
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;
+  /// @}
 
 private:
   char peer_name_[MAXHOSTNAMELEN + 1];

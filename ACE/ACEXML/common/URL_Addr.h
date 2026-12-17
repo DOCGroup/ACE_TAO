@@ -115,7 +115,7 @@ private:
   /// <addr_to_string> method.
   ACEXML_Char *addr_string_;
 
-  /// Current length of the <addr_string_>
+  /// Current length of @c addr_string_.
   size_t addr_string_len_ {};
 };
 

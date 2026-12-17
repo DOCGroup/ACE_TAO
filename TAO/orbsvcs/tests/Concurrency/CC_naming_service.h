@@ -69,7 +69,7 @@ private:
   /// factory pointer for the lock set.
   CosConcurrencyControl::LockSetFactory_var factory_ {};
 
-  /// The instance of the naming service object
+  /// Borrowed pointer; lifetime is controlled by CC_Client or the function-local fallback.
   static CC_naming_service *instance_;
 };
 #endif /* !defined (_CC_NAMING_SERVICE_H_) */

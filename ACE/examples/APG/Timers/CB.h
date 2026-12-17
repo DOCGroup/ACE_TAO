@@ -21,7 +21,7 @@ public:
   // Get the timer id.
   long getID ();
 
-  // Handle the timeout.
+  /// Handle the timeout.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
   int handle_close (ACE_HANDLE handle,

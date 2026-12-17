@@ -43,10 +43,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                           ACE_Log_Msg::PROCESS);
             }
 
-          // Calling ACE_SVC_INVOKE to create a new Service_Object.
-          // Stash the newly created Service_Object into an
-          // ACE_Service_Object_Ptr which is an <auto_ptr> specialized
-          // for ACE_Service_Object.
+          // Create each statically linked service under scoped ownership;
+          // ACE_Service_Object_Ptr calls fini() and deletes it on scope exit.
 
           ACE_TCHAR *l_argv[3];
           ACE_TCHAR name_port[] =

@@ -73,7 +73,7 @@ public:
                  u_long flags = 0,
                  ACE_QoS_Session *qos_session = nullptr);
 
-  // = Data transfer routines.
+  /// @}
 
   /// Send <buffer_count> worth of @a buffers to @a addr using overlapped
   /// I/O (uses <WSASentTo>).  Returns 0 on success.
@@ -85,7 +85,7 @@ public:
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
-  /// Send an @a n byte @a buf to the datagram socket (uses <WSASentTo>).
+  /// Send @a n bytes from @a buf to the datagram socket (uses @c WSASendTo()).
   ssize_t send (void const *buf,
                 size_t n,
                 ACE_Addr const &addr,

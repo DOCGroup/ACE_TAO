@@ -459,18 +459,22 @@ protected:
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Called when service is linked.
 
+  /// Called when service is unlinked.
   int fini () override;
   // Called when service is unlinked.
 
+  /// Called to determine info about the service.
   int info (ACE_TCHAR **strp, size_t length) const override;
   // Called to determine info about the service.
 
+  /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
   // Factory that always returns the <handler_>.
 
   // = Scheduling hooks.
   int suspend () override;
   int resume () override;
+  /// @}
 
 private:
   /// Parse svc.conf arguments.

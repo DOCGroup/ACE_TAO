@@ -45,6 +45,7 @@ public:
 
   CORBA::Long ctestfn (CORBA::Long size, ctest::UCSeq_out data) override
   {
+    // The out argument takes ownership of the sequence allocation.
     data = new ctest::UCSeq;
 
     data->length (size);
@@ -95,6 +96,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       ctest_impl (orb.in ()),
                       1);
+      // ServantBase_var takes ownership; hello_impl is a non-owning alias after this transfer.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var id =

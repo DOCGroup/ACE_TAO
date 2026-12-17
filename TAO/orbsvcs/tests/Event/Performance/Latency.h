@@ -34,9 +34,11 @@ public:
 
 private:
   /// Roundtrip delays are recorded here
+  /// Non-owning; the history outlives this servant.
   ACE_Sample_History *history_;
 
   /// Use this mutex to synchronize access to history_
+  /// Non-owning; the mutex outlives this servant.
   TAO_SYNCH_MUTEX *mutex_;
 
   /// Number of messages yet to be received

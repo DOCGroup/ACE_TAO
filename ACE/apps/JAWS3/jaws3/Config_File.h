@@ -24,7 +24,8 @@ class JAWS_Config_File_Impl;
 class JAWS_Export JAWS_Config_File
 {
 public:
-  // = Initialization
+  /// @name Initialization
+  /// @{
 
   JAWS_Config_File (ACE_TCHAR const *config_file,
                     ACE_TCHAR const *config_dir = "./");
@@ -34,8 +35,11 @@ public:
   JAWS_Config_File &operator= (JAWS_Config_File &&) = delete;
   // Parse the specified <config_file> in the <config_dir>.
 
-  // = Searching
+  /// @}
+  /// @name Searching
+  /// @{
 
+  /// Finds the value associated with @c key.
   int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
   // Find the <value> associated with <key>.
 

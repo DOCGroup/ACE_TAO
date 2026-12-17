@@ -201,10 +201,10 @@ protected:
   /// Receiver endpoint strategy.
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed receiver MMDevice servant.
   TAO_MMDevice *distributer_receiver_mmdevice_ {};
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed sender MMDevice servant.
   TAO_MMDevice *distributer_sender_mmdevice_ {};
 
   //// The name of the sender to connect to.
@@ -213,11 +213,10 @@ protected:
   //// Our name.
   ACE_CString distributer_name_;
 
-  //// Flag to know when we are done.
+  /// Whether all streams have been destroyed.
   bool done_ {};
 
-  //// Number of active streams. When a stream is disconnected this
-  //// count is decremented.
+  /// Number of active streams.
   int stream_count_ {};
 
   /// Signal handler registered with the reactor.

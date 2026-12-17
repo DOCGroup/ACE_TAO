@@ -15,7 +15,7 @@ public:
   Hello (Hello &&) = delete;
   Hello &operator= (Hello &&) = delete;
 
-  // = The skeleton methods
+  /// The skeleton methods
   char *get_string (::CORBA::Long valuea, char const *inputa, ::CORBA::Long valueb, char const *inputb) override;
 
   void shutdown () override;

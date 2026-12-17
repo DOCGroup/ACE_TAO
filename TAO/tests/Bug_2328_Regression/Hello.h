@@ -20,6 +20,7 @@ public:
   char *get_string (char const *A, char const *B, char const *C) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

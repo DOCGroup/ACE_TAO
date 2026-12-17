@@ -151,7 +151,7 @@ private:
   /// Message block into which data is read from a file and then sent.
   ACE_Message_Block mb_;
 
-  /// Protocol object corresponding to the transport protocol selected.
+  /// Borrowed from AVStreams transport setup; this object does not own it.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
   int eof_;

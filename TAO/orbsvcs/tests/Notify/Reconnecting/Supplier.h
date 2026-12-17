@@ -166,6 +166,7 @@ class Supplier_Main
   ReconnectionCallback_i reconnection_callback_;
 
   bool reconnecting_ {};
+  /// @}
 };
 
 

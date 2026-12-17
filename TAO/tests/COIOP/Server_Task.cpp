@@ -42,6 +42,7 @@ Server_Task::svc ()
                             ACE_Thread::self ()),
                      1);
 
+     // The servant var owns the implementation while the POA uses it.
      PortableServer::ServantBase_var owner_transfer (hello_impl);
 
      PortableServer::ObjectId_var id =

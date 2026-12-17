@@ -9,6 +9,7 @@ int test_orb (CORBA::ORB_ptr orb)
   POA_TestModule::test* test {};
   ACE_NEW_RETURN (test,
                   test_i, 1);
+  // Transfer ownership of the servant to the CORBA var.
   PortableServer::ServantBase_var const safe (test);
 
   CORBA::Object_var object = test->_this ();

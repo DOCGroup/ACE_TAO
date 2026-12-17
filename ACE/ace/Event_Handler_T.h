@@ -86,7 +86,7 @@ public:
                        SET_HANDLE set_handle = nullptr,
                        IO_HANDLER except = nullptr);
 
-  /// Close down and delete the <op_handler>
+  /// Close down and delete the @c op_handler
   ~ACE_Event_Handler_T () override;
 
   // = Override all the ACE_Event_Handler methods.
@@ -170,6 +170,7 @@ protected:
   // = Get/set underlying handle.
   SET_HANDLE set_handle_;
   GET_HANDLE get_handle_;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

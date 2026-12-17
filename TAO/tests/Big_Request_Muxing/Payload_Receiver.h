@@ -16,11 +16,13 @@ public:
   Payload_Receiver (Payload_Receiver &&) = delete;
   Payload_Receiver &operator= (Payload_Receiver &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void more_data (Test::Payload const &payload,
                   CORBA::Boolean maybe_lost) override;
 
   void ping () override;
+  /// @}
 
   int count (bool maybe_lost = false) const;
 

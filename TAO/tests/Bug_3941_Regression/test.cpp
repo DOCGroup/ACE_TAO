@@ -12,12 +12,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (ev0_fac,
                       test::event0_init,
                       -1);
+      // The var takes ownership of the factory's initial reference.
       CORBA::ValueFactoryBase_var const ev0_fac_owner (ev0_fac);
 
       test::event1_init *ev1_fac {};
       ACE_NEW_RETURN (ev1_fac,
                       test::event1_init,
                       -1);
+      // The var takes ownership of the factory's initial reference.
       CORBA::ValueFactoryBase_var const ev1_fac_owner (ev1_fac);
 
       orb->register_value_factory (ev0_fac->tao_repository_id (), ev0_fac);

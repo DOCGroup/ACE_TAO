@@ -103,9 +103,11 @@ public:
   bool is_local () override;
   // Override the base class method.
 
+  /// @name Base type ownership accessors
+  /// @{
   bool owns_base_type () const;
   void owns_base_type (bool val);
-  // Sometimes this has to be accessed or managed from outside.
+  /// @}
 
   void dump (ACE_OSTREAM_TYPE &o) override;
 

@@ -36,7 +36,7 @@ public:
   void join (Federated_Test::Peer_ptr peer) override;
 
   PortableServer::POA_ptr _default_POA () override;
-  //@}
+  /// @}
 
 private:
   /// Synchronize access to the internal data

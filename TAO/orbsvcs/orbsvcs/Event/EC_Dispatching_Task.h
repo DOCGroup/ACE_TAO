@@ -71,6 +71,7 @@ public:
                                  RtecEventComm::PushConsumer_ptr consumer,
                                  RtecEventComm::EventSet& event) override;
 
+  /// @}
 protected:
   int queue_full_action_return_value_;
 };

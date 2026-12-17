@@ -1209,6 +1209,7 @@ Sender::open (ACE_HANDLE handle, ACE_Message_Block &)
           else
             // Start an asynchronous read
             {
+              // Start an asynchronous read
               this->initiate_read_file ();
             }
         }

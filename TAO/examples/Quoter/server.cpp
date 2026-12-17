@@ -63,7 +63,7 @@ Quoter_Server::init (int argc,
                             -1);
         }
 
-      // Copy them, because parse_args expects them there.
+      // ORB_init removes ORB options, so preserve only the remaining app args.
       this->argc_ = argc;
       int i;
 

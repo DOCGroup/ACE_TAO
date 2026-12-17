@@ -25,9 +25,11 @@ public:
     TEST_WRITELOCK
   };
 
+  /// Initializes the baseline test.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Standard initializing method for Baseline Test.
 
+  /// Parses arguments from the service configuration.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Acquires the lock type selected for the test.
@@ -115,6 +117,7 @@ private:
   int current_yield_method_;
   // yield or sleep.
 
+  /// Number of iterations completed in the current round.
   size_t current_iteration_ {};
   // Number of iteration.
 
@@ -146,6 +149,7 @@ public:
   // we test the performance of try lock.
 
 private:
+  /// The service repository owns the test object; this pointer is non-owning.
   Baseline_Test_Base *current_test_ {};
   ACE_Barrier get_lock_;
   ACE_Barrier let_go_lock_;

@@ -43,6 +43,7 @@ public:
   // Run the event-loop for the event server.
 
 private:
+  /// Handle input when the user types something on stdin to stop the program.
   int handle_input (ACE_HANDLE handle) override;
   // Hook method called back when a user types something into the
   // STDIN in order to shut down the program.
@@ -116,13 +117,14 @@ Event_Server::configure_stream ()
   Peer_Router_Context *src {};
   // Create the <Supplier_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Supplier_Router> Module.
+  // <Supplier_Router> Module; the router tasks manage its lifetime through
+  // the context's explicit reference count.
   ACE_NEW_RETURN (src,
                   Peer_Router_Context (Options::instance ()->supplier_port ()),
                   -1);
 
   MT_Module *srm {};
-  // Create the <Supplier_Router> module.
+  // ACE_Module owns both tasks with its default M_DELETE policy.
   ACE_NEW_RETURN (srm,
                   MT_Module
                   (ACE_TEXT ("Supplier_Router"),
@@ -142,7 +144,8 @@ Event_Server::configure_stream ()
   Peer_Router_Context *crc {};
   // Create the <Consumer_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Consumer_Router> Module.
+  // <Consumer_Router> Module; the router tasks manage its lifetime through
+  // the context's explicit reference count.
   ACE_NEW_RETURN (crc,
                   Peer_Router_Context (Options::instance ()->consumer_port ()),
                   -1);

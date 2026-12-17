@@ -68,14 +68,14 @@ namespace Kokyu
   {
     Priority_t preemption_priority_ {};
 
-    // OS priority of the dispatching thread associated with the queue
+    /// OS priority of the dispatching thread associated with the queue.
     Priority_t thread_priority_ {};
 
     // type of dispatching queue
     Dispatching_Type_t dispatching_type_;
 
-    //allocator to be used for dynamic memory allocation. If each
-    //thread gets its own memory pool, contention will be less
+    /// Borrowed allocator for dynamic memory; it must outlive tasks using this configuration.
+    /// A separate allocator per thread can reduce contention.
     ACE_Allocator *allocator_ {};
 
     Reordering_Queue_Attributes reordering_flags_;

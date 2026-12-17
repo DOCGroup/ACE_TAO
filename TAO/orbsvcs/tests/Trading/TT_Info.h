@@ -33,6 +33,7 @@ public:
   public:
     Remote_Output () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
     // Method to test that the importer received a valid reference to
@@ -45,6 +46,7 @@ public:
   public:
     Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
     // Method to test that the importer received a valid reference to
@@ -57,6 +59,7 @@ public:
   public:
     Plotter () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
     // Method to test that the importer received a valid reference to
@@ -69,6 +72,7 @@ public:
   public:
     File_System () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
     // Method to test that the importer received a valid reference to
@@ -81,6 +85,7 @@ public:
   public:
     PostScript_Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
     // Method to test that the importer received a valid reference to

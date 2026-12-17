@@ -70,10 +70,12 @@ public:
   Progress_i (Progress_i &&) = delete;
   Progress_i &operator= (Progress_i &&) = delete;
 
-  // = The Progress methods.
+  /// @name Progress methods
+  /// @{
   void sent_request (CORBA::Long id) override;
   void recv_reply (CORBA::Long id) override;
   CORBA::Long bind (Peer_ptr a_peer) override;
+  /// @}
 
 private:
   /// Display the graphics...

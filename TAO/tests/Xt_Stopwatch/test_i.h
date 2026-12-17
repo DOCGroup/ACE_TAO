@@ -25,18 +25,21 @@ public:
   Stopwatch_imp (Stopwatch_imp &&) = delete;
   Stopwatch_imp &operator= (Stopwatch_imp &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Stopwatch methods
+  /// @{
   void start () override;
 
   void stop () override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB
   CORBA::ORB_var orb_ {};
 
   /// Hold the timer object...
+  /// Non-owning; the servant uses the server's timer.
   Timer_imp *timer_ {};
 };
 

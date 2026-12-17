@@ -20,16 +20,16 @@ public:
 
   int open (void *) override; // Initialization hook method.
 
-  // Entry point into the <AC_Output_Handler>.
+  /// Entry point into the @c AC_Output_Handler.
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
 protected:
   AC_CLD_Connector *connector_ {};
 
-  // Handle disconnects from the logging server.
+  /// Handle disconnects from the logging server.
   int handle_input (ACE_HANDLE handle) override;
 
-  // Hook method forwards log records to server logging daemon.
+  /// Hook method forwards log records to server logging daemon.
   int svc () override;
 
   // Send the buffered log records using a gather-write operation.
@@ -45,7 +45,7 @@ public:
   int close (u_long = 0) override; // Shutdown hook method.
 
 protected:
-  // Reactor hook methods.
+  /// Reactor hook methods.
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = 0) override;

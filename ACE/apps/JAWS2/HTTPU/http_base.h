@@ -60,6 +60,7 @@ protected:
 
 protected:
   int status_;
+  /// Owns the buffer allocated by ACE_OS::strdup.
   char *line_;
   int deliver_state_;
   int no_headers_;

@@ -15,12 +15,14 @@ public:
   Test_i &operator= (Test_i &&) = delete;
   // ctor
 
-  // = The Test methods.
+  /// @name Test operations
+  /// @{
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

@@ -57,6 +57,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.
@@ -101,6 +102,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.

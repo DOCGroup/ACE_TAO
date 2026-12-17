@@ -23,7 +23,8 @@ public:
   Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
-  // = Hook methods inherited from the <ACE_Event_Handler>.
+  /// @name ACE_Event_Handler hook methods
+  /// @{
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_timeout (const ACE_Time_Value & tv,
@@ -65,6 +66,7 @@ int
 Dgram_Endpoint::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   this->endpoint_.close ();
+  // The registered handler's lifetime is transferred to this close callback.
   delete this;
   return 0;
 }

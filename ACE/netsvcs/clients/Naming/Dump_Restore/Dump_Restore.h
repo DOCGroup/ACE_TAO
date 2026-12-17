@@ -25,6 +25,7 @@ public:
   Dump_Restore &operator= (Dump_Restore const &) = delete;
   Dump_Restore &operator= (Dump_Restore &&) = delete;
 
+  /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 
@@ -79,6 +80,7 @@ private:
   FILE *infile_;
   // input file
 
+  /// Borrowed from ns_context_.
   ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 };

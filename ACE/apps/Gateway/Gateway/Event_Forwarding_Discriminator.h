@@ -36,8 +36,8 @@ public:
   int find (Event_Key event, Consumer_Dispatch_Set *&cds);
 
 public:
-  /// Map that associates <Event_Key>s (external ids) with
-  /// <Consumer_Dispatch_Set> *'s <internal IDs>.
+  /// Associates event keys with owned dispatch sets. Sets are deleted
+  /// when unbound or when the discriminator is destroyed.
   ACE_Map_Manager<Event_Key, Consumer_Dispatch_Set *, ACE_Null_Mutex> map_;
 };
 

@@ -15,11 +15,13 @@ public:
   AMI_Manager &operator= (AMI_Manager &&) = delete;
   // Constructor
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start_workers (CORBA::Short worker_count,
                       CORBA::Long milliseconds,
                       Test::Controller_ptr controller) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB used to shut down the application.
@@ -38,6 +40,7 @@ public:
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
 
+  /// Run the worker thread.
   int svc () override;
   // The service method
 

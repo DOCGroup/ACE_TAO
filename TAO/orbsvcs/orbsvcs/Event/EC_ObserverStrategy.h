@@ -156,6 +156,7 @@ public:
 
     /// The observer
     RtecEventChannelAdmin::Observer_var observer;
+  /// @}
   };
 
   struct Header_Compare

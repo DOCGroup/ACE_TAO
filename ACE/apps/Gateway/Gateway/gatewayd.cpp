@@ -50,8 +50,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else // Use dynamic linking.
 
-        // Run forever, performing the configured services until we are
-        // shut down by a signal (e.g., SIGINT or SIGQUIT).
+          // Run forever, performing the configured services until we are
+          // shut down by a signal (e.g., SIGINT or SIGQUIT).
 
         {
           ACE_Reactor::instance ()->run_reactor_event_loop ();

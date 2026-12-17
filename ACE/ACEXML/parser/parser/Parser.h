@@ -509,7 +509,8 @@ protected:
   virtual ACEXML_Char peek ();
 
 private:
-  // *** Helper functions for parsing XML
+  /// @name XML parsing helpers
+  /// @{
 
   /**
    * Skip any whitespaces encountered until the first non-whitespace
@@ -691,13 +692,13 @@ private:
   ACEXML_ContentHandler *content_handler_ {};
   ACEXML_ErrorHandler *error_handler_ {};
 
-  /// Document Type
+  /// Non-owning pointer into obstack_ used to validate the root element.
   ACEXML_Char *doctype_ {};
 
-  /// Current parser context
+  /// Non-owning alias to the context at the top of ctx_stack_.
   ACEXML_Parser_Context* current_ {};
 
-  /// Stack used to hold the Parser_Context
+  /// Owns contexts pushed here; pop_context() and reset() delete removed contexts.
   ACE_Unbounded_Stack<ACEXML_Parser_Context*> ctx_stack_;
 
   /*
@@ -707,10 +708,10 @@ private:
    * both fall under different namespaces.
    *
    */
-  /// Set used to hold the general entity references that are active.
+  /// Non-owning references into alt_stack_ for active general entities.
   ACE_Unbounded_Stack<ACEXML_Char*> GE_reference_;
 
-  /// Set used to hold the parameter entity references that are active.
+  /// Non-owning references into alt_stack_ for active parameter entities.
   ACE_Unbounded_Stack<ACEXML_Char*> PE_reference_;
 
   /// Obstack used by the parser to hold all the strings parsed

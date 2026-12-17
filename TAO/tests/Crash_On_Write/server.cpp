@@ -63,6 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (oneway_receiver_impl,
                       Oneway_Receiver,
                       1);
+      // The servant var takes ownership of the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (oneway_receiver_impl);
 
       PortableServer::ObjectId_var id =

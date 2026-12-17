@@ -47,7 +47,7 @@ public:
   /// returns the number of bytes read/written in the last operation.
   int byte_count ();
 
-  /// Activate this instance of the <ACE_Blob_Handler>
+  /// Activate this instance of the @c ACE_Blob_Handler
   int open (void * = nullptr) override;
 
   /// Close down the Blob
@@ -63,6 +63,7 @@ protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
+  /// Borrowed from the caller.
   ACE_Message_Block *mb_ {};
   size_t length_ {};
   size_t offset_ {};

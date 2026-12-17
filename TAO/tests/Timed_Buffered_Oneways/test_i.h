@@ -32,6 +32,7 @@ public:
   void flush () override;
 
   void shutdown (CORBA::Long start_time) override;
+  /// @}
 
 private:
   /// The ORB.

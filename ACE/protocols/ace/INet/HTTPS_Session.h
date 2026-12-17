@@ -75,9 +75,11 @@ namespace ACE
             private:
               using sock_stream_type = ACE::IOS::SSLSock_IOStreamBase<ACE_SYNCH_USE>;
 
+              /// The session holds an ACE event-handler reference to this connection.
               connection_type* connection_ {};
               sock_stream_type* sock_stream_;
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
+              /// Borrowed; the caller retains ownership of the SSL context.
               Context* context_;
 #endif
           };

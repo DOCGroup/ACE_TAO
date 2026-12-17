@@ -31,7 +31,8 @@ class ACE_Svc_Export Benchmark_Performance : public Benchmark_Performance_Test_B
   // = TITLE
   //   Base class for all the timing tests.
 public:
-  // = Hooks inherited from ACE_Service_Object.
+  /// @name Hooks inherited from ACE_Service_Object
+  /// @{
   virtual int svc () = 0;
   int init (int, ACE_TCHAR *[]) override;
   int info (ACE_TCHAR **, size_t) const override;

@@ -54,6 +54,7 @@ public:
   virtual int add_dependencies (RtecEventComm::EventHeader const& header,
                                 TAO_EC_QOS_Info const &qos_info) override;
 
+  /// @}
 private:
   /// Filter an EventSet that contains more than one event.
   int filter_set (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);

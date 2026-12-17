@@ -72,6 +72,7 @@ public:
                             RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) override;
 
+  /// @}
 private:
   ACE_Allocator *allocator_;
 

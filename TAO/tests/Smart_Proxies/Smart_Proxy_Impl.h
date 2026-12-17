@@ -6,6 +6,7 @@ class Smart_Test_Factory : public virtual TAO_Test_Default_Proxy_Factory
 public:
   Smart_Test_Factory ();
 
+  /// This method will create the smart_proxy.
   Test_ptr create_proxy (Test_ptr proxy) override;
   // This method will create the smart_proxy.
 };
@@ -19,6 +20,7 @@ public:
 
   char *convert_to_ior (bool use_omg_ior_format, char const *ior_prefix) const override;
 
+  /// "Smartify" the method call!
   CORBA::Short method (CORBA::Short boo) override;
   // "Smartify" the method call!
 

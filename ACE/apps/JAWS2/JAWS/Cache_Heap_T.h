@@ -65,6 +65,7 @@ private:
   size_t maxsize_;
   size_t size_;
 
+  /// Allocator-owned array of heap item pointers.
   Cache_Heap_Item **heap_ {};
 };
 

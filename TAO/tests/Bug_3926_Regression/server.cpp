@@ -62,6 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (servant,
                       test_i (0, orb.in ()),
                       -1);
+      // The servant var takes ownership of the new servant reference.
       PortableServer::ServantBase_var safe (servant);
 
       PortableServer::ObjectId_var oid =

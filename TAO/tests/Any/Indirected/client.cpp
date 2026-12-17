@@ -225,6 +225,7 @@ recursive_union_test ()
 //      rc = false;
 //    }
 
+    // Allocator initialization makes a byte-for-byte check unreliable.
     TAO_InputCDR in2 (out2);
 
     if (TAO_debug_level >= 1)

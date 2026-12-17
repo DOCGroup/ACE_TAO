@@ -220,7 +220,7 @@ namespace ACE_Utils
     /// Get the lock used to protect UUID state.
     ACE_SYNCH_MUTEX* lock ();
 
-    /// Set a new locking strategy and return the old one.
+    /// Replace the lock. When @a release_lock is true, the generator owns it.
     void lock (ACE_SYNCH_MUTEX* lock, bool release_lock);
 
   private:

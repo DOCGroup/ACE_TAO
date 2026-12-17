@@ -53,6 +53,8 @@ class Event_impl : public virtual OBV_Event,
   Event_impl& operator= (Event_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
+  /// Implementation of the do_print () operation the valuetype should have.
+  /// All operations in valuetypes are virtual.
   void do_print () override;
   // Implementation of the do_print () operation the valuetype should have.
   // All operations in valuetypes are virtual.
@@ -127,6 +129,8 @@ public:
   Temperature_impl& operator= (Temperature_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
+  /// Overrides Event_impl::do_print (). Note that a new declaration
+  /// in IDL in a derived class is not allowed.
   void do_print () override;
   // Overrides Event_impl::do_print (). Note that a new declaration
   // in IDL in a derived class is not allowed.
@@ -161,6 +165,7 @@ public:
   Position_impl& operator= (Position_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
+  /// These are the attributes.
   CORBA::Float x () override;
   void x (CORBA::Float) override;
   CORBA::Float y () override;
@@ -245,6 +250,7 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
  private:
   Event_List_Link *get_next_link () override;
 
+  /// Attach a chain at the end.
   void attach_next_link (Event_List_Link *chain) override;
 };
 
@@ -277,10 +283,20 @@ class Event_List_impl : public virtual OBV_Event_List,
 
   void store_event (Event *e) override;
 
+  /// The iterator needs it.
   Event_List_Link *get_first_link ();
   // The iterator needs it.
 
  private:
+  /// For fast attachment. Need not to be a _var cause we hold at least one
+  /// reference through my_first_event_list_link which is a state member and
+  /// is mapped to a _var.
+  ///
+  /// And it isn't a state member of valuetype.
+  /// Currently we can't yet do this, because sharing of valuetypes is not
+  /// yet impl ...%!.
+  /// Without the availability to share we would get two different instances
+  /// of the last list link at the receiving end of an invocation.
   Event_List_Link *last_link_cache_ {};
   // For fast attachment. Need not to be a _var cause we hold at least one
   // reference through my_first_event_list_link which is a state member and

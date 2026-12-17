@@ -85,6 +85,7 @@ private:
 
   /// A StockNameConsumer servant that is used to get notification of
   /// updates.
+  /// Non-owning pointer; the consumer's lifetime is managed by its child POA.
   Stock_StockNameConsumer_i *consumer_ {};
 
   /// The distributor that we are registered with, useful for shutdown.

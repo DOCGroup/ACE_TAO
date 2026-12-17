@@ -62,6 +62,7 @@ public:
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
   void add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id) override;
+  /// @}
 
   char * manager_id () override;
 
@@ -107,7 +108,7 @@ protected:
   void check_validity ();
 
 private:
-  /// Pointer to POA
+  /// Non-owning POA pointer; invalidated when the interceptor callbacks end.
   TAO_Root_POA * poa_ {};
 
   /// True if the IORInterceptor::components_established()

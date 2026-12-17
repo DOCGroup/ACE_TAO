@@ -62,6 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ArrayTest_i *target_servant {};
       ACE_NEW_RETURN (target_servant,ArrayTest_i,1);
 
+      // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer(target_servant);
 
       PortableServer::ObjectId_var id =
@@ -75,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ServerAdmin_i *servant {};
       ACE_NEW_RETURN (servant, ServerAdmin_i(atobj.in()),1);
 
-      // safely releases previous reference and takes ownership of this one.
+      // Release the old servant reference and transfer ownership of this servant.
       owner_transfer = servant;
 
       id = root_poa->activate_object (servant);

@@ -92,6 +92,8 @@ extern "C" ACE_Svc_Export MT_Module *make_da ();
 extern "C" ACE_Svc_Export MT_Module *make_ea ();
 extern "C" ACE_Svc_Export MT_Module *make_mr ();
 
+// These factories transfer ownership of their raw pointers to ACE's service
+// configuration and stream/module lifecycle.
 MT_Stream *
 make_stream ()
 {

@@ -108,6 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Callback_i *callback_impl {};
+      // ServantBase_var takes ownership through the servant reference count.
       ACE_NEW_THROW_EX (callback_impl,
                         Callback_i (orb.in ()),
                         CORBA::NO_MEMORY ());

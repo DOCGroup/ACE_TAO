@@ -30,6 +30,8 @@ Loader::create_object (CORBA::ORB_ptr orb,
       PortableServer::ObjectId_var id =
         poa->activate_object (test);
 
+      // The POA owns an active servant reference. Keep the local reference
+      // until the object reference has been created.
       PortableServer::ServantBase_var tmp = test;
       obj = test->_this ();
 

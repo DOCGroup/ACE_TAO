@@ -274,7 +274,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
           break;
         }
 
-      // Don't use memcpy here since d_name is now a pointer
+      // This layout stores the name separately from the directory entry.
       newdp->d_ino = dp->d_ino;
       newdp->d_off = dp->d_off;
       newdp->d_reclen = dp->d_reclen;

@@ -61,12 +61,14 @@ public:
   /// Get underlying protocol options.
   int get_option (int level, int option, void *optval, int &optlen);
 
-  // = Calls to underlying TLI operations.
+  /// @name Underlying TLI operations
+  /// @{
   int look () const;
   int rcvdis (struct t_discon * = nullptr) const;
   int snddis (struct t_call * = nullptr) const;
   int sndrel () const;
   int rcvrel () const;
+  /// @}
 
   /// Return our local endpoint address.
   int get_local_addr (ACE_Addr &) const;
@@ -78,8 +80,8 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = Ensure we are an abstract class.
-  /// Default constructor.
+  /// @name Protected construction and destruction
+  /// @{
   ACE_TLI ();
 
   ~ACE_TLI ();

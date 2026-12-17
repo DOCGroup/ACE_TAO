@@ -195,6 +195,7 @@ ACEXML_Mem_Map_Stream::open (Connector *connector,
   else
     // Initialize all the position pointers to 0.
     {
+      // Initialize all the position pointers to 0.
       this->rewind ();
     }
 

@@ -129,7 +129,8 @@ public:
   /// @{
 
   /// Insert a new component.  Returns -1 when the repository is full
-  /// and 0 on success.
+  /// and 0 on success. Ownership transfers to the repository only when
+  /// this method succeeds.
   int register_component (ACE_Framework_Component *fc);
 
   /// Remove a component.  Returns -1 on error or if component not found

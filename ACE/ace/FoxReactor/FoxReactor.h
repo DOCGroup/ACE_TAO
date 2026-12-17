@@ -40,7 +40,8 @@ public:
 
   void fxapplication(FXApp* a);
 
-  // = Timer operations.
+  /// @name Timer operations
+  /// @{
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -52,8 +53,10 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
+  /// @}
 
-  // = Integrate with the Fox callback function mechanism.
+  /// @name FOX callback functions
+  /// @{
   long onFileEvents (FXObject *, FXSelector, void *);
   long onTimerEvents (FXObject *, FXSelector, void *);
 
@@ -65,22 +68,23 @@ protected:
                           ACE_Event_Handler *handler,
                           ACE_Reactor_Mask mask) override;
 
-  /// Register a set of <handlers>.
+  /// Register the set of @a handles.
   int register_handler_i (ACE_Handle_Set const &handles,
                           ACE_Event_Handler *handler,
                           ACE_Reactor_Mask mask) override;
 
-  /// Remove the <handler> associated with this @a handle.
+  /// Remove the event handler associated with this @a handle.
   int remove_handler_i (ACE_HANDLE handle,
                         ACE_Reactor_Mask mask) override;
 
-  /// Remove a set of <handles>.
+  /// Remove the set of @a handles.
   int remove_handler_i (ACE_Handle_Set const &handles,
                         ACE_Reactor_Mask) override;
 
   /// Wait for events to occur.
   int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                 ACE_Time_Value *) override;
+  /// @}
 
   int FoxWaitForMultipleEvents (int,ACE_Select_Reactor_Handle_Set &,ACE_Time_Value *);
 
@@ -89,6 +93,7 @@ private:
   /// in the Reactor's Timer_Queue.
   void reset_timeout ();
 
+  /// Borrowed from the application owner.
   FXApp *fxapp {};
 
   /// Deny access since member-wise won't work...

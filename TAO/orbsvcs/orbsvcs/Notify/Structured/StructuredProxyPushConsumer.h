@@ -48,7 +48,8 @@ public:
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
-  // = interface methods
+  /// @name Interface methods
+  /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_structured_push_supplier (CosNotifyComm::StructuredPushSupplier_ptr push_supplier) override;

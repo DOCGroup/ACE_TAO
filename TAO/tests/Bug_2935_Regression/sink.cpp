@@ -72,6 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
+      // The POA borrows this stack servant until orb->run() returns.
       Sink_i sink (orb.in ());
       if (sink.parse_args (argc, argv))
         {

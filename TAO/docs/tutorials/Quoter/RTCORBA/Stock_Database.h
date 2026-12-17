@@ -123,6 +123,7 @@ private:
   /// Rate at which updates are made.
   u_int rate_;
 
+  /// Borrowed callback pointers; each callback must outlive its registration.
   Callback_Map callbacks_;
 
   bool active_ {};

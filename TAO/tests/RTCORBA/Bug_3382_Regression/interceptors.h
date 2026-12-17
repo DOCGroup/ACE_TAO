@@ -32,6 +32,7 @@ public:
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   // dtor.
 
+  /// Returns the canonical interceptor name.
   char * name () override;
   // Canonical name of the interceptor.
 

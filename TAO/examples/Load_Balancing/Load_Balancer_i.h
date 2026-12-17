@@ -194,7 +194,7 @@ protected:
   using ITERATOR = ACE_DLList_Iterator<ACE_CString>;
   using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, CORBA::Object_var, ACE_Null_Mutex>;
 
-  /// List of ids of all the members of this group.
+  /// ACE_DLList stores pointers; this class owns and deletes each member id.
   LIST member_id_list_;
 
   /// Mapping of member_id to obj for all the members of this group.
@@ -288,7 +288,7 @@ public:
 
 private:
   /// Index into the Object_Group_i::member_id_list_: keeps track of
-  /// the member_id to return on the next invocation of <resolve>.
+  /// the member_id to return on the next invocation of @c resolve.
   size_t next_ {};
 };
 

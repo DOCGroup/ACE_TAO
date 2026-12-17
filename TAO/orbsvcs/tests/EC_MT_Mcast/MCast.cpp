@@ -162,6 +162,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_NEW_RETURN (endpointptr, TAO_ECG_UDP_Out_Endpoint, 0);
 
+      // Transfer the endpoint into its reference-counted owner.
       TAO_ECG_Refcounted_Endpoint endpoint (endpointptr);
       if (endpoint->dgram ().open (ACE_Addr::sap_any,
                                    udp_addr.get_type()) == -1)

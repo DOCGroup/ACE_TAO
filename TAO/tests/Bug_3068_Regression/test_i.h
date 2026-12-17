@@ -79,7 +79,8 @@ public:
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server methods
+  /// @{
   void ow_test () override;
 
   CORBA::Long test_method (CORBA::Boolean do_callback) override;
@@ -87,6 +88,7 @@ public:
   void callback_object (Callback_ptr callback) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

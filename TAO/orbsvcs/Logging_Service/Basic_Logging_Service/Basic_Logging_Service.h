@@ -32,6 +32,8 @@ public:
   Basic_Logging_Service &operator= (Basic_Logging_Service const &) = delete;
   Basic_Logging_Service &operator= (Basic_Logging_Service &&) = delete;
 
+  /// Initializes the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int init (int argc, ACE_TCHAR * argv[]) override;
   // Initializes the Telecom Log Service.
   // Returns 0 on success, -1 on error.

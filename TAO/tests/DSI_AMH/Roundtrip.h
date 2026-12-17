@@ -37,6 +37,7 @@ public:
   CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,
       PortableServer::POA_ptr poa) override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -103,6 +103,7 @@ public:
   ACEXML_Element_Tree_List_Node &operator= (ACEXML_Element_Tree_List_Node &&) = delete;
 
   /// Insert a new ACEXML_Element_Tree_Node into the list.
+  /// Takes ownership of node.
   int insert (ACEXML_Element_Tree_Node *node);
 
   /// Get/set the type of list.
@@ -117,8 +118,10 @@ protected:
 
   ACEXML_Element_Tree_Node *head_;
 
+  /// Non-owning alias into the child node chain.
   ACEXML_Element_Tree_Node *tail_ {};
 
+  /// Non-owning stack link.
   ACEXML_Element_Tree_List_Node *pop_next_ {};
 };
 
@@ -149,6 +152,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
+  /// Non-owning pointer to the top node; the tree owns the list nodes.
   ACEXML_Element_Tree_List_Node *top_ {};
 };
 

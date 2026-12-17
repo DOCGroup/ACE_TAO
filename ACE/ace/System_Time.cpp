@@ -95,6 +95,7 @@ ACE_System_Time::get_master_system_time (time_t &time_out)
       else
         // Extract the delta time.
         {
+          // Extract the delta time.
           this->delta_time_ = static_cast<long *> (temp);
         }
     }
@@ -115,6 +116,8 @@ ACE_System_Time::get_master_system_time (time_t &time_out)
     // Return the last local time. Note that this is stored as the
     // second field in shared memory.
     {
+      // Return the last local time. Note that this is stored as the
+      // second field in shared memory.
       time_out = *(this->delta_time_ + 1);
     }
   return 0;

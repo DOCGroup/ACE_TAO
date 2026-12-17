@@ -56,6 +56,8 @@ delete_records (CORBA::ULongLong numberOfRecords);
   // 3. write a record to the log.
   // 4. Catch exception DsLogAdmin::LogLocked
 
+  /// Checks the current log size and verifies that setting it below the
+  /// current size raises InvalidParam.
   int test_logSize();
 
   /// Checks the record count before and after compaction at the specified

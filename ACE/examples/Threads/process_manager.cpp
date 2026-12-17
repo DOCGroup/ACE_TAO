@@ -86,6 +86,8 @@ ExitHandler::handle_close (ACE_HANDLE,
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t@%T) ExitHandler \"%s\" handle_close\n",
               name_));
+  // ACE_Process_Manager calls handle_close when it releases the registered
+  // handler; this callback owns the final deletion.
   delete this;
   return 0;
 }

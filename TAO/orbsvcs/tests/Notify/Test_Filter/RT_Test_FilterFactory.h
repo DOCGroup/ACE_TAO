@@ -42,6 +42,7 @@ public:
 
   CosNotifyFilter::FilterFactory_ptr create (PortableServer::POA_ptr filter_poa) override;
   void destroy () override;
+  /// @}
 
   ///= CosNotifyFilter::FilterFactory methods
 
@@ -53,6 +54,7 @@ public:
   TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (TAO_Notify_Object::ID const& id) override;
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
+  /// @}
 
 protected:
   /// Release this object.

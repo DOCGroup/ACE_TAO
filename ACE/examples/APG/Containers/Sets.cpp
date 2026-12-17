@@ -91,6 +91,7 @@ int SetExample::runUnboundedSet ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
+      // The ACE set stores raw pointers; this example owns each element.
       uset.insert (elem);
     }
   DataElement deBegin (0), deEnd (99);

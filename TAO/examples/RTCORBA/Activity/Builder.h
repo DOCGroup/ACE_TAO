@@ -37,9 +37,11 @@ class Builder : public ACE_Service_Object
   Builder &operator= (Builder const &) = delete;
   Builder &operator= (Builder &&) = delete;
 
-  /// = Service_Object virtual method overloads.
+  /// @name Service_Object virtual method overloads
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
+  /// @}
 
   /// = List access
   int poa_list (POA_LIST& poa_list);
@@ -50,19 +52,19 @@ class Builder : public ACE_Service_Object
   /// Number of POA's declared
   int poa_count_;
 
-  /// The list of POA's.
+  /// Owns the POA_Holder objects.
   POA_LIST poa_list_;
 
   /// Number of Tasks's declared
   int task_count_;
 
-  /// The list of Tasks.
+  /// Owns the task objects.
   TASK_LIST task_list_;
 
   /// Number of Jobs's declared
   int job_count_;
 
-  /// The list of Jobs
+  /// Borrowed job pointers; servants are activated and owned by their POAs.
   JOB_LIST job_list_;
 };
 

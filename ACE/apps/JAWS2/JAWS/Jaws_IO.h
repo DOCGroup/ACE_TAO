@@ -98,6 +98,7 @@ public:
 
 protected:
   ACE_HANDLE handle_;
+  /// Non-owning pointer to the active I/O handler.
   JAWS_IO_Handler *handler_;
   ACE_INET_Addr *inet_addr_;
   JAWS_IO_Acceptor *acceptor_;

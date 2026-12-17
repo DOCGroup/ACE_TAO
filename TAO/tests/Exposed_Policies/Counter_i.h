@@ -31,6 +31,7 @@ public:
   void reset () override;
 
   void shutdown () override;
+  /// @}
 
 protected:
   CORBA::Long count_ {};

@@ -74,7 +74,7 @@ public:
   /// @}
 
 private:
-  /// References to the two objects used in this test.
+  /// IOR of the forwarding target.
   CORBA::String_var iorstr_ {};
     int request_forwarded_;
 };

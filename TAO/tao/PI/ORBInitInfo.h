@@ -226,7 +226,7 @@ private:
   /// CORBA::ORB_init().
   int argc_;
 
-  /// The argument vector passed to CORBA::ORB_init().
+  /// Borrowed argument vector passed to CORBA::ORB_init().
   char **argv_;
 
   /// Reference to the CodecFactory returned by

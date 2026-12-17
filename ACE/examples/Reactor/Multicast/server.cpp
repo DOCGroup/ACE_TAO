@@ -55,10 +55,12 @@ private:
   ACE_INET_Addr remote_addr_;
   ACE_INET_Addr mcast_addr_;
 
-  // = statistics on messages received
+  /// @name Message statistics
+  /// @{
   double total_bytes_received_ {};
   int total_messages_received_ {};
   int last_sequence_number_ {};
+  /// @}
 };
 
 static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;

@@ -49,7 +49,8 @@ public:
                    bool close_on_delete = false,
                    ACE_Allocator * = nullptr);
 
-  /// Read from an open HANDLE.
+  /// Read from an open handle. Where supported, a borrowed handle is duplicated
+  /// for the stream.
   ACE_Read_Buffer (ACE_HANDLE handle,
                    bool close_on_delete = false,
                    ACE_Allocator * = nullptr);

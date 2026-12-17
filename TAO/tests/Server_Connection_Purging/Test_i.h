@@ -18,6 +18,7 @@ public:
   void send_stuff (const char* string) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

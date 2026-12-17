@@ -29,7 +29,7 @@ public:
   Grid_Factory_i (Grid_Factory_i&&) = delete;
   Grid_Factory_i& operator= (Grid_Factory_i&&) = delete;
 
-  /// This function creates and returns a <Grid>.
+  /// This function creates and returns a @c Grid.
   Grid_ptr make_grid (CORBA::Short,
                       CORBA::Short) override;
 
@@ -52,7 +52,7 @@ private:
   /// Name of the pool
   ACE_TCHAR *pool_name_ {};
 
-  /// Hold the pool of name pool_name_
+  /// Borrowed pointer to the latest pool wrapper, used by cleanup().
   pool_t *pool_t_ {};
 
   void operator= (const Grid_Factory_i &);
@@ -112,10 +112,11 @@ private:
   /// Height of the grid.
   CORBA::Short height_ {};
 
-  /// Pointer to the matrix.  This is organized as an "array of arrays."
+  /// Pointers into persistent mapped storage, organized as an array of arrays.
+  /// Keep this representation because it is persisted in the memory pool.
   CORBA::Long **array_ {};
 
-  ///Pointer to the memory pool..
+  /// Borrowed pointer to a pool wrapper kept alive by Grid_Factory_i.
   pool_t *pool_t_ {};
 };
 

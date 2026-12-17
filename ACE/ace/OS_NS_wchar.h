@@ -145,7 +145,7 @@ namespace ACE_OS
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
-  /// Emulated wcsstr - Performs a case insensitive comparison of two strings.
+  /// Find the first occurrence of @a substring in @a string.
   extern ACE_Export
   wchar_t *wcsstr_emulation (const wchar_t *string,
                              const wchar_t *charset);

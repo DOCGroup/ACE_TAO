@@ -104,6 +104,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
        !i.done ();
        i.advance ())
     {
+      // The iterator provides a borrowed pointer into mc_names.
       ACE_CString *item {};
       i.next (item);
 

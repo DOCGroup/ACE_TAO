@@ -87,8 +87,7 @@ public:
                      Param_Test::Fixed_Struct &s2,
                      Param_Test::Fixed_Struct_out s3) override;
 
-  // = Start of sequences tests...
-  /// = End of sequences tests....
+  /// Sequence test operations.
   CORBA::LongSeq * test_long_sequence (
       CORBA::LongSeq const & s1,
       CORBA::LongSeq & s2,

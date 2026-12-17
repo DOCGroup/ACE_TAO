@@ -218,7 +218,7 @@ private:
   /// Max size of array
   TAO_PHandle size_;
 
-  /// Index plus 1 of last valid entry!  May be < size_.
+  /// Index plus 1 of last valid entry!  May be < pfiles_.size ().
   TAO_PHandle last_ {};
 };
 

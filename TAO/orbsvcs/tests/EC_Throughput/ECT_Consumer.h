@@ -32,6 +32,7 @@ public:
   Test_Consumer& operator= (Test_Consumer const&) = delete;
   Test_Consumer& operator= (Test_Consumer&&) = delete;
 
+  /// Connect this consumer to the event channel.
   void connect (RtecScheduler::Scheduler_ptr scheduler,
                 char const* name,
                 int type_start,
@@ -49,6 +50,7 @@ public:
 
   /// Process a batch of received events.
   void push (RtecEventComm::EventSet const& events) override;
+  /// Handle disconnection by the event-channel proxy.
   void disconnect_push_consumer () override;
 
 private:
@@ -69,13 +71,16 @@ private:
   // We talk to the EC using this proxy.
 
   TAO_SYNCH_MUTEX lock_;
+  /// Number of events received.
   int recv_count_ {};
+  /// Time at which the first event arrived.
   ACE_hrtime_t first_event_ {};
   // How many events we have received.
 
   /// Accumulated throughput and latency measurements.
   ACE_Throughput_Stats throughput_;
 
+  /// Number of shutdown events received so far.
   int shutdown_count_ {};
   // How many shutdown events we have received.
 

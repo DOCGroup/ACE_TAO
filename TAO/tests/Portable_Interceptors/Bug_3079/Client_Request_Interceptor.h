@@ -62,7 +62,7 @@ public:
 
   void receive_other (
       PortableInterceptor::ClientRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
 private:
   ///The ID of the ORB this interceptor is registered with.

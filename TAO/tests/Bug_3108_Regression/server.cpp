@@ -64,6 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       test_i (orb.in ()),
                       1);
+      // ServantBase_var takes ownership; hello_impl is a non-owning alias after this transfer.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var id =

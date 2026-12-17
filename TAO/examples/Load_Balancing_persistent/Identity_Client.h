@@ -54,8 +54,9 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// The ior of the <Object_Group_Factory> object we shall use to
-  /// to obtain an <Object_Group> object.
+  /// The ior of the @c Object_Group_Factory object we shall use to
+  /// to obtain an @c Object_Group object.
+  /// Borrowed from the command-line arguments.
   ACE_TCHAR const *group_factory_ior_ {};
 
   /// Number of times to invoke @c get_name method on @c Identity

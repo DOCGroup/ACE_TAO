@@ -580,6 +580,7 @@ Svc_Handler::send_data ()
   else // testType < 0
     // the determination of testType failed, ERROR is already reported
     {
+      // the determination of testType failed, ERROR is already reported
       successful = false;
     }
 

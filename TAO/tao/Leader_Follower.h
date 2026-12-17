@@ -229,7 +229,7 @@ private:
   void resume_events ();
 
 private:
-  /// The orb core
+  /// Non-owning ORB core, which outlives this leader/follower object.
   TAO_ORB_Core *orb_core_;
 
   /// To synchronize access to the members.
@@ -257,7 +257,7 @@ private:
   /// to deactivate the reactor
   int clients_ {};
 
-  /// The reactor
+  /// Resource-factory reactor, reclaimed through the resource factory.
   ACE_Reactor *reactor_ {};
 
   /// Flag to indicate that it is preferable to start a new thread, if possible
@@ -277,8 +277,7 @@ private:
   /// leader to complete.
   TAO_SYNCH_CONDITION event_loop_threads_condition_;
 
-  /// Leader/Follower class uses this method to notify the system that
-  /// we are out of leaders.
+  /// Non-owning generator, used to notify the system when no leaders remain.
   TAO_New_Leader_Generator *new_leader_generator_;
 
   /// Class used to register deferred event handlers.

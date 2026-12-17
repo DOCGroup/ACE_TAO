@@ -79,7 +79,9 @@ private:
 
   CORBA::ORB_var orb_;
   int argc_;
+  /// Borrowed from main; argv storage must outlive this server.
   ACE_TCHAR **argv_;
   PortableServer::POA_var root_poa_;
+  /// The command-line value, when supplied, is borrowed from argv_.
   ACE_TCHAR const *ior_output_file_;
 };

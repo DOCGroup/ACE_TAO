@@ -37,6 +37,7 @@ public:
   void id (CORBA::Short id) override;
   // Sets id.
 
+  /// Gets the object ID.
   CORBA::Short id () override;
   // Gets id.
 

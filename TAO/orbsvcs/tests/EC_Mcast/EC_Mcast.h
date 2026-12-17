@@ -65,6 +65,7 @@ public:
   ECM_Federation& operator= (ECM_Federation&&) = delete;
   // Dtor
 
+  /// Returns the federation name.
   char const* name () const;
   // The name of the federation....
 
@@ -143,6 +144,7 @@ public:
   ECM_Supplier& operator= (ECM_Supplier const&) = delete;
   ECM_Supplier& operator= (ECM_Supplier&&) = delete;
 
+  /// Connects the supplier to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
@@ -164,6 +166,7 @@ public:
   void disconnect_push_supplier () override;
 
 private:
+  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// ID generated from the supplier name.
@@ -190,6 +193,7 @@ public:
   ECM_Consumer& operator= (ECM_Consumer const&) = delete;
   ECM_Consumer& operator= (ECM_Consumer&&) = delete;
 
+  /// Connects the consumer to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel,
              unsigned int *seed);
@@ -206,6 +210,7 @@ public:
   void disconnect_push_consumer () override;
 
 private:
+  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// Proxy used to receive events from the Event Channel.
@@ -266,7 +271,8 @@ public:
   // Set&Get the subscribed bit; this defines the subset of events
   // that we actually publish.
 
-  // = Delegate on the federation description
+  /// @name Accessors delegated to the federation description
+  /// @{
   char const* name () const;
   CORBA::UShort mcast_port () const;
   int supplier_types () const;
@@ -277,9 +283,11 @@ public:
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
 
 private:
+  /// Borrowed; ECM_Driver owns the federation description.
   ECM_Federation* federation_;
   // The description of the events we send and receive.
 
+  /// Borrowed; ECM_Driver owns this local federation.
   ECM_Driver *driver_;
 
   /// Supplier and consumer helpers that forward events to the federation.

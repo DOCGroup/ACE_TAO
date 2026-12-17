@@ -72,6 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       MyInterfaceImpl (orb.in ()),
                       1);
 
+      // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =

@@ -33,10 +33,12 @@ public:
   Acceptor_Factory &operator= (Acceptor_Factory &&) = delete;
   Peer_Router<PEER_HANDLER, KEY> *router ();
 
+  /// Initialize the acceptor when it is linked dynamically.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the acceptor when it's linked dynamically.
 
 private:
+  /// Non-owning back-reference; the router owns this factory.
   Peer_Router<PEER_HANDLER, KEY> *pr_ {};
 };
 
@@ -51,21 +53,25 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Called by ACE_Acceptor::handle_input() to activate this object.
   int open (void * = nullptr) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
+  /// Receive input from the peer.
   int handle_input (ACE_HANDLE) override;
   // Receive input from the peer..
 
+  /// Send output to a peer.
   int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
   // Send output to a peer.
 
 protected:
+  /// Non-owning pointer to the router task.
   ROUTER *router_task_ {};
   // Pointer to write task..
 
 private:
-  // Don't need this method here...
+  /// Not used by this handler.
   int svc () override;
 };
 

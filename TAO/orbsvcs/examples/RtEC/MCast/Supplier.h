@@ -44,6 +44,7 @@ public:
 
   /// The skeleton methods.
   void disconnect_push_supplier () override;
+  /// @}
 
 private:
   /// The proxy

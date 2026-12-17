@@ -72,6 +72,8 @@ namespace TAO
     PG_FactoryRegistry & operator= (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry & operator= (PG_FactoryRegistry &&) = delete;
 
+    /// @name Non-CORBA interface
+    /// @{
     /**
      * Parse command line arguments.
      * @param argc traditional C argc
@@ -120,9 +122,9 @@ namespace TAO
     /// Override the servant base reference-counting method.
     void _remove_ref () override;
 
-    //////////////////
-    // CORBA interface
-    // See IDL for documentation
+    /// @name CORBA interface
+    /// See IDL for documentation.
+    /// @{
 
     void register_factory (
         char const *role,
@@ -139,12 +141,16 @@ namespace TAO
     ::PortableGroup::FactoryInfos * list_factories_by_role (char const *role, CORBA::String_out type_id) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_location (PortableGroup::Location const &location) override;
+    /// @}
 
   private:
+    /// @name Implementation methods
+    /// @{
     /**
      * Write this factory's IOR to a file
      */
     int write_ior_file (ACE_TCHAR const *outputFile, char const *ior);
+    /// @}
 
     ///////////////
     // Data Members
@@ -206,6 +212,7 @@ namespace TAO
     int linger_ {};
 
     RegistryType registry_;
+    /// @}
   };
 } // namespace TAO
 

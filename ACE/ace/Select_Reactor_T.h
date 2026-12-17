@@ -233,7 +233,7 @@ public:
                                 ACE_Event_Handler *event_handler,
                                 ACE_Reactor_Mask mask) override;
 
-  /// Register @a eh with all the @a handles in the <Handle_Set>.
+  /// Register @a eh with all the @a handles in the @c Handle_Set.
   int register_handler (ACE_Handle_Set const &handles,
                                 ACE_Event_Handler *eh,
                                 ACE_Reactor_Mask mask) override;
@@ -293,7 +293,7 @@ public:
                               ACE_Sig_Action *old_disp = nullptr,
                               int sigkey = -1) override;
 
-  /// Calls <remove_handler> for every signal in @a sigset.
+  /// Calls @c remove_handler for every signal in @a sigset.
   int remove_handler (ACE_Sig_Set const &sigset) override;
   /// @}
 
@@ -507,7 +507,9 @@ public:
   /// Wake up all threads in waiting in the event loop
   void wakeup_all_threads () override;
 
-  // = Only the owner thread can perform a <handle_events>.
+  /// @name Thread ownership
+  /// @brief Only the owner thread can perform handle_events().
+  /// @{
 
   /// Set the new owner of the thread and return the old owner.
   int owner (ACE_thread_t n_id, ACE_thread_t *o_id = nullptr) override;

@@ -82,7 +82,7 @@ namespace TAO
     }
 
   private:
-    /// Pointer to the transport that we plan to use.
+    /// Non-owning pointer to the transport.
     TAO_Transport *t_;
 
     /// A flag to support conditional waiting in the LF_Connect_Strategy

@@ -22,6 +22,7 @@ public:
   Worker& operator= (Worker&&) = delete;
   // ctor
 
+  /// Entry point for the server thread.
   int svc () override;
   // The thread entry point.
 

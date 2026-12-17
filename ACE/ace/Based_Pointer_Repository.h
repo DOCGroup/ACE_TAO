@@ -43,7 +43,8 @@ public:
   ACE_Based_Pointer_Repository (ACE_Based_Pointer_Repository &&) = delete;
   ACE_Based_Pointer_Repository &operator= (ACE_Based_Pointer_Repository &&) = delete;
 
-  // = Search structure methods.
+  /// @name Search structure operations
+  /// @{
   /**
    * Return the appropriate @a base_addr region that contains @a addr.
    * Returns 1 on success and 0 if the @a addr isn't contained in any
@@ -60,6 +61,7 @@ public:
   /// Unbind from the repository the @c base_addr that @a addr is
   /// contained within.
   int unbind (void *addr);
+  /// @}
 
 private:
   /// Use the "Cheshire-Cat" technique to hide the implementation in

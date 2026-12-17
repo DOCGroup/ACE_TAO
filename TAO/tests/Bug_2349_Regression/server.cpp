@@ -118,6 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (server_impl,
                       foo_i (orb.in ()),
                       1);
+      // ServantBase_var assumes ownership of the allocated servant.
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       PortableServer::ObjectId_var id =

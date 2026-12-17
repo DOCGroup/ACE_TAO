@@ -42,6 +42,7 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
+  // Borrowed from main; workers finish before the scheduler is shut down.
   Fixed_Priority_Scheduler *scheduler_;
   RTCORBA::Priority prio_;
   CORBA::Long server_load_;

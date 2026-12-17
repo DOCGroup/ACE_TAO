@@ -184,7 +184,7 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
   ACE_TCHAR const *basename = ACE::basename (name);
   //  size_t baselen = ACE_OS::strlen (basename);
 
-  // Building names.  @@ Check buffer overflow?
+  // Build the semaphore and mutex names.
   ACE_OS::strcpy (server_sema, basename);
   ACE_OS::strcat (server_sema, ACE_TEXT ("_sema_to_server"));
   ACE_OS::strcpy (client_sema, basename);

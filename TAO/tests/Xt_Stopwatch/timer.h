@@ -41,7 +41,7 @@ class Timer_imp
   /// Called at each clock tick...
   virtual void report_time (CORBA::Float);
 
-  /// A copy of the stopwatch object
+  /// Borrowed display object. The server keeps it alive until after the timer.
   Stopwatch_display *stopwatch_ {};
 
   /// Current number of ticks

@@ -26,7 +26,7 @@ class Server_IORInterceptor_ORBInitializer
 
   /// The post-initialization hook.
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-  //@}
+  /// @}
 };
 
 #if defined(_MSC_VER)

@@ -61,7 +61,8 @@ protected:
   /// Runs worker threads.
   int svc () override;
 
-  // = Data members
+  /// @name Data members
+  /// @{
 
   TAO_Notify_Service * notify_service_ {};
 
@@ -92,6 +93,7 @@ protected:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
+  /// Number of worker threads.
   int nthreads_ {};
   // Number of worker threads.
 };

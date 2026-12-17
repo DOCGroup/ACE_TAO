@@ -83,6 +83,7 @@ public:
   virtual void
       destroy (TAO_EC_Supplier_Filter *filter) override;
 
+  /// @}
 private:
   /// The filter....
   TAO_EC_Trivial_Supplier_Filter filter_;

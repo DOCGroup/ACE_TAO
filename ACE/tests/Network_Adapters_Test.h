@@ -162,14 +162,14 @@ public:
   /// Initialization. Registers this for SIGINT, SIGTERM and SIGQUIT.
   virtual int open ();
 
-  // De-registers this from the reactor and stops reactors event_loop.
+  /// De-registers this from the reactor and stops reactors event_loop.
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
-  // Called by reactor from the notification queue.
+  /// Called by reactor from the notification queue.
   int handle_input (ACE_HANDLE) override;
 
-  // Dispatches handle_input () notification.
+  /// Dispatches handle_input () notification.
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   int handle_timeout (ACE_Time_Value const & current_time,
@@ -214,7 +214,7 @@ public:
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
-  // dispatches a new echo-checks series
+  /// dispatches a new echo-checks series
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * act = nullptr) override;
 

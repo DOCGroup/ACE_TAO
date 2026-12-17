@@ -69,6 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_NEW_RETURN (stock_factory_i,
                     Quoter_Stock_Factory_i,
                     -1);
+    // The ServantBase_var takes ownership of the newly allocated servant.
     PortableServer::ServantBase_var safe (stock_factory_i);
 
     // Activate it to obtain the object reference

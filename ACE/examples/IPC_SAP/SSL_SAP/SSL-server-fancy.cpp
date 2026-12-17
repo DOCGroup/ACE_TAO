@@ -59,9 +59,11 @@ class Handler : public ACE_Svc_Handler<ACE_SSL_SOCK_Stream, ACE_NULL_SYNCH>
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Generic initialization method.
   int open (void * = nullptr) override;
   // Generic initialization method.
 
+  /// Closes down and deletes this handler.
   int close (u_long) override;
   // Close down and delete this.
   //FUZZ: enable check_for_lack_ACE_OS
@@ -78,6 +80,7 @@ protected:
   // Hook method called by the <svc> template method to do the actual
   // protocol.  Must be overridden by the subclass.
 
+  /// Entry point into the handler task.
   int svc () override;
   // Template method entry point into the handler task.
 

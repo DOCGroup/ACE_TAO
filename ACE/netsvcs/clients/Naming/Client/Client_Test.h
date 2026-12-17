@@ -14,6 +14,7 @@ public:
   Client_Test &operator= (Client_Test const &) = delete;
   Client_Test &operator= (Client_Test &&) = delete;
 
+  /// Caches the reactor and registers this object with it.
   int open ();
   // Cache reactor and then register self with reactor
 
@@ -21,6 +22,7 @@ public:
   int close ();
   // Close things down and free up resources.
 
+  /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 
@@ -62,6 +64,7 @@ public:
   // Find all types that match pattern
 
 private:
+  /// Borrowed from the dynamically loaded ACE_Naming_Context.
   ACE_Name_Options *name_options_ {};
   // Name Options associated with the Naming Context
 

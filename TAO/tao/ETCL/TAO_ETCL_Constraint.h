@@ -96,6 +96,8 @@ private:
   void copy (TAO_ETCL_Literal_Constraint const &co);
 
   /// Possible literal type not covered by the base class.
+  /// This pointer owns one intrusive reference, managed by copy() and the
+  /// destructor using Any_Impl::_add_ref() and Any_Impl::_remove_ref().
   TAO::Any_Impl *any_ {};
 };
 

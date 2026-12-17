@@ -98,6 +98,7 @@ Ping_Pong::get_handle () const
 int
 Ping_Pong::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
+  // This handler is self-owned and deletes itself when the reactor closes it.
   delete this; // Cleanup when we're removed from the reactor.
   return 0;
 }
@@ -205,6 +206,7 @@ static void
 run_svc (ACE_HANDLE handle)
 {
   Ping_Pong *callback {};
+  // The reactor calls handle_close(), which deletes the registered handler.
   ACE_NEW (callback,
            Ping_Pong (ACE_TEXT_ALWAYS_CHAR (string_name),
                       handle));

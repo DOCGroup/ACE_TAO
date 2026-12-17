@@ -88,6 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      // ServantBase_var owns this servant; the raw pointer is borrowed for POA activation.
       Service *service_impl {};
       ACE_NEW_RETURN (service_impl,
                       Service (orb.in ()),

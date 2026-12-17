@@ -34,8 +34,8 @@ int
 Distributer_Sender_StreamEndPoint::get_callback (char const *flow_name,
                                                  TAO_AV_Callback *&callback)
 {
-  /// Create and return the sender application callback to AVStreams
-  /// for further upcalls.
+  // Create and return the sender application callback to AVStreams
+  // for further upcalls.
   callback = std::addressof (this->callback_);
 
   ACE_CString const fname = flow_name;
@@ -65,8 +65,8 @@ int
 Distributer_Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                                    TAO_AV_Callback *&callback)
 {
-  /// Create and return the receiver application callback to AVStreams
-  /// for further upcalls.
+  // Create and return the receiver application callback to AVStreams
+  // for further upcalls.
   callback = std::addressof (this->callback_);
 
   ACE_CString const flowname (flow_name);
@@ -334,7 +334,7 @@ Distributer::init (int argc,
                          "Error in handler register\n"),
                         -1);
     }
-  /// Register the signal handler for clean termination of the process.
+  // Register the signal handler for clean termination of the process.
 
   ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
                   TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),

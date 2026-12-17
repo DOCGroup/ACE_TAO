@@ -31,6 +31,7 @@ static ACE_High_Res_Timer test_timer;
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
 // Data block used by the message blocks
+// Keep its base reference until all queued messages have been released.
 ACE_Data_Block *data_block {};
 
 Synchronisers::Synchronisers ()
@@ -453,6 +454,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Synchronisers synch;
 
   // Workers.
+  // Keep the task array manual: workers are activated into a fixed-size
+  // synchronization barrier and can still reference their task on failures.
   Worker_Task **workers {};
   ACE_NEW_RETURN (workers,
                   Worker_Task *[number_of_workers],

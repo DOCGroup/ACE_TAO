@@ -84,6 +84,7 @@ public:
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE, ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
   {
     this->peer ().close ();
+    // The ACE service-handler lifecycle owns this object and calls handle_close.
     delete this;
     return 0;
   }
@@ -93,6 +94,7 @@ private:
   int copy_payload (ACE_Message_Block *mb, int payload_length);
 
 private:
+  // The command handler outlives the acceptor and its service handlers.
   HA_CommandHandler *handler_ {};
 };
 

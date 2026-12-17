@@ -64,11 +64,14 @@ public:
   int is_empty () const;
   // Returns 1 if the container is empty, otherwise returns 0.
 
+  /// Add an item at the head of the list and return the inserted item.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *push (EXT_ID const &ext_id,
                                               INT_ID const &int_id);
   // Adds <new_item> to the head of the list.
   // Returns the new item that was inserted.
 
+  /// Remove and return the first item, or nullptr if empty. The caller owns
+  /// the returned node and must free it.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *pop ();
 
   /// Delete all items and reset the stack to empty.
@@ -144,6 +147,7 @@ public:
   int close ();
 
   int find (EXT_ID const &ext_id) const;
+  /// Find ext_id and write its value to int_id; return 0 if found, -1 if not.
   int find (EXT_ID const &ext_id, INT_ID &int_id) const;
 
   /// Bind ext_id only when absent; return 0 when inserted, 1 when already

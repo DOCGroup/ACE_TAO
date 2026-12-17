@@ -29,10 +29,12 @@ public:
   Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor const &) = delete;
   Handle_Thr_Acceptor &operator= (Handle_Thr_Acceptor &&) = delete;
 
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **, size_t) const override;
   int fini () override;
+  /// @}
 
 private:
   /// Thread manager.
@@ -59,12 +61,15 @@ public:
   CLI_Stream &operator= (CLI_Stream const &) = delete;
   CLI_Stream &operator= (CLI_Stream &&) = delete;
 
+  /// Opens the service.
   int open (void *) override;
   // Open the service.
 
+  /// Closes the service.
   int close (u_long) override;
   // Close down the service.
 
+  /// Executes the service.
   int svc () override;
   // Execute the service.
 

@@ -60,7 +60,7 @@ private:
   /// Number of commandline arguments.
   int argc_ {};
 
-  /// commandline arguments.
+  /// Command-line arguments borrowed from ACE_TMAIN for this server's lifetime.
   ACE_TCHAR **argv_ {};
 
   u_char use_mt_object_;

@@ -121,6 +121,7 @@ namespace TAO
      * Time between polls for all fault detectors in this process.
      */
     static ACE_Time_Value sleep_time_;
+    /// @}
 
     ///////////////
     // Data members

@@ -46,6 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj = orb->string_to_object (ior);
 
+      // The extracted string is borrowed from the current request's return Any.
       char const *the_string {};
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Synchronous twoway DII\n"));

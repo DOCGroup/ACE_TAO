@@ -15,6 +15,7 @@ public:
   ~Top_i () override;
   // Ctor and dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 };
@@ -27,9 +28,11 @@ public:
   ~Left_i () override;
   // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
+  /// Returns the color of this object.
   char * color () override;
   // Return the color of this object (interface.)
 };
@@ -42,6 +45,7 @@ public:
   ~Right_i () override;
   // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
@@ -49,6 +53,7 @@ public:
   virtual char * color ();
   // Return the color of this object (interface.)
 
+  /// Returns the width of the object.
   CORBA::Long width () override;
   // Return the width of the stuff.
 };
@@ -61,15 +66,19 @@ public:
   ~Buttom_i () override;
   // Ctor, dtor.
 
+  /// Returns the shape of this object.
   char * shape () override;
   // Return the shape of this object (interface.)
 
+  /// Returns the color of this object.
   char * color () override;
   // Return the color of this object (interface.)
 
+  /// Returns the width of the object.
   CORBA::Long width () override;
   // Return the width of the stuff.
 
+  /// Returns the name of the object.
   char * name () override;
   // Return the name of the object.
 };

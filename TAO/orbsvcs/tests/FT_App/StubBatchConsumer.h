@@ -60,8 +60,8 @@ public:
   void fini ();
 
 public:
-    ////////////////
-    // CORBA methods
+  /// @name CORBA methods
+  /// @{
 
     void push_structured_events (
         const CosNotification::EventBatch & notifications) override;
@@ -118,6 +118,7 @@ private:
    * consumer id assigned by the notifier
    */
   ::FT::FaultNotifier::ConsumerId consumer_id_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

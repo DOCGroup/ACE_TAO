@@ -58,6 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      // The ServantBase_var owns the servant; the raw pointer is borrowed by POA operations.
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),

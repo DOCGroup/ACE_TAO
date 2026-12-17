@@ -167,6 +167,7 @@ protected:
   ::CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   ::CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
+  /// @}
 
 private:
   TAO_Notify_ConsumerAdmin_Container& ca_container();

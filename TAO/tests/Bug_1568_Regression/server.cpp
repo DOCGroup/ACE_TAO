@@ -24,6 +24,7 @@ public:
   Simple_C (Simple_C &&) = delete;
   Simple_C &operator= (Simple_C &&) = delete;
 
+  // The AMH response handler pointers are borrowed from TAO for each upcall.
   void op1 (Foo::Bar::AMH_AResponseHandler_ptr _tao_rh) override;
   void op2 (Foo::Bar::AMH_AResponseHandler_ptr _tao_rh) override;
   void op3 (Foo::Bar::AMH_BResponseHandler_ptr _tao_rh) override;

@@ -44,6 +44,7 @@ Thread_Pool::shutdown ()
                   "(%t) eof, sending block for thread=%d\n",
                   i + 1));
       ACE_Message_Block *mb1 {};
+      // put() transfers ownership of the shutdown message block to the queue.
       ACE_NEW_RETURN (mb1,
                       ACE_Message_Block (reinterpret_cast<char *> (Test::Echo::_nil ())),
                       -1);
@@ -126,6 +127,7 @@ Thread_Pool::svc ()
 
       Test::Echo_var echo = reinterpret_cast<Test::Echo_ptr> (mb->base());
 
+      // echo now owns the duplicate stored in this message block.
       mb->release ();
 
       if (CORBA::is_nil (echo.in ()))

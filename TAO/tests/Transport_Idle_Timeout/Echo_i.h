@@ -26,6 +26,7 @@ public:
   bool ping (::CORBA::Long sleep_time, ::CORBA::Long cache_size_expected, ::Test::Echo_ptr server, ::CORBA::Long sleep_time_server, ::CORBA::Long cache_size_expected_in_server1, ::CORBA::Long cache_size_expected_in_server2) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

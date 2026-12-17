@@ -23,6 +23,7 @@ public:
   JAWS_Cached_Allocator &operator= (JAWS_Cached_Allocator const &) = delete;
   JAWS_Cached_Allocator &operator= (JAWS_Cached_Allocator &&) = delete;
 
+  /// Gets a chunk of memory from the free store.
   void* malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.
@@ -62,6 +63,7 @@ public:
   JAWS_TSS_Cached_Allocator &operator= (JAWS_TSS_Cached_Allocator const &) = delete;
   JAWS_TSS_Cached_Allocator &operator= (JAWS_TSS_Cached_Allocator &&) = delete;
 
+  /// Gets a chunk of memory from the free store.
   void * malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.

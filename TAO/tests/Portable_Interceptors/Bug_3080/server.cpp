@@ -58,6 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (1, orb.in ()), 1);
+      // The servant var takes ownership; this pointer remains typed for POA activation.
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =

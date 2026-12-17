@@ -24,8 +24,10 @@ class SequencePushConsumer : public TAO_Notify_Tests_SequencePushConsumer
 public:
   SequencePushConsumer (Sequence* client);
 
-  // = SequencePushConsumer methods
+  /// @name SequencePushConsumer operations
+  /// @{
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
+  /// @}
 
 protected:
   Sequence* test_client_;
@@ -47,9 +49,11 @@ protected:
 class Sequence : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   Sequence ();
   ~Sequence () override;
+  /// @}
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]) override;

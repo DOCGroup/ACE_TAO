@@ -40,6 +40,7 @@ public:
   /// Handles the _is_a call
   virtual void is_a (CORBA::ServerRequest_ptr request);
 
+  /// @}
 private:
   /// The POA
   PortableServer::POA_var poa_;

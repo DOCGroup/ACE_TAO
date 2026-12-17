@@ -274,6 +274,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
           /* Start -- "Immediate run if last call missed deadline" */
           if (missed > 0)
             {
+              // if we missed
               continue;
             }
 

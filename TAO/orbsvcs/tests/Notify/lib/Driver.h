@@ -36,13 +36,14 @@ public:
   /// Set the command builder.
   void command_builder (TAO_Notify_Tests_Command_Builder* cmd_builder);
 
+  /// The thread entry point.
   int svc () override;
   // The thread entry point.
 
   void shutdown ();
 
 private:
-  /// The command builder
+  /// Non-owning pointer to the service-configured command builder.
   TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 };
 
@@ -61,6 +62,7 @@ public:
   /// Srt the run period.
   void run_period (ACE_Time_Value run_period);
 
+  /// The thread entry point.
   int svc () override;
   // The thread entry point.
 
@@ -97,7 +99,7 @@ protected:
   /// Parse command line parameters.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  /// The command builder
+  /// Non-owning pointer to the service-configured command builder.
   TAO_Notify_Tests_Command_Builder* cmd_builder_ {};
 
   /// Manage activation of periodic suppliers and consumers.

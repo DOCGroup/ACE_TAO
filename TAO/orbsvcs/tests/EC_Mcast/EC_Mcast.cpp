@@ -254,6 +254,7 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
       ACE_NEW (clone,
                TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
 
+      // ECM_Federation::open places the endpoint in a reference-counted owner.
       this->all_federations_[i]->open (clone, ec);
     }
 }

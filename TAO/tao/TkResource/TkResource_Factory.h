@@ -43,7 +43,7 @@ namespace TAO
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    /// Reactor created by this factory.
+    /// Raw pointer cached while ACE_Reactor owns the implementation.
     ACE_TkReactor *reactor_impl_ {};
   };
 }

@@ -23,6 +23,7 @@ public:
   Barrier_Task &operator= (Barrier_Task const &) = delete;
   Barrier_Task &operator= (Barrier_Task &&) = delete;
 
+  /// Runs each iteration after all worker threads reach the barrier.
   int svc () override;
   // Iterate <n_iterations> time printing off a message and "waiting"
   // for all other threads to complete this iteration.

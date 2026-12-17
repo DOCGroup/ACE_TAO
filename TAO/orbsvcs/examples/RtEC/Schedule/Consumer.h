@@ -39,6 +39,7 @@ public:
   /// The skeleton methods.
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
+  /// @}
 };
 
 #endif /* CONSUMER_H */

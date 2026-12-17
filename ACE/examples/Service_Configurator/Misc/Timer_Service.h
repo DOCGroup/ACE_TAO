@@ -21,13 +21,16 @@ public:
   Timer_Service_1 &operator= (Timer_Service_1 &&) = delete;
   // Default constructor.
 
+  /// Initialization hook.
   int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialization hook.
 
+  /// Timeout hook.
   int handle_timeout (ACE_Time_Value const &,
                       void const *) override;
   // Timeout hook.
 
+  /// Close hook.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   // Close hook.
 
@@ -45,6 +48,7 @@ private:
   int max_timeouts_;
   // Maximum number of timeouts before shutting down the test.
 
+  /// Current number of timeouts.
   int cur_timeouts_ {};
   // Current number of timeouts.
 };

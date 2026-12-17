@@ -139,7 +139,8 @@ public:
   };
 
 private:
-  /// A reference to the low level instance.
+  /// Acquired from ACE_Filecache and released with ACE_Filecache::finish.
+  /// The cache manages this reference, so it cannot be owned by a smart pointer.
   ACE_Filecache_Object *file_ {};
 
   /// A dup'd version of the one from file_.

@@ -242,6 +242,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_SYNCH_CONDITION condition (mutex);
 
   // Leader Followers.
+  // Keep task construction inside the timed section; this benchmark measures
+  // task creation and activation as well as message handling.
   Leader_Follower_Task **leader_followers {};
   ACE_NEW_RETURN (leader_followers,
                   Leader_Follower_Task *[number_of_threads],

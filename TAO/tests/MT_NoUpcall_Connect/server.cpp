@@ -46,6 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i(orb_.in());
 
+      // Keep the servant pointer until ServantBase_var takes ownership below.
       PortableServer::ServantBase_var const base_var = intf_i;
       PortableServer::ObjectId_var intfId_var =
         poa->activate_object (base_var.in ());

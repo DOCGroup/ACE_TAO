@@ -64,10 +64,12 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
 
   if (std::strcmp (object_name.in (), "without reference counting") == 0)
     {
+      // The POA assumes ownership of the non-reference-counted servant.
       return new test_i;
     }
   else
     {
+      // The POA and etherealize callback manage this servant's reference count.
       return new test_i_with_reference_counting;
     }
 }

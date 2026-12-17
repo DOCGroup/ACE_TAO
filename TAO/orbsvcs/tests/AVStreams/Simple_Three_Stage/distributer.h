@@ -123,7 +123,7 @@ public:
   /// Return the receiver's stream controller servant.
   TAO_StreamCtrl *receiver_streamctrl ();
 
-  /// Accessor methods to set/get our sender protocol object
+  /// Set and return the sender protocol object borrowed from AVStreams.
   int sender_protocol_object  (TAO_AV_Protocol_Object *object);
   TAO_AV_Protocol_Object *sender_protocol_object ();
 
@@ -153,7 +153,7 @@ protected:
   /// The sender MMDevice.
   AVStreams::MMDevice_var sender_mmdevice_;
 
-  /// The sender protocol object
+  /// Protocol object borrowed from the AVStreams endpoint strategy.
   TAO_AV_Protocol_Object *sender_protocol_object_ {};
 
   /// Stream controller for the receivers

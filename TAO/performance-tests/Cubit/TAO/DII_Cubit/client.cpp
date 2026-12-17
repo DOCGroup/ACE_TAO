@@ -21,7 +21,7 @@
 // interested in timing comparisons anyway.
 #include "../IDL_Cubit/cubitC.h"
 
-  // Some constants used below.
+// Some constants used below.
 constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
 const char *DEFAULT_FACTORY_IOR = "ior00";
 constexpr int SMALL_OCTET_SEQ_LENGTH = 16;

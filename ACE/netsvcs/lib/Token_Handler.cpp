@@ -253,6 +253,7 @@ ACE_Token_Handler::renew (ACE_Token_Proxy *proxy)
   else
     // Success, we still hold the token.
     {
+      // Success, we still hold the token.
       return this->send_reply (0);
     }
 }

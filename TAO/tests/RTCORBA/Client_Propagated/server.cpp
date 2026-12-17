@@ -7,7 +7,7 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -24,8 +24,10 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
+  /// ORB used to inspect RTCurrent and shut down the server.
   CORBA::ORB_var orb_;
 };
 

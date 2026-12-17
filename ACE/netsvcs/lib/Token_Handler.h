@@ -42,7 +42,8 @@ public:
   /// Default constructor.
   ACE_Token_Handler (ACE_Thread_Manager * = nullptr);
 
-  // = Accessor and mutator methods.
+  /// @name Remote operations exported to a client.
+  /// @{
 
   // = Remote operations "exported" to a client.
   /**
@@ -77,10 +78,12 @@ public:
   /// Called by TS_[Mutex,RLock,WLock] when we are waiting and acquire
   /// the mutex.
   void token_acquired (ACE_TPQ_Entry *);
+  /// @}
 
 protected:
-  // = Low level routines for framing requests, dispatching
-  // operations, and returning replies.
+  /// @name Low-level routines for framing requests, dispatching operations,
+  /// and returning replies.
+  /// @{
 
   /// Our connection has been closed.
   virtual int abandon (int send_error);
@@ -94,6 +97,7 @@ protected:
 
   /// Create and send a reply to the client.
   virtual int send_reply (ACE_UINT32 errnum);
+  /// @}
 
   // = Demultiplexing hooks.
   /// Callback method invoked by the <ACE_Reactor> when client events
@@ -102,6 +106,7 @@ protected:
 
   /// Enable clients to limit the amount of time they wait for a token.
   virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
+  /// @}
 
   /// return a proxy for the calling client_id and token name.
   ACE_Token_Proxy *get_proxy ();
