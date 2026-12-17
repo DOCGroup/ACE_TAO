@@ -140,6 +140,17 @@ static void OidTest()
   ACE_TEST_ASSERT (d6[0] == 3UL);
   ACE_TEST_ASSERT (d6[1] == 4UL);
 
+  Oid in_place ("1.2.3.4");
+  ACE_TEST_ASSERT (in_place.suboid (in_place, 1, 3) == 0);
+  ACE_TEST_ASSERT (in_place == Oid ("2.3"));
+  ACE_TEST_ASSERT (in_place.suboid (in_place, 1) == 0);
+  ACE_TEST_ASSERT (in_place == Oid ("3"));
+  ACE_TEST_ASSERT (in_place.suboid (in_place, 0, 0) == 0);
+  ACE_TEST_ASSERT (in_place == Oid ("3"));
+  ACE_TEST_ASSERT (in_place.suboid (in_place, in_place.length ()) == -1);
+  ACE_TEST_ASSERT (d4.suboid (in_place, 2, 1) == -1);
+  ACE_TEST_ASSERT (in_place == Oid ("3"));
+
   // trim
   Oid d7(d4);
   ACE_TEST_ASSERT(d7.valid() == 1);

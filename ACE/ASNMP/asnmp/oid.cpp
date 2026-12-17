@@ -24,6 +24,7 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
+#include <algorithm>
 #include <charconv>
 #include <cstring>
 #include <memory>
@@ -424,37 +425,24 @@ char const * Oid::to_string()
   return iv_str.get ();
 }
 
-int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
+int Oid::suboid (Oid &new_oid, size_t start, size_t end)
 {
-  if (how_many == 0)
+  if (end == 0)
     {
       return 0;
     }
-  else
-  if (how_many == (size_t)-1)
+
+  size_t const length = this->length ();
+  end = (std::min) (end, length);
+  if (start >= length || start > end)
     {
-      how_many = length();
-    }
-  else
-  if (how_many > length())
-    {
-      how_many = length();
+      errno = EINVAL;
+      return -1;
     }
 
-  // reset new_oid
-  new_oid.set_invalid();
-
-  size_t new_size = how_many - start;
-  if (new_size == 0)
-  {
-    ++new_size;
-  }
-  new_oid.smival.value.oid.len = new_size;
-  ACE_NEW_RETURN(new_oid.smival.value.oid.ptr,
-        SmiUINT32 [ new_oid.smival.value.oid.len], -1);
-  // copy source to destination
-  std::memcpy (new_oid.smival.value.oid.ptr, smival.value.oid.ptr + start, new_size * sizeof (SmiUINT32));
-  return 0;
+  size_t const count = start == end ? 1 : end - start;
+  new_oid.set_data (smival.value.oid.ptr + start, count);
+  return new_oid.valid () ? 0 : -1;
 }
 
 /// Convert a dotted string to an OID value.

@@ -110,8 +110,11 @@ public:
   /// trim off the n rightmost values of an oid
   void trim( size_t const how_many = 1);
 
-  /// the equivalent of a substr(new_str, 0, 1)
-  int suboid(Oid& oid, size_t start = 0, size_t how_many = size_t (-1));
+  /// Copy components from @a start up to, but excluding, @a end.
+  /// An end beyond the OID selects the remaining components. An end of zero
+  /// leaves the destination unchanged. Equal nonzero indices select one component.
+  /// Return 0 on success or -1 on an invalid range or allocation failure.
+  int suboid (Oid &oid, size_t start = 0, size_t end = size_t (-1));
 
   /**
    * compare the n leftmost bytes (left-to-right)
