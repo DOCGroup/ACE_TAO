@@ -174,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // release the resources.
   else
     {
-      print ((Test_Data *) data);
+      print (static_cast<Test_Data *> (data));
       allocator->free (data);
       allocator->remove ();
       ACE_DEBUG ((LM_DEBUG,

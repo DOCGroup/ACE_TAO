@@ -234,7 +234,7 @@ query_aio_completions ()
                           -1);
 
       // Retrive the aiocb.
-      aiocb* aiocb_ptr = (aiocb *) sig_info.si_value.sival_ptr;
+      aiocb* aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
       if (aiocb_ptr == std::addressof (aiocb3))
         {
           ACE_ASSERT (sig_info.si_code == SI_QUEUE);

@@ -74,7 +74,7 @@ unsigned char& Address::operator[]( const int position)
 // overloaded equivlence operator, are two addresses equal?
 bool operator==( Address const &lhs, Address const &rhs)
 {
-  if ( std::strcmp( (char const*) lhs, (char const*)rhs)==0)
+  if ( std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))==0)
     return true;
   else
     return false;
@@ -92,7 +92,7 @@ bool operator!=( Address const &lhs, Address const &rhs)
 // overloaded > operator, is a1 > a2
 bool operator>( Address const &lhs, Address const &rhs)
 {
-  if (std::strcmp( (char const*) lhs, (char const*)rhs)>0)
+  if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))>0)
     return true;
   else
     return false;
@@ -121,7 +121,7 @@ bool operator<=( Address const &lhs,Address const &rhs)
 // overloaded < operator, is a1 < a2
 bool operator<( Address const &lhs, Address const &rhs)
 {
-  if (std::strcmp( (char const*) lhs, (char const*)rhs)<0)
+  if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))<0)
     return true;
   else
     return false;
@@ -133,7 +133,7 @@ bool operator==( Address const &lhs,char const *rhs)
 {
   if (!rhs && !lhs.valid())
     return true;
-  if (std::strcmp( (char const *) lhs, rhs)== 0)
+  if (std::strcmp( static_cast<char const *> (lhs), rhs)== 0)
     return true;
   else
     return false;
@@ -152,7 +152,7 @@ bool operator>( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return lhs.valid();  // if lhs valid then > 0, else invalid !> 0
-  if (std::strcmp( (char const *) lhs, rhs)> 0)
+  if (std::strcmp( static_cast<char const *> (lhs), rhs)> 0)
     return true;
   else
     return false;
@@ -164,7 +164,7 @@ bool operator>=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return true; // always >= 0
-  if (std::strcmp( (char const *) lhs, rhs)>= 0)
+  if (std::strcmp( static_cast<char const *> (lhs), rhs)>= 0)
     return true;
   else
     return false;
@@ -176,7 +176,7 @@ bool operator<( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return false; // always >= 0
-  if (std::strcmp( (char const *) lhs, rhs)< 0)
+  if (std::strcmp( static_cast<char const *> (lhs), rhs)< 0)
     return true;
   else
     return false;
@@ -188,7 +188,7 @@ bool operator<=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
     return !lhs.valid(); // invalid == 0, else valid > 0
-  if (std::strcmp( (char const *) lhs, rhs) <= 0)
+  if (std::strcmp( static_cast<char const *> (lhs), rhs) <= 0)
     return true;
   else
     return false;
@@ -254,7 +254,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the IP address data
-      IpAddress temp_ip( (char const *) genaddr);
+      IpAddress temp_ip( static_cast<char const *> (genaddr));
       *this = temp_ip;
     }
   }
@@ -263,7 +263,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the IP address data
-        UdpAddress temp_udp( (char const *) genaddr);
+        UdpAddress temp_udp( static_cast<char const *> (genaddr));
         *this = temp_udp;
       }
     }
@@ -536,7 +536,7 @@ int IpAddress::resolve_to_hostname(in_addr const& quad_addr, char *hostname)
   ACE_OS::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
 
   // reverse lookup (requires in-addr.arpa to be setup in DNS
-  if (ACE_OS::gethostbyaddr_r((char const *)std::addressof (quad_addr.s_addr), IPV4LEN,
+  if (ACE_OS::gethostbyaddr_r(reinterpret_cast<char const *> (std::addressof (quad_addr.s_addr)), IPV4LEN,
                           AF_INET, &lookupResult, buffer, &loc_errno)) {
     // verify right type of record
     if (lookupResult.h_addrtype == AF_INET &&
@@ -677,7 +677,7 @@ int Address_Iter::query_dns (char const *hostname)
   int loc_errno = 0;
   if (ACE_OS::gethostbyname_r( hostname, &lookupResult_, buffer_,
                                 &loc_errno)) {
-    if (lookupResult_.h_length == (int) sizeof(IPV4LEN) &&
+    if (lookupResult_.h_length == static_cast<int> (sizeof(IPV4LEN)) &&
         lookupResult_.h_addrtype == AF_INET) {
       return 0;
     }
@@ -747,7 +747,7 @@ UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
     if ( valid_flag)
     {
       // copy in the IP address data
-      UdpAddress temp_udp( (char const *) genaddr);
+      UdpAddress temp_udp( static_cast<char const *> (genaddr));
       *this = temp_udp;
 
       //  port info since are making an UpAddress
@@ -761,7 +761,7 @@ UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
     if ( valid_flag)
     {
       // copy in the IP address data
-      IpAddress temp_ip( (char const *) genaddr);
+      IpAddress temp_ip( static_cast<char const *> (genaddr));
       *this = temp_ip;
     }
   }
@@ -1008,7 +1008,7 @@ NetbiosAddress::NetbiosAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      NetbiosAddress temp_nb( (char const *) genaddr);
+      NetbiosAddress temp_nb( static_cast<char const *> (genaddr));
       *this = temp_nb;
     }
   }
@@ -1160,7 +1160,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      IpxAddress temp_ipx( (char const *) genaddr);
+      IpxAddress temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -1169,7 +1169,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the Ipx address data
-        IpxSockAddress temp_ipxsock( (char const *) genaddr);
+        IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
         *this = temp_ipxsock;
       }
     }
@@ -1477,7 +1477,7 @@ IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
     if ( valid_flag)
     {
       // copy in the Ipx address data
-      IpxAddress temp_ipx( (char const *) genaddr);
+      IpxAddress temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -1488,7 +1488,7 @@ IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
     if ( valid_flag)
     {
       // copy in the Ipx address data
-      IpxSockAddress temp_ipxsock( (char const *) genaddr);
+      IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
       *this = temp_ipxsock;
       //  socketid info since are making an IpxSockAddress
       socketid = temp_ipxsock.get_socket();
@@ -1697,7 +1697,7 @@ MacAddress::MacAddress( GenAddress const &genaddr)
     if ( valid_flag)
     {
       // copy in the Mac address data
-      MacAddress temp_mac( (char const *) genaddr);
+      MacAddress temp_mac( static_cast<char const *> (genaddr));
       *this = temp_mac;
     }
   }
@@ -1934,7 +1934,7 @@ GenAddress::GenAddress( Address const &addr): address(0)
     return;
   }
 
-  address = (Address*)addr.clone();
+  address = static_cast<Address *> (addr.clone());
   if (address)
     valid_flag = address->valid();
 
@@ -1974,7 +1974,7 @@ GenAddress::GenAddress (GenAddress const &addr)
     return;
   }
 
-  address = (Address *)addr.address->clone();
+  address = static_cast<Address *> (addr.address->clone());
   if (address)
     valid_flag = address->valid();
 
@@ -2022,7 +2022,7 @@ GenAddress& GenAddress::operator= (GenAddress const &addr)
   }
 
   if (addr.address)
-    address = (Address *)(addr.address)->clone();
+    address = static_cast<Address *> ((addr.address)->clone());
 
   if (address)
     valid_flag = address->valid();
@@ -2066,7 +2066,7 @@ SnmpSyntax& GenAddress::operator= (SnmpSyntax& val)
       // Left here for posterity.
     case sNMP_SYNTAX_IPADDR:
     {
-      address = (Address *)val.clone();
+      address = static_cast<Address *> (val.clone());
       if (address)
         valid_flag = address->valid();
     }
@@ -2159,7 +2159,7 @@ int GenAddress::parse_address (char const *addr)
     // ipxsock address
     ACE_NEW_RETURN(address, IpxSockAddress( addr), -1);
     valid_flag = address->valid();
-    if ( valid_flag && ((IpxSockAddress*)address)->get_socket()) {
+    if ( valid_flag && (static_cast<IpxSockAddress *> (address))->get_socket()) {
        format_output();
        return 1;   // ok its an ipxsock address
     }
@@ -2184,7 +2184,7 @@ int GenAddress::parse_address (char const *addr)
     // udp address
     ACE_NEW_RETURN(address, UdpAddress( addr), -1);
     valid_flag = address->valid();
-    if ( valid_flag && ((UdpAddress*)address)->get_port()) {
+    if ( valid_flag && (static_cast<UdpAddress *> (address))->get_port()) {
        format_output();
        return 1;       // ok its a udp address
     }
@@ -2250,7 +2250,7 @@ int GenAddress::parse_address (char const *addr)
 GenAddress::operator char const *() const
 {
   if ( address != 0)
-    return (char const *)*address;      // pass thru
+    return static_cast<char const *> (*address);      // pass thru
   else
     return (char *)output_buffer;
 }
@@ -2326,7 +2326,7 @@ DecNetAddress::DecNetAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      DecNetAddress temp_ipx( (char const *) genaddr);
+      DecNetAddress temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -2460,7 +2460,7 @@ AppleTalkAddress::AppleTalkAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      AppleTalkAddress temp_ipx( (char const *) genaddr);
+      AppleTalkAddress temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }

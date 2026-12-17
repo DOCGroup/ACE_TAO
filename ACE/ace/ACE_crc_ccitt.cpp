@@ -88,8 +88,8 @@ ACE::crc_ccitt (void const *buffer, size_t len, ACE_UINT16 crc)
 {
   crc = static_cast<ACE_UINT16> (~crc);
 
-  for (char const *p = (char const *) buffer,
-                  *e = (char const *) buffer + len;
+  for (char const *p = static_cast<char const *> (buffer),
+                  *e = static_cast<char const *> (buffer) + len;
        p != e;
        ++p)
     {
@@ -106,8 +106,8 @@ ACE::crc_ccitt (iovec const *iov, int len, ACE_UINT16 crc)
 
   for (int i = 0; i < len; ++i)
     {
-      for (char const *p = (char const *) iov[i].iov_base,
-                      *e = (char const *) iov[i].iov_base + iov[i].iov_len;
+      for (char const *p = static_cast<char const *> (iov[i].iov_base),
+                      *e = static_cast<char const *> (iov[i].iov_base) + iov[i].iov_len;
            p != e;
            ++p)
         COMPUTE (crc, *p);

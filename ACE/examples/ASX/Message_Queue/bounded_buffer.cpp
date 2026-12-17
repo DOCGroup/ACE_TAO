@@ -113,7 +113,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (producer),
-       (void *) &msg_queue,
+       static_cast<void *> (&msg_queue),
        THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
@@ -121,7 +121,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                       1);
   else if (ACE_Thread_Manager::instance ()->spawn
            (ACE_THR_FUNC (consumer),
-            (void *) &msg_queue,
+            static_cast<void *> (&msg_queue),
             THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",

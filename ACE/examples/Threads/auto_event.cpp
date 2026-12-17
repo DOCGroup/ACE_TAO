@@ -28,7 +28,7 @@ static ACE_THR_FUNC_RETURN
 reader (void *arg)
 {
   // Shared data via a reference.
-  int& data = *(int *) arg;
+  int& data = *static_cast<int *> (arg);
 
   // Wait for writer to complete.
 
@@ -50,7 +50,7 @@ reader (void *arg)
 static ACE_THR_FUNC_RETURN
 writer (void *arg)
 {
-  int& data = *(int *) arg;
+  int& data = *static_cast<int *> (arg);
 
   // Calculate (work).
   ACE_DEBUG ((LM_DEBUG, "(%t) writer: working for %d secs\n", work_time));

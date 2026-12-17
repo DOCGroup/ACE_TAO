@@ -251,7 +251,7 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
   return 1;
 #else
   to_read = sizeof buffer;
-  read_p = (char *)&buffer;
+  read_p = reinterpret_cast<char *> (&buffer);
 
   ssize_t n = ACE::recv (handle, read_p, to_read);
 

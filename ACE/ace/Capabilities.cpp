@@ -69,7 +69,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
                    i++)
                 oc = oc * 8 + (*buf++ - ACE_TEXT ('0'));
 
-              cap += (ACE_TCHAR) oc;
+              cap += static_cast<ACE_TCHAR> (oc);
               continue;
             }
         }
@@ -246,7 +246,7 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
   line.set (nullptr, 0);
 
   while ((ch = ACE_OS::fgetc (fp)) != EOF && ch != ACE_TEXT ('\n'))
-    line += (ACE_TCHAR) ch;
+    line += static_cast<ACE_TCHAR> (ch);
 
   if (ch == EOF && line.length () == 0)
     {

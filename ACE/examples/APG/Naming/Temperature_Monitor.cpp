@@ -46,7 +46,7 @@ void Temperature_Monitor::record_failure ()
 // Listing 41
 
 // Listing 42 code/ch21
-  int now = (int) ACE_OS::time ();
+  int now = static_cast<int> (ACE_OS::time ());
   int lastResetTime;
   if (lastReset.get ())
     {
@@ -96,7 +96,7 @@ Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
     }
   this->thermometer_->reset ();
   this->naming_context_.rebind ("lastReset",
-                                (int) ACE_OS::time ());
+                                static_cast<int> (ACE_OS::time ()));
   this->naming_context_.rebind ("resetCount",
                                 number_of_resets);
 }

@@ -72,7 +72,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
                         size_t n,
                         int event_type)
 {
-  Event *event = (Event *) mb->rd_ptr ();
+  Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
   // Initialize the header.
   new (std::addressof (event->header_)) Event_Header (n,
@@ -120,7 +120,7 @@ Peer_Handler::transmit_stdin ()
                       -1);
 
       // Cast the message block payload into an <Event> pointer.
-      Event *event = (Event *) mb->rd_ptr ();
+      Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
       ssize_t n = ACE_OS::read (ACE_STDIN,
                                 event->data_,
@@ -338,7 +338,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
                     ACE_Message_Block (sizeof (Event)),
                     -1);
 
-  Event *event = (Event *) this->msg_frag_->rd_ptr ();
+  Event *event = reinterpret_cast<Event *> (this->msg_frag_->rd_ptr ());
   ssize_t header_received = 0;
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
@@ -489,7 +489,7 @@ Peer_Handler::await_connection_id ()
   ssize_t n = this->peer ().recv (std::addressof (this->connection_id_),
                                   sizeof this->connection_id_);
 
-  if (n != (ssize_t) sizeof this->connection_id_)
+  if (n != static_cast<ssize_t> (sizeof this->connection_id_))
     {
       if (n == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -556,7 +556,7 @@ Peer_Handler::subscribe ()
                   -1);
 
   Subscription *subscription =
-    (Subscription *) ((Event *) mb->rd_ptr ())->data_;
+    reinterpret_cast<Subscription *> ((reinterpret_cast<Event *> (mb->rd_ptr ()))->data_);
   subscription->connection_id_ =
     Options::instance ()->connection_id ();
 
@@ -594,7 +594,7 @@ Peer_Handler::await_events ()
         // We got a valid event, so let's process it now!  At the
         // moment, we just print out the event contents...
 
-        Event *event = (Event *) mb->rd_ptr ();
+        Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
         this->total_bytes_ += mb->length ();
 
         ACE_DEBUG ((LM_DEBUG,

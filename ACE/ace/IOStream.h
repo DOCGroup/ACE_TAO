@@ -45,13 +45,13 @@ public:
   inline ACE_Quoted_String (ACE_IOStream_String const &s) { *this = s; }
   inline ACE_Quoted_String &operator= (ACE_IOStream_String const& s)
   {
-    return (ACE_Quoted_String &) ACE_IOStream_String::operator= (s);
+    return static_cast<ACE_Quoted_String &> (ACE_IOStream_String::operator= (s));
   }
   inline ACE_Quoted_String &operator = (char const c) {
-    return (ACE_Quoted_String &) ACE_IOStream_String::operator= (c);
+    return static_cast<ACE_Quoted_String &> (ACE_IOStream_String::operator= (c));
   }
   inline ACE_Quoted_String &operator = (char const *c) {
-    return (ACE_Quoted_String &) ACE_IOStream_String::operator= (c);
+    return static_cast<ACE_Quoted_String &> (ACE_IOStream_String::operator= (c));
   }
   inline bool operator < (ACE_Quoted_String const &s) const {
     return *(ACE_IOStream_String *) this < (ACE_IOStream_String) s;

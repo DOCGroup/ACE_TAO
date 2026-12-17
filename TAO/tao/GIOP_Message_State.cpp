@@ -168,7 +168,7 @@ TAO_GIOP_Message_State::get_byte_order_info (char *buf)
     {
       // Read the byte ORDER
       this->byte_order_ =
-        (CORBA::Octet) (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET]& 0x01);
+        static_cast<CORBA::Octet> (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET]& 0x01);
 
       // Read the fragment bit
       this->more_fragments_ =

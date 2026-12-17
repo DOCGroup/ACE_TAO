@@ -89,7 +89,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::remap (EXCEPTION_POINTERS *ep)
 {
   ACE_TRACE ("ACE_Local_Name_Space::remap");
 
-  void *addr = (void *) ep->ExceptionRecord->ExceptionInformation[1];
+  void *addr = reinterpret_cast<void *> (ep->ExceptionRecord->ExceptionInformation[1]);
 
   // The following requires Memory Pool to have ::remap()
   // defined. Thus currently this will only work for
@@ -144,7 +144,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
   size_t const value_len = (value.length () + 1) * sizeof (ACE_WCHAR_T);
   size_t const type_len = ACE_OS::strlen (type) + 1;
   size_t const total_len = name_len + value_len + type_len;
-  char *ptr = (char *) this->allocator_->malloc (total_len);
+  char *ptr = static_cast<char *> (this->allocator_->malloc (total_len));
 
   if (ptr == nullptr)
     return -1;
@@ -152,8 +152,8 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
     {
       // Note that the value_rep *must* come first to make sure we can
       // retrieve this pointer later on in unbind().
-      ACE_WCHAR_T *value_rep = (ACE_WCHAR_T *) (ptr);
-      ACE_WCHAR_T *name_rep = (ACE_WCHAR_T *) (ptr + value_len);
+      ACE_WCHAR_T *value_rep = reinterpret_cast<ACE_WCHAR_T *> (ptr);
+      ACE_WCHAR_T *name_rep = reinterpret_cast<ACE_WCHAR_T *> (ptr + value_len);
       char *new_type = (char *) (ptr + value_len + name_len);
 
       std::unique_ptr<ACE_WCHAR_T[]> name_urep (name.rep ());

@@ -240,7 +240,7 @@ ACE_Registry::Naming_Context::bind (ACE_TString const &name,
                                         name.c_str (),
                                         0,
                                         object.type (),
-                                        (BYTE const *) object.data (),
+                                        static_cast<BYTE const *> (object.data ()),
                                         object.size ());
   ACE_REGISTRY_CALL_RETURN (result);
 }
@@ -293,7 +293,7 @@ ACE_Registry::Naming_Context::resolve (ACE_TString const &name,
                                           name.c_str (),
                                           0,
                                           &type,
-                                          (BYTE *)data,
+                                          static_cast<BYTE *> (data),
                                           &size);
   if (result == ERROR_SUCCESS)
     {

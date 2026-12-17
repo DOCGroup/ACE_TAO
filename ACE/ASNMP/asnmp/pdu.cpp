@@ -165,7 +165,7 @@ char const *Pdu::to_string ()
 
   // print pdu header info
   ACE_OS::sprintf(output_, "pdu: valid: %d type:%d, req:%d, cnt: %d, err stat: %d \
-                  err idx: %d\n",     validity_, pdu_type_, (int) request_id_,
+                  err idx: %d\n",     validity_, pdu_type_, static_cast<int> (request_id_),
                   vb_count_, error_status_, error_index_ );
 
   // now append vb pairs in this object
