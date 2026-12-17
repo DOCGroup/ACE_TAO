@@ -1,7 +1,7 @@
 #include "test.h"
 #include "../Task_Stats.h"
 #include "../Synch_i.h"
-#include "../Guid_Utils.h"
+#include "examples/RTScheduling/Guid_Utils.h"
 
 #include "tao/RTScheduling/RTScheduler_Manager.h"
 #include "tao/ORB_Core.h"

@@ -7,7 +7,7 @@
 #define QOS_UTIL_H
 
 #include "ace/INET_Addr.h"
-#include "../QoS_Session_Ptr.h"
+#include "ace/QoS/QoS_Session.h"
 
 /**
  * @class QoS_Util

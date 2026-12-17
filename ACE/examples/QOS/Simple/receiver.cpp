@@ -10,6 +10,7 @@
 #include "ace/QoS/QoS_Decorator.h"
 #include "ace/QoS/SOCK_Dgram_Mcast_QoS.h"
 
+#include "examples/QOS/QoS_Session_Ptr.h"
 #include "QoS_Util.h"
 #include "Fill_ACE_QoS.h"
 #include "QoS_Signal_Handler.h"

@@ -4,7 +4,7 @@
  * Verify that key-position iterators keep independent range state.
  */
 
-#include "../src/Iterator.h"
+#include "apps/gperf/src/Iterator.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 

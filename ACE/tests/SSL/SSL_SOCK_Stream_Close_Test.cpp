@@ -2,7 +2,7 @@
  * @file SSL_SOCK_Stream_Close_Test.cpp
  */
 
-#include "../test_config.h"
+#include "tests/test_config.h"
 #include "ace/SSL/SSL_Context.h"
 #include "ace/SSL/SSL_SOCK_Acceptor.h"
 #include "ace/SSL/SSL_SOCK_Connector.h"

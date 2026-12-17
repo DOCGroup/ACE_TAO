@@ -4,7 +4,7 @@
 #include "tao/ORB_Core.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
-#include "../check_supported_priorities.cpp"
+#include "tests/RTCORBA/check_supported_priorities.cpp"
 
 #include <memory>
 
