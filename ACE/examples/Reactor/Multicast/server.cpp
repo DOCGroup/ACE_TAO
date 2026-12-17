@@ -44,9 +44,9 @@ private:
   char buf_[4 * BUFSIZ];
   char hostname_[MAXHOSTNAMELEN];
 
-  int initialized_;
+  int initialized_ {};
   int count_;
-  long interval_;
+  long interval_ {};
   // time interval to log messages
 
   ACE_Time_Value *how_long_ {};
@@ -56,9 +56,9 @@ private:
   ACE_INET_Addr mcast_addr_;
 
   // = statistics on messages received
-  double total_bytes_received_;
-  int total_messages_received_;
-  int last_sequence_number_;
+  double total_bytes_received_ {};
+  int total_messages_received_ {};
+  int last_sequence_number_ {};
 };
 
 static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
@@ -161,7 +161,7 @@ int
 Server_Events::handle_input (ACE_HANDLE)
 {
   // Receive message from multicast group.
-  iovec iovp[2];
+  iovec iovp[2] {};
   iovp[0].iov_base = buf_;
   iovp[0].iov_len  = sizeof (log_record_);
   iovp[1].iov_base = &buf_[sizeof (log_record_)];

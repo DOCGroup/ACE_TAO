@@ -64,7 +64,7 @@ public:
   void disconnect_clients () override;
 
 private:
-  ACE_hrtime_t start_time_;
+  ACE_hrtime_t start_time_ {};
   ACE_Throughput_Stats consumer_connect_;
   ACE_Throughput_Stats supplier_connect_;
   ACE_Throughput_Stats consumer_disconnect_;

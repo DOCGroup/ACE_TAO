@@ -79,7 +79,7 @@ private:
   /// @name Data members
   /// @{
   /// The CA parent.
-  TAO_Notify_ConsumerAdmin::Ptr consumer_admin_;
+  TAO_Notify_ConsumerAdmin::Ptr consumer_admin_ {};
 
   /// The Consumer that we're connect to.
   TAO_Notify_Consumer::Ptr consumer_;

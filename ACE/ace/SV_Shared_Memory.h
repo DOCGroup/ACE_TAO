@@ -89,10 +89,10 @@ protected:
   static constexpr int ALIGN_WORDB = 8;
 
   /// Internal identifier.
-  ACE_HANDLE internal_id_;
+  ACE_HANDLE internal_id_ {};
 
   /// Size of the mapped segment.
-  size_t size_;
+  size_t size_ {};
 
   /// Pointer to the beginning of the segment.
   void *segment_ptr_ {};

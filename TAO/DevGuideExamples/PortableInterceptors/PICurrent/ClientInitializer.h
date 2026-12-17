@@ -21,7 +21,7 @@ class ClientInitializer :
   void set_slot_data ();
 
  private:
-   PortableInterceptor::SlotId slot_;
+   PortableInterceptor::SlotId slot_ {};
    PortableInterceptor::Current_var current_;
 };
 

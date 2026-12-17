@@ -116,7 +116,7 @@ private:
   ACEXML_Char *addr_string_;
 
   /// Current length of the <addr_string_>
-  size_t addr_string_len_;
+  size_t addr_string_len_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

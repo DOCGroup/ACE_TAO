@@ -122,7 +122,7 @@ private:
   TAO_SYNCH_CONDITION local_not_empty_;
 
   /// Flag to shutdown.
-  bool shutdown_;
+  bool shutdown_ {};
 
   /// Optional queue tracker
   Tracker* tracker_ {};

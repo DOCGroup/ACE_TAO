@@ -65,11 +65,11 @@ protected:
 private:
   // James, comment these data members.
   void parse_args (int argc, ACE_TCHAR **argv);
-  int port_;
-  int threads_;
-  int strategy_;
-  int backlog_;
-  int throttle_;
+  int port_ {};
+  int threads_ {};
+  int strategy_ {};
+  int backlog_ {};
+  int throttle_ {};
   bool caching_;
   ACE_Thread_Manager tm_;
   HTTP_Acceptor acceptor_;

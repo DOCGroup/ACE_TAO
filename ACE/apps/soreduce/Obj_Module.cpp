@@ -104,7 +104,7 @@ Obj_Module::add_source(char const *p, int imports_only)
     workpath= path.substr(0,pathsep);
   }
 
-  ACE_HANDLE pipe[2];
+  ACE_HANDLE pipe[2] {};
   ACE_Pipe const io(pipe);
 
   nm_opts.working_directory (workpath.c_str());

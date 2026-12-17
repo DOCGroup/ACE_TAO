@@ -33,16 +33,16 @@ public:
   // Server's accessor.
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // Our ORB
 
-  PortableServer::POA_var new_poa_var_;
+  PortableServer::POA_var new_poa_var_ {};
   // The new poa that is created.
 
-  PortableServer::ServantLocator_var servant_locator_;
+  PortableServer::ServantLocator_var servant_locator_ {};
   // Our servant locator
 
-  CORBA::Object_var server_;
+  CORBA::Object_var server_ {};
   //
 };
 

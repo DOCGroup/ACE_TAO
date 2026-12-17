@@ -132,10 +132,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // one second in TimeT units
       TimeBase::TimeT const second = 10 * TimeBase::TimeT(1000000);
 
-      CORBA::Any timeout_as_any;
+      CORBA::Any timeout_as_any {};
       timeout_as_any <<= TimeBase::TimeT(timeout * second);
 
-      CORBA::Any scope_as_any;
+      CORBA::Any scope_as_any {};
       scope_as_any <<= scope;
 
       TAO::Utils::PolicyList_Destroyer plist(1);

@@ -42,13 +42,13 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      ACE_UINT64 value_;
+      ACE_UINT64 value_ {};
 
     private:
       void init ();
       void fetch (ACE_UINT64& value) const;
 
-      ACE_UINT64 start_;
+      ACE_UINT64 start_ {};
       ACE_CString lookup_str_;
     };
   }

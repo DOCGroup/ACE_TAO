@@ -47,7 +47,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// Number of active objects who are trying to connect
-  CORBA::ULong active_objects_;
+  CORBA::ULong active_objects_ {};
 
   /// Number of invocations received
   CORBA::ULong number_received_;

@@ -77,7 +77,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
       // Extract the desired endpoint/protocol version if one
       // exists.
       TAO_GIOP_Message_Version const &version = profile->version ();
-      char buffer [MAX_ADDR_LENGTH];
+      char buffer [MAX_ADDR_LENGTH] {};
 
       // Removed the constness of profile.  We're not changing
       // anything, but need to call a nonconst function.

@@ -112,7 +112,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int test_failed = 0;
+  int test_failed {};
   try
     {
       CORBA::ORB_var orb =
@@ -321,7 +321,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
                    Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
 {
   ACE_DEBUG ((LM_DEBUG, ".... checking for liveness\n"));
-  int test_failed = 0;
+  int test_failed {};
 
   // Get back in sync with the server...
   sync_server (orb, flusher);
@@ -338,7 +338,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  int depth = 0;
+  int depth {};
   for (int i = 0; i != liveness_test_iterations; ++i)
     {
       ami_buffering->sendc_receive_data (reply_handler,
@@ -419,7 +419,7 @@ run_message_count (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());
@@ -532,8 +532,8 @@ run_timeout (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
-  CORBA::ULong send_count = 0;
-  int retry_attempt = 0;
+  CORBA::ULong send_count {};
+  int retry_attempt {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());
@@ -654,8 +654,8 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
-  CORBA::ULong send_count = 0;
-  int retry_attempt = 0;
+  CORBA::ULong send_count {};
+  int retry_attempt {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());
@@ -775,7 +775,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
-  CORBA::ULong bytes_sent = 0;
+  CORBA::ULong bytes_sent {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());

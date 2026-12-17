@@ -243,7 +243,7 @@ protected:
   int list_only_active_servers_;
 
   /// retrieve no more than this number of entries at a time
-  CORBA::ULong how_many_;
+  CORBA::ULong how_many_ {};
 
   /// If true, use minimum formatting.
   int terse_;
@@ -271,7 +271,7 @@ protected:
   void print_usage ();
 
   ACE_CString server_name_;
-  bool force_;
+  bool force_ {};
   int signum_;
 };
 
@@ -308,7 +308,7 @@ public:
 protected:
   void print_usage ();
 
-  bool activators_;
+  bool activators_ {};
 };
 
 /**
@@ -340,22 +340,22 @@ protected:
   /// POA server name.
   ACE_CString server_name_;
 
-  bool set_command_line_;
+  bool set_command_line_ {};
   ACE_CString command_line_;
 
-  bool set_environment_vars_;
+  bool set_environment_vars_ {};
   ImplementationRepository::EnvironmentList environment_vars_;
 
-  bool set_working_dir_;
+  bool set_working_dir_ {};
   ACE_CString working_dir_;
 
-  bool set_activation_;
+  bool set_activation_ {};
   ImplementationRepository::ActivationMode activation_;
 
-  bool set_retry_count_;
+  bool set_retry_count_ {};
   int retry_count_;
 
-  bool set_activator_;
+  bool set_activator_ {};
   ACE_CString activator_;
 };
 

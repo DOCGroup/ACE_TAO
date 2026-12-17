@@ -159,7 +159,7 @@ protected:
   // = Implementation members.
 
   /// Number of probes in each supplier/consumer set.
-  u_long probe_set_size_;
+  u_long probe_set_size_ {};
 
   /// Probe data counts for each supplier/consumer set.
   u_long * enqueue_count_ [2] {};
@@ -175,7 +175,7 @@ protected:
 
   /// Index from which probe events are being consumed.
   /// for WSOA, it's the data being sent to the logger
-  int consumer_index_;
+  int consumer_index_ {};
 
   /// Index to which probe events are being supplied.
   /// for WSOA, it's the data being recorded from the probes

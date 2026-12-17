@@ -11,7 +11,7 @@ const ACE_TCHAR argStrM[] = ACE_TEXT("MMM -ORBGestalt LOCAL -ORBId ORB-M -ORBSvc
 int
 ACE_TMAIN (int, ACE_TCHAR **)
 {
-  int error = 0;
+  int error {};
 
   try
     {

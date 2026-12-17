@@ -155,7 +155,7 @@ namespace TAO
      * a parent to another property decoder that provides default values
      * these can be chained indefinitely.
      */
-    PG_Property_Set_var defaults_;
+    PG_Property_Set_var defaults_ {};
   };
 
 #ifdef PG_PS_UNIT_TEST

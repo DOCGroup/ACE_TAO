@@ -184,19 +184,19 @@ private:
   /// Timing Wheel.
   ACE_Timer_Node_T<TYPE>** spokes_;
   /// Size of the timing wheel.
-  u_int spoke_count_;
+  u_int spoke_count_ {};
   /// Number of timer_id bits used for the spoke
-  int spoke_bits_;
+  int spoke_bits_ {};
   /// Resolution (in microsoconds) of the timing wheel.
-  int res_bits_;
+  int res_bits_ {};
   /// Index of the list with the earliest time
-  u_int earliest_spoke_;
+  u_int earliest_spoke_ {};
   /// Iterator used to expire timers.
   Iterator* iterator_ {};
   /// The total amount of time in one iteration of the wheel. (resolution * spoke_count)
-  ACE_Time_Value wheel_time_;
+  ACE_Time_Value wheel_time_ {};
   /// The total number of timers currently scheduled.
-  u_int timer_count_;
+  u_int timer_count_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

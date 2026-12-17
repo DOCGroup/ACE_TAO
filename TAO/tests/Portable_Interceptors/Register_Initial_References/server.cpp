@@ -4,7 +4,7 @@
 
 int test_orb (CORBA::ORB_ptr orb)
 {
-  int errors = 0;
+  int errors {};
 
   POA_TestModule::test* test {};
   ACE_NEW_RETURN (test,
@@ -16,7 +16,7 @@ int test_orb (CORBA::ORB_ptr orb)
   orb->register_initial_reference ("ORBMyService",
                                     object.in ());
 
-  bool invalid_name = false;
+  bool invalid_name {};
   try
     {
       // Registering with an empty string should give an exception
@@ -38,7 +38,7 @@ int test_orb (CORBA::ORB_ptr orb)
                             "doesn't throw an exception\n"));
     }
 
-  bool duplicate_name = false;
+  bool duplicate_name {};
   try
     {
       // Registering with an duplicate string should give an exception
@@ -60,7 +60,7 @@ int test_orb (CORBA::ORB_ptr orb)
                             "doesn't throw the expected exception\n"));
     }
 
-  bool invalid_object = false;
+  bool invalid_object {};
   try
     {
       // Registering with a nil object
@@ -92,7 +92,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   Server_ORBInitializer *initializer {};
-  int retval = 0;
+  int retval {};
 
   ACE_NEW_RETURN (initializer,
                   Server_ORBInitializer,

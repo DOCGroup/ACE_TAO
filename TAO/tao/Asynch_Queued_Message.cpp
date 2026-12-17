@@ -30,7 +30,7 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
   // @@ Use a pool for these guys!!
   ACE_NEW (this->buffer_, char[this->size_]);
 
-  size_t copy_offset = 0;
+  size_t copy_offset {};
   for (ACE_Message_Block const *i = contents;
        i != nullptr;
        i = i->cont ())

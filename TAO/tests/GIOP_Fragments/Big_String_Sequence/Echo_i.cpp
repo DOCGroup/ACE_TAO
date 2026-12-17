@@ -11,7 +11,7 @@ Echo_i::Echo_i (CORBA::ORB_ptr o)
 Echo::List *
 Echo_i::return_list ()
 {
-  Echo::List_var list;
+  Echo::List_var list {};
 
   {
     Echo::List *tmp {};
@@ -38,7 +38,7 @@ Echo_i::return_list ()
 Echo::WList *
 Echo_i::return_wlist ()
 {
-  Echo::WList_var list;
+  Echo::WList_var list {};
 
   {
     Echo::WList *tmp {};

@@ -47,10 +47,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Some useful variables for retrieving values from the scheduler.
       RtecScheduler::RT_Info* rt_info = nullptr;
-      RtecScheduler::OS_Priority priority;
-      RtecScheduler::Preemption_Subpriority_t subpriority;
-      RtecScheduler::Preemption_Priority_t p_priority;
-      RtecScheduler::Dispatching_Type_t dispatching_type;
+      RtecScheduler::OS_Priority priority {};
+      RtecScheduler::Preemption_Subpriority_t subpriority {};
+      RtecScheduler::Preemption_Priority_t p_priority {};
+      RtecScheduler::Dispatching_Type_t dispatching_type {};
 
       for (int i = 0; i < infos_size; ++i)
         {

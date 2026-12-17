@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
 
-    Message msg;
+    Message msg {};
     bool first (true);
     ACE_Time_Value start_time, time;
 

@@ -232,7 +232,7 @@ CEC_Counting_Consumer_Task::run ()
 
   int stop = 0;
   do {
-    CORBA::Boolean has_event;
+    CORBA::Boolean has_event {};
     CORBA::Any_var event =
       this->consumer_->try_pull (has_event);
 

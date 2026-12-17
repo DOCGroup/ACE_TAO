@@ -246,7 +246,7 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
       c = err+1;
     }
   size_t cs = this->cur_size();
-  int rtn = 0;
+  int rtn {};
   if (!this->header_parsed_)
     {
       this->header_parsed_ = this->parse_header();

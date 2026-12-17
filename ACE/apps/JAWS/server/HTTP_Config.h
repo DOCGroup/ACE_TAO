@@ -88,5 +88,5 @@ private:
   char const *dir_index_ {};
 
   /// Should we support proxy requests?  Ignored for now.
-  int proxy_flag_;
+  int proxy_flag_ {};
 };

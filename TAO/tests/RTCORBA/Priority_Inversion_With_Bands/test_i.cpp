@@ -109,7 +109,7 @@ test_i::estimate_iterations ()
   ACE_Time_Value work_time (2);
   ACE_Countdown_Time countdown (std::addressof (work_time));
 
-  int i = 0;
+  int i {};
   for (; work_time > ACE_Time_Value::zero; ++i)
     {
       ACE::is_prime (this->prime_number_,

@@ -26,7 +26,7 @@ public:
   int close (u_long) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 using TheOrbShutdownTask = ACE_Singleton<OrbShutdownTask, TAO_SYNCH_MUTEX>;

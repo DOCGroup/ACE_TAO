@@ -61,10 +61,10 @@ public:
 
 private:
   /// # of calls made to functions
-  CORBA::ULong call_count_;
+  CORBA::ULong call_count_ {};
 
   /// # of errors incurred in the lifetime of the application.
-  CORBA::ULong error_count_;
+  CORBA::ULong error_count_ {};
 
   /// for timing the test
   ACE_Profile_Timer timer_;

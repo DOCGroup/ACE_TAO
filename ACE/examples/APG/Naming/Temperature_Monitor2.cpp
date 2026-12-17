@@ -35,10 +35,10 @@ void Temperature_Monitor2::record_history (float temp)
     (this->shared_context_.fetch ("counter"));
   int counterValue = counter.get () ? counter->int_value () : 0;
 
-  char name[BUFSIZ];
+  char name[BUFSIZ] {};
   ACE_OS::sprintf (name, "history[%d]", counterValue);
 
-  char value[BUFSIZ];
+  char value[BUFSIZ] {};
   ACE_OS::sprintf (value, "%d|%.2f", now, temp);
 
   this->shared_context_.rebind (name, value);
@@ -59,9 +59,9 @@ void Temperature_Monitor2::reset_device (Name_Binding_Ptr &resetCount)
 
       if (number_of_resets > this->opt_.excessive_resets ())
         {
-          EMail notification;
+          EMail notification {};
 
-          char message[BUFSIZ];
+          char message[BUFSIZ] {};
           ACE_OS::sprintf (message,
                            "Thermometer: %s\n"
                            "Reset Count: %d\n",
@@ -90,7 +90,7 @@ void Temperature_Monitor2::record_failure ()
   int now = static_cast<int> (ACE_OS::time ());
 
   int lastFailureTime;
-  int lastResetTime = 0;
+  int lastResetTime {};
 
   if (lastFailure.get ())
     {

@@ -11,7 +11,7 @@ public:
   Device (int id) : id_(id)
   { }
 
-  int id_;
+  int id_ {};
 };
 
 using DeviceList = ACE_DLList<Device>;
@@ -47,7 +47,7 @@ private:
 
 private:
   DeviceList deviceList_;
-  ACE_RW_Thread_Mutex rwmutex_;
+  ACE_RW_Thread_Mutex rwmutex_ {};
 };
 // Listing 1
 

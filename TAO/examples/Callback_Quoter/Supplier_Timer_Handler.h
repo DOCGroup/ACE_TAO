@@ -56,10 +56,10 @@ private:
   FILE* file_ptr_ {};
 
   /// The name of the stock.
-  char stockname_[BUFSIZ];
+  char stockname_[BUFSIZ] {};
 
   /// The market value of the stock.It will be typecasted to long later.
-  long value_;
+  long value_ {};
 };
 
 #endif /* SUPPLIER_TIMER_HANDLER_H */

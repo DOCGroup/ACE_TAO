@@ -111,7 +111,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
                   object_id));
     }
 
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   if (std::strcmp (value, this->repository_id_) == 0
       || std::strcmp (value, object_id) == 0)
     {

@@ -48,7 +48,7 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
 {
   ACE_TRACE ("ACE_FoxReactor::wait_for_multiple_events");
 
-  int nfound = 0;
+  int nfound {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
@@ -155,7 +155,7 @@ ACE_FoxReactor::register_handler_i (ACE_HANDLE handle,
       return -1;
     }
 
-  unsigned long condition = 0;
+  unsigned long condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     {
@@ -203,7 +203,7 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
   // ACE_Select_Reactor and then with X.  Now we are now doing things
   // in reverse order.
 
-  int condition = 0;
+  int condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     {

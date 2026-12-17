@@ -64,10 +64,10 @@ protected:
   char const *name_;
 
   /// The value
-  CORBA::Boolean value_;
+  CORBA::Boolean value_ {};
 
   /// Is the value valid
-  CORBA::Boolean valid_;
+  CORBA::Boolean valid_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -61,7 +61,7 @@ public:
                int protocol = 132);
   void set_heart_beat(int hb);
 private:
-  int heart_beat_;
+  int heart_beat_ {};
 };
 
 class SCTP_Fault_Detector : public Fault_Detector_T<

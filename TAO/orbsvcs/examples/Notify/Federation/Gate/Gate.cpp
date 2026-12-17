@@ -100,7 +100,7 @@ tracker ()
 
   while (true)
   {
-    ssize_t n;
+    ssize_t n {};
 
     while (true)
     {
@@ -145,7 +145,7 @@ tracker ()
 
     TAO_InputCDR cdr (buffer, n);
 
-    StructuredEvent e;
+    StructuredEvent e {};
 
     cdr >> e;
 
@@ -181,7 +181,7 @@ push_structured_event (StructuredEvent const& e)
   {
     if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
     {
-      ULong ttl;
+      ULong ttl {};
 
       e.header.variable_header[i].value >>= ttl;
 

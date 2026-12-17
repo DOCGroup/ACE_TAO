@@ -48,7 +48,7 @@ Object_A_i::finish ()
 void
 Object_A_i::shutdown ()
 {
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 

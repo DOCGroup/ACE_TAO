@@ -197,7 +197,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
 int
 Nestea_Server_i::run ()
 {
-  int status = 0;
+  int status {};
 
   try
     {

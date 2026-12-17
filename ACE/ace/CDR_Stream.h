@@ -602,7 +602,7 @@ private:
    * The current_alignment is used to readjust the buffer following
    * the stolen message block.
    */
-  size_t current_alignment_;
+  size_t current_alignment_ {};
 #endif /* ACE_LACKS_CDR_ALIGNMENT */
 
   /**

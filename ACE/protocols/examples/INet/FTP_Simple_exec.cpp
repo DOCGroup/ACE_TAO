@@ -8,9 +8,9 @@
 
 ACE_CString url;
 ACE_CString outfile;
-bool do_login = false;
+bool do_login {};
 ACE_CString password;
-bool do_active = false;
+bool do_active {};
 
 void
 usage ()
@@ -86,7 +86,7 @@ class My_Authenticator
                       << "Password: \t\t\t (Enter password or press enter for default)\rPassword: ";
             char buf[80] = {0};
             u_int n = 0;
-            int ch = 0;
+            int ch {};
             while (n < (sizeof(buf)-1) && (ch = std::cin.get ()) != '\n' && ch != std::char_traits<char>::eof ())
               {
                 buf[n++] = char(ch);

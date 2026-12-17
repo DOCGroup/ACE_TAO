@@ -1025,7 +1025,7 @@ protected:
   CORBA::Object_ptr implrepo_service_;
 
   /// Flag for whether the implrepo support is enabled or not.
-  int use_implrepo_;
+  int use_implrepo_ {};
 
   /// Flag for whether to put the ImR endpoints into our object refs.
   int imr_endpoints_in_ior_;
@@ -1118,7 +1118,7 @@ protected:
   /// TRUE transmits a full TAG_FT_GROUP component in place of the FT_GROUP_VERSION
   /// context on FT requests. This is contrary to the spec but enables more effective
   /// fault tolerant stuff. @todo reference to OMG issue. Default false.
-  CORBA::Boolean ft_send_extended_sc_;
+  CORBA::Boolean ft_send_extended_sc_ {};
 
   /// TRUE if we want to take advantage of collocation optimization in
   /// this ORB.
@@ -1242,13 +1242,13 @@ protected:
   TAO_BiDir_Adapter *bidir_adapter_ {};
 
   /// Bir Dir GIOP policy value
-  CORBA::Boolean bidir_giop_policy_;
+  CORBA::Boolean bidir_giop_policy_ {};
 
   /// ZIOP Adapter
   TAO_ZIOP_Adapter *ziop_adapter_ {};
 
   /// ZIOP enabled or not
-  CORBA::Boolean ziop_enabled_;
+  CORBA::Boolean ziop_enabled_ {};
 
   /// Hold the flushing strategy
   TAO_Flushing_Strategy *flushing_strategy_ {};
@@ -1260,13 +1260,13 @@ protected:
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> config_;
 
   /// The hook to be set for the SyncScopePolicy
-  Sync_Scope_Hook sync_scope_hook_;
+  Sync_Scope_Hook sync_scope_hook_ {};
 
   /// The configured value used as the default sync scope
   Messaging::SyncScope default_sync_scope_;
 
   /// The hook to be set for the RelativeRoundtripTimeoutPolicy.
-  Timeout_Hook timeout_hook_;
+  Timeout_Hook timeout_hook_ {};
 };
 
 /**

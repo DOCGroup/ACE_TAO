@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  bool received_expected_exception = false;
+  bool received_expected_exception {};
   try
     {
       CORBA::ORB_var orb =

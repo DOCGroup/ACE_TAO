@@ -22,7 +22,7 @@ public:
   void noop () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* Client_Peer__h_ */

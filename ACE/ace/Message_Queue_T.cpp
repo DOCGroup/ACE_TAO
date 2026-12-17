@@ -1117,7 +1117,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Message_Queue ()
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::flush_i ()
 {
-  int number_flushed = 0;
+  int number_flushed {};
 
   // Remove all the <ACE_Message_Block>s in the <ACE_Message_Queue>
   // and <release> their memory.
@@ -1125,8 +1125,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::flush_i ()
     {
       ++number_flushed;
 
-      size_t mb_bytes = 0;
-      size_t mb_length = 0;
+      size_t mb_bytes {};
+      size_t mb_length {};
       this->head_->total_size_and_length (mb_bytes,
                                           mb_length);
       // Subtract off all of the bytes associated with this message.
@@ -1549,8 +1549,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Message_Block
     // The prev pointer of first message block must point to 0...
     this->head_->prev (nullptr);
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   first_item->total_size_and_length (mb_bytes,
                                      mb_length);
   // Subtract off all of the bytes associated with this message.
@@ -1647,8 +1647,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_prio_i (ACE_Message_Block
   // Pass back the chosen block
   dequeued = chosen;
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   dequeued->total_size_and_length (mb_bytes,
                                    mb_length);
   // Subtract off all of the bytes associated with this message.
@@ -1704,8 +1704,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_tail_i (ACE_Message_Block
       this->tail_ = this->tail_->prev ();
     }
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   dequeued->total_size_and_length (mb_bytes,
                                    mb_length);
   // Subtract off all of the bytes associated with this message.
@@ -1791,8 +1791,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline_i (ACE_Message_B
   // Pass back the chosen block
   dequeued = chosen;
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   dequeued->total_size_and_length (mb_bytes,
                                    mb_length);
   // Subtract off all of the bytes associated with this message.
@@ -1853,7 +1853,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::peek_dequeue_head (ACE_Message_Bl
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::wait_not_full_cond (ACE_Time_Value *timeout)
 {
-  int result = 0;
+  int result {};
 
   // Wait while the queue is full.
 
@@ -1881,7 +1881,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::wait_not_full_cond (ACE_Time_Valu
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::wait_not_empty_cond (ACE_Time_Value *timeout)
 {
-  int result = 0;
+  int result {};
 
   // Wait while the queue is empty.
 
@@ -1914,7 +1914,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_head (ACE_Message_Block *
                                                 ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_head");
-  int queue_count = 0;
+  int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
@@ -1958,7 +1958,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_prio (ACE_Message_Block *
                                                 ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_prio");
-  int queue_count = 0;
+  int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
@@ -2002,7 +2002,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_deadline (ACE_Message_Blo
                                                     ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_deadline");
-  int queue_count = 0;
+  int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
@@ -2053,7 +2053,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_tail (ACE_Message_Block *
                                               ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_tail");
-  int queue_count = 0;
+  int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
@@ -2367,8 +2367,8 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
     {
       --this->cur_count_;
 
-      size_t mb_bytes = 0;
-      size_t mb_length = 0;
+      size_t mb_bytes {};
+      size_t mb_length {};
       temp1->total_size_and_length (mb_bytes,
                                     mb_length);
       // Subtract off all of the bytes associated with this message.
@@ -2473,7 +2473,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_i (ACE_Message_Bl
       return -1;
     }
 
-  int result = 0;
+  int result {};
 
   // Get the current time.
   ACE_Time_Value current_time = ACE_OS::gettimeofday ();
@@ -2594,8 +2594,8 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_i (ACE_Message_Bl
       return result;
     }
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   new_item->total_size_and_length (mb_bytes,
                                    mb_length);
   this->cur_bytes_ += mb_bytes;
@@ -2625,7 +2625,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::sublist_enqueue_i (ACE_Me
                                                              ACE_Message_Block *&sublist_tail,
                                                              ACE_Dynamic_Message_Strategy::Priority_Status status)
 {
-  int result = 0;
+  int result {};
   ACE_Message_Block *current_item {};
 
   // Find message after which to enqueue new item, based on message
@@ -2702,8 +2702,8 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
 {
   ACE_TRACE ("ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i");
 
-  int result = 0;
-  int last_in_subqueue = 0;
+  int result {};
+  int last_in_subqueue {};
 
   // first, try to dequeue from the head of the pending list
   if (this->pending_head_)
@@ -2810,8 +2810,8 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
       return result;
     }
 
-  size_t mb_bytes = 0;
-  size_t mb_length = 0;
+  size_t mb_bytes {};
+  size_t mb_length {};
   first_item->total_size_and_length (mb_bytes,
                                      mb_length);
   // Subtract off all of the bytes associated with this message.

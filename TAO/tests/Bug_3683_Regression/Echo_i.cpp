@@ -13,7 +13,7 @@ Echo_i::orb (CORBA::ORB_ptr o)
 Echo::List *
 Echo_i::echo_list (char const *)
 {
-  Echo::List_var list;
+  Echo::List_var list {};
 
   {
     Echo::List *tmp {};

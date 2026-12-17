@@ -67,7 +67,7 @@ public:
   ACE_TCHAR* mem_pool_name_ {};
 
   /// Number of command line arguments.
-  int argc_;
+  int argc_ {};
 
   /// The command line arguments.
   ACE_TCHAR **argv_ {};
@@ -121,7 +121,7 @@ protected:
   CORBA::ORB_var orb_;
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};

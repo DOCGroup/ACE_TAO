@@ -136,7 +136,7 @@ private:
 
   /// If the flag is true then we are connected, notice that the
   /// supplier can be nil.
-  bool connected_;
+  bool connected_ {};
 
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
@@ -185,7 +185,7 @@ private:
 
   /// This flag is set to true if the reference count was successfully
   /// acquired.
-  bool locked_;
+  bool locked_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

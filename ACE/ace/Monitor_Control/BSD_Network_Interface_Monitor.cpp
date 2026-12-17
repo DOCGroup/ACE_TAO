@@ -50,7 +50,7 @@ namespace ACE
     void
     BSD_Network_Interface_Monitor::fetch (ACE_UINT64& value) const
     {
-      ACE_UINT64 count = 0;
+      ACE_UINT64 count {};
       int fd = socket (AF_INET, SOCK_DGRAM, 0);
 
       if (fd == -1)

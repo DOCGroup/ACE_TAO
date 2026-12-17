@@ -255,7 +255,7 @@ namespace
                 ACE_DEBUG ((LM_DEBUG, " (Binding Loop)\n"));
                 if (!noLoops)
                   {
-                    size_t count_binding;
+                    size_t count_binding {};
                     for (count_binding= 0; count_binding < (level - backwards); ++count_binding)
                       ACE_DEBUG ((LM_DEBUG, "%C ", myTree));
                     ACE_DEBUG ((LM_DEBUG, "^"));
@@ -382,7 +382,7 @@ namespace
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int err = 0;
+  int err {};
 
   try
     {

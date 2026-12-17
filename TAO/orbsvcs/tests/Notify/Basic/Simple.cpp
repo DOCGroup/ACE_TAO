@@ -11,7 +11,7 @@ Event_AnyPushConsumer::Event_AnyPushConsumer (Simple_Test *test_client)
 void
 Event_AnyPushConsumer::push (CORBA::Any const & data)
 {
-  int event_num;
+  int event_num {};
   data >>= event_num;
 
   if (TAO_debug_level)
@@ -219,7 +219,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {

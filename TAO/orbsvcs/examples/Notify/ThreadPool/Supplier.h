@@ -71,7 +71,7 @@ protected:
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
 
   /// This supplier's id.
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   /// Number of Consumers expected to connect.
   int expected_consumer_count_;
@@ -89,13 +89,13 @@ protected:
   TAO_SYNCH_CONDITION consumers_connected_;
 
   /// Number of consumers connected.
-  int consumer_count_;
+  int consumer_count_ {};
 
   /// Number of events to send.
   int max_events_;
 
   /// Number of Threads at the ProxyConsumer.
-  int proxy_consumer_thread_count_;
+  int proxy_consumer_thread_count_ {};
 
   /// Array of events to send.
   CosNotification::StructuredEvent event_[TEST_MAX_CONSUMERS];

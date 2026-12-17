@@ -128,7 +128,7 @@ public:
 
 private:
   /// The StockDistributor object created by its home.
-  Stock::StockBroker_var broker_;
+  Stock::StockBroker_var broker_ {};
 
   /// Cache a reference to the ORB.
   CORBA::ORB_var orb_;

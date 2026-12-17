@@ -101,7 +101,7 @@ private:
   // service is not used (for simple testing)
 
   /// The number of arguments passed on the command line.
-  int argc_;
+  int argc_ {};
 
   /// The arguments from the command line.
   ACE_TCHAR **argv_ {};

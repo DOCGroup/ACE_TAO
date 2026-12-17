@@ -21,9 +21,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
-  CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotifyChannelAdmin::ChannelID id {};
+  CosNotification::QoSProperties initial_qos {};
+  CosNotification::AdminProperties initial_admin {};
 
   CosNotifyChannelAdmin::EventChannel_var ec =
     notify_factory->create_channel (initial_qos,
@@ -76,7 +76,7 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   std::cout << "Message:      " << message << std::endl;
 
   // Event Definition
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup("OCI_TAO");
@@ -102,7 +102,7 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   event.filterable_data[2].value <<= (const char *)message;
 
   std::cout << "pushing " << std::endl;
-  CosNotification::EventBatch events;
+  CosNotification::EventBatch events {};
   events.length (4);
   events[0] = event;
   events[1] = event;

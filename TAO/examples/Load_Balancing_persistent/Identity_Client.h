@@ -69,7 +69,7 @@ private:
    */
   size_t use_random_;
 
-  int iterations_;
+  int iterations_ {};
 };
 
 #endif /* IDENTITY_CLIENT_H_ */

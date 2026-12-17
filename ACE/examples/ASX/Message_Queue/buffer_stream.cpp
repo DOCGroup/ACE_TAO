@@ -81,7 +81,7 @@ public:
   // Receive message from producer and print to stdout.
 
 private:
-  ACE_Time_Value timeout_;
+  ACE_Time_Value timeout_ {};
 };
 
 /**
@@ -210,7 +210,7 @@ Consumer::put (ACE_Message_Block *mb, ACE_Time_Value *tv)
 int
 Consumer::svc ()
 {
-  int result = 0;
+  int result {};
 
   // Keep looping, reading a message out of the queue, until we
   // timeout or get a message with a length == 0, which signals us to

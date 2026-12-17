@@ -101,7 +101,7 @@ protected:
   ACE_INET_Addr local_addr_;
 
   // Should we listen on all interfaces
-  bool listen_on_all_;
+  bool listen_on_all_ {};
 
   /// Which interfaces are to be listening for the group address
   ACE_CString listener_interfaces_;

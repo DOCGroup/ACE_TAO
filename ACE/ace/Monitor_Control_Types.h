@@ -49,18 +49,18 @@ namespace ACE
       {
         Data (Monitor_Control_Types::Information_Type type);
         ACE_Time_Value timestamp_;
-        double value_;
+        double value_ {};
         ACE_Array_Base<char *> list_;
 
         Information_Type type_;
 
-        size_t index_;
-        bool minimum_set_;
-        double minimum_;
-        double maximum_;
-        double sum_;
-        double sum_of_squares_;
-        double last_;
+        size_t index_ {};
+        bool minimum_set_ {};
+        double minimum_ {};
+        double maximum_ {};
+        double sum_ {};
+        double sum_of_squares_ {};
+        double last_ {};
       };
 
       /**

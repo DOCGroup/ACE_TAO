@@ -27,7 +27,7 @@ class Request_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH>
     int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask = 0) override;
 
   private:
-    size_t  nr_msgs_rcvd_;
+    size_t  nr_msgs_rcvd_ {};
   };
 
 #endif /* __REQUEST_HANDLER_H_ */

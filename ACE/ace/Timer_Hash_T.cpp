@@ -50,9 +50,9 @@ public:
   }
 
   void const *act_ {};
-  size_t pos_;
-  long orig_id_;
-  TYPE type_;
+  size_t pos_ {};
+  long orig_id_ {};
+  TYPE type_ {};
   /// Pointer to next token.
   Hash_Token<TYPE> *next_ {};
 };

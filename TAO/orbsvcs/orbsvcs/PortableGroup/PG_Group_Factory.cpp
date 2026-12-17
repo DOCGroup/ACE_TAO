@@ -119,7 +119,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
   // pick up the object group information as assigned by
   // ObjectGroupManager
 
-  PortableGroup::TagGroupTaggedComponent tagged_component;
+  PortableGroup::TagGroupTaggedComponent tagged_component {};
   if (! TAO::PG_Utils::get_tagged_component (empty_group, tagged_component))
   {
     throw PortableGroup::ObjectNotCreated();
@@ -205,8 +205,8 @@ int TAO::PG_Group_Factory::find_group (PortableGroup::ObjectGroupId group_id,
 int TAO::PG_Group_Factory::find_group (PortableGroup::ObjectGroup_ptr object_group,
                                        ::TAO::PG_Object_Group *& group)
 {
-  int result = 0;
-  PortableGroup::TagGroupTaggedComponent tc;
+  int result {};
+  PortableGroup::TagGroupTaggedComponent tc {};
   if (TAO::PG_Utils::get_tagged_component (object_group, tc))
   {
     result = find_group (tc.object_group_id, group);
@@ -216,7 +216,7 @@ int TAO::PG_Group_Factory::find_group (PortableGroup::ObjectGroup_ptr object_gro
 
 int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name, TAO::PG_Object_Group *& group_target)
 {
-  int result = 0;
+  int result {};
 
   // Search through the group map for the group with that property
   Group_Map & group_map = this->get_group_map ();
@@ -274,7 +274,7 @@ int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroupId group_id)
 
 int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroup_ptr object_group)
 {
-  PortableGroup::TagGroupTaggedComponent tc;
+  PortableGroup::TagGroupTaggedComponent tc {};
   TAO::PG_Utils::get_tagged_component (object_group, tc);
   return destroy_group (tc.object_group_id);
 }
@@ -293,7 +293,7 @@ TAO::PG_Group_Factory::groups_at_location (
 
   result->length(upper_limit);
 
-  CORBA::ULong group_count = 0;
+  CORBA::ULong group_count {};
   for (Group_Map_Iterator it = group_map.begin ();
     it != group_map.end ();
     ++it)
@@ -322,7 +322,7 @@ TAO::PG_Group_Factory::all_groups ()
 
   result->length(upper_limit);
 
-  CORBA::ULong group_count = 0;
+  CORBA::ULong group_count {};
   for (Group_Map_Iterator it = group_map.begin ();
     it != group_map.end ();
     ++it)
@@ -383,7 +383,7 @@ TAO::PG_Group_Factory::get_group_map ()
               it != groups_added.end (); ++it)
             {
               PortableGroup::ObjectGroupId group_id = *it;
-              TAO::PG_Object_Group * objectGroup = nullptr;
+              TAO::PG_Object_Group * objectGroup {};
               objectGroup = this->restore_persistent_group (
                 group_id,
                 this->orb_.in (),

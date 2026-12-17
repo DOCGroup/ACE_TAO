@@ -59,7 +59,7 @@ ACE_Reactive_MEM_IO::get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf)
       return -1;
     }
 
-  ssize_t retv = 0;
+  ssize_t retv {};
 
   ACE_SEH_TRY
     {
@@ -169,7 +169,7 @@ ACE_MEM_IO::recv (void *buf,
 {
   ACE_TRACE ("ACE_MEM_IO::recv");
 
-  size_t count = 0;
+  size_t count {};
 
   size_t buf_len = this->buf_size_ - this->cur_offset_;
 

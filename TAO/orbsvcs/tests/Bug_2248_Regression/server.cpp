@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      CORBA::PolicyList policies;
+      CORBA::PolicyList policies {};
       policies.length (3);
       policies[0] = root_poa->create_id_assignment_policy (
           PortableServer::USER_ID);

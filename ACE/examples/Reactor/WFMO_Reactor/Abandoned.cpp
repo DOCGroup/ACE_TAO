@@ -26,7 +26,7 @@ public:
 
   ACE_Auto_Event handle_;
   ACE_Process_Mutex *mutex_;
-  int iterations_;
+  int iterations_ {};
 };
 
 static int abandon = 1;

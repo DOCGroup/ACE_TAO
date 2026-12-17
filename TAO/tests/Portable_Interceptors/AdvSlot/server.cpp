@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 //
-PortableInterceptor::SlotId slot_id;
+PortableInterceptor::SlotId slot_id {};
 
 
 //
@@ -120,7 +120,7 @@ public:
   void send_reply (ServerRequestInfo_ptr ri) override
   {
     Any_var const state (ri->get_slot (slot_id));
-    CORBA::Long n (0);
+    CORBA::Long n {};
     state >>= n;
 
     if (n == 5)

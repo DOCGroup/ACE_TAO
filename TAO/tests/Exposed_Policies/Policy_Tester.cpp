@@ -121,7 +121,7 @@ Policy_Tester::check_reference (CORBA::Object_ptr object,
 int
 Policy_Tester::create_objects ()
 {
-  CORBA::PolicyList poa_policy_list;
+  CORBA::PolicyList poa_policy_list {};
   poa_policy_list.length (3);
 
   // Create the priority policy using the RT-ORB.

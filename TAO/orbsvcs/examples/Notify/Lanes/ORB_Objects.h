@@ -34,15 +34,15 @@ public:
   CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
 
   ///= Public Data
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
-  RTCORBA::RTORB_var rt_orb_;
+  RTCORBA::RTORB_var rt_orb_ {};
 
-  RTCORBA::Current_var current_;
+  RTCORBA::Current_var current_ {};
 
-  CosNaming::NamingContextExt_var naming_;
+  CosNaming::NamingContextExt_var naming_ {};
 };
 
 #include /**/ "ace/post.h"

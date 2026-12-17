@@ -24,7 +24,7 @@ public:
   }
 
 private:
-  ACE_Thread_Mutex mutex_;
+  ACE_Thread_Mutex mutex_ {};
 };
 // Listing 1
 // Listing 2 code/ch12

@@ -50,7 +50,7 @@ Echo_Client_ORBInitializer::post_init (
   PortableInterceptor::ClientRequestInterceptor_var
     client_interceptor = interceptor;
 
-  CORBA::Any client_proc_mode_as_any;
+  CORBA::Any client_proc_mode_as_any {};
   client_proc_mode_as_any <<= this->processing_mode_;
 
   CORBA::PolicyList policy_list (1);

@@ -319,7 +319,7 @@ TAO_ORBInitInfo::allocate_tss_slot_id (ACE_CLEANUP_FUNC cleanup)
 {
   this->check_validity ();
 
-  size_t slot_id = 0;
+  size_t slot_id {};
 
   int const result = this->orb_core_->add_tss_cleanup_func (cleanup, slot_id);
 

@@ -70,7 +70,7 @@ PortableServer::Servant
 create_test_i (CORBA::ORB_ptr orb,
                PortableServer::POA_ptr poa)
 {
-  PortableServer::Servant servant;
+  PortableServer::Servant servant {};
 
   ACE_NEW_RETURN (servant,
                   test_i (orb,

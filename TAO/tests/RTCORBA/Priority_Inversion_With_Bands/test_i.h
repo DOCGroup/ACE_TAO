@@ -52,14 +52,14 @@ private:
   RTCORBA::Current_var rt_current_;
 
   /// Number of work iterations that can be performed in one second.
-  int work_iterations_in_one_sec_;
+  int work_iterations_in_one_sec_ {};
 
   /// Prime number used for burning CPU.
   CORBA::ULong prime_number_;
 
   /// Current iteration.
-  CORBA::ULong current_iteration_;
+  CORBA::ULong current_iteration_ {};
 
   /// Total iterations for this test.
-  CORBA::ULong total_iterations_;
+  CORBA::ULong total_iterations_ {};
 };

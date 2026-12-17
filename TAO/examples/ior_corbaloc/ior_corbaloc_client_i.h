@@ -33,7 +33,7 @@ class IOR_corbaloc_Client_i
   ACE_TString corbaloc_url_;
 
   /// Naming context
-  CosNaming::NamingContextExt_var naming_context_;
+  CosNaming::NamingContextExt_var naming_context_ {};
 };
 
 #endif /* IOR_CORBALOC_CLIENT_I_H */

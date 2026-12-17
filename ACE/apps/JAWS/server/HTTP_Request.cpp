@@ -637,7 +637,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
             {
               ACE_NEW (this->cgi_env_, char *[count+1]);
 
-              int i = 0;
+              int i {};
               ptr = cgi_question;
               do
                 {

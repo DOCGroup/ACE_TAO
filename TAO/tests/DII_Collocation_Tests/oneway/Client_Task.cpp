@@ -19,7 +19,7 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
     , input_ (ior)
     , simple_test_input_ (simple_test_ior)
     , corb_ (CORBA::ORB::_duplicate (corb))
-    , error_count_ (0)
+    , error_count_ {}
 {
 }
 
@@ -73,7 +73,7 @@ Client_Task::svc ()
 
       req = obj->_request ("test_fixed_array_arg");
 
-      ::Test::Fixed_Array fixed_array;
+      ::Test::Fixed_Array fixed_array {};
 
       for (CORBA::ULong m = 0 ; m < ::Test::FIX_ARRAY_SIZE; m ++)
       {
@@ -85,7 +85,7 @@ Client_Task::svc ()
 
       req = obj->_request ("test_var_array_arg");
 
-      ::Test::Var_Array var_array;
+      ::Test::Var_Array var_array {};
 
       for (CORBA::ULong i = 0; i < ::Test::VAR_ARRAY_SIZE; ++i)
       {
@@ -122,7 +122,7 @@ Client_Task::svc ()
 
       req = obj->_request ("test_fixed_size_arg");
 
-      ::Test::TimeOfDay t;
+      ::Test::TimeOfDay t {};
       t.hour = TEST_HOUR;
       t.minute = TEST_MINUTE;
       t.second = TEST_SECOND;

@@ -97,13 +97,13 @@ protected:
   u_int code_;
 
   /// Query method (if code_ == QUERY.)
-  int how_;
+  int how_ {};
 
   /// How many offers are we interested in in this query.
-  int how_many_;
+  int how_many_ {};
 
   /// Bit flag to mark valid pointers within this object.
-  int valid_ptr_;
+  int valid_ptr_ {};
 
   /// For query or del in modify_offer.
   ACE_URL_Property_Seq *seq1_;
@@ -188,13 +188,13 @@ protected:
   u_int code_;
 
   /// Holds the result of an operation from the Location Server.
-  int status_;
+  int status_ {};
 
   /// Holds the number of valid offers in the offers_ sequence.
-  size_t num_offers_;
+  size_t num_offers_ {};
 
   /// Flag that marks valid internal pointers.
-  int valid_ptr_;
+  int valid_ptr_ {};
 
   /// Holds a single offer.  Used in query offer property.
   ACE_URL_Offer *offer_;

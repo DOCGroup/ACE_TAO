@@ -135,22 +135,22 @@ private:
   RepoMode repo_mode_;
 
   /// Do we clear out the repository on load
-  bool erase_repo_;
+  bool erase_repo_ {};
 
   /// Debug level.
-  unsigned int debug_;
+  unsigned int debug_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TString ior_output_file_;
 
   /// Will we listen for multicast location requests?
-  bool multicast_;
+  bool multicast_ {};
 
   /// Are we running as a service?
-  bool service_;
+  bool service_ {};
 
   /// Should the ImR ping servers not started using the ImR?
-  bool ping_external_;
+  bool ping_external_ {};
 
   /// The amount of time between successive "are you started yet?" pings.
   ACE_Time_Value ping_interval_;
@@ -162,7 +162,7 @@ private:
   ACE_Time_Value startup_timeout_;
 
   /// Can the server_repository be modified?
-  bool readonly_;
+  bool readonly_ {};
 
   /// SC_NONE, SC_INSTALL, SC_REMOVE, ...
   SERVICE_COMMAND service_command_;
@@ -175,12 +175,12 @@ private:
 
   /// Should check the server address and remove previous server if
   /// the address is reused.
-  bool unregister_if_address_reused_;
+  bool unregister_if_address_reused_ {};
 
   /// If enabled, use a global start count and lock access to the
   /// server without user intervention. Otherwise start count is reset
   /// for every start request
-  bool lockout_;
+  bool lockout_ {};
 
   /// The type of ImR Locator this is.
   ImrType imr_type_;
@@ -190,13 +190,13 @@ private:
   /// that since doing so may break existing installations. There is
   /// no command line option for this yet, but I want to preserve the
   /// framework for future use.
-  bool throw_shutdown_exceptions_;
+  bool throw_shutdown_exceptions_ {};
 
-  LiveCheck *pinger_;
+  LiveCheck *pinger_ {};
 
   ACE_CString ft_endpoint_;
 
-  ACE_Time_Value ft_update_delay_;
+  ACE_Time_Value ft_update_delay_ {};
 };
 
 #endif

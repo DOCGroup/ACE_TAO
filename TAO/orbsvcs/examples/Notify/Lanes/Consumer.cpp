@@ -54,7 +54,7 @@ TAO_Notify_Lanes_Consumer::connect ()
 
   // Call subscription_change to inform the supplier that this consumer is available.
   CosNotification::EventTypeSeq added (1);
-  CosNotification::EventTypeSeq removed;
+  CosNotification::EventTypeSeq removed {};
 
   added.length (1);
   added[0].domain_name = CORBA::string_dup ("TEST_DOMAIN");

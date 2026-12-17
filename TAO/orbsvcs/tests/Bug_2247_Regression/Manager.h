@@ -43,7 +43,7 @@ public:
   CORBA::ORB_ptr orb ();
   // Return the pointer to the copy of our ORB
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // Our ORB
 
   CORBA::Object_var merged_set_;

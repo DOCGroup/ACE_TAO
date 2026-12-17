@@ -18,7 +18,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Specify the options for the new processes
       // to be spawned.
-      ACE_Process_Options options;
+      ACE_Process_Options options {};
       options.command_line (ACE_TEXT ("%s a"), argv[0]);
 
       // Spawn two child processes.
@@ -29,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pm->terminate (pids[0]);
 
       // Wait for the child we just terminated.
-      ACE_exitcode status;
+      ACE_exitcode status {};
       pm->wait (pids[0], &status);
 
       // Get the results of the termination.

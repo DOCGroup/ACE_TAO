@@ -56,7 +56,7 @@ public:
 
 protected:
   Protocol_Record **current_ptr_ {};
-  int current_index_;
+  int current_index_ {};
 
   Protocol_Record *protocol_record_;
   Protocol_Record **sorted_record_;

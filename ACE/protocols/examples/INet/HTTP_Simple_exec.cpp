@@ -18,7 +18,7 @@ ACE_CString outfile;
 #if defined (ACE_HAS_SSL) && ACE_HAS_SSL == 1
 int ssl_mode = ACE_SSL_Context::SSLv23;
 bool verify_peer = true;
-bool ignore_verify = false;
+bool ignore_verify {};
 ACE_CString certificate;
 ACE_CString private_key;
 ACE_CString ca_location;
@@ -153,7 +153,7 @@ class My_HTTP_RequestHandler
       }
 
   private:
-    int in_length_;
+    int in_length_ {};
     int read_length_;
 };
 

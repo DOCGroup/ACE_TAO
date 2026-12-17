@@ -412,10 +412,10 @@ protected:
   ACE_Map_Entry<EXT_ID, INT_ID> *search_structure_ {};
 
   /// Total number of elements in this->search_structure_.
-  ACE_UINT32 total_size_;
+  ACE_UINT32 total_size_ {};
 
   /// Current size of the map.
-  ACE_UINT32 cur_size_;
+  ACE_UINT32 cur_size_ {};
 
   /// Free list.
   ACE_Map_Entry<EXT_ID, INT_ID> free_list_;

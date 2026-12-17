@@ -25,7 +25,7 @@ Server_Request_Interceptor::forward (
     }
 
   ACE_TCHAR *argv[] = {NULL};
-  int   argc = 0;
+  int   argc {};
 
   // Fetch the ORB having been initialized in main()
   CORBA::ORB_var orb =

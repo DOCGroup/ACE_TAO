@@ -155,7 +155,7 @@ Stock_Database<CALLBACK_TYPE>::handle_signal (int,
   std::ifstream input (this->filename_.c_str ());
 
   std::string name;
-  u_int value = 0;
+  u_int value {};
 
   typename Stock_Database<CALLBACK_TYPE>::Init_Map map;
 

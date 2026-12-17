@@ -21,9 +21,9 @@ private:
   int quiet_;
   // Be quiet.
 
-  client_var client_;
+  client_var client_ {};
   // Pointer to server.
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // Pointer to orb.
 };

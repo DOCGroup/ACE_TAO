@@ -21,7 +21,7 @@ Server_ORBInitializer::pre_init (
   orbinitinfo->register_initial_reference ("MyService",
                                            object.in ());
 
-  bool invalid_name = false;
+  bool invalid_name {};
   try
     {
       // Registering with an empty string should give an exception
@@ -42,7 +42,7 @@ Server_ORBInitializer::pre_init (
                             "throw an exception\n"));
     }
 
-  bool duplicate_name = false;
+  bool duplicate_name {};
   try
     {
       // Registering with an duplicate string should give an exception
@@ -63,7 +63,7 @@ Server_ORBInitializer::pre_init (
                             "doesn't throw the expected exception\n"));
     }
 
-  bool invalid_object = false;
+  bool invalid_object {};
   try
     {
       // Registering with a nil object

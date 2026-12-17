@@ -30,10 +30,10 @@ public:
 
 private:
   /// A frame widget...
-  Widget frame_;
+  Widget frame_ {};
 
   /// Label Widget that is used to display time..
-  Widget label_;
+  Widget label_ {};
 };
 
 #include /**/ "ace/post.h"

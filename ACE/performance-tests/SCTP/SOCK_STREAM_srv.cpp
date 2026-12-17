@@ -34,7 +34,7 @@ extern "C" {
 // structure to bundle arguments for thread functions
 struct ArgStruct {
   ACE_SOCK_Stream * stream;
-  ACE_CDR::ULong numIters;
+  ACE_CDR::ULong numIters {};
 };
 
 // thread function that serves the client for the UnMarshalled Octet
@@ -51,7 +51,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     // READ A MESSAGE FROM THE CLIENT
 
     size_t bt;
-    ACE_CDR::ULong msgBufSize=0;
+    ACE_CDR::ULong msgBufSize {};
     // read the size of the buffer to follow
     if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, nullptr, &bt)) == -1)
       {
@@ -83,7 +83,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     // SEND A REPLY TO THE CLIENT
 
     // send back a 2 byte reply
-    ACE_CDR::Short reply;
+    ACE_CDR::Short reply {};
     if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
       {
         ACE_ERROR_RETURN((LM_ERROR,
@@ -183,7 +183,7 @@ static void run_server (ACE_HANDLE handle)
   // remains valid while it is in scope.
   ACE_InputCDR hdrCDR(hdrBuf_a, hdrBufSize);
 
-  ACE_CDR::Boolean byteOrder;
+  ACE_CDR::Boolean byteOrder {};
   ACE_CDR::ULong numIterations;
 
   // extract the data

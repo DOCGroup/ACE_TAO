@@ -69,14 +69,14 @@ private:
   // We talk to the EC using this proxy.
 
   TAO_SYNCH_MUTEX lock_;
-  int recv_count_;
-  ACE_hrtime_t first_event_;
+  int recv_count_ {};
+  ACE_hrtime_t first_event_ {};
   // How many events we have received.
 
   /// Accumulated throughput and latency measurements.
   ACE_Throughput_Stats throughput_;
 
-  int shutdown_count_;
+  int shutdown_count_ {};
   // How many shutdown events we have received.
 
   /// Seconds to wait after receiving the first event.

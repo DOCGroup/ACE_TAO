@@ -26,7 +26,7 @@ public:
 private:
   /// Use an ORB reference to conver strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"
