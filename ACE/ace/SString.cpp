@@ -1,7 +1,7 @@
 #include "ace/Malloc_T.h"
 #include "ace/OS_Memory.h"
 #include "ace/SString.h"
-#include "ace/Numeric_Limits.h"
+#include <limits>
 
 #include <cstring>
 #include <memory>
@@ -179,7 +179,7 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 
 ACE_SString::size_type const ACE_SString::npos =
-  (ACE_Numeric_Limits<ACE_SString::size_type>::max) ();
+  (std::numeric_limits<ACE_SString::size_type>::max) ();
 
 ACE_ALLOC_HOOK_DEFINE(ACE_SString)
 

@@ -10,7 +10,7 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_strings.h"
-#include "ace/Numeric_Limits.h"
+#include <limits>
 #include "ace/Truncate.h"
 #include "tao/debug.h"
 
@@ -472,8 +472,8 @@ TAO::Storable_FlatFileStream::operator >> (std::string &str)
 {
   int bufSize {};
   std::string::size_type const max_buf_len =
-    (ACE_Numeric_Limits<std::string::size_type>::max) ();
-  int const max_int = (ACE_Numeric_Limits<int>::max) ();
+    (std::numeric_limits<std::string::size_type>::max) ();
+  int const max_int = (std::numeric_limits<int>::max) ();
   switch (std::fscanf (fl_, "%d\n", std::addressof (bufSize)))
     {
     case 0:
