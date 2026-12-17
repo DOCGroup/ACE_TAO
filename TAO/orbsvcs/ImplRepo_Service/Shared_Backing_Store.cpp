@@ -609,7 +609,7 @@ Shared_Backing_Store::init_repo(PortableServer::POA_ptr)
         {
           ACE_Vector<ACE_TString> const& filenames = listings->filenames();
           size_t const sz = filenames.size ();
-          for (CORBA::ULong i = 0; i < sz; ++i)
+  for (CORBA::ULong i = 0; i < sz; ++i)
             {
               if (this->opts_.debug() > 9)
                 {

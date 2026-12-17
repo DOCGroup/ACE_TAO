@@ -6,7 +6,7 @@
 Foo_B_i::Foo_B_i()
 : error_count_ (0)
 {
-   for (unsigned i = 0; i < 16; i++)
+  for (unsigned i = 0; i < 16; i++)
     {
       op_count_[i] = 0;
     }

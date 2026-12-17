@@ -123,7 +123,7 @@ ACE_Service_Repository::fini ()
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
   {
-    for (size_t i = this->service_array_.size (); i-- != 0;)
+  for (size_t i = this->service_array_.size (); i-- != 0;)
     {
       ACE_Service_Type *s =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);

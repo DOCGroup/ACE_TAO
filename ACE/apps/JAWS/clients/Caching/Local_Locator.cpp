@@ -197,7 +197,7 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
               for (size_t i = 0; i < del->size () && sz > 0; i++)
                 // For earch, go thru our property sequence and
                 // search for the property.
-                for (size_t j = 0; j < sz; j++)
+                  for (size_t j = 0; j < sz; j++)
                   if ((*del)[i].name () == working[j].name ())
                     {
                       sz -= 1;

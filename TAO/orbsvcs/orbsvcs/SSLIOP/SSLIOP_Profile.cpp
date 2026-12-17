@@ -160,7 +160,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
           // connect them with their iiop counterparts.
           TAO_IIOP_Endpoint *iiop_endp = std::addressof (this->endpoint_);
 
-          for (TAO_SSLIOP_Endpoint * ssl_endp = std::addressof (this->ssl_endpoint_);
+      for (TAO_SSLIOP_Endpoint * ssl_endp = std::addressof (this->ssl_endpoint_);
                ssl_endp != nullptr;
                ssl_endp = ssl_endp->next_)
             {

@@ -26,7 +26,7 @@ public:
       {
         /// Query each monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+  for (int i = 0; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 

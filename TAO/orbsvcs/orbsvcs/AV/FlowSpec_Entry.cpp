@@ -305,7 +305,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                 {
                   addr += addr_token [0];
                   ACE_NEW_RETURN (local_sec_addr_, char* [addr_token.num_tokens () - 1],-1);
-                  for (int j = 1; j <= addr_token.num_tokens () - 1; j++)
+              for (int j = 1; j <= addr_token.num_tokens () - 1; j++)
                     {
                       ORBSVCS_DEBUG ((LM_DEBUG,
                                   "adding addresses to sequence %s\n",

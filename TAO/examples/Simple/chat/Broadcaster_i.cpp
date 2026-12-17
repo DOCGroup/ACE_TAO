@@ -100,7 +100,7 @@ Broadcaster_i::say (Receiver_ptr receiver,
 
       // Find the nickname for this receiver.
 
-      for (RECEIVER_SET_ITERATOR iter = this->receiver_set_.begin ();
+  for (RECEIVER_SET_ITERATOR iter = this->receiver_set_.begin ();
            iter != this->receiver_set_.end ();
            iter++)
         {

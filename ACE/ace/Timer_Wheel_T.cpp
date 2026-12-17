@@ -526,7 +526,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
       ACE_Time_Value const last = first->get_timer_value ();
       int recalc = 0;
 
-      for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i = 0; i < this->spoke_count_; ++i)
         {
           ACE_Timer_Node_T<TYPE>* root = this->spokes_[i];
           for (ACE_Timer_Node_T<TYPE>* n = root->get_next (); n != root; )

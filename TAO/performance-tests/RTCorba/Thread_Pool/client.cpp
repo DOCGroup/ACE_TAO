@@ -565,7 +565,7 @@ Paced_Worker::print_stats (ACE_hrtime_t test_end)
     {
       ACE_DEBUG ((LM_DEBUG, "\nMissed start invocations are: "));
 
-      for (CORBA::ULong j = 0;
+          for (CORBA::ULong j = 0;
            j != this->missed_start_deadlines_;
            ++j)
         {

@@ -155,7 +155,7 @@ namespace
 
     size_t const len = infos.size ();
 
-    for (size_t i = 0; i < len; ++i)
+      for (size_t i = 0; i < len; ++i)
       {
         TAO::TypeCodeFactory::TC_Info & info = infos[i];
 
@@ -181,7 +181,7 @@ namespace
   {
     size_t const len = infos.size ();
 
-    for (size_t i = 0; i < len; ++i)
+      for (size_t i = 0; i < len; ++i)
       {
         CORBA::release(infos[i].type);
       }

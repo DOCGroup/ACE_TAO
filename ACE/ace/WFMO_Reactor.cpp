@@ -634,19 +634,19 @@ ACE_WFMO_Reactor_Handler_Repository::unbind_all ()
     size_t i;
 
     // Remove all the current handlers
-    for (i = 0; i < this->max_handlep1_; ++i)
+  for (i = 0; i < this->max_handlep1_; ++i)
       this->unbind_i (this->current_handles_[i],
                       ACE_Event_Handler::ALL_EVENTS_MASK,
                       dummy);
 
     // Remove all the suspended handlers
-    for (i = 0; i < this->suspended_handles_; ++i)
+  for (i = 0; i < this->suspended_handles_; ++i)
       this->unbind_i (this->current_suspended_info_[i].event_handle_,
                       ACE_Event_Handler::ALL_EVENTS_MASK,
                       dummy);
 
     // Remove all the to_be_added handlers
-    for (i = 0; i < this->handles_to_be_added_; ++i)
+  for (i = 0; i < this->handles_to_be_added_; ++i)
       this->unbind_i (this->to_be_added_info_[i].event_handle_,
                       ACE_Event_Handler::ALL_EVENTS_MASK,
                       dummy);

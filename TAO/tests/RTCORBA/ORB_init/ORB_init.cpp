@@ -19,7 +19,7 @@ test_multiple_orbs (char const *test_name,
 
   try
     {
-      for (int i = 0;
+          for (int i = 0;
            i < iterations;
            ++i)
         {

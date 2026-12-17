@@ -245,22 +245,22 @@ ACE_Process::spawn (ACE_Process_Options &options)
 # if defined (ACE_USES_WCHAR)
   wchar_t * const *wargv = options.command_line_argv ();
   size_t vcount, i;
-  for (vcount = 0; wargv[vcount] != 0; ++vcount)
+        for (vcount = 0; wargv[vcount] != 0; ++vcount)
     ;
   char **procargv = new char *[vcount + 1];  // Need 0 at the end
   procargv[vcount] = nullptr;
-  for (i = 0; i < vcount; ++i)
+        for (i = 0; i < vcount; ++i)
     procargv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 
   char **procenv {};
   if (options.inherit_environment ())
     {
       wargv = options.env_argv ();
-      for (vcount = 0; wargv[vcount] != 0; ++vcount)
+        for (vcount = 0; wargv[vcount] != 0; ++vcount)
         ;
       procenv = new char *[vcount + 1];  // Need 0 at the end
       procenv[vcount] = 0;
-      for (i = 0; i < vcount; ++i)
+        for (i = 0; i < vcount; ++i)
         procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
     }
 # else

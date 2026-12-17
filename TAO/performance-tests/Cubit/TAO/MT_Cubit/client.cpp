@@ -87,7 +87,7 @@ Client_i::~Client_i ()
   delete this->high_priority_client_;
   if (this->low_priority_client_ != nullptr)
     // Delete the low priority task array.
-    for (u_int i = this->num_low_priority_;
+  for (u_int i = this->num_low_priority_;
          i > 0;
          i--)
     {

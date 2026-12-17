@@ -260,7 +260,7 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
                                 -1);
             }
           TAO_AV_FlowSpecSetItor end = address_flow_set.end ();
-          for (TAO_AV_FlowSpecSetItor start = address_flow_set.begin ();
+            for (TAO_AV_FlowSpecSetItor start = address_flow_set.begin ();
                start != end; ++start)
             {
               TAO_FlowSpec_Entry *entry = (*start);

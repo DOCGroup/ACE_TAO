@@ -2013,7 +2013,7 @@ ACE_DynScheduler::output_dispatch_timeline (FILE *file)
   // is null (i.e. those representing the start of a dispatch), find end
   // of dispatch, output the operation, dispatch, priority, and time info
   ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> iter (*timeline_);
-  for (iter.first (); iter.done () == 0; iter.advance ())
+    for (iter.first (); iter.done () == 0; iter.advance ())
   {
     TimeLine_Entry_Link *link;
     if ((iter.next (link) == 0) || (! link))
@@ -2136,7 +2136,7 @@ ACE_DynScheduler::output_preemption_timeline (FILE *file)
   ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> iter (*timeline_);
 
   TimeLine_Entry_Link *link;
-  for (iter.first (); iter.done () == 0; iter.advance ())
+    for (iter.first (); iter.done () == 0; iter.advance ())
   {
     if ((iter.next (link) == 0) || (! link))
     {

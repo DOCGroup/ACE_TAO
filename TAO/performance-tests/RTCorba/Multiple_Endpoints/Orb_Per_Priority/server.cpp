@@ -110,7 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ACE_TCHAR *argv_[256];
       int argc_ = argc;
-      for (int i = 0; i < argc; ++i)
+  for (int i = 0; i < argc; ++i)
         {
           argv_[i] = argv[i];
         }

@@ -470,7 +470,7 @@ TAO_IIOP_Connector::complete_connection (int result,
   TAO_Transport *transport {};
 
   //  populate the transport list
-  for (unsigned i = 0; i < count; i++)
+          for (unsigned i = 0; i < count; i++)
     {
       tlist[i] = sh_list[i]->transport();
     }
@@ -558,7 +558,7 @@ TAO_IIOP_Connector::complete_connection (int result,
 
   if (transport != nullptr)
     {
-      for (unsigned i = 0; i < count; i++)
+          for (unsigned i = 0; i < count; i++)
         {
           if (transport == tlist[i])
             {

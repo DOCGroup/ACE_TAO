@@ -48,7 +48,7 @@ ACE_Bounded_Stack<T>::ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s)
 
   ACE_TRACE ("ACE_Bounded_Stack<T>::ACE_Bounded_Stack");
 
-  for (size_t i = 0; i < this->top_; i++)
+      for (size_t i = 0; i < this->top_; i++)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -108,7 +108,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack (ACE_Fixed_Stack<T, ACE_SIZE> cons
     top_ (s.top_)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack");
-  for (size_t i = 0; i < this->top_; i++)
+      for (size_t i = 0; i < this->top_; i++)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -919,7 +919,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 {
   ACE_TRACE ("ACE_Fixed_Set<T>::ACE_Fixed_Set");
 
-  for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
+      for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
     if (fs.search_structure_[i].is_free_ == 0)
       {
         this->search_structure_[j++] = fs.search_structure_[i];
@@ -1066,7 +1066,7 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::advance ()
 
   if (this->iterated_items_ < this->s_.cur_size_)
     {
-      for (++this->next_;
+  for (++this->next_;
            static_cast<size_t> (this->next_) < this->s_.max_size_;
            ++this->next_)
       if (this->s_.search_structure_[this->next_].is_free_ == 0)
@@ -1287,7 +1287,7 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 
       this->cur_size_ = bs.cur_size_;
 
-      for (size_t i = 0; i < this->cur_size_; i++)
+  for (size_t i = 0; i < this->cur_size_; i++)
         {
           this->search_structure_[i] = bs.search_structure_[i];
         }

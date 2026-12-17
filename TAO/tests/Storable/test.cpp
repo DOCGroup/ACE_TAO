@@ -153,7 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                   ACE_TEXT ("Bytes read != num written.\n")));
                     }
 
-                  for (int k = 0; k < bytes_size; ++k)
+          for (int k = 0; k < bytes_size; ++k)
                     {
                       ACE_ASSERT (bytes_read[k] == bytes_write_value[k]);
                     }

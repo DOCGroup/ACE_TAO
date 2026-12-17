@@ -29,7 +29,7 @@ TAO_Offer_Database<LOCK_TYPE>::~TAO_Offer_Database ()
         // we delete the lock along with the offer_map_entry.
         ACE_WRITE_GUARD (LOCK_TYPE, ace_mon, offer_map_entry->lock_);
 
-        for (TAO_Offer_Map::iterator offer_iter (*offer_map_entry->offer_map_);
+      for (TAO_Offer_Map::iterator offer_iter (*offer_map_entry->offer_map_);
              ! offer_iter.done ();
              offer_iter++)
           {

@@ -155,7 +155,7 @@ test_i::start_test (CORBA::Long session_id,
   this->first_invocation_ = 1;
 
   this->invocations_received_.size (iterations);
-  for (CORBA::ULong i = 0;
+      for (CORBA::ULong i = 0;
        i < iterations;
        ++i)
     this->invocations_received_[i] = 0;

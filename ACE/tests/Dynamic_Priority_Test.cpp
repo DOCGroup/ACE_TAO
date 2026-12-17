@@ -596,7 +596,7 @@ run_performance_test (u_int min_load,
             }
 
           // Then shuffle the arrays in tandem.
-          for (i = 0; i < load; ++i)
+      for (i = 0; i < load; ++i)
             {
               // Choose a (pseudo) random integer (evenly distributed
               // over [0, load-1]).

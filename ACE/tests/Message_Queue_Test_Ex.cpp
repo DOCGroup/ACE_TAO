@@ -109,7 +109,7 @@ struct Send_Messages
                     -1);
 
     int i, j;
-    for (i = 0; i < limit; ++i)
+  for (i = 0; i < limit; ++i)
       {
         User_Class *&temp1 = this->send_block_[i];
         ACE_NEW_RETURN (temp1,

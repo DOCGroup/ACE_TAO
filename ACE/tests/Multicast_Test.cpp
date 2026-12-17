@@ -522,7 +522,7 @@ MCT_Event_Handler::MCT_Event_Handler (ACE_SOCK_Dgram_Mcast::options options)
 MCT_Event_Handler::~MCT_Event_Handler ()
 {
   size_t size = this->address_vec_.size ();
-  for (size_t i = 0; i < size; ++i)
+      for (size_t i = 0; i < size; ++i)
     {
       delete this->address_vec_[i];
       this->address_vec_[i] = 0;

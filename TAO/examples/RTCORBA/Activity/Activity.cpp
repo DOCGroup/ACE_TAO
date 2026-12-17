@@ -124,7 +124,7 @@ Activity::activate_poa_list ()
   POA_LIST list;
   int count = builder_->poa_list (list);
 
-  for (int i = 0; i < count; ++i)
+      for (int i = 0; i < count; ++i)
     {
       list[i]->activate (this->rt_orb_.in(), this->root_poa_.in ());
     }
@@ -137,7 +137,7 @@ Activity::activate_job_list ()
   int count = builder_->job_list (list);
   Job_i* job;
 
-  for (int i = 0; i < count; ++i)
+      for (int i = 0; i < count; ++i)
     {
       job = list[i];
 
@@ -195,7 +195,7 @@ Activity::activate_schedule ()
 
   Periodic_Task* task;
 
-  for (int i = 0; i < count; ++i)
+      for (int i = 0; i < count; ++i)
     {
       task = list[i];
 

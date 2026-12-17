@@ -164,7 +164,7 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
   Locator_Repository::SIMap::ENTRY* entry {};
   Locator_Repository::SIMap::ITERATOR it (this->repository_->servers ());
 
-  for (;it.next (entry) != 0; it.advance ())
+      for (;it.next (entry) != 0; it.advance ())
     {
       UpdateableServerInfo info (this->repository_, entry->int_id_);
       bool const is_alive = this->server_is_alive (info);

@@ -42,7 +42,7 @@ TAO_DIOP_Acceptor::~TAO_DIOP_Acceptor ()
 
   delete [] this->addrs_;
 
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
       CORBA::string_free (this->hosts_[i]);
     }
@@ -91,7 +91,7 @@ TAO_DIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   }
 
   // Create a profile for each acceptor endpoint.
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
       // Skip if the host name
       if (i > 0
@@ -231,7 +231,7 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       return 0;
     }
 
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
       // compare the port and host name.  Please do *NOT* optimize
       // this code by comparing the IP address instead.  That would

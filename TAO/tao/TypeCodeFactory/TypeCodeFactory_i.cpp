@@ -156,7 +156,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
   //
   // @@ Now that the TypeCode implementation has been rewritten, do we
   // still need to iterate over the members twice?
-  for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i = 0; i < len; ++i)
     {
       CORBA::UnionMember const & member = members[i];
       char const * const member_name = member.name;

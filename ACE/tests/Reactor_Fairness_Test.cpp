@@ -222,7 +222,7 @@ sender (void *arg)
   while (!tm->testcancel (me) && !fail)
     {
       bool sent_something = false;
-      for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; i++)
         {
           ssize_t const cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)

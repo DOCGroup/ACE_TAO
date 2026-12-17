@@ -21,7 +21,7 @@ test_write (TAO_OutputCDR &cdr, int n)
 {
   CORBA::Long const l = 0xdeadbeef;
 
-  for (int i = 0; i < n; ++i)
+      for (int i = 0; i < n; ++i)
     {
       if (cdr.write_long (l) == 0)
         {
@@ -40,7 +40,7 @@ test_read (TAO_InputCDR &cdr, int n)
 {
   CORBA::Long xl {};
 
-  for (int i = 0; i < n; ++i)
+      for (int i = 0; i < n; ++i)
     {
       if (cdr.read_long (xl) == 0)
         {

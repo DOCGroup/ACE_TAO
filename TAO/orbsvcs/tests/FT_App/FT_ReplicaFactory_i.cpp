@@ -383,7 +383,7 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
   if ( ! CORBA::is_nil (this->factory_registry_.in ()))
   {
     size_t const roleCount = roles_.size();
-    for (size_t nRole = 0; nRole < roleCount; ++nRole)
+      for (size_t nRole = 0; nRole < roleCount; ++nRole)
     {
       char const *roleName = this->roles_[nRole].c_str();
 

@@ -428,7 +428,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             break;
           }
         default: // In parent
-          for (i = 0; i < high_priority_tasks; ++i)
+      for (i = 0; i < high_priority_tasks; ++i)
             {
               high_priority_task[i].open (nullptr);
             }

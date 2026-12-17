@@ -67,7 +67,7 @@ int Publisher_impl::Worker::svc ()
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex, 0);
         doShutdown = subscribers.size() > 0;
-        for (std::vector<_Subscriber>::iterator iter = subscribers.begin ();
+          for (std::vector<_Subscriber>::iterator iter = subscribers.begin ();
              iter != subscribers.end (); ++iter)
           {
             if (!iter->unsubscribed)

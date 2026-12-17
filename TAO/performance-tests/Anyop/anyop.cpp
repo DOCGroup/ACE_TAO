@@ -513,7 +513,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Param_Test::Long_Seq i (len);
         i.length (len);
 
-        for (CORBA::ULong k = 0; k < len; ++k)
+            for (CORBA::ULong k = 0; k < len; ++k)
           {
             i[k] = 11;
           }

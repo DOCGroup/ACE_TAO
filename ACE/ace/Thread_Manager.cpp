@@ -1066,7 +1066,7 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
         }
 
       bool found = false;
-      for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
+  for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
            !iter.done () && !found; iter.advance ())
         if (ACE_OS::thr_equal (iter.next ()->thr_id_, waiting_id))
           {

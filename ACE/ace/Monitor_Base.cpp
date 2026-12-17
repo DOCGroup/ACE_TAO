@@ -120,7 +120,7 @@ namespace ACE
 
       ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
-      for (size_t i = 0UL; i < this->data_.index_; ++i)
+          for (size_t i = 0UL; i < this->data_.index_; ++i)
         {
           ACE::strdelete (this->data_.list_[i]);
         }
@@ -128,7 +128,7 @@ namespace ACE
       this->data_.index_ = data.size ();
       this->data_.list_.max_size (this->data_.index_);
 
-      for (size_t i = 0UL; i < this->data_.index_; ++i)
+          for (size_t i = 0UL; i < this->data_.index_; ++i)
         {
           this->data_.list_[i] = ACE::strnew (data[i].c_str ());
         }
@@ -365,7 +365,7 @@ namespace ACE
 
       ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, retval);
 
-      for (size_t i = 0UL; i < this->data_.index_; ++i)
+          for (size_t i = 0UL; i < this->data_.index_; ++i)
         {
           retval.push_back (this->data_.list_[i]);
         }

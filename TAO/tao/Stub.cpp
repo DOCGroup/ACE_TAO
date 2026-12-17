@@ -545,7 +545,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
 
     // @@ The MProfile should be locked during this iteration, is there
     // anyway to achieve that?
-    for (CORBA::ULong i = 0; i < profile_count; ++i)
+      for (CORBA::ULong i = 0; i < profile_count; ++i)
       {
         TAO_Profile const* p = mprofile.get_profile (i);
         if (p->encode (cdr) == 0)

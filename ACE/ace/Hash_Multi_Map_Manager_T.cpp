@@ -158,7 +158,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::cl
       this->unbind_all_i ();
 
       // Iterate through the buckets cleaning up the sentinels.
-      for (size_t i = 0; i < this->total_size_; i++)
+  for (size_t i = 0; i < this->total_size_; i++)
         {
           // Destroy the dummy entry.
           ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *entry = std::addressof (this->table_[i]);

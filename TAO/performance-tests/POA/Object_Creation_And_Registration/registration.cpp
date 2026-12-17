@@ -165,7 +165,7 @@ reverse_map_effectiveness (test_i *servants)
     }
 
   // Calculate the effectiveness of the hash.
-  for (i = 0; i < iterations; i++)
+        for (i = 0; i < iterations; i++)
     {
       u_long hash_index = ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
       hash_counter[hash_index]++;
@@ -279,7 +279,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
              "create_reference_with_id");
     ACE_UNUSED_ARG (s);
 
-    for (i = 0; i < iterations; i++)
+        for (i = 0; i < iterations; i++)
       {
         ACE_OS::sprintf (id_buffer,
                          "%ld",
@@ -300,7 +300,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
              "activate_object_with_id");
     ACE_UNUSED_ARG (s);
 
-    for (i = 0; i < iterations; i++)
+        for (i = 0; i < iterations; i++)
       {
         child_poa->activate_object_with_id (object_ids[i].in (),
                                             std::addressof (servants[i]));
@@ -313,7 +313,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
              "deactivate_object");
     ACE_UNUSED_ARG (s);
 
-    for (i = 0; i < iterations; i++)
+        for (i = 0; i < iterations; i++)
       {
         child_poa->deactivate_object (object_ids[i].in ());
       }

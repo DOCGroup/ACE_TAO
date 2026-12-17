@@ -1204,7 +1204,7 @@ do_persistence_name_test (
     try
     {
       CosNaming::NamingContext_var next_context = root_context_1;
-      for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; i++)
       {
         // Bind level1 context under root.
         CosNaming::Name deep;

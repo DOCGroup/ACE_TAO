@@ -288,7 +288,7 @@ Echo_Handler::open (ACE_Reactor * const reactor,
     }
 
   // place 'failed' to the this->success_status_ array.
-  for (size_t j = 0; j < this->number_remotes_; ++j)
+      for (size_t j = 0; j < this->number_remotes_; ++j)
     {
       this->success_status_[j] = 1;
     }

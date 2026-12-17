@@ -218,7 +218,7 @@ client (void *arg)
   if (result == -1)
     {
       // Print out the connections that failed...
-      for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; i++)
         if (failed_svc_handlers.get ()[i])
           {
             ACE_INET_Addr failed_addr = addresses.get()[i];
@@ -234,7 +234,7 @@ client (void *arg)
   // ACE_Svc_handler pointers in each writers[] position.  Iterate to
   // send data
   for (int j = 0; j < opt_nloops; j++)
-    for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; i++)
       if (writers[i]->send_data () == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%t) %p\n"),

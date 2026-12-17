@@ -18,7 +18,7 @@ Sig_List::Sig_List (int cap)
 
 Sig_List::~Sig_List ()
 {
-  for (int i = 0; i < size_; i++)
+    for (int i = 0; i < size_; i++)
     if (array_[i]) array_[i]->release();
   delete [] array_;
 }
@@ -70,7 +70,7 @@ Sig_List::add (Sig_List const &other)
             array_[size_++] = other.array_[i]->dup();
           }
         else
-          for (int i = 0; i < size_; i++)
+    for (int i = 0; i < size_; i++)
             if (array_[i] == 0)
               {
                 array_[i] = other.array_[i]->dup();
@@ -83,7 +83,7 @@ Sig_List::add (Sig_List const &other)
 void
 Sig_List::remove (const Signature &s)
 {
-  for (int i = 0; i < size_; i++)
+    for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s.name()) {
       array_[i]->release();
       array_[i] = 0;
@@ -113,7 +113,7 @@ Sig_List::remove_current ()
 int
 Sig_List::index_of (Signature const *s)
 {
-  for (int i = 0; i < size_; i++)
+    for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s->name()) {
       array_[i]->used ();
       return i;
@@ -124,7 +124,7 @@ Sig_List::index_of (Signature const *s)
 int
 Sig_List::index_of (ACE_CString const &s)
 {
-  for (int i = 0; i < size_; i++)
+    for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s) {
       return i;
     }

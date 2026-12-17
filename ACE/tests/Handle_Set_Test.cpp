@@ -43,7 +43,7 @@ check_contents (ACE_Handle_Set &handle_set,
   ACE_TEST_ASSERT (handle_set.num_set () == static_cast<int> (count));
   ACE_TEST_ASSERT ((handle_set.fdset () == nullptr) == (count == 0));
   ACE_TEST_ASSERT (static_cast<fd_set *> (handle_set) == handle_set.fdset ());
-    for (size_t i {}; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
     {
       ACE_TEST_ASSERT (handle_set.is_set (expected[i]));
     }
@@ -55,7 +55,7 @@ check_contents (ACE_Handle_Set &handle_set,
   for (ACE_HANDLE handle = iter (); handle != ACE_INVALID_HANDLE; handle = iter ())
     {
       bool matched = false;
-            for (size_t i {}; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
         {
           if (handle == expected[i])
             {
@@ -71,7 +71,7 @@ check_contents (ACE_Handle_Set &handle_set,
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   ACE_HANDLE max_handle = ACE_INVALID_HANDLE;
-    for (size_t i {}; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
     {
       max_handle = (std::max) (max_handle, expected[i]);
     }
@@ -97,7 +97,7 @@ add_unique (ACE_HANDLE out[], size_t &count, size_t capacity, int value)
       return;
     }
   ACE_HANDLE const handle = make_handle (value);
-    for (size_t i {}; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
     {
       if (out[i] == handle)
         {
@@ -134,7 +134,7 @@ test_construction_and_copy ()
   ACE_TEST_ASSERT (empty.max_set () == ACE_INVALID_HANDLE);
 
   ACE_Handle_Set populated;
-    for (size_t i {}; i < handle_count; ++i)
+  for (size_t i {}; i < handle_count; ++i)
     {
       ACE_TEST_ASSERT (populated.set_bit_checked (handles[i]) == 0);
     }
@@ -159,7 +159,7 @@ test_construction_and_copy ()
   add_unique (raw, raw_count, 3, word_bits + 6);
   add_unique (raw, raw_count, 3, ACE_Handle_Set::MAXSIZE - 1);
   FD_ZERO (&native);
-    for (size_t i {}; i < raw_count; ++i)
+  for (size_t i {}; i < raw_count; ++i)
     {
       FD_SET (raw[i], &native);
     }
@@ -180,7 +180,7 @@ test_construction_and_copy ()
   // A set emptied with clr_bit() can be copied and reused; only the new
   // bit may show up afterwards.
   ACE_Handle_Set emptied (populated);
-    for (size_t i {}; i < handle_count; ++i)
+  for (size_t i {}; i < handle_count; ++i)
     {
       emptied.clr_bit (handles[i]);
     }
@@ -343,7 +343,7 @@ test_partial_sync ()
   add_unique (spread, spread_count, 4, word_bits + 1);
   add_unique (spread, spread_count, 4, ACE_Handle_Set::MAXSIZE - 1);
   ACE_Handle_Set source;
-    for (size_t i {}; i < spread_count; ++i)
+      for (size_t i {}; i < spread_count; ++i)
     {
       ACE_TEST_ASSERT (source.set_bit_checked (spread[i]) == 0);
     }
@@ -354,7 +354,7 @@ test_partial_sync ()
       ACE_Handle_Set handle_set (source);
       handle_set.sync (width);
       check_consistent (handle_set);
-            for (size_t i {}; i < spread_count; ++i)
+      for (size_t i {}; i < spread_count; ++i)
         {
           if (width == 0 || spread[i] < width)
             {
@@ -481,7 +481,7 @@ test_duplicates (size_t count)
 
   u_int seed = static_cast<u_int> (ACE_OS::time (nullptr));
 
-    for (size_t i {}; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
     {
       int const value = ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE;
       ACE_HANDLE const handle = make_handle (value);

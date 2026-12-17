@@ -328,7 +328,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
           int c {};
 
           RtecEventComm::EventSourceID const sid = (*j).ext_id_;
-          for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
+  for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
             {
               RtecEventComm::EventHeader const &h =
                 sub.dependencies[k].event.header;

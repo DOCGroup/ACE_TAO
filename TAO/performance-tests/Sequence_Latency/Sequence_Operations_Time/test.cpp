@@ -70,13 +70,13 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
   // start timing
   timer.start();
 
-  for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
+    for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
   {
     sss_len = seqs.seq_str_seq.length();
     seqs.seq_str_seq.length(sss_len + 1);
     Str_Sequences & strs = seqs.seq_str_seq[sss_len];
     //strs.first_str.length(0);
-    for (CORBA::ULong str_idx = 0; str_idx < num_string_loops; ++str_idx)
+      for (CORBA::ULong str_idx = 0; str_idx < num_string_loops; ++str_idx)
     {
       str_len = strs.second_str.length();
       strs.second_str.length (str_len + 1);

@@ -89,7 +89,7 @@ PMC_Flo::decode (char *packet, int &packet_length)
 
   this->increment_total_users (remote_users);
 
-  for (cp = const_cast<char *> (ACE::strend (cp));
+      for (cp = const_cast<char *> (ACE::strend (cp));
        *cp != '\n';
        cp++)
     {

@@ -915,7 +915,7 @@ ace_cc_yyerrlab:   /* here on detecting error */
 
     count = 0;
     /* Start X at -ace_cc_yyn if nec to avoid negative indexes in ace_cc_yycheck.  */
-    for (x = (ace_cc_yyn < 0 ? -ace_cc_yyn : 0);
+      for (x = (ace_cc_yyn < 0 ? -ace_cc_yyn : 0);
          x < (sizeof(ace_cc_yytname) / sizeof(char *)); x++)
       if (ace_cc_yycheck[x + ace_cc_yyn] == x)
         size += ACE_OS::strlen(ace_cc_yytname[x]) + 15, count++;

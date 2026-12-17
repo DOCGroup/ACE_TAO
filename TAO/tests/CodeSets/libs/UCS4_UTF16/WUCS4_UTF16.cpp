@@ -386,7 +386,7 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
-      for (size_t i = 0; i < length; i++)
+  for (size_t i = 0; i < length; i++)
         if (!this->read_wchar (cdr, x[i]))
         {
           return 0;

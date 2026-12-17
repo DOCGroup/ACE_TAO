@@ -46,7 +46,7 @@ TAO_EndpointPolicy_Factory::create_policy (
 
       CORBA::ULong last_known_prot = 0xFFFFFFFF; // tag = 0 is IIOP
       int prot_count {};
-      for (TAO_Acceptor** acceptor = acceptors_begin;
+          for (TAO_Acceptor** acceptor = acceptors_begin;
            acceptor != acceptors_end;
            ++acceptor)
         {

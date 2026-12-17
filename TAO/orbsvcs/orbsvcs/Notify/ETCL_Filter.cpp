@@ -269,7 +269,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
         }
     }
 
-  for (index = 0; index < modify_list.length (); ++index)
+      for (index = 0; index < modify_list.length (); ++index)
     {
       if (this->constraint_expr_list_.find (modify_list [index].constraint_id) == -1)
         {
@@ -282,7 +282,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
   ACE_Array<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length ());
   TAO_Notify_Constraint_Expr* constr_expr {};
 
-  for (index = 0; index < modify_list.length (); ++index)
+      for (index = 0; index < modify_list.length (); ++index)
     {
       CosNotifyFilter::ConstraintID cnstr_id =
         modify_list [index].constraint_id;

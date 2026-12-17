@@ -56,7 +56,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
   // Each member is now (recursively) set-up
   // with its own correct typecode.
 
-  for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i = 0u;
        i < this->component_count_;
        ++i)
     {
@@ -288,7 +288,7 @@ TAO_DynValue_i::get_members ()
     safe_retval (members);
 
   // Assign member name and value to each slot.
-  for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i = 0u;
        i < this->component_count_;
        ++i)
     {
@@ -366,7 +366,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
     safe_retval (members);
 
   // Assign name and value to each pearl on the string.
-  for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i = 0u;
        i < this->component_count_;
        ++i)
     {
@@ -816,7 +816,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong
         currentBase= num_ids,  // Note NOT just the trunc_ids
         currentBaseMember = 0u;
-      for (CORBA::ULong currentMember= 0u;
+  for (CORBA::ULong currentMember= 0u;
            currentMember < this->component_count_;
            ++currentMember)
         {
