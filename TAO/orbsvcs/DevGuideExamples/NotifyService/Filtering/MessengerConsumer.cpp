@@ -9,8 +9,7 @@ constexpr char ca_filter_expression[] =
   "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') ";
 constexpr char tcl_grammar[] = "EXTENDED_TCL";
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

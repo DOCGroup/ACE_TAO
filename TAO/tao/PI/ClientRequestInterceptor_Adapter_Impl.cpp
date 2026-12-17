@@ -20,8 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   void
-  ClientRequestInterceptor_Adapter_Impl::send_request (
-    Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::send_request (Invocation_Base &invocation)
   {
     // This method implements one of the "starting" client side
     // interception point.
@@ -94,8 +93,7 @@ namespace TAO
   }
 
   void
-  ClientRequestInterceptor_Adapter_Impl::receive_exception (
-    Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::receive_exception (Invocation_Base &invocation)
   {
     // This is an "ending" interception point so we only process the
     // interceptors pushed on to the flow stack.
@@ -164,8 +162,7 @@ namespace TAO
   }
 
   void
-  ClientRequestInterceptor_Adapter_Impl::receive_other (
-    Invocation_Base &invocation)
+  ClientRequestInterceptor_Adapter_Impl::receive_other (Invocation_Base &invocation)
   {
     // This is an "ending" interception point so we only process the
     // interceptors pushed on to the flow stack.

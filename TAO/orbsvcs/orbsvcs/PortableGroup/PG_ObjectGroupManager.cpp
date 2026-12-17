@@ -449,8 +449,7 @@ TAO_PG_ObjectGroupManager::get_member_ref (
 }
 
 PortableGroup::ObjectGroup_ptr
-TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (
-        PortableGroup::ObjectGroupId group_id)
+TAO_PG_ObjectGroupManager::get_object_group_ref_from_id (PortableGroup::ObjectGroupId group_id)
 {
   //@@ If we change the PG's concept of ObjectGroupId from
   // PortableServer::ObjectId to PortableGroup::ObjectGroupId, can
@@ -982,8 +981,7 @@ TAO_PG_ObjectGroupManager::get_members (bool is_alive)
 }
 
 void
-TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
-                                             TimeBase::TimeT const & timeout)
+TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT const & timeout)
 {
   if (TAO_debug_level > 0)
     {
@@ -1043,9 +1041,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb,
 }
 
 bool
-TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb,
-                                 CORBA::Object_var& obj,
-                                 TimeBase::TimeT const & tt)
+TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt)
 {
   bool status { true };
   if (CORBA::is_nil (obj.in ()))

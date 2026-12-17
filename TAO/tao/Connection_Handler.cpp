@@ -291,9 +291,7 @@ TAO_Connection_Handler::handle_input_internal (
       TAOLIB_DEBUG ((LM_DEBUG,
                   "TAO (%P|%t) - Connection_Handler[%B]::handle_input_internal, "
                   "handle = %H/%H\n",
-                  t_id,
-                  handle,
-                  h));
+                  t_id, handle, h));
     }
 
   TAO_Resume_Handle resume_handle (this->orb_core (), eh->get_handle ());
@@ -321,10 +319,7 @@ TAO_Connection_Handler::handle_input_internal (
       TAOLIB_DEBUG ((LM_DEBUG,
                   "TAO (%P|%t) - Connection_Handler[%B]::handle_input_internal, "
                   "handle = %H/%H, retval = %d\n",
-                  t_id,
-                  handle,
-                  h,
-                  return_value));
+                  t_id, handle, h, return_value));
     }
 
   if (return_value != 0)

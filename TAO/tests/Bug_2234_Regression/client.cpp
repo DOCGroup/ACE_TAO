@@ -36,9 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 }
 
 int
-ACE_TMAIN (
-  int argc,
-  ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::Boolean testFailed {};
   ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");

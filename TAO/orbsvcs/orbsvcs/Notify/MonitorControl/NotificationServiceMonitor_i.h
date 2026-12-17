@@ -75,9 +75,7 @@ public:
 private:
   void send_control_command (char const *name, char const *cmd);
 
-  void get_data (Monitor_Point_Registry* registry,
-                 char const *name,
-                 Monitor::Data& data);
+  void get_data (Monitor_Point_Registry* registry, char const *name, Monitor::Data& data);
 
   void get_invalid_names (Monitor_Point_Registry* registry,
                           Monitor::NameList const& names,

@@ -22,15 +22,13 @@ NamingTask::NamingTask (ACE_TCHAR const *orbname, int argc, ACE_TCHAR **argv, un
   orb_ = CORBA::ORB_init (my_argc, my_argv.data (), orbname);
 }
 
-void
-NamingTask::waitInit ()
+void NamingTask::waitInit ()
 {
   while (!this->initialized_.load ())
     ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
 }
 
-void
-NamingTask::end ()
+void NamingTask::end ()
 {
   orb_->shutdown (false);
   this->wait ();
@@ -41,8 +39,7 @@ char const *NamingTask::ior () const
   return ior_.in ();
 }
 
-int
-NamingTask::svc ()
+int NamingTask::svc ()
 {
   try
     {

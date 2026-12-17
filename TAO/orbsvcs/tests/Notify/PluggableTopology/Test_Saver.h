@@ -22,10 +22,7 @@ public:
   Test_Saver& operator= (Test_Saver const&) = delete;
   Test_Saver& operator= (Test_Saver&&) = delete;
 
-  bool begin_object (CORBA::Long id,
-                     ACE_CString const& type,
-                     TAO_Notify::NVPList const& attrs,
-                     bool changed) override;
+  bool begin_object (CORBA::Long id, ACE_CString const& type, TAO_Notify::NVPList const& attrs, bool changed) override;
 
   void end_object (CORBA::Long id, ACE_CString const& type) override;
 };

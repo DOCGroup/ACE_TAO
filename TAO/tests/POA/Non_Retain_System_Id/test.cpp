@@ -65,9 +65,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
               object_index,
               static_cast<unsigned int> (oid->length ())));
   for (size_t i = 0; i < oid->length () && i < 16; ++i)
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%02x "),
-                static_cast<unsigned int> (oid[i])));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02x "), static_cast<unsigned int> (oid[i])));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 
   if (oid->length () != this->oids_[object_index]->length ())

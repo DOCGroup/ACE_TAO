@@ -6,8 +6,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result {};
 
-  CORBA::ORB_var const orb =
-    CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   SeqTest::NodeSeq ns {};
   ns.length (1);

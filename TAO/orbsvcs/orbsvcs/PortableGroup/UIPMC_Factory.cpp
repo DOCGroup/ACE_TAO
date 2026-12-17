@@ -52,8 +52,7 @@ TAO_UIPMC_Protocol_Factory::make_acceptor ()
 }
 
 int
-TAO_UIPMC_Protocol_Factory::init (int argc,
-                                  ACE_TCHAR *argv [])
+TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 

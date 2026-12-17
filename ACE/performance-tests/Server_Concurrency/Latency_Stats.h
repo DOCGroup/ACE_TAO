@@ -13,8 +13,7 @@ class Latency_Stats
 public:
   Latency_Stats () = default;
 
-  void dump_results (ACE_TCHAR const *test_name,
-                     ACE_TCHAR const *sub_test) const;
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const;
 
   void sample (ACE_hrtime_t const sample);
 
@@ -114,8 +113,7 @@ class Throughput_Stats
 public:
   Throughput_Stats () = default;
 
-  void dump_results (ACE_TCHAR const *test_name,
-                     ACE_TCHAR const *sub_test) const;
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const;
 
   /// Record one received event.
   void sample ();

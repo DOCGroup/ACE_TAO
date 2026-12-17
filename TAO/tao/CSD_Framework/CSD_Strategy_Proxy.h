@@ -73,12 +73,10 @@ namespace TAO
       void poa_deactivated_event();
 
       /// Event - A servant has been activated.
-      void servant_activated_event(PortableServer::Servant servant,
-                                  PortableServer::ObjectId const &oid);
+      void servant_activated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
       /// Event - A servant has been deactivated.
-      void servant_deactivated_event(PortableServer::Servant servant,
-                                    PortableServer::ObjectId const &oid);
+      void servant_deactivated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
     private:
       /// Smart Pointer to a custom servant dispatching strategy object.

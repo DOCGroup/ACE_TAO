@@ -562,8 +562,7 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
     {
       this->lanes_.push_back (
         std::make_unique<TAO_Thread_Lane> (*this,
-                                           i,
-                                           lanes[i].lane_priority,
+                                           i, lanes[i].lane_priority,
                                            lanes[i].static_threads,
                                            lanes[i].dynamic_threads,
                                            lifespan,

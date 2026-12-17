@@ -668,8 +668,7 @@ Connector::connect (ACE_HANDLE &client_handle,
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) New connection: client handle = %H, ")
                   ACE_TEXT ("server handle = %H\n"),
-                  client_handle,
-                  server_handle));
+                  client_handle, server_handle));
     }
 
   return 0;

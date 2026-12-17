@@ -527,8 +527,7 @@ protected:
   char* add_fep_i_add_property (AVStreams::FlowEndPoint_ptr fep);
 
   /// translate from application level to network level qos.
-  int translate_qos (AVStreams::streamQoS const &application_qos,
-                     AVStreams::streamQoS& network_qos);
+  int translate_qos (AVStreams::streamQoS const &application_qos, AVStreams::streamQoS& network_qos);
 
   /// Count of the number of flows in this streamendpoint, used to
   /// generate unique names for the flows.

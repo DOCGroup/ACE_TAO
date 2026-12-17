@@ -42,8 +42,7 @@ TAO_Notify_Tests_StructuredEvent::type ()
 }
 
 void
-TAO_Notify_Tests_StructuredEvent::opt_header (char const *name,
-                                             CORBA::Any const & value)
+TAO_Notify_Tests_StructuredEvent::opt_header (char const *name, CORBA::Any const & value)
 {
   CosNotification::PropertySeq& opt =  event_.header.variable_header;
   opt.length (opt.length () + 1);
@@ -53,8 +52,7 @@ TAO_Notify_Tests_StructuredEvent::opt_header (char const *name,
 }
 
 void
-TAO_Notify_Tests_StructuredEvent::filter (char const *name,
-                                          CORBA::Any const & value)
+TAO_Notify_Tests_StructuredEvent::filter (char const *name, CORBA::Any const & value)
 {
   CosNotification::PropertySeq& filter = event_.filterable_data;
   filter.length (filter.length () + 1);
@@ -64,8 +62,7 @@ TAO_Notify_Tests_StructuredEvent::filter (char const *name,
 }
 
 void
-TAO_Notify_Tests_StructuredEvent::qos (char const *name,
-                                       CORBA::Any const & value)
+TAO_Notify_Tests_StructuredEvent::qos (char const *name, CORBA::Any const & value)
 {
   this->opt_header (name, value);
 }

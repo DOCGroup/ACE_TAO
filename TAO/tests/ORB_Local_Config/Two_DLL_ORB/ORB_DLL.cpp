@@ -90,8 +90,7 @@ Service_Config_ORB_DLL::svc ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) %@ %s is active, argv[%d]=\'%s\'\n"),
-                  this,
-                  this->worker_->kind (),
+                  this, this->worker_->kind (),
                   this->argv_->argc (),
                   this->argv_->buf ()));
 
@@ -100,8 +99,7 @@ Service_Config_ORB_DLL::svc ()
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) %@ %s bows out - so long, cruel world! (%d)\n"),
-                  this,
-                  this->worker_->kind (),
+                  this, this->worker_->kind (),
                   ret));
       return ret;
     }

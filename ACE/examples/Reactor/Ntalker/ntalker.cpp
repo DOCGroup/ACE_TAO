@@ -91,9 +91,7 @@ Handler::handle_input (ACE_HANDLE const h)
       ACE_INET_Addr remote_addr;
 
       // Receive message from multicast group.
-      ssize_t const result = this->mcast_.recv (buf,
-                                                sizeof buf,
-                                                remote_addr);
+      ssize_t const result = this->mcast_.recv (buf, sizeof buf, remote_addr);
 
       if (result != -1)
         {

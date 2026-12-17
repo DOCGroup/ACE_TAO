@@ -351,8 +351,7 @@ EC_Observer::connect_consumer (
 }
 
 void
-EC_Observer::consumer_push (void*,
-                            RtecEventComm::EventSet const &)
+EC_Observer::consumer_push (void*, RtecEventComm::EventSet const &)
 {
   unsigned int x = ACE_OS::rand_r (&this->seed_);
   if (x < (RAND_MAX / 64))

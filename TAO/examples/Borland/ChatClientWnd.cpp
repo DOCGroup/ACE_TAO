@@ -81,8 +81,7 @@ void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
       }
   OutputMemo->Lines->Append (str->Trim ());
 }
-void __fastcall TChatClientWindow::FormClose (TObject *,
-      TCloseAction&)
+void __fastcall TChatClientWindow::FormClose (TObject *, TCloseAction&)
 {
   try
     {

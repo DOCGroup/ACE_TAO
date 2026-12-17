@@ -175,8 +175,7 @@ Client_i::handle_input (ACE_HANDLE)
     {
       // Check if the user wants to quit.
       if (std::strncmp (buf,
-                        QUIT_STRING,
-                        std::strlen (QUIT_STRING)) == 0)
+                        QUIT_STRING, std::strlen (QUIT_STRING)) == 0)
         {
           // Remove ourselves from the server.
           try

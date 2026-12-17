@@ -330,8 +330,7 @@ TAO_Trading_Loader::bootstrap_to_federation ()
        --i)
     {
       // Avoid linking to ourselves.
-      if (std::strcmp (static_cast<char const *> (link_name_seq[i]),
-                          this->name_.in ()) != 0)
+      if (std::strcmp (static_cast<char const *> (link_name_seq[i]), this->name_.in ()) != 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "*** Getting info for link %s.\n",

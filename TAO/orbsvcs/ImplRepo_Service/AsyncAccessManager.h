@@ -148,9 +148,7 @@ class AccessLiveListener : public LiveListener
                       LiveCheck &pinger,
                       ImplementationRepository::ServerObject_ptr ref);
 
-  AccessLiveListener (char const *server,
-                      AsyncAccessManager *aam,
-                      LiveCheck &pinger);
+  AccessLiveListener (char const *server, AsyncAccessManager *aam, LiveCheck &pinger);
 
   virtual ~AccessLiveListener ();
   bool start ();

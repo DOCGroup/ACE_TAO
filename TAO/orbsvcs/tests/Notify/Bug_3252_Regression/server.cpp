@@ -27,8 +27,7 @@ static ACE_TCHAR const* const scpc_load_notify_service = ACE_DYNAMIC_VERSIONED_S
   "_make_TAO_CosNotify_Service",
   "-UseSeparateDispatchingORB 1");
 
-static ACE_TCHAR const* const scpc_unload_notify_service =
-  ACE_REMOVE_SERVICE_DIRECTIVE ("testNotifyService");
+static ACE_TCHAR const* const scpc_unload_notify_service = ACE_REMOVE_SERVICE_DIRECTIVE ("testNotifyService");
 
 static int
 unload_notify (ACE_Service_Config& service_config)

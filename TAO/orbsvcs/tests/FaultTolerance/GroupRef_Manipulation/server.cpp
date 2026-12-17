@@ -97,8 +97,7 @@ add_ft_prop (CORBA::ORB_ptr orb,
     }
 }
 
-static void
-test_colocal (ForwardRequestTest::test_ptr server)
+static void test_colocal (ForwardRequestTest::test_ptr server)
 {
   CORBA::ULong number {};
   for (CORBA::ULong i {1}; i <= 25; ++i)
@@ -224,8 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                        obj2.in ());
 
       // Exercise the collocated forwarding path before remote requests.
-      ForwardRequestTest::test_var server =
-        ForwardRequestTest::test::_narrow (obj1.in ());
+      ForwardRequestTest::test_var server = ForwardRequestTest::test::_narrow (obj1.in ());
       test_colocal (server.in ());
 
       interceptor->reset ();

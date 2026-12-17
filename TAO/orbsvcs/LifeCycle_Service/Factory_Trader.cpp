@@ -165,8 +165,7 @@ Factory_Trader::query (std::string const & constraint)
           if (offer_seq->length () >= 1)
             {
               // now we are all set to read from the sequence the result
-              CORBA::Object_var object =
-                CORBA::Object::_duplicate (offer_seq[0u].reference.in ());
+              CORBA::Object_var object = CORBA::Object::_duplicate (offer_seq[0u].reference.in ());
 
               if (CORBA::is_nil (object.in ()))
                 {

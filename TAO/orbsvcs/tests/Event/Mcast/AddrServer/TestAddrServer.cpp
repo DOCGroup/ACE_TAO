@@ -20,8 +20,7 @@ TestAddrServer_i::TestAddrServer_i (ACE_INET_Addr const& addr,
 }
 
 void
-TestAddrServer_i::get_addr (RtecEventComm::EventHeader const& h,
-                            RtecUDPAdmin::UDP_Addr& address)
+TestAddrServer_i::get_addr (RtecEventComm::EventHeader const& h, RtecUDPAdmin::UDP_Addr& address)
 {
   ACE_INET_Addr& addr = (h.type == 0) ? this->addr_ : this->addr6_;
 

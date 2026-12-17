@@ -67,9 +67,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 CORBA::Object_ptr
-join_object_group (CORBA::ORB_ptr orb,
-                   CosLoadBalancing::LoadManager_ptr lm,
-                   PortableGroup::Location const &location)
+join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, PortableGroup::Location const &location)
 {
   CORBA::Object_var ns_object =
     orb->resolve_initial_references ("NameService");

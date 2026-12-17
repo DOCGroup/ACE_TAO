@@ -140,8 +140,7 @@ private:
   CORBA::Boolean is_consumer_ec_connected_i () const;
 
   /// Push the @a event to the @a consumer.
-  void push_to_consumer (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         RtecEventComm::EventSet const &event);
+  void push_to_consumer (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer, RtecEventComm::EventSet const &event);
 
   void cleanup_consumer_ec_i ();
 

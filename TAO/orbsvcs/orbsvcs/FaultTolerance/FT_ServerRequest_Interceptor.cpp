@@ -60,8 +60,7 @@ namespace TAO
     CORBA::String_var op =
       ri->operation ();
 
-    if (std::strcmp (op.in (),
-                        "tao_update_object_group") == 0)
+    if (std::strcmp (op.in (), "tao_update_object_group") == 0)
     {
       this->update_iogr (ri);
     }

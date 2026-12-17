@@ -26,8 +26,7 @@ Server<Servant>::parse_args ()
         ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
-        this->ior_output_file_.reset (
-          ACE_OS::fopen (get_opts.opt_arg (), "w"));
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), "w"));
         if (!this->ior_output_file_)
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to open %s for writing: %p\n",

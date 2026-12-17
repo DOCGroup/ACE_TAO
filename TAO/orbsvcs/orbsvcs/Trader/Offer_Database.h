@@ -58,8 +58,7 @@ public:
 
   /// Take ownership of an offer of type @ type and generate a CosTrading::OfferId
   /// for it. Returns 0 on failure.
-  CosTrading::OfferId insert_offer (char const *type,
-                                    CosTrading::Offer* offer);
+  CosTrading::OfferId insert_offer (char const *type, CosTrading::Offer* offer);
 
   int remove_offer (char const* offer_id);
 
@@ -103,8 +102,7 @@ public:
 private:
   /// Lookup an offer whose type is @a type and ID is @a id. Return 0 on
   /// failure.
-  CosTrading::Offer* lookup_offer (char const *type,
-                                   CORBA::ULong id);
+  CosTrading::Offer* lookup_offer (char const *type, CORBA::ULong id);
 
   /**
    * Remove an offer whose id is @a id. Returns 0 on success, -1
@@ -115,8 +113,7 @@ private:
 
   /// Take in a service type name for the offer the current value of
   /// of the counter and generate an offer id.
-  static CosTrading::OfferId generate_offer_id (char const* type_name,
-                                                CORBA::ULong id);
+  static CosTrading::OfferId generate_offer_id (char const* type_name, CORBA::ULong id);
 
   /// Take in a previously generated offer id and return the type
   /// and id that were used to generate the offer id.

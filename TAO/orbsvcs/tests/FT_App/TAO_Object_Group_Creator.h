@@ -44,14 +44,11 @@ namespace TAO
 
     /////////////////
     // functionality
-    CORBA::Object_ptr create_group(
-        char const *role,
-        int write_iors);
+    CORBA::Object_ptr create_group(char const *role, int write_iors);
 
     /////////////////
     // functionality
-    CORBA::Object_ptr create_infrastructure_managed_group(
-        char const *type_id);
+    CORBA::Object_ptr create_infrastructure_managed_group(char const *type_id);
 
     int unregister_role(char const *role);
 

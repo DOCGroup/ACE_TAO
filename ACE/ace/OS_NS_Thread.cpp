@@ -1406,8 +1406,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
           ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
                                                                   external_mutex->proc_mutex_,
                                                                   INFINITE, FALSE),
-                                           result),
-                         int, -1, result);
+                                           result), int, -1, result);
         }
       else
         {
@@ -1593,8 +1592,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
           ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
                                                                   external_mutex->proc_mutex_,
                                                                   INFINITE, FALSE),
-                                           result),
-                         int, -1, result);
+                                           result), int, -1, result);
         }
       else
         {
@@ -2682,8 +2680,7 @@ namespace {
 
     return init_mutex ?
       ACE_OS::mutex_init (&evtdata->lock_, type, name,
-                          static_cast<ACE_mutexattr_t *> (arg)) :
-      0;
+                          static_cast<ACE_mutexattr_t *> (arg)) : 0;
   }
 
   template <size_t N, size_t M>

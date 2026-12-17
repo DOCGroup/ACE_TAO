@@ -42,8 +42,7 @@ ACE_FIFO_Send_Msg::send (ACE_Str_Buf const &send_msg)
 #else
   iovec iov[2];
 
-  iov[0].iov_base = const_cast<char *> (
-    reinterpret_cast<char const *> (&send_msg.len));
+  iov[0].iov_base = const_cast<char *> (reinterpret_cast<char const *> (&send_msg.len));
   iov[0].iov_len  = sizeof send_msg.len;
 
   iov[1].iov_base = static_cast<char *> (send_msg.buf);

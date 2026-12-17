@@ -20,22 +20,19 @@ BaseValue_impl::print ()
               this->Base_us2 () ));
 }
 
-char const *
-BaseValue_Factory::id () const
+char const * BaseValue_Factory::id () const
 {
   return DynValue_Test::_tc_BaseValue->id ();
 }
 
-CORBA::ValueBase *
-BaseValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, BaseValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
 
-CORBA::ValueBase *
-NestedValue_impl::_copy_value ()
+CORBA::ValueBase * NestedValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
@@ -45,44 +42,38 @@ NestedValue_impl::_copy_value ()
   return vb;
 }
 
-char const *
-NestedValue_Factory::id () const
+char const * NestedValue_Factory::id () const
 {
   return DynValue_Test::_tc_NestedValue->id ();
 }
 
-CORBA::ValueBase *
-NestedValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NestedValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
 
-CORBA::ValueBase *
-NullValue_impl::_copy_value ()
+CORBA::ValueBase * NullValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
 
-char const *
-NullValue_Factory::id () const
+char const * NullValue_Factory::id () const
 {
   return DynValue_Test::_tc_NullValue->id ();
 }
 
-CORBA::ValueBase *
-NullValue_Factory::create_for_unmarshal ()
+CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
 
-CORBA::ValueBase *
-Trunc_impl::_copy_value ()
+CORBA::ValueBase * Trunc_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
@@ -122,14 +113,12 @@ Trunc_impl::print ()
               this->Trunc_null3 () != nullptr));
 }
 
-char const *
-Trunc_Factory::id () const
+char const * Trunc_Factory::id () const
 {
   return DynValue_Test::_tc_Trunc->id ();
 }
 
-CORBA::ValueBase *
-Trunc_Factory::create_for_unmarshal ()
+CORBA::ValueBase * Trunc_Factory::create_for_unmarshal ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, Trunc_impl (), CORBA::NO_MEMORY ());

@@ -59,8 +59,7 @@ int parse_args (
       CosNaming::NamingContext_var naming_context =
         resolve_init<CosNaming::NamingContext> (orb, "NameService");
 
-      ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (
-        naming_context.in (), name);
+      ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 
       if (CORBA::is_nil (ftec.in ()))
       {

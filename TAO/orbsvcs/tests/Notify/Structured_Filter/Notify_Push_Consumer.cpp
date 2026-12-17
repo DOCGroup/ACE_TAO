@@ -41,8 +41,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
   this->_remove_ref ();
 }
 
-static void
-validate_expression (bool expr, char const* msg)
+static void validate_expression (bool expr, char const* msg)
 {
   if (!expr)
   {

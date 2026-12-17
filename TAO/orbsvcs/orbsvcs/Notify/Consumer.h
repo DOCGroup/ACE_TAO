@@ -163,8 +163,7 @@ protected:
   TAO_SYNCH_MUTEX* proxy_lock ();
 
 protected:
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *act = nullptr) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *act = nullptr) override;
 
   /// Schedule timer
   void schedule_timer (bool is_error = false);

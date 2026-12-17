@@ -217,11 +217,7 @@ actual_temp (StateMap::const_iterator pos)
 
 extern "C"
 int
-ICP_get (
-    unsigned long   id,
-    char const *    attr,
-    void *          value,
-    size_t          len)
+ICP_get (unsigned long   id, char const *    attr, void *          value, size_t          len)
 {
     if (attr == nullptr || value == nullptr)
         {

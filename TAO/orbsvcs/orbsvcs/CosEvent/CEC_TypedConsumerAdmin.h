@@ -91,8 +91,7 @@ private:
 class TAO_CEC_Propagate_Typed_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
-  TAO_CEC_Propagate_Typed_Event (TAO_CEC_TypedEvent const &typed_event,
-                                 TAO_CEC_TypedEventChannel*);
+  TAO_CEC_Propagate_Typed_Event (TAO_CEC_TypedEvent const &typed_event, TAO_CEC_TypedEventChannel*);
 
   TAO_CEC_Propagate_Typed_Event (TAO_CEC_Propagate_Typed_Event const &) = delete;
   TAO_CEC_Propagate_Typed_Event (TAO_CEC_Propagate_Typed_Event &&) = delete;

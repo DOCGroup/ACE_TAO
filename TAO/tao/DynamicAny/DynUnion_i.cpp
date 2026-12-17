@@ -858,8 +858,7 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
         // check whether the discriminator is possibly an enum type
         // since these get stored as ulong label values as well
         CORBA::TypeCode_var const other_tc = other_any.type ();
-        CORBA::TCKind const other_kind =
-          TAO_DynAnyFactory::unalias (other_tc.in ());
+        CORBA::TCKind const other_kind = TAO_DynAnyFactory::unalias (other_tc.in ());
         if (other_kind == CORBA::tk_enum)
           {
             TAO::Any_Impl *other_impl = other_any.impl ();

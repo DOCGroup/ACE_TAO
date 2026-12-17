@@ -55,8 +55,7 @@ int connection::connect (char const *hostname_opt_port, int tcp_nodelay, int soc
   if (sockbufsiz
       && stream_.set_option (SOL_SOCKET,
                              SO_RCVBUF,
-                             &sockbufsiz,
-                             sizeof sockbufsiz) == -1)
+                             &sockbufsiz, sizeof sockbufsiz) == -1)
     {
       ACE_OS::perror ("socket_queue_size");
       return 1;

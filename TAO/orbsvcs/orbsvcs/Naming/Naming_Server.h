@@ -173,8 +173,7 @@ protected:
   virtual int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Write the provided ior_string to the file. Return 0 if success.
-  int write_ior_to_file (char const *ior_string,
-                         char const *file_name);
+  int write_ior_to_file (char const *ior_string, char const *file_name);
 
   /* Factory method to create a naming context factory for use with
    * the -u and -r options.

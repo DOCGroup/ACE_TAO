@@ -366,8 +366,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
 
   // Count the total number of properties.
   CORBA::ULong num_props {};
-  CORBA::ULong const num_types =
-    static_cast<CORBA::ULong> (service_type_queue.size ());
+  CORBA::ULong const num_types = static_cast<CORBA::ULong> (service_type_queue.size ());
 
   for (std::string const& next_type_name : service_type_queue)
     {

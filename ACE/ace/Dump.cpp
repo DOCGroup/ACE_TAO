@@ -68,9 +68,7 @@ ACE_ODB::instance ()
 
       if (ACE_ODB::instance_ == nullptr)
         {
-          ACE_NEW_RETURN (ACE_ODB::instance_,
-                          ACE_ODB,
-                          nullptr);
+          ACE_NEW_RETURN (ACE_ODB::instance_, ACE_ODB, nullptr);
         }
     }
 

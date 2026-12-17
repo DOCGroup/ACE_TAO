@@ -202,8 +202,7 @@ public:
         throw CORBA::INTERNAL ();
       }
 
-    ServerRequestInterceptor_var const interceptor (
-      new ReplicaController (pi_current.in ()));
+    ServerRequestInterceptor_var const interceptor (new ReplicaController (pi_current.in ()));
     info->add_server_request_interceptor (interceptor.in ());
   }
 };
@@ -234,8 +233,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var const id_act =
         root_poa->activate_object (impl);
 
-      CORBA::Object_var const object =
-        root_poa->id_to_reference (id_act.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
       StateTransfer_var const ref = StateTransfer::_narrow (object.in ());
       String_var const ior (orb->object_to_string (ref.in ()));

@@ -21,8 +21,7 @@ char const *decode_type_code (CORBA::TypeCode_ptr type_code);
 char const *decode_parameter_mode (CORBA::ParameterMode mode);
 char const *decode_operation_mode (CORBA::OperationMode mode);
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -218,8 +217,7 @@ decode_parameter_mode (CORBA::ParameterMode mode)
     }
 }
 
-char const *
-decode_operation_mode (CORBA::OperationMode mode)
+char const * decode_operation_mode (CORBA::OperationMode mode)
 {
   return mode == CORBA::OP_NORMAL ? "synchronous" : "asynchronous";
 }

@@ -104,9 +104,7 @@ ClientService::handle_output (ACE_HANDLE)
   while (this->getq (raw_message_block, &nowait) != -1)
     {
       ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
-      ssize_t const send_cnt =
-        this->peer ().send (message_block->rd_ptr (),
-                            message_block->length ());
+      ssize_t const send_cnt = this->peer ().send (message_block->rd_ptr (), message_block->length ());
       if (send_cnt == -1)
         {
           ACE_ERROR ((LM_ERROR,

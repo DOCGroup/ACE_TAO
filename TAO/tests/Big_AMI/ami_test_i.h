@@ -25,10 +25,7 @@ public:
 
   /// @name AMI_Test methods
   /// @{
-  CORBA::Long foo (CORBA::Long_out out_l,
-                   CORBA::Long in_l,
-                   char const *in_str,
-                   A::Payload const &the_payload) override;
+  CORBA::Long foo (CORBA::Long_out out_l, CORBA::Long in_l, char const *in_str, A::Payload const &the_payload) override;
 
   void shutdown () override;
   /// @}

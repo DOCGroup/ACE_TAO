@@ -41,8 +41,7 @@ TAO_Policy_Current::get_policy_overrides (CORBA::PolicyTypeSeq const &ts)
 }
 
 void
-TAO_Policy_Current::set_policy_overrides (CORBA::PolicyList const &policies,
-                                          CORBA::SetOverrideType set_add)
+TAO_Policy_Current::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   TAO_Policy_Current_Impl &impl = this->implementation ();
 

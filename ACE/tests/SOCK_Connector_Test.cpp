@@ -116,8 +116,7 @@ find_another_host (ACE_TCHAR other_host[])
           }
 
           // If not me.
-          if (std::strcmp
-                (h->h_name, ACE_TEXT_ALWAYS_CHAR (other_host)) != 0
+          if (std::strcmp (h->h_name, ACE_TEXT_ALWAYS_CHAR (other_host)) != 0
               && std::strcmp (h->h_name, un.nodename) != 0)
             {
                ACE_OS::strcpy (candidate[candidate_count].host_name,

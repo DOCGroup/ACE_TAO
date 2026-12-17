@@ -180,9 +180,7 @@ public:
   /// Method to construct a dynamic property structure suitable for
   /// exporting in a CosTrading::PropertyStruct to the Trading Service.
   CosTradingDynamic::DynamicProp*
-  construct_dynamic_prop (char const *name,
-                          CORBA::TypeCode_ptr returned_type,
-                          CORBA::Any const& extra_info);
+  construct_dynamic_prop (char const *name, CORBA::TypeCode_ptr returned_type, CORBA::Any const& extra_info);
 
 private:
   CosTradingDynamic::DynamicPropEval_var prop_;

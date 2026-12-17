@@ -1,8 +1,7 @@
 #include "ior_mcast_client_i.h"
 
 int
-ior_mcast_Client_i::init (int &argc,
-                          ACE_TCHAR *argv[])
+ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {

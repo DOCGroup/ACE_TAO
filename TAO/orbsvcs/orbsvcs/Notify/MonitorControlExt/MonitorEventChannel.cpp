@@ -330,8 +330,7 @@ TAO_MonitorEventChannel::name () const
 }
 
 bool
-TAO_MonitorEventChannel::register_statistic (ACE_CString const &name,
-                                             Monitor_Base* stat)
+TAO_MonitorEventChannel::register_statistic (ACE_CString const &name, Monitor_Base* stat)
 {
   // Add the statistic to the registry and
   // add the name to the statistic names list.
@@ -365,9 +364,7 @@ TAO_MonitorEventChannel::unregister_statistic (ACE_CString const &name)
 }
 
 void
-TAO_MonitorEventChannel::map_supplier_proxy (
-  CosNotifyChannelAdmin::ProxyID id,
-  ACE_CString const &name)
+TAO_MonitorEventChannel::map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name)
 {
   if (name.length () == 0)
     {
@@ -414,9 +411,7 @@ TAO_MonitorEventChannel::map_supplier_proxy (
 }
 
 void
-TAO_MonitorEventChannel::map_consumer_proxy (
-  CosNotifyChannelAdmin::ProxyID id,
-  ACE_CString const &name)
+TAO_MonitorEventChannel::map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id, ACE_CString const &name)
 {
   if (name.length () == 0)
     {
@@ -1337,9 +1332,7 @@ TAO_MonitorEventChannel::get_oldest_event ()
 }
 
 bool
-TAO_MonitorEventChannel::is_duplicate_name (
-  TAO_MonitorEventChannel::Map const &map,
-  ACE_CString const &name) const
+TAO_MonitorEventChannel::is_duplicate_name (TAO_MonitorEventChannel::Map const &map, ACE_CString const &name) const
 {
   Map::const_iterator itr (map);
   Map::value_type* entry {};
@@ -1358,9 +1351,7 @@ TAO_MonitorEventChannel::is_duplicate_name (
 }
 
 void
-TAO_MonitorEventChannel::remove_list_name (
-  Monitor_Control_Types::NameList& list,
-  ACE_CString const &name)
+TAO_MonitorEventChannel::remove_list_name (Monitor_Control_Types::NameList& list, ACE_CString const &name)
 {
   size_t const size = list.size ();
 

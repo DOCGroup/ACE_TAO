@@ -70,10 +70,7 @@ public:
   FooImpl & operator= (FooImpl const &) = delete;
   FooImpl & operator= (FooImpl &&) = delete;
 
-  CORBA::Long TestLong(
-    CORBA::Long a,
-    CORBA::Long_out b,
-    CORBA::Long & c) override
+  CORBA::Long TestLong(CORBA::Long a, CORBA::Long_out b, CORBA::Long & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestLong\n"));
     if (static_cast<CORBA::Long>(1) != a)
@@ -93,10 +90,7 @@ public:
     return static_cast<CORBA::Long>( 7);
   }
 
-  char *TestString(
-    char const * a,
-    CORBA::String_out b,
-    char *& c) override
+  char *TestString(char const * a, CORBA::String_out b, char *& c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestString\n"));
     if (a == nullptr)
@@ -170,10 +164,7 @@ public:
     return newret;
   }
 
-  Test::MyVarStruct *TestVarStruct(
-    Test::MyVarStruct const & a,
-    Test::MyVarStruct_out b,
-    Test::MyVarStruct & c) override
+  Test::MyVarStruct *TestVarStruct(Test::MyVarStruct const & a, Test::MyVarStruct_out b, Test::MyVarStruct & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarStruct\n"));
     if (a.val.in() == nullptr)
@@ -274,10 +265,7 @@ public:
     return newret;
   }
 
-  Test::MyVarUnion *TestVarUnion(
-    Test::MyVarUnion const & a,
-    Test::MyVarUnion_out b,
-    Test::MyVarUnion & c) override
+  Test::MyVarUnion *TestVarUnion(Test::MyVarUnion const & a, Test::MyVarUnion_out b, Test::MyVarUnion & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarUnion\n") );
     if (static_cast<CORBA::Short>(1) != a._d())
@@ -367,10 +355,7 @@ public:
     return newret._retn();
   }
 
-  CORBA::Any *TestAny(
-    CORBA::Any const & a,
-    CORBA::Any_out b,
-    CORBA::Any & c) override
+  CORBA::Any *TestAny(CORBA::Any const & a, CORBA::Any_out b, CORBA::Any & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestAny\n") );
     CORBA::Long aL {};
@@ -486,10 +471,7 @@ public:
     return ret._retn ();
   }
 
-  CORBA::Object_ptr TestObject(
-    CORBA::Object_ptr a,
-    CORBA::Object_out b,
-    CORBA::Object_ptr & c) override
+  CORBA::Object_ptr TestObject(CORBA::Object_ptr a, CORBA::Object_out b, CORBA::Object_ptr & c) override
   {
     b = CORBA::Object::_duplicate (a);
     return CORBA::Object::_duplicate (c);
@@ -527,8 +509,7 @@ public:
   {
   }
 
-  void receive_request_service_contexts (
-    PortableInterceptor::ServerRequestInfo_ptr) override
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
   // Note this helper only deals with the types inserted into
@@ -724,8 +705,7 @@ public:
     }
   }
 
-  void receive_request (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::receive_request\n") );
     Dynamic::ParameterList
@@ -738,8 +718,7 @@ public:
   // deleted (due to the display_arg_list( Dynamic::ParameterList_var ))
   // going out of scope, the "Owned" out pointer 'Argument B' would
   // be premiturely deleted before being sent back to the client.
-  void send_reply (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::send_reply\n") );
     Dynamic::ParameterList
@@ -752,12 +731,10 @@ public:
     ACE_DEBUG( (LM_INFO, "\n") );
   }
 
-  void send_exception (
-    PortableInterceptor::ServerRequestInfo_ptr) override
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
-  void send_other (
-    PortableInterceptor::ServerRequestInfo_ptr) override
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr) override
   {
   }
 };
@@ -776,13 +753,11 @@ public:
   Initialiser & operator= (Initialiser const &) = delete;
   Initialiser & operator= (Initialiser &&) = delete;
 
-  void pre_init (
-    PortableInterceptor::ORBInitInfo_ptr) override
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {
   }
 
-  void post_init (
-    PortableInterceptor::ORBInitInfo_ptr info) override
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override
    {
      info->add_server_request_interceptor( interceptor_ );
    }
@@ -792,8 +767,7 @@ private:
   AnInterceptor *const interceptor_;
 };
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
   try

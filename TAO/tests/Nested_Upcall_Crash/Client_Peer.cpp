@@ -16,8 +16,7 @@ public:
   Crasher &operator= (Crasher const &) = delete;
   Crasher &operator= (Crasher &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };
 
 Client_Peer::Client_Peer (CORBA::ORB_ptr orb)
@@ -26,9 +25,7 @@ Client_Peer::Client_Peer (CORBA::ORB_ptr orb)
 }
 
 void
-Client_Peer::callme (Test::Peer_ptr callback,
-                     CORBA::ULong max_depth,
-                     Test::Payload const &)
+Client_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &)
 {
   if (max_depth > 0)
     {
@@ -54,8 +51,7 @@ Client_Peer::noop ()
 }
 
 int
-Crasher::handle_timeout (ACE_Time_Value const &,
-                         void const *)
+Crasher::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_OS::abort ();
   return 0;

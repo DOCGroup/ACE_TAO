@@ -148,8 +148,7 @@ namespace FTRTEC
       update.object_id);
   }
 
-  void Replication_Service::add_member(FTRT::ManagerInfo const &info,
-                                       CORBA::ULong object_group_ref_version)
+  void Replication_Service::add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version)
   {
     replication_strategy->add_member(info, object_group_ref_version);
   }

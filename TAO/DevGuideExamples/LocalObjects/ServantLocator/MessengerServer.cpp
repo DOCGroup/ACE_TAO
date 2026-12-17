@@ -65,8 +65,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       policies[2] = root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
 
       // Create the POA with these policies
-      PortableServer::POA_var const child_poa = root_poa->create_POA (
-        "childPOA", mgr.in (), policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", mgr.in (), policies);
 
       // Destroy the policy objects
       for (CORBA::ULong i {}; i != policies.length (); ++i)

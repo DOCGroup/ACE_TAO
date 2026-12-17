@@ -250,19 +250,16 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 
 #if defined (ACE_LACKS_STRUCT_DIR)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (
-        ACE_Allocator::instance ()->malloc (sizeof (ACE_DIRENT)));
+      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance ()->malloc (sizeof (ACE_DIRENT)));
 #else
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (
-        ACE_OS::malloc (sizeof (ACE_DIRENT)));
+      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (sizeof (ACE_DIRENT)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #else
       size_t const copy_size = offsetof (ACE_DIRENT, d_name) +
         ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (dp->d_name[0]));
       size_t const dsize = (std::max) (sizeof (ACE_DIRENT), copy_size);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (
-        ACE_Allocator::instance ()->malloc (dsize));
+      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance ()->malloc (dsize));
 #else
       ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -277,8 +274,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 #if defined (ACE_LACKS_STRUCT_DIR)
 #if defined (ACE_HAS_ALLOC_HOOKS)
       newdp->d_name = static_cast<ACE_TCHAR *> (
-        ACE_Allocator::instance ()->malloc (
-          (ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
+        ACE_Allocator::instance ()->malloc ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
 #else
       newdp->d_name = static_cast<ACE_TCHAR *> (
         ACE_OS::malloc ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
@@ -302,8 +298,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       ACE_OS::strcpy (newdp->d_name, dp->d_name);
       vector[nfiles++] = newdp;
 #else
-      vector[nfiles++] = static_cast<ACE_DIRENT *> (
-        ACE_OS::memcpy (newdp, dp, copy_size));
+      vector[nfiles++] = static_cast<ACE_DIRENT *> (ACE_OS::memcpy (newdp, dp, copy_size));
 #endif /* ACE_LACKS_STRUCT_DIR */
     }
 

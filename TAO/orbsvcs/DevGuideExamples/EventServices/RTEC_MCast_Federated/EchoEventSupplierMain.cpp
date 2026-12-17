@@ -127,12 +127,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context =
-      CosNaming::NamingContextExt::_narrow (obj.in ());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Bind the Event Channel using Naming Services
-    CosNaming::Name_var const name =
-      root_context->to_name (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
+    CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
     root_context->rebind (name.in (), ec.in ());
 
     // Get a proxy push consumer from the EventChannel.
@@ -230,8 +228,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Create an event (just a string in this case).
-    CORBA::String_var const event_data =
-      CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
+    CORBA::String_var const event_data = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
 
     // Create an event set for one event
     RtecEventComm::EventSet event (1);

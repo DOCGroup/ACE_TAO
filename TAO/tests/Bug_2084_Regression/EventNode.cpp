@@ -10,8 +10,7 @@ EventNode::EventNode (CORBA::ORB_ptr orb, ACE_thread_t thrid)
 {
 }
 
-void
-EventNode::registerHello (::Test::Hello_ptr hello)
+void EventNode::registerHello (::Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) EventNode: registerHello will call get_string...\n"));

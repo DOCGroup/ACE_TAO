@@ -19,8 +19,7 @@ private:
 
   Foo_ptr create_foo (PortableServer::POA_ptr poa, char const *servant_name);
 
-  Callback_ptr create_callback (PortableServer::POA_ptr poa,
-                                char const *servant_name);
+  Callback_ptr create_callback (PortableServer::POA_ptr poa, char const *servant_name);
 
   ACE_TString exe_name_ {};
 

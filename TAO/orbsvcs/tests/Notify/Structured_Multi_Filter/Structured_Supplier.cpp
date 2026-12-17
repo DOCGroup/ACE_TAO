@@ -198,8 +198,7 @@ add_admin_filter (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   admin->add_filter (filter.in ());
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

@@ -71,11 +71,9 @@ public:
 
   virtual CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
-  virtual TAO_Stub *set_policy_overrides (CORBA::PolicyList const &policies,
-                                          CORBA::SetOverrideType set_add);
+  virtual TAO_Stub *set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
-  virtual CORBA::PolicyList *get_policy_overrides (
-    CORBA::PolicyTypeSeq const &types);
+  virtual CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &types);
 #endif
 
   /// Return the queueing strategy to be used in by the transport.

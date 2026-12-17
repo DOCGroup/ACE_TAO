@@ -277,8 +277,7 @@ Options::oneway_client_test (void *)
        ACE_OS::sleep (options->sleep_time ()))
     {
       if (std::memcmp (request,
-                       options->quit_string (),
-                       ACE_OS::strlen (options->quit_string ())) == 0)
+                       options->quit_string (), ACE_OS::strlen (options->quit_string ())) == 0)
         {
           break;
         }
@@ -339,8 +338,7 @@ Options::twoway_client_test (void *)
        ACE_OS::sleep (options->sleep_time ()))
     {
       if (std::memcmp (request,
-                       options->quit_string (),
-                       ACE_OS::strlen (options->quit_string ())) == 0)
+                       options->quit_string (), ACE_OS::strlen (options->quit_string ())) == 0)
         {
           break;
         }

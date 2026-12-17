@@ -31,8 +31,7 @@ ServerInterceptor::destroy ()
 }
 
 void
-ServerInterceptor::receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr ri)
+ServerInterceptor::receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   ACE_UNUSED_ARG (ri);
   std::cout << "Calling receive_request_service_contexts()." << std::endl;

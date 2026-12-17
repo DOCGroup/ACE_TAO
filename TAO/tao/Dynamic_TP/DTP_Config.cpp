@@ -234,9 +234,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
 }
 
 int
-TAO_DTP_Config::parse_long (int &curarg,
-                            int argc, ACE_TCHAR *argv[],
-                            ACE_TCHAR const *match, long &value)
+TAO_DTP_Config::parse_long (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, long &value)
 {
   ACE_TCHAR const *str {};
   int const result = this->parse_string (curarg, argc, argv, match, str);
@@ -256,9 +254,7 @@ TAO_DTP_Config::parse_long (int &curarg,
 }
 
 int
-TAO_DTP_Config::parse_bool (int &curarg,
-                            int argc, ACE_TCHAR *argv[],
-                            ACE_TCHAR const *match, bool &value)
+TAO_DTP_Config::parse_bool (int &curarg, int argc, ACE_TCHAR *argv[], ACE_TCHAR const *match, bool &value)
 {
   long num {};
   int const result = this->parse_long (curarg, argc, argv, match, num);
@@ -293,8 +289,7 @@ TAO_DTP_Config::parse_string (int &curarg,
 }
 
 void
-TAO_DTP_Config::report_option_value_error (ACE_TCHAR const *option_name,
-                                           ACE_TCHAR const *option_value)
+TAO_DTP_Config::report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value)
 {
   if (TAO_debug_level > 0)
     {

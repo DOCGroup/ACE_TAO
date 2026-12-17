@@ -56,8 +56,7 @@ public:
   Adapter_Activator (Adapter_Activator &&) = delete;
   Adapter_Activator &operator= (Adapter_Activator &&) = delete;
 
-  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
-                                 char const *name) override;
+  CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent, char const *name) override;
 
   CORBA::PolicyList first_poa_policies_;
   CORBA::PolicyList second_poa_policies_;
@@ -313,10 +312,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   second_ior.in (),
                   third_ior.in ()));
 
-      int const write_result = write_iors_to_file (ior_output_file,
-                                                   first_ior.in (),
-                                                   second_ior.in (),
-                                                   third_ior.in ());
+      int const write_result = write_iors_to_file (ior_output_file, first_ior.in (), second_ior.in (), third_ior.in ());
       if (write_result != 0)
       {
         return write_result;

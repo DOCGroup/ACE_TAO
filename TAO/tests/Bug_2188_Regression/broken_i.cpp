@@ -84,69 +84,48 @@ ArrayTest_i::~ArrayTest_i ()
   MyEnumArray_free (enumArray_);
 }
 
-::LongArray_slice * ArrayTest_i::longArrayOp (
-    const ::LongArray p1,
-    ::LongArray p2,
-    ::LongArray_out p3)
+::LongArray_slice * ArrayTest_i::longArrayOp (const ::LongArray p1, ::LongArray p2, ::LongArray_out p3)
 {
   ::LongArray_copy(p3,p2);
   return LongArray_dup(p1);
 }
 
-::StringArray_slice * ArrayTest_i::stringArrayOp (
-    const ::StringArray p1,
-    ::StringArray p2,
-    ::StringArray_out p3)
+::StringArray_slice * ArrayTest_i::stringArrayOp (const ::StringArray p1, ::StringArray p2, ::StringArray_out p3)
 {
   // Add your implementation here
   ::StringArray_copy(p3,p2);
   return StringArray_dup(p1);
 }
 
-::ShortArray_slice * ArrayTest_i::shortArrayOp (
-    const ::ShortArray p1,
-    ::ShortArray p2,
-    ::ShortArray_out p3)
+::ShortArray_slice * ArrayTest_i::shortArrayOp (const ::ShortArray p1, ::ShortArray p2, ::ShortArray_out p3)
 {
   ::ShortArray_copy(p3,p2);
   return ShortArray_dup(p1);
   // Add your implementation here
 }
 
-::UShortArray_slice * ArrayTest_i::ushortArrayOp (
-    const ::UShortArray p1,
-    ::UShortArray p2,
-    ::UShortArray_out p3)
+::UShortArray_slice * ArrayTest_i::ushortArrayOp (const ::UShortArray p1, ::UShortArray p2, ::UShortArray_out p3)
 {
   // Add your implementation here
   ::UShortArray_copy(p3,p2);
   return UShortArray_dup(p1);
 }
 
-::CharArray_slice * ArrayTest_i::charArrayOp (
-    const ::CharArray p1,
-    ::CharArray p2,
-    ::CharArray_out p3)
+::CharArray_slice * ArrayTest_i::charArrayOp (const ::CharArray p1, ::CharArray p2, ::CharArray_out p3)
 {
   // Add your implementation here
   ::CharArray_copy(p3,p2);
   return CharArray_dup(p1);
 }
 
-::OctetArray_slice * ArrayTest_i::octetArrayOp (
-    const ::OctetArray p1,
-    ::OctetArray p2,
-    ::OctetArray_out p3)
+::OctetArray_slice * ArrayTest_i::octetArrayOp (const ::OctetArray p1, ::OctetArray p2, ::OctetArray_out p3)
 {
   // Add your implementation here
   ::OctetArray_copy(p3,p2);
   return OctetArray_dup(p1);
 }
 
-::DoubleArray_slice * ArrayTest_i::doubleArrayOp (
-    const ::DoubleArray p1,
-    ::DoubleArray p2,
-    ::DoubleArray_out p3)
+::DoubleArray_slice * ArrayTest_i::doubleArrayOp (const ::DoubleArray p1, ::DoubleArray p2, ::DoubleArray_out p3)
 {
   // Add your implementation here
   ::DoubleArray_copy(p3,p2);
@@ -159,8 +138,7 @@ ArrayTest_i::~ArrayTest_i ()
   return LongArray_dup(longArray_);
 }
 
-void ArrayTest_i::a_longArray (
-    const ::LongArray a_longArray)
+void ArrayTest_i::a_longArray (const ::LongArray a_longArray)
 {
   // Add your implementation here
   LongArray_copy(longArray_,a_longArray);
@@ -172,8 +150,7 @@ void ArrayTest_i::a_longArray (
   return ULongArray_dup(ulongArray_);
 }
 
-void ArrayTest_i::a_ulongArray (
-    const ::ULongArray a_ulongArray)
+void ArrayTest_i::a_ulongArray (const ::ULongArray a_ulongArray)
 {
   // Add your implementation here
   ULongArray_copy (ulongArray_,a_ulongArray);
@@ -185,8 +162,7 @@ void ArrayTest_i::a_ulongArray (
   return StringArray_dup (stringArray_);
 }
 
-void ArrayTest_i::a_stringArray (
-    const ::StringArray a_stringArray)
+void ArrayTest_i::a_stringArray (const ::StringArray a_stringArray)
 {
   // Add your implementation here
   StringArray_copy (stringArray_,a_stringArray);
@@ -198,8 +174,7 @@ void ArrayTest_i::a_stringArray (
   return ShortArray_dup (shortArray_);
 }
 
-void ArrayTest_i::a_shortArray (
-    const ::ShortArray a_shortArray)
+void ArrayTest_i::a_shortArray (const ::ShortArray a_shortArray)
 {
   // Add your implementation here
   ShortArray_copy (shortArray_,a_shortArray);
@@ -211,8 +186,7 @@ void ArrayTest_i::a_shortArray (
   return UShortArray_dup (ushortArray_);
 }
 
-void ArrayTest_i::a_ushortArray (
-    const ::UShortArray a_ushortArray)
+void ArrayTest_i::a_ushortArray (const ::UShortArray a_ushortArray)
 {
   // Add your implementation here
   UShortArray_copy (ushortArray_,a_ushortArray);
@@ -224,8 +198,7 @@ CORBA::Char ArrayTest_i::a_char ()
   return char_;
 }
 
-void ArrayTest_i::a_char (
-    ::CORBA::Char a_char)
+void ArrayTest_i::a_char (::CORBA::Char a_char)
 {
   // Add your implementation here
   char_ = a_char;
@@ -236,8 +209,7 @@ void ArrayTest_i::a_char (
   return CharArray_dup (charArray_);
 }
 
-void ArrayTest_i::a_charArray (
-    const ::CharArray a_charArray)
+void ArrayTest_i::a_charArray (const ::CharArray a_charArray)
 {
   // Add your implementation here
   CharArray_copy (charArray_,a_charArray);
@@ -249,8 +221,7 @@ void ArrayTest_i::a_charArray (
   return OctetArray_dup (octetArray_);
 }
 
-void ArrayTest_i::a_octetArray (
-    const ::OctetArray a_octetArray)
+void ArrayTest_i::a_octetArray (const ::OctetArray a_octetArray)
 {
   // Add your implementation here
   OctetArray_copy (octetArray_,a_octetArray);
@@ -262,8 +233,7 @@ void ArrayTest_i::a_octetArray (
   return DoubleArray_dup (doubleArray_);
 }
 
-void ArrayTest_i::a_doubleArray (
-    const ::DoubleArray a_doubleArray)
+void ArrayTest_i::a_doubleArray (const ::DoubleArray a_doubleArray)
 {
   // Add your implementation here
   DoubleArray_copy (doubleArray_,a_doubleArray);
@@ -275,8 +245,7 @@ void ArrayTest_i::a_doubleArray (
   return FloatArray_dup (floatArray_);
 }
 
-void ArrayTest_i::a_floatArray (
-    const ::FloatArray a_floatArray)
+void ArrayTest_i::a_floatArray (const ::FloatArray a_floatArray)
 {
   // Add your implementation here
   FloatArray_copy (floatArray_,a_floatArray);
@@ -288,8 +257,7 @@ void ArrayTest_i::a_floatArray (
   return BucketArray_dup (bucketArray_);
 }
 
-void ArrayTest_i::a_bucketArray (
-    const ::BucketArray a_bucketArray)
+void ArrayTest_i::a_bucketArray (const ::BucketArray a_bucketArray)
 {
   // Add your implementation here
   BucketArray_copy (bucketArray_,a_bucketArray);
@@ -301,8 +269,7 @@ void ArrayTest_i::a_bucketArray (
   return AccountArray_dup (accountArray_);
 }
 
-void ArrayTest_i::a_accountArray (
-    const ::AccountArray a_accountArray)
+void ArrayTest_i::a_accountArray (const ::AccountArray a_accountArray)
 {
   // Add your implementation here
   AccountArray_copy (accountArray_,a_accountArray);
@@ -314,8 +281,7 @@ void ArrayTest_i::a_accountArray (
   return BooleanArray_dup (booleanArray_);
 }
 
-void ArrayTest_i::a_booleanArray (
-    const ::BooleanArray a_booleanArray)
+void ArrayTest_i::a_booleanArray (const ::BooleanArray a_booleanArray)
 {
   // Add your implementation here
   BooleanArray_copy (booleanArray_,a_booleanArray);
@@ -327,8 +293,7 @@ void ArrayTest_i::a_booleanArray (
   return LongArrayArray_dup (longArrayArray_);
 }
 
-void ArrayTest_i::a_longArrayArray (
-    const ::LongArrayArray a_longArrayArray)
+void ArrayTest_i::a_longArrayArray (const ::LongArrayArray a_longArrayArray)
 {
   // Add your implementation here
   LongArrayArray_copy (longArrayArray_,a_longArrayArray);
@@ -340,8 +305,7 @@ void ArrayTest_i::a_longArrayArray (
   return MyEnumArray_dup (enumArray_);
 }
 
-void ArrayTest_i::a_myEnumArray (
-    const ::MyEnumArray a_myEnumArray)
+void ArrayTest_i::a_myEnumArray (const ::MyEnumArray a_myEnumArray)
 {
   // Add your implementation here
   MyEnumArray_copy (enumArray_,a_myEnumArray);

@@ -6,8 +6,7 @@
 
 #include <cstring>
 
-Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor (
-    CORBA::Object_ptr forward_location)
+Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor (CORBA::Object_ptr forward_location)
   : forward_location_ (CORBA::Object::_duplicate (forward_location))
 {
 }

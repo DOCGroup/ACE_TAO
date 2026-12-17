@@ -129,8 +129,7 @@ TAO_EC_Sched_Filter::can_match (RtecEventComm::EventHeader const &header) const
 }
 
 int
-TAO_EC_Sched_Filter::add_dependencies (RtecEventComm::EventHeader const &header,
-                                       TAO_EC_QOS_Info const &qos_info)
+TAO_EC_Sched_Filter::add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &qos_info)
 {
   this->init_rt_info ();
 

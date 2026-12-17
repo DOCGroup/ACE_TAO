@@ -28,11 +28,7 @@ Progress_i::bind (Peer_ptr a_peer)
   return this->window_->bind (a_peer);
 }
 
-Progress_Window::Progress_Window (int n_peers,
-                                  int n_iterations,
-                                  int x, int y,
-                                  int w, int h,
-                                  char const *l)
+Progress_Window::Progress_Window (int n_peers, int n_iterations, int x, int y, int w, int h, char const *l)
   : Fl_Box (x, y, w, h, l),
      n_peers_ (n_peers),
      peers_ (n_peers),

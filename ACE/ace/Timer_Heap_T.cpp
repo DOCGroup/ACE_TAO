@@ -42,8 +42,7 @@ ACE_HEAP_LCHILD (size_t X)
 
 /// Constructor that takes in an @c ACE_Timer_Heap_T to iterate over.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
-ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_Iterator_T (
-  Heap &heap)
+ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_Iterator_T (Heap &heap)
   : timer_heap_ (heap)
 {
   ACE_TRACE ("ACE_Timer_Heap_Iterator_T::ACE_Timer_Heap_Iterator");
@@ -149,8 +148,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
       // Form the freelist by linking the next_ pointers together.
       for (size_t j = 1; j < size; ++j)
         {
-          this->preallocated_nodes_[j - 1].set_next (
-            std::addressof (this->preallocated_nodes_[j]));
+          this->preallocated_nodes_[j - 1].set_next (std::addressof (this->preallocated_nodes_[j]));
         }
 
       // Null-terminate the freelist.
@@ -658,8 +656,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
       // Link new nodes together (as for original list).
       for (size_t k = 1; k < this->max_size_; ++k)
         {
-          this->preallocated_nodes_[k - 1].set_next (
-            std::addressof (this->preallocated_nodes_[k]));
+          this->preallocated_nodes_[k - 1].set_next (std::addressof (this->preallocated_nodes_[k]));
         }
 
       // Null-terminate the new list.

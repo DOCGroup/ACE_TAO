@@ -198,8 +198,7 @@ Cubit_Client::read_ior (const ACE_TCHAR *filename)
                         -1);
     }
 
-  this->cubit_factory_key_ = ACE_OS::strdup (
-    ACE_TEXT_CHAR_TO_TCHAR (data.get ()));
+  this->cubit_factory_key_ = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR (data.get ()));
 
   return 0;
 }

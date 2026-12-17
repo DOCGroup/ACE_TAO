@@ -20,8 +20,7 @@ namespace Test
 
     /// @name Skeleton methods
     /// @{
-    void send_stuff (char const *str,
-                     CORBA::Boolean flag) override
+    void send_stuff (char const *str, CORBA::Boolean flag) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) - [%C]\n", str));

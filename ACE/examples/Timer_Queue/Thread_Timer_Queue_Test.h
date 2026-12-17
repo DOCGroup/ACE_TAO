@@ -109,9 +109,7 @@ private:
  * thread implementation of the timer queue.
  */
 class ACE_Svc_Export Thread_Timer_Queue_Test_Driver
-  : public Timer_Queue_Test_Driver<Thread_Timer_Queue,
-                                   Input_Task,
-                                   Input_Task::ACTION>
+  : public Timer_Queue_Test_Driver<Thread_Timer_Queue, Input_Task, Input_Task::ACTION>
 {
 public:
   Thread_Timer_Queue_Test_Driver ();

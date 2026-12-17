@@ -133,8 +133,7 @@ Catior_i::catiiop (char const *string)
   CORBA::Short iiop_version_major = 1;
   CORBA::Short iiop_version_minor {};
 
-  if (string_length >= 5
-      && ACE_OS::ace_isdigit (string [0])
+  if (string_length >= 5 && ACE_OS::ace_isdigit (string [0])
       && ACE_OS::ace_isdigit (string [2])
       && string [1] == '.'
       && string [3] == '/'

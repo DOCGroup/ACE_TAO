@@ -16,13 +16,10 @@ Client_Task::Client_Task (CORBA::ORB_ptr corb,
 }
 
 CORBA::Object_ptr
-Client_Task::make_iogr (char const *domain_id,
-                        CORBA::ULongLong group_id,
-                        CORBA::ULong group_version)
+Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version)
 {
   CORBA::Object_var remote_server (
-    corb_->string_to_object (
-      ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
+    corb_->string_to_object (ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
 
   if (CORBA::is_nil (remote_server.in ()))
     {
@@ -31,8 +28,7 @@ Client_Task::make_iogr (char const *domain_id,
     }
 
   CORBA::Object_var collocated_server (
-    corb_->string_to_object (
-      ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
+    corb_->string_to_object (ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
 
   if (CORBA::is_nil (collocated_server.in ()))
     {
@@ -81,8 +77,7 @@ Client_Task::make_iogr (char const *domain_id,
   return new_ref._retn ();
 }
 
-int
-Client_Task::svc ()
+int Client_Task::svc ()
 {
   try
     {
@@ -111,14 +106,12 @@ Client_Task::svc ()
         }
 
       CORBA::Object_var remote_server (
-        corb_->string_to_object (
-          ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
+        corb_->string_to_object (ACE_TString (file_prefix + this->server_ior_file_).c_str ()));
 
       Test_var remote_server_as_test (Test::_narrow (remote_server.in ()));
 
       CORBA::Object_var collocated_server (
-        corb_->string_to_object (
-          ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
+        corb_->string_to_object (ACE_TString (file_prefix + this->collocated_ior_file_).c_str ()));
 
       Test_var collocated_server_as_test (Test::_narrow (collocated_server.in ()));
 

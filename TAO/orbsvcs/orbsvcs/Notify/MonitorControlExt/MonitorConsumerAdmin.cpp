@@ -19,9 +19,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class ConsumerAdminControl : public TAO_NS_Control
 {
 public:
-  ConsumerAdminControl (TAO_MonitorEventChannel* ec,
-                        ACE_CString const &name,
-                        CosNotifyChannelAdmin::AdminID id)
+  ConsumerAdminControl (TAO_MonitorEventChannel* ec, ACE_CString const &name, CosNotifyChannelAdmin::AdminID id)
     : TAO_NS_Control (name.c_str ()),
       ec_ (ec),
       id_ (id)
@@ -63,9 +61,7 @@ TAO_MonitorConsumerAdmin::~TAO_MonitorConsumerAdmin ()
 }
 
 void
-TAO_MonitorConsumerAdmin::register_stats_controls (
-  TAO_MonitorEventChannel* mec,
-  ACE_CString const &base)
+TAO_MonitorConsumerAdmin::register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &base)
 {
   // Set up the statistic name, create it and register it
   this->stat_name_ = base + "/";

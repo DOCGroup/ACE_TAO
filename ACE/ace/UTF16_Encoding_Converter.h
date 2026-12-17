@@ -49,13 +49,11 @@ public:
   /// This factory helper method determines if the source stream is UTF-16
   /// encoded.  If it is, allocate an ACE_UTF16_Encoding_Converter and
   /// return it.  The caller then owns the allocated object.
-  static ACE_UTF16_Encoding_Converter* encoded (ACE_Byte const * source,
-                                                size_t source_size);
+  static ACE_UTF16_Encoding_Converter* encoded (ACE_Byte const * source, size_t source_size);
 
 protected:
   /// Determines if the source buffer is legal UTF-8
-  bool is_legal_utf8 (ACE_Byte const * source,
-                      size_t length) const;
+  bool is_legal_utf8 (ACE_Byte const * source, size_t length) const;
 
   static ACE_UINT32 get_UNI_SUR_HIGH_START ();
   static ACE_UINT32 get_UNI_SUR_LOW_END ();

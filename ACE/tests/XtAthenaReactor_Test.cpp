@@ -52,11 +52,7 @@ static void set_label(Widget w, const char *p)
 #define PRESS_ME_CALLBACK XtNcallback
 static Widget create_box(Widget parent, const char * name)
 {
-    return XtCreateWidget (const_cast<char *> (name),
-                           boxWidgetClass,
-                           parent,
-                           0,
-                           0);
+    return XtCreateWidget (const_cast<char *> (name), boxWidgetClass, parent, 0, 0);
 }
 
 // Port we listen on.

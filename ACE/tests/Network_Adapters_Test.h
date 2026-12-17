@@ -170,8 +170,7 @@ public:
   int handle_input (ACE_HANDLE) override;
 
   /// Dispatches handle_input () notification.
-  int handle_signal (int signum, siginfo_t * = nullptr,
-                     ucontext_t * = nullptr) override;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * act = nullptr) override;

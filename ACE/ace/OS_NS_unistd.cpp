@@ -75,12 +75,9 @@ ACE_OS::argv_to_string (int argc,
           if (argv_p == argv)
             {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-              argv_p = static_cast<ACE_TCHAR **> (
-                ACE_Allocator::instance ()->malloc (
-                  argc * sizeof (ACE_TCHAR *)));
+              argv_p = static_cast<ACE_TCHAR **> (ACE_Allocator::instance ()->malloc (argc * sizeof (ACE_TCHAR *)));
 #else
-              argv_p = static_cast<ACE_TCHAR **> (
-                ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
+              argv_p = static_cast<ACE_TCHAR **> (ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
               if (argv_p == nullptr)
                 {
@@ -113,12 +110,9 @@ ACE_OS::argv_to_string (int argc,
           if (argv_p == argv)
             {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-              argv_p = static_cast<ACE_TCHAR **> (
-                ACE_Allocator::instance ()->malloc (
-                  argc * sizeof (ACE_TCHAR *)));
+              argv_p = static_cast<ACE_TCHAR **> (ACE_Allocator::instance ()->malloc (argc * sizeof (ACE_TCHAR *)));
 #else
-              argv_p = static_cast<ACE_TCHAR **> (
-                ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
+              argv_p = static_cast<ACE_TCHAR **> (ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
               if (argv_p == nullptr)
                 {

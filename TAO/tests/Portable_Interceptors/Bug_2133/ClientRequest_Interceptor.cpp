@@ -47,15 +47,13 @@ ClientRequest_Interceptor::receive_reply (
 }
 
 void
-ClientRequest_Interceptor::receive_other (
-    PortableInterceptor::ClientRequestInfo_ptr)
+ClientRequest_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
 {
   // No-op
 }
 
 void
-ClientRequest_Interceptor::receive_exception (
-    PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const op = ri->operation ();
   ACE_DEBUG ((LM_DEBUG,

@@ -314,8 +314,7 @@ bool TestServer::verifyEnvironment () const
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Error, env variable '%C' values (%C,%C) do not match.\n"),
-                  options_.expected_env[i].first.c_str (), realValue,
-                  options_.expected_env[i].second.c_str ()));
+                  options_.expected_env[i].first.c_str (), realValue, options_.expected_env[i].second.c_str ()));
       err = true;
     }
   }

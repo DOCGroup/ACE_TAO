@@ -167,10 +167,7 @@ public:
    * @note A duplicated object reference is assigned to @a obj, so the caller
    * is responsible for its deallocation.
    */
-  int find (char const *id,
-                    char const *kind,
-                    CORBA::Object_ptr & obj,
-                    CosNaming::BindingType &type) override;
+  int find (char const *id, char const *kind, CORBA::Object_ptr & obj, CosNaming::BindingType &type) override;
 
   /// @}
 private:
@@ -263,8 +260,7 @@ public:
              CosNaming::BindingList_out &bl,
              CosNaming::BindingIterator_out &bi) override;
 
-  void rebind (CosNaming::Name const &n,
-               CORBA::Object_ptr obj) override;
+  void rebind (CosNaming::Name const &n, CORBA::Object_ptr obj) override;
 
   /**
    * Create a binding for name @c n and object @c obj in the naming

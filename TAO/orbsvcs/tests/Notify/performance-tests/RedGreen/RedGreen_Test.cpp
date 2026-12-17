@@ -354,8 +354,7 @@ RedGreen_Test_StructuredPushConsumer::RedGreen_Test_StructuredPushConsumer (
 }
 
 void
-RedGreen_Test_StructuredPushConsumer::accumulate_into (
-    ACE_Throughput_Stats& throughput) const
+RedGreen_Test_StructuredPushConsumer::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -369,8 +368,7 @@ RedGreen_Test_StructuredPushConsumer::dump_stats (
 }
 
 void
-RedGreen_Test_StructuredPushConsumer::connect (
-    CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
+RedGreen_Test_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_.
   CosNotifyComm::StructuredPushConsumer_var objref =
@@ -409,8 +407,7 @@ RedGreen_Test_StructuredPushConsumer::offer_change (
 }
 
 void
-RedGreen_Test_StructuredPushConsumer::push_structured_event (
-    CosNotification::StructuredEvent const& notification)
+RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
@@ -473,8 +470,7 @@ SlowConsumer::SlowConsumer (RedGreen_Test& test_client)
 }
 
 void
-SlowConsumer::push_structured_event (
-    CosNotification::StructuredEvent const& notification)
+SlowConsumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   // Slow it down ...
   ACE_OS::sleep (1);
@@ -490,8 +486,7 @@ RedGreen_Test_StructuredPushSupplier::RedGreen_Test_StructuredPushSupplier (
 }
 
 void
-RedGreen_Test_StructuredPushSupplier::accumulate_into (
-    ACE_Throughput_Stats& throughput) const
+RedGreen_Test_StructuredPushSupplier::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -505,8 +500,7 @@ RedGreen_Test_StructuredPushSupplier::dump_stats (
 }
 
 void
-RedGreen_Test_StructuredPushSupplier::connect (
-    CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+RedGreen_Test_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();

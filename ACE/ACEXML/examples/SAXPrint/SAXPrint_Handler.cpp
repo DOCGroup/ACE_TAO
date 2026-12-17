@@ -47,9 +47,7 @@ ACEXML_SAXPrint_Handler::endPrefixMapping (ACEXML_Char const *)
 }
 
 void
-ACEXML_SAXPrint_Handler::ignorableWhitespace (ACEXML_Char const *cdata,
-                                              int,
-                                              int)
+ACEXML_SAXPrint_Handler::ignorableWhitespace (ACEXML_Char const *cdata, int, int)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%s"),
@@ -114,8 +112,7 @@ ACEXML_SAXPrint_Handler::startElement (ACEXML_Char const *,
 }
 
 void
-ACEXML_SAXPrint_Handler::startPrefixMapping (ACEXML_Char const *,
-                                             ACEXML_Char const *)
+ACEXML_SAXPrint_Handler::startPrefixMapping (ACEXML_Char const *, ACEXML_Char const *)
 {
 //   ACE_DEBUG ((LM_DEBUG,
 //               ACE_TEXT ("* Event startPrefixMapping () ***************\n")));
@@ -161,9 +158,7 @@ void
 ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -173,9 +168,7 @@ void
 ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -185,9 +178,7 @@ void
 ACEXML_SAXPrint_Handler::warning (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();

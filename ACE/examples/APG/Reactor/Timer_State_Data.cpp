@@ -106,9 +106,7 @@ public:
   SigintHandler &operator= (SigintHandler const &) = delete;
   SigintHandler &operator= (SigintHandler &&) = delete;
 
-  int handle_signal (int signum,
-                     siginfo_t * = nullptr,
-                     ucontext_t * = nullptr) override
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)
       {

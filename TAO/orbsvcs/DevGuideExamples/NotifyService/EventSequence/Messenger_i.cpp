@@ -8,8 +8,7 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    supplier_ (new EventSequenceSupplier_i (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb)), supplier_ (new EventSequenceSupplier_i (orb))
 {
   CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
   CosNaming::NamingContextExt_var const naming_context =
@@ -49,10 +48,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_->connect_sequence_push_supplier (supplier.in ());
 }
 
-CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
-                           char const *subject,
-                           char *&message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

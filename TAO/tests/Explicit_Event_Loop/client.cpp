@@ -32,8 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Destringify argv[1].
-      CORBA::Object_var const obj =
-        orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (argv [1]));
+      CORBA::Object_var const obj = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (argv [1]));
 
       if  (CORBA::is_nil (obj.in ()))
         {

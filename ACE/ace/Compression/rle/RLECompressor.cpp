@@ -12,10 +12,7 @@ ACE_RLECompressor::ACE_RLECompressor ()
 
 // Compress using Run Length Encoding (RLE)
 ACE_UINT64
-ACE_RLECompressor::compress (void const *in_ptr,
-                             ACE_UINT64 in_len,
-                             void *out_ptr,
-                             ACE_UINT64 max_out_len)
+ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len)
 {
   ACE_Byte const *in_p {static_cast<ACE_Byte const *> (in_ptr)};
   ACE_Byte *out_p {static_cast<ACE_Byte *> (out_ptr)};
@@ -100,10 +97,7 @@ ACE_RLECompressor::compress (void const *in_ptr,
 
 // Decompress using Run Length Encoding (RLE)
 ACE_UINT64
-ACE_RLECompressor::decompress (void const *in_ptr,
-                               ACE_UINT64 in_len,
-                               void *out_ptr,
-                               ACE_UINT64 max_out_len)
+ACE_RLECompressor::decompress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len)
 {
   ACE_UINT64 out_len {};
 

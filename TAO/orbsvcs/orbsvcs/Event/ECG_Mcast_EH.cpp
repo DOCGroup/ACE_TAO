@@ -130,8 +130,7 @@ TAO_ECG_Mcast_EH::handle_input (ACE_HANDLE fd)
 }
 
 void
-TAO_ECG_Mcast_EH::update_consumer (
-         RtecEventChannelAdmin::ConsumerQOS const &sub)
+TAO_ECG_Mcast_EH::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   Address_Set multicast_addresses;
 
@@ -295,8 +294,7 @@ TAO_ECG_Mcast_EH::Observer::Observer (TAO_ECG_Mcast_EH* eh)
 }
 
 void
-TAO_ECG_Mcast_EH::Observer::update_consumer (
-        RtecEventChannelAdmin::ConsumerQOS const &sub)
+TAO_ECG_Mcast_EH::Observer::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub)
 {
   if (this->eh_)
   {
@@ -305,8 +303,7 @@ TAO_ECG_Mcast_EH::Observer::update_consumer (
 }
 
 void
-TAO_ECG_Mcast_EH::Observer::update_supplier (
-    RtecEventChannelAdmin::SupplierQOS const &)
+TAO_ECG_Mcast_EH::Observer::update_supplier (RtecEventChannelAdmin::SupplierQOS const &)
 {
 }
 

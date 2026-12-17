@@ -185,8 +185,7 @@ ACE_SizeCDR::write_char_array (ACE_CDR::Char const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const * x,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const * x, ACE_CDR::ULong length)
 {
   // Note: translator framework is not supported.
   //
@@ -208,8 +207,7 @@ ACE_SizeCDR::write_wchar_array (ACE_CDR::WChar const * x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_octet_array (ACE_CDR::Octet const * x,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_octet_array (ACE_CDR::Octet const * x, ACE_CDR::ULong length)
 {
   return this->write_array (x,
                             ACE_CDR::OCTET_SIZE,
@@ -298,8 +296,7 @@ ACE_SizeCDR::write_double_array (ACE_CDR::Double const *x,
 }
 
 ACE_INLINE ACE_CDR::Boolean
-ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const * x,
-                                       ACE_CDR::ULong length)
+ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const * x, ACE_CDR::ULong length)
 {
   return this->write_array (x,
                             ACE_CDR::LONGDOUBLE_SIZE,

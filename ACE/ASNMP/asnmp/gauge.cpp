@@ -24,8 +24,7 @@
 #include "asnmp/gauge.h"          // header file for gauge class
 #include <memory>
 
-Gauge32::Gauge32 (unsigned long i)
-  : SnmpUInt32 (i)
+Gauge32::Gauge32 (unsigned long i) : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }

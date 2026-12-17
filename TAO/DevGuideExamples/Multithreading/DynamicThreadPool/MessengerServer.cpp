@@ -92,8 +92,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()));
       ior_file << str.in () << std::endl;
-      std::cout << "IOR written to file "
-                << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()) << std::endl;
+      std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()) << std::endl;
     }
 
     // Accept requests from clients.

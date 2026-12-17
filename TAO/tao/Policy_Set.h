@@ -56,8 +56,7 @@ public:
    * policies in @a policies.
    * No attempt is made to validate the policies for consistency.
    */
-  void set_policy_overrides (CORBA::PolicyList const &policies,
-                             CORBA::SetOverrideType set_add);
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
   /// Get the values (if any) for the policies in @a types, if @a
   /// types is an empty list the method returns *all* the current

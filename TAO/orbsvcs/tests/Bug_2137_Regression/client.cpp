@@ -52,9 +52,7 @@ check_is_equivalent (CORBA::ORB_ptr orb,
         {
           ACE_DEBUG ((LM_ERROR,
                       "Error: Result of <%s>->_is_equivalent (<%s>) did not match expected %s\n",
-                      ior1,
-                      ior2,
-                      expected_result_string));
+                      ior1, ior2, expected_result_string));
           result = false;
         }
 
@@ -62,9 +60,7 @@ check_is_equivalent (CORBA::ORB_ptr orb,
         {
           ACE_DEBUG ((LM_ERROR,
                       "Error: Result of <%s>->_is_equivalent (<%s>) did not match expected %s\n",
-                      ior2,
-                      ior1,
-                      expected_result_string));
+                      ior2, ior1, expected_result_string));
           result = false;
         }
     }

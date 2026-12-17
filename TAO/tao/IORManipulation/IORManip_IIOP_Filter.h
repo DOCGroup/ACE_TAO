@@ -52,25 +52,18 @@ public:
   /// Empty virtual method to match on the profile info.
   /// Users must provide an implementation to use the first
   /// form of sanitize_profiles().
-  virtual CORBA::Boolean profile_info_matches (
-      TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo);
+  virtual CORBA::Boolean profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo);
 
 protected:
   /// This is the bulk of the filtering code.
-  void filter_and_add (TAO_Profile *profile,
-                       TAO_MProfile &profiles,
-                       TAO_Profile *guideline = nullptr) override;
+  void filter_and_add (TAO_Profile *profile, TAO_MProfile &profiles, TAO_Profile *guideline = nullptr) override;
 
 private:
   /// Fill in the Profile_Info with information from the profile.
-  void fill_profile_info (
-      TAO_Profile *profile,
-      TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
+  void fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
 
   /// Get the endpoint sequence from the profile.
-  void get_endpoints (
-      TAO_Profile *profile,
-      TAO::IIOPEndpointSequence &endpoints);
+  void get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints);
 
   /// Allocate a new IIOP Profile based on the profile passed in.
   /// The caller holds its initial reference and must decrement it when done.

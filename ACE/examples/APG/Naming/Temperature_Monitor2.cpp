@@ -79,8 +79,7 @@ void Temperature_Monitor2::reset_device (Name_Binding_Ptr const &resetCount)
 
   this->thermometer_->reset ();
 
-  this->naming_context_.rebind (
-    "lastReset", static_cast<int> (std::time (nullptr)));
+  this->naming_context_.rebind ("lastReset", static_cast<int> (std::time (nullptr)));
   this->naming_context_.rebind ("resetCount", number_of_resets);
 }
 
@@ -122,8 +121,7 @@ void Temperature_Monitor2::record_failure ()
 
 void Temperature_Monitor2::monitor ()
 {
-  this->thermometer_ = std::make_unique<Thermometer> (
-    this->opt_.thermometer_address ());
+  this->thermometer_ = std::make_unique<Thermometer> (this->opt_.thermometer_address ());
 
   while (true)
     {

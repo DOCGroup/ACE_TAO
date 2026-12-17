@@ -414,15 +414,13 @@ int TCPConnectionHandler::handle_input (ACE_HANDLE handle)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT (" (%P:%p (%H)\n"),
-                         ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "),
-                         handle),
+                         ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "), handle),
                         -1);
     }
 
   ACE_ERROR ((LM_WARNING,
               ACE_TEXT (" (%P:%p (%H)\n"),
-              ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "),
-              handle));
+              ACE_TEXT ("TCPConnectionHandler::handle_input call with no data on handle "), handle));
 
   return 0;
 }
@@ -511,8 +509,7 @@ int TCPConnectionHandler::sendBuffers ()
       if (0 < result) // remove sent blocks
         {
           totalSent_ += result;
-          while (buffers_ &&
-                 static_cast<size_t> (result) >= buffers_->length ())
+          while (buffers_ && static_cast<size_t> (result) >= buffers_->length ())
             {
               ACE_Message_Block *buffer = buffers_;
               result -= buffers_->length ();

@@ -73,8 +73,7 @@ char const *Lex_String_Input::end_ {};
 // Routine to have Lex read its input from the constraint string.
 
 int
-Lex_String_Input::copy_into (char *buf,
-                             int max_size)
+Lex_String_Input::copy_into (char *buf, int max_size)
 {
   int const chars_left =
     ACE_Utils::truncate_cast<int> (

@@ -36,9 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 template <typename T>
-static void
-perform_invocation (Test::Hello_ptr const hello,
-                    CORBA::Any const& the_any)
+static void perform_invocation (Test::Hello_ptr const hello, CORBA::Any const& the_any)
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.

@@ -28,8 +28,7 @@ public:
 
   /// @name SequencePushConsumer operations
   /// @{
-  void push_structured_events (
-        CosNotification::EventBatch const &notifications) override;
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
   /// @}
 
 protected:

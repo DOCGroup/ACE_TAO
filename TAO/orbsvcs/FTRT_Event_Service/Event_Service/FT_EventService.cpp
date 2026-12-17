@@ -248,8 +248,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
 }
 
 int
-FT_EventService::report_factory (CORBA::ORB_ptr orb,
-                                 FtRtecEventChannelAdmin::EventChannel_ptr ec)
+FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ec)
 {
   try
     {
@@ -295,8 +294,7 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb,
   return 0;
 }
 
-void
-FT_EventService::become_primary ()
+void FT_EventService::become_primary ()
 {
   if (this->num_threads_ > 1)
   {

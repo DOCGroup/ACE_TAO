@@ -640,8 +640,7 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
       }
 
       std::string const buf = make_service_name ("lp_supplier_",
-                                                 i - this->hp_suppliers_,
-                                                 this->lcl_name_);
+                                                 i - this->hp_suppliers_, this->lcl_name_);
 
       Test_Supplier* const supplier =
         new (std::nothrow) Test_Supplier (this, this->suppliers_.data () + i);
@@ -701,8 +700,7 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           }
 
           std::string const buf = make_service_name ("lp_supplier_",
-                                                     i - this->hp_suppliers_,
-                                                     this->lcl_name_);
+                                                     i - this->hp_suppliers_, this->lcl_name_);
 
           this->suppliers_[i]->activate (buf.c_str (),
                                          this->lp_interval_ * 10,
@@ -743,8 +741,7 @@ Test_ECG::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
   for (; i < this->hp_consumers_ + this->lp_consumers_; ++i)
     {
       std::string const buf = make_service_name ("lp_consumer_",
-                                                 i - this->hp_consumers_,
-                                                 this->lcl_name_);
+                                                 i - this->hp_consumers_, this->lcl_name_);
 
       Test_Consumer* const consumer =
         new (std::nothrow) Test_Consumer (this, this->consumers_.data () + i);
@@ -820,9 +817,7 @@ Test_ECG::push_supplier (void * /* cookie */,
 }
 
 void
-Test_ECG::push_consumer (void *consumer_cookie,
-                         ACE_hrtime_t arrival,
-                         RtecEventComm::EventSet const& events)
+Test_ECG::push_consumer (void *consumer_cookie, ACE_hrtime_t arrival, RtecEventComm::EventSet const& events)
 {
   int ID =
     (reinterpret_cast<PortableServer::Servant_var<Test_Consumer>*> (

@@ -155,8 +155,7 @@ FTEC_Gateway_Impl::FTEC_Gateway_Impl()
 {
 }
 
-FTEC_Gateway::FTEC_Gateway (CORBA::ORB_ptr orb,
-                            FtRtecEventChannelAdmin::EventChannel_ptr ftec)
+FTEC_Gateway::FTEC_Gateway (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ftec)
   : impl_ (std::make_unique<FTEC_Gateway_Impl> ())
 {
   impl_->local_orb = CORBA::is_nil(orb);

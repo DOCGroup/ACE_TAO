@@ -43,12 +43,10 @@ public:
   using TAO_Notify_Default_Factory::create;
 
   /// Create the channel factory.
-  void create (TAO_Notify_EventChannelFactory*& factory,
-               char const *name) override;
+  void create (TAO_Notify_EventChannelFactory*& factory, char const *name) override;
 
   /// Create the event channel
-  void create (TAO_Notify_EventChannel*& ec,
-               char const *name) override;
+  void create (TAO_Notify_EventChannel*& ec, char const *name) override;
 
   /// Create the supplier admin
   void create (TAO_Notify_SupplierAdmin*& admin) override;

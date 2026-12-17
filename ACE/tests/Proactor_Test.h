@@ -30,8 +30,7 @@ public:
   long get_total_r   () { return this->total_r_; }
 
   /// This is called to pass the new connection's addresses.
-  void addresses (ACE_INET_Addr const & peer,
-                  ACE_INET_Addr const & local) override;
+  void addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const & local) override;
 
   /// This is called after the new connection has been accepted.
   void open (ACE_HANDLE handle,
@@ -97,8 +96,7 @@ public:
   int    get_total_r   () { return this->total_r_; }
 
   /// This is called to pass the new connection's addresses.
-  void addresses (ACE_INET_Addr const & peer,
-                  ACE_INET_Addr const & local) override;
+  void addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const & local) override;
 
   /// This is called when asynchronous reads from the socket complete
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;

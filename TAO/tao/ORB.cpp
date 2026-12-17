@@ -820,8 +820,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
   static char const mcast_prefix[] = "mcast://:::";
 
   if ((std::strncmp (default_init_ref.in (),
-                     mcast_prefix,
-                     sizeof (mcast_prefix) - 1) == 0))
+                     mcast_prefix, sizeof (mcast_prefix) - 1) == 0))
     {
       // First, determine if the port was supplied on the command line
       unsigned short port =
@@ -1175,8 +1174,7 @@ namespace TAO
         }
 
       // Explicit global case?
-      if (orbconfig_string.is_empty ()
-          || ACE_OS::strcasecmp (arg, ACE_TEXT ("GLOBAL")) == 0)
+      if (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT ("GLOBAL")) == 0)
         {
           return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
             ACE_Service_Config::global ()};
@@ -1316,8 +1314,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
     // Use this string variable to hold the configuration identity key
   ACE_TString orbconfig_string;
   TAO::parse_orb_opt (command_line, ACE_TEXT("-ORBGestalt"), orbconfig_string);
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const gestalt =
-    TAO::find_orb_context (orbconfig_string);
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const gestalt = TAO::find_orb_context (orbconfig_string);
 
   // An ORB corresponding to the desired ORBid doesn't exist so create
   // a new one.

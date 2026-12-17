@@ -52,8 +52,7 @@ test_simple_argv (ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT (" (%d) %s\n"),
-                  i,
-                  a.argv ()[i]));
+                  i, a.argv ()[i]));
     }
 
   return 0;
@@ -94,8 +93,7 @@ test_argv_type_converter ()
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT (" (%B) %C\n"),
-                    i,
-                    argv[i]));
+                    i, argv[i]));
       }
   }
 
@@ -135,8 +133,7 @@ test_argv_type_converter2 ()
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT (" (%B) %s\n"),
-                    i,
-                    argv[i]));
+                    i, argv[i]));
       }
   }
 

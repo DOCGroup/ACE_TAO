@@ -166,9 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       return 1;
     }
 
-  ACE::INet::URL_INetAuthBase::add_authenticator (
-    "my_auth",
-    new My_Authenticator (options));
+  ACE::INet::URL_INetAuthBase::add_authenticator ("my_auth", new My_Authenticator (options));
 
   std::cout << "Starting..." << std::endl;
 

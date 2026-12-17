@@ -72,8 +72,7 @@ TAO_Notify_SequenceProxyPushSupplier::validate ()
 }
 
 void
-TAO_Notify_SequenceProxyPushSupplier::load_attrs (
-  TAO_Notify::NVPList const &attrs)
+TAO_Notify_SequenceProxyPushSupplier::load_attrs (TAO_Notify::NVPList const &attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
@@ -82,8 +81,7 @@ TAO_Notify_SequenceProxyPushSupplier::load_attrs (
     CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
     try
     {
-      CosNotifyComm::SequencePushConsumer_var pc =
-        CosNotifyComm::SequencePushConsumer::_nil ();
+      CosNotifyComm::SequencePushConsumer_var pc = CosNotifyComm::SequencePushConsumer::_nil ();
       if (ior.length() > 0)
       {
         CORBA::Object_var const obj = orb->string_to_object (ior.c_str ());

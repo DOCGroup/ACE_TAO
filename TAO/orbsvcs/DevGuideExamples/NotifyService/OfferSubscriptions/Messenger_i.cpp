@@ -82,8 +82,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyComm::StructuredPushSupplier_var supplier = servant->_this ();
 
-  s_proxy_consumer_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (
-    proxy_consumer.in ());
+  s_proxy_consumer_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
   if (CORBA::is_nil (s_proxy_consumer_.in ()))
     {
@@ -105,10 +104,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   s_proxy_consumer_->offer_change (added, removed);
 }
 
-CORBA::Boolean Messenger_i::send_message (
-  char const *user_name,
-  char const *subject,
-  char *&message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

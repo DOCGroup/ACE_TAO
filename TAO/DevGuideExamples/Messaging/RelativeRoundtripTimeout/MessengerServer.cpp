@@ -63,8 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     std::ofstream fout (ACE_TEXT_ALWAYS_CHAR (ior_output_file.c_str ()));
     fout << str.in() << std::endl;
     fout.close ();
-    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file.c_str ())
-              << std::endl;
+    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file.c_str ()) << std::endl;
 
     // Accept requests
     orb->run();

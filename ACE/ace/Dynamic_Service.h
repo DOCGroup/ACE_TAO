@@ -44,10 +44,8 @@ public:
   static TYPE *instance (ACE_TCHAR const *name);
   static TYPE *instance (ACE_TCHAR const *name, bool no_global);
 
-  static TYPE *instance (ACE_Service_Gestalt const *repo,
-                         ACE_TCHAR const *name);
-  static TYPE *instance (ACE_Service_Gestalt const *repo,
-                         ACE_TCHAR const *name, bool no_global);
+  static TYPE *instance (ACE_Service_Gestalt const *repo, ACE_TCHAR const *name);
+  static TYPE *instance (ACE_Service_Gestalt const *repo, ACE_TCHAR const *name, bool no_global);
 
 #if defined (ACE_USES_WCHAR)
 
@@ -56,10 +54,8 @@ public:
 
   static TYPE *instance (ACE_ANTI_TCHAR const *name, bool no_global);
 
-  static TYPE *instance (ACE_Service_Gestalt const *repo,
-                         ACE_ANTI_TCHAR const *name);
-  static TYPE *instance (ACE_Service_Gestalt const *repo,
-                         ACE_ANTI_TCHAR const *name, bool no_global);
+  static TYPE *instance (ACE_Service_Gestalt const *repo, ACE_ANTI_TCHAR const *name);
+  static TYPE *instance (ACE_Service_Gestalt const *repo, ACE_ANTI_TCHAR const *name, bool no_global);
 #endif  // ACE_USES_WCHAR
 };
 

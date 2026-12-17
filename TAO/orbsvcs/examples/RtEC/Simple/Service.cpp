@@ -106,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_output_file)
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int option {};

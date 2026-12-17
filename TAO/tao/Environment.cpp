@@ -135,11 +135,9 @@ CORBA::Environment::exception_type () const
   char const * const id = this->exception_->_rep_id ();
 
   if ((std::strncmp (id,
-                     sysex_prefix,
-                     sizeof sysex_prefix - 1) == 0
+                     sysex_prefix, sizeof sysex_prefix - 1) == 0
        && std::strncmp (id + sizeof sysex_prefix - 1,
-                        typecode_extra,
-                        sizeof typecode_extra - 1) != 0))
+                        typecode_extra, sizeof typecode_extra - 1) != 0))
     {
       return CORBA::SYSTEM_EXCEPTION;
     }

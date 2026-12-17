@@ -135,8 +135,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if (std::strcmp (str1, "TAO_Dynamic_Hash_OpTable::find") == 0 &&
-          std::strcmp (str3, "end") == 0)
+      if (std::strcmp (str1, "TAO_Dynamic_Hash_OpTable::find") == 0 && std::strcmp (str3, "end") == 0)
         {
           if (items < 1)
             {
@@ -152,8 +151,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if (std::strcmp (str1, "TAO_Linear_Search_OpTable::find") == 0 &&
-          std::strcmp (str3, "end") == 0)
+      if (std::strcmp (str1, "TAO_Linear_Search_OpTable::find") == 0 && std::strcmp (str3, "end") == 0)
         {
           if (items < 1)
             {
@@ -169,8 +167,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if (std::strcmp (str1, "TAO_Perfect_Hash_OpTable::find") == 0 &&
-          std::strcmp (str3, "end") == 0)
+      if (std::strcmp (str1, "TAO_Perfect_Hash_OpTable::find") == 0 && std::strcmp (str3, "end") == 0)
         {
           if (items < 1)
             {
@@ -186,8 +183,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if (std::strcmp (str1, "TAO_Binary_Search_OpTable::find") == 0 &&
-          std::strcmp (str3, "end") == 0)
+      if (std::strcmp (str1, "TAO_Binary_Search_OpTable::find") == 0 && std::strcmp (str3, "end") == 0)
         {
           if (items < 1)
             {

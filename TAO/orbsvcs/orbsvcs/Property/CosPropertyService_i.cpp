@@ -30,8 +30,7 @@ CosProperty_Hash_Key::CosProperty_Hash_Key (CosProperty_Hash_Key const & src)
 bool
 CosProperty_Hash_Key::operator == (CosProperty_Hash_Key const & hash_key) const
 {
-  return (std::strcmp (this->pname_,
-                       hash_key.pname_) == 0);
+  return (std::strcmp (this->pname_, hash_key.pname_) == 0);
 }
 
 u_long

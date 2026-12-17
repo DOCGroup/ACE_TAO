@@ -10,8 +10,7 @@ DynAnyAnalyzer::DynAnyAnalyzer (int argc, ACE_TCHAR *argv[])
       throw CORBA::INITIALIZE ();
     }
 
-  CORBA::Object_var const obj (
-    orb_->resolve_initial_references ("DynAnyFactory"));
+  CORBA::Object_var const obj (orb_->resolve_initial_references ("DynAnyFactory"));
   this->dany_fact_ = DynamicAny::DynAnyFactory::_narrow (obj.in ());
   if (CORBA::is_nil (dany_fact_.in ()))
     {

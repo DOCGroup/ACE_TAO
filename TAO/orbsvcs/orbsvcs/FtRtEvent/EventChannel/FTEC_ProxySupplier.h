@@ -32,8 +32,7 @@ public:
   TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier const&) = delete;
   TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier&&) = delete;
     /// Activate in the POA
-  void activate (
-    RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
+  void activate (RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
   /// @name RtecEventChannelAdmin::ProxyPushSupplier operations
   /// @{
   void connect_push_consumer (

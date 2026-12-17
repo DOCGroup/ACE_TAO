@@ -129,8 +129,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
               ACE_Module_Type * const mt = static_cast<ACE_Module_Type *> (stp);
 
-              ACE_Module<ACE_SYNCH> * const mp =
-                static_cast<ACE_Module<ACE_SYNCH> *> (mt->object ());
+              ACE_Module<ACE_SYNCH> * const mp = static_cast<ACE_Module<ACE_SYNCH> *> (mt->object ());
 
               if (ACE_OS::strcmp (mp->name (), active_info->name ()) != 0)
                 {

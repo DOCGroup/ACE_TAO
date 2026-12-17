@@ -50,8 +50,7 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
     {
       ACELIB_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("\nargv_[%i] = %s"),
-                     i,
-                     this_obj->argv ()[i]));
+                     i, this_obj->argv ()[i]));
     }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nbuf = %s\n"), this->buf_));
@@ -93,8 +92,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR (this->buf_,
                  static_cast<CHAR_TYPE *> (
-                   ACE_Allocator::instance()->malloc (
-                     sizeof (CHAR_TYPE) * (ACE_OS::strlen (buf) + 1))));
+                   ACE_Allocator::instance()->malloc (sizeof (CHAR_TYPE) * (ACE_OS::strlen (buf) + 1))));
 #else
   ACE_NEW (this->buf_,
            CHAR_TYPE[ACE_OS::strlen (buf) + 1]);
@@ -366,8 +364,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (this->buf_,
                         static_cast<CHAR_TYPE *> (
-                          ACE_Allocator::instance()->malloc (
-                            sizeof (CHAR_TYPE) * (this->length_ + this->argc_))),
+                          ACE_Allocator::instance()->malloc (sizeof (CHAR_TYPE) * (this->length_ + this->argc_))),
                         -1);
 #else
   ACE_NEW_RETURN (this->buf_,

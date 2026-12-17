@@ -22,8 +22,7 @@ public:
   long getID () const;
 
   /// Handle the timeout.
-  int handle_timeout (ACE_Time_Value const &tv,
-                      void const *arg = nullptr) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;

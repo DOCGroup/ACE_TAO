@@ -106,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (options.remote_mutexes)
     {
-      ACE_Remote_Mutex::set_server_address (
-        ACE_INET_Addr (options.server_port, options.server_host));
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (options.server_port, options.server_host));
       options.mutex = std::make_unique<ACE_Remote_Mutex> ("Remote TOKEN", 0, 1);
     }
   else

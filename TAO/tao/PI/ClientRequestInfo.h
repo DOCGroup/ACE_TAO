@@ -164,9 +164,7 @@ public:
 
   /// Add the IOP::ServiceContext to the request (outgoing)
   /// IOP::ServiceContextList.
-  void add_request_service_context (
-      IOP::ServiceContext const &service_context,
-      CORBA::Boolean replace) override;
+  void add_request_service_context (IOP::ServiceContext const &service_context, CORBA::Boolean replace) override;
 
   /*
   * Proprietary accessor methods for the FT retention ID and

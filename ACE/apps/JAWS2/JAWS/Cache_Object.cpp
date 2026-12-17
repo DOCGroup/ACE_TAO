@@ -236,8 +236,7 @@ JAWS_Referenced_Cache_Object_Factory::create (void const *data, size_t size)
 
   size_t const obj_size = sizeof (JAWS_Referenced_Cache_Object);
   ACE_NEW_MALLOC_RETURN (obj,
-                         static_cast<JAWS_Referenced_Cache_Object *> (
-                           this->allocator_->malloc (obj_size)),
+                         static_cast<JAWS_Referenced_Cache_Object *> (this->allocator_->malloc (obj_size)),
                          JAWS_Referenced_Cache_Object (data, size), nullptr);
 
   return obj;
@@ -266,8 +265,7 @@ JAWS_Counted_Cache_Object_Factory::create (void const *data, size_t size)
 
   size_t const obj_size = sizeof (JAWS_Counted_Cache_Object);
   ACE_NEW_MALLOC_RETURN (obj,
-                         static_cast<JAWS_Counted_Cache_Object *> (
-                           this->allocator_->malloc (obj_size)),
+                         static_cast<JAWS_Counted_Cache_Object *> (this->allocator_->malloc (obj_size)),
                          JAWS_Counted_Cache_Object (data, size), nullptr);
 
   return obj;

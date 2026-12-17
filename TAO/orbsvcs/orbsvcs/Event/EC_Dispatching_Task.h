@@ -112,13 +112,11 @@ public:
 #ifdef ACE_WIN32_VC14
   // Work around for Connect #2869042 Bugzilla #4215
   explicit TAO_EC_Dispatching_Task (
-    ACE_Thread_Manager *thr_manager,
-    TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+    ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
   TAO_EC_Dispatching_Task ();
 #else
   explicit TAO_EC_Dispatching_Task (
-    ACE_Thread_Manager *thr_manager = nullptr,
-    TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+    ACE_Thread_Manager *thr_manager = nullptr, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
 #endif
   TAO_EC_Dispatching_Task (TAO_EC_Dispatching_Task const&) = delete;
   TAO_EC_Dispatching_Task (TAO_EC_Dispatching_Task&&) = delete;

@@ -9,8 +9,7 @@
 #if !defined (ACE_LACKS_FORK)
 static volatile std::sig_atomic_t bShutdown {};
 
-static void
-shutdown_func (int)
+static void shutdown_func (int)
 {
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) Shutdown requested\n")));
   bShutdown = 1;

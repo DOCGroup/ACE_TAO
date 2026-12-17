@@ -61,8 +61,7 @@ Test_i::test_method (CORBA::Short priority)
 
   ACE_DEBUG ((LM_DEBUG,
               "Server_Declared priority: %d  Servant thread priority: %d\n",
-              priority,
-              servant_thread_priority));
+              priority, servant_thread_priority));
 }
 
 void
@@ -250,11 +249,7 @@ Task::svc ()
 
       Test_i server_impl (this->orb_.in ());
       ACE_DEBUG ((LM_DEBUG, "\nActivated object one as "));
-      int result = create_object (rt_poa.in (),
-                                 this->orb_.in (),
-                                 &server_impl,
-                                 -1,
-                                 this->options_.ior_output_file1);
+      int result = create_object (rt_poa.in (), this->orb_.in (), &server_impl, -1, this->options_.ior_output_file1);
       if (result == -1)
       {
         return -1;

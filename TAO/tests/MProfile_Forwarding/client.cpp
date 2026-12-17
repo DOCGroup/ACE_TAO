@@ -79,8 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void
-run_test (Simple_Server_ptr const server)
+void run_test (Simple_Server_ptr const server)
 {
   for (int loop {}; loop < 10; ++loop)
     {

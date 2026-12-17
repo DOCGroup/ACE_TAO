@@ -32,9 +32,7 @@ namespace CosNotifyCommImpl
     void disconnect_structured_push_consumer () override
     {}
 
-    void offer_change (
-      CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&) override
+    void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {}
 
     bool received_events () const
@@ -98,8 +96,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyComm::StructuredPushConsumer_var spc =
       CosNotifyComm::StructuredPushConsumer::_nil();
 
-    CosNotifyCommImpl::StructuredPushConsumer* const servant_impl =
-      new CosNotifyCommImpl::StructuredPushConsumer;
+    CosNotifyCommImpl::StructuredPushConsumer* const servant_impl = new CosNotifyCommImpl::StructuredPushConsumer;
     PortableServer::ServantBase_var servant_owner (servant_impl);
     spc = servant_impl->_this ();
 

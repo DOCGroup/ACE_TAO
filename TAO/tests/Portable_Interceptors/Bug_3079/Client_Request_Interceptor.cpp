@@ -7,8 +7,7 @@
 
 Client_Request_Interceptor::Client_Request_Interceptor (
   char const *orb_id,
-  char const *first_forward_str,
-  char const *second_forward_str)
+  char const *first_forward_str, char const *second_forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
     first_forward_str_ (CORBA::string_dup (first_forward_str)),
     second_forward_str_ (CORBA::string_dup (second_forward_str))
@@ -27,8 +26,7 @@ Client_Request_Interceptor::destroy ()
 }
 
 void
-Client_Request_Interceptor::send_request (
-    PortableInterceptor::ClientRequestInfo_ptr)
+Client_Request_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr)
 {
   ++this->request_count_;
 }

@@ -57,12 +57,10 @@ public:
   void poa_deactivated_hook () override;
 
   /// Hook - A servant has been activated.
-  void servant_activated_hook (PortableServer::Servant servant,
-                               PortableServer::ObjectId const &oid) override;
+  void servant_activated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
   /// Hook - A servant has been deactivated.
-  void servant_deactivated_hook (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const &oid) override;
+  void servant_deactivated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
   /// Method for creating new CSD POA.
   TAO_Root_POA * new_POA (String const &name,

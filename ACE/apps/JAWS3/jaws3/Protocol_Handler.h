@@ -16,9 +16,7 @@ public:
 protected:
   virtual int service (JAWS_Event_Completer *, void *data) = 0;
 
-  virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const &
-                                           , void *data
-                                           , void *act) = 0;
+  virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const & , void *data , void *act) = 0;
 };
 
 /// Abstraction that interacts with concurrency dispatching.
@@ -30,8 +28,7 @@ class JAWS_Export JAWS_Protocol_Handler
   friend class JAWS_THYBRID_Concurrency;
 
 public:
-  explicit JAWS_Protocol_Handler (JAWS_Protocol_State *state = nullptr,
-                                  void *data = nullptr);
+  explicit JAWS_Protocol_Handler (JAWS_Protocol_State *state = nullptr, void *data = nullptr);
   JAWS_Protocol_Handler (JAWS_Protocol_Handler const &) = delete;
   JAWS_Protocol_Handler (JAWS_Protocol_Handler &&) = delete;
   JAWS_Protocol_Handler &operator= (JAWS_Protocol_Handler const &) = delete;

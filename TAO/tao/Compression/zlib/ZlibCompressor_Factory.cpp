@@ -30,14 +30,12 @@ Zlib_CompressorFactory::get_compressor (
 
         try
           {
-            ZlibCompressorMap::iterator it =
-              this->compressors_.find (selected_level);
+            ZlibCompressorMap::iterator it = this->compressors_.find (selected_level);
 
             if (it == this->compressors_.end())
               {
                 compressor = new ::TAO::ZlibCompressor (this, selected_level);
-                it = this->compressors_.insert (
-                  ZlibCompressorMap::value_type (selected_level, compressor)).first;
+                it = this->compressors_.insert (ZlibCompressorMap::value_type (selected_level, compressor)).first;
               }
 
             // Assignment from a raw pointer transfers ownership to the var.

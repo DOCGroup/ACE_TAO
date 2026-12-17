@@ -149,8 +149,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::insert (EXT_ID const &ext_id,
 
   Cache_Heap_Item *item;
   ACE_NEW_MALLOC_RETURN (item,
-                         static_cast<Cache_Heap_Item *> (
-                           this->allocator_->malloc (sizeof (Cache_Heap_Item))),
+                         static_cast<Cache_Heap_Item *> (this->allocator_->malloc (sizeof (Cache_Heap_Item))),
                          Cache_Heap_Item (ext_id, int_id), -1);
 
   this->insert_i (item);

@@ -164,8 +164,7 @@ Method_Request_work::call ()
 class Method_Request_name : public ACE_Method_Request
 {
 public:
-  Method_Request_name (Prime_Scheduler *,
-                       ACE_Future<ACE_TCHAR const *> &);
+  Method_Request_name (Prime_Scheduler *, ACE_Future<ACE_TCHAR const *> &);
   ~Method_Request_name () override;
 
   /// This is the entry point into the Active Object method.
@@ -176,8 +175,7 @@ private:
   ACE_Future<ACE_TCHAR const *> future_result_;
 };
 
-Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler,
-                                          ACE_Future<ACE_TCHAR const *> &new_result)
+Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler, ACE_Future<ACE_TCHAR const *> &new_result)
   : scheduler_ (new_scheduler),
     future_result_ (new_result)
 {

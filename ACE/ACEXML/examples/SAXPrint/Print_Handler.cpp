@@ -104,8 +104,7 @@ ACEXML_Print_Handler::startElement (ACEXML_Char const *uri,
 }
 
 void
-ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const *prefix,
-                                          ACEXML_Char const *uri)
+ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event startPrefixMapping () ***************\n")));
@@ -191,9 +190,7 @@ void
 ACEXML_Print_Handler::error (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -203,9 +200,7 @@ void
 ACEXML_Print_Handler::fatalError (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -215,9 +210,7 @@ void
 ACEXML_Print_Handler::warning (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr
-               ? this->file_name_.c_str ()
-               : this->locator_->getSystemId ()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();

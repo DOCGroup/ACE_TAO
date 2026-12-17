@@ -111,10 +111,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Find the Naming Service.
     object = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context =
-      CosNaming::NamingContextExt::_narrow (object.in ());
-    CosNaming::Name_var const name =
-      root_context->to_name (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (object.in ());
+    CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
     root_context->rebind (name.in (), ec.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
@@ -146,8 +144,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                      qos.get_SupplierQOS ());
 
     // Create an event (just a string in this case).
-    CORBA::String_var const event_data =
-      CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
+    CORBA::String_var const event_data = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (options.event_channel_name));
 
     // Create an event set for one event
     RtecEventComm::EventSet event (1);

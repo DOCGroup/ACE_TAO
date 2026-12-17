@@ -16,8 +16,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template<typename S_forany,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::In_Var_Array_Argument_T<S_forany,Insert_Policy>::marshal (
-    TAO_OutputCDR & cdr)
+TAO::In_Var_Array_Argument_T<S_forany,Insert_Policy>::marshal (TAO_OutputCDR & cdr)
 {
   return cdr << this->x_;
 }
@@ -58,8 +57,7 @@ TAO::In_Var_Array_Clonable_Argument_T<S_forany,Insert_Policy>::clone ()
 template<typename S_forany,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Inout_Var_Array_Argument_T<S_forany,Insert_Policy>::marshal (
-    TAO_OutputCDR & cdr)
+TAO::Inout_Var_Array_Argument_T<S_forany,Insert_Policy>::marshal (TAO_OutputCDR & cdr)
 {
   return cdr << this->x_;
 }
@@ -67,8 +65,7 @@ TAO::Inout_Var_Array_Argument_T<S_forany,Insert_Policy>::marshal (
 template<typename S_forany,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Inout_Var_Array_Argument_T<S_forany,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Inout_Var_Array_Argument_T<S_forany,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   return cdr >> this->x_;
 }
@@ -90,8 +87,7 @@ template<typename S_out,
          typename S_forany,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Out_Var_Array_Argument_T<S_out,S_forany,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Out_Var_Array_Argument_T<S_out,S_forany,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   using ARRAY_TRAITS = TAO::Array_Traits<S_forany>;
   ACE_ALLOCATOR_RETURN (this->x_,
@@ -120,8 +116,7 @@ template<typename S_var,
          typename S_forany,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Ret_Var_Array_Argument_T<S_var,S_forany,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Ret_Var_Array_Argument_T<S_var,S_forany,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   using ARRAY_TRAITS = TAO::Array_Traits<S_forany>;
   typename S_forany::_slice_type * tmp_ptr {};

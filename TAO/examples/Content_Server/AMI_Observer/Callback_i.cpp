@@ -42,8 +42,7 @@ Callback_i::~Callback_i ()
 }
 
 void
-Callback_i::next_chunk (Web_Server::Chunk_Type const& chunk_data,
-                        CORBA::Boolean last_chunk)
+Callback_i::next_chunk (Web_Server::Chunk_Type const& chunk_data, CORBA::Boolean last_chunk)
 {
   if (!last_chunk)
     {

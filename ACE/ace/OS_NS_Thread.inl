@@ -845,8 +845,7 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m,
             {
               result = ACE_OS::cond_timedwait (&m->lock_available_,
                                                &m->nesting_mutex_,
-                                               const_cast <ACE_Time_Value *> (
-                                                 std::addressof (timeout)));
+                                               const_cast <ACE_Time_Value *> (std::addressof (timeout)));
 
               // The mutex is reacquired even in the case of a timeout
               // release the mutex to prevent a deadlock

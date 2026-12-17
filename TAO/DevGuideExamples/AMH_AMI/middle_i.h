@@ -17,8 +17,7 @@ public:
   Asynch_Middle_i &operator= (Asynch_Middle_i const &) = delete;
   Asynch_Middle_i &operator= (Asynch_Middle_i &&) = delete;
 
-  void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
-                       char const *question) override;
+  void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh, char const *question) override;
 
 private:
   PortableServer::POA_var poa_;

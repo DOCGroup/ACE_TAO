@@ -27,8 +27,7 @@ public:
   explicit Updates_StructuredPushConsumer (Updates *test_client);
 
   /// Offer change is conveyed here.
-  void offer_change (CosNotification::EventTypeSeq const &added,
-                     CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
 protected:
   Updates * test_client_;

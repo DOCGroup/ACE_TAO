@@ -24,8 +24,7 @@ public:
   void Shutdown () override;
 };
 
-TimeModule::TimeOfDay
-Time_impl::get_gmt ()
+TimeModule::TimeOfDay Time_impl::get_gmt ()
 {
   time_t const time_now = ACE_OS::time (nullptr);
   tm time_parts {};

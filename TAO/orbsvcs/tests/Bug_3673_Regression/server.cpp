@@ -49,8 +49,7 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-int
-TestTask::svc ()
+int TestTask::svc ()
 {
   try
     {
@@ -61,8 +60,7 @@ TestTask::svc ()
       manager->activate ();
 
       obj = this->orb_->string_to_object ("corbaloc:iiop:1.2@localhost:9932/NameService");
-      CosNaming::NamingContext_var root =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var root = CosNaming::NamingContext::_narrow (obj.in ());
 
       if (CORBA::is_nil (root.in ()))
         {
@@ -134,8 +132,7 @@ TestTask::svc ()
   return -1;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TestTask test_ (argc, argv);
   if (test_.activate () == -1)

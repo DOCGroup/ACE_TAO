@@ -93,8 +93,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
   std::string const temp = std::string (ACE_TEXT_ALWAYS_CHAR (ACE_LOG_DIRECTORY)) +
     ACE_TEXT_ALWAYS_CHAR (ACE::basename (filename, ACE_DIRECTORY_SEPARATOR_CHAR)) + ".log";
 
-  this->output_file_.open (temp,
-                           std::ios::out | (append ? std::ios::app : std::ios::trunc));
+  this->output_file_.open (temp, std::ios::out | (append ? std::ios::app : std::ios::trunc));
   if (this->output_file_.bad ())
     {
       return -1;

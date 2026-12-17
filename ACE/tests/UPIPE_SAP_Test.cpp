@@ -41,9 +41,7 @@ connector (void *)
 
   ACE_Message_Block *mb {};
 
-  ACE_NEW_RETURN (mb,
-                  ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)),
-                  ACE_THR_FUNC_RETURN_NULL);
+  ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof ("hello thanks") * sizeof (char)), ACE_THR_FUNC_RETURN_NULL);
 
   mb->copy ("hello");
 
@@ -136,8 +134,7 @@ acceptor (void *args)
     }
   else
     {
-      ACE_TEST_ASSERT (std::strcmp (s_buf,
-                                    "This string is sent by connector as a buffer") == 0);
+      ACE_TEST_ASSERT (std::strcmp (s_buf, "This string is sent by connector as a buffer") == 0);
     }
 
   const char svr_response[] = "this is the acceptor response!";

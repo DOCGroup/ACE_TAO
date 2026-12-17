@@ -242,8 +242,7 @@ visit_not (TAO_Unary_Constraint* unary_not)
 
   if (operand->accept (this) == 0)
     {
-      CORBA::Boolean const result =
-        ! static_cast<CORBA::Boolean> (this->queue_.get_operand ());
+      CORBA::Boolean const result = ! static_cast<CORBA::Boolean> (this->queue_.get_operand ());
       this->queue_.dequeue_operand ();
       this->queue_.push_front (TAO_Literal_Constraint (result));
 
@@ -302,8 +301,7 @@ TAO_Constraint_Evaluator::do_the_op (int operation)
     (operation <= TAO_NE)
     ?
     TAO_Literal_Constraint
-    (static_cast<CORBA::Boolean> (
-     ((operation == TAO_GT) ? l_op > r_op :
+    (static_cast<CORBA::Boolean> (((operation == TAO_GT) ? l_op > r_op :
       (operation == TAO_GE) ? l_op >= r_op :
       (operation == TAO_LT) ? l_op < r_op :
       (operation == TAO_LE) ? l_op <= r_op :
@@ -425,8 +423,7 @@ visit_in(TAO_Binary_Constraint* binary_in)
       if (this->visit_property (static_cast<TAO_Property_Constraint*> (right)) == 0)
         {
           TAO_Literal_Constraint& left_value = this->queue_.get_left_operand();
-          CORBA::Any const* any =
-            static_cast<CORBA::Any const*> (this->queue_.get_right_operand ());
+          CORBA::Any const* any = static_cast<CORBA::Any const*> (this->queue_.get_right_operand ());
 
           if (any != nullptr)
             {
@@ -755,8 +752,7 @@ operator () (TAO_DynSequence_i& dyn_any,
   int return_value {};
   try
     {
-    CORBA::Boolean const value =
-      static_cast<CORBA::Boolean> (dyn_any.get_short ());
+    CORBA::Boolean const value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
       return_value = (value == element);
     }
   catch (CORBA::Exception const&){}
@@ -765,8 +761,7 @@ operator () (TAO_DynSequence_i& dyn_any,
 
 int
 TAO_Element_Equal<char const *>::
-operator () (TAO_DynSequence_i& dyn_any,
-             char const *element) const
+operator () (TAO_DynSequence_i& dyn_any, char const *element) const
 {
   int return_value {};
   try
@@ -1221,8 +1216,7 @@ TAO_Constraint_Validator::extract_type (TAO_Constraint* expr,
   type = expr->expr_type ();
   if (type == TAO_IDENT)
     {
-      TAO_Property_Constraint* prop =
-        static_cast<TAO_Property_Constraint*> (expr);
+      TAO_Property_Constraint* prop = static_cast<TAO_Property_Constraint*> (expr);
       CORBA::String_var prop_name (prop->name ());
 
       if (this->type_map_.find (prop_name, return_value) == 0)

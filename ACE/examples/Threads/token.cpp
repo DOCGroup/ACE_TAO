@@ -50,9 +50,7 @@ My_Task::svc ()
       // Wait for up to 1 millisecond past the current time to get the token.
       ACE_Time_Value timeout (ACE_OS::time (nullptr), 1000);
 
-      if (this->token_.acquire (&My_Task::sleep_hook,
-                                nullptr,
-                                std::addressof (timeout)) == 1)
+      if (this->token_.acquire (&My_Task::sleep_hook, nullptr, std::addressof (timeout)) == 1)
         {
           this->token_.acquire ();
           this->token_.renew ();

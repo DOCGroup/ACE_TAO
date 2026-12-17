@@ -2695,8 +2695,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire (ACE_Time_Value *max_wait)
       ACE_Time_Value tv = ACE_OS::gettimeofday ();
       tv += *max_wait;
 
-      ACE_MT (result = this->token_.acquire (nullptr, nullptr,
-                                             std::addressof (tv)));
+      ACE_MT (result = this->token_.acquire (nullptr, nullptr, std::addressof (tv)));
     }
   else
     {

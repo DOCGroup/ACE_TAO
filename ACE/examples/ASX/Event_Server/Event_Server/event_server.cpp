@@ -90,8 +90,7 @@ Event_Server::handle_input (ACE_HANDLE)
   char temp_buffer [BUFSIZ];
 
   ssize_t const n = ACE_OS::read (ACE_STDIN,
-                                  temp_buffer,
-                                  sizeof (temp_buffer));
+                                  temp_buffer, sizeof (temp_buffer));
   // This ought to be > 0, otherwise something very strange has
   // happened!!
   ACE_ASSERT (n > 0);

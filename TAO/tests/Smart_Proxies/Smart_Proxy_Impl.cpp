@@ -35,8 +35,7 @@ Smart_Test_Proxy::can_convert_to_ior () const
 }
 
 char *
-Smart_Test_Proxy::convert_to_ior (bool,
-                                  char const *) const
+Smart_Test_Proxy::convert_to_ior (bool, char const *) const
 {
   // If this implementation wasn't provided, the ORB would provide
   // a stringified representation of this object.

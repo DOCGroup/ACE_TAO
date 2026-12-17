@@ -106,8 +106,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
 }
 
 void
-TAO_Notify_StructuredPushConsumer::push (
-  CosNotification::StructuredEvent const &event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const &event)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -141,8 +140,7 @@ TAO_Notify_StructuredPushConsumer::push (
 
 /// Push a batch of events to this consumer.
 void
-TAO_Notify_StructuredPushConsumer::push (
-  CosNotification::EventBatch const &event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const &event)
 {
   ACE_ASSERT(false);
   ACE_UNUSED_ARG (event);
@@ -150,11 +148,9 @@ TAO_Notify_StructuredPushConsumer::push (
 }
 
 void
-TAO_Notify_StructuredPushConsumer::reconnect_from_consumer (
-  TAO_Notify_Consumer *old_consumer)
+TAO_Notify_StructuredPushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
-  TAO_Notify_StructuredPushConsumer * const tmp =
-    dynamic_cast<TAO_Notify_StructuredPushConsumer *> (old_consumer);
+  TAO_Notify_StructuredPushConsumer * const tmp = dynamic_cast<TAO_Notify_StructuredPushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

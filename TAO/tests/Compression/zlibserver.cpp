@@ -127,8 +127,7 @@ test_compression (CORBA::ULong const nelements,
       mytest[j] = 'a';
     }
 
-  Compression::Compressor_var const compressor = cm->get_compressor (
-    ::Compression::COMPRESSORID_ZLIB, 6);
+  Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_ZLIB, 6);
 
   CORBA::OctetSeq myout;
   myout.length (static_cast<CORBA::ULong> (mytest.length () * 1.1));

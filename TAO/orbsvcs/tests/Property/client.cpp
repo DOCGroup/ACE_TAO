@@ -261,9 +261,7 @@ Client::test_get_properties ()
             {
               // Print the name.
               ACE_DEBUG ((LM_DEBUG,
-                          "%C : ",
-                          static_cast<char const*> (
-                            properties [pi].property_name.in ())));
+                          "%C : ", static_cast<char const*> (properties [pi].property_name.in ())));
 
               // Print the value.
               CORBA::Char char_val {};

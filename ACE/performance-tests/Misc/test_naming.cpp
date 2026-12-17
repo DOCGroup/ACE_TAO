@@ -96,9 +96,7 @@ unbind (ACE_Naming_Context *const ns_context, int const result)
 }
 
 void
-find (ACE_Naming_Context *const ns_context,
-      int const sign,
-      int const result)
+find (ACE_Naming_Context *const ns_context, int const sign, int const result)
 {
   std::array<char, BUFSIZ> temp_val {};
   std::array<char, BUFSIZ> temp_type {};
@@ -150,8 +148,7 @@ find (ACE_Naming_Context *const ns_context,
     }
 }
 
-void
-do_testing (int argc, ACE_TCHAR *argv[], bool const light)
+void do_testing (int argc, ACE_TCHAR *argv[], bool const light)
 {
   ACE_Profile_Timer timer;
 
@@ -167,9 +164,7 @@ do_testing (int argc, ACE_TCHAR *argv[], bool const light)
     }
   else  // Use NO-SYNC
     {
-      ACE_TCHAR const *const p = ACE::basename (
-        name_options->process_name (),
-        ACE_DIRECTORY_SEPARATOR_CHAR);
+      ACE_TCHAR const *const p = ACE::basename (name_options->process_name (), ACE_DIRECTORY_SEPARATOR_CHAR);
       std::array<ACE_TCHAR, 5 + MAXNAMELEN + 1> database_name {};
       ACE_OS::sprintf (database_name.data (), ACE_TEXT("light%s"), p);
       name_options->database (database_name.data ());

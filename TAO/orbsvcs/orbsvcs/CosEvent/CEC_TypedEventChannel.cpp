@@ -17,9 +17,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_TypedEventChannel::
-TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr,
-                           TAO_CEC_Factory *factory,
-                           bool own_factory)
+TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr, TAO_CEC_Factory *factory, bool own_factory)
   : typed_supplier_poa_ (PortableServer::POA::_duplicate (attr.typed_supplier_poa)),
     typed_consumer_poa_ (PortableServer::POA::_duplicate (attr.typed_consumer_poa)),
     orb_ (CORBA::ORB::_duplicate (attr.orb)),
@@ -436,8 +434,7 @@ TAO_CEC_TypedEventChannel::consumer_register_uses_interace (char const *uses_int
 // If neither a consumer nor a supplier has registered an interface,
 // the function calls cache_interface_description and returns 0 if successful.
 int
-TAO_CEC_TypedEventChannel::supplier_register_supported_interface (
-  char const *supported_interface)
+TAO_CEC_TypedEventChannel::supplier_register_supported_interface (char const *supported_interface)
 {
   // Check if a supplier has already registered an interface with the typed EC
   if (this->supported_interface_.length() > 0)

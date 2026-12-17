@@ -794,9 +794,7 @@ ACE_DynScheduler::schedule (
           }
 
         ACE_DynScheduler::Scheduling_Anomaly *detail_anomaly {};
-        ACE_NEW_RETURN (detail_anomaly,
-                        ACE_DynScheduler::Scheduling_Anomaly,
-                        ST_VIRTUAL_MEMORY_EXHAUSTED);
+        ACE_NEW_RETURN (detail_anomaly, ACE_DynScheduler::Scheduling_Anomaly, ST_VIRTUAL_MEMORY_EXHAUSTED);
         std::unique_ptr<Scheduling_Anomaly> detail_owner (detail_anomaly);
 
         ACE_CString temp_str ("The following entry points have "
@@ -824,9 +822,7 @@ ACE_DynScheduler::schedule (
           }
 
         ACE_DynScheduler::Scheduling_Anomaly *detail_anomaly {};
-        ACE_NEW_RETURN (detail_anomaly,
-                        ACE_DynScheduler::Scheduling_Anomaly,
-                        ST_VIRTUAL_MEMORY_EXHAUSTED);
+        ACE_NEW_RETURN (detail_anomaly, ACE_DynScheduler::Scheduling_Anomaly, ST_VIRTUAL_MEMORY_EXHAUSTED);
         std::unique_ptr<Scheduling_Anomaly> detail_owner (detail_anomaly);
 
         ACE_CString temp_str ("The following entry points have "
@@ -1425,8 +1421,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
           // The dispatch set owns the entry; the task and thread sets index it.
           dispatch_owner.release ();
 
-          if (task_entries_ [i].dispatches ().insert (
-                Dispatch_Entry_Link (*dispatch_ptr)) < 0 ||
+          if (task_entries_ [i].dispatches ().insert (Dispatch_Entry_Link (*dispatch_ptr)) < 0 ||
               thread_delineators_->insert (dispatch_ptr) < 0)
           {
             return ST_VIRTUAL_MEMORY_EXHAUSTED;

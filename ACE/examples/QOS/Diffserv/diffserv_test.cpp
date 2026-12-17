@@ -92,10 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (Diffserv_Codepoint const &codepoint : dscp_values)
     {
       int opt = codepoint.value << 2;
-      int const ret = sock.set_option (IPPROTO_IP,
-                                       IP_TOS,
-                                       &opt,
-                                       static_cast<int> (sizeof (opt)));
+      int const ret = sock.set_option (IPPROTO_IP, IP_TOS, &opt, static_cast<int> (sizeof (opt)));
       if (ret == -1)
         {
           ACE_DEBUG ((LM_DEBUG, "setsockopt error: %m\n"));

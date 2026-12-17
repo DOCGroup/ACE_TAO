@@ -73,8 +73,7 @@ public:
 
   /// Send another heartbeat or, if we already sent/attempted the required
   /// number of heartbeats, perform shutdown().
-  int handle_timeout (ACE_Time_Value const &tv,
-                      void const *act);
+  int handle_timeout (ACE_Time_Value const &tv, void const *act);
 
   /// PushConsumer methods.
   /// @{
@@ -100,8 +99,7 @@ private:
     Timeout_Handler &operator= (Timeout_Handler const &) = delete;
     Timeout_Handler &operator= (Timeout_Handler &&) = delete;
     /// Reactor callback.
-    int handle_timeout (ACE_Time_Value const &tv,
-                        void const *act) override;
+    int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
   private:
     /// We callback to this object when a message arrives.
     Heartbeat_Application *receiver_ {};
@@ -172,8 +170,7 @@ Timeout_Handler (Heartbeat_Application *r)
 
 int
 Heartbeat_Application::Timeout_Handler::
-handle_timeout (ACE_Time_Value const &tv,
-                void const *act)
+handle_timeout (ACE_Time_Value const &tv, void const *act)
 {
   return this->receiver_->handle_timeout (tv, act);
 }
@@ -350,8 +347,7 @@ Heartbeat_Application::connect_as_consumer ()
 }
 
 int
-Heartbeat_Application::handle_timeout (ACE_Time_Value const &,
-                                       void const *)
+Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
 {
   try
     {
@@ -370,8 +366,7 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const &,
           // the event.
           events[0].data.payload.replace (MAXHOSTNAMELEN + 11,
                                           MAXHOSTNAMELEN + 11,
-                                          reinterpret_cast<u_char *> (
-                                            this->hostname_and_pid_.data ()),
+                                          reinterpret_cast<u_char *> (this->hostname_and_pid_.data ()),
                                           false);
 
           this->consumer_->push (events);

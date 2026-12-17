@@ -37,11 +37,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   return 0;
 }
 
-static ACE_THR_FUNC_RETURN
-run_test (void *data)
+static ACE_THR_FUNC_RETURN run_test (void *data)
 {
-  Test_Interceptors::Visual_ptr const server =
-    static_cast<Test_Interceptors::Visual_ptr> (data);
+  Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr> (data);
 
   try
     {

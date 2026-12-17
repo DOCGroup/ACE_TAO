@@ -33,10 +33,7 @@ class ACE_FoxReactor_Export ACE_FoxReactor : public FXObject, public ACE_Select_
 {
   FXDECLARE(ACE_FoxReactor)
 public:
-  ACE_FoxReactor (FXApp *a = nullptr,
-                  size_t size = DEFAULT_SIZE,
-                  bool restart = false,
-                  ACE_Sig_Handler * = nullptr);
+  ACE_FoxReactor (FXApp *a = nullptr, size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = nullptr);
   ~ACE_FoxReactor () override;
   ACE_FoxReactor (ACE_FoxReactor &&) = delete;
   ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
@@ -93,9 +90,7 @@ protected:
                                 ACE_Time_Value *) override;
   /// @}
 
-  int FoxWaitForMultipleEvents (int,
-                                ACE_Select_Reactor_Handle_Set &,
-                                ACE_Time_Value *);
+  int FoxWaitForMultipleEvents (int,ACE_Select_Reactor_Handle_Set &,ACE_Time_Value *);
 
 private:
   /// This method ensures there's an Fox timeout for the first timeout

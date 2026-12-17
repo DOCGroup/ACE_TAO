@@ -117,12 +117,8 @@ print_results (int const how, ExpectedValues const& expected, ExpectedValues con
 
   ACE_DEBUG ((LM_DEBUG, "  %C: expected {%Ld,%Ld,%Ld} got {%Ld,%Ld,%Ld}",
               op,
-              expected.flags,
-              expected.scope,
-              expected.sched,
-              actuals.flags,
-              actuals.scope,
-              actuals.sched));
+              expected.flags, expected.scope, expected.sched,
+              actuals.flags, actuals.scope, actuals.sched));
 }
 
 int
@@ -132,14 +128,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Test 1
     ThreadFlagsTest (nullptr, ThreadFlagsTest::BOTH, DEFAULTS),
     // Test 2
-    ThreadFlagsTest ("THR_CANCEL_DISABLE", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_CANCEL_DISABLE)),
-    ThreadFlagsTest ("THR_CANCEL_ENABLE", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_CANCEL_ENABLE)),
-    ThreadFlagsTest ("THR_CANCEL_DEFERRED", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_CANCEL_DEFERRED)),
-    ThreadFlagsTest ("THR_CANCEL_ASYNCHRONOUS", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_CANCEL_ASYNCHRONOUS)),
+    ThreadFlagsTest ("THR_CANCEL_DISABLE", ThreadFlagsTest::BOTH, ExpectedValues (THR_CANCEL_DISABLE)),
+    ThreadFlagsTest ("THR_CANCEL_ENABLE", ThreadFlagsTest::BOTH, ExpectedValues (THR_CANCEL_ENABLE)),
+    ThreadFlagsTest ("THR_CANCEL_DEFERRED", ThreadFlagsTest::BOTH, ExpectedValues (THR_CANCEL_DEFERRED)),
+    ThreadFlagsTest ("THR_CANCEL_ASYNCHRONOUS", ThreadFlagsTest::BOTH, ExpectedValues (THR_CANCEL_ASYNCHRONOUS)),
     ThreadFlagsTest ("THR_BOUND", ThreadFlagsTest::BOTH, ExpectedValues (THR_BOUND)),
     ThreadFlagsTest ("THR_NEW_LWP", ThreadFlagsTest::BOTH, ExpectedValues (THR_NEW_LWP)),
     ThreadFlagsTest ("THR_DETACHED", ThreadFlagsTest::BOTH, ExpectedValues (THR_DETACHED)),
@@ -147,15 +139,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ThreadFlagsTest ("THR_DAEMON", ThreadFlagsTest::BOTH, ExpectedValues (THR_DAEMON)),
     ThreadFlagsTest ("THR_JOINABLE", ThreadFlagsTest::BOTH, ExpectedValues (THR_JOINABLE)),
     // Test 3
-    ThreadFlagsTest ("THR_SCHED_FIFO", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_SCHED_FIFO, 0, THR_SCHED_FIFO)),
+    ThreadFlagsTest ("THR_SCHED_FIFO", ThreadFlagsTest::BOTH, ExpectedValues (THR_SCHED_FIFO, 0, THR_SCHED_FIFO)),
     ThreadFlagsTest ("THR_SCHED_RR", ThreadFlagsTest::BOTH,
                      ExpectedValues (THR_SCHED_RR, 0, THR_SCHED_RR)),
     ThreadFlagsTest ("THR_SCHED_DEFAULT", ThreadFlagsTest::BOTH,
                      ExpectedValues (THR_SCHED_DEFAULT, 0, THR_SCHED_DEFAULT)),
     // Test 4
-    ThreadFlagsTest ("THR_SCOPE_SYSTEM", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_SCOPE_SYSTEM, THR_SCOPE_SYSTEM, 0)),
+    ThreadFlagsTest ("THR_SCOPE_SYSTEM", ThreadFlagsTest::BOTH, ExpectedValues (THR_SCOPE_SYSTEM, THR_SCOPE_SYSTEM, 0)),
     ThreadFlagsTest ("THR_SCOPE_PROCESS", ThreadFlagsTest::BOTH,
                      ExpectedValues (THR_SCOPE_PROCESS, THR_SCOPE_PROCESS, 0)),
     // Test 5
@@ -163,8 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Test 6
     ThreadFlagsTest ("Zaphod|Beeblebrox|THR_BOGUS", ThreadFlagsTest::BOTH, DEFAULTS),
     // Test 7
-    ThreadFlagsTest ("THR_BOUND|THR_JOINABLE", ThreadFlagsTest::BOTH,
-                     ExpectedValues (THR_BOUND|THR_JOINABLE)),
+    ThreadFlagsTest ("THR_BOUND|THR_JOINABLE", ThreadFlagsTest::BOTH, ExpectedValues (THR_BOUND|THR_JOINABLE)),
     ThreadFlagsTest ("THR_SCHED_FIFO|THR_DAEMON|THR_SCOPE_PROCESS", ThreadFlagsTest::BOTH,
                      ExpectedValues (THR_SCHED_FIFO|THR_DAEMON|THR_SCOPE_PROCESS,
                                      THR_SCOPE_PROCESS, THR_SCHED_FIFO)),

@@ -164,8 +164,7 @@ public:
    * context. This function returns a fully formed URL string like
    * iiopname://1.1@myhost.555xyz.com:9999/a/b/c
    */
-  char * to_url (char const *addr,
-                 char const *sn) override;
+  char * to_url (char const *addr, char const *sn) override;
 
   /**
    * Similar to @c resolve as in the CosNaming::NamingContext interface.

@@ -106,10 +106,7 @@ namespace {
 }
 
 void
-XML_Backing_Store::persist (FILE* fp,
-                            const Server_Info& info,
-                            char const *tag_prepend,
-                            const NameValues& name_values)
+XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_prepend, const NameValues& name_values)
 {
   ACE_CString server_id = ACEXML_escape_cstring (info.server_id);
   ACE_CString pname = ACEXML_escape_cstring (info.poa_name);

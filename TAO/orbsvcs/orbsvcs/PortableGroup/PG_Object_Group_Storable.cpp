@@ -44,8 +44,7 @@ namespace TAO
   class Object_Group_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group,
-                             Method_Type const method_type);
+    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group, Method_Type const method_type);
 
     ~Object_Group_File_Guard () override;
 
@@ -327,9 +326,7 @@ TAO::PG_Object_Group_Storable::get_primary_location ()
 }
 
 void
-TAO::PG_Object_Group_Storable::add_member (
-  PortableGroup::Location const &the_location,
-  CORBA::Object_ptr member)
+TAO::PG_Object_Group_Storable::add_member (PortableGroup::Location const &the_location, CORBA::Object_ptr member)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   PG_Object_Group::add_member (the_location, member);
@@ -348,8 +345,7 @@ TAO::PG_Object_Group_Storable::set_primary_member (
 }
 
 void
-TAO::PG_Object_Group_Storable::remove_member (
-  PortableGroup::Location const &the_location)
+TAO::PG_Object_Group_Storable::remove_member (PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::MUTATOR);
   PG_Object_Group::remove_member (the_location);
@@ -407,9 +403,7 @@ TAO::PG_Object_Group_Storable::minimum_populate ()
   this->write (fg.peer ());
 }
 
-bool
-TAO::PG_Object_Group_Storable::has_member_at (
-  PortableGroup::Location const &location)
+bool TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::has_member_at (location);
@@ -424,8 +418,7 @@ TAO::PG_Object_Group_Storable::distribute (int value)
 }
 
 CORBA::Object_ptr
-TAO::PG_Object_Group_Storable::get_member_reference (
-  PortableGroup::Location const &the_location)
+TAO::PG_Object_Group_Storable::get_member_reference (PortableGroup::Location const &the_location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::get_member_reference (the_location);

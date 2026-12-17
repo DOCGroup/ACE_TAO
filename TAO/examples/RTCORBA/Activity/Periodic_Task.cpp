@@ -86,8 +86,7 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("name %C, priority %d, period %LuuS, ")
                       ACE_TEXT ("exec_time %LuuS, phase %LduS, iter %d, load %d\n"),
-                      name_.c_str (), task_priority_,
-                      period_, exec_time_, phase_, iter_, load_));
+                      name_.c_str (), task_priority_, period_, exec_time_, phase_, iter_, load_));
         }
       break;
     }

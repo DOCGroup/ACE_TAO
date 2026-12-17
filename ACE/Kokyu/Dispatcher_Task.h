@@ -70,8 +70,7 @@ public:
   Dispatcher_Task &operator= (Dispatcher_Task &&) = delete;
   int initialize ();
 
-  int enqueue (Dispatch_Command const *cmd,
-               QoSDescriptor const &qos_info);
+  int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 
   /// Process the events in the queue.
   int svc () override;

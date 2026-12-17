@@ -63,8 +63,7 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
 
       struct t_bind *localaddr;
 
-      localaddr = reinterpret_cast<struct t_bind *> (
-        ACE_OS::t_alloc (new_stream.get_handle (), T_BIND, T_ADDR));
+      localaddr = reinterpret_cast<struct t_bind *> (ACE_OS::t_alloc (new_stream.get_handle (), T_BIND, T_ADDR));
 
       if (localaddr == 0)
         {
@@ -121,8 +120,7 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
 
   struct t_call *callptr {};
 
-  callptr = reinterpret_cast<struct t_call *> (
-    ACE_OS::t_alloc (new_stream.get_handle (), T_CALL, T_ADDR));
+  callptr = reinterpret_cast<struct t_call *> (ACE_OS::t_alloc (new_stream.get_handle (), T_CALL, T_ADDR));
 
   if (callptr == 0)
     {

@@ -102,9 +102,7 @@ private:
  * implementation of timer queue, using an @c ACE_Timer_Heap.
  */
 class ACE_Svc_Export Reactor_Timer_Queue_Test_Driver
-  : public Timer_Queue_Test_Driver<ACE_Timer_Heap,
-                                   Input_Handler,
-                                   Input_Handler::ACTION>
+  : public Timer_Queue_Test_Driver<ACE_Timer_Heap, Input_Handler, Input_Handler::ACTION>
 {
 public:
   /**

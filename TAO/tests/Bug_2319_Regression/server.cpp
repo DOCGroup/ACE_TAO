@@ -240,8 +240,7 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var const &ior,
 }
 
 //
-static ACE_THR_FUNC_RETURN
-start_server (void *arg)
+static ACE_THR_FUNC_RETURN start_server (void *arg)
 {
   ST_AMH_Server * const amh_server = static_cast<ST_AMH_Server *> (arg);
   amh_server->run_event_loop ();
@@ -255,8 +254,7 @@ struct Client_Thread_Args
   int num_calls;
 };
 
-static ACE_THR_FUNC_RETURN
-start_client (void *arg)
+static ACE_THR_FUNC_RETURN start_client (void *arg)
 {
   Client_Thread_Args const * const thread_args = static_cast<Client_Thread_Args *> (arg);
   Test::Roundtrip_ptr const roundtrip = thread_args->roundtrip;

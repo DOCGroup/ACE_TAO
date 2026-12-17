@@ -145,8 +145,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   // On other platforms we may get two batches, but the first batch
   // may or may not conform to the discard policy.
 
-  if (this->count_ == 1 && id1 != expected &&
-      this->discard_policy_ != CosNotification::LifoOrder)
+  if (this->count_ == 1 && id1 != expected && this->discard_policy_ != CosNotification::LifoOrder)
     {
       // We expect to get another batch with the correct one.
     }

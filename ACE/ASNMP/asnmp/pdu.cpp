@@ -514,8 +514,7 @@ void Pdu::get_notify_enterprise (Oid &enterprise) const
 }
 
 // ------   class VbIter -------------------
-VbIter::VbIter (Pdu &pdu)
-  : pdu_ (&pdu)
+VbIter::VbIter (Pdu &pdu) : pdu_ (&pdu)
 {
 }
 

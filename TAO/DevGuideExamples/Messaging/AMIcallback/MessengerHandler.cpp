@@ -7,10 +7,7 @@ MessengerHandler::MessengerHandler (CORBA::ORB_ptr orb)
 {
 }
 
-void
-MessengerHandler::send_message (CORBA::Boolean ami_return_val,
-                                char const *message,
-                                CORBA::Long time)
+void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time)
 {
   if (ami_return_val)
     {
@@ -32,8 +29,7 @@ MessengerHandler::send_message (CORBA::Boolean ami_return_val,
   orb_->shutdown(false);
 }
 
-void
-MessengerHandler::send_message_excep (Messaging::ExceptionHolder *excep_holder)
+void MessengerHandler::send_message_excep (Messaging::ExceptionHolder *excep_holder)
 {
   // We'll print an error message and shut down the orb
   try

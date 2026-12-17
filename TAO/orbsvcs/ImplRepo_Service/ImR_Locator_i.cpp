@@ -108,32 +108,27 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
     {
     case Options::REPO_REGISTRY:
       {
-        repository_ = Repository_Ptr (
-          new Registry_Backing_Store (*this->opts_, orb));
+        repository_ = Repository_Ptr (new Registry_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_HEAP_FILE:
       {
-        repository_ = Repository_Ptr (
-          new Heap_Backing_Store (*this->opts_, orb));
+        repository_ = Repository_Ptr (new Heap_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_XML_FILE:
       {
-        repository_ = Repository_Ptr (
-          new XML_Backing_Store (*this->opts_, orb));
+        repository_ = Repository_Ptr (new XML_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_SHARED_FILES:
       {
-        repository_ = Repository_Ptr (
-          new Shared_Backing_Store (*this->opts_, orb, this));
+        repository_ = Repository_Ptr (new Shared_Backing_Store (*this->opts_, orb, this));
         break;
       }
     case Options::REPO_NONE:
       {
-        repository_ = Repository_Ptr (
-          new No_Backing_Store (*this->opts_, orb));
+        repository_ = Repository_Ptr (new No_Backing_Store (*this->opts_, orb));
         break;
       }
     default:
@@ -334,8 +329,7 @@ ImR_Locator_i::Shutdown_Handler::handle_exception (ACE_HANDLE)
 void
 ImR_Locator_i::signal_shutdown ()
 {
-  this->orb_->orb_core ()->reactor ()->notify
-    (std::addressof (this->shutdown_handler_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->shutdown_handler_));
 }
 
 void
@@ -649,8 +643,7 @@ ImR_Locator_i::split_key (ACE_CString &full, ACE_CString &key, Server_Info_Ptr &
 }
 
 void
-ImR_Locator_i::activate_server_by_name (char const *name, bool manual_start,
-                                        ImR_ResponseHandler *rh)
+ImR_Locator_i::activate_server_by_name (char const *name, bool manual_start, ImR_ResponseHandler *rh)
 {
   // Activate the server, starting it if necessary. Don't start MANUAL
   // servers unless manual_start=true

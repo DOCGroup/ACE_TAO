@@ -37,8 +37,7 @@ ServantList<T>::create_and_activate (unsigned num_servants,
 
 template <typename T>
 void
-ServantList<T>::create_and_activate (unsigned num_servants,
-                                     PortableServer::POA_ptr poa)
+ServantList<T>::create_and_activate (unsigned num_servants, PortableServer::POA_ptr poa)
 {
   for (unsigned i = 0; i < num_servants; ++i)
     {

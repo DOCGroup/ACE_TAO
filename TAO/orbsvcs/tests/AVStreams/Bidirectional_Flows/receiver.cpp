@@ -23,8 +23,7 @@ Receiver_StreamEndPoint::get_callback (char const *,
 }
 
 int
-Receiver_StreamEndPoint::set_protocol_object (char const *flowname,
-                                              TAO_AV_Protocol_Object *object)
+Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
   // protocol selected.
@@ -244,8 +243,7 @@ Receiver::input_file () const
 }
 
 int
-ACE_TMAIN (int argc,
-           ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
   File_Ptr output_file_owner (nullptr, std::fclose);

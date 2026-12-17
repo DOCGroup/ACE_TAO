@@ -4,8 +4,7 @@
 #include "tao/TypeCodeFactory/TypeCodeFactory_Adapter_Impl.h"
 
 // Creates DynUnion using typecodes generated through IDL compiler.
-static int
-runStatic (CORBA::ORB_ptr const orb)
+static int runStatic (CORBA::ORB_ptr const orb)
 {
   try
     {
@@ -53,8 +52,7 @@ runStatic (CORBA::ORB_ptr const orb)
 
 // Creates DynUnion from typecode created programmatically
 
-static int
-runDynamic (CORBA::ORB_ptr const orb)
+static int runDynamic (CORBA::ORB_ptr const orb)
 {
   try
     {
@@ -142,8 +140,7 @@ runDynamic (CORBA::ORB_ptr const orb)
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

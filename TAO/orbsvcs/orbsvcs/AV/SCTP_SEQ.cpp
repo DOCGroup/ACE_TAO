@@ -679,8 +679,7 @@ TAO_AV_SCTP_SEQ_Object::send_frame (iovec const *iov,
 }
 
 int
-TAO_AV_SCTP_SEQ_Object::send_frame (char const *buf,
-                                    size_t len)
+TAO_AV_SCTP_SEQ_Object::send_frame (char const *buf, size_t len)
 {
   int result = this->transport_->send (buf, len, nullptr);
   return result;
@@ -778,10 +777,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
         {
           tos |= ecn;
         }
-      ret = this->peer ().set_option (IPPROTO_IP,
-                                      IP_TOS,
-                                      std::addressof (tos),
-                                      static_cast<int> (sizeof (tos)));
+      ret = this->peer ().set_option (IPPROTO_IP, IP_TOS, std::addressof (tos), static_cast<int> (sizeof (tos)));
 
       if(TAO_debug_level > 0)
         {
@@ -835,8 +831,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "(%P|%t) connection to server <%C> on %H\n",
-                      server,
-                      this->peer ().get_handle ()));
+                      server, this->peer ().get_handle ()));
         }
     }
 

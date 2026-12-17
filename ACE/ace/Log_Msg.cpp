@@ -1794,13 +1794,11 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                     if (can_check)
                       {
-                        this_len = ACE_OS::snprintf
-                          (bp, bspace, format, ACE_OS::strsignal(sig));
+                        this_len = ACE_OS::snprintf (bp, bspace, format, ACE_OS::strsignal(sig));
                       }
                     else
                       {
-                        this_len = ACE_OS::sprintf
-                          (bp, format, ACE_OS::strsignal(sig));
+                        this_len = ACE_OS::sprintf (bp, format, ACE_OS::strsignal(sig));
                       }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
@@ -1855,16 +1853,14 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                           this_len = ACE_OS::snprintf
                             (bp, bspace, format,
                              ACE::timestamp (*time_value,
-                                             day_and_time,
-                                             sizeof day_and_time / sizeof (ACE_TCHAR),
+                                             day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR),
                                              true));
                         }
                       else
                         {
                           this_len = ACE_OS::sprintf
                             (bp, format, ACE::timestamp (*time_value,
-                                                        day_and_time,
-                                                        sizeof day_and_time / sizeof (ACE_TCHAR),
+                                                        day_and_time, sizeof day_and_time / sizeof (ACE_TCHAR),
                                                         true));
                         }
                     }

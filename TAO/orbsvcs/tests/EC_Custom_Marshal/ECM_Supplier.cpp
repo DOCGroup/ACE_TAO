@@ -72,9 +72,7 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
                   this->event_a_,
                   this->event_b_,
 
-                  this->pid_file_name_ != nullptr
-                    ? this->pid_file_name_
-                    : ACE_TEXT ("nil")));
+                  this->pid_file_name_ != nullptr ? this->pid_file_name_ : ACE_TEXT ("nil")));
 
       if (this->pid_file_name_ != nullptr)
         {
@@ -434,10 +432,7 @@ Test_Supplier::Test_Supplier (ECMS_Driver& driver)
 }
 
 void
-Test_Supplier::connect (char const *name,
-                        int event_a,
-                        int event_b,
-                        RtecEventChannelAdmin::EventChannel_ptr ec)
+Test_Supplier::connect (char const *name, int event_a, int event_b, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->supplier_id_ = ACE::crc32 (name);
   ACE_DEBUG ((LM_DEBUG,

@@ -230,8 +230,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 }
 
 int
-TAO_ECG_Mcast_Gateway::init (char const *address_server_arg,
-                             Attributes const & attr)
+TAO_ECG_Mcast_Gateway::init (char const *address_server_arg, Attributes const & attr)
 {
   this->address_server_arg_.set (address_server_arg);
 

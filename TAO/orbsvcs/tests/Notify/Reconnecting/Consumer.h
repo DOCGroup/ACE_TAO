@@ -98,8 +98,7 @@ public:
   AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
   AnyPushConsumer_i& operator= (AnyPushConsumer_i&&) = delete;
 
-  void offer_change (CosNotification::EventTypeSeq const& added,
-                     CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push (CORBA::Any const& data) override;
 

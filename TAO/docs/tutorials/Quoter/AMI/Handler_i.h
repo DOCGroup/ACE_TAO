@@ -12,9 +12,7 @@ public:
   Single_Query_Stock_Handler_i &operator= (Single_Query_Stock_Handler_i const &) = delete;
   Single_Query_Stock_Handler_i &operator= (Single_Query_Stock_Handler_i &&) = delete;
 
-  void get_price_and_names (CORBA::Double ami_return_val,
-                            char const *symbol,
-                            char const *full_name) override;
+  void get_price_and_names (CORBA::Double ami_return_val, char const *symbol, char const *full_name) override;
 
   void get_price_and_names_excep (::Messaging::ExceptionHolder *) override;
 

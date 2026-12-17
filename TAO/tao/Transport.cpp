@@ -2678,8 +2678,7 @@ TAO_Transport::process_queue_head (TAO_Resume_Handle &rh)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::process_queue_head, %u enqueued\n"),
-         this->id (),
-         static_cast<unsigned int> (this->incoming_message_queue_.queue_length ())));
+         this->id (), static_cast<unsigned int> (this->incoming_message_queue_.queue_length ())));
     }
 
   // See if  message in queue ...

@@ -96,14 +96,12 @@ void TAO_CSD_POA::poa_deactivated_hook ()
   this->sds_proxy_->poa_deactivated_event ();
 }
 
-void TAO_CSD_POA::servant_activated_hook (PortableServer::Servant servant,
-                                          PortableServer::ObjectId const &oid)
+void TAO_CSD_POA::servant_activated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid)
 {
   this->sds_proxy_->servant_activated_event (servant, oid);
 }
 
-void TAO_CSD_POA::servant_deactivated_hook (PortableServer::Servant servant,
-                                 PortableServer::ObjectId const &oid)
+void TAO_CSD_POA::servant_deactivated_hook (PortableServer::Servant servant, PortableServer::ObjectId const &oid)
 {
   this->sds_proxy_->servant_deactivated_event (servant, oid);
 }

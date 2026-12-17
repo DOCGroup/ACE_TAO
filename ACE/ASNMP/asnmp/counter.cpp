@@ -23,8 +23,7 @@
 #include "asnmp/counter.h"
 #include <memory>
 
-Counter32::Counter32 (unsigned long i)
-  : SnmpUInt32 (i)
+Counter32::Counter32 (unsigned long i) : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_CNTR32;
 }

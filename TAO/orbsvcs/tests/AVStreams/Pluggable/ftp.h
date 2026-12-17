@@ -53,8 +53,7 @@ protected:
   FTP_Client_Callback callback_;
 };
 
-using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<
-  FTP_Client_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
+using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<FTP_Client_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
 
 /// Client application that streams file data to the server.
 class Client

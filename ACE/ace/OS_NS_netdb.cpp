@@ -365,8 +365,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
             {
               host = &entry;
               entry.h_length = sizeof (in_addr);
-              entry.h_addr_list = reinterpret_cast<char **> (
-                buffer + sizeof (in_addr));
+              entry.h_addr_list = reinterpret_cast<char **> (buffer + sizeof (in_addr));
               entry.h_addr_list[0] = buffer;
               entry.h_addr_list[1] = nullptr;
               break;
@@ -389,8 +388,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
 # endif
 
   ACE_ALLOCATOR_RETURN (*result,
-                        static_cast<addrinfo *> (
-                          ACE_ALLOC calloc (n, sizeof (addrinfo))),
+                        static_cast<addrinfo *> (ACE_ALLOC calloc (n, sizeof (addrinfo))),
                         EAI_MEMORY);
 
   sockaddr_in *const addr_storage =
@@ -491,16 +489,14 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 int
 ACE_OS::netdb_acquire ()
 {
-  return ACE_OS::thread_mutex_lock (static_cast<ACE_thread_mutex_t *> (
-    ACE_OS_Object_Manager::preallocated_object[
+  return ACE_OS::thread_mutex_lock (static_cast<ACE_thread_mutex_t *> (ACE_OS_Object_Manager::preallocated_object[
       ACE_OS_Object_Manager::ACE_OS_MONITOR_LOCK]));
 }
 
 int
 ACE_OS::netdb_release ()
 {
-  return ACE_OS::thread_mutex_unlock (static_cast<ACE_thread_mutex_t *> (
-    ACE_OS_Object_Manager::preallocated_object[
+  return ACE_OS::thread_mutex_unlock (static_cast<ACE_thread_mutex_t *> (ACE_OS_Object_Manager::preallocated_object[
       ACE_OS_Object_Manager::ACE_OS_MONITOR_LOCK]));
 }
 

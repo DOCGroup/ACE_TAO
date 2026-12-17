@@ -25,8 +25,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
 }
 
 void
-test_i::method (CORBA::ULong work,
-                char const *iteration)
+test_i::method (CORBA::ULong work, char const *iteration)
 {
   // Get the ORB_Core's TSS resources.
   TAO_ORB_Core_TSS_Resources * const tss =

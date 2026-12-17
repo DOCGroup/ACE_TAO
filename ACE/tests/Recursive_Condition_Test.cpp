@@ -326,9 +326,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_Time_Value timeout =
     ACE_OS::gettimeofday() + ACE_Time_Value (1, 0);
 
-  if (-1 == timer_queue.schedule (std::addressof (handler),
-                                  std::addressof (timer_queue),
-                                  timeout))
+  if (-1 == timer_queue.schedule (std::addressof (handler), std::addressof (timer_queue), timeout))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("schedule")));
       ++status;

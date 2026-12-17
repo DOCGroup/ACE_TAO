@@ -18,8 +18,7 @@ bool
 TAO_FILE_Parser::match_prefix (char const *ior_string) const
 {
   return (std::strncmp (ior_string,
-                        ::file_prefix,
-                        sizeof (::file_prefix) - 1) == 0);
+                        ::file_prefix, sizeof (::file_prefix) - 1) == 0);
 }
 
 CORBA::Object_ptr

@@ -50,8 +50,7 @@ ACE_ATM_Connector::connect (ACE_ATM_Stream &new_stream,
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ATM_Connector(connect): set QoS parameters\n")));
 
   ACE_HANDLE s = new_stream.get_handle();
-  struct sockaddr_atm *saddr =
-    static_cast<struct sockaddr_atm *> (remote_sap.get_addr ());
+  struct sockaddr_atm *saddr = static_cast<struct sockaddr_atm *> (remote_sap.get_addr ());
   ACE_QoS cqos = options.get_qos();
 
   ACE_QoS_Params qos_params = ACE_QoS_Params(0,
@@ -83,10 +82,8 @@ ACE_ATM_Connector::connect (ACE_ATM_Stream &new_stream,
 
   ACE_HANDLE handle = new_stream.get_handle();
   ATM_QoS qos =options.get_qos();
-  ATM_Addr *local_addr =
-    static_cast<ATM_Addr *> (local_sap.get_addr ());
-  ATM_Addr *remote_addr =
-    static_cast<ATM_Addr *> (remote_sap.get_addr ());
+  ATM_Addr *local_addr = static_cast<ATM_Addr *> (local_sap.get_addr ());
+  ATM_Addr *remote_addr = static_cast<ATM_Addr *> (remote_sap.get_addr ());
 
   if (ACE_OS::setsockopt(handle,
                          SOL_ATM,
@@ -107,8 +104,7 @@ ACE_ATM_Connector::connect (ACE_ATM_Stream &new_stream,
   }
 
   int result = ACE_OS::connect(handle,
-                               reinterpret_cast<struct sockaddr *> (
-                                 &remote_addr->sockaddratmsvc),
+                               reinterpret_cast<struct sockaddr *> (&remote_addr->sockaddratmsvc),
                                sizeof( remote_addr->sockaddratmsvc));
 
   if ( result != 0 )

@@ -43,8 +43,7 @@ TAO_Notify_StructuredProxyPushConsumer::connect_structured_push_supplier (CosNot
 }
 
 void
-TAO_Notify_StructuredProxyPushConsumer::push_structured_event (
-  CosNotification::StructuredEvent const &notification)
+TAO_Notify_StructuredProxyPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == true
@@ -94,8 +93,7 @@ TAO_Notify_StructuredProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_StructuredProxyPushConsumer::load_attrs (
-  TAO_Notify::NVPList const &attrs)
+TAO_Notify_StructuredProxyPushConsumer::load_attrs (TAO_Notify::NVPList const &attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
@@ -104,8 +102,7 @@ TAO_Notify_StructuredProxyPushConsumer::load_attrs (
     CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
     try
     {
-      CosNotifyComm::StructuredPushSupplier_var ps =
-        CosNotifyComm::StructuredPushSupplier::_nil ();
+      CosNotifyComm::StructuredPushSupplier_var ps = CosNotifyComm::StructuredPushSupplier::_nil ();
       if ( ior.length() > 0 )
       {
         CORBA::Object_var const obj = orb->string_to_object (ior.c_str ());

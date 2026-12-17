@@ -231,8 +231,7 @@ TestHandler::handle_exception (ACE_HANDLE)
   return 0;
 }
 
-void
-TestHandler::start ()
+void TestHandler::start ()
 {
   this->orb_->orb_core ()->reactor ()->notify (this);
 }

@@ -2,8 +2,7 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 
 /// Task that runs the client in a separate thread.
-class Client_Task
-  : public ACE_Task_Base
+class Client_Task : public ACE_Task_Base
 {
 public:
   Client_Task (CORBA::ORB_ptr corb,
@@ -16,10 +15,7 @@ public:
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
 
-  CORBA::Object_ptr make_iogr (
-    char const *domain_id,
-    CORBA::ULongLong group_id,
-    CORBA::ULong group_version);
+  CORBA::Object_ptr make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version);
 
   /// Thread entry point
   int svc () override;

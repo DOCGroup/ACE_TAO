@@ -984,8 +984,7 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (
-                        ACE_Allocator::instance ()->malloc (total_tuples *
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
                                                             sizeof (iovec))),
                         -1);
 # else
@@ -1809,8 +1808,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (
-                        ACE_Allocator::instance ()->malloc (total_tuples *
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
                                                             sizeof (iovec))),
                         -1);
 # else
@@ -2671,19 +2669,11 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   int n = 0;
   if (is_tli)
     {
-      n = ACE_OS::select (wr_handles.select_width (),
-                          rd_handles,
-                          wr_handles,
-                          0,
-                          timeout);
+      n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, 0, timeout);
     }
   else
     {
-      n = ACE_OS::select (wr_handles.select_width (),
-                          0,
-                          wr_handles,
-                          0,
-                          timeout);
+      n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, 0, timeout);
     }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
@@ -2752,8 +2742,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
       int sock_err = 0;
       int sock_err_len = sizeof (sock_err);
       int const sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
-                                            reinterpret_cast<char *> (&sock_err),
-                                            &sock_err_len);
+                                            reinterpret_cast<char *> (&sock_err), &sock_err_len);
       if (sockopt_ret < 0)
         {
           h = ACE_INVALID_HANDLE;

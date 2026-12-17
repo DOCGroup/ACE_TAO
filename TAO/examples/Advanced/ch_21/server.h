@@ -92,15 +92,11 @@ public:
     // CORBA operations
     CCS::Controller::ThermometerSeq* list () override;
     void find (CCS::Controller::SearchSeq& slist) override;
-    void change (CCS::Controller::ThermostatSeq const& tlist,
-                 CORBA::Short delta) override;
+    void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
 
-    CCS::Thermometer_ptr create_thermometer (CCS::AssetType anum,
-                                             char const *loc) override;
+    CCS::Thermometer_ptr create_thermometer (CCS::AssetType anum, char const *loc) override;
 
-    CCS::Thermostat_ptr create_thermostat (CCS::AssetType anum,
-                                           char const *loc,
-                                           CCS::TempType temp) override;
+    CCS::Thermostat_ptr create_thermostat (CCS::AssetType anum, char const *loc, CCS::TempType temp) override;
 
     Controller_impl(PortableServer::POA_ptr poa,
                     char const *            asset_file);
@@ -129,8 +125,7 @@ private:
     /// devices by location and model string.
     class StrFinder {
     public:
-        StrFinder (CCS::Controller::SearchCriterion sc,
-                   char const *str)
+        StrFinder (CCS::Controller::SearchCriterion sc, char const *str)
           : m_sc (sc), m_str (str) {}
         bool operator() (CCS::AssetType anum) const
         {

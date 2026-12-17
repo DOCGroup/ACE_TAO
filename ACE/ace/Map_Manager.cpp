@@ -546,8 +546,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
 
   // Allocate new memory.
   ACE_ALLOCATOR_RETURN (temp,
-                        static_cast<ENTRY *> (
-                          this->allocator_->malloc (new_size * sizeof (ENTRY))),
+                        static_cast<ENTRY *> (this->allocator_->malloc (new_size * sizeof (ENTRY))),
                         -1);
 
   ACE_UINT32 copied_occupied {};
@@ -697,8 +696,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::dump () const
 {
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("total_size_ = %u"),
-                 this->total_size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("total_size_ = %u"), this->total_size_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %u"),
                  this->cur_size_));
   this->allocator_->dump ();

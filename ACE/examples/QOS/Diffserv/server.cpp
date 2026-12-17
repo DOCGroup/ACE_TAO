@@ -130,8 +130,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Establish call backs and socket names.
-  u_short const port = argc > 1 ? ACE_OS::atoi (argv[1])
-                                : ACE_DEFAULT_SERVER_PORT;
+  u_short const port = argc > 1 ? ACE_OS::atoi (argv[1]) : ACE_DEFAULT_SERVER_PORT;
 
   if (argc >= 3)
     {

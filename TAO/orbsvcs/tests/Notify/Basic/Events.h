@@ -30,8 +30,7 @@ public:
 
   /// @name StructuredPushConsumer operations
   /// @{
-  void push_structured_event (
-      CosNotification::StructuredEvent const &notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
   /// @}
 
 protected:

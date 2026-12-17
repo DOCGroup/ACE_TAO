@@ -46,8 +46,7 @@ public:
 
   CORBA::WChar wchar_from_server (CORBA::Short key) override;
 
-  CORBA::Boolean wstring_to_server (CORBA::WChar const *test,
-                                    CORBA::Short key) override;
+  CORBA::Boolean wstring_to_server (CORBA::WChar const *test, CORBA::Short key) override;
 
   CORBA::WChar *wstring_from_server (CORBA::Short key) override;
 
@@ -56,27 +55,22 @@ public:
 
   interop::warray_slice *warray_from_server (CORBA::Short key) override;
 
-  CORBA::Boolean wstruct_to_server (interop::wstruct const &test,
-                                    CORBA::Short key) override;
+  CORBA::Boolean wstruct_to_server (interop::wstruct const &test, CORBA::Short key) override;
 
   interop::wstruct *wstruct_from_server (CORBA::Short key) override;
 
-  CORBA::Boolean wstructseq_to_server (interop::wstructseq const &test,
-                                       CORBA::Short key) override;
+  CORBA::Boolean wstructseq_to_server (interop::wstructseq const &test, CORBA::Short key) override;
 
   interop::wstructseq *wstructseq_from_server (CORBA::Short key) override;
 
-  CORBA::Boolean wunion_to_server (interop::wunion const &test,
-                                   CORBA::Short key) override;
+  CORBA::Boolean wunion_to_server (interop::wunion const &test, CORBA::Short key) override;
 
-  interop::wunion *wunion_from_server (CORBA::Short key,
-                                      interop::wchar_types type) override;
+  interop::wunion *wunion_from_server (CORBA::Short key, interop::wchar_types type) override;
 
   CORBA::Boolean any_to_server (CORBA::Any const &test,
                                 CORBA::Short key) override;
 
-  CORBA::Any *any_from_server (CORBA::Short key,
-                               interop::wchar_types type) override;
+  CORBA::Any *any_from_server (CORBA::Short key, interop::wchar_types type) override;
 
   CORBA::Any *any_echo (CORBA::Any const &test) override;
 

@@ -117,8 +117,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::ACE_Async_Timer_Queue_Adapter (ACE_Sig_
                      this->mask_,
                      SA_RESTART);
 
-  if (this->sig_handler_.register_handler (SIGALRM, this,
-                                           std::addressof (sa)) == -1)
+  if (this->sig_handler_.register_handler (SIGALRM, this, std::addressof (sa)) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
@@ -167,8 +166,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::handle_signal (int signum, siginfo_t *,
 }
 
 template<class TQ, class TYPE>
-ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager *tm,
-                                                                    TQ *timer_queue)
+ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager *tm, TQ *timer_queue)
   : ACE_Task_Base (tm),
     timer_queue_ (timer_queue),
     owned_timer_queue_ (),

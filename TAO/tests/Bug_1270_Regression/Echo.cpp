@@ -5,8 +5,7 @@
 #include "Echo.h"
 #include "ace/OS_NS_unistd.h"
 
-Echo::Echo (CORBA::ORB_ptr orb,
-            int abort_counter)
+Echo::Echo (CORBA::ORB_ptr orb, int abort_counter)
   : orb_ (CORBA::ORB::_duplicate (orb))
   , abort_counter_(abort_counter)
 {

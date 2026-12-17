@@ -21,9 +21,7 @@ class Widget_Part_Factory
 public:
   /// Create an instance of a widget part. Ownership of the newly created
   /// object is transferred to the caller.
-  static std::unique_ptr<Widget_Part> create_widget_part (Widget *owner,
-                                                          char const *name,
-                                                          int size);
+  static std::unique_ptr<Widget_Part> create_widget_part (Widget *owner, char const *name, int size);
 };
 
 #endif /* WIDGET_PART_FACTORY_H */

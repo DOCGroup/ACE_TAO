@@ -27,8 +27,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
       this->orb_manager_.init (command_line.get_argc (), command_line.get_TCHAR_argv ());
 
       CORBA::ORB_var const orb = this->orb_manager_.orb ();
-      PortableServer::POAManager_var const poa_manager =
-        this->orb_manager_.poa_manager ();
+      PortableServer::POAManager_var const poa_manager = this->orb_manager_.poa_manager ();
 
       poa_manager->activate ();
 
@@ -36,8 +35,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
       // initialize the scheduler implementation so that we know which
       // type of scheduler to use.
 
-      int const result =
-        this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ());
+      int const result = this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ());
       if (result < 0)
       {
         return result;

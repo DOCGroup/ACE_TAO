@@ -59,8 +59,7 @@ public:
 
   /// Matches two event headers.
   /// @todo Should we strategize the algorithm used to match headers?
-  static int matches (RtecEventComm::EventHeader const &rhs,
-                      RtecEventComm::EventHeader const &lhs);
+  static int matches (RtecEventComm::EventHeader const &rhs, RtecEventComm::EventHeader const &lhs);
 
   using value_type = TAO_EC_Filter *;
   using const_value_type = TAO_EC_Filter * const;
@@ -88,8 +87,7 @@ public:
    * event.  Then, why is this not enforced by the interface by having
    * EC_ProxyPushSupplier take an event rather than a set?
    */
-  virtual int filter (RtecEventComm::EventSet const &event,
-                      TAO_EC_QOS_Info& qos_info) = 0;
+  virtual int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) = 0;
   virtual int filter_nocopy (RtecEventComm::EventSet& event,
                              TAO_EC_QOS_Info& qos_info) = 0;
 
@@ -99,8 +97,7 @@ public:
    * Notice that there are two versions of the method, if the event is
    * not const then filter can take ownership of the event.
    */
-  virtual void push (RtecEventComm::EventSet const &event,
-                     TAO_EC_QOS_Info& qos_info) = 0;
+  virtual void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) = 0;
   virtual void push_nocopy (RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) = 0;
 
@@ -132,8 +129,7 @@ public:
    * configurations that do no require scheduling the recursion stops
    * fairly soon.
    */
-  virtual int add_dependencies (RtecEventComm::EventHeader const &header,
-                                TAO_EC_QOS_Info const &qos_info) = 0;
+  virtual int add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &qos_info) = 0;
 
   /**
    * Obtain the QOS information for this filter, the default

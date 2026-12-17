@@ -42,9 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 
 CORBA::Object_ptr
 make_iogr (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
-           char const *domain_id,
-           CORBA::ULongLong group_id,
-           CORBA::ULong group_version,
+           char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version,
            CORBA::Object_ptr ref)
 {
   FT::TagFTGroupTaggedComponent ft_tag_component {};

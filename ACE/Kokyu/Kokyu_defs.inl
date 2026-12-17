@@ -52,8 +52,7 @@ ConfigInfo::ConfigInfo () = default;
 
 //to satisfy ACE_Array<ConfigInfo>
 ACE_INLINE
-bool operator != (Kokyu::ConfigInfo const &lhs,
-                  Kokyu::ConfigInfo const &rhs)
+bool operator != (Kokyu::ConfigInfo const &lhs, Kokyu::ConfigInfo const &rhs)
 {
   return (lhs.preemption_priority_ != rhs.preemption_priority_ ||
           lhs.thread_priority_ != rhs.thread_priority_ ||

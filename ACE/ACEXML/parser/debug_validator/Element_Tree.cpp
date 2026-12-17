@@ -39,8 +39,7 @@ void
 ACEXML_Element_Tree_List_Node::dump ()
 {
   ACEXML_Element_Tree_Node *ptr = this->head_.get ();
-  ACEXML_Char const *separator =
-    (this->type_ == LIST_TYPE::SEQUENCE) ? ACE_TEXT (" , ") : ACE_TEXT (" | ");
+  ACEXML_Char const *separator = (this->type_ == LIST_TYPE::SEQUENCE) ? ACE_TEXT (" , ") : ACE_TEXT (" | ");
 
   cout << "(";
 

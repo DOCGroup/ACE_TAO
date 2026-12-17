@@ -175,8 +175,7 @@ char const *Counter64::to_string ()
   if ( high() != 0 )
     {
       std::snprintf (output_buffer, sizeof output_buffer, "0x%X%08X",
-                     static_cast<unsigned int> (high()),
-                     static_cast<unsigned int> (low()));
+                     static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
     }
   else
   {

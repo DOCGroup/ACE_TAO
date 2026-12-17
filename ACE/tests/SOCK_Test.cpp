@@ -136,8 +136,7 @@ server (void *arg)
   char buf[BUFSIZ];
   char const *t = ACE_ALPHABET;
 
-  int result = ACE::handle_read_ready (peer_acceptor->get_handle (),
-                                       std::addressof (tv));
+  int result = ACE::handle_read_ready (peer_acceptor->get_handle (), std::addressof (tv));
 
   ACE_TEST_ASSERT (tv == def_timeout);
 

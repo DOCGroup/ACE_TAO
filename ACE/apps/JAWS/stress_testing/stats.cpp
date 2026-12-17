@@ -65,8 +65,7 @@ Stats::output ()
       tavg += this->throughput_[i];
       lavg += this->latency_[i];
     }
-  std::cout << " " << tavg / this->thread_count_ << " "
-       << lavg / this->thread_count_ << " " << max;
+  std::cout << " " << tavg / this->thread_count_ << " " << lavg / this->thread_count_ << " " << max;
 }
 
 void

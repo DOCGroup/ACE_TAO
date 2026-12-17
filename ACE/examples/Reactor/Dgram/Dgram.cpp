@@ -50,8 +50,7 @@ public:
   /// @{
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
-  int handle_timeout (ACE_Time_Value const &tv,
-                      void const *arg = nullptr) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
   /// @}

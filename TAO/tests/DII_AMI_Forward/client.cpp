@@ -71,8 +71,7 @@ do_primary_test (CORBA::Object_var const &server,
     }
 }
 
-int
-do_shutdown_test (CORBA::Object_var const &server)
+int do_shutdown_test (CORBA::Object_var const &server)
 {
   ACE_DEBUG ((LM_DEBUG, "[client] invoking shutdown on the server\n"));
   try
@@ -108,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const server =
         orb->string_to_object (options.ior.c_str ());
 
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root =
         PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var const pm = root->the_POAManager ();

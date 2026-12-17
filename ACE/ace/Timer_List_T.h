@@ -119,16 +119,14 @@ public:
    * ACE_Time_Value::zero, the timer will become a non-rescheduling
    * timer.  Returns 0 if successful, -1 if not.
    */
-  int reset_interval (long timer_id,
-                      ACE_Time_Value const &interval) override;
+  int reset_interval (long timer_id, ACE_Time_Value const &interval) override;
 
   /**
    * Cancel all timers associated with @a type.  If @a dont_call_handle_close
    * is 0 then the @a functor will be invoked.  Returns the number of timers
    * cancelled.
    */
-  int cancel (TYPE const &type,
-              int dont_call_handle_close = 1) override;
+  int cancel (TYPE const &type, int dont_call_handle_close = 1) override;
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
@@ -139,9 +137,7 @@ public:
    * 0 then the @c functor will be invoked.  Returns 1 if cancellation
    * succeeded and 0 if the @a timer_id wasn't found.
    */
-  int cancel (long timer_id,
-              void const **act = nullptr,
-              int dont_call_handle_close = 1) override;
+  int cancel (long timer_id, void const **act = nullptr, int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.

@@ -1,8 +1,7 @@
 #include "Analyzer.h"
 
 /// Test main().
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -1191,8 +1190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from truncted any (no truncation allowed)\n"));
       try
         {
-          DynamicAny::DynAny_var const dany_without_truncation (
-            analyzer.DynAny_NoTrunc (myAny_trunc));
+          DynamicAny::DynAny_var const dany_without_truncation (analyzer.DynAny_NoTrunc (myAny_trunc));
           ACE_DEBUG ((LM_DEBUG, "..%N:%l FAILED, obtained Dynamic any\n"));
           analyzer.analyze (dany_without_truncation.in ());
           return 1;

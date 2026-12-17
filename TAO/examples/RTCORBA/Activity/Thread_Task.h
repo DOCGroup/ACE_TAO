@@ -30,8 +30,7 @@ class Thread_Task : public Periodic_Task
   Thread_Task &operator= (Thread_Task &&) = delete;
 
   /// Activate thread(s).
-  int activate_task (ACE_Barrier *barrier,
-                     RTCORBA::PriorityMapping *priority_mapping) override;
+  int activate_task (ACE_Barrier *barrier, RTCORBA::PriorityMapping *priority_mapping) override;
 
  protected:
   /// task svc

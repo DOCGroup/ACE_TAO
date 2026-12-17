@@ -125,8 +125,7 @@ createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nth
   return pool_id;
 }
 
-RTCORBA::RTORB_var
-getRTORB (CORBA::ORB_ptr orb, char const *id)
+RTCORBA::RTORB_var getRTORB (CORBA::ORB_ptr orb, char const *id)
 {
   CORBA::Object_var const obj = orb->resolve_initial_references ("RTORB");
   RTCORBA::RTORB_var rtorb = RTCORBA::RTORB::_narrow (obj.in ());
@@ -139,8 +138,7 @@ getRTORB (CORBA::ORB_ptr orb, char const *id)
   return rtorb;
 }
 
-PortableServer::POA_var
-getRootPoa (CORBA::ORB_ptr orb, char const *id)
+PortableServer::POA_var getRootPoa (CORBA::ORB_ptr orb, char const *id)
 {
   CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
@@ -203,8 +201,7 @@ removeServant (
               id));
 }
 
-void
-shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
+void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 {
   orb->shutdown (true);
   ACE_DEBUG ((LM_DEBUG,
@@ -217,8 +214,7 @@ shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
               orbid));
 }
 
-int
-write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
+int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
   std::unique_ptr<FILE, int (*) (FILE *)> output_file (
     ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);

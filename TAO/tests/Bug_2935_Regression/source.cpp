@@ -6,8 +6,7 @@
 
 // A ThreeTier client that calls tick and/or tock
 
-void
-eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
+void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
 {
   for (int marg = argp; marg + how_many < argc; ++marg)
     {

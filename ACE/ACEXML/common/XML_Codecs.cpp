@@ -5,8 +5,7 @@
 #include <new>
 
 ACEXML_Char*
-ACEXML_Base64::encode (ACEXML_Char const * input,
-                       size_t* output_len)
+ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
 {
   if (input == nullptr)
     {
@@ -52,8 +51,7 @@ ACEXML_Base64::encode (ACEXML_Char const * input,
 }
 
 ACEXML_Char*
-ACEXML_Base64::decode (ACEXML_Char const * input,
-                       size_t* output_len)
+ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
 {
   if (input == nullptr)
     {

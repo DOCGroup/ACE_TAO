@@ -7,8 +7,7 @@
 ACEXML_LocatorImpl::ACEXML_LocatorImpl ()
 = default;
 
-ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId,
-                                        ACEXML_Char const *publicId)
+ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char const *publicId)
   : publicId_ (publicId ? ACE::strnew (publicId) : nullptr),
     systemId_ (systemId ? ACE::strnew (systemId) : nullptr)
 {

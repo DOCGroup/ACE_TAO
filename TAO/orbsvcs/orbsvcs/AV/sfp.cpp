@@ -413,10 +413,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       "frag_number = %u, frag_size = %u,source_id  = %u sequnce_num = %u\n",
-                      fragment.frag_number,
-                      fragment.frag_sz,
-                      fragment.source_id,
-                      fragment.sequence_num));
+                      fragment.frag_number,fragment.frag_sz,fragment.source_id,fragment.sequence_num));
     }
 
   if (fragment.frag_sz < fragment_len)

@@ -459,9 +459,7 @@ TAO_Dynamic_Property::~TAO_Dynamic_Property () = default;
 
 CosTradingDynamic::DynamicProp*
 TAO_Dynamic_Property::
-construct_dynamic_prop (char const *name,
-                        CORBA::TypeCode_ptr returned_type,
-                        CORBA::Any const& extra_info)
+construct_dynamic_prop (char const *name, CORBA::TypeCode_ptr returned_type, CORBA::Any const& extra_info)
 {
   ACE_UNUSED_ARG (name);
 
@@ -915,8 +913,7 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
 
   CORBA::ULong i {};
   for (; i < policy_seq.length (); ++i)
-    if (std::strcmp (policy_seq[i].name,
-                     POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
+    if (std::strcmp (policy_seq[i].name, POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
       {
         policy_seq[i].value <<= follow_option;
         break;
@@ -1358,8 +1355,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
             {
               // Determine if this property name is found in the set
               // of modifiable properties for the type being considered.
-              CORBA::String_var prop_name (
-                static_cast<char const*> (offer->properties[i].name));
+              CORBA::String_var prop_name (static_cast<char const*> (offer->properties[i].name));
               if (find_string (this->not_mod_props_, prop_name) == -1)
                 {
                   insert_string (this->limits_, use_mods);

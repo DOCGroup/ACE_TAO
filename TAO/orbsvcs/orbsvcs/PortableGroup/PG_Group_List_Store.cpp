@@ -19,8 +19,7 @@ namespace TAO
   class PG_Group_List_Store_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    PG_Group_List_Store_File_Guard (PG_Group_List_Store &list_store,
-                                    Method_Type const method_type);
+    PG_Group_List_Store_File_Guard (PG_Group_List_Store &list_store, Method_Type const method_type);
 
     ~PG_Group_List_Store_File_Guard () noexcept(false) override;
 
@@ -87,8 +86,7 @@ TAO::PG_Group_List_Store_File_Guard::~PG_Group_List_Store_File_Guard () noexcept
 }
 
 void
-TAO::PG_Group_List_Store_File_Guard::set_object_last_changed (
-  time_t const &time)
+TAO::PG_Group_List_Store_File_Guard::set_object_last_changed (time_t const &time)
 {
   list_store_.last_changed_ = time;
 }

@@ -265,9 +265,7 @@ Peer_Router<PH, PK>::init (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) initializing %s, file = %s, fd = %H, this = %@\n"),
-                      this->name (), addr.get_path_name (),
-                      pa.get_handle (),
-                      static_cast<void *> (this)));
+                      this->name (), addr.get_path_name (), pa.get_handle (), static_cast<void *> (this)));
         }
       else
         {

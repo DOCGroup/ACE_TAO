@@ -154,8 +154,7 @@ AMI_Primary_Replication_Strategy::replicate_request(
 }
 
 void
-AMI_Primary_Replication_Strategy::add_member(FTRT::ManagerInfo const &info,
-                                             CORBA::ULong object_group_ref_version)
+AMI_Primary_Replication_Strategy::add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version)
 {
   ACE_Auto_Event event;
   FtRtecEventChannelAdmin::EventChannelList const& backups =

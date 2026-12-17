@@ -684,9 +684,7 @@ ACE_Select_Reactor_Notify::open (ACE_Reactor_Impl *r,
       else
         {
           return this->select_reactor_->register_handler
-            (this->notification_pipe_.read_handle (),
-             this,
-             ACE_Event_Handler::READ_MASK);
+            (this->notification_pipe_.read_handle (), this, ACE_Event_Handler::READ_MASK);
         }
     }
   else

@@ -216,8 +216,7 @@ ACEXML_Mem_Map_Stream::grow_file_and_remap ()
   ssize_t bytes = 0;
   while (true)
     {
-      ssize_t const n = this->svc_handler_->peer ().recv (
-        buf, sizeof buf, 0, std::addressof (tv));
+      ssize_t const n = this->svc_handler_->peer ().recv (buf, sizeof buf, 0, std::addressof (tv));
       if (n < 0)
         {
           if (errno != EWOULDBLOCK)

@@ -25,8 +25,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::Exception::Exception (char const *repository_id,
-                             char const *local_name)
+CORBA::Exception::Exception (char const *repository_id, char const *local_name)
   : id_ (CORBA::string_dup (repository_id)),
     name_ (CORBA::string_dup (local_name))
 {

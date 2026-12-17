@@ -998,8 +998,7 @@ EC_Driver::decode_supplier_cookie (void* cookie) const
 }
 
 void
-EC_Driver::consumer_push (void*,
-                          RtecEventComm::EventSet const &)
+EC_Driver::consumer_push (void*, RtecEventComm::EventSet const &)
 {
 }
 

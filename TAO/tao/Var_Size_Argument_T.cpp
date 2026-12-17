@@ -49,8 +49,7 @@ TAO::In_Var_Size_Clonable_Argument_T<S,Insert_Policy>::clone ()
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::marshal (
-    TAO_OutputCDR &cdr)
+TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::marshal (TAO_OutputCDR &cdr)
 {
   return cdr << *this->x_;
 }
@@ -58,8 +57,7 @@ TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::marshal (
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   return cdr >> *this->x_;
 }
@@ -80,8 +78,7 @@ TAO::Inout_Var_Size_Argument_T<S,Insert_Policy>::interceptor_value (
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Out_Var_Size_Argument_T<S,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Out_Var_Size_Argument_T<S,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   this->x_ = new (std::nothrow) S;
   return cdr >> *this->x_;
@@ -103,8 +100,7 @@ TAO::Out_Var_Size_Argument_T<S,Insert_Policy>::interceptor_value (
 template<typename S,
          template <typename> class Insert_Policy>
 CORBA::Boolean
-TAO::Ret_Var_Size_Argument_T<S,Insert_Policy>::demarshal (
-    TAO_InputCDR & cdr)
+TAO::Ret_Var_Size_Argument_T<S,Insert_Policy>::demarshal (TAO_InputCDR & cdr)
 {
   S * tmp {};
   ACE_NEW_RETURN (tmp,

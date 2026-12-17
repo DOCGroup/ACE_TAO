@@ -382,8 +382,7 @@ TAO::unaliased_typecode (CORBA::TypeCode_ptr tc)
 /// Traits specializations for CORBA::TypeCode.
 namespace TAO
 {
-  ::CORBA::TypeCode_ptr
-  Objref_Traits<::CORBA::TypeCode>::duplicate (::CORBA::TypeCode_ptr p)
+  ::CORBA::TypeCode_ptr Objref_Traits<::CORBA::TypeCode>::duplicate (::CORBA::TypeCode_ptr p)
   {
     return CORBA::TypeCode::_duplicate (p);
   }

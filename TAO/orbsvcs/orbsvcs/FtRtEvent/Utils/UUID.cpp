@@ -113,9 +113,7 @@ UUID::from_string (char const *string_rep)
 static char const *table = "0123456789abcdef";
 
 inline char *
-bytes_to_hex (unsigned char const *bytes,
-              char *dest,
-              int len)
+bytes_to_hex (unsigned char const *bytes, char *dest, int len)
 {
   for (int i {}; i < len; ++i)
   {

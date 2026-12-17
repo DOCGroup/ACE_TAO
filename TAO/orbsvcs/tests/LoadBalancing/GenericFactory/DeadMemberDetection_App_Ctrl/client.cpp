@@ -48,10 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
   return 0;
 }
 
-static int
-dead_member_rr_test (CORBA::ORB_ptr orb,
-                     Client_Options const &options,
-                     Test::Basic_ptr direct_basic)
+static int dead_member_rr_test (CORBA::ORB_ptr orb, Client_Options const &options, Test::Basic_ptr direct_basic)
 {
   int status {};
 

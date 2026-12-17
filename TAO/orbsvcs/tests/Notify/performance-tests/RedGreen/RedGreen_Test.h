@@ -246,8 +246,7 @@ public:
 
   ~SlowConsumer () override = default;
 
-  void push_structured_event (
-      CosNotification::StructuredEvent const& notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 };
 
 /// A supplier for the RedGreen_Test example.

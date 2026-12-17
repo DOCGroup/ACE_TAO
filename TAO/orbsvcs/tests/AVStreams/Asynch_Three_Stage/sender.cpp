@@ -102,8 +102,7 @@ Sender::init (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-  this->connection_manager_.load_ep_addr (
-    ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
+  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
   // Open file to read.
   this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), "r"));

@@ -53,9 +53,7 @@ resolve_init (CORBA::ORB_ptr orb, char const *id)
 
 template<class T>
 typename T::_ptr_type
-resolve_name (
-    CosNaming::NamingContext_ptr nc,
-    CosNaming::Name const& name)
+resolve_name (CosNaming::NamingContext_ptr nc, CosNaming::Name const& name)
 {
     CORBA::Object_var obj;
     try {

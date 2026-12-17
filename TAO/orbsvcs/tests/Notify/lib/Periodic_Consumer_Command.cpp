@@ -10,8 +10,7 @@
 
 TAO_Notify_Tests_Periodic_Consumer_Command::TAO_Notify_Tests_Periodic_Consumer_Command () = default;
 
-TAO_Notify_Tests_Periodic_Consumer_Command::~TAO_Notify_Tests_Periodic_Consumer_Command ()
-  = default;
+TAO_Notify_Tests_Periodic_Consumer_Command::~TAO_Notify_Tests_Periodic_Consumer_Command () = default;
 
 char const *
 TAO_Notify_Tests_Periodic_Consumer_Command::get_name ()

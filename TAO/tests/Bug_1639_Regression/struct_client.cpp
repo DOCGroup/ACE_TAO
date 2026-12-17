@@ -6,8 +6,7 @@
 using namespace StructTest;
 using namespace DynamicAny;
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -22,8 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           throw;
         }
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const object = orb->resolve_initial_references ("DynAnyFactory");
 
       DynAnyFactory_var const factory =
         DynAnyFactory::_narrow (object.in ());
@@ -55,11 +53,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::TypeCode_var const tc_union_alias = any_union_alias.type ();
 
       std::cout << "Type Code of the struct: " << tc_struct->kind () << std::endl;
-      std::cout << "Type Code of the struct alias: "
-                << tc_struct_alias->kind () << std::endl;
+      std::cout << "Type Code of the struct alias: " << tc_struct_alias->kind () << std::endl;
       std::cout << "Type Code of the union: " << tc_union->kind () << std::endl;
-      std::cout << "Type Code of the union alias: "
-                << tc_union_alias->kind () << std::endl;
+      std::cout << "Type Code of the union alias: " << tc_union_alias->kind () << std::endl;
 
       // equal returns true only when the TypeCodes are exactly the same.
       if (tc_struct->equal (tc_struct_alias.in ()))

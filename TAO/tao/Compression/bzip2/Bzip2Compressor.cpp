@@ -13,9 +13,7 @@ Bzip2Compressor::Bzip2Compressor (
 }
 
 void
-Bzip2Compressor::compress (
-    ::Compression::Buffer const & source,
-    ::Compression::Buffer & target)
+Bzip2Compressor::compress (::Compression::Buffer const & source, ::Compression::Buffer & target)
 {
   // Ensure maximum is at least a bit bigger than input length.
   target.length (static_cast<CORBA::ULong> ((source.length () * 1.01) + 600));
@@ -50,9 +48,7 @@ Bzip2Compressor::decompress (
   unsigned int max_length = static_cast<unsigned int> (target.maximum ());
   int const retval = ::BZ2_bzBuffToBuffDecompress (
     reinterpret_cast<char *> (target.get_buffer ()),
-    &max_length,
-    reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())),
-    source.length (),
+    &max_length, reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())), source.length (),
     false,
     1);
 

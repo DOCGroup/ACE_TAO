@@ -4257,8 +4257,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       format_ptr = peer_fep->get_property_value ("Format");
       format_ptr.in () >>= temp_format;
       peer_format = CORBA::string_dup (temp_format);
-      if (std::strcmp (my_format.in (),
-                          peer_format.in ()) != 0)
+      if (std::strcmp (my_format.in (), peer_format.in ()) != 0)
       {
         return false;
       }
@@ -4395,9 +4394,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
 
   for (u_int j{}; j < this->protocol_addresses_.length (); ++j)
   {
-    if (std::strncmp (this->protocol_addresses_ [j],
-                      listen_protocol.in (),
-                      std::strlen (listen_protocol.in ())) == 0)
+    if (std::strncmp (this->protocol_addresses_ [j], listen_protocol.in (), std::strlen (listen_protocol.in ())) == 0)
       {
         // Now listen on that protocol.
         TAO_Forward_FlowSpec_Entry *entry;

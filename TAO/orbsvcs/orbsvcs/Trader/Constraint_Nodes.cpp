@@ -603,12 +603,10 @@ operator== (TAO_Literal_Constraint const& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = std::strcmp (static_cast<char const*> (left),
-                                  static_cast<char const*> (right)) == 0;
+      return_value = std::strcmp (static_cast<char const*> (left), static_cast<char const*> (right)) == 0;
       break;
     case TAO_DOUBLE:
-      return_value = ACE::is_equal (static_cast<CORBA::Double> (left),
-                                    static_cast<CORBA::Double> (right));
+      return_value = ACE::is_equal (static_cast<CORBA::Double> (left), static_cast<CORBA::Double> (right));
       break;
     case TAO_SIGNED:
       return_value = static_cast<CORBA::LongLong> (left) ==
@@ -619,8 +617,7 @@ operator== (TAO_Literal_Constraint const& left,
                      static_cast<CORBA::ULongLong> (right);
       break;
     case TAO_BOOLEAN:
-      return_value = static_cast<CORBA::Boolean> (left) ==
-                     static_cast<CORBA::Boolean> (right);
+      return_value = static_cast<CORBA::Boolean> (left) == static_cast<CORBA::Boolean> (right);
       break;
     }
 
@@ -638,12 +635,10 @@ operator< (TAO_Literal_Constraint const& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = std::strcmp (static_cast<char const*> (left),
-                                  static_cast<char const*> (right)) < 0;
+      return_value = std::strcmp (static_cast<char const*> (left), static_cast<char const*> (right)) < 0;
       break;
     case TAO_DOUBLE:
-      return_value = static_cast<CORBA::Double> (left) <
-                     static_cast<CORBA::Double> (right);
+      return_value = static_cast<CORBA::Double> (left) < static_cast<CORBA::Double> (right);
       break;
     case TAO_SIGNED:
       return_value = static_cast<CORBA::LongLong> (left) <
@@ -654,8 +649,7 @@ operator< (TAO_Literal_Constraint const& left,
                      static_cast<CORBA::ULongLong> (right);
       break;
     case TAO_BOOLEAN:
-      return_value = static_cast<CORBA::Boolean> (left) <
-                     static_cast<CORBA::Boolean> (right);
+      return_value = static_cast<CORBA::Boolean> (left) < static_cast<CORBA::Boolean> (right);
       break;
     }
 
@@ -673,12 +667,10 @@ operator> (TAO_Literal_Constraint const& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = std::strcmp (static_cast<char const*> (left),
-                                  static_cast<char const*> (right)) > 0;
+      return_value = std::strcmp (static_cast<char const*> (left), static_cast<char const*> (right)) > 0;
       break;
     case TAO_DOUBLE:
-      return_value = static_cast<CORBA::Double> (left) >
-                     static_cast<CORBA::Double> (right);
+      return_value = static_cast<CORBA::Double> (left) > static_cast<CORBA::Double> (right);
       break;
     case TAO_SIGNED:
       return_value = static_cast<CORBA::LongLong> (left) >
@@ -707,8 +699,7 @@ operator== (TAO::String_Manager const& left,
 
   if (static_cast<char const*> (right) != nullptr)
     {
-      result = std::strcmp (static_cast<char const*> (left),
-                            static_cast<char const*> (right)) == 0;
+      result = std::strcmp (static_cast<char const*> (left), static_cast<char const*> (right)) == 0;
     }
   return result;
 }
@@ -724,8 +715,7 @@ operator+ (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double const result = static_cast<CORBA::Double> (left) +
-                                     static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) + static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -756,8 +746,7 @@ operator- (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double const result = static_cast<CORBA::Double> (left) -
-                                     static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) - static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -788,8 +777,7 @@ operator* (TAO_Literal_Constraint const& left,
     {
     case TAO_DOUBLE:
       {
-        CORBA::Double const result = static_cast<CORBA::Double> (left) *
-                                     static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) * static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:
@@ -825,8 +813,7 @@ operator/ (TAO_Literal_Constraint const& left,
           return TAO_Literal_Constraint (CORBA::Double {});
         }
 
-        CORBA::Double const result = static_cast<CORBA::Double> (left) /
-                                     static_cast<CORBA::Double> (right);
+        CORBA::Double const result = static_cast<CORBA::Double> (left) / static_cast<CORBA::Double> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_SIGNED:

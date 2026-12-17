@@ -64,8 +64,7 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
     }
 
   // Get the Object references.
-  CORBA::Object_var object = this->orb_->string_to_object (
-    this->base_object_ref_.c_str ());
+  CORBA::Object_var object = this->orb_->string_to_object (this->base_object_ref_.c_str ());
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
     {
@@ -80,8 +79,7 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
       return false;
     }
 
-  object = this->orb_->string_to_object (
-    this->overridden_object_ref_.c_str ());
+  object = this->orb_->string_to_object (this->overridden_object_ref_.c_str ());
 
   if (!Policy_Verifier::check_reference (object.in (), "Invalid IOR file!\n"))
     {

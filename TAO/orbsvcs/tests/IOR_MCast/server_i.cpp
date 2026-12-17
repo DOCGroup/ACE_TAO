@@ -11,8 +11,7 @@
 #include <new>
 
 int
-Server_i::init (int &argc,
-                ACE_TCHAR **argv)
+Server_i::init (int &argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
   this->argv_ = argv;

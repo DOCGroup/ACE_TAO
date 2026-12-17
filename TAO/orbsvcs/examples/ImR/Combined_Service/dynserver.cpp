@@ -18,9 +18,7 @@ Long DynServer::get ()
 }
 
 namespace {
-  POA_ptr create_persistent_poa (char const *name,
-                                 POA_ptr root_poa,
-                                 POAManager_ptr poaman)
+  POA_ptr create_persistent_poa (char const *name, POA_ptr root_poa, POAManager_ptr poaman)
   {
     PolicyList policies (2);
     policies.length (2);

@@ -160,8 +160,7 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
         if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
           {
             ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %H: %p\n"),
-                               handle,
-                               ACE_TEXT ("resending")),
+                               handle, ACE_TEXT ("resending")),
                               -1);
           }
         this->timer_ = reactor ()->schedule_timer (this, nullptr, MAX_CLIENT_TIMEOUT);
@@ -357,11 +356,9 @@ int run_main(int, ACE_TCHAR *[])
   ACE_Reactor reactor (std::addressof (dp_reactor));
 
   // Bind acceptor to any port and then find out what the port was.
-  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (
-    std::addressof (reactor), ACE_NONBLOCK);
+  ACE_Acceptor<ServerSvcHandler, ACE_SOCK_Acceptor> acceptor (std::addressof (reactor), ACE_NONBLOCK);
   ACE_SOCK_Acceptor::PEER_ADDR server_addr;
-  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &),
-                     std::addressof (reactor)) == -1
+  if (acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &), std::addressof (reactor)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -378,8 +375,7 @@ int run_main(int, ACE_TCHAR *[])
                                             event_loop,
                                             std::addressof (reactor));
 
-  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (
-    std::addressof (reactor), ACE_NONBLOCK);
+  ACE_Connector<ClientSvcHandler, ACE_SOCK_CONNECTOR> connector (std::addressof (reactor), ACE_NONBLOCK);
   // Spin up clients to connect and iterate
   long i;
   for (i = 0; i < NrClients; ++i)

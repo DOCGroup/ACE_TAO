@@ -35,10 +35,7 @@ namespace ACE_SCTP
 {
 static std::list<hist_t> histograms;
 
-hist_t *histogram (std::string name,
-                   unsigned int num_bins,
-                   double first,
-                   double last)
+hist_t *histogram (std::string name, unsigned int num_bins, double first, double last)
 {
   hist_t hist;
   hist.name = std::move (name);

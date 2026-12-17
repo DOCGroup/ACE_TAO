@@ -34,8 +34,7 @@ INS_Locator::locate (char const *object_key)
 }
 
 void
-INS_Locator::async_locate (::IORTable::Locate_ResponseHandler handler,
-                           char const *object_key)
+INS_Locator::async_locate (::IORTable::Locate_ResponseHandler handler, char const *object_key)
 {
   ACE_ASSERT (object_key != nullptr);
 

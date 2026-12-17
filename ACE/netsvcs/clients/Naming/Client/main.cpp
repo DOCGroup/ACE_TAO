@@ -30,8 +30,7 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%d) %s\n"),
-                  i,
-                  new_args.argv ()[i]));
+                  i, new_args.argv ()[i]));
     }
 
   if (daemon.open (new_args.argc (),

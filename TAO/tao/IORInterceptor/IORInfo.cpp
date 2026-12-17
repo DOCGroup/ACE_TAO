@@ -51,9 +51,7 @@ TAO_IORInfo::add_ior_component (IOP::TaggedComponent const &component)
 }
 
 void
-TAO_IORInfo::add_ior_component_to_profile (
-    IOP::TaggedComponent const &component,
-    IOP::ProfileId profile_id)
+TAO_IORInfo::add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id)
 {
   this->check_validity ();
 
@@ -125,8 +123,7 @@ TAO_IORInfo::current_factory ()
 }
 
 void
-TAO_IORInfo::current_factory (
-    PortableInterceptor::ObjectReferenceFactory *current_factory)
+TAO_IORInfo::current_factory (PortableInterceptor::ObjectReferenceFactory *current_factory)
 {
   this->check_validity ();
 

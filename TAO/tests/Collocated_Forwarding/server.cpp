@@ -34,8 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[], bool &direct_collocation)
   return 0;
 }
 
-static void
-test_colocal (Collocated_ForwardRequestTest::test_ptr const server)
+static void test_colocal (Collocated_ForwardRequestTest::test_ptr const server)
 {
   CORBA::ULong number {};
   for (int i = 1; i <= 10; ++i)

@@ -48,8 +48,7 @@ public:
   Timer &operator= (Timer const &) = delete;
   Timer &operator= (Timer &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
   Test::Peer_var local_peer_ {};
@@ -138,16 +137,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Timer::Timer (Test::Peer_ptr local_peer,
-              Test::Peer_ptr remote_peer)
+Timer::Timer (Test::Peer_ptr local_peer, Test::Peer_ptr remote_peer)
   : local_peer_ (Test::Peer::_duplicate (local_peer))
   , remote_peer_ (Test::Peer::_duplicate (remote_peer))
 {
 }
 
 int
-Timer::handle_timeout (ACE_Time_Value const &,
-                       void const *)
+Timer::handle_timeout (ACE_Time_Value const &, void const *)
 {
   Test::Payload data;
   this->remote_peer_->callme (this->local_peer_.in (), 32, data);

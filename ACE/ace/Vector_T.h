@@ -121,8 +121,7 @@ public:
    *          class T will be used (for more detail, see the
    *          initialization clause for this parameter).
    */
-  void resize (size_t const new_size,
-               T const &t);
+  void resize (size_t const new_size, T const &t);
 
   /**
    * Appends a new element to the vector ("push back").  If the

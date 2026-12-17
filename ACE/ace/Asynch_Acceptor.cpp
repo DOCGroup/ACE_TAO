@@ -85,8 +85,7 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
       if (ACE_OS::setsockopt (this->listen_handle_,
                               SOL_SOCKET,
                               SO_REUSEADDR,
-                              reinterpret_cast<char const *> (
-                                std::addressof (one)),
+                              reinterpret_cast<char const *> (std::addressof (one)),
                               sizeof one) == -1)
         {
           ACE_Errno_Guard g (errno);
@@ -258,8 +257,7 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
       ACE_OS::setsockopt (result.accept_handle (),
                           SOL_SOCKET,
                           SO_UPDATE_ACCEPT_CONTEXT,
-                          reinterpret_cast<char *> (
-                            std::addressof (this->listen_handle_)),
+                          reinterpret_cast<char *> (std::addressof (this->listen_handle_)),
                           sizeof (this->listen_handle_)) == -1)
     {
       error = true;

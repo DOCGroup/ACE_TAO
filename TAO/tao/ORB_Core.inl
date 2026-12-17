@@ -269,8 +269,7 @@ TAO_ORB_Core::policy_manager ()
 ACE_INLINE TAO_ORB_Core_TSS_Resources*
 TAO_ORB_Core::get_tss_resources ()
 {
-  return ACE_TSS_GET (std::addressof (this->tss_resources_),
-                      TAO_ORB_Core_TSS_Resources);
+  return ACE_TSS_GET (std::addressof (this->tss_resources_),TAO_ORB_Core_TSS_Resources);
 }
 
 ACE_INLINE void *

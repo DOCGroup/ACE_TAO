@@ -116,8 +116,7 @@ Fixed_Priority_Scheduler::shutdown ()
 }
 
 FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
-Fixed_Priority_Scheduler::create_segment_scheduling_parameter (
-        FP_Scheduling::SegmentSchedulingParameter const & value)
+Fixed_Priority_Scheduler::create_segment_scheduling_parameter (FP_Scheduling::SegmentSchedulingParameter const & value)
 {
   FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
     segment_sched_param_policy;

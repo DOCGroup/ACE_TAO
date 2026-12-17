@@ -172,8 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "        in %:.%q sec\n",
                   count, options.expected,
                   maybe_lost_count, options.maybe_lost,
-                  runtime.sec (),
-                  static_cast<ACE_INT64> (runtime.usec ())));
+                  runtime.sec (), static_cast<ACE_INT64> (runtime.usec ())));
 
       root_poa->destroy (true, true);
 

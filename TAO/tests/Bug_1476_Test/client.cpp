@@ -252,8 +252,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Exception caught: %s\"%s\"\n",
-                  ex._name (),
-                  ex._rep_id ()));
+                  ex._name (), ex._rep_id ()));
       return 1;
     }
 

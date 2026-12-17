@@ -7,8 +7,7 @@ namespace TAO
 {
   namespace Transport
   {
-    Current_ORBInitializer_Base::Current_ORBInitializer_Base (
-      ACE_TCHAR const *id)
+    Current_ORBInitializer_Base::Current_ORBInitializer_Base (ACE_TCHAR const *id)
       : id_ (id)
     {
     }

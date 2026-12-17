@@ -1,8 +1,7 @@
 #include "test_i.h"
 #include "tao/Invocation_Utils.h"
 
-Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb, int num_exceptions_to_throw,
-                                  int raise_exception)
+Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb, int num_exceptions_to_throw, int raise_exception)
   : orb_ (CORBA::ORB::_duplicate (orb))
   , num_exceptions_to_throw_ (num_exceptions_to_throw)
   , num_exceptions_thrown_ {}

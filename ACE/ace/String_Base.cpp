@@ -123,8 +123,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
     {
       ACE_CHAR_T *temp {};
       ACE_ALLOCATOR (temp,
-                     static_cast<ACE_CHAR_T *> (
-                       this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))));
+                     static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))));
 
       if (this->buf_len_ != 0 && this->release_)
         {
@@ -208,8 +207,7 @@ ACE_String_Base<ACE_CHAR_T>::substring (
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s,
-                                     size_type slen)
+ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, size_type slen)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::append(const ACE_CHAR_T*, size_type)");
   if (slen > 0 && slen != npos)
@@ -229,8 +227,7 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s,
 
       ACE_ALLOCATOR_RETURN (t,
                             static_cast<ACE_CHAR_T *> (
-                              this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))),
-                            *this);
+                              this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
 
       // Copy memory from old string into new string.
       std::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));

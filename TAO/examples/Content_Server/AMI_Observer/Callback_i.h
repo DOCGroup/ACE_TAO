@@ -50,8 +50,7 @@ public:
 
   /// Receives the next @a chunk of the file.
   /// @a last_chunk indicates that no more chunks will follow.
-  void next_chunk (Web_Server::Chunk_Type const& chunk,
-                   CORBA::Boolean last_chunk) override;
+  void next_chunk (Web_Server::Chunk_Type const& chunk, CORBA::Boolean last_chunk) override;
 
   /// Set metadata associated with received data.
   void metadata (Web_Server::Metadata_Type const& metadata);

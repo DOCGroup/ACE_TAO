@@ -201,8 +201,7 @@ protected:
   /// Add a Parser name to the list of Parser names.
   int add_to_ior_parser_names (char const *);
 
-  void report_option_value_error (ACE_TCHAR const *option_name,
-                                  ACE_TCHAR const *option_value);
+  void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 
 protected:
   /// The type of data blocks that the ORB should use

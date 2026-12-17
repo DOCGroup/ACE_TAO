@@ -56,9 +56,7 @@ addtime(struct timeval *OrigTime, struct timeval *NewTime)
 
 
 void
-compdifftime(const struct timeval *EndTime,
-             const struct timeval *StartTime,
-             struct timeval *DiffTime)
+compdifftime(const struct timeval *EndTime, const struct timeval *StartTime, struct timeval *DiffTime)
 {
     struct timeval endtime = *EndTime;
 

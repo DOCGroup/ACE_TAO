@@ -148,9 +148,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Message queue.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue (max_queue);
 
-  if (thr_mgr.spawn (producer,
-                     static_cast<void *> (&msg_queue),
-                     THR_NEW_LWP | THR_DETACHED) == -1)
+  if (thr_mgr.spawn (producer, static_cast<void *> (&msg_queue), THR_NEW_LWP | THR_DETACHED) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), 1);
   }

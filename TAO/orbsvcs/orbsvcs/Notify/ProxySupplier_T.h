@@ -78,8 +78,7 @@ protected:
 
   virtual void lifetime_filter (CosNotifyFilter::MappingFilter_ptr lifetime_filter);
 
-  virtual CosNotification::EventTypeSeq *obtain_offered_types (
-    CosNotifyChannelAdmin::ObtainInfoMode mode);
+  virtual CosNotification::EventTypeSeq *obtain_offered_types (CosNotifyChannelAdmin::ObtainInfoMode mode);
 
   virtual void subscription_change (CosNotification::EventTypeSeq const &added,
                                     CosNotification::EventTypeSeq const &removed);

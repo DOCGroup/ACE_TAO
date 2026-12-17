@@ -238,10 +238,7 @@ Session::has_outfile () const
 }
 
 Session::Output_Stream
-Session::stream_for (Output_Stream oldstream,
-                     HostProcess *hp,
-                     const char *sub,
-                     const char *detail)
+Session::stream_for (Output_Stream oldstream, HostProcess *hp, const char *sub, const char *detail)
 {
   if (this->has_dir())
     {

@@ -39,8 +39,7 @@ TAO_EventPortDef_i::event_i ()
 }
 
 void
-TAO_EventPortDef_i::event (
-    CORBA::ComponentIR::EventDef_ptr event)
+TAO_EventPortDef_i::event (CORBA::ComponentIR::EventDef_ptr event)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -50,8 +49,7 @@ TAO_EventPortDef_i::event (
 }
 
 void
-TAO_EventPortDef_i::event_i (
-    CORBA::ComponentIR::EventDef_ptr event)
+TAO_EventPortDef_i::event_i (CORBA::ComponentIR::EventDef_ptr event)
 {
   this->repo_->config ()->remove_value (this->section_key_,
                                         ACE_TEXT ("base_type"));
@@ -81,8 +79,7 @@ TAO_EventPortDef_i::event_i (
 }
 
 CORBA::Boolean
-TAO_EventPortDef_i::is_a (
-    char const *event_id)
+TAO_EventPortDef_i::is_a (char const *event_id)
 {
   TAO_IFR_READ_GUARD_RETURN (false);
 
@@ -92,8 +89,7 @@ TAO_EventPortDef_i::is_a (
 }
 
 CORBA::Boolean
-TAO_EventPortDef_i::is_a_i (
-    char const *event_id)
+TAO_EventPortDef_i::is_a_i (char const *event_id)
 {
   ACE_TString holder;
   this->repo_->config ()->get_string_value (this->section_key_,

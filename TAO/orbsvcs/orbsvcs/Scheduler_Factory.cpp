@@ -181,8 +181,7 @@ ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming)
 }
 
 int
-ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming,
-                                   char const *name)
+ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming, char const *name)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
     {

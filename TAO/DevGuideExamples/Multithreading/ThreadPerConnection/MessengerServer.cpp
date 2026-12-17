@@ -76,8 +76,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-      std::cout << "IOR written to file "
-                << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()) << std::endl;
+      std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()) << std::endl;
     }
 
     // Accept requests from clients.

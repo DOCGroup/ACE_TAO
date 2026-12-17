@@ -247,10 +247,8 @@ TAO_Codeset_Manager_i::generate_service_context (TAO_Operation_Details &opd,
     {
       ACE_CString tcs_c_locale;
       ACE_CString tcs_w_locale;
-      ACE_Codeset_Registry::registry_to_locale (
-        codeset_cntx.char_data, tcs_c_locale, nullptr, nullptr);
-      ACE_Codeset_Registry::registry_to_locale (
-        codeset_cntx.wchar_data, tcs_w_locale, nullptr, nullptr);
+      ACE_Codeset_Registry::registry_to_locale (codeset_cntx.char_data, tcs_c_locale, nullptr, nullptr);
+      ACE_Codeset_Registry::registry_to_locale (codeset_cntx.wchar_data, tcs_w_locale, nullptr, nullptr);
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
                   ACE_TEXT ("generate_service_context, ")
@@ -328,9 +326,7 @@ TAO_Codeset_Manager_i::computeTCS (CONV_FRAME::CodeSetComponent const &remote,
   CONV_FRAME::CodeSetId const tcs = this->intersectionOf (remote, local);
   if (tcs == 0)
     {
-      if (ACE_Codeset_Registry::is_compatible (
-            local.native_code_set,
-            remote.native_code_set))
+      if (ACE_Codeset_Registry::is_compatible (local.native_code_set, remote.native_code_set))
         {
           return remote.native_code_set;
         }
@@ -441,8 +437,7 @@ int
 TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
                                  CONV_FRAME::CodeSetComponent& cs_comp)
 {
-  cs_comp.conversion_code_sets.length (
-    static_cast<CORBA::ULong> (cd.num_translators ()));
+  cs_comp.conversion_code_sets.length (static_cast<CORBA::ULong> (cd.num_translators ()));
 
   CORBA::ULong index {};
   for (TAO_Codeset_Descriptor::Translator_Node &tlist : cd.translators ())

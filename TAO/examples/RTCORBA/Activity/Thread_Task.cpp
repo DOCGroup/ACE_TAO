@@ -10,8 +10,7 @@
 #include "ace/Barrier.h"
 
 int
-Thread_Task::activate_task (ACE_Barrier *barrier,
-                            RTCORBA::PriorityMapping *priority_mapping)
+Thread_Task::activate_task (ACE_Barrier *barrier, RTCORBA::PriorityMapping *priority_mapping)
 {
   barrier_ = barrier;
 

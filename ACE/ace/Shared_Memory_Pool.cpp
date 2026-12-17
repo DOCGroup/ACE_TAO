@@ -62,9 +62,7 @@ ACE_Shared_Memory_Pool::in_use (ACE_OFF_T &offset,
 }
 
 int
-ACE_Shared_Memory_Pool::find_seg (void const * const searchPtr,
-                                  ACE_OFF_T &offset,
-                                  size_t &counter)
+ACE_Shared_Memory_Pool::find_seg (void const * const searchPtr, ACE_OFF_T &offset, size_t &counter)
 {
 #ifndef ACE_HAS_SYSV_IPC
   ACE_UNUSED_ARG (searchPtr);
@@ -149,9 +147,7 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
       st[counter].used_ = 1;
 
       void *address = static_cast<char *> (this->shm_addr_table_[0]) + offset;
-      void *shmem = ACE_OS::shmat (st[counter].shmid_,
-                                   static_cast<char *> (address),
-                                   0);
+      void *shmem = ACE_OS::shmat (st[counter].shmid_, static_cast<char *> (address), 0);
 
       if (shmem != address)
         {
@@ -222,9 +218,7 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
   void *address = static_cast<char *> (this->shm_addr_table_[0]) + offset;
   SHM_TABLE *st = reinterpret_cast<SHM_TABLE *> (this->shm_addr_table_[0]);
 
-  void *shmem = ACE_OS::shmat (st[counter].shmid_,
-                               static_cast<char *> (address),
-                               0);
+  void *shmem = ACE_OS::shmat (st[counter].shmid_, static_cast<char *> (address), 0);
 
   if (shmem != address)
     {

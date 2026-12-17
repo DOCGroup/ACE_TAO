@@ -24,8 +24,7 @@ Source_i::run ()
 
       ACE_DEBUG ((LM_DEBUG,
                   "Count of ticks: %u tocks: %u\n",
-                  static_cast<unsigned int> (tick_count),
-                  static_cast<unsigned int> (tock_count)));
+                  static_cast<unsigned int> (tick_count), static_cast<unsigned int> (tock_count)));
 
       target_->shutdown ();
     }

@@ -26,10 +26,7 @@ FTP_Client_Callback::handle_timeout (void *)
   ACE_DEBUG ((LM_DEBUG,"FTP_Client_Callback::get_frame\n"));
   char *buf = mb.rd_ptr ();
 
-  size_t const n = std::fread (buf,
-                                    1,
-                                    mb.size (),
-                                    CLIENT::instance ()->file ());
+  size_t const n = std::fread (buf, 1, mb.size (), CLIENT::instance ()->file ());
   if (n == 0)
     {
       if (std::feof (CLIENT::instance ()->file ()))
@@ -72,9 +69,7 @@ FTP_Client_Callback::handle_timeout (void *)
 }
 
 FTP_Client_Producer::FTP_Client_Producer ()
-  : TAO_FlowProducer ("Data",
-                      CLIENT::instance ()->protocols (),
-                      CLIENT::instance ()->format ())
+  : TAO_FlowProducer ("Data",CLIENT::instance ()->protocols (),CLIENT::instance ()->format ())
 {
 }
 
@@ -168,8 +163,7 @@ Client::streamctrl ()
 Client::Client ()
   : client_mmdevice_ (std::addressof (endpoint_strategy_))
 {
-  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                 TAO_AV_CORE::instance ()->poa ());
+  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
 int

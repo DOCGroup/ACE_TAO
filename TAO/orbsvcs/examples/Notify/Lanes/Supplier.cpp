@@ -11,8 +11,7 @@ TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier (TAO_Notify_ORB_Objects& or
 }
 
 void
-TAO_Notify_Lanes_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                                 int expected_consumer_count)
+TAO_Notify_Lanes_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, int expected_consumer_count)
 {
   // First initialize the class members.
   this->admin_ = admin;

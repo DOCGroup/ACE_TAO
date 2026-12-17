@@ -12,8 +12,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
-TAO_MC_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
-                                char const *name)
+TAO_MC_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory, char const *name)
 {
   ACE_NEW_THROW_EX (factory,
                     TAO_MonitorEventChannelFactory (name),
@@ -21,8 +20,7 @@ TAO_MC_Default_Factory::create (TAO_Notify_EventChannelFactory*& factory,
 }
 
 void
-TAO_MC_Default_Factory::create (TAO_Notify_EventChannel*& ec,
-                                char const *name)
+TAO_MC_Default_Factory::create (TAO_Notify_EventChannel*& ec, char const *name)
 {
   ACE_NEW_THROW_EX (ec,
                     TAO_MonitorEventChannel (name),

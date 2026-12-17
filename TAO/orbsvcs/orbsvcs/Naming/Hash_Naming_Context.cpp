@@ -157,8 +157,7 @@ TAO_Hash_Naming_Context::bind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 }
 
 void
-TAO_Hash_Naming_Context::rebind (CosNaming::Name const &n,
-                                 CORBA::Object_ptr obj)
+TAO_Hash_Naming_Context::rebind (CosNaming::Name const &n, CORBA::Object_ptr obj)
 {
   // Check to make sure this object didn't have <destroy> method
   // invoked on it.
@@ -639,8 +638,7 @@ TAO_Hash_Naming_Context::destroy ()
 int
 TAO_Hash_Naming_Context::root ()
 {
-  return (std::strcmp (this->poa_id_.fast_rep (),
-                       TAO_ROOT_NAMING_CONTEXT) == 0);
+  return (std::strcmp (this->poa_id_.fast_rep (), TAO_ROOT_NAMING_CONTEXT) == 0);
 }
 
 int

@@ -297,8 +297,7 @@ TAO_DynArray_i::set_elements_as_dyn_any (
   for (CORBA::ULong i {}; i < length; ++i)
     {
       CORBA::TypeCode_var const val_type = values[i]->type ();
-      CORBA::Boolean const equivalent =
-        val_type->equivalent (element_type.in ());
+      CORBA::Boolean const equivalent = val_type->equivalent (element_type.in ());
 
       if (equivalent)
         {

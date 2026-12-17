@@ -56,8 +56,7 @@ public:
   ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> &&) = delete;
 
   /// Derived class copy ctor
-  template<class U>
-  ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs);
+  template<class U> ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs);
 
   /// Destructor. Releases the reference to the underlying representation.
   /// If the release of that reference causes its reference count to reach 0,
@@ -106,13 +105,11 @@ protected:
    *       instantiated and not used yet.
    */
 template<class T, class U>
-bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a,
-                 ACE_Intrusive_Auto_Ptr<U> const &b);
+bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, ACE_Intrusive_Auto_Ptr<U> const &b);
 
 /// Inequality operator, which is the opposite of equality.
 template<class T, class U>
-bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a,
-                 ACE_Intrusive_Auto_Ptr<U> const &b);
+bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, ACE_Intrusive_Auto_Ptr<U> const &b);
 
 template<class T, class U>
 bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);

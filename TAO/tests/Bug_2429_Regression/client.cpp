@@ -70,8 +70,7 @@ client_parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&server_ior)
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
   int c {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((c = get_opts ()) != -1) switch (c)
       {
       case 'f':
         server_ior = get_opts.opt_arg ();

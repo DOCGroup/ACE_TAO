@@ -142,8 +142,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for ( int i = 0; i < num_leaves; ++i )
         {
           con.add_leaf( atm_stream,
-                        hosts[ i ],
-                        i,
+                        hosts[ i ], i,
                         0 );
         }
     }

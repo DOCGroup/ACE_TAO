@@ -72,8 +72,7 @@ public:
    * then all members within the ObjectGroup will be deleted.
    * Afterward, the ObjectGroup itself will be deleted.
    */
-  void delete_object (
-      PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
+  void delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
 
   /// @}
 
@@ -88,8 +87,7 @@ public:
    * order to allow other objects to be deleted via other registered
    * factories.
    */
-  void delete_object_i (TAO_PG_Factory_Set &factory_set,
-                        CORBA::Boolean const ignore_exceptions);
+  void delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean const ignore_exceptions);
 
   /// If the member corresponding to the given group ID and location
   /// was created by the infrastructure, call delete_object() on the
@@ -98,8 +96,7 @@ public:
    * This method is only used by the TAO_PG_ObjectGroupManager class
    * when ObjectGroupManager::remove_member() is explicitly called.
    */
-  void delete_member (CORBA::ULong group_id,
-                      PortableGroup::Location const &location);
+  void delete_member (CORBA::ULong group_id, PortableGroup::Location const &location);
 
   /// Verify that the MinimumNumberMembers criterion is satisfied.
   /**

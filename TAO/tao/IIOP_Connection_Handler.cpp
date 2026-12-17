@@ -358,8 +358,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - IIOP_Connection_Handler::open, IIOP ")
                   ACE_TEXT ("connection to peer <%s> on [%H]\n"),
-                  client_addr,
-                  this->peer ().get_handle ()));
+                  client_addr, this->peer ().get_handle ()));
     }
 
   // Set that the transport is now connected, if fails we return -1
@@ -616,9 +615,7 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
           return 0;
 # else /* !IPV6_TCLASS */
           result = this->peer ().set_option (IPPROTO_IPV6,
-                                             IPV6_TCLASS,
-                                             &tos,
-                                             static_cast<int> (sizeof (tos)));
+                                             IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
 # endif /* IPV6_TCLASS */
         }
       else

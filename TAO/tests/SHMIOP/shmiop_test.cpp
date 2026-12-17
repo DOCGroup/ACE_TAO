@@ -106,8 +106,7 @@ private:
   CORBA::ORB_var const orb_;
 };
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

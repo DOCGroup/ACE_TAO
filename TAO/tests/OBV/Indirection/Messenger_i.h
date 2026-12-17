@@ -26,8 +26,7 @@ public:
 
   char *receive_truncatable (::demo::value::idl::TValue *&v) override;
 
-  char *receive_sequence (
-      ::demo::value::idl::ConfigValues const &v) override;
+  char *receive_sequence (::demo::value::idl::ConfigValues const &v) override;
 
 protected:
   ~Messenger_i () override = default;

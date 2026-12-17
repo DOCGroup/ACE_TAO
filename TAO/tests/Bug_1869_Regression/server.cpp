@@ -30,8 +30,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const root_poa_object =
         orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
       PortableServer::POAManager_var const manager =
         root_poa->the_POAManager ();
       manager->activate ();
@@ -62,8 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const reference = persistent_poa->id_to_reference (oid.in ());
       CORBA::String_var const ior = orb->object_to_string (reference.in ());
 
-      CORBA::Object_var const table_object =
-        orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_object = orb->resolve_initial_references ("IORTable");
       IORTable::Table_var const table = IORTable::Table::_narrow (table_object.in ());
       table->bind ("Adder", ior.in ());
 

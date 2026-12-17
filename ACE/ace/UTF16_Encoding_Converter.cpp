@@ -300,8 +300,7 @@ ACE_UTF16_Encoding_Converter::from_utf8 (ACE_Byte const * source,
 }
 
 ACE_UTF16_Encoding_Converter*
-ACE_UTF16_Encoding_Converter::encoded (ACE_Byte const * source,
-                                       size_t source_size)
+ACE_UTF16_Encoding_Converter::encoded (ACE_Byte const * source, size_t source_size)
 {
   constexpr size_t begin = 16;
   constexpr size_t converted = begin * 4;

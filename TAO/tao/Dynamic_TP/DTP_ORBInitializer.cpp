@@ -36,8 +36,7 @@ TAO_DTP_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
       throw ::CORBA::INTERNAL ();
     }
 
-  ACE_Service_Gestalt * const gestalt =
-    tao_info->orb_core ()->configuration ();
+  ACE_Service_Gestalt * const gestalt = tao_info->orb_core ()->configuration ();
 
   ACE_Service_Object * const config_obj =
     ACE_Dynamic_Service<ACE_Service_Object>::instance (
@@ -81,8 +80,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   TAO_Thread_Lane_Resources_Manager &tlrm =
     tao_info->orb_core ()->thread_lane_resources_manager();
 
-  ACE_Service_Gestalt * const gestalt =
-    tao_info->orb_core ()->configuration ();
+  ACE_Service_Gestalt * const gestalt = tao_info->orb_core ()->configuration ();
 
   char const * const dtp_name =
     tao_info->orb_core ()->orb_params ()->dynamic_thread_pool_config_name ();

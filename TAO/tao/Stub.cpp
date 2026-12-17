@@ -185,8 +185,7 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
     {
       if (this->forwarded_ior_info_ == nullptr)
         {
-          this->get_profile_ior_info (*this->forward_profiles_,
-                                      this->forwarded_ior_info_);
+          this->get_profile_ior_info (*this->forward_profiles_, this->forwarded_ior_info_);
         }
 
       // First we look at the forward profiles to see whether the
@@ -255,9 +254,7 @@ TAO_Stub::object_key () const
 }
 
 void
-TAO_Stub::get_profile_ior_info (
-  TAO_MProfile &profiles,
-  std::unique_ptr<IOP::IOR> &ior_info)
+TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, std::unique_ptr<IOP::IOR> &ior_info)
 {
   IOP::IOR *raw_ior_info {};
   ACE_NEW_THROW_EX (raw_ior_info,
@@ -466,8 +463,7 @@ TAO_Stub::get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 TAO_Stub *
-TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies,
-                                CORBA::SetOverrideType set_add)
+TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   // Notice the use of an explicit constructor....
   std::unique_ptr<TAO_Policy_Set> policy_manager = std::make_unique<TAO_Policy_Set> (TAO_POLICY_OBJECT_SCOPE);

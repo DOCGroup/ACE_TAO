@@ -70,9 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       else if (thr_mgr.spawn (read_file,
-                              reinterpret_cast<void *> (
-                                static_cast<std::intptr_t> (
-                                  new_stream.get_handle ())),
+                              reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
                               THR_DETACHED | THR_BOUND) == -1)
         {
           ACE_OS::perror ("can't create worker thread\n");

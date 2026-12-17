@@ -397,8 +397,7 @@ Sender::pace_data ()
 }
 
 int
-ACE_TMAIN (int argc,
-           ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
   File_Ptr output_file_owner (nullptr, std::fclose);

@@ -61,10 +61,7 @@ public:
     * for the possibility that a reduced compressed length
     * is not possible.
     */
-  virtual ACE_UINT64 compress (void const *in_ptr,
-                              ACE_UINT64 in_len,
-                              void *out_ptr,
-                              ACE_UINT64 max_out_len) = 0;
+  virtual ACE_UINT64 compress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len) = 0;
 
   /**
     * DeCompress the @a in_ptr buffer for @a in_len into the
@@ -74,10 +71,7 @@ public:
     * otherwise the return value will indicate the resultant
     * @a out_ptr decompressed buffer length.
     */
-  virtual ACE_UINT64 decompress (void const *in_ptr,
-                                ACE_UINT64 in_len,
-                                void *out_ptr,
-                                ACE_UINT64 max_out_len) = 0;
+  virtual ACE_UINT64 decompress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len) = 0;
 
   /**
     *  Return the current compressed bytes statistics counter.
@@ -108,8 +102,7 @@ protected:
   explicit ACE_Compressor (ACE_CompressorId compressor_id,
                            ACE_UINT32 compression_level = 0);
 
-  virtual void update_stats (ACE_UINT64 uncompressed_bytes,
-                            ACE_UINT64 compressed_bytes);
+  virtual void update_stats (ACE_UINT64 uncompressed_bytes, ACE_UINT64 compressed_bytes);
 
 private:
   ACE_CompressorId const compressor_id_;

@@ -98,8 +98,7 @@ public:
             // the test is not valid on windows so just wing this value
             this->min_close_ = 1000;
 #else
-            this->min_close_ = (ACE_DEFAULT_SELECT_REACTOR_SIZE - 2) -
-              (this->openfds_[i] - 1);
+            this->min_close_ = (ACE_DEFAULT_SELECT_REACTOR_SIZE - 2) - (this->openfds_[i] - 1);
 #endif /* ACE_WIN32 */
             cout << "Server: first leaked handle is " << this->openfds_[i]
                  << " min_close is " << this->min_close_ << endl;

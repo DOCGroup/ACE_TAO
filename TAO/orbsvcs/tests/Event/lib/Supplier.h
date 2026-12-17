@@ -52,8 +52,7 @@ public:
   void send_event (RtecEventComm::EventSet const & event);
 
   /// Set the event type and source in @a event.
-  void send_event (int event_number,
-                   RtecEventComm::Event const & event);
+  void send_event (int event_number, RtecEventComm::Event const & event);
 
   /// Send a shutdown event.
   void send_shutdown ();
@@ -66,9 +65,7 @@ public:
         int shutdown_event_type);
 
   /// Connect using the current consumer_proxy (useful for reconnect test)
-  virtual void connect (
-        RtecEventChannelAdmin::SupplierQOS const & qos,
-        int shutdown_event_type);
+  virtual void connect (RtecEventChannelAdmin::SupplierQOS const & qos, int shutdown_event_type);
 
   /// Disconnect from the EC, also deactivates the object
   void disconnect ();
@@ -77,9 +74,7 @@ public:
   void shutdown ();
 
   /// Dump the results...
-  virtual void dump_results (
-    ACE_TCHAR const *name,
-    ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
+  virtual void dump_results (ACE_TCHAR const *name, ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
 
   /// Add our statistics to @a stats.
   void accumulate (ACE_Throughput_Stats& stats) const;

@@ -102,9 +102,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
     {
       ACE_SOCK_Stream *sock = new ACE_SOCK_Stream;
       acceptor_.accept(*sock);
-      ch = channels_[0] == nullptr
-        ? std::addressof (channels_[0])
-        : std::addressof (channels_[1]);
+      ch = channels_[0] == nullptr ? std::addressof (channels_[0]) : std::addressof (channels_[1]);
       // The session takes over this channel when its HTBP data header arrives.
       *ch = new ACE::HTBP::Channel(*sock);
       this->reactor()->register_handler (sock->get_handle(),

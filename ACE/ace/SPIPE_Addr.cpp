@@ -32,8 +32,7 @@ ACE_SPIPE_Addr::set_addr (void const *addr, int len)
 void *
 ACE_SPIPE_Addr::get_addr () const
 {
-  return const_cast<void *> (static_cast<void const *> (
-    std::addressof (this->SPIPE_addr_)));
+  return const_cast<void *> (static_cast<void const *> (std::addressof (this->SPIPE_addr_)));
 }
 
 // Do nothing constructor.

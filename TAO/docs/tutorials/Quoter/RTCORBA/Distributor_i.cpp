@@ -30,8 +30,7 @@ StockDistributor_i::~StockDistributor_i ()
 }
 
 ::Stock::Cookie *
-StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c,
-                                         ::RTCORBA::Priority priority)
+StockDistributor_i::subscribe_notifier (::Stock::StockNameConsumer_ptr c, ::RTCORBA::Priority priority)
 {
   // Get mutual exclusion of the <subscribers_list_>.
   ACE_WRITE_GUARD_RETURN (ACE_RW_Thread_Mutex, g, lock_, nullptr);
@@ -108,8 +107,7 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
                                                       iter->second.second));
 
       CORBA::Object_var obj (this->rt_poa_->id_to_reference (oid.in ()));
-      ::Stock::StockQuoter_var quoter_var (
-        ::Stock::StockQuoter::_narrow (obj.in ()));
+      ::Stock::StockQuoter_var quoter_var (::Stock::StockQuoter::_narrow (obj.in ()));
 
       if (CORBA::is_nil (quoter_var.in ()))
         {

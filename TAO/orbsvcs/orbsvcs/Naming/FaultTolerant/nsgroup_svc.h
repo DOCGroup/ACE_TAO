@@ -96,9 +96,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_add (ACE_TCHAR const *group_name,
-                  ACE_TCHAR const *location,
-                  ACE_TCHAR const *ior);
+  int member_add (ACE_TCHAR const *group_name, ACE_TCHAR const *location, ACE_TCHAR const *ior);
 
   /**
    *  The naming service shall provide a command line utility for displaying all

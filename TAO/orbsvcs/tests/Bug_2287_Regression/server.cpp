@@ -47,10 +47,7 @@ parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 
 CORBA::Object_ptr
 make_iogr (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
-           char const *domain_id,
-           CORBA::ULongLong group_id,
-           CORBA::ULong group_version,
-           CORBA::Object_ptr ref)
+           char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version, CORBA::Object_ptr ref)
 {
   FT::TagFTGroupTaggedComponent ft_tag_component;
   // Create the list
@@ -170,11 +167,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const server = orb->string_to_object (ior.in ());
 
-      CORBA::Object_var const iogr = make_iogr (iorm.in (),
-                                                 "Domain_1",
-                                                 1,
-                                                 1,
-                                                 server.in ());
+      CORBA::Object_var const iogr = make_iogr (iorm.in (), "Domain_1", 1, 1, server.in ());
 
       CORBA::String_var const iorgr_string =
         orb->object_to_string (iogr.in ());

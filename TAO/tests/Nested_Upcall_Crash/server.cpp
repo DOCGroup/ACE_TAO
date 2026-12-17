@@ -61,8 +61,7 @@ public:
   Sleeper &operator= (Sleeper const &) = delete;
   Sleeper &operator= (Sleeper &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 
 private:
   CORBA::ORB_var orb_ {};
@@ -164,8 +163,7 @@ Sleeper::Sleeper (CORBA::ORB_ptr orb)
 }
 
 int
-Sleeper::handle_timeout (ACE_Time_Value const &,
-                         void const *)
+Sleeper::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_Time_Value clk_tck (0, Clock_Ticks::get_usecs_per_tick ());
   this->orb_->perform_work (clk_tck);

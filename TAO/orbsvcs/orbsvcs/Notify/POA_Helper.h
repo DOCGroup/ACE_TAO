@@ -40,8 +40,7 @@ public:
 
 #if !defined (CORBA_E_MICRO)
   /// Create a new persistent PortableServer::POA.
-  void init_persistent (PortableServer::POA_ptr parent_poa,
-                        char const *poa_name);
+  void init_persistent (PortableServer::POA_ptr parent_poa, char const *poa_name);
 #endif /* !CORBA_E_MICRO */
 
   /// Create a new PortableServer::POA. The name is chosen at random.
@@ -88,9 +87,7 @@ protected:
 #endif /* !CORBA_E_MICRO */
 
   /// Apply the polices and create child POA.
-  void create_i (PortableServer::POA_ptr parent_poa,
-                 char const *poa_name,
-                 CORBA::PolicyList &policy_list);
+  void create_i (PortableServer::POA_ptr parent_poa, char const *poa_name, CORBA::PolicyList &policy_list);
 
   /// Convert id to ObjectID
   PortableServer::ObjectId* long_to_ObjectId (CORBA::Long id) const;

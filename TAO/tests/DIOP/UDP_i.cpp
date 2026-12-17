@@ -6,9 +6,7 @@ UDP_i::UDP_i (CORBA::ORB_ptr o)
 }
 
 void
-UDP_i::invoke (char const *client_name,
-               UDP_ptr udpHandler,
-               CORBA::Long request_id)
+UDP_i::invoke (char const *client_name, UDP_ptr udpHandler, CORBA::Long request_id)
 {
   try
     {

@@ -1209,8 +1209,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (0 == ret)
   {
-    ret = client_handler.wait_for_external_write_queue (
-      std::addressof (wait_time));
+    ret = client_handler.wait_for_external_write_queue (std::addressof (wait_time));
     if (-1 == ret)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
@@ -1229,8 +1228,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (0 == ret)
   {
-    ret = client_handler.wait_for_read_completed (
-      std::addressof (wait_time));
+    ret = client_handler.wait_for_read_completed (std::addressof (wait_time));
 
     if (-1 == ret)
     {

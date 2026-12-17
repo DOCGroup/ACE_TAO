@@ -62,8 +62,7 @@ public:
    * Construct a locator with systemId and publicId
    *
    */
-  ACEXML_LocatorImpl (ACEXML_Char const *systemId,
-                      ACEXML_Char const *publicId);
+  ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char const *publicId);
   /**
    * Create a persistent copy of the current state
    * of a locator. When the original locator changes, this copy will

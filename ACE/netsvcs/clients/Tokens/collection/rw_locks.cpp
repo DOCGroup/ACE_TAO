@@ -179,8 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   std::unique_ptr<ACE_Token_Proxy> write_lock;
   if (options.remote)
     {
-      ACE_Remote_Mutex::set_server_address (
-        ACE_INET_Addr (options.server_port, options.server_host));
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (options.server_port, options.server_host));
       read_lock = std::make_unique<ACE_Remote_RLock> (ACE_TEXT ("THE_TOKEN"),
                                                      options.ignore_deadlock,
                                                      options.debug);

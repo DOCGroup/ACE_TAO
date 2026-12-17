@@ -52,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cout << "Time in Greenwich is "
                 << std::setw (2) << std::setfill ('0') << tod.hour << ":"
                 << std::setw (2) << std::setfill ('0') << tod.minute << ":"
-                << std::setw (2) << std::setfill ('0') << tod.second
-                << std::endl;
+                << std::setw (2) << std::setfill ('0') << tod.second << std::endl;
     }
   catch (CORBA::Exception const& x)
     {

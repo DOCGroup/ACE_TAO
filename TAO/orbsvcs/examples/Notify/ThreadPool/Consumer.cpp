@@ -17,9 +17,7 @@ void
 TAO_Notify_ThreadPool_Consumer::init (
   PortableServer::POA_ptr poa,
   CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
-  int proxy_supplier_thread_count,
-  int max_events,
-  long delay)
+  int proxy_supplier_thread_count, int max_events, long delay)
 {
   this->default_POA_ = poa;
   this->admin_ = admin;

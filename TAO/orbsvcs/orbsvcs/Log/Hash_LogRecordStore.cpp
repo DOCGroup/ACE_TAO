@@ -244,8 +244,7 @@ TAO_Hash_LogRecordStore::purge_old_records ()
 }
 
 void
-TAO_Hash_LogRecordStore::set_record_attribute (DsLogAdmin::RecordId id,
-                                              DsLogAdmin::NVList const &attr_list)
+TAO_Hash_LogRecordStore::set_record_attribute (DsLogAdmin::RecordId id, DsLogAdmin::NVList const &attr_list)
 {
   // TODO: validate attributes here.
 
@@ -468,8 +467,7 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
 }
 
 CORBA::ULong
-TAO_Hash_LogRecordStore::match (char const *grammar,
-                                char const *constraint)
+TAO_Hash_LogRecordStore::match (char const *grammar, char const *constraint)
 {
   this->check_grammar (grammar);
 
@@ -556,8 +554,7 @@ TAO_Hash_LogRecordStore::remove_old_records ()
   }
 
   TimeBase::TimeT const purge_time (
-    ORBSVCS_Time::to_Absolute_TimeT (
-      ACE_OS::gettimeofday () - ACE_Time_Value (this->max_record_life_)));
+    ORBSVCS_Time::to_Absolute_TimeT (ACE_OS::gettimeofday () - ACE_Time_Value (this->max_record_life_)));
 
   // As there is no separate timestamp index, we must iterate through
   // the entire map.  We can't be tempted to think timestamps will be
@@ -628,8 +625,7 @@ TAO_Hash_LogRecordStore::get_capacity_alarm_thresholds () const
 }
 
 void
-TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (
-    DsLogAdmin::CapacityAlarmThresholdList const &thresholds)
+TAO_Hash_LogRecordStore::set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const &thresholds)
 {
   this->thresholds_ = thresholds;
 }

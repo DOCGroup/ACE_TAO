@@ -38,8 +38,7 @@ public:
 
   virtual ~TAO_EC_Default_ProxyPushConsumer () = default;
 
-  void activate (
-    RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
+  void activate (RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
   /// @name The RtecEventChannelAdmin::ProxyPushConsumer methods
   /// @{

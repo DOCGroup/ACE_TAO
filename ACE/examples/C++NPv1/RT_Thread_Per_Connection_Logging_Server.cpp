@@ -71,8 +71,7 @@ ACE_THR_FUNC_RETURN Thread_Per_Connection_Logging_Server::run_svc (void *arg)
 int
 Thread_Per_Connection_Logging_Server::handle_connections ()
 {
-  std::unique_ptr<Thread_Args> thread_args (
-    new (std::nothrow) Thread_Args (this));
+  std::unique_ptr<Thread_Args> thread_args (new (std::nothrow) Thread_Args (this));
   if (!thread_args)
     {
       errno = ENOMEM;

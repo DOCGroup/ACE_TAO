@@ -718,8 +718,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
                           qd->giop_version ().minor_version (),
                           this->orb_core_);
 
-  transport->assign_translators (std::addressof (input_cdr),
-                                 std::addressof (output));
+  transport->assign_translators (std::addressof (input_cdr),std::addressof (output));
 
   // We know we have some request message. Check whether it is a
   // GIOP_REQUEST or GIOP_LOCATE_REQUEST to take action.
@@ -1710,8 +1709,7 @@ TAO_GIOP_Message_Base::header_length () const
 }
 
 size_t
-TAO_GIOP_Message_Base::fragment_header_length (
-  TAO_GIOP_Message_Version const & giop_version) const
+TAO_GIOP_Message_Base::fragment_header_length (TAO_GIOP_Message_Version const & giop_version) const
 {
   // Get the parser we need to use
   TAO_GIOP_Message_Generator_Parser *generator_parser =

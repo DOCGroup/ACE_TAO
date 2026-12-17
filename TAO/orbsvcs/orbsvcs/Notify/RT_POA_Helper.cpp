@@ -36,8 +36,7 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const *
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       "Priority Model = %d, Server prio = %d\n",
-                      tp_params.priority_model,
-                      tp_params.server_priority));
+                      tp_params.priority_model, tp_params.server_priority));
     }
 
   policy_list.length (3);
@@ -49,8 +48,7 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const *
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       "Creating threadpool: static threads = %d, def. prio = %d\n",
-                      tp_params.static_threads,
-                      tp_params.default_priority));
+                      tp_params.static_threads, tp_params.default_priority));
     }
 
   // Create the thread-pool.

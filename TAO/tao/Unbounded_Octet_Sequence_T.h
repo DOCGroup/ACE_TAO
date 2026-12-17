@@ -80,8 +80,7 @@ public:
   }
   /// Create a sequence of octets from a single message block (i.e. it
   /// ignores any chaining in the message block).
-  inline unbounded_value_sequence (CORBA::ULong length,
-                                                 ACE_Message_Block const *mb)
+  inline unbounded_value_sequence (CORBA::ULong length, ACE_Message_Block const *mb)
     : maximum_ (length)
     , length_ (length)
     , buffer_ (reinterpret_cast <CORBA::Octet *>(mb->rd_ptr ()))

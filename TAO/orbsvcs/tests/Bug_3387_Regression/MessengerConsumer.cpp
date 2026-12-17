@@ -150,8 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-consumerStop ()
+int consumerStop ()
 {
   std::printf ("in consumerStop\n");
   try

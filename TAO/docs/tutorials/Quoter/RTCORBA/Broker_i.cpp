@@ -53,8 +53,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
 
 Stock_StockBroker_i::~Stock_StockBroker_i () = default;
 
-::Stock::StockNameConsumer_ptr
-Stock_StockBroker_i::get_consumer_notifier ()
+::Stock::StockNameConsumer_ptr Stock_StockBroker_i::get_consumer_notifier ()
 {
   Stock::StockNameConsumer_var consumer (this->consumer_->_this ());
   return consumer._retn ();

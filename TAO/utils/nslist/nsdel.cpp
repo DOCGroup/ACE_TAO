@@ -21,9 +21,7 @@
 namespace
 {
   CORBA::Object_ptr
-  set_rtt (CORBA::ORB_ptr orb,
-           CORBA::Object_ptr obj,
-           ACE_Time_Value const &relative_roundtrip_timeout)
+  set_rtt (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_Time_Value const &relative_roundtrip_timeout)
   {
     if (relative_roundtrip_timeout != ACE_Time_Value::zero)
     {

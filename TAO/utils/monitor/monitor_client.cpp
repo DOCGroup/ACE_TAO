@@ -127,8 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          valueindex < dlist.data_union.num().dlist.length ();
                          ++valueindex)
                     {
-                      Monitor::DataValue const &d =
-                        dlist.data_union.num ().dlist[valueindex];
+                      Monitor::DataValue const &d = dlist.data_union.num ().dlist[valueindex];
                       ACE_DEBUG ((LM_DEBUG, "\t value <%A>:\n", d.value));
                     }
                   }
@@ -139,8 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          Monitor::NameList_var const list (
-            monitor->get_statistic_names (ACE_TEXT_ALWAYS_CHAR (options.filter)));
+          Monitor::NameList_var const list (monitor->get_statistic_names (ACE_TEXT_ALWAYS_CHAR (options.filter)));
 
           for (CORBA::ULong index {}; index < list->length (); ++index)
             {

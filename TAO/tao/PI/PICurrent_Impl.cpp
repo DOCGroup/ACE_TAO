@@ -24,8 +24,7 @@ TAO::PICurrent_Impl::get_slot (PortableInterceptor::SlotId identifier)
 
   // The active slot table should never be a lazy copy of itself!
   if (this->lazy_copy_ != nullptr
-      && std::addressof (this->lazy_copy_->current_slot_table ())
-         == std::addressof (this->slot_table_))
+      && std::addressof (this->lazy_copy_->current_slot_table ()) == std::addressof (this->slot_table_))
     {
       if (TAO_debug_level > 0)
         {
@@ -66,8 +65,7 @@ TAO::PICurrent_Impl::get_slot (PortableInterceptor::SlotId identifier)
 }
 
 void
-TAO::PICurrent_Impl::set_slot (PortableInterceptor::SlotId identifier,
-                               CORBA::Any const &data)
+TAO::PICurrent_Impl::set_slot (PortableInterceptor::SlotId identifier, CORBA::Any const &data)
 {
   // No need to check validity of SlotId.  It is validated before this
   // method is invoked.
@@ -103,9 +101,7 @@ TAO::PICurrent_Impl::take_lazy_copy (
   // copying from. (If it is the same as before OR it would ultimately be
   // the same table, we are already correctly setup and we do nothing.)
   if (p != this->lazy_copy_
-      && (p == nullptr
-          || std::addressof (p->current_slot_table ())
-             != std::addressof (this->current_slot_table ())))
+      && (p == nullptr || std::addressof (p->current_slot_table ()) != std::addressof (this->current_slot_table ())))
     {
       // Break any existing ties that another PICurrent has with our table
       // since our table is changing.

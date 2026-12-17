@@ -632,8 +632,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
 #ifdef SCHEDULER_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG,
                       "Inserting new propagated tuple for RT_Info: %d, entry_ptr: %@, tuple_ptr: %@\n",
-                      successor.actual_rt_info ()->handle,
-                      &successor,
+                      successor.actual_rt_info ()->handle, &successor,
                       *tuple_ptr_ptr));
 #endif
       // Propagate tuples disjunctively.
@@ -666,8 +665,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
 #ifdef SCHEDULER_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG,
                       "Inserting new propagated tuple for RT_Info: %d, entry_ptr: %@, tuple_ptr: %@\n",
-                      successor.actual_rt_info ()->handle,
-                      &successor,
+                      successor.actual_rt_info ()->handle, &successor,
                       *tuple_ptr_ptr));
 #endif
 

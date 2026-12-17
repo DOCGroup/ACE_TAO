@@ -5,9 +5,7 @@ Country_i::Country_i (CORBA::ORB_ptr orb)
 {
 }
 
-void
-Country_i::update_population (char const *country,
-                              CORBA::Long population)
+void Country_i::update_population (char const *country, CORBA::Long population)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country %C has population %d\n"),
               country, population));

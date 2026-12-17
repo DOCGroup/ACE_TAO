@@ -63,8 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             runtime_scheduler->get (infos [i].handle));
 
           ACE_ASSERT (rt_info != nullptr);
-          ACE_ASSERT (std::strcmp (rt_info->entry_point,
-                                   infos [i].entry_point) == 0);
+          ACE_ASSERT (std::strcmp (rt_info->entry_point, infos [i].entry_point) == 0);
           ACE_ASSERT (rt_info->handle ==
             infos [i].handle);
           ACE_ASSERT (rt_info->worst_case_execution_time ==

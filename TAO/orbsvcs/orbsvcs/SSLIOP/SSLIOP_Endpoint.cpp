@@ -152,8 +152,7 @@ TAO_SSLIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     return false;
   }
 
-  if (std::strcmp (this->iiop_endpoint ()->host (),
-                   endpoint->iiop_endpoint ()->host ()) != 0)
+  if (std::strcmp (this->iiop_endpoint ()->host (), endpoint->iiop_endpoint ()->host ()) != 0)
   {
     return false;
   }
@@ -291,8 +290,7 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->hash_val_ = 0;
 }
 
-TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (
-  ::SSLIOP::SSL const *ssl)
+TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl)
   : TAO_SSLIOP_Endpoint (ssl, nullptr)
 {
 }
@@ -333,8 +331,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
     return false;
   }
 
-  if ((std::strcmp (this->iiop_endpoint()->host (),
-                    endpoint->iiop_endpoint()->host ()) != 0))
+  if ((std::strcmp (this->iiop_endpoint()->host (), endpoint->iiop_endpoint()->host ()) != 0))
   {
     return false;
   }

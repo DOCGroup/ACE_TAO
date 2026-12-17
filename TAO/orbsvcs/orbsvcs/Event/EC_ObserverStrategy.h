@@ -163,8 +163,7 @@ public:
 
   struct Header_Compare
   {
-    int operator () (RtecEventComm::EventHeader const & lhs,
-                     RtecEventComm::EventHeader const & rhs) const;
+    int operator () (RtecEventComm::EventHeader const & lhs, RtecEventComm::EventHeader const & rhs) const;
   };
 
   using Observer_Map =
@@ -260,8 +259,7 @@ class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:
-  explicit TAO_EC_Accumulate_Supplier_Headers (
-    TAO_EC_Basic_ObserverStrategy::Headers &headers);
+  explicit TAO_EC_Accumulate_Supplier_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   void work (TAO_EC_ProxyPushSupplier *supplier) override;
 
@@ -273,8 +271,7 @@ class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 {
 public:
-  explicit TAO_EC_Accumulate_Consumer_Headers (
-    TAO_EC_Basic_ObserverStrategy::Headers &headers);
+  explicit TAO_EC_Accumulate_Consumer_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
   void work (TAO_EC_ProxyPushConsumer *consumer) override;
 

@@ -29,9 +29,7 @@ namespace CosNotifyCommImpl
     {
     }
 
-    void offer_change (
-      CosNotification::EventTypeSeq const&,
-      CosNotification::EventTypeSeq const&) override
+    void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {
     }
 
@@ -45,8 +43,7 @@ namespace CosNotifyCommImpl
   };
 }
 
-static int
-parse_args (int argc, ACE_TCHAR* argv[], int& runtime)
+static int parse_args (int argc, ACE_TCHAR* argv[], int& runtime)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("t:"));
   int option {};
@@ -69,8 +66,7 @@ parse_args (int argc, ACE_TCHAR* argv[], int& runtime)
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
     {

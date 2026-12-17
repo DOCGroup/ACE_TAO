@@ -17,10 +17,7 @@ JAWS_Timer::JAWS_Timer (JAWS_Timer_Impl *impl)
 }
 
 void
-JAWS_Timer::schedule_timer ( long *timer_id
-                           , ACE_Time_Value const &delta
-                           , JAWS_Event_Completer *completer
-                           , void *act)
+JAWS_Timer::schedule_timer ( long *timer_id , ACE_Time_Value const &delta , JAWS_Event_Completer *completer , void *act)
 {
   this->impl_->schedule_timer (timer_id, delta, completer, act);
 }

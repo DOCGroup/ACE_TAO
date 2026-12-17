@@ -453,8 +453,7 @@ private:
 #endif /* ACE_HAS_TIME_T_LONG_MISMATCH */
 };
 
-extern ACE_Export std::ostream &operator<< (std::ostream &o,
-                                           ACE_Time_Value const &v);
+extern ACE_Export std::ostream &operator<< (std::ostream &o, ACE_Time_Value const &v);
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

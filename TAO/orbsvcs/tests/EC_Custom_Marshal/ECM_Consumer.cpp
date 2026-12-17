@@ -78,9 +78,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
                   this->event_a_,
                   this->event_b_,
 
-                  this->pid_file_name_ != nullptr
-                    ? this->pid_file_name_
-                    : ACE_TEXT ("nil")));
+                  this->pid_file_name_ != nullptr ? this->pid_file_name_ : ACE_TEXT ("nil")));
 
       if (this->pid_file_name_ != nullptr)
         {
@@ -225,8 +223,7 @@ Driver::push_consumer (RtecEventComm::EventSet const& events)
       // Note that there is no copying
       int const byte_order = e.data.payload[0];
 
-      ACE_Message_Block_Unique_Ptr const mb (
-        ACE_Message_Block::duplicate (e.data.payload.mb ()));
+      ACE_Message_Block_Unique_Ptr const mb (ACE_Message_Block::duplicate (e.data.payload.mb ()));
       mb->rd_ptr (1); // skip the byte order
 
       TAO_InputCDR cdr (mb.get (), byte_order);

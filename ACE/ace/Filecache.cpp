@@ -209,9 +209,7 @@ ACE_Filecache::instance ()
       // make sure that it is safe to return if allocation fails.
       if (ACE_Filecache::cvf_ == nullptr)
         {
-          ACE_NEW_RETURN (ACE_Filecache::cvf_,
-                          ACE_Filecache,
-                          nullptr);
+          ACE_NEW_RETURN (ACE_Filecache::cvf_, ACE_Filecache, nullptr);
         }
     }
 

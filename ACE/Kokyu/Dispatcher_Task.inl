@@ -1,8 +1,7 @@
 namespace Kokyu
 {
 ACE_INLINE
-Dispatcher_Task::Dispatcher_Task (ConfigInfo const &config_info,
-                                  ACE_Thread_Manager *thr_manager)
+Dispatcher_Task::Dispatcher_Task (ConfigInfo const &config_info, ACE_Thread_Manager *thr_manager)
   : ACE_Task<ACE_SYNCH> (thr_manager),
      curr_config_info_ (config_info),
      owned_allocator_ {},

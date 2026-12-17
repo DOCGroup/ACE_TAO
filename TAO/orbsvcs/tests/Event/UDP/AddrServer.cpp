@@ -10,8 +10,7 @@ AddrServer::AddrServer (ACE_INET_Addr const &addr)
 }
 
 void
-AddrServer::get_addr (RtecEventComm::EventHeader const &,
-                      RtecUDPAdmin::UDP_Addr_out addr)
+AddrServer::get_addr (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Addr_out addr)
 {
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type () == PF_INET6)
@@ -24,8 +23,7 @@ AddrServer::get_addr (RtecEventComm::EventHeader const &,
 }
 
 void
-AddrServer::get_address (RtecEventComm::EventHeader const &,
-                         RtecUDPAdmin::UDP_Address_out addr)
+AddrServer::get_address (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Address_out addr)
 {
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type () == PF_INET6)

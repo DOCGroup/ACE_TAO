@@ -71,8 +71,7 @@ public:
 
   int handle_input (ACE_HANDLE) override;
 
-  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE, ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override
   {
     this->peer ().close ();
     // The ACE service-handler lifecycle owns this object and calls handle_close.

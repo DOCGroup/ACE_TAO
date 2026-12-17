@@ -217,8 +217,7 @@ ACE_Service_Repository::close ()
     {
       ACELIB_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%B\n"),
-                     this,
-                     this->service_array_.size()));
+                     this, this->service_array_.size()));
     }
 #endif
 
@@ -332,9 +331,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const service_name[],
 /// forcefully relocate any DLLs in the given range, not only the
 /// static ones - but that will cause Very Bad Things (tm) to happen.
 int
-ACE_Service_Repository::relocate_i (size_t begin,
-                                    size_t end,
-                                    ACE_DLL const &adll)
+ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
   ACE_SHLIB_HANDLE const new_handle = adll.get_handle (false);
 
@@ -343,8 +340,7 @@ ACE_Service_Repository::relocate_i (size_t begin,
       ACE_Service_Type * const type =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
-      ACE_SHLIB_HANDLE const old_handle =
-        (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
+      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
                           : type->dll ().get_handle (false);
 
 #ifndef ACE_NLOGGING
@@ -463,8 +459,7 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
                      i,
                      sr->name(),
                      (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
-                     sr->type (),
-                     (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
+                     sr->type (), (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
                      sr->active ()));
     }
 #endif
@@ -583,8 +578,7 @@ ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
                      this,
                      i,
                      name,
-                     *ps,
-                     (*ps)->active ()));
+                     *ps, (*ps)->active ()));
     }
 #endif
 

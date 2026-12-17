@@ -126,8 +126,7 @@ TAO_ExtValueDef_i::ext_initializers_i ()
 }
 
 void
-TAO_ExtValueDef_i::ext_initializers (
-    CORBA::ExtInitializerSeq const &ext_initializers)
+TAO_ExtValueDef_i::ext_initializers (CORBA::ExtInitializerSeq const &ext_initializers)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -137,8 +136,7 @@ TAO_ExtValueDef_i::ext_initializers (
 }
 
 void
-TAO_ExtValueDef_i::ext_initializers_i (
-    CORBA::ExtInitializerSeq const &ext_initializers)
+TAO_ExtValueDef_i::ext_initializers_i (CORBA::ExtInitializerSeq const &ext_initializers)
 {
   ACE_Configuration *config = this->repo_->config ();
   config->remove_section (this->section_key_,

@@ -467,9 +467,7 @@ Sender::transmit_file ()
                                                 this->welcome_message_.length ());
 
   // Send the entire file in one fell swoop!
-  if (this->tf_.transmit_file (
-        file_handle,
-        std::addressof (this->header_and_trailer_)) == -1)
+  if (this->tf_.transmit_file (file_handle, std::addressof (this->header_and_trailer_)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

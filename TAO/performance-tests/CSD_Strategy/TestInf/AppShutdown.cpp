@@ -8,8 +8,7 @@
 AppShutdown::~AppShutdown () = default;
 
 void
-AppShutdown::init (CORBA::ORB_ptr orb,
-                   unsigned num_clients)
+AppShutdown::init (CORBA::ORB_ptr orb, unsigned num_clients)
 {
   if ((!CORBA::is_nil (this->orb_.in ())) ||
       (CORBA::is_nil (orb)) ||

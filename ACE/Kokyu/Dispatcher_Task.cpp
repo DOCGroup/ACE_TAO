@@ -148,8 +148,7 @@ Dispatcher_Task::svc ()
 }
 
 int
-Dispatcher_Task::enqueue (Dispatch_Command const *cmd,
-                          QoSDescriptor const &qos_info)
+Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
   if (!this->initialized_ || cmd == nullptr)
     {
@@ -180,8 +179,7 @@ Dispatcher_Task::enqueue (Dispatch_Command const *cmd,
   return 0;
 }
 
-int
-Dispatcher_Task::discard_pending_commands ()
+int Dispatcher_Task::discard_pending_commands ()
 {
   for (;;)
     {

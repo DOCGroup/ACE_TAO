@@ -128,8 +128,7 @@ public:
   Persistent_File_Allocator& operator= (Persistent_File_Allocator const&) = delete;
   Persistent_File_Allocator& operator= (Persistent_File_Allocator&&) = delete;
 
-  bool open (ACE_TCHAR const *filename,
-    size_t const block_size = 512);
+  bool open (ACE_TCHAR const *filename, size_t const block_size = 512);
 
   /// \brief Wait for pending I/O and terminate our work thread.
   void shutdown();

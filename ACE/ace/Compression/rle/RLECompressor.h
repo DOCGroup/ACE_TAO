@@ -76,10 +76,7 @@ public:
   * for the possibility that a reduced compressed length
   * is not possible.
   */
-  ACE_UINT64 compress (void const *in_ptr,
-                      ACE_UINT64 in_len,
-                      void *out_ptr,
-                      ACE_UINT64 max_out_len) override;
+  ACE_UINT64 compress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len) override;
 
   /**
   * DeCompress the @a in_ptr buffer for @a in_len into the
@@ -90,10 +87,7 @@ public:
   * otherwise the return value will indicate the resultant
   * @a out_ptr decompressed buffer length.
   */
-  ACE_UINT64 decompress (void const *in_ptr,
-                        ACE_UINT64 in_len,
-                        void *out_ptr,
-                        ACE_UINT64 max_out_len) override;
+  ACE_UINT64 decompress (void const *in_ptr, ACE_UINT64 in_len, void *out_ptr, ACE_UINT64 max_out_len) override;
 };
 
 ACE_RLECOMPRESSION_SINGLETON_DECLARE(ACE_Singleton, ACE_RLECompressor, ACE_SYNCH_MUTEX);

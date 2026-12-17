@@ -4,8 +4,7 @@
 #include "tao/ORB.h"
 
 /// Task that starts the Test object implementation.
-class Server_Task
-  : public ACE_Task_Base
+class Server_Task : public ACE_Task_Base
 {
 public:
   Server_Task (ACE_TString const &output,

@@ -129,9 +129,7 @@ Logging_Handler::handle_input (ACE_HANDLE)
 
   log_record.length (length);
 
-  log_record.print (ACE_TEXT_CHAR_TO_TCHAR (this->host_name_.c_str ()),
-                    1,
-                    stderr);
+  log_record.print (ACE_TEXT_CHAR_TO_TCHAR (this->host_name_.c_str ()), 1, stderr);
 
   return 0;
 }

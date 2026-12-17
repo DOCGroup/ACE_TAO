@@ -152,8 +152,7 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         }
       ACE_TCHAR *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        static_cast<ACE_TCHAR *> (
-          ACE_Allocator::instance ()->malloc (buf_len * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (buf_len * sizeof (ACE_TCHAR)));
 #else
         static_cast<ACE_TCHAR *> (ACE_OS::malloc (buf_len * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */

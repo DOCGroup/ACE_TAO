@@ -27,8 +27,7 @@ parse_args (int const argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
   return 0;
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

@@ -29,8 +29,7 @@ TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
 }
 
 void
-TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile,
-                                           TAO_ORB_Core &orb_core)
+TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_Core &orb_core)
 {
   Entry *entry {};
 
@@ -156,8 +155,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
 }
 
 int
-TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const *profile,
-                                           Entry *&entry)
+TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const *profile, Entry *&entry)
 {
   Acceptor_Registry_Iterator iter (this->registry_);
 

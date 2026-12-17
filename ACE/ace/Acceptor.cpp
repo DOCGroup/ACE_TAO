@@ -484,8 +484,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE listener)
       // Now, check to see if there is another connection pending and
       // break out of the loop if there is none.
     } while (this->use_select_ &&
-             ACE::handle_read_ready (listener,
-                                     std::addressof (timeout)) == 1);
+             ACE::handle_read_ready (listener, std::addressof (timeout)) == 1);
   return 0;
 }
 
@@ -878,9 +877,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
     {
       return -1;
     }
-  else if (addr.addr_to_string (
-             service_addr_str,
-             sizeof service_addr_str / sizeof *service_addr_str) == -1)
+  else if (addr.addr_to_string (service_addr_str, sizeof service_addr_str / sizeof *service_addr_str) == -1)
     {
       return -1;
     }
@@ -1079,8 +1076,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::register_handler
     {
       this->svc_handler_ = svc_handler;
       this->restart_ = restart;
-      ACE_Time_Value *tv = const_cast<ACE_Time_Value *> (
-        synch_options.time_value ());
+      ACE_Time_Value *tv = const_cast<ACE_Time_Value *> (synch_options.time_value ());
 
       if (tv != nullptr
           && this->reactor ()->schedule_timer (this,

@@ -29,8 +29,7 @@ class Marker
   Marker &operator= (Marker const &) = delete;
   Marker &operator= (Marker &&) = delete;
 
-  void dump_stats (ACE_TCHAR const *msg,
-                   ACE_High_Res_Timer::global_scale_factor_type gsf)
+  void dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf)
     {
       // Print stats
       this->throughput_.dump_results (msg, gsf);

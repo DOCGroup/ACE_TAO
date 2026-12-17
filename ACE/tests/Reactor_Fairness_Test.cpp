@@ -314,9 +314,7 @@ run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
               server_addr.get_port_number ()));
 
   reactor_thread_nr = 0;   // Reset for new set
-  if (-1 == tm->spawn_n (tp ? opt_reactor_threads : 1,
-                         reactor_loop,
-                         std::addressof (r)))
+  if (-1 == tm->spawn_n (tp ? opt_reactor_threads : 1, reactor_loop, std::addressof (r)))
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p\n"),

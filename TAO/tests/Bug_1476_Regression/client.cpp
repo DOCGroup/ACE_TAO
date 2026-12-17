@@ -134,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sender->active_objects (
         static_cast<CORBA::Short> (options.number_of_client_tasks));
 
-      TAO::Transport_Cache_Manager &manager =
-        orb->orb_core ()->lane_resources ().transport_cache ();
+      TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 
       TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
       TAO::Transport_Cache_Manager::HASH_MAP_ITER const end_iter = cachemap.end ();
@@ -167,9 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                options.number_of_client_tasks,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, options.number_of_client_tasks, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

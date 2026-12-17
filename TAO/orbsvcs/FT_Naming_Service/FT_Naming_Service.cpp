@@ -153,9 +153,7 @@ TAO_FT_Naming_Service::run ()
     }
   else
     {
-      int const group_id = runner.activate (
-        THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-        this->num_threads_);
+      int const group_id = runner.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, this->num_threads_);
       if (group_id == -1)
         {
           ORBSVCS_ERROR ((LM_ERROR,

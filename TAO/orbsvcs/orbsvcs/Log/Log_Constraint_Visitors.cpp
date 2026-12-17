@@ -174,16 +174,13 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 switch (disc_kind)
                 {
                   case CORBA::tk_boolean:
-                    disc_any <<= CORBA::Any::from_boolean (
-                      static_cast<CORBA::Boolean> (disc_val));
+                    disc_any <<= CORBA::Any::from_boolean (static_cast<CORBA::Boolean> (disc_val));
                     break;
                   case CORBA::tk_short:
-                    disc_any <<= static_cast<CORBA::Short> (
-                      static_cast<CORBA::Long> (disc_val));
+                    disc_any <<= static_cast<CORBA::Short> (static_cast<CORBA::Long> (disc_val));
                     break;
                   case CORBA::tk_ushort:
-                    disc_any <<= static_cast<CORBA::UShort> (
-                      static_cast<CORBA::ULong> (disc_val));
+                    disc_any <<= static_cast<CORBA::UShort> (static_cast<CORBA::ULong> (disc_val));
                     break;
                   case CORBA::tk_long:
                     disc_any <<= static_cast<CORBA::Long> (disc_val);

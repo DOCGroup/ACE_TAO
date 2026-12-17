@@ -60,9 +60,7 @@ TAO_Service_Context_Registry::~TAO_Service_Context_Registry ()
 }
 
 int
-TAO_Service_Context_Registry::bind (
-  IOP::ServiceId id,
-  TAO_Service_Context_Handler *handler)
+TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handler *handler)
 {
   std::unique_ptr<TAO_Service_Context_Handler> handler_owner (handler);
   value_type const value =

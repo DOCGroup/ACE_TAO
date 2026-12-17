@@ -48,10 +48,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var object (orb->resolve_initial_references ("RootPOA"));
-      PortableServer::POA_var const root_poa (
-        PortableServer::POA::_narrow (object.in ()));
-      PortableServer::POAManager_var const poa_manager (
-        root_poa->the_POAManager ());
+      PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (object.in ()));
+      PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       CORBA::PolicyList policies (1);
       policies.length (1);
@@ -59,8 +57,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_value <<= BiDirPolicy::BOTH;
       policies[0] = orb->create_policy (
         BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
-      PortableServer::POA_var const poa (
-        root_poa->create_POA ("bidirPOA", poa_manager.in (), policies));
+      PortableServer::POA_var const poa (root_poa->create_POA ("bidirPOA", poa_manager.in (), policies));
       policies[0]->destroy ();
       poa_manager->activate ();
 

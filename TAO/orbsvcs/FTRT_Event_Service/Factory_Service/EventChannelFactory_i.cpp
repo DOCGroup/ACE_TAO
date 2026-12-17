@@ -86,8 +86,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
   throw PortableGroup::ObjectNotCreated ();
 }
 
-void EventChannelFactory_i::delete_object (
-  PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
+void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
   CORBA::ULong object_id {};
@@ -217,8 +216,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_Time_Value const deadline = ACE_OS::gettimeofday () + timeout;
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
-  if (acceptor.accept (stream, std::addressof (client_addr),
-                       std::addressof (timeout)) == -1)
+  if (acceptor.accept (stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
   }

@@ -226,8 +226,7 @@ int StubFaultConsumer::idle(int & result)
 
 ////////////////
 // CORBA methods
-void StubFaultConsumer::push_structured_event(
-  CosNotification::StructuredEvent const &notification)
+void StubFaultConsumer::push_structured_event(CosNotification::StructuredEvent const &notification)
 {
   ////////////////////////////////////////
   // keep track of how many we've received

@@ -63,8 +63,7 @@ namespace TAO
     void add_interceptor (InterceptorType_ptr_type i);
 
     /// Register an interceptor with policies.
-    void add_interceptor (InterceptorType_ptr_type i,
-                          CORBA::PolicyList const &policies);
+    void add_interceptor (InterceptorType_ptr_type i, CORBA::PolicyList const &policies);
 
     void destroy_interceptors ();
 

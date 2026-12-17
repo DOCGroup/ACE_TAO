@@ -29,11 +29,9 @@ namespace TAO
     TestCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                     ::Compression::CompressionLevel compression_level);
 
-    void compress (::Compression::Buffer const &,
-                   ::Compression::Buffer &) override;
+    void compress (::Compression::Buffer const &, ::Compression::Buffer &) override;
 
-    void decompress (::Compression::Buffer const &,
-                     ::Compression::Buffer &) override;
+    void decompress (::Compression::Buffer const &, ::Compression::Buffer &) override;
   };
 }
 

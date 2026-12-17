@@ -36,8 +36,7 @@ JAWS_Protocol_Handler::service ()
 }
 
 void
-JAWS_Protocol_Handler::event_complete ( JAWS_Event_Result const &result
-                                      , void *act)
+JAWS_Protocol_Handler::event_complete ( JAWS_Event_Result const &result , void *act)
 {
   // This call is done in the context of the dispatching
   // thread (e.g., by the Reactor thread, or by one of the

@@ -117,9 +117,7 @@ MT_Server::parse_args ()
 }
 
 int
-MT_Server::init (int argc,
-                 ACE_TCHAR **argv,
-                 TAO_ORB_Manager *orb_manager_ptr)
+MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
 {
   this->argc_ = argc;
   this->argv_.assign (argv, argv + argc + 1);

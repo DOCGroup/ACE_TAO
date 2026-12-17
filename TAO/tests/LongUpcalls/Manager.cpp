@@ -49,9 +49,7 @@ Manager::shutdown ()
 Worker::Worker (ACE_Thread_Manager *thr_mgr,
                 Test::Controller_ptr controller,
                 CORBA::Long milliseconds)
-  : ACE_Task_Base (thr_mgr),
-    controller_ (Test::Controller::_duplicate (controller)),
-    milliseconds_ (milliseconds)
+  : ACE_Task_Base (thr_mgr), controller_ (Test::Controller::_duplicate (controller)), milliseconds_ (milliseconds)
 {
 }
 

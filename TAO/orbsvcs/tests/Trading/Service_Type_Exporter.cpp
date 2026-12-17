@@ -267,8 +267,7 @@ TAO_Service_Type_Exporter::fully_describe_all_types ()
 
 void
 TAO_Service_Type_Exporter::
-dump_typestruct (char const *type_name,
-                 CosTradingRepos::ServiceTypeRepository::TypeStruct const & type_struct) const
+dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::TypeStruct const & type_struct) const
 {
   char const *mode_str[] =
     {

@@ -179,8 +179,7 @@ DllORB::fini ()
   return 0;
 }
 
-int
-DllORB::svc ()
+int DllORB::svc ()
 {
   this->barrier_->wait ();
   int result {};

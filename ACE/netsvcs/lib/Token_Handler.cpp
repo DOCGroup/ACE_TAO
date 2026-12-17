@@ -463,8 +463,7 @@ ACE_Token_Handler::recv_request ()
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv (reinterpret_cast<char *> (
-                                  std::addressof (this->token_request_))
+        n = this->peer ().recv (reinterpret_cast<char *> (std::addressof (this->token_request_))
                                 + sizeof (ACE_UINT32),
                                 length - sizeof (ACE_UINT32));
 

@@ -43,8 +43,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
         {
           char const *arg {};
           *(nv->value ()) >>= arg;
-          if (arg != nullptr
-              && (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
+          if (arg != nullptr && (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
                   || std::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
                   || std::strcmp (arg, "") == 0))
           {

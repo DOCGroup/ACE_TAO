@@ -129,13 +129,11 @@ namespace TAO
       void poa_deactivated_event();
 
       /// Event - A servant has been activated.
-      void servant_activated_event(PortableServer::Servant servant,
-                                  PortableServer::ObjectId const &oid);
+      void servant_activated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
       /// Event - A servant has been deactivated.  This also occurs when
       ///         the POA is destroyed.
-      void servant_deactivated_event(PortableServer::Servant servant,
-                                     PortableServer::ObjectId const &oid);
+      void servant_deactivated_event(PortableServer::Servant servant, PortableServer::ObjectId const &oid);
 
       /// The POA to which this strategy has been applied.
       ::PortableServer::POA_var poa_;

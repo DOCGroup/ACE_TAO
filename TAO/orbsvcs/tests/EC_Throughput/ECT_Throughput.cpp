@@ -442,8 +442,7 @@ ECT_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
         case 'h':
           {
             char* aux {};
-            char* arg = ACE_OS::strtok_r (
-              ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
 
             this->options_.consumer_type_start = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
             arg = ACE_OS::strtok_r (nullptr, ",", &aux);
@@ -456,8 +455,7 @@ ECT_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
         case 'l':
           {
             char* aux {};
-            char* arg = ACE_OS::strtok_r (
-              ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), ",", &aux);
 
             this->options_.supplier_type_start = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
             arg = ACE_OS::strtok_r (nullptr, ",", &aux);

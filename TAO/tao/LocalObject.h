@@ -106,13 +106,10 @@ namespace CORBA
     CORBA::Policy_ptr _get_cached_policy (TAO_Cached_Policy_Type type);
 
     /// Throws CORBA::NO_IMPLEMENT.
-    CORBA::Object_ptr _set_policy_overrides (
-        CORBA::PolicyList const &policies,
-        CORBA::SetOverrideType set_add);
+    CORBA::Object_ptr _set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
     /// Throws CORBA::NO_IMPLEMENT.
-    CORBA::PolicyList * _get_policy_overrides (
-        CORBA::PolicyTypeSeq const &types);
+    CORBA::PolicyList * _get_policy_overrides (CORBA::PolicyTypeSeq const &types);
 
     /// Throws CORBA::NO_IMPLEMENT.
     CORBA::Boolean _validate_connection (

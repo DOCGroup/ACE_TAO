@@ -623,9 +623,7 @@ send_n (const void *buf, int len)
 
   for (bytes_written = 0; bytes_written < len; bytes_written += n)
     {
-      n = write (connection_descriptor,
-                 static_cast<char const *> (buf) + bytes_written,
-                 len - bytes_written);
+      n = write (connection_descriptor, static_cast<char const *> (buf) + bytes_written, len - bytes_written);
       if (n == -1)
         {
           return -1;
@@ -643,9 +641,7 @@ recv_n (void *buf, int len)
 
   for (bytes_read = 0; bytes_read < len; bytes_read += n)
     {
-      n = read (connection_descriptor,
-                static_cast<char *> (buf) + bytes_read,
-                len - bytes_read);
+      n = read (connection_descriptor, static_cast<char *> (buf) + bytes_read, len - bytes_read);
       if (n == -1)
         {
           return -1;

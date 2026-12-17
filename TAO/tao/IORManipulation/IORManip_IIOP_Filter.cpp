@@ -28,16 +28,13 @@ TAO_IORManip_IIOP_Filter::compare_profile_info (
 }
 
 CORBA::Boolean
-TAO_IORManip_IIOP_Filter::profile_info_matches (
-    TAO_IORManip_IIOP_Filter::Profile_Info const &)
+TAO_IORManip_IIOP_Filter::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &)
 {
   return true;
 }
 
 void
-TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile,
-                                          TAO_MProfile &new_profiles,
-                                          TAO_Profile *guideline)
+TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &new_profiles, TAO_Profile *guideline)
 {
   TAO_IORManip_IIOP_Filter::Profile_Info ginfo;
   TAO_IORManip_IIOP_Filter::Profile_Info pinfo;
@@ -141,10 +138,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile,
     }
 }
 
-void
-TAO_IORManip_IIOP_Filter::fill_profile_info (
-    TAO_Profile *profile,
-    TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
+void TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
 {
   static constexpr int host_length = 384;
   if (profile != nullptr)
@@ -165,9 +159,7 @@ TAO_IORManip_IIOP_Filter::fill_profile_info (
     }
 }
 
-void
-TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile,
-                                         TAO::IIOPEndpointSequence &endpoints)
+void TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints)
 {
   // Reset the endpoints
   endpoints.length (0);

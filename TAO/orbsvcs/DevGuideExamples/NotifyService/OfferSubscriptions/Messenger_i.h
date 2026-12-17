@@ -14,10 +14,7 @@ public:
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  CORBA::Boolean send_message (
-    char const *user_name,
-    char const *subject,
-    char *&message) override;
+  CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 
 private:
   CORBA::ORB_var orb_;

@@ -95,10 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[4] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
       char const * const name = "firstPOA";
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA (name,
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var first_poa = root_poa->create_POA (name, poa_manager.in (), policies);
 
       for (CORBA::ULong i = 0; i < policies.length (); ++i)
         {
@@ -116,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var database_agent_ior = orb->object_to_string (database_agent.in ());
       ACE_DEBUG ((LM_DEBUG, "%C\n", database_agent_ior.in ()));
 
-      int const write_result = write_iors_to_file (options.ior_output_file,
-                                                   database_agent_ior.in ());
+      int const write_result = write_iors_to_file (options.ior_output_file, database_agent_ior.in ());
       if (write_result != 0)
       {
         return write_result;

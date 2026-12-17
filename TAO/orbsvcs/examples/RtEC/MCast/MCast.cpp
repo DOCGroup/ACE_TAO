@@ -306,8 +306,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &udp_mcast_address)
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &udp_mcast_address)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("m:"));
   int option {};

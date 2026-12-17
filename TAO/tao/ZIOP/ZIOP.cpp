@@ -120,8 +120,7 @@ TAO_ZIOP_Loader::ziop_compressorid_name (::Compression::CompressorId st)
 void
 TAO_ZIOP_Loader::dump_msg (char const *type,
                             u_char const *ptr,
-                            size_t len,
-                            size_t original_data_length,
+                            size_t len, size_t original_data_length,
                             ::Compression::CompressorId compressor_id,
                             ::Compression::CompressionLevel compression_level)
 {
@@ -354,8 +353,7 @@ TAO_ZIOP_Loader::compress (Compression::Compressor_ptr compressor,
 }
 
 ::Compression::CompressionRatio
-TAO_ZIOP_Loader::get_ratio (CORBA::OctetSeq const &uncompressed,
-                            CORBA::OctetSeq const &compressed)
+TAO_ZIOP_Loader::get_ratio (CORBA::OctetSeq const &uncompressed, CORBA::OctetSeq const &compressed)
 {
   // All ratios are computed via (ratio = Compressed_size / Uncompressed_size)
   // and so are valid between ("Smaller Size" 0.0 < ratio < 1.0 "Full size").

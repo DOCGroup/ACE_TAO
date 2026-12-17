@@ -340,8 +340,7 @@ TAO_PropertySet_Tester::test_delete_all_properties ()
 }
 
 // Constructor. To make names iterator from the property set object.
-TAO_PropertyNamesIterator_Tester::TAO_PropertyNamesIterator_Tester (
-    TAO_PropertySet_Tester &propertyset_tester)
+TAO_PropertyNamesIterator_Tester::TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester)
   : iterator_ (propertyset_tester.property_set_)
 {
 }

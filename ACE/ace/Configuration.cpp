@@ -1005,8 +1005,7 @@ ACE_Configuration_Win32Registry::find_value (ACE_Configuration_Section_Key const
 }
 
 int
-ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key const & key,
-                                               ACE_TCHAR const * name)
+ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name)
 {
   ACE_TCHAR const *t_name = temp_name (name);
   if (validate_value_name (t_name))
@@ -1031,8 +1030,7 @@ ACE_Configuration_Win32Registry::remove_value (ACE_Configuration_Section_Key con
 }
 
 int
-ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const & key,
-                                           HKEY& hKey)
+ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const & key, HKEY& hKey)
 {
   ACE_Section_Key_Win32* pKey = dynamic_cast<ACE_Section_Key_Win32*> (get_internal_key (key));
   if (!pKey)
@@ -1045,10 +1043,7 @@ ACE_Configuration_Win32Registry::load_key (ACE_Configuration_Section_Key const &
 }
 
 HKEY
-ACE_Configuration_Win32Registry::resolve_key (HKEY hKey,
-                                              ACE_TCHAR const * path,
-                                              bool create,
-                                              u_long security_access)
+ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path, bool create, u_long security_access)
 {
   HKEY result = nullptr;
   // Make a copy of hKey
@@ -1289,9 +1284,7 @@ ACE_Configuration_Heap::open (size_t default_map_size)
 }
 
 int
-ACE_Configuration_Heap::open (ACE_TCHAR const * file_name,
-                              void* base_address,
-                              size_t default_map_size)
+ACE_Configuration_Heap::open (ACE_TCHAR const * file_name, void* base_address, size_t default_map_size)
 {
   if (this->allocator_)
     {
@@ -1378,8 +1371,7 @@ ACE_Configuration_Heap::create_index_helper (void *buffer)
 }
 
 int
-ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const & key,
-                                  ACE_TString& name)
+ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const & key, ACE_TString& name)
 {
   ACE_ASSERT (this->allocator_);
   ACE_Configuration_Section_Key_Heap* pKey =
@@ -1449,16 +1441,14 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
 }
 
 int
-ACE_Configuration_Heap::new_section (ACE_TString const & section,
-                                     ACE_Configuration_Section_Key& result)
+ACE_Configuration_Heap::new_section (ACE_TString const & section, ACE_Configuration_Section_Key& result)
 {
   ACE_ASSERT (this->allocator_);
   // Create a new section and add it to the global list
 
   // Allocate memory for items to be stored in the table.
   size_t const section_len = section.length () + 1;
-  ACE_TCHAR *ptr = static_cast<ACE_TCHAR *> (
-    this->allocator_->malloc (section_len * sizeof (ACE_TCHAR)));
+  ACE_TCHAR *ptr = static_cast<ACE_TCHAR *> (this->allocator_->malloc (section_len * sizeof (ACE_TCHAR)));
 
   int return_value = -1;
 
@@ -1812,9 +1802,7 @@ ACE_Configuration_Heap::enumerate_values (ACE_Configuration_Section_Key const & 
 }
 
 int
-ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const & key,
-                                            int index,
-                                            ACE_TString& name)
+ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const & key, int index, ACE_TString& name)
 {
   ACE_ASSERT (this->allocator_);
   // cast to a heap section key
@@ -1894,8 +1882,7 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
       entry->int_id_.free (allocator_.get ());
       // Allocate the new value in this heap
       ACE_TCHAR* pers_value =
-        static_cast<ACE_TCHAR *> (
-          allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_value, value.fast_rep ());
       ACE_Configuration_Value_IntId const new_value_int (pers_value);
       entry->int_id_ = new_value_int;
@@ -1904,12 +1891,10 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
-        static_cast<ACE_TCHAR *> (
-          allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
       ACE_TCHAR* pers_value =
-        static_cast<ACE_TCHAR *> (
-          allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_value, value.fast_rep ());
       ACE_Configuration_ExtId const new_item_name (pers_name);
       ACE_Configuration_Value_IntId const item_value (pers_value);
@@ -1965,8 +1950,7 @@ ACE_Configuration_Heap::set_integer_value (ACE_Configuration_Section_Key const &
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
-        static_cast<ACE_TCHAR *> (
-          allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
       ACE_Configuration_ExtId const item_name_pers (pers_name);
       ACE_Configuration_Value_IntId const item_value (value);
@@ -2027,8 +2011,7 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
-        static_cast<ACE_TCHAR *> (
-          allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
       ACE_TCHAR* pers_value = static_cast<ACE_TCHAR *> (allocator_->malloc (length));
       std::memcpy (pers_value, data, length);
@@ -2239,8 +2222,7 @@ ACE_Configuration_Heap::find_value (ACE_Configuration_Section_Key const & key,
 }
 
 int
-ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const & key,
-                                      ACE_TCHAR const * name)
+ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const & key, ACE_TCHAR const * name)
 {
   ACE_ASSERT (this->allocator_);
   ACE_TCHAR const *t_name = name ? name : std::addressof (this->NULL_String_);

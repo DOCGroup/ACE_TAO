@@ -4,8 +4,7 @@
 #include <sstream>
 #include <vector>
 
-char *
-Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue *b)
+char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue *b)
 {
   std::ostringstream os;
   if (b == nullptr)
@@ -29,9 +28,7 @@ Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue *b)
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
-                            ::demo::value::idl::boxedLong *p2)
+char * Messenger_i::receive_long (::demo::value::idl::boxedLong *p1, ::demo::value::idl::boxedLong *p2)
 {
   std::ostringstream os;
   if (p1 == nullptr || p2 == nullptr)
@@ -50,9 +47,7 @@ Messenger_i::receive_long (::demo::value::idl::boxedLong *p1,
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
-                              ::demo::value::idl::boxedString *s2)
+char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1, ::demo::value::idl::boxedString *s2)
 {
   std::ostringstream os;
   if (s1 == nullptr || s2 == nullptr)
@@ -71,8 +66,7 @@ Messenger_i::receive_string (::demo::value::idl::boxedString *s1,
   return CORBA::string_dup (os.str ().c_str ());
 }
 
-char *
-Messenger_i::receive_list (::demo::value::idl::Node *node)
+char * Messenger_i::receive_list (::demo::value::idl::Node *node)
 {
   std::ostringstream os;
   // These pointers borrow nodes from the request's valuetype graph.
@@ -122,8 +116,7 @@ Messenger_i::receive_truncatable (::demo::value::idl::TValue *& v)
 }
 
 char *
-Messenger_i::receive_sequence (
-    ::demo::value::idl::ConfigValues const &v)
+Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
 {
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;

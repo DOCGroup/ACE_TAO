@@ -289,8 +289,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb)
 {
 }
 
-int
-run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
+int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
 {
   std::string expected {};
   if (execute_key != nullptr)
@@ -337,9 +336,7 @@ run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
   return 0;
 }
 
-int run_abort_test (Simple_Server_ptr server,
-                    ACE_TCHAR const *request_key,
-                    ACE_TCHAR const *execute_key)
+int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   std::string expected {};
   if (execute_key != nullptr)

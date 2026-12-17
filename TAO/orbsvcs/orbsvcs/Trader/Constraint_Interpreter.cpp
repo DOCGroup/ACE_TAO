@@ -38,8 +38,7 @@ TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
 }
 
 TAO_Constraint_Interpreter::
-TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
-                           char const *constraints)
+TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *constraints)
 {
   if (TAO_Interpreter::is_empty_string (constraints))
     {
@@ -108,8 +107,7 @@ TAO_Preference_Interpreter::TAO_Preference_Interpreter (
 }
 
 TAO_Preference_Interpreter::
-TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
-                           char const *preference)
+TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *preference)
     : TAO_Interpreter ()
 {
   if (TAO_Interpreter::is_empty_string (preference))

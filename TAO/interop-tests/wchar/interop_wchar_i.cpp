@@ -53,8 +53,7 @@ interop_WChar_Passer_i::warray_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wstruct_to_server (interop::wstruct const &test,
-                                           CORBA::Short key)
+interop_WChar_Passer_i::wstruct_to_server (interop::wstruct const &test, CORBA::Short key)
 {
   return
     ref_.match_wchar (key, test.st_char) &&
@@ -75,8 +74,7 @@ interop_WChar_Passer_i::wstruct_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const &test,
-                                              CORBA::Short key)
+interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const &test, CORBA::Short key)
 {
   bool result = true;
   for (CORBA::ULong i = 0; result && i < test.length (); ++i)

@@ -189,8 +189,7 @@ NotificationServiceMonitor_i::remove_supplieradmin (char const *name)
 }
 
 void
-NotificationServiceMonitor_i::send_control_command (char const *name,
-                                                    char const *cmd)
+NotificationServiceMonitor_i::send_control_command (char const *name, char const *cmd)
 {
   TAO_Control_Registry* instance = TAO_Control_Registry::instance ();
   TAO_NS_Control* control = instance->get (name);
@@ -219,10 +218,7 @@ NotificationServiceMonitor_i::shutdown ()
 }
 
 void
-NotificationServiceMonitor_i::get_data (
-   Monitor_Point_Registry* registry,
-   char const *name,
-   Monitor::Data& data)
+NotificationServiceMonitor_i::get_data (Monitor_Point_Registry* registry, char const *name, Monitor::Data& data)
 {
   // Get the statistic by name.
   Monitor_Base* monitor = registry->get (name);

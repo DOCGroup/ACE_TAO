@@ -11,11 +11,7 @@ class MessageImpl : public virtual OBV_Message,
 public:
   MessageImpl () = default;
 
-  MessageImpl (
-    char const *address,
-    char const *user,
-    char const *subject,
-    char const *txt);
+  MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
   MessageImpl(
     ::Message::AddrList &address,

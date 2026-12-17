@@ -11,10 +11,7 @@
 class FooServantList
 {
 public:
-  FooServantList (ACE_TCHAR const *prefix,
-                  unsigned num_servants,
-                  unsigned num_clients,
-                  CORBA::ORB_ptr orb);
+  FooServantList (ACE_TCHAR const *prefix, unsigned num_servants, unsigned num_clients, CORBA::ORB_ptr orb);
   ~FooServantList () = default;
 
   FooServantList (FooServantList const &) = delete;

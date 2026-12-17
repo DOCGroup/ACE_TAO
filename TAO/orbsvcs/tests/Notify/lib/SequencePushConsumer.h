@@ -76,8 +76,7 @@ protected:
   void disconnect_sequence_push_consumer () override;
 
  /// Default does nothing.
-  void push_structured_events (
-        CosNotification::EventBatch const &notifications) override;
+  void push_structured_events (CosNotification::EventBatch const &notifications) override;
   /// @}
 };
 

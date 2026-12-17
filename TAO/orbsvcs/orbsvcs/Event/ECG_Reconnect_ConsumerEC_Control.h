@@ -37,8 +37,7 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Reconnect_ConsumerEC_Control_Adapter
   : public ACE_Event_Handler
 {
 public:
-  explicit TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (
-    TAO_ECG_Reconnect_ConsumerEC_Control *adaptee);
+  explicit TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (TAO_ECG_Reconnect_ConsumerEC_Control *adaptee);
 
   /// Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
@@ -76,8 +75,7 @@ public:
   ~TAO_ECG_Reconnect_ConsumerEC_Control () override = default;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (ACE_Time_Value const &tv,
-                       void const *arg);
+  void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   /// Documented in TAO_EC_ConsumerControl
   int activate () override;

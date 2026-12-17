@@ -605,8 +605,7 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
   else if (overlapped != nullptr)
     {
       // Narrow the result.
-      ACE_WIN32_Asynch_Result *asynch_result =
-        static_cast<ACE_WIN32_Asynch_Result *> (overlapped);
+      ACE_WIN32_Asynch_Result *asynch_result = static_cast<ACE_WIN32_Asynch_Result *> (overlapped);
 
       // If errors happen, grab the error.
       if (result == FALSE)

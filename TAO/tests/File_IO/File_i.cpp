@@ -163,9 +163,7 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
 
   File::Descriptor::DataBuffer_var buffer =
     new File::Descriptor::DataBuffer (num_bytes);
-  ssize_t const length = ACE_OS::read (file_descriptor,
-                                       buffer->get_buffer (),
-                                       num_bytes);
+  ssize_t const length = ACE_OS::read (file_descriptor, buffer->get_buffer (), num_bytes);
 
   if (length > 0)
     {

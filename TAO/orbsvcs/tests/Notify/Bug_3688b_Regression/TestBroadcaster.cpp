@@ -52,8 +52,7 @@ TestBroadcaster::connect (CORBA::ORB_ptr orb, std::string const& channel_ior)
   return true;
 }
 
-bool
-TestBroadcaster::disconnect ()
+bool TestBroadcaster::disconnect ()
 {
   try
     {
@@ -77,8 +76,7 @@ TestBroadcaster::disconnect ()
   return true;
 }
 
-bool
-TestBroadcaster::send_data ()
+bool TestBroadcaster::send_data ()
 {
   try
     {
@@ -112,8 +110,7 @@ TestBroadcaster::send_data ()
   return true;
 }
 
-bool
-TestBroadcaster::is_connected () const
+bool TestBroadcaster::is_connected () const
 {
   return !CORBA::is_nil (this->sequence_proxy_push_consumer.in ());
 }

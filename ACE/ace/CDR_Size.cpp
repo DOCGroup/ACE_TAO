@@ -237,8 +237,7 @@ ACE_SizeCDR::write_array (void const *,
 }
 
 ACE_CDR::Boolean
-ACE_SizeCDR::write_boolean_array (ACE_CDR::Boolean const *,
-                                  ACE_CDR::ULong length)
+ACE_SizeCDR::write_boolean_array (ACE_CDR::Boolean const *, ACE_CDR::ULong length)
 {
   this->adjust (length, 1);
   return true;

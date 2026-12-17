@@ -10,16 +10,14 @@ NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv)
   orb_ = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), orbname);
 }
 
-void
-NamingTask::waitInit ()
+void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (!this->initialized_.load (std::memory_order_acquire))
     ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));
 }
 
-void
-NamingTask::end ()
+void NamingTask::end ()
 {
   this->orb_->shutdown (false);
   this->wait ();
@@ -31,8 +29,7 @@ NamingTask::root () const
   return CosNaming::NamingContext::_duplicate (root_);
 }
 
-int
-NamingTask::svc ()
+int NamingTask::svc ()
 {
   try
     {

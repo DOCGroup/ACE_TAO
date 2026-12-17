@@ -7,8 +7,7 @@ struct Client_Options
   ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
-int
-parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
+int parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
   int c {};
@@ -85,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       length = std::strlen (value);
       ACE_DEBUG ((LM_DEBUG,
                   "Second element has length %B, value: <%C>\n",
-                  length,
-                  value));
+                  length, value));
       if (std::strcmp (value, "Hello World") != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);

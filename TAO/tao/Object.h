@@ -192,12 +192,9 @@ namespace CORBA
 
     CORBA::Policy_ptr _get_cached_policy (TAO_Cached_Policy_Type type);
 
-    CORBA::Object_ptr _set_policy_overrides (
-      CORBA::PolicyList const &policies,
-      CORBA::SetOverrideType set_add);
+    CORBA::Object_ptr _set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
-    CORBA::PolicyList * _get_policy_overrides (
-      CORBA::PolicyTypeSeq const &types);
+    CORBA::PolicyList * _get_policy_overrides (CORBA::PolicyTypeSeq const &types);
 
     CORBA::Boolean _validate_connection (
       CORBA::PolicyList_out inconsistent_policies);
@@ -312,8 +309,7 @@ namespace CORBA
     /// A hook to allow users to provide custom object stringification.
     /// @note This method is intended to be used by classes that
     /// implement Smart Proxies and no others.
-    virtual char* convert_to_ior (bool use_omg_ior_format,
-                                  char const *ior_prefix) const;
+    virtual char* convert_to_ior (bool use_omg_ior_format, char const *ior_prefix) const;
 
     /// Wrapper for _remove_ref(), naming convention for templatizing.
     void _decr_refcount ();

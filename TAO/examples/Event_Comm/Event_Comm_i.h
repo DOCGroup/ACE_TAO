@@ -100,8 +100,7 @@ public:
 
   /// Subscribe the @a consumer to receive events that match
   /// @a filtering_criteria applied by the @c Notifier.
-  void subscribe (Event_Comm::Consumer_ptr consumer,
-                  char const *filtering_criteria) override;
+  void subscribe (Event_Comm::Consumer_ptr consumer, char const *filtering_criteria) override;
 
   /// Unsubscribe the @a Consumer.
   void unsubscribe (Event_Comm::Consumer *consumer,

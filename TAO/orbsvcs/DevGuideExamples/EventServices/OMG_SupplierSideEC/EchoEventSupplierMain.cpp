@@ -22,8 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context =
-      CosNaming::NamingContextExt::_narrow (obj.in ());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Get the root POA
     CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -45,8 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     event_channel->activate ();
     PortableServer::ObjectId_var const oid = root_poa->activate_object (event_channel_servant.in ());
     CORBA::Object_var const ec_obj = root_poa->id_to_reference (oid.in ());
-    CosEventChannelAdmin::EventChannel_var const echoEC =
-      CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+    CosEventChannelAdmin::EventChannel_var const echoEC = CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Bind the EventChannel.
     CosNaming::Name_var const name = root_context->to_name ("CosEventService");

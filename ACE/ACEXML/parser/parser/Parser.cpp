@@ -1914,8 +1914,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
     return -1;
   }
   buf[i] = 0;
-  ACEXML_UCS4 const sum =
-    static_cast<ACEXML_UCS4> (ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10)));
+  ACEXML_UCS4 const sum = static_cast<ACEXML_UCS4> (ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10)));
   // [WFC: Legal Character]
   if (!this->isChar (sum))
   {
@@ -2589,9 +2588,7 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
 }
 
 void
-ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix,
-                               ACEXML_Char const *uri,
-                               bool start)
+ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, bool start)
 {
   if (this->namespaces_)
     {
@@ -2608,9 +2605,7 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix,
 }
 
 int
-ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
-                             ACEXML_Char const *systemId,
-                             ACEXML_Char const *publicId)
+ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
   std::unique_ptr<ACEXML_CharStream> cstream_owner (cstream);
   ACEXML_InputSource *input {};
@@ -2620,9 +2615,7 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
 }
 
 int
-ACEXML_Parser::switch_input (ACEXML_InputSource* input,
-                             ACEXML_Char const *systemId,
-                             ACEXML_Char const *publicId)
+ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
   std::unique_ptr<ACEXML_InputSource> input_owner (input);
   ACEXML_LocatorImpl *locator {};

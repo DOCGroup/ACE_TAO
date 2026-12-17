@@ -154,22 +154,18 @@ TAO::Security::ORBInitializer::register_policy_factories (
 
   info->register_policy_factory (::Security::SecMechanismsPolicy, this->policy_factory_.in ());
 
-  info->register_policy_factory (::Security::SecInvocationCredentialsPolicy,
-                                 this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecInvocationCredentialsPolicy, this->policy_factory_.in ());
 
   info->register_policy_factory (::Security::SecFeaturePolicy,
                                  this->policy_factory_.in ()); // Deprecated
 
-  info->register_policy_factory (::Security::SecDelegationDirectivePolicy,
-                                 this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecDelegationDirectivePolicy, this->policy_factory_.in ());
 
   info->register_policy_factory (::Security::SecEstablishTrustPolicy, this->policy_factory_.in ());
 
-  info->register_policy_factory (SecurityLevel3::ContextEstablishmentPolicyType,
-                                 this->policy_factory_.in ());
+  info->register_policy_factory (SecurityLevel3::ContextEstablishmentPolicyType, this->policy_factory_.in ());
 
-  info->register_policy_factory (SecurityLevel3::ObjectCredentialsPolicyType,
-                                 this->policy_factory_.in ());
+  info->register_policy_factory (SecurityLevel3::ObjectCredentialsPolicyType, this->policy_factory_.in ());
 
 }
 

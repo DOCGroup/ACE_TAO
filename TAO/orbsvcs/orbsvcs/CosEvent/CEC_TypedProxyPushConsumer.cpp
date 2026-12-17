@@ -36,8 +36,7 @@ TAO_CEC_TypedProxyPushConsumer::TAO_CEC_TypedProxyPushConsumer
 
   this->dsi_impl_ = std::make_unique<TAO_CEC_DynamicImplementationServer> (
     this->default_POA_.in (),
-    this,
-    this->typed_event_channel_);
+    this, this->typed_event_channel_);
 
   try{
     // tempporary fix, should put this into some init function.

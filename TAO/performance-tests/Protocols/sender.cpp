@@ -260,8 +260,7 @@ Worker::Worker (CORBA::ORB_ptr orb,
   RTCORBA::TCPProtocolProperties_var tcp_base_transport_protocol_properties =
     RTCORBA::TCPProtocolProperties::_narrow (base_transport_protocol_properties.in ());
 
-  tcp_base_transport_protocol_properties->enable_network_priority (
-    options.enable_diffserv_code_points);
+  tcp_base_transport_protocol_properties->enable_network_priority (options.enable_diffserv_code_points);
 
   RTCORBA::ProtocolList protocols;
   protocols.length (1);
@@ -311,24 +310,21 @@ Worker::Worker (CORBA::ORB_ptr orb,
       RTCORBA::UserDatagramProtocolProperties_var udp_test_transport_protocol_properties =
         RTCORBA::UserDatagramProtocolProperties::_narrow (test_transport_protocol_properties.in ());
 
-      udp_test_transport_protocol_properties->enable_network_priority (
-        options.enable_diffserv_code_points);
+      udp_test_transport_protocol_properties->enable_network_priority (options.enable_diffserv_code_points);
     }
   else if (protocols[0].protocol_type == TAO_TAG_SCIOP_PROFILE)
     {
       RTCORBA::StreamControlProtocolProperties_var sctp_test_transport_protocol_properties =
         RTCORBA::StreamControlProtocolProperties::_narrow (test_transport_protocol_properties.in ());
 
-      sctp_test_transport_protocol_properties->enable_network_priority (
-        options.enable_diffserv_code_points);
+      sctp_test_transport_protocol_properties->enable_network_priority (options.enable_diffserv_code_points);
     }
   else if (protocols[0].protocol_type == IOP::TAG_INTERNET_IOP)
     {
       RTCORBA::TCPProtocolProperties_var tcp_test_transport_protocol_properties =
         RTCORBA::TCPProtocolProperties::_narrow (test_transport_protocol_properties.in ());
 
-      tcp_test_transport_protocol_properties->enable_network_priority (
-        options.enable_diffserv_code_points);
+      tcp_test_transport_protocol_properties->enable_network_priority (options.enable_diffserv_code_points);
     }
 
   protocols[0].transport_protocol_properties =
@@ -370,8 +366,7 @@ Worker::print_stats ()
                       this->missed_start_deadlines_,
                       this->missed_end_deadlines_,
                       made_total_deadlines * 100 / (double) options.iterations,
-                      made_total_deadlines / to_seconds (this->test_end_ - this->test_start_,
-                                                         options.gsf)));
+                      made_total_deadlines / to_seconds (this->test_end_ - this->test_start_, options.gsf)));
         }
       else
         {
@@ -380,8 +375,7 @@ Worker::print_stats ()
                       made_total_deadlines,
                       missed_total_deadlines,
                       made_total_deadlines * 100 / (double) options.iterations,
-                      made_total_deadlines / to_seconds (this->test_end_ - this->test_start_,
-                                                         options.gsf)));
+                      made_total_deadlines / to_seconds (this->test_end_ - this->test_start_, options.gsf)));
         }
 
       if (options.print_missed_invocations)

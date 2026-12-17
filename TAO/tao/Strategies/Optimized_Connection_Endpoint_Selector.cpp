@@ -138,8 +138,7 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
       // Check whether we need to do a blocked wait or we have a
       // non-blocked wait and we support that.  If this is not the
       // case we can't use this profile so try the next.
-      if (r->blocked_connect ()
-          || r->profile ()->supports_non_blocking_oneways ())
+      if (r->blocked_connect () || r->profile ()->supports_non_blocking_oneways ())
         {
           size_t const endpoint_count = r->profile ()->endpoint_count ();
 
@@ -148,8 +147,7 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
           for (size_t i {}; i < endpoint_count; ++i)
             {
               TAO_Base_Transport_Property desc (ep);
-              bool const retval =
-                r->try_connect (std::addressof (desc), max_wait_time);
+              bool const retval = r->try_connect (std::addressof (desc), max_wait_time);
 
               // Check if the connect has completed.
               if (retval)

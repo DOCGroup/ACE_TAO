@@ -60,8 +60,7 @@ namespace FTRTEC
     * Inform the backup replicas that a new replica has joined the object
     * group.
     */
-    void add_member(FTRT::ManagerInfo const &info,
-                    CORBA::ULong object_group_ref_version);
+    void add_member(FTRT::ManagerInfo const &info, CORBA::ULong object_group_ref_version);
 
     int  acquire_read ();
     int  acquire_write ();

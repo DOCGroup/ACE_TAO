@@ -116,10 +116,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
 {
   Notify_Sequence_Push_Consumer* consumer {};
   ACE_NEW_THROW_EX (consumer,
-                    Notify_Sequence_Push_Consumer ("consumer1",
-                                                   options.discard_policy,
-                                                   *client,
-                                                   options.sent),
+                    Notify_Sequence_Push_Consumer ("consumer1", options.discard_policy, *client, options.sent),
                     CORBA::NO_MEMORY ());
 
   consumer->init (client->root_poa ());

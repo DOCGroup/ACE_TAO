@@ -106,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // The POA borrows this stack servant until it is explicitly deactivated.
       Foo_i servant;
-      PortableServer::ObjectId_var const oid =
-        fooPoa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
 

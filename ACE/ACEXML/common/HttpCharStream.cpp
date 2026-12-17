@@ -320,8 +320,7 @@ ACEXML_HttpCharStream::send_request ()
   ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
   // Send the command to the connected server.
-  int const retval = static_cast<int> (this->stream_->send_n (
-    command.get (), bytes, std::addressof (tv)));
+  int const retval = static_cast<int> (this->stream_->send_n (command.get (), bytes, std::addressof (tv)));
   if (retval <= 0)
   {
     return -1;

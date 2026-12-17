@@ -145,9 +145,7 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - DTP Pool %u ")
                       ACE_TEXT ("run: above_min = %d, timeout = %d\n"),
-                      static_cast<unsigned int> (this->pool_.id ()),
-                      this->pool_.above_minimum (),
-                      timeout));
+                      static_cast<unsigned int> (this->pool_.id ()), this->pool_.above_minimum (), timeout));
         }
       if (timeout && this->pool_.remove_active (false))
         {

@@ -108,8 +108,7 @@ ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt *psg)
       ACELIB_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("ACE (%P|%t) - SCG:<ctor=%@>")
                      ACE_TEXT (" - config=%@ repo=%@ superseded by repo=%@\n"),
-                     this,
-                     this->saved_.get (),
+                     this, this->saved_.get (),
                      this->saved_->repo_,
                      psg->repo_));
     }
@@ -130,8 +129,7 @@ ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
       ACELIB_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("ACE (%P|%t) SCG:<dtor=%@>")
                      ACE_TEXT (" - new repo=%@\n"),
-                     this,
-                     this->saved_->repo_));
+                     this, this->saved_->repo_));
     }
 }
 

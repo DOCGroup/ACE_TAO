@@ -15,8 +15,7 @@ namespace ACE
 {
   namespace HTTP
   {
-    StreamBuffer::StreamBuffer (std::iostream& stream,
-                                std::unique_ptr<StreamBuffer::policy_type> policy)
+    StreamBuffer::StreamBuffer (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
       : ACE::IOS::BufferedStreamBuffer (BUFFER_SIZE,
                                         std::ios::in | std::ios::out),
         stream_ (stream),
@@ -75,8 +74,7 @@ namespace ACE
         return this->stream_.sync ();
       }
 
-    IOS::IOS (std::iostream& stream,
-              std::unique_ptr<StreamBuffer::policy_type> policy)
+    IOS::IOS (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
       : streambuf_ (stream, std::move (policy))
       {
         ace_ios_init (std::addressof (this->streambuf_));
@@ -93,16 +91,14 @@ namespace ACE
           }
       }
 
-    OStream::OStream (std::iostream& stream,
-                      std::unique_ptr<StreamBuffer::policy_type> policy)
+    OStream::OStream (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
       : IOS (stream, std::move (policy)), std::ostream (std::addressof (streambuf_))
       {
       }
 
     OStream::~OStream() = default;
 
-    IStream::IStream (std::iostream& stream,
-                      std::unique_ptr<StreamBuffer::policy_type> policy)
+    IStream::IStream (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
       : IOS (stream, std::move (policy)), std::istream (std::addressof (streambuf_))
       {
       }

@@ -120,13 +120,11 @@ namespace Kokyu
     int init (DSRT_ConfigInfo const &);
 
     /// Schedule a thread dynamically based on the qos info supplied.
-    int schedule (Guid_t guid,
-                  DSRT_QoSDescriptor const &);
+    int schedule (Guid_t guid, DSRT_QoSDescriptor const &);
 
     /// Update the schedule for a thread. This could alter the current
     /// schedule.
-    int update_schedule (Guid_t guid,
-                         DSRT_QoSDescriptor const &);
+    int update_schedule (Guid_t guid, DSRT_QoSDescriptor const &);
 
     /// Inform the scheduler that the caller thread is about to
     /// block. This could alter the current schedule.
@@ -152,10 +150,8 @@ namespace Kokyu
     /// pattern - "Virtually Yours" article in CUJ Experts Forum.
 
     virtual int init_i (DSRT_ConfigInfo const &) = 0;
-    virtual int schedule_i (Guid_t guid,
-                            DSRT_QoSDescriptor const &) = 0;
-    virtual int update_schedule_i (Guid_t guid,
-                                   DSRT_QoSDescriptor const &) = 0;
+    virtual int schedule_i (Guid_t guid, DSRT_QoSDescriptor const &) = 0;
+    virtual int update_schedule_i (Guid_t guid, DSRT_QoSDescriptor const &) = 0;
     virtual int update_schedule_i (Guid_t guid, Block_Flag_t flag) = 0;
     virtual int cancel_schedule_i (Guid_t guid) = 0;
     virtual int shutdown_i () = 0;

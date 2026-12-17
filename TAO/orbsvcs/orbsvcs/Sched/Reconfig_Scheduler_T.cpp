@@ -1520,8 +1520,7 @@ create_i (char const *entry_point,
       ACE_NEW_THROW_EX (new_sched_entry,
                         TAO_Reconfig_Scheduler_Entry (*new_rt_info),
                         CORBA::NO_MEMORY ());
-      std::unique_ptr<TAO_Reconfig_Scheduler_Entry> new_sched_entry_ptr (
-        new_sched_entry);
+      std::unique_ptr<TAO_Reconfig_Scheduler_Entry> new_sched_entry_ptr (new_sched_entry);
 
       // Maintain the size of the entry pointer array.
       maintain_scheduling_array (entry_ptr_array_, entry_ptr_array_size_,

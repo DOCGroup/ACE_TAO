@@ -114,8 +114,7 @@ TAO_LB_RoundRobin::next_member (
       {
         for (CORBA::ULong j {}; j < len && !found; ++j)
         {
-          if (std::strcmp (this->last_locations_[k][0].id.in (),
-                              locations[j][0].id.in ()) == 0)
+          if (std::strcmp (this->last_locations_[k][0].id.in (), locations[j][0].id.in ()) == 0)
           {
             if (k == i)
             {

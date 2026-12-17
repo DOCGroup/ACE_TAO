@@ -27,8 +27,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
       CosNaming::Name name;
       name.length (1);
       name[0].id = CORBA::string_dup ("MyEventChannel");

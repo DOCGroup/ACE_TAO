@@ -213,23 +213,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
             case 0:
             case 1:
-              change_network_priority (enable_network_priority,
-                                       Priority_Level::ORB,
-                                       server,
-                                       orb.in ());
+              change_network_priority (enable_network_priority, Priority_Level::ORB, server, orb.in ());
               break;
             case 2:
             case 3:
-              change_network_priority (enable_network_priority,
-                                       Priority_Level::THREAD,
-                                       server,
-                                       orb.in ());
+              change_network_priority (enable_network_priority, Priority_Level::THREAD, server, orb.in ());
               break;
             default:
-              change_network_priority (enable_network_priority,
-                                       Priority_Level::OBJECT,
-                                       server,
-                                       orb.in ());
+              change_network_priority (enable_network_priority, Priority_Level::OBJECT, server, orb.in ());
               break;
             }
 

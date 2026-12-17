@@ -102,8 +102,7 @@ public:
     PortableGroup::Criteria const &the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id) override;
 
-  void delete_object (
-    PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
+  void delete_object (PortableGroup::GenericFactory::FactoryCreationId const &factory_creation_id) override;
 
   //////////////////////////////////////////
   // CORBA interface PullMonitorable methods

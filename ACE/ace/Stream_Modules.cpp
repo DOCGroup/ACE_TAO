@@ -66,8 +66,7 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::control (ACE_Message_Block *mb)
     {
     case ACE_IO_Cntl_Msg::SET_LWM:
     case ACE_IO_Cntl_Msg::SET_HWM:
-      this->water_marks (cmd,
-                         *reinterpret_cast<size_t *> (mb->cont ()->rd_ptr ()));
+      this->water_marks (cmd, *reinterpret_cast<size_t *> (mb->cont ()->rd_ptr ()));
       ioc->rval (0);
       break;
     default:

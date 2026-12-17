@@ -317,8 +317,7 @@ ReplicaController::send_reply (
         PortableServer::ServantBase_var const servant =
           poa->id_to_servant (oid.in ());
 
-        Checkpointable * const target =
-          dynamic_cast<Checkpointable*> (servant.in ());
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
       if (target != nullptr)
         {

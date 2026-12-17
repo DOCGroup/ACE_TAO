@@ -293,8 +293,7 @@ run_remote_test (Simple_Server_ptr server,
 int
 run_abort_test (Simple_Server_ptr server,
                 Test_Options const &options,
-                ACE_TCHAR const *request_key,
-                ACE_TCHAR const *execute_key)
+                ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   std::string expected {};
   if (execute_key != nullptr)
@@ -344,10 +343,7 @@ run_abort_test (Simple_Server_ptr server,
   return 0;
 }
 
-int
-run_shutdown_test (Simple_Server_ptr server,
-                   ACE_TCHAR const *request_key,
-                   ACE_TCHAR const *execute_key)
+int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   std::string expected {};
   if (execute_key != nullptr)

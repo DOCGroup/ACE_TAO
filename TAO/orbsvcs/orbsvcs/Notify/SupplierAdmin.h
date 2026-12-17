@@ -114,8 +114,7 @@ protected:
       CosNotification::QoSProperties const &required_qos,
       CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
-  void offer_change (CosNotification::EventTypeSeq const &added,
-                     CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
   CosNotifyFilter::FilterID add_filter (
       CosNotifyFilter::Filter_ptr new_filter) override;

@@ -73,13 +73,11 @@ public:
 
 #if (TAO_HAS_MINIMUM_POA == 0)
 
-  PortableServer::ThreadPolicy_ptr create_thread_policy (
-    PortableServer::ThreadPolicyValue value) override;
+  PortableServer::ThreadPolicy_ptr create_thread_policy (PortableServer::ThreadPolicyValue value) override;
 
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
 
-  PortableServer::LifespanPolicy_ptr create_lifespan_policy (
-    PortableServer::LifespanPolicyValue value) override;
+  PortableServer::LifespanPolicy_ptr create_lifespan_policy (PortableServer::LifespanPolicyValue value) override;
 
   PortableServer::IdUniquenessPolicy_ptr create_id_uniqueness_policy (
     PortableServer::IdUniquenessPolicyValue value) override;
@@ -183,9 +181,7 @@ protected:
   int find_group_component (CORBA::Object_ptr const the_ref,
                             PortableGroup::TagGroupTaggedComponent &group);
 
-  int find_group_component_in_profile (
-      TAO_Profile const *profile,
-      PortableGroup::TagGroupTaggedComponent &group);
+  int find_group_component_in_profile (TAO_Profile const *profile, PortableGroup::TagGroupTaggedComponent &group);
 
   int create_group_acceptors (
       CORBA::Object_ptr the_ref,

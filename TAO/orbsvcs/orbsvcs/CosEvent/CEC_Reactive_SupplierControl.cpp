@@ -113,8 +113,7 @@ TAO_CEC_Reactive_SupplierControl::query_suppliers ()
 }
 
 bool
-TAO_CEC_Reactive_SupplierControl::need_to_disconnect (
-                                    PortableServer::ServantBase *proxy)
+TAO_CEC_Reactive_SupplierControl::need_to_disconnect (PortableServer::ServantBase *proxy)
 {
   bool disconnect = true;
 
@@ -157,8 +156,7 @@ TAO_CEC_Reactive_SupplierControl::need_to_disconnect (
 }
 
 void
-TAO_CEC_Reactive_SupplierControl::successful_transmission (
-                                    PortableServer::ServantBase *proxy)
+TAO_CEC_Reactive_SupplierControl::successful_transmission (PortableServer::ServantBase *proxy)
 {
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   if (this->typed_event_channel_)

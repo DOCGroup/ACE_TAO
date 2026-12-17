@@ -120,8 +120,7 @@ test_compression (CORBA::ULong const nelements,
   else
     {
       succeed = true;
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Compression worked with bzip2, original "
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Compression worked with bzip2, original "
                             "size %u, compressed size %u\n"),
                   mytest.length (), myout.length ()));
     }

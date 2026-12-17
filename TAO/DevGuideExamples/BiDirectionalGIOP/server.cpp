@@ -30,10 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         case 'i':
           options.callback_count = ACE_OS::atoi (get_opts.opt_arg ());
           break;
-        case '?':
-        default:
-          std::cerr << "usage: " << argv[0]
-                    << " -o <iorfile> -i <no_iterations>" << std::endl;
+        case '?': default: std::cerr << "usage: " << argv[0] << " -o <iorfile> -i <no_iterations>" << std::endl;
           return -1;
         }
     }

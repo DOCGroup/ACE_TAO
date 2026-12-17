@@ -276,8 +276,7 @@ DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
   return CORBA::string_dup (repository_id.c_str ());
 }
 
-DatabaseImpl::Employee::Employee (char const *name,
-                                  CORBA::Long id)
+DatabaseImpl::Employee::Employee (char const *name, CORBA::Long id)
   : id_ (id),
     name_ {}
 {

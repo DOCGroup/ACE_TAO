@@ -38,9 +38,7 @@ check_wstring_constant (CORBA::Repository_ptr repository,
         {
           std::fprintf (stderr,
                         "wrong wide string value for %s at index %zu: got %u, expected %u\n",
-                        id,
-                        i,
-                        static_cast<unsigned int> (wstring[start + i]),
+                        id, i, static_cast<unsigned int> (wstring[start + i]),
                         static_cast<unsigned int> (expected[i]));
           return false;
         }

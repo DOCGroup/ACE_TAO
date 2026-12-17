@@ -241,8 +241,7 @@ Options::oneway_client_test ()
        ACE_OS::sleep (this->sleep_time ()))
     {
       if (std::memcmp (request,
-                       this->quit_string (),
-                       std::strlen (this->quit_string ())) == 0)
+                       this->quit_string (), std::strlen (this->quit_string ())) == 0)
         {
           break;
         }
@@ -297,8 +296,7 @@ Options::twoway_client_test ()
        ACE_OS::sleep (this->sleep_time ()))
     {
       if (std::memcmp (request,
-                       this->quit_string (),
-                       std::strlen (this->quit_string ())) == 0)
+                       this->quit_string (), std::strlen (this->quit_string ())) == 0)
         {
           break;
         }

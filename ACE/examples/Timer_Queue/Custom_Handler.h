@@ -37,8 +37,7 @@ class Custom_Handler
         Custom_Handler &operator= (Custom_Handler &&) = delete;
 
         /// Call back hook.
-        virtual int on_timeout (ACE_Time_Value const &current_time,
-                                void const *arg);
+        virtual int on_timeout (ACE_Time_Value const &current_time, void const *arg);
 
     private:
         /// Store the expected time of expiration, it is used to print a nice
@@ -68,9 +67,7 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
 
         /// This method is called when a timer is registered.
-        int registration (TTimerQueue &timer_queue,
-                          Custom_Handler *handler,
-                          void const *arg);
+        int registration (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
 
         /// This method is called before the timer expires.
         int preinvoke (TTimerQueue &timer_queue,
@@ -109,9 +106,7 @@ class ACE_Svc_Export Custom_Handler_Upcall
 
         /// This method is called when the timer queue is destroyed and
         /// the timer is still contained in it
-        int deletion (TTimerQueue &timer_queue,
-                     Custom_Handler *handler,
-                     void const *arg);
+        int deletion (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
 };
 
 #endif

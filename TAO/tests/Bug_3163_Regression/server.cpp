@@ -70,8 +70,7 @@ private:
   CORBA::ORB_var const orb_;
 };
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
   try

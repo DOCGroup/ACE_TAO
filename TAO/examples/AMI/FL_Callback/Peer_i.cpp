@@ -41,9 +41,7 @@ Peer_i::Peer_i ()
 }
 
 void
-Peer_i::init (CORBA::ORB_ptr orb,
-              Progress_ptr progress,
-              ACE_Time_Value const& delay)
+Peer_i::init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay)
 {
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->progress_ = Progress::_duplicate (progress);
@@ -71,8 +69,7 @@ Peer_i::request (CORBA::Long id)
 }
 
 void
-Peer_i::start (PeerSet const& the_peers,
-               CORBA::Long iterations)
+Peer_i::start (PeerSet const& the_peers, CORBA::Long iterations)
 {
   AMI_PeerHandler_var handler =
     this->reply_handler_._this ();

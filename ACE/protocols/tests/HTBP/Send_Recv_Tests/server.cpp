@@ -226,8 +226,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
-                      i,
-                      buffer[i],
+                      i, buffer[i],
                       i));
           Test_Result = 1;
         }

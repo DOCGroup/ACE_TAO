@@ -171,8 +171,7 @@ Client::streamctrl ()
 }
 
 Client::Client ()
-  : endpoint_strategy_ (TAO_AV_CORE::instance ()->orb (),
-                        TAO_AV_CORE::instance ()->poa ()),
+  : endpoint_strategy_ (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ()),
     client_mmdevice_ (std::addressof (endpoint_strategy_))
 {
 }

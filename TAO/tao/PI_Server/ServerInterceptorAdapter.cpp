@@ -520,8 +520,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::allocate_pi_current ()
 }
 
 void
-TAO::ServerRequestInterceptor_Adapter_Impl::deallocate_pi_current (
-  TAO::PICurrent_Impl *picurrent)
+TAO::ServerRequestInterceptor_Adapter_Impl::deallocate_pi_current (TAO::PICurrent_Impl *picurrent)
 {
   delete picurrent;
 }

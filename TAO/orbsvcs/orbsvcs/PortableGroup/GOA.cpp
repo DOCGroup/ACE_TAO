@@ -39,8 +39,7 @@ TAO_GOA::reference_to_ids (CORBA::Object_ptr)
 }
 
 void
-TAO_GOA::associate_reference_with_id (CORBA::Object_ptr ref,
-                                      PortableServer::ObjectId const &oid)
+TAO_GOA::associate_reference_with_id (CORBA::Object_ptr ref, PortableServer::ObjectId const &oid)
 {
   // Create a reference for the specified ObjectId, since
   // it is much easier to extract the object key from the
@@ -53,8 +52,7 @@ TAO_GOA::associate_reference_with_id (CORBA::Object_ptr ref,
 }
 
 void
-TAO_GOA::disassociate_reference_with_id (CORBA::Object_ptr ref,
-                                         PortableServer::ObjectId const &oid)
+TAO_GOA::disassociate_reference_with_id (CORBA::Object_ptr ref, PortableServer::ObjectId const &oid)
 {
   ACE_UNUSED_ARG (ref);
   ACE_UNUSED_ARG (oid);
@@ -396,8 +394,7 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
 }
 
 int
-TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile,
-                                          PortableGroup::TagGroupTaggedComponent &group)
+TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile, PortableGroup::TagGroupTaggedComponent &group)
 {
   // Iterate through the tagged components looking for
   // group tag.

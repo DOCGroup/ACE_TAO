@@ -188,15 +188,13 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Filter_StructuredPushSupplier::connect (
-  CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
+Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
   CosNotifyComm::StructuredPushSupplier_var objref =
     this->_this ();
 
   CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
-    supplier_admin->obtain_notification_push_consumer (
-      CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);
+    supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer.in ()));
 
@@ -226,8 +224,7 @@ Filter_StructuredPushSupplier::subscription_change (
 }
 
 void
-Filter_StructuredPushSupplier::send_event (
-  CosNotification::StructuredEvent const &event)
+Filter_StructuredPushSupplier::send_event (CosNotification::StructuredEvent const &event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

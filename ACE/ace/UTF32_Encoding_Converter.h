@@ -49,8 +49,7 @@ public:
   /// This factory helper method determines if the source stream is UTF-32
   /// encoded.  If it is, allocate an ACE_UTF32_Encoding_Converter and
   /// return it.  The caller then owns the allocated object.
-  static ACE_UTF32_Encoding_Converter* encoded (ACE_Byte const * source,
-                                                size_t source_size);
+  static ACE_UTF32_Encoding_Converter* encoded (ACE_Byte const * source, size_t source_size);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

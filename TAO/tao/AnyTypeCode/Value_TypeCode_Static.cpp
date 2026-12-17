@@ -62,8 +62,7 @@ TAO::TypeCode::Value<char const *,
 
   for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
-      Value_Field<char const *, CORBA::TypeCode_ptr const *> const & field =
-        this->fields_[i];
+      Value_Field<char const *, CORBA::TypeCode_ptr const *> const & field = this->fields_[i];
 
       if (!(enc << Traits<char const *>::get_string (field.name))
           || !marshal (enc,

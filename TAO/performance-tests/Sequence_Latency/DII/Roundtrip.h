@@ -21,23 +21,17 @@ public:
   Roundtrip &operator= (Roundtrip &&) = delete;
 
   /// The skeleton methods
-  Test::Timestamp test_octet_method (Test::octet_load const &ol,
-                                     Test::Timestamp send_time) override;
+  Test::Timestamp test_octet_method (Test::octet_load const &ol, Test::Timestamp send_time) override;
 
-  Test::Timestamp test_long_method (Test::long_load const &ol,
-                                    Test::Timestamp send_time) override;
+  Test::Timestamp test_long_method (Test::long_load const &ol, Test::Timestamp send_time) override;
 
-  Test::Timestamp test_short_method (Test::short_load const &ol,
-                                     Test::Timestamp send_time) override;
+  Test::Timestamp test_short_method (Test::short_load const &ol, Test::Timestamp send_time) override;
 
-  Test::Timestamp test_char_method (Test::char_load const &ol,
-                                    Test::Timestamp send_time) override;
+  Test::Timestamp test_char_method (Test::char_load const &ol, Test::Timestamp send_time) override;
 
-  Test::Timestamp test_longlong_method (Test::longlong_load const &ol,
-                                        Test::Timestamp send_time) override;
+  Test::Timestamp test_longlong_method (Test::longlong_load const &ol, Test::Timestamp send_time) override;
 
-  Test::Timestamp test_double_method (Test::double_load const &ol,
-                                     Test::Timestamp send_time) override;
+  Test::Timestamp test_double_method (Test::double_load const &ol, Test::Timestamp send_time) override;
 
   void shutdown () override;
 

@@ -1242,9 +1242,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
   // based on the type...
   switch(var_val_type) {
   case ASN_INTEGER:
-    data = asn1::build_int( data, listlength, var_val_type,
-                         reinterpret_cast<long *> (var_val),
-                         var_val_len);
+    data = asn1::build_int( data, listlength, var_val_type, reinterpret_cast<long *> (var_val), var_val_len);
     break;
 
   case SMI_GAUGE:
@@ -1276,8 +1274,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
 
   case ASN_OBJECT_ID:
     data = asn1::build_objid(data, listlength, var_val_type,
-                           reinterpret_cast<oid *> (var_val),
-                           var_val_len / sizeof(oid));
+                           reinterpret_cast<oid *> (var_val), var_val_len / sizeof(oid));
     break;
 
   case ASN_NULL:
@@ -1772,8 +1769,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     case SMI_UINTEGER:
       ACE_NEW_RETURN(vp->val.integer,long, -1);
       vp->val_len = sizeof(long);
-      asn1::parse_int(var_val, &len, &vp->type, vp->val.integer,
-                      sizeof(vp->val.integer));
+      asn1::parse_int(var_val, &len, &vp->type, vp->val.integer, sizeof(vp->val.integer));
       break;
     case SMI_COUNTER64:
       ACE_NEW_RETURN(vp->val.counter64, counter64, -1);

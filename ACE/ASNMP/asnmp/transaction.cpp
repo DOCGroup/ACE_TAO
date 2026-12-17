@@ -14,8 +14,7 @@
 #include <cstring>
 
 transaction::transaction (Pdu const &pdu, UdpTarget const &target,
-                          ACE_SOCK_Dgram &io)
-  : wp_ (pdu, target), params_ (target), session_ (io)
+                          ACE_SOCK_Dgram &io) : wp_ (pdu, target), params_ (target), session_ (io)
 {
   // last step, convert address (get ride of this once we have merged address
   UdpAddress udp;
@@ -132,8 +131,7 @@ int transaction::handle_input (ACE_HANDLE)
   return 0;
 }
 
-int transaction::handle_timeout (ACE_Time_Value const &,
-                                 void const *)
+int transaction::handle_timeout (ACE_Time_Value const &, void const *)
 {
     if (this->send () < 0) // send pkt to agent
       {

@@ -20,8 +20,7 @@ char *
 ACE_OS::strdup_emulation (char const *s)
 {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  char *t = static_cast<char *> (
-    ACE_Allocator::instance()->malloc (ACE_OS::strlen (s) + 1));
+  char *t = static_cast<char *> (ACE_Allocator::instance()->malloc (ACE_OS::strlen (s) + 1));
 #else
   char *t = static_cast<char *> (ACE_OS::malloc (ACE_OS::strlen (s) + 1));
 #endif /* ACE_HAS_ALLOC_HOOKS */

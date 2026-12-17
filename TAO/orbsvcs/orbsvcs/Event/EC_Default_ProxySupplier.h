@@ -35,8 +35,7 @@ public:
 
   virtual ~TAO_EC_Default_ProxyPushSupplier () = default;
 
-  void activate (
-    RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
+  void activate (RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
 
   /// IDL methods.
   void connect_push_consumer (

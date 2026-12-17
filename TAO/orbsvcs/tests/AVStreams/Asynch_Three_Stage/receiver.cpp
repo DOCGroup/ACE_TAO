@@ -91,8 +91,7 @@ Receiver::init ()
     return result;
   }
 
-  this->connection_manager_.load_ep_addr (
-    ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
+  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
   // Register the receiver mmdevice object with the ORB
   TAO_MMDevice *mmdevice_servant {};

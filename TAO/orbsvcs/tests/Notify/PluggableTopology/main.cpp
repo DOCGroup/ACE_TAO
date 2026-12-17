@@ -47,8 +47,7 @@ init_admin_props (CN::AdminProperties& admin)
   admin[i++].value <<= Any::from_boolean (true);
 }
 
-int
-ACE_TMAIN (int, ACE_TCHAR *[])
+int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   try
     {

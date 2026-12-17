@@ -74,8 +74,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
       // The typed pointer is non-owning; servant keeps this servant alive.
       PortableServer::ServantBase_var servant = stock;
 
-      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (
-        symbol.c_str ());
+      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (symbol.c_str ());
 
       this->stock_factory_poa_->activate_object_with_id (oid.in (), servant.in ());
       stock->connect (supplier_admin);

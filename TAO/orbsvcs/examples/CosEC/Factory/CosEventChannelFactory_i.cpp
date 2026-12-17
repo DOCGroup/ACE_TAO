@@ -45,8 +45,7 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
 }
 
 CosEventChannelAdmin::EventChannel_ptr
-TAO_CosEventChannelFactory_i::create (char const *channel_id,
-                                      CORBA::Boolean store_in_naming_service)
+TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean store_in_naming_service)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
 

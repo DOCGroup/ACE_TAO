@@ -25,8 +25,7 @@ NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv, unsigne
   this->orb_ = CORBA::ORB_init (my_argc, my_argv.data (), orbname);
 }
 
-void
-NamingTask::waitInit ()
+void NamingTask::waitInit ()
 {
   // Wait for Naming Service initialized.
   while (!this->initialized_.load ())
@@ -35,8 +34,7 @@ NamingTask::waitInit ()
     }
 }
 
-void
-NamingTask::end ()
+void NamingTask::end ()
 {
   this->orb_->shutdown (false);
   this->wait ();
@@ -48,8 +46,7 @@ NamingTask::ior () const
   return this->ior_.in ();
 }
 
-int
-NamingTask::svc ()
+int NamingTask::svc ()
 {
   try
     {

@@ -11,9 +11,7 @@ class TeraSS_State_DONE : public JAWS_Protocol_State
 public:
   int service (JAWS_Event_Completer *, void *data) override;
 
-  JAWS_Protocol_State * transition (JAWS_Event_Result const &result,
-                                    void *data,
-                                    void *act) override;
+  JAWS_Protocol_State * transition (JAWS_Event_Result const &result, void *data, void *act) override;
 
   static JAWS_Protocol_State * instance ()
   {

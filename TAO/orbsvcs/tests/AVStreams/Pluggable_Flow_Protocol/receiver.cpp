@@ -152,8 +152,7 @@ Receiver::run ()
 }
 
 int
-ACE_TMAIN (int argc,
-           ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_High_Res_Timer::global_scale_factor ();
   int result = -1;

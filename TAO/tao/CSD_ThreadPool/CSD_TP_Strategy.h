@@ -129,14 +129,10 @@ namespace TAO
       void poa_deactivated_event_i() override;
 
       /// Event - A servant has been activated
-      void servant_activated_event_i (
-        PortableServer::Servant servant,
-        PortableServer::ObjectId const &oid) override;
+      void servant_activated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
       /// Event - A servant has been deactivated
-      void servant_deactivated_event_i (
-        PortableServer::Servant servant,
-        PortableServer::ObjectId const &oid) override;
+      void servant_deactivated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &oid) override;
 
     private:
       /**

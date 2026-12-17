@@ -7,8 +7,7 @@ BlobServerImpl::BlobServerImpl (CORBA::ORB_ptr orb)
 
 /// Implement the BlobServer interface
 void
-BlobServerImpl::test (BlobType1 &blob1,
-                      BlobType2 &blob2)
+BlobServerImpl::test (BlobType1 &blob1, BlobType2 &blob2)
 {
   blob1.length (10);
   for (CORBA::ULong i {}; i < 10; ++i)

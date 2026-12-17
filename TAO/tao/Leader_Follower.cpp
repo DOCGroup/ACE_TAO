@@ -252,8 +252,7 @@ TAO_Leader_Follower::resume_events ()
                       ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::resume_events, ")
                       ACE_TEXT ("an event handler[%H] has been resumed, ")
                       ACE_TEXT ("notified the reactor, retval=%d.\n"),
-                      event->handler ()->get_handle (),
-                      retval));
+                      event->handler ()->get_handle (), retval));
         }
     }
 }

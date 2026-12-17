@@ -77,8 +77,7 @@ protected:
   void disconnect_structured_push_consumer () override;
 
  /// Default does nothing.
-  void push_structured_event (
-        CosNotification::StructuredEvent const &notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
   /// @}
 };
 

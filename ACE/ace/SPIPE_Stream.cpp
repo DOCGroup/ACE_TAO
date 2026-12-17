@@ -42,8 +42,7 @@ ACE_SPIPE_Stream::send (size_t n, ...) const
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (
-                        ACE_Allocator::instance ()->malloc (total_tuples *
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
                                                             sizeof (iovec))),
                         -1);
 # else
@@ -90,8 +89,7 @@ ACE_SPIPE_Stream::recv (size_t n, ...) const
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
 #else
 # ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (
-                        ACE_Allocator::instance ()->malloc (total_tuples *
+  ACE_ALLOCATOR_RETURN (iovp, static_cast<iovec *> (ACE_Allocator::instance ()->malloc (total_tuples *
                                                             sizeof (iovec))),
                         -1);
 # else

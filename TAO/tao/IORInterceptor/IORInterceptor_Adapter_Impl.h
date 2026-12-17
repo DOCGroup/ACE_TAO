@@ -68,9 +68,7 @@ public:
       TAO::ObjectReferenceTemplate_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state) override;
 
-  void adapter_manager_state_changed (
-      char const *id,
-      PortableInterceptor::AdapterState state) override;
+  void adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state) override;
 
 private:
   /// List of IOR interceptors maintained

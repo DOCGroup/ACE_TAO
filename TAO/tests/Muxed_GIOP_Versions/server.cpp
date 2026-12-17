@@ -227,9 +227,7 @@ Worker::svc ()
   return 0;
 }
 
-SelfClient::SelfClient (CORBA::ORB_ptr orb,
-                        Simple_Server_ptr server,
-                        Server_Options const &options)
+SelfClient::SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, Server_Options const &options)
   : server_ (Simple_Server::_duplicate (server)),
     orb_ (CORBA::ORB::_duplicate (orb)),
     corbaloc_ (options.corbaloc),

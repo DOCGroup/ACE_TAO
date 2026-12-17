@@ -56,13 +56,11 @@ public:
   RtecEventComm::EventType type () const;
 
   /// Callback from the Timeout_Generator
-  void push_to_proxy (RtecEventComm::EventSet const &event,
-                      TAO_EC_QOS_Info& qos_info);
+  void push_to_proxy (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
   /// @name The TAO_EC_Filter methods
   /// @{
-  int filter (RtecEventComm::EventSet const &event,
-              TAO_EC_QOS_Info& qos_info) override;
+  int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
   int filter_nocopy (RtecEventComm::EventSet& event,
                      TAO_EC_QOS_Info& qos_info) override;
   void push (RtecEventComm::EventSet const &event,

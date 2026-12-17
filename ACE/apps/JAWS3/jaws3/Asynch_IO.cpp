@@ -14,10 +14,7 @@
 #include "jaws3/Asynch_IO_Helpers.h"
 
 void
-JAWS_Asynch_IO::send ( ACE_HANDLE handle
-                     , ACE_Message_Block *mb
-                     , JAWS_Event_Completer *completer
-                     , void *act)
+JAWS_Asynch_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   JAWS_EC_AH_Adapter *jecaha;
   jecaha = JAWS_EC_AH_Adapter::make (completer);
@@ -42,10 +39,7 @@ JAWS_Asynch_IO::send ( ACE_HANDLE handle
 }
 
 void
-JAWS_Asynch_IO::recv ( ACE_HANDLE handle
-                     , ACE_Message_Block *mb
-                     , JAWS_Event_Completer *completer
-                     , void *act)
+JAWS_Asynch_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   JAWS_EC_AH_Adapter *jecaha;
   jecaha = JAWS_EC_AH_Adapter::make (completer);
@@ -211,19 +205,13 @@ JAWS_EC_AH_Adapter
 #include "jaws3/Reactive_IO.h"
 
 void
-JAWS_Asynch_IO::send ( ACE_HANDLE handle
-                     , ACE_Message_Block *mb
-                     , JAWS_Event_Completer *completer
-                     , void *act)
+JAWS_Asynch_IO::send ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   JAWS_Reactive_IO::instance ()->send (handle, mb, completer, act);
 }
 
 void
-JAWS_Asynch_IO::recv ( ACE_HANDLE handle
-                     , ACE_Message_Block *mb
-                     , JAWS_Event_Completer *completer
-                     , void *act)
+JAWS_Asynch_IO::recv ( ACE_HANDLE handle , ACE_Message_Block *mb , JAWS_Event_Completer *completer , void *act)
 {
   JAWS_Reactive_IO::instance ()->recv (handle, mb, completer, act);
 }

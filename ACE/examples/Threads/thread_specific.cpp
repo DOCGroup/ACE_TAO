@@ -137,10 +137,7 @@ worker (void *c)
 
       {
         // Use the guard to serialize access to printf...
-        ACE_GUARD_RETURN (ACE_Thread_Mutex,
-                          ace_mon,
-                          printf_lock,
-                          ACE_THR_FUNC_RETURN_NULL);
+        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, printf_lock, ACE_THR_FUNC_RETURN_NULL);
 
         // Print the thread id portably.
         ACE_DEBUG ((LM_DEBUG,

@@ -15,8 +15,7 @@ public:
 
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
-  void offer_change (CosNotification::EventTypeSeq const &added,
-                     CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
   void disconnect_structured_push_consumer () override;
 

@@ -158,9 +158,7 @@ HTTP_Response::error_response (int status_code, char const *log_message)
     {
       length = std::snprintf (buf1,
                               sizeof buf1,
-                              error_header,
-                              this->request_.version (),
-                              status_code,
+                              error_header, this->request_.version (), status_code,
                               HTTP_Status_Code::instance ()[status_code],
                               length,
                               buf2);

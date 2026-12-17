@@ -36,8 +36,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       CORBA::Object_var const manager_object =
         this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var const policy_manager =
-        CORBA::PolicyManager::_narrow (manager_object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (manager_object.in ());
 
       if (CORBA::is_nil (policy_manager.in ()))
         {

@@ -127,8 +127,7 @@ ACE_Proactor_Timer_Handler::svc ()
       if (!this->proactor_.timer_queue ()->is_empty ())
         {
           // Get the earliest absolute time.
-          ACE_Time_Value const absolute_time =
-            this->proactor_.timer_queue ()->earliest_time ();
+          ACE_Time_Value const absolute_time = this->proactor_.timer_queue ()->earliest_time ();
 
           // Get current time from timer queue since we don't know
           // which <gettimeofday> was used.

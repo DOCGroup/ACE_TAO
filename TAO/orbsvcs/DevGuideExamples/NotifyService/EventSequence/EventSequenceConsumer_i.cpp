@@ -35,7 +35,6 @@ EventSequenceConsumer_i::disconnect_sequence_push_consumer ()
 }
 
 void
-EventSequenceConsumer_i::offer_change (CosNotification::EventTypeSeq const &,
-                                       CosNotification::EventTypeSeq const &)
+EventSequenceConsumer_i::offer_change (CosNotification::EventTypeSeq const &, CosNotification::EventTypeSeq const &)
 {
 }

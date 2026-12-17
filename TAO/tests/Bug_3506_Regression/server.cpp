@@ -56,8 +56,7 @@ public:
     if (ts.whatEver >>= anUnion_p)
       {
         ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n",
-                    &ts.whatEver,
-                    ts.whatEver._tao_get_typecode ()->id (),
+                    &ts.whatEver, ts.whatEver._tao_get_typecode ()->id (),
                     ts.whatEver._tao_get_typecode ()->name (),
                     ts.whatEver._tao_get_typecode ()->kind ()));
       }
@@ -113,8 +112,7 @@ Main_C::Create (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]) const
 
       PortableServer::ObjectId_var const id = poa->activate_object (servant);
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
-      IF_EXE_M_R::IF_ExeCtrlData_var const hello =
-        IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
+      IF_EXE_M_R::IF_ExeCtrlData_var const hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       {

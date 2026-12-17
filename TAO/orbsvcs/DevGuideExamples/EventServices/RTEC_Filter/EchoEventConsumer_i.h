@@ -10,9 +10,7 @@
 class EchoEventConsumer_i : public virtual POA_RtecEventComm::PushConsumer
 {
 public:
-  EchoEventConsumer_i (CORBA::ORB_ptr orb,
-                       RtecEventChannelAdmin::ProxyPushSupplier_ptr supplier,
-                       int event_limit);
+  EchoEventConsumer_i (CORBA::ORB_ptr orb, RtecEventChannelAdmin::ProxyPushSupplier_ptr supplier, int event_limit);
 
   EchoEventConsumer_i (EchoEventConsumer_i const &) = delete;
   EchoEventConsumer_i (EchoEventConsumer_i &&) = delete;

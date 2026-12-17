@@ -53,8 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Make this IOR as one of the properties in there.
       any_val <<= propsetdef.in ();
 
-      CORBA::Object_var const ior =
-        CosPropertyService::PropertySetDef::_duplicate (propsetdef.in ());
+      CORBA::Object_var const ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in ());
       CORBA::Object_ptr const ior_ptr = ior.in ();
       any_val <<= ior_ptr;
 

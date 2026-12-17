@@ -218,8 +218,7 @@ static int init_compressor(::CORBA::ORB_ptr orb)
     return 0;
 }
 
-static int
-test256_compressor (::Compression::Compressor_var const& compressor)
+static int test256_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST256 (Compress/Expand Data)\n")));
 
@@ -271,8 +270,7 @@ test256_compressor (::Compression::Compressor_var const& compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST256 - OK!\n")), 0);
 }
 
-static int
-testArray_compressor (::Compression::Compressor_var const& compressor)
+static int testArray_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TESTArray (Compress/Expand on Progressive Boundaries)\n")));
 
@@ -365,8 +363,7 @@ testArray_compressor (::Compression::Compressor_var const& compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - OK!\n")), 0);
 }
 
-static int
-test128_compressor (::Compression::Compressor_var const& compressor)
+static int test128_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST128 (Compress Boundary)\n")));
 
@@ -427,8 +424,7 @@ test128_compressor (::Compression::Compressor_var const& compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST128 - OK!\n")), 0);
 }
 
-static int
-test129A_compressor (::Compression::Compressor_var const& compressor)
+static int test129A_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129A (Compress Boundary Extended)\n")));
 
@@ -489,8 +485,7 @@ test129A_compressor (::Compression::Compressor_var const& compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST129A - OK!\n")), 0);
 }
 
-static int
-test129B_compressor (::Compression::Compressor_var const& compressor)
+static int test129B_compressor (::Compression::Compressor_var const& compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129B (Compress Boundary NonExtend)\n")));
 

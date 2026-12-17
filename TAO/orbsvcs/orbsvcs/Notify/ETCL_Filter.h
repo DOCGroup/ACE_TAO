@@ -45,8 +45,7 @@ public:
   void save_persistent (
     TAO_Notify::Topology_Saver &saver) override;
 
-  void load_attrs(
-    TAO_Notify::NVPList const &attrs) override;
+  void load_attrs(TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify::Topology_Object* load_child (
     ACE_CString const &type,
@@ -97,8 +96,7 @@ protected:
   void modify_constraints (CosNotifyFilter::ConstraintIDSeq const &del_list,
                            CosNotifyFilter::ConstraintInfoSeq const &modify_list) override;
 
-  CosNotifyFilter::ConstraintInfoSeq * get_constraints (
-    CosNotifyFilter::ConstraintIDSeq const &id_list) override;
+  CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const &id_list) override;
 
   CosNotifyFilter::ConstraintInfoSeq * get_all_constraints () override;
 

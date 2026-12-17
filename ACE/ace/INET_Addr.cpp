@@ -640,8 +640,7 @@ void *
 ACE_INET_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_INET_Addr::get_addr");
-  return const_cast<void *> (static_cast<void const *> (
-    std::addressof (this->inet_addr_)));
+  return const_cast<void *> (static_cast<void const *> (std::addressof (this->inet_addr_)));
 }
 
 void
@@ -1156,8 +1155,7 @@ ACE_INET_Addr::get_ip_address () const
         {
           ACE_UINT32 addr;
           // Return the last 32 bits of the address
-          char *thisaddrptr
-            = static_cast<char *> (this->ip_addr_pointer ());
+          char *thisaddrptr = static_cast<char *> (this->ip_addr_pointer ());
           thisaddrptr += 128/8 - 32/8;
           std::memcpy (&addr, thisaddrptr, sizeof (addr));
           return ACE_NTOHL (addr);

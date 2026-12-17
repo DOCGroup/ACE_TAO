@@ -176,8 +176,7 @@ Echo_Server_Request_Interceptor::send_exception (
 }
 
 void
-Echo_Server_Request_Interceptor::send_other (
-    PortableInterceptor::ServerRequestInfo_ptr ri)
+Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var const operation = ri->operation ();
 

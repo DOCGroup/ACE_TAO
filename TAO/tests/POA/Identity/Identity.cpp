@@ -148,8 +148,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var const id_from_servant =
-      root_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = root_poa->servant_to_id (std::addressof (servant));
 
     ACE_ASSERT (id_from_servant.in () == id.in ());
 
@@ -305,8 +304,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var const id_from_servant =
-      second_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = second_poa->servant_to_id (std::addressof (servant));
 
     ACE_ASSERT (id_from_servant.in () == id.in ());
 
@@ -399,8 +397,7 @@ test_poas (CORBA::ORB_ptr orb,
 
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
 
-    PortableServer::ObjectId_var const id_from_servant =
-      third_poa->servant_to_id (std::addressof (servant));
+    PortableServer::ObjectId_var const id_from_servant = third_poa->servant_to_id (std::addressof (servant));
 
     string = PortableServer::ObjectId_to_string (id_from_servant.in ());
     ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));

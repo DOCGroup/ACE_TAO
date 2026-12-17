@@ -214,8 +214,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Stream_Iterator
 {
 public:
-  explicit ACE_Stream_Iterator (
-    ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr);
+  explicit ACE_Stream_Iterator (ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr);
 
   /// @name Iteration methods
   /// @{

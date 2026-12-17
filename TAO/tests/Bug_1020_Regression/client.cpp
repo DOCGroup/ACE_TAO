@@ -20,8 +20,7 @@ public:
   Crasher (Crasher &&) = delete;
   Crasher &operator= (Crasher &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *arg) override;
 };
 
 int
@@ -177,8 +176,7 @@ parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 }
 
 int
-Crasher::handle_timeout (ACE_Time_Value const &,
-                         void const *)
+Crasher::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_OS::abort ();
 

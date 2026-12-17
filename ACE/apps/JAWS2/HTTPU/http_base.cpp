@@ -79,8 +79,7 @@ HTTP_Base::deliver (ACE_Message_Block &mb)
   while (this->deliver_state_ < 3)
     {
       // Deliver whatever is currently held in this->mb_.
-      size_t const sz = (mb.space () < this->mb_->length ()
-                         ? mb.space ()
+      size_t const sz = (mb.space () < this->mb_->length () ? mb.space ()
                          : this->mb_->length ());
 
       if (sz > 0)

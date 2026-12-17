@@ -14,8 +14,7 @@ constexpr ACE_TCHAR pg_poa_factory_directive[] = ACE_DYNAMIC_VERSIONED_SERVICE_D
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
-TAO_PortableGroup_ORBInitializer::pre_init (
-  PortableInterceptor::ORBInitInfo_ptr info)
+TAO_PortableGroup_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
 {
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // orb_core() TAO extension.

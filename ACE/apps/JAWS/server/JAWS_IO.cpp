@@ -263,8 +263,7 @@ JAWS_Asynch_IO::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result
         }
 
       delete &result.message_block ();
-      delete static_cast<ACE_Filecache_Handle *> (
-        const_cast<void *> (result.act ()));
+      delete static_cast<ACE_Filecache_Handle *> (const_cast<void *> (result.act ()));
     }
   else
     {
@@ -381,8 +380,7 @@ JAWS_Asynch_IO::handle_transmit_file (ACE_Asynch_Transmit_File::Result const &re
     }
 
   delete result.header_and_trailer ();
-  delete static_cast<ACE_Filecache_Handle *> (
-    const_cast<void *> (result.act ()));
+  delete static_cast<ACE_Filecache_Handle *> (const_cast<void *> (result.act ()));
 }
 
 void

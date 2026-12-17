@@ -43,9 +43,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
-  (FUNCTOR *upcall_functor,
-   FreeList *freelist,
-   TIME_POLICY const &time_policy)
+  (FUNCTOR *upcall_functor, FreeList *freelist, TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::ACE_Timer_Wheel_T");
@@ -474,8 +472,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
 * @return 0 if successful, -1 if no.
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
-ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long timer_id,
-                                                            ACE_Time_Value const &interval)
+ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long timer_id, ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::reset_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));

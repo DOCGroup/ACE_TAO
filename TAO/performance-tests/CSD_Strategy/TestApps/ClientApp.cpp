@@ -146,11 +146,7 @@ ClientApp::arg_dependency_checks ()
 }
 
 int
-ClientApp::set_arg (unsigned &value,
-                    ACE_TCHAR const *arg,
-                    char opt,
-                    char const *name,
-                    int min)
+ClientApp::set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min)
 {
   int const tmp = ACE_OS::atoi (arg);
 

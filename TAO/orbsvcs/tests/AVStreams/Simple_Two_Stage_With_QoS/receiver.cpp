@@ -130,8 +130,7 @@ Receiver::receive_frame (ACE_Message_Block *frame)
 }
 
 int
-ACE_TMAIN (int argc,
-           ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb;
   int result = -1;

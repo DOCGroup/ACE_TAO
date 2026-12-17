@@ -58,8 +58,7 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::strcasecmp (argv[curarg],
                               ACE_TEXT("-AVTransportFactory")) == 0)
         {
-          TAO_AV_TransportFactorySet * const tset =
-            TAO_AV_CORE::instance ()->transport_factories ();
+          TAO_AV_TransportFactorySet * const tset = TAO_AV_CORE::instance ()->transport_factories ();
           ++curarg;
           if (curarg < argc)
             {
@@ -83,8 +82,7 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-AVFlowProtocolFactory")) == 0)
         {
-          TAO_AV_Flow_ProtocolFactorySet * const fpset =
-            TAO_AV_CORE::instance ()->flow_protocol_factories ();
+          TAO_AV_Flow_ProtocolFactorySet * const fpset = TAO_AV_CORE::instance ()->flow_protocol_factories ();
           ++curarg;
           if (curarg < argc)
             {

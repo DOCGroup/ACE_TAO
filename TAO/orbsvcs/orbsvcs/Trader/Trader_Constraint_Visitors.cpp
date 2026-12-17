@@ -14,8 +14,7 @@ TAO_Trader_Constraint_Evaluator (CosTrading::Offer* offer,
   // Create a map of property names to their values.
   for (int i {}; i < length; ++i)
     {
-      CORBA::String_var name =
-        static_cast<char const*> (offer->properties[i].name);
+      CORBA::String_var name = static_cast<char const*> (offer->properties[i].name);
       this->props_.bind (name, i);
     }
 }

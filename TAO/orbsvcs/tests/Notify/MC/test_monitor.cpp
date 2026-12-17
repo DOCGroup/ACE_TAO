@@ -245,8 +245,7 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
       break;
     case MonitorTestInterface::Supplier:
       {
-        ACE_CString const consumer_count_name =
-          this->base_ + NotifyMonitoringExt::EventChannelConsumerCount;
+        ACE_CString const consumer_count_name = this->base_ + NotifyMonitoringExt::EventChannelConsumerCount;
         Monitor::Data_var const consumer_count_data =
           this->nsm_->get_statistic (consumer_count_name.c_str ());
         Monitor::Numeric const consumer_count_num = consumer_count_data->data_union.num ();

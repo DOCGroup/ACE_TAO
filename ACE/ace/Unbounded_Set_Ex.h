@@ -50,8 +50,7 @@ public:
   using difference_type = typename container_type::difference_type;
   /// @}
 
-  explicit ACE_Unbounded_Set_Ex_Iterator (ACE_Unbounded_Set_Ex<T, C> &s,
-                                           bool end = false);
+  explicit ACE_Unbounded_Set_Ex_Iterator (ACE_Unbounded_Set_Ex<T, C> &s, bool end = false);
 
   /// @name Iteration methods
   /// @{
@@ -124,9 +123,7 @@ public:
   using difference_type = typename container_type::difference_type;
   /// @}
 
-  explicit ACE_Unbounded_Set_Ex_Const_Iterator (
-    ACE_Unbounded_Set_Ex<T, C> const &s,
-    bool end = false);
+  explicit ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s, bool end = false);
 
   /// @name Iteration methods
   /// @{

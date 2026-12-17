@@ -254,10 +254,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int thread_id {}; thread_id < n_threads; ++thread_id)
         {
-          thr_mgr->spawn_n (1,
-                            Dispatcher_run,
-                            reinterpret_cast<void *> (thread_id),
-                            THR_NEW_LWP | THR_DETACHED);
+          thr_mgr->spawn_n (1, Dispatcher_run, reinterpret_cast<void *> (thread_id), THR_NEW_LWP | THR_DETACHED);
         }
 
       orb->run ();

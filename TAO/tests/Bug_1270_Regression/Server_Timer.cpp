@@ -6,8 +6,7 @@
 #include "ace/Reactor.h"
 #include "ace/OS_NS_string.h"
 
-Server_Timer::Server_Timer (Test::Echo_ptr echo,
-                            ACE_Reactor *reactor)
+Server_Timer::Server_Timer (Test::Echo_ptr echo, ACE_Reactor *reactor)
   : ACE_Event_Handler (reactor)
   , echo_ (Test::Echo::_duplicate (echo))
 {

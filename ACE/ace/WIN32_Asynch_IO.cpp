@@ -161,8 +161,7 @@ ACE_WIN32_Asynch_Operation::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
   if (this->proactor_ != nullptr)
     {
       // update implementation.
-      this->win32_proactor_ =
-        dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
+      this->win32_proactor_ = dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
     }
 
   // Register with the <proactor>.

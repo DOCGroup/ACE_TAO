@@ -9,16 +9,14 @@ TAO_EC_Simple_AddrServer::TAO_EC_Simple_AddrServer (CORBA::UShort port)
 }
 
 void
-TAO_EC_Simple_AddrServer::get_addr (RtecEventComm::EventHeader const &header,
-                                    RtecUDPAdmin::UDP_Addr_out addr)
+TAO_EC_Simple_AddrServer::get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr)
 {
   addr.ipaddr = header.type;
   addr.port = this->port_;
 }
 
 void
-TAO_EC_Simple_AddrServer::get_address (RtecEventComm::EventHeader const &header,
-                                          RtecUDPAdmin::UDP_Address_out addr)
+TAO_EC_Simple_AddrServer::get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr)
 {
   RtecUDPAdmin::UDP_Addr v4;
   v4.ipaddr = header.type;

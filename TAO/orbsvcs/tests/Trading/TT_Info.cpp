@@ -140,8 +140,7 @@ char const *TT_Info::QUERIES[][4] =
 };
 
 void
-TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq,
-                          CORBA::Boolean print_dynamic)
+TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boolean print_dynamic)
 {
   TAO_Property_Evaluator prop_eval (prop_seq);
 

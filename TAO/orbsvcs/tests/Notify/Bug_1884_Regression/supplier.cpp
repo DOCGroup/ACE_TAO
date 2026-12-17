@@ -13,8 +13,7 @@ namespace CosNotifyCommImpl
 
     void disconnect_structured_push_supplier () override
     {}
-    void subscription_change (CosNotification::EventTypeSeq const&,
-                              CosNotification::EventTypeSeq const&) override
+    void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {}
   };
 }
@@ -42,8 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyComm::StructuredPushSupplier_var sps =
       CosNotifyComm::StructuredPushSupplier::_nil();
 
-    CosNotifyCommImpl::StructuredPushSupplier* const servant_impl =
-      new CosNotifyCommImpl::StructuredPushSupplier;
+    CosNotifyCommImpl::StructuredPushSupplier* const servant_impl = new CosNotifyCommImpl::StructuredPushSupplier;
     PortableServer::ServantBase_var servant_owner (servant_impl);
     sps = servant_impl->_this ();
 

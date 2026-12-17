@@ -16,8 +16,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DTP_POA_Strategy::CustomRequestOutcome
-TAO_DTP_POA_Strategy::custom_synch_request (
-  TAO::CSD::TP_Custom_Request_Operation* op)
+TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operation* op)
 {
   TAO::CSD::TP_Servant_State::HandleType const servant_state =
     this->get_servant_state (op->servant ());

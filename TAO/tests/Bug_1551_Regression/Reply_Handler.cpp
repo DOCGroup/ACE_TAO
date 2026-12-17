@@ -1,7 +1,6 @@
 #include "Reply_Handler.h"
 
-Reply_Handler::Reply_Handler (Test::Hello_ptr hello,
-                              CORBA::ORB_ptr orb)
+Reply_Handler::Reply_Handler (Test::Hello_ptr hello, CORBA::ORB_ptr orb)
   : hello_ (Test::Hello::_duplicate (hello))
   , orb_ (CORBA::ORB::_duplicate (orb))
 {

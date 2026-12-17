@@ -62,8 +62,7 @@ public:
   /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void connect_sequence_push_consumer (
-    CosNotifyComm::SequencePushConsumer_ptr push_consumer) override;
+  void connect_sequence_push_consumer (CosNotifyComm::SequencePushConsumer_ptr push_consumer) override;
 
   void disconnect_sequence_push_supplier () override;
   /// @}

@@ -62,9 +62,7 @@ public:
                            ACE_Allocator *the_allocator = nullptr);
 
   /// Dynamically initialize the entire array to the @a default_value.
-  ACE_Array_Base (size_type size,
-                  T const &default_value,
-                  ACE_Allocator *the_allocator = nullptr);
+  ACE_Array_Base (size_type size, T const &default_value, ACE_Allocator *the_allocator = nullptr);
 
   /**
    * The copy constructor performs initialization by making an exact

@@ -21,9 +21,7 @@ TAO_Base_Transport_Property::duplicate ()
 
   // Construct a copy of our class
   TAO_Base_Transport_Property *prop {};
-  ACE_NEW_RETURN (prop,
-                  TAO_Base_Transport_Property (endpt.get (), true),
-                  nullptr);
+  ACE_NEW_RETURN (prop, TAO_Base_Transport_Property (endpt.get (), true), nullptr);
   endpt.release ();
   return prop;
 }

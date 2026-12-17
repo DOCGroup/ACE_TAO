@@ -131,8 +131,7 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
     this->u_infos_.push_back (std::move (block_owner));
   }
 
-  this->orb_->orb_core ()->reactor ()->notify (
-    std::addressof (this->info_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->info_notifier_));
 }
 
 void
@@ -172,8 +171,7 @@ TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const &iors)
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->ior_lock_);
     this->u_iors_.push_back (iors);
   }
-  this->orb_->orb_core ()->reactor ()->notify (
-    std::addressof (this->ior_notifier_));
+  this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->ior_notifier_));
 }
 
 int
@@ -315,8 +313,7 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("NamingManager");
 
-      this->naming_manager_poa_->activate_object_with_id (
-        id.in (), std::addressof (this->naming_manager_));
+      this->naming_manager_poa_->activate_object_with_id (id.in (), std::addressof (this->naming_manager_));
       this->assign (size_t(GROUP), true, this->naming_manager_poa_->id_to_reference (id.in ()));
 
       if (write (size_t(GROUP)) != 0)
@@ -690,9 +687,7 @@ TAO_FT_Naming_Server::fini ()
 TAO_Storable_Naming_Context_Factory *
 TAO_FT_Naming_Server::storable_naming_context_factory (size_t context_size)
 {
-  return new (std::nothrow) TAO_FT_Storable_Naming_Context_Factory (
-      context_size,
-      this->replicator_.get ());
+  return new (std::nothrow) TAO_FT_Storable_Naming_Context_Factory (context_size, this->replicator_.get ());
 }
 
 TAO_Persistent_Naming_Context_Factory *
@@ -716,8 +711,7 @@ TAO_FT_Naming_Server::naming_manager_ior ()
 }
 
 int
-TAO_FT_Naming_Server::update_object_group (
-    FT_Naming::ObjectGroupUpdate const &group_info)
+TAO_FT_Naming_Server::update_object_group (FT_Naming::ObjectGroupUpdate const &group_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,
@@ -750,8 +744,7 @@ TAO_FT_Naming_Server::update_object_group (
 }
 
 int
-TAO_FT_Naming_Server::update_naming_context (
-    FT_Naming::NamingContextUpdate const &context_info)
+TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate const &context_info)
 {
   ACE_GUARD_THROW_EX (ACE_SYNCH_RECURSIVE_MUTEX,
                       ace_mon,

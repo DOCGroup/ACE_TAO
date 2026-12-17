@@ -70,8 +70,7 @@ TAO_Notify_Lanes_Consumer::offer_change (CosNotification::EventTypeSeq const& /*
 }
 
 void
-TAO_Notify_Lanes_Consumer::push_structured_event (
-  CosNotification::StructuredEvent const& notification)
+TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   try
     {

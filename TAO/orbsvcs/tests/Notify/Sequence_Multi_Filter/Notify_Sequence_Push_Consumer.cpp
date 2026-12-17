@@ -46,8 +46,7 @@ Notify_Sequence_Push_Consumer::_connect (
 }
 
 void
-Notify_Sequence_Push_Consumer::push_structured_events (
-  CosNotification::EventBatch const& events)
+Notify_Sequence_Push_Consumer::push_structured_events (CosNotification::EventBatch const& events)
 {
   unsigned int const event_count = events.length ();
   ACE_DEBUG ((LM_DEBUG, "{%u}", event_count));

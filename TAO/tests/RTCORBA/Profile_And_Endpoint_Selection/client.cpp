@@ -268,8 +268,7 @@ Client::priority_invocations (int debug)
     {
       workers.push_back (std::make_unique<Worker_Thread> (
                            thread_manager,
-                           *this,
-                           this->test_.in (),
+                           *this, this->test_.in (),
                            this->current_.in (),
                            priorities[i]));
     }

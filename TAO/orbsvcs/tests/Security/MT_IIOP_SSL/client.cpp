@@ -84,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Client_Worker client (server.in (), options.niterations);
 
-      if (client.activate (THR_NEW_LWP | THR_JOINABLE,
-                           options.nthreads) != 0)
+      if (client.activate (THR_NEW_LWP | THR_JOINABLE, options.nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Cannot Activate Client Threads\n"),
                           1);

@@ -317,8 +317,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-parse_args (int argc, ACE_TCHAR *argv[], bool &config_run)
+int parse_args (int argc, ACE_TCHAR *argv[], bool &config_run)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c"));
   int option {};

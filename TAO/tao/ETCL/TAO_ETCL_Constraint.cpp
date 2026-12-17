@@ -17,8 +17,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (
-  TAO_ETCL_Literal_Constraint const &lit)
+TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Constraint const &lit)
   : ETCL_Literal_Constraint ()
 {
   this->copy (lit);
@@ -309,21 +308,18 @@ TAO_ETCL_Literal_Constraint::operator+ (TAO_ETCL_Literal_Constraint const &rhs)
     {
     case ACE_ETCL_DOUBLE:
       {
-        CORBA::Double const result = static_cast<CORBA::Double> (*this)
-          + static_cast<CORBA::Double> (rhs);
+        CORBA::Double const result = static_cast<CORBA::Double> (*this) + static_cast<CORBA::Double> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        CORBA::Long const result = static_cast<CORBA::Long> (*this)
-          + static_cast<CORBA::Long> (rhs);
+        CORBA::Long const result = static_cast<CORBA::Long> (*this) + static_cast<CORBA::Long> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        CORBA::ULong const result = static_cast<CORBA::ULong> (*this)
-          + static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) + static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     default:
@@ -340,21 +336,18 @@ TAO_ETCL_Literal_Constraint::operator- (TAO_ETCL_Literal_Constraint const &rhs)
     {
     case ACE_ETCL_DOUBLE:
       {
-        CORBA::Double const result = static_cast<CORBA::Double> (*this)
-          - static_cast<CORBA::Double> (rhs);
+        CORBA::Double const result = static_cast<CORBA::Double> (*this) - static_cast<CORBA::Double> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        CORBA::Long const result = static_cast<CORBA::Long> (*this)
-          - static_cast<CORBA::Long> (rhs);
+        CORBA::Long const result = static_cast<CORBA::Long> (*this) - static_cast<CORBA::Long> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
       {
-        CORBA::ULong const result = static_cast<CORBA::ULong> (*this)
-          - static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) - static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     default:
@@ -407,8 +400,7 @@ TAO_ETCL_Literal_Constraint::operator/ (TAO_ETCL_Literal_Constraint const &rhs)
           return TAO_ETCL_Literal_Constraint (ACE_CDR::Double {});
         }
 
-        CORBA::Double const result = static_cast<CORBA::Double> (*this)
-          / static_cast<CORBA::Double> (rhs);
+        CORBA::Double const result = static_cast<CORBA::Double> (*this) / static_cast<CORBA::Double> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_INTEGER:
@@ -419,8 +411,7 @@ TAO_ETCL_Literal_Constraint::operator/ (TAO_ETCL_Literal_Constraint const &rhs)
           return TAO_ETCL_Literal_Constraint (ACE_CDR::Long {});
         }
 
-        CORBA::Long const result = static_cast<CORBA::Long> (*this)
-          / static_cast<CORBA::Long> (rhs);
+        CORBA::Long const result = static_cast<CORBA::Long> (*this) / static_cast<CORBA::Long> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     case ACE_ETCL_UNSIGNED:
@@ -430,8 +421,7 @@ TAO_ETCL_Literal_Constraint::operator/ (TAO_ETCL_Literal_Constraint const &rhs)
           return TAO_ETCL_Literal_Constraint (ACE_CDR::ULong {});
         }
 
-        CORBA::ULong const result = static_cast<CORBA::ULong> (*this)
-          / static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) / static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint (result);
       }
     default:
@@ -458,8 +448,7 @@ TAO_ETCL_Literal_Constraint::operator- ()
 }
 
 Literal_Type
-TAO_ETCL_Literal_Constraint::widest_type (
-  ETCL_Literal_Constraint const &rhs)
+TAO_ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 {
   Literal_Type rhs_type = rhs.expr_type ();
   Literal_Type const return_value = rhs_type;

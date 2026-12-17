@@ -60,16 +60,14 @@ TAO_UIOP_Endpoint::duplicate ()
 CORBA::Boolean
 TAO_UIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
-  TAO_UIOP_Endpoint const * const endpoint =
-    dynamic_cast<TAO_UIOP_Endpoint const *> (other_endpoint);
+  TAO_UIOP_Endpoint const * const endpoint = dynamic_cast<TAO_UIOP_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
     {
       return false;
     }
 
-  return std::strcmp (this->rendezvous_point (),
-                      endpoint->rendezvous_point ()) == 0;
+  return std::strcmp (this->rendezvous_point (), endpoint->rendezvous_point ()) == 0;
 }
 
 CORBA::ULong

@@ -82,9 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              options.ior_output_file.c_str ()),
                             1);
         }
-      std::cout << "IOR written to file "
-                << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ())
-                << std::endl;
+      std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()) << std::endl;
 
       // Accept requests
       orb->run ();

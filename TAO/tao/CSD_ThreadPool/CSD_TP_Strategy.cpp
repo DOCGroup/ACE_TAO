@@ -204,9 +204,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
 }
 
 void
-TAO::CSD::TP_Strategy::servant_activated_event_i (
-  PortableServer::Servant servant,
-  PortableServer::ObjectId const &)
+TAO::CSD::TP_Strategy::servant_activated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &)
 {
   if (this->serialize_servants_)
     {
@@ -216,9 +214,7 @@ TAO::CSD::TP_Strategy::servant_activated_event_i (
 }
 
 void
-TAO::CSD::TP_Strategy::servant_deactivated_event_i (
-  PortableServer::Servant servant,
-  PortableServer::ObjectId const &)
+TAO::CSD::TP_Strategy::servant_deactivated_event_i (PortableServer::Servant servant, PortableServer::ObjectId const &)
 {
   // Cancel all requests stuck in the queue for the specified servant.
   this->task_.cancel_servant(servant);

@@ -28,17 +28,13 @@ namespace CORBA
   /**
    * ORB Initialization
    */
-  extern TAO_Export ORB_ptr ORB_init (int & argc,
-                                      char * argv[],
-                                      char const *orb_name = nullptr);
+  extern TAO_Export ORB_ptr ORB_init (int & argc, char * argv[], char const *orb_name = nullptr);
 #if defined (ACE_USES_WCHAR)
   extern TAO_Export ORB_ptr ORB_init (int & argc,
                                       wchar_t * argv[],
                                       char const * orb_name = nullptr);
 
-  extern TAO_Export ORB_ptr ORB_init (int & argc,
-                                      wchar_t * argv[],
-                                      wchar_t const *orb_name);
+  extern TAO_Export ORB_ptr ORB_init (int & argc, wchar_t * argv[], wchar_t const *orb_name);
 #endif
 
   template<typename T> inline Boolean is_nil (T x)

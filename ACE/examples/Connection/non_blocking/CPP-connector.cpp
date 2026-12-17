@@ -140,8 +140,7 @@ Peer_Handler<PEER_STREAM>::stdio ()
 }
 
 template <typename PEER_STREAM> int
-Peer_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &,
-                                           void const *)
+Peer_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &, void const *)
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Connect timedout. ")));
   return this->close ();

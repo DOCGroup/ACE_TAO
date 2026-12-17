@@ -13,8 +13,7 @@ static char const *const location2 = "MyLocation 2";
 static char const *const location3 = "MyLocation 3";
 
 LB_server::LB_server (int argc, ACE_TCHAR ** argv)
-  : argc_ (argc),
-    argv_ (argv)
+  : argc_ (argc), argv_ (argv)
 {
 }
 

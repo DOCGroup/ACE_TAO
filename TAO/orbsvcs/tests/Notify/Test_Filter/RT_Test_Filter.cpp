@@ -15,8 +15,7 @@ TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
 }
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::add_constraints (
-  CosNotifyFilter::ConstraintExpSeq const& constraint_list)
+TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {
   char const* const pool_id_prefix = "PoolId = ";
   size_t const pool_id_index = std::strlen (pool_id_prefix);
@@ -36,8 +35,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (
         {
           if (std::strlen (constraint_list[i].constraint_expr) > pool_id_index)
             {
-              this->expected_pool_id_ =
-                std::atoi (&constraint_list[i].constraint_expr[pool_id_index]);
+              this->expected_pool_id_ = std::atoi (&constraint_list[i].constraint_expr[pool_id_index]);
 
               if (TAO_debug_level > 0)
               {
@@ -50,8 +48,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (
         {
           if (std::strlen (constraint_list[i].constraint_expr) > lane_id_index)
             {
-              this->expected_lane_id_ =
-                std::atoi (&constraint_list[i].constraint_expr[lane_id_index]);
+              this->expected_lane_id_ = std::atoi (&constraint_list[i].constraint_expr[lane_id_index]);
 
               if (TAO_debug_level > 0)
               {
@@ -115,8 +112,7 @@ TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const& /*filterable_data*/)
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match_structured (
-  CosNotification::StructuredEvent const& notification)
+TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEvent const& notification)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());

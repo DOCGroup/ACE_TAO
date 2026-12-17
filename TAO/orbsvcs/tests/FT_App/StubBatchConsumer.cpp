@@ -108,8 +108,7 @@ int StubBatchConsumer::idle(int & result)
 // CORBA methods
 
 //virtual
-void StubBatchConsumer::push_structured_events (
-    CosNotification::EventBatch const & notifications)
+void StubBatchConsumer::push_structured_events (CosNotification::EventBatch const & notifications)
 {
   ACE_UNUSED_ARG (notifications);
   //@@ sequence of structured event handling not written yet

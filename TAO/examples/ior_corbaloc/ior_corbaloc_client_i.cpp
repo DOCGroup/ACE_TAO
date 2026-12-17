@@ -64,8 +64,7 @@ IOR_corbaloc_Client_i::run ()
 }
 
 int
-IOR_corbaloc_Client_i::init (int &argc,
-                             ACE_TCHAR *argv[])
+IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {

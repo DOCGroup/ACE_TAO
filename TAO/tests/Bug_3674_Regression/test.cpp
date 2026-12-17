@@ -30,10 +30,7 @@ namespace
     testInterface_var server {};
   };
 
-  void isCorrect (Test_State &state,
-                  CORBA::Any const &data,
-                  CORBA::Long const correct,
-                  ACE_TCHAR const * const ID)
+  void isCorrect (Test_State &state, CORBA::Any const &data, CORBA::Long const correct, ACE_TCHAR const * const ID)
     {
       CORBA::Long actual {};
       if (data >>= actual)

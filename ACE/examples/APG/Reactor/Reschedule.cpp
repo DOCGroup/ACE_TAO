@@ -19,8 +19,7 @@ public:
   MyTimerHandler &operator= (MyTimerHandler const &) = delete;
   MyTimerHandler &operator= (MyTimerHandler &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &current_time,
-                      void const * = nullptr) override
+  int handle_timeout (ACE_Time_Value const &current_time, void const * = nullptr) override
   {
     time_t const epoch = static_cast<timespec_t> (current_time).tv_sec;
     ACE_DEBUG ((LM_INFO,

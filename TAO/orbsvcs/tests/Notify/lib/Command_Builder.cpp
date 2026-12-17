@@ -10,8 +10,7 @@
 
 TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder () = default;
 
-TAO_Notify_Tests_Command_Builder::~TAO_Notify_Tests_Command_Builder ()
-= default;
+TAO_Notify_Tests_Command_Builder::~TAO_Notify_Tests_Command_Builder () = default;
 
 int
 TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])

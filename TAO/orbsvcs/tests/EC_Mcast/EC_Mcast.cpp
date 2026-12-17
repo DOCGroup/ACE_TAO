@@ -932,8 +932,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
 }
 
 void
-ECM_Local_Federation::consumer_push (ACE_hrtime_t,
-                                     RtecEventComm::EventSet const& event)
+ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const& event)
 {
   if (event.length () == 0)
     {

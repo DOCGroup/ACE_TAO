@@ -47,8 +47,7 @@ operator<< (std::ostream& os, CORBA::Exception const& e)
 
 // Helper function to create object references.
 
-static CCS::Thermometer_ptr
-make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
+static CCS::Thermometer_ptr make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
 {
     // Convert asset number to OID.
     std::ostringstream ostr;
@@ -370,10 +369,7 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
 
 CCS::Thermostat_ptr
 Controller_impl::
-create_thermostat (
-    CCS::AssetType      anum,
-    char const *loc,
-    CCS::TempType       temp)
+create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType       temp)
 {
   {
     ACE_GUARD_RETURN (ACE_Mutex, ace_mon, m_assets_mutex, nullptr);
@@ -446,9 +442,7 @@ Controller_impl::list ()
 
 void
 Controller_impl::
-change (
-    CCS::Controller::ThermostatSeq const& tlist,
-    CORBA::Short delta)
+change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
     CCS::Controller::EChange ec {}; // Just in case we need it
 

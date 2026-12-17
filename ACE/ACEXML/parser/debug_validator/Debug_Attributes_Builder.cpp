@@ -2,8 +2,7 @@
 #include "ACEXML/parser/debug_validator/Debug_Attributes_Builder.h"
 #include "ace/streams.h"
 
-ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (
-  ACEXML_Debug_Attribute_Builder const &rhs)
+ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs)
   : name_ (rhs.name_),
     type_ (rhs.type_),
     default_decl_ (rhs.default_decl_),

@@ -136,9 +136,7 @@ private:
   /// @name Xt callbacks
   /// @{
   static void TimerCallbackProc (XtPointer closure, XtIntervalId *id);
-  static void InputCallbackProc (XtPointer closure,
-                                 int *source,
-                                 XtInputId *id);
+  static void InputCallbackProc (XtPointer closure, int *source, XtInputId *id);
   /// @}
 };
 

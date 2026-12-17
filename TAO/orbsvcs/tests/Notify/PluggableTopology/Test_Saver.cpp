@@ -4,10 +4,7 @@
 #include <ace/OS_NS_stdio.h>
 
 bool
-Test_Saver::begin_object (CORBA::Long id,
-                          ACE_CString const& type,
-                          TAO_Notify::NVPList const& attrs,
-                          bool changed)
+Test_Saver::begin_object (CORBA::Long id, ACE_CString const& type, TAO_Notify::NVPList const& attrs, bool changed)
 {
   ACE_OS::fprintf (stdout, "Test_Saver::begin_object type=\"%s\"  id=%d changed=\"%d\"",
                    type.c_str (), id, changed);
@@ -18,8 +15,7 @@ Test_Saver::begin_object (CORBA::Long id,
 }
 
 void
-Test_Saver::end_object (CORBA::Long id,
-                        ACE_CString const& type)
+Test_Saver::end_object (CORBA::Long id, ACE_CString const& type)
 {
   ACE_OS::fprintf (stdout, "Test_Saver::end_object type=\"%s\" id=%d\n", type.c_str (), id);
 }

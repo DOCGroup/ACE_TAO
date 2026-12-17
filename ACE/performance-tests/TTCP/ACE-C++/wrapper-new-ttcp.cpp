@@ -183,8 +183,7 @@ parse_int_option (char const *argument, int &value)
   return true;
 }
 
-void
-sigpipe (int signal_number)
+void sigpipe (int signal_number)
 {
   std::printf ("Caught signal %d\n", signal_number);
 }
@@ -492,9 +491,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (send_result != total_msg_len)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p only sent %b of %Ld bytes on call %Lu\n",
-                               "ttcp", send_result,
-                               total_msg_len,
-                               numCalls + 1),
+                               "ttcp", send_result, total_msg_len, numCalls + 1),
                               -1);
           ++numCalls;
           nbytes += data_buf_len;

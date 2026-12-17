@@ -53,10 +53,7 @@ std::array<ACE_Byte, 256> const ACE_Base64::member_ = [] () constexpr
 } ();
 
 ACE_Byte *
-ACE_Base64::encode (ACE_Byte const *input,
-                    size_t const input_len,
-                    size_t *output_len,
-                    bool is_chunked)
+ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *output_len, bool is_chunked)
 {
   if (input == nullptr)
   {
@@ -83,10 +80,7 @@ ACE_Base64::encode (ACE_Byte const *input,
   length += num_lines + 1;
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (
-    result,
-    static_cast<ACE_Byte *> (
-      ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * length)),
-    nullptr);
+    result, static_cast<ACE_Byte *> (ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * length)), nullptr);
 #else
   ACE_NEW_RETURN (result, ACE_Byte[length], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -183,10 +177,7 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (
-    result,
-    static_cast<ACE_Byte *> (
-      ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * result_len)),
-    nullptr);
+    result, static_cast<ACE_Byte *> (ACE_Allocator::instance ()->malloc (sizeof (ACE_Byte) * result_len)), nullptr);
 #else
   ACE_NEW_RETURN (result, ACE_Byte[result_len], nullptr);
 #endif /* ACE_HAS_ALLOC_HOOKS */

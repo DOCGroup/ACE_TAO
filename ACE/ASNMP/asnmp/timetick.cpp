@@ -24,8 +24,7 @@
 #include <cstdio>
 #include <memory>
 
-TimeTicks::TimeTicks (unsigned long const i)
-  : SnmpUInt32 (i)
+TimeTicks::TimeTicks (unsigned long const i): SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }

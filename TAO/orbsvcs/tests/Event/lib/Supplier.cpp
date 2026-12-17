@@ -115,8 +115,7 @@ EC_Supplier::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
 }
 
 void
-EC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const & qos,
-                      int shutdown_event_type)
+EC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const & qos, int shutdown_event_type)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
   {
@@ -177,9 +176,7 @@ EC_Supplier::disconnect_push_supplier ()
 }
 
 void
-EC_Supplier::dump_results (
-  ACE_TCHAR const *name,
-  ACE_High_Res_Timer::global_scale_factor_type gsf)
+EC_Supplier::dump_results (ACE_TCHAR const *name, ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (name, gsf);
 }

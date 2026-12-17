@@ -10,8 +10,7 @@
 #include "MT_Object_i.h"
 
 CORBA::Long
-MT_Object_i::yadda (CORBA::Long hop_count,
-                    MT_Object_ptr partner)
+MT_Object_i::yadda (CORBA::Long hop_count, MT_Object_ptr partner)
 {
   constexpr CORBA::Long max_hop_count = 20;
   if (hop_count < max_hop_count)

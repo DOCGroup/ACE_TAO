@@ -156,15 +156,12 @@ ACE_Pagefile_Memory_Pool::init_acquire (size_t nbytes,
 int
 ACE_Pagefile_Memory_Pool::seh_selector (void *ep)
 {
-  DWORD ecode =
-    static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord->ExceptionCode;
+  DWORD ecode = static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord->ExceptionCode;
 
   if (ecode == EXCEPTION_ACCESS_VIOLATION)
     {
       void * fault_addr =
-        reinterpret_cast<void *> (
-          static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord
-            ->ExceptionInformation[1]);
+        reinterpret_cast<void *> (static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord->ExceptionInformation[1]);
 
       if (this->remap (fault_addr) == 0)
         {
@@ -183,8 +180,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
   // return.
   if (this->shared_cb_ == 0
       || addr < this->local_cb_.mapped_base_
-      || addr >= static_cast<void *> (
-        static_cast<char *> (this->local_cb_.mapped_base_)
+      || addr >= static_cast<void *> (static_cast<char *> (this->local_cb_.mapped_base_)
         + this->shared_cb_->sh_.mapped_size_))
     {
       return -1;

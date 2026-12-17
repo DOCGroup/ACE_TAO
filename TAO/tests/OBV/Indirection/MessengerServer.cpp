@@ -20,8 +20,7 @@ write_ior (char const *ior)
   return output_file.good ();
 }
 
-int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -33,10 +32,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TValueFactory::register_new_factory (*orb.in ());
       ConfigValueFactory::register_new_factory (*orb.in ());
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
       if (CORBA::is_nil (poa.in ()))
         {
           std::cerr << "Unable to narrow RootPOA" << std::endl;

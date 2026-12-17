@@ -19,8 +19,7 @@ Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
 }
 
 void
-Throughput_StructuredPushConsumer::accumulate_into (
-    ACE_Throughput_Stats& throughput) const
+Throughput_StructuredPushConsumer::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }
@@ -34,8 +33,7 @@ Throughput_StructuredPushConsumer::dump_stats (
 }
 
 void
-Throughput_StructuredPushConsumer::push_structured_event (
-    CosNotification::StructuredEvent const& notification)
+Throughput_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const& notification)
 {
   // Extract payload.
   char const* msg {};
@@ -93,8 +91,7 @@ Throughput_StructuredPushSupplier::Throughput_StructuredPushSupplier (
 }
 
 void
-Throughput_StructuredPushSupplier::accumulate_into (
-    ACE_Throughput_Stats& throughput) const
+Throughput_StructuredPushSupplier::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
   throughput.accumulate (this->throughput_);
 }

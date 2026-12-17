@@ -362,10 +362,7 @@ public:
 class TSS_Assert: public Command
 {
 public:
-  TSS_Assert (TAO_ORB_Core *orb_core,
-              int const elt_count,
-              int const clt_count,
-              bool const leader_available)
+  TSS_Assert (TAO_ORB_Core *orb_core, int const elt_count, int const clt_count, bool const leader_available)
     : orb_core_ (orb_core),
       elt_count_ (elt_count),
       clt_count_ (clt_count),
@@ -395,9 +392,7 @@ private:
 class Wait_For_Event: public Command
 {
 public:
-  Wait_For_Event (Test_LF_Event &event,
-                  Test_Transport &transport,
-                  TAO_Leader_Follower &lf)
+  Wait_For_Event (Test_LF_Event &event, Test_Transport &transport, TAO_Leader_Follower &lf)
     : event_ (event),
       transport_ (transport),
       lf_ (lf)
@@ -469,8 +464,7 @@ private:
 class Event_Loop_Thread: public Command
 {
 public:
-  Event_Loop_Thread (TAO_Leader_Follower &lf,
-                     TAO_LF_Strategy &lf_strategy)
+  Event_Loop_Thread (TAO_Leader_Follower &lf, TAO_LF_Strategy &lf_strategy)
     : lf_ (lf), lf_strategy_ (lf_strategy)
   {}
 

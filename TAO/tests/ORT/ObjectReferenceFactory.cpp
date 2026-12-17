@@ -27,9 +27,7 @@ ObjectReferenceFactory::~ObjectReferenceFactory ()
 }
 
 CORBA::Object_ptr
-ObjectReferenceFactory::make_object (
-    char const *repository_id,
-    PortableInterceptor::ObjectId const &id)
+ObjectReferenceFactory::make_object (char const *repository_id, PortableInterceptor::ObjectId const &id)
 {
   ACE_ASSERT (repository_id != nullptr);
 

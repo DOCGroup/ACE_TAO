@@ -74,8 +74,7 @@ private:
   class Unbinder
   {
   public:
-    Unbinder (Map& map,
-              ACE_CString const &name);
+    Unbinder (Map& map, ACE_CString const &name);
     ~Unbinder ();
     Unbinder (Unbinder const&) = delete;
     Unbinder (Unbinder&&) = delete;

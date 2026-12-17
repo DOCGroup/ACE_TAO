@@ -155,8 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // as they are unique.
   if (options.remote)
     {
-      ACE_Remote_Mutex::set_server_address (
-        ACE_INET_Addr (options.server_port, options.server_host));
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (options.server_port, options.server_host));
       A = std::make_unique<ACE_Remote_Mutex> (ACE_TEXT ("R Mutex A"), 0, options.debug);
       B = std::make_unique<ACE_Remote_Mutex> (ACE_TEXT ("R Mutex B"), 0, options.debug);
       R = std::make_unique<ACE_Remote_RLock> (ACE_TEXT ("R Reader Lock"), 0, options.debug);

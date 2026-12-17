@@ -18,8 +18,7 @@ EchoEventConsumer_i::EchoEventConsumer_i (
 }
 
 // Implement the push() operation.
-void
-EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
+void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
   for (CORBA::ULong i = 0; i < events.length (); ++i)
     {

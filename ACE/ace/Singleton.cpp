@@ -90,15 +90,11 @@ ACE_Singleton<TYPE, ACE_LOCK>::instance ()
           if (singleton == nullptr)
             {
 #endif /* ACE_MT_SAFE */
-              ACE_NEW_RETURN (singleton,
-                              (ACE_Singleton<TYPE, ACE_LOCK>),
-                              nullptr);
+              ACE_NEW_RETURN (singleton, (ACE_Singleton<TYPE, ACE_LOCK>), nullptr);
 
               // Register for destruction with ACE_Object_Manager.
 #if !defined (ACE_MT_SAFE) || (ACE_MT_SAFE == 0)
-              ACE_Object_Manager::at_exit (singleton,
-                                           nullptr,
-                                           typeid (TYPE).name ());
+              ACE_Object_Manager::at_exit (singleton, nullptr, typeid (TYPE).name ());
 #else
               ACE_Object_Manager::at_exit (singleton, &lock,
                                            typeid (TYPE).name ());
@@ -303,9 +299,7 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
                               nullptr);
 
               // Register for destruction with ACE_Object_Manager.
-              ACE_Object_Manager::at_exit (singleton,
-                                           nullptr,
-                                           typeid (TYPE).name ());
+              ACE_Object_Manager::at_exit (singleton, nullptr, typeid (TYPE).name ());
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
             }
 #endif /* ACE_MT_SAFE */

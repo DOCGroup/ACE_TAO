@@ -102,8 +102,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
       /// 4 of them.
       if (i < enqueue_iterations)
         {
-          ACE_Message_Block_Unique_Ptr mb (
-            new ACE_Message_Block (std::strlen (msg) + 1));
+          ACE_Message_Block_Unique_Ptr mb (new ACE_Message_Block (std::strlen (msg) + 1));
           mb->copy (msg);
           if (monitored_queue.enqueue_tail (mb.get ()) != -1)
             {

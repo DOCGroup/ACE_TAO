@@ -67,9 +67,7 @@ Hash_Table::~Hash_Table ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "%8d, %*C, %C\n",
-                          i,
-                          keysig_width,
-                          this->table_[i]->keysig.c_str (),
+                          i, keysig_width, this->table_[i]->keysig.c_str (),
                           this->table_[i]->key.c_str ()));
             }
         }

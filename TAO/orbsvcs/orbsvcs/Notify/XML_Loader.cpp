@@ -37,8 +37,7 @@ namespace {
     {
       ACE_CString name = ACE_TEXT_ALWAYS_CHAR(attrs->getQName (i));
       ACE_CString value = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (i));
-      if (std::strcmp (name.c_str (),
-                          TAO_VERSIONED_NAMESPACE_NAME::TAO_Notify::TOPOLOGY_ID_NAME) == 0)
+      if (std::strcmp (name.c_str (), TAO_VERSIONED_NAMESPACE_NAME::TAO_Notify::TOPOLOGY_ID_NAME) == 0)
       {
         id = std::atoi (value.c_str ());
       }
@@ -206,9 +205,7 @@ namespace TAO_Notify
   }
 
   void
-  XML_Loader::endElement (ACEXML_Char const *,
-    ACEXML_Char const *,
-    ACEXML_Char const *name)
+  XML_Loader::endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name)
   {
     ACE_UNUSED_ARG (name);
     if (this->live_)

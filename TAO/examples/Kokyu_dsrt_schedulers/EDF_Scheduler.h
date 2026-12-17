@@ -69,8 +69,7 @@ public ::CORBA::LocalObject
   ~EDF_Scheduler ();
 
   EDF_Scheduling::SchedulingParameterPolicy_ptr
-    create_scheduling_parameter (
-      EDF_Scheduling::SchedulingParameter const &value) override;
+    create_scheduling_parameter (EDF_Scheduling::SchedulingParameter const &value) override;
 
   void shutdown ();
 
@@ -89,8 +88,7 @@ public ::CORBA::LocalObject
                                   CORBA::Policy_ptr sched_param,
                                   CORBA::Policy_ptr implicit_sched_param) override;
 
-  void end_scheduling_segment (RTScheduling::Current::IdType const &guid,
-                               char const *name) override;
+  void end_scheduling_segment (RTScheduling::Current::IdType const &guid, char const *name) override;
 
   void end_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
                                       char const *name,

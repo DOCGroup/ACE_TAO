@@ -25,8 +25,7 @@ class CSD_TP_Foo_B_Export Foo_B_i : public virtual POA_Foo_B
 
     void op5() override;
 
-    CORBA::Boolean op6(TimeOfDay const & t,
-                       char*& message) override;
+    CORBA::Boolean op6(TimeOfDay const & t, char*& message) override;
 
     void op7(Callback_ptr cb) override;
 

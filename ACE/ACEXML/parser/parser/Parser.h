@@ -562,9 +562,7 @@ private:
    * @param uri Namespace URI
    * @param start true => startPrefixMapping, false => endPrefixMapping
    */
-  void prefix_mapping (ACEXML_Char const *prefix,
-                       ACEXML_Char const *uri,
-                       bool start);
+  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, bool start);
   /**
    *  Parse a keyword.
    */

@@ -36,10 +36,8 @@ public:
   /// Init the Mapping manager.
   void init (CORBA::ORB_ptr orb);
 
-  CORBA::Boolean to_native (CORBA::Short corba_priority,
-                            CORBA::Short& native_priority) override;
-  CORBA::Boolean to_CORBA (CORBA::Short native_priority,
-                           CORBA::Short& corba_priority) override;
+  CORBA::Boolean to_native (CORBA::Short corba_priority, CORBA::Short& native_priority) override;
+  CORBA::Boolean to_CORBA (CORBA::Short native_priority, CORBA::Short& corba_priority) override;
 
 protected:
   /// The Priority Mapping helper.

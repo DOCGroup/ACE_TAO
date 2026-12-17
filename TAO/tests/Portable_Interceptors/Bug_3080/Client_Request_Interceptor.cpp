@@ -26,8 +26,7 @@ Client_Request_Interceptor::destroy ()
 }
 
 void
-Client_Request_Interceptor::send_request (
-    PortableInterceptor::ClientRequestInfo_ptr)
+Client_Request_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr)
 {
   ++this->request_count_;
 }

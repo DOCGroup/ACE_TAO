@@ -309,8 +309,7 @@ Message_Handler::Message_Handler ()
                             ACE_Event_Handler::READ_MASK)
 {
   // Set this to the Reactor notification strategy.
-  this->msg_queue ()->notification_strategy (
-    std::addressof (this->notification_strategy_));
+  this->msg_queue ()->notification_strategy (std::addressof (this->notification_strategy_));
 
   if (this->activate ())
     {

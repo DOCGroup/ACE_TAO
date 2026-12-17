@@ -38,12 +38,9 @@ public:
 
   void test_unbounded_string_arg (char const *message) override;
 
-  void test_unbounded_string_arg_out (
-      char const *message,
-      ::CORBA::String_out out_message) override;
+  void test_unbounded_string_arg_out (char const *message, ::CORBA::String_out out_message) override;
 
-  void test_bounded_string_arg (
-      char const *message) override;
+  void test_bounded_string_arg (char const *message) override;
 
   void test_fixed_array_arg (
       ::Test::Fixed_Array const message) override;
@@ -51,11 +48,9 @@ public:
   void test_var_array_arg (
       ::Test::Var_Array const messages) override;
 
-  void test_bounded_var_size_arg (
-      ::Test::Bounded_Var_Size_Arg const &message) override;
+  void test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message) override;
 
-  void test_unbounded_var_size_arg (
-      ::Test::Unbounded_Var_Size_Arg const &message) override;
+  void test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &message) override;
 
   void test_fixed_size_arg (::Test::TimeOfDay const &t) override;
 
@@ -70,10 +65,7 @@ public:
       ::CORBA::Char arg2,
       ::Test::Simple_Test_ptr arg3) override;
 
-  void test_args_2 (
-      char const *arg1,
-      ::Test::Fixed_Array const arg2,
-      ::Test::TimeOfDay const &arg3) override;
+  void test_args_2 (char const *arg1,::Test::Fixed_Array const arg2,::Test::TimeOfDay const &arg3) override;
 
   void test_args_3 (
       char const *arg1,
@@ -83,10 +75,7 @@ public:
 
   char *get_string () override;
 
-  char * test_unbounded_string (
-      char const *s1,
-      char *&s2,
-      CORBA::String_out s3);
+  char * test_unbounded_string (char const *s1, char *&s2, CORBA::String_out s3);
 
   void shutdown () override;
   /// @}

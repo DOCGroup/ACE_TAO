@@ -145,8 +145,7 @@ int CC_CreateLockSet_Cmd::execute()
   return 1; // CC_SUCCESS
 }
 
-CC_Lock_Cmd::CC_Lock_Cmd (char const* lock_set_name,
-                          CosConcurrencyControl::lock_mode mode)
+CC_Lock_Cmd::CC_Lock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
   : name_ (lock_set_name),
     mode_(mode)
 {
@@ -181,8 +180,7 @@ int CC_Lock_Cmd::execute()
   return 1; // CC_SUCCESS
 }
 
-CC_UnLock_Cmd::CC_UnLock_Cmd (char const* lock_set_name,
-                              CosConcurrencyControl::lock_mode mode)
+CC_UnLock_Cmd::CC_UnLock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
   : name_ (lock_set_name),
     mode_ (mode)
 {
@@ -217,8 +215,7 @@ int CC_UnLock_Cmd::execute()
   return 1; // CC_SUCCESS
 }
 
-CC_TryLock_Cmd::CC_TryLock_Cmd (char const* lock_set_name,
-                                CosConcurrencyControl::lock_mode mode)
+CC_TryLock_Cmd::CC_TryLock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
   : name_ (lock_set_name),
     mode_ (mode)
 {

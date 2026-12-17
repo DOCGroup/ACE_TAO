@@ -96,8 +96,7 @@ public:
    * Remove a binding containing @c id and @c kind from the table.
    * Return 0 on success and -1 on failure.
    */
-  int unbind (char const *id,
-              char const *kind) override;
+  int unbind (char const *id, char const *kind) override;
 
   /**
    * Find the binding containing @c id and @c kind in the table, and
@@ -106,10 +105,7 @@ public:
    * @note A duplicated object reference is assigned to @a obj, so the caller
    * is responsible for its deallocation.
    */
-  int find (char const *id,
-                    char const *kind,
-                    CORBA::Object_ptr & obj,
-                    CosNaming::BindingType &type) override;
+  int find (char const *id, char const *kind, CORBA::Object_ptr & obj, CosNaming::BindingType &type) override;
 
   /// @}
 protected:

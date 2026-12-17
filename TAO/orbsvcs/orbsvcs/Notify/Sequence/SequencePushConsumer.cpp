@@ -101,8 +101,7 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
       requests.size ()));
   }
 
-  CORBA::ULong const queue_size =
-    ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
+  CORBA::ULong const queue_size = ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
   CORBA::Long const max_batch_size = this->max_batch_size_.is_valid ()
     ? this->max_batch_size_.value ()
     : queue_size;
@@ -304,8 +303,7 @@ TAO_Notify_SequencePushConsumer::push (
 }
 
 void
-TAO_Notify_SequencePushConsumer::push (
-  CosNotification::EventBatch const &event_batch)
+TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const &event_batch)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -337,8 +335,7 @@ TAO_Notify_SequencePushConsumer::get_ior () const
 void
 TAO_Notify_SequencePushConsumer::reconnect_from_consumer (TAO_Notify_Consumer* old_consumer)
 {
-  TAO_Notify_SequencePushConsumer * const tmp =
-    dynamic_cast<TAO_Notify_SequencePushConsumer *> (old_consumer);
+  TAO_Notify_SequencePushConsumer * const tmp = dynamic_cast<TAO_Notify_SequencePushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

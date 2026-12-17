@@ -31,9 +31,7 @@ namespace
   /// consumed. This could create problems if
   /// the data that follows the newline is binary.
   template<typename T>
-  void read_integer(char const *format, T & i,
-                    TAO::Storable_Base::Storable_State & state,
-                    FILE * fl)
+  void read_integer(char const *format, T & i, TAO::Storable_Base::Storable_State & state, FILE * fl)
   {
     char buf[BUFSIZ];
     char * result = std::fgets (buf, BUFSIZ, fl);
@@ -406,9 +404,7 @@ TAO::Storable_FlatFileStream::last_changed ()
                                  ACE_TEXT ("TAO (%P|%t) - ")
                                  ACE_TEXT ("Storable_FlatFileStream::last_changed, ")
                                  ACE_TEXT ("File %C, handle %H,  %p\n"),
-                                 file_.c_str (),
-                                 filelock_.handle_,
-                                 ACE_TEXT ("fstat")));
+                                 file_.c_str (), filelock_.handle_, ACE_TEXT ("fstat")));
                 }
               if (errno != EBADF)
                 {
@@ -432,9 +428,7 @@ TAO::Storable_FlatFileStream::last_changed ()
                      ACE_TEXT ("TAO (%P|%t) - ")
                      ACE_TEXT ("Storable_FlatFileStream::last_changed, ")
                      ACE_TEXT ("Error getting file information for %C, handle %H, %p\n"),
-                     this->file_.c_str (),
-                     filelock_.handle_,
-                     ACE_TEXT ("fstat")));
+                     this->file_.c_str (), filelock_.handle_, ACE_TEXT ("fstat")));
       throw Storable_Exception (this->file_);
     }
 
@@ -881,9 +875,7 @@ TAO::Storable_FlatFileFactory::get_directory () const
 }
 
 TAO::Storable_Base *
-TAO::Storable_FlatFileFactory::create_stream (std::string const &file,
-                                               char const *mode,
-                                              bool )
+TAO::Storable_FlatFileFactory::create_stream (std::string const &file, char const *mode, bool )
 {
   TAO::Storable_Base *stream {};
   std::string const path = this->directory_ + "/" + file;

@@ -228,8 +228,7 @@ CORBA::Object::_is_a (char const *type_id)
     }
 
   if (this->_stubobj ()->type_id.in () != nullptr
-      && std::strcmp (type_id,
-                      this->_stubobj ()->type_id.in ()) == 0)
+      && std::strcmp (type_id, this->_stubobj ()->type_id.in ()) == 0)
   {
     return true;
   }
@@ -590,9 +589,7 @@ CORBA::Object::_get_cached_policy (TAO_Cached_Policy_Type type)
 }
 
 CORBA::Object_ptr
-CORBA::Object::_set_policy_overrides (
-  CORBA::PolicyList const &policies,
-  CORBA::SetOverrideType set_add)
+CORBA::Object::_set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   TAO_OBJECT_IOR_EVALUATE_RETURN;
 

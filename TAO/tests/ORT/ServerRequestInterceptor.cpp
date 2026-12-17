@@ -4,9 +4,7 @@
 
 #include <cstring>
 
-ServerRequestInterceptor::ServerRequestInterceptor (
-  char const *orb_id,
-  PortableServer::Current_ptr poa_current)
+ServerRequestInterceptor::ServerRequestInterceptor (char const *orb_id, PortableServer::Current_ptr poa_current)
   : orb_id_ (orb_id),
     poa_current_ (PortableServer::Current::_duplicate (poa_current))
 {

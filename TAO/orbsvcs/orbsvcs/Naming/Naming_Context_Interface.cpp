@@ -391,8 +391,7 @@ TAO_Naming_Context::to_url_validate_and_compute_size (
 }
 
 char *
-TAO_Naming_Context::to_url (char const *addr,
-                            char const *sn)
+TAO_Naming_Context::to_url (char const *addr, char const *sn)
 {
   /// Compute how many characters will be required for the URL
   size_t no_char =

@@ -8,8 +8,7 @@ StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
 }
 
 void
-StructuredEventConsumer_i::push_structured_event (
-  CosNotification::StructuredEvent const &event)
+StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEvent const &event)
 {
   char const *value {};
   CORBA::ULong const length = event.filterable_data.length ();

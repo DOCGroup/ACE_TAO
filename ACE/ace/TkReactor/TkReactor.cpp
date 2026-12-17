@@ -110,8 +110,7 @@ void
 ACE_TkReactor::InputCallbackProc (ClientData cd,
                                   int /* mask */)
 {
-  ACE_TkReactor_Input_Callback *const callback =
-    static_cast<ACE_TkReactor_Input_Callback *> (cd);
+  ACE_TkReactor_Input_Callback *const callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
   ACE_TkReactor *const self = callback->reactor_;
   ACE_HANDLE const handle = callback->handle_;
 
@@ -138,8 +137,7 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   int const result = ACE_OS::select (wait_set.select_width (),
                                      wait_set.rd_mask_,
                                      wait_set.wr_mask_,
-                                     wait_set.ex_mask_,
-                                     &zero);
+                                     wait_set.ex_mask_, &zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
@@ -206,8 +204,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
   ACE_TRACE ("ACE_TkReactor::register_handler_i");
 
   int const result = ACE_Select_Reactor::register_handler_i (handle,
-                                                             handler,
-                                                             mask);
+                                                             handler, mask);
   if (result == -1)
     {
       return -1;

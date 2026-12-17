@@ -73,16 +73,14 @@ TAO_CEC_MT_Dispatching::shutdown ()
 }
 
 void
-TAO_CEC_MT_Dispatching::push (TAO_CEC_ProxyPushSupplier *proxy,
-                              CORBA::Any const &event)
+TAO_CEC_MT_Dispatching::push (TAO_CEC_ProxyPushSupplier *proxy, CORBA::Any const &event)
 {
   CORBA::Any event_copy = event;
   this->push_nocopy (proxy, event_copy);
 }
 
 void
-TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier *proxy,
-                                     CORBA::Any &event)
+TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier *proxy, CORBA::Any &event)
 {
   // Double checked locking....
   if (!this->active_)
@@ -95,16 +93,14 @@ TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier *proxy,
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 void
-TAO_CEC_MT_Dispatching::invoke (TAO_CEC_ProxyPushSupplier *proxy,
-                                TAO_CEC_TypedEvent const &typed_event)
+TAO_CEC_MT_Dispatching::invoke (TAO_CEC_ProxyPushSupplier *proxy, TAO_CEC_TypedEvent const &typed_event)
 {
   TAO_CEC_TypedEvent typed_event_copy = typed_event;
   this->invoke_nocopy (proxy, typed_event_copy);
 }
 
 void
-TAO_CEC_MT_Dispatching::invoke_nocopy (TAO_CEC_ProxyPushSupplier *proxy,
-                                       TAO_CEC_TypedEvent &typed_event)
+TAO_CEC_MT_Dispatching::invoke_nocopy (TAO_CEC_ProxyPushSupplier *proxy, TAO_CEC_TypedEvent &typed_event)
 {
   // Double checked locking....
   if (!this->active_)

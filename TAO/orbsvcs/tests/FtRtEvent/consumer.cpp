@@ -82,8 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
       }
 
-      PortableServer::POA_var const poa =
-        resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
+      PortableServer::POA_var const poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 

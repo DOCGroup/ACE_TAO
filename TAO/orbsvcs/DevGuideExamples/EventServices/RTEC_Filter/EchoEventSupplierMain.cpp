@@ -27,8 +27,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context =
-      CosNaming::NamingContextExt::_narrow (obj.in ());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Get the Event Channel using Naming Services
     obj = root_context->resolve_str ("EventService");

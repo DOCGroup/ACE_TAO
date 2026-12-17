@@ -31,8 +31,7 @@ private:
   {
   }
 
-  void subscription_change (CosNotification::EventTypeSeq const&,
-                            CosNotification::EventTypeSeq const&) override
+  void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 };
@@ -51,8 +50,7 @@ private:
   {
   }
 
-  void offer_change (CosNotification::EventTypeSeq const&,
-                     CosNotification::EventTypeSeq const&) override
+  void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 

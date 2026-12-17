@@ -9,9 +9,7 @@
 #include <cstring>
 #include <memory>
 
-TimeStamp_Protocol_Object::TimeStamp_Protocol_Object (
-    TAO_AV_Callback *callback,
-    TAO_AV_Transport *transport)
+TimeStamp_Protocol_Object::TimeStamp_Protocol_Object (TAO_AV_Callback *callback, TAO_AV_Transport *transport)
   : TAO_AV_Protocol_Object (callback, transport),
     frame_ (new ACE_Message_Block (
       (std::max) (static_cast<size_t> (BUFSIZ),
@@ -62,9 +60,7 @@ TimeStamp_Protocol_Object::send_frame (ACE_Message_Block *frame,
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (iovec const *iov,
-                                       int iovcnt,
-                                       TAO_AV_frame_info *)
+TimeStamp_Protocol_Object::send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *)
 {
   return this->transport_->send (iov, iovcnt);
 }
@@ -89,8 +85,7 @@ TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory () = default;
 TimeStamp_Protocol_Factory::~TimeStamp_Protocol_Factory () = default;
 
 int
-TimeStamp_Protocol_Factory::init (int,
-                                  ACE_TCHAR *[])
+TimeStamp_Protocol_Factory::init (int, ACE_TCHAR *[])
 {
   return 0;
 }

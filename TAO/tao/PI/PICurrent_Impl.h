@@ -56,8 +56,7 @@ namespace TAO
     CORBA::Any *get_slot (PortableInterceptor::SlotId identifier);
 
     /// Set information in the slot table at the given SlotId.
-    void set_slot (PortableInterceptor::SlotId identifier,
-                   CORBA::Any const &data);
+    void set_slot (PortableInterceptor::SlotId identifier, CORBA::Any const &data);
 
     /// Logically/Lazy (shallow) copy the given object's slot table.
     void take_lazy_copy (PICurrent_Impl *p);

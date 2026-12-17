@@ -704,8 +704,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Stream ()
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
-ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (
-  ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr)
+ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr)
   : next_ (sr.stream_head_)
 {
   ACE_TRACE ("ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator");

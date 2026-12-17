@@ -13,8 +13,7 @@ public:
   Filter_Localhost &operator= (Filter_Localhost const &) = delete;
   Filter_Localhost &operator= (Filter_Localhost &&) = delete;
 
-  CORBA::Boolean profile_info_matches (
-    TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
+  CORBA::Boolean profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
 };
 
 CORBA::Boolean

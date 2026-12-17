@@ -45,8 +45,7 @@ public:
     TAO::DiffservCodepoint const &reply_diffserv_codepoint,
     TAO::NetworkPriorityModel &network_priority_model);
 
-  TAO_Server_Network_Priority_Policy (
-    TAO_Server_Network_Priority_Policy const &rhs);
+  TAO_Server_Network_Priority_Policy (TAO_Server_Network_Priority_Policy const &rhs);
 
   /// Returns a copy of @c *this.
   TAO_Server_Network_Priority_Policy *clone () const;

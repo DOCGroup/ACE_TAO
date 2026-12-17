@@ -5,8 +5,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE CORBA::Object_ptr
-TAO_RT_POA::create_reference_with_priority (char const *intf,
-                                            RTCORBA::Priority priority)
+TAO_RT_POA::create_reference_with_priority (char const *intf, RTCORBA::Priority priority)
 {
   // Check that this method can be used based on this POA's policies.
   this->validate_policies ();

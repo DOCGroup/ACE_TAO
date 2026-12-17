@@ -37,8 +37,7 @@ public:
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
   CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts);
-  void set_policy_overrides (CORBA::PolicyList const &policies,
-                             CORBA::SetOverrideType set_add);
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
 
 private:
   TAO_Policy_Current_Impl (TAO_Policy_Current_Impl const &) = delete;

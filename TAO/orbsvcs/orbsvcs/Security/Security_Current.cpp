@@ -16,8 +16,7 @@ TAO_Security_Current::TAO_Security_Current (size_t tss_slot,
 }
 
 Security::AttributeList *
-TAO_Security_Current::get_attributes (
-    Security::AttributeTypeList const & attributes)
+TAO_Security_Current::get_attributes (Security::AttributeTypeList const & attributes)
 {
   TAO::Security::Current_Impl * const impl = this->implementation ();
 

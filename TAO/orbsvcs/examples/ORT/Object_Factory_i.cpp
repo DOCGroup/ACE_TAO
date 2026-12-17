@@ -21,8 +21,7 @@ Object_Factory_i::create_object (char const *interface_repository_id,
     PortableServer::string_to_ObjectId (stringified_object.in ());
 
   PortableInterceptor::ObjectId const *obj_id =
-    reinterpret_cast<PortableInterceptor::ObjectId const *> (
-      std::addressof (id.in ()));
+    reinterpret_cast<PortableInterceptor::ObjectId const *> (std::addressof (id.in ()));
   ACE_UNUSED_ARG (obj_id);
   ACE_UNUSED_ARG (interface_repository_id);
 /*

@@ -30,8 +30,7 @@ Thread_Task::activate_task (int thr_count)
 
       active_thread_count_ = thr_count;
 
-      CORBA::Object_var const current_obj =
-        this->orb_->resolve_initial_references ("RTScheduler_Current");
+      CORBA::Object_var const current_obj = this->orb_->resolve_initial_references ("RTScheduler_Current");
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 

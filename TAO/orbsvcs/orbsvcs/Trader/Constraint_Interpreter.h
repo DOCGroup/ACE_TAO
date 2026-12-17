@@ -40,8 +40,7 @@ class TAO_Constraint_Validator;
 class TAO_Trading_Serv_Export TAO_Constraint_Interpreter : public TAO_Interpreter
 {
 public:
-  TAO_Constraint_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts,
-                              char const *constraints);
+  TAO_Constraint_Interpreter (CosTradingRepos::ServiceTypeRepository::TypeStruct const& ts, char const *constraints);
 
   /**
    * This constructor builds an expression tree representing the

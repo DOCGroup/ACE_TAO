@@ -108,9 +108,7 @@ private:
                    ::Compression::Buffer const &source,
                    ::Compression::Buffer &target);
 
-  ::Compression::CompressionRatio get_ratio (
-    CORBA::OctetSeq const &uncompressed,
-    CORBA::OctetSeq const &compressed);
+  ::Compression::CompressionRatio get_ratio (CORBA::OctetSeq const &uncompressed, CORBA::OctetSeq const &compressed);
 
   bool check_min_ratio (::Compression::CompressionRatio const &this_ratio,
                         ::Compression::CompressionRatio overall_ratio,

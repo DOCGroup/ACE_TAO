@@ -45,8 +45,7 @@ TAO_EC_Disjunction_Filter::size () const
 }
 
 int
-TAO_EC_Disjunction_Filter::filter (RtecEventComm::EventSet const &event,
-                                   TAO_EC_QOS_Info& qos_info)
+TAO_EC_Disjunction_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin ();
@@ -81,8 +80,7 @@ TAO_EC_Disjunction_Filter::filter_nocopy (RtecEventComm::EventSet& event,
 }
 
 void
-TAO_EC_Disjunction_Filter::push (RtecEventComm::EventSet const &event,
-                                 TAO_EC_QOS_Info& qos_info)
+TAO_EC_Disjunction_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
   if (this->parent () != nullptr)
   {
@@ -131,8 +129,7 @@ TAO_EC_Disjunction_Filter::max_event_size () const
 }
 
 int
-TAO_EC_Disjunction_Filter::can_match (
-      RtecEventComm::EventHeader const &header) const
+TAO_EC_Disjunction_Filter::can_match (RtecEventComm::EventHeader const &header) const
 {
   ChildrenIterator end = this->end ();
   for (ChildrenIterator i = this->begin ();
@@ -148,9 +145,7 @@ TAO_EC_Disjunction_Filter::can_match (
 }
 
 int
-TAO_EC_Disjunction_Filter::add_dependencies (
-      RtecEventComm::EventHeader const &,
-      TAO_EC_QOS_Info const &)
+TAO_EC_Disjunction_Filter::add_dependencies (RtecEventComm::EventHeader const &, TAO_EC_QOS_Info const &)
 {
   return 0;
 }

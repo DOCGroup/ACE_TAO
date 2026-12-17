@@ -87,9 +87,7 @@ ACE_Token_Request::dump () const
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("*******\nlength = %u\ntoken name = %s\nclient id = %s\n"),
-                 this->length (),
-                 this->token_name (),
-                 this->client_id ()));
+                 this->length (), this->token_name (), this->client_id ()));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("type = ")));
 
   if (this->token_type () == ACE_Tokens::MUTEX)
@@ -132,8 +130,7 @@ ACE_Token_Request::dump () const
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("waiting for %: secs and %q usecs\n"),
-                     this->options ().timeout ().sec (),
-                     static_cast<ACE_INT64> (this->options ().timeout ().usec ())));
+                     this->options ().timeout ().sec (), static_cast<ACE_INT64> (this->options ().timeout ().usec ())));
     }
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -174,8 +171,7 @@ ACE_Token_Reply::dump () const
 {
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("*******\nlength = %u\nerrnum = %u"),
-                 this->length (),
-                 this->errnum ()));
+                 this->length (), this->errnum ()));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("arg = %d"), this->arg ()));
 #endif /* ACE_HAS_DUMP */
 }

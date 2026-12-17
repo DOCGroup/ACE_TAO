@@ -66,8 +66,7 @@ parse_args (int argc, ACE_TCHAR *argv [], HTTP_Options &options)
           break;
 
         case 'p':
-          options.proxy_port = static_cast<u_short> (
-            ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ())));
+          options.proxy_port = static_cast<u_short> (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ())));
           break;
 
         case 'o':
@@ -187,8 +186,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
                     << "] requires certificate file to be specified." << std::endl;
           return 1;
         }
-      if (!ACE::HTTPS::Context::instance ().set_key_files (
-            options.private_key.c_str (), options.certificate.c_str ()))
+      if (!ACE::HTTPS::Context::instance ().set_key_files (options.private_key.c_str (), options.certificate.c_str ()))
         {
           std::cerr << "ERROR: failed to set private key [" << options.private_key << "]." << std::endl;
           return 1;
@@ -231,8 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       std::cout << "Parsing url [" << options.url.c_str () << "]" << std::endl;
 
-      std::unique_ptr<ACE::INet::URL_Base> url_safe (
-        ACE::INet::URL_Base::create_from_string (options.url));
+      std::unique_ptr<ACE::INet::URL_Base> url_safe (ACE::INet::URL_Base::create_from_string (options.url));
 
       if (!url_safe || options.url != url_safe->to_string ())
         {
@@ -251,8 +248,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       if (!options.proxy_hostname.empty ())
         {
-          std::cout << "Setting proxy: " << options.proxy_hostname.c_str ()
-                    << ':' << options.proxy_port << std::endl;
+          std::cout << "Setting proxy: " << options.proxy_hostname.c_str () << ':' << options.proxy_port << std::endl;
           http_url->set_proxy (options.proxy_hostname, options.proxy_port);
         }
 

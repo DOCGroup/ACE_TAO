@@ -20,9 +20,7 @@ TAO_POAManager_Factory::~TAO_POAManager_Factory ()
 }
 
 ::PortableServer::POAManager_ptr
-TAO_POAManager_Factory::create_POAManager (
-  char const *id,
-  const ::CORBA::PolicyList & policies)
+TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::PolicyList & policies)
 {
   // Validate the policy.
   TAO_POA_Policy_Set tao_policies (this->object_adapter_.default_poa_policies ());

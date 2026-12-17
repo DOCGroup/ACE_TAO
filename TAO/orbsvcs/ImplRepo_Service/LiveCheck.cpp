@@ -796,8 +796,7 @@ LiveCheck::handle_timeout (ACE_Time_Value const &,
               ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%q)")
                               ACE_TEXT (", ping skipped for server <%C> may_ping <%d>\n"),
-                              static_cast<ACE_INT64> (token),
-                              entry->server_name (), entry->may_ping ()));
+                              static_cast<ACE_INT64> (token), entry->server_name (), entry->may_ping ()));
             }
         }
     }

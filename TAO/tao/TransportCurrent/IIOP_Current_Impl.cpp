@@ -25,8 +25,7 @@ namespace TAO
         throw NoContext ();
       }
 
-      TAO_Connection_Handler * const ch =
-        const_cast<TAO_Transport *> (t)->connection_handler ();
+      TAO_Connection_Handler * const ch = const_cast<TAO_Transport *> (t)->connection_handler ();
       if (ch == nullptr)
       {
         throw NoContext ();
@@ -47,9 +46,7 @@ namespace TAO
 #endif
     }
 
-    IIOP_Current_Impl::IIOP_Current_Impl (
-      TAO_ORB_Core *core,
-      size_t tss_slot_id)
+    IIOP_Current_Impl::IIOP_Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id)
       : Current_Impl (core, tss_slot_id)
     {
     }

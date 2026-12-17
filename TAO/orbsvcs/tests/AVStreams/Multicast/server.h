@@ -79,9 +79,7 @@ protected:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   Options options_;
   TAO_Naming_Client my_naming_client_;
-  TAO_AV_Endpoint_Reactive_Strategy_B<FTP_Server_StreamEndPoint,
-                                      TAO_VDev,
-                                      AV_Null_MediaCtrl> reactive_strategy_;
+  TAO_AV_Endpoint_Reactive_Strategy_B<FTP_Server_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
   File_Ptr fp_ {nullptr, std::fclose};
 };
 

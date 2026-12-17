@@ -1074,8 +1074,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                                   ACE_TEXT ("-ORBParallelConnectDelay"),
                                   current_arg))
         {
-          this->orb_params ()->parallel_connect_delay
-            (ACE_OS::atoi (current_arg));
+          this->orb_params ()->parallel_connect_delay (ACE_OS::atoi (current_arg));
           arg_shifter.consume_arg ();
         }
       else if (extract_parameter (arg_shifter,
@@ -2959,11 +2958,9 @@ TAO_ORB_Core::resolve_rir (char const *name)
       // Check if the protocol is corbaloc: or mcast:.
       // If it is, set the object_key_delimiter.
       if ((std::strncmp (default_init_ref.in (),
-                         corbaloc_prefix,
-                         sizeof corbaloc_prefix -1) == 0) ||
+                         corbaloc_prefix, sizeof corbaloc_prefix -1) == 0) ||
           (std::strncmp (default_init_ref.in (),
-                         mcast_prefix,
-                         sizeof mcast_prefix -1) == 0))
+                         mcast_prefix, sizeof mcast_prefix -1) == 0))
         {
           object_key_delimiter = '/';
         }

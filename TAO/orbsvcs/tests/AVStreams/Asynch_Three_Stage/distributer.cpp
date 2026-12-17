@@ -159,8 +159,7 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-  this->connection_manager_.load_ep_addr (
-    ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
+  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
   TAO_MMDevice *sender_mmdevice_servant {};
   ACE_NEW_RETURN (sender_mmdevice_servant,

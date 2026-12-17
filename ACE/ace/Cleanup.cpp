@@ -71,10 +71,7 @@ ACE_Cleanup_Info_Node::operator!= (ACE_Cleanup_Info_Node const &o) const
 }
 
 int
-ACE_OS_Exit_Info::at_exit_i (void *object,
-                             ACE_CLEANUP_FUNC cleanup_hook,
-                             void *param,
-                             char const * name)
+ACE_OS_Exit_Info::at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const * name)
 {
   // Return -1 and sets errno if unable to allocate storage.  Enqueue
   // at the head and dequeue from the head to get LIFO ordering.

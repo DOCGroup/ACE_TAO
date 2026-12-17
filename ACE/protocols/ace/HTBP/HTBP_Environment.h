@@ -79,8 +79,7 @@ namespace ACE
 
     private:
       /// Open config, set sections etc
-      int initialize (bool use_registry,
-                      ACE_TCHAR const* persistent_file);
+      int initialize (bool use_registry, ACE_TCHAR const* persistent_file);
 
       /// Open an ACE_Configuration of the appropriate type.
       int open_registry_config ();

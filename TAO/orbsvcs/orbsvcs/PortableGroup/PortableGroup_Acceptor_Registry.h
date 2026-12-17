@@ -80,13 +80,10 @@ public:
 
 protected:
   /// Helper function to open a group acceptor.
-  void open_i (TAO_Profile const *profile,
-               TAO_ORB_Core &orb_core,
-               TAO_ProtocolFactorySetItor &factory);
+  void open_i (TAO_Profile const *profile, TAO_ORB_Core &orb_core, TAO_ProtocolFactorySetItor &factory);
 
   /// Find an acceptor by using a profile.
-  int find (TAO_Profile const *profile,
-            Entry *&entry);
+  int find (TAO_Profile const *profile, Entry *&entry);
 
   /// List of acceptors that are currently open.
   Acceptor_Registry registry_;

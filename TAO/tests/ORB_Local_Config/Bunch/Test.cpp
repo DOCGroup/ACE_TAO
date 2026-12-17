@@ -64,8 +64,7 @@ testCompatibility (int, ACE_TCHAR *[])
   }
 
   ACE_TCHAR const * const corbaname = ACE_TEXT ("CORBANAME_Parser");
-  ACE_Service_Object * const p20 =
-    ACE_Dynamic_Service<ACE_Service_Object>::instance (isolated.get (), corbaname, true);
+  ACE_Service_Object * const p20 = ACE_Dynamic_Service<ACE_Service_Object>::instance (isolated.get (), corbaname, true);
   if (p20 != nullptr)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
@@ -75,8 +74,7 @@ testCompatibility (int, ACE_TCHAR *[])
     }
 
   ACE_TCHAR const * const corbaloc = ACE_TEXT ("CORBALOC_Parser");
-  ACE_Service_Object * const p21 =
-    ACE_Dynamic_Service<ACE_Service_Object>::instance (isolated.get (), corbaloc, true);
+  ACE_Service_Object * const p21 = ACE_Dynamic_Service<ACE_Service_Object>::instance (isolated.get (), corbaloc, true);
   if (p21 != nullptr)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,

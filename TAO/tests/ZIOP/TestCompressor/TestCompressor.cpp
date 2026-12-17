@@ -12,9 +12,7 @@ TestCompressor::TestCompressor (
 }
 
 void
-TestCompressor::compress (
-  ::Compression::Buffer const &,
-  ::Compression::Buffer &)
+TestCompressor::compress (::Compression::Buffer const &, ::Compression::Buffer &)
 {
   throw ::Compression::CompressionException (0, "");
 }

@@ -42,8 +42,7 @@ guid_copy (Kokyu::GuidType &lhs, RTScheduling::Current::IdType const &rhs)
     }
 }
 
-void
-guid_copy (RTScheduling::Current::IdType &lhs, Kokyu::GuidType const &rhs)
+void guid_copy (RTScheduling::Current::IdType &lhs, Kokyu::GuidType const &rhs)
 {
   lhs.length (rhs.length ());
   if (rhs.length () != 0)

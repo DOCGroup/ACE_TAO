@@ -8,8 +8,7 @@ int Dispatcher_Impl::init (Dispatcher_Attributes const &attr)
 }
 
 ACE_INLINE
-int Dispatcher_Impl::dispatch (Dispatch_Command const *cmd,
-                               QoSDescriptor const &qos_info)
+int Dispatcher_Impl::dispatch (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
   return dispatch_i (cmd, qos_info);
 }

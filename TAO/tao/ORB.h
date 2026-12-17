@@ -463,8 +463,7 @@ namespace CORBA
     CORBA::ORB::ObjectIdList_ptr list_initial_services ();
 
 #if !defined(CORBA_E_MICRO)
-    CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                     CORBA::Any const &val);
+    CORBA::Policy_ptr create_policy (CORBA::PolicyType type, CORBA::Any const &val);
 #endif
 
 #if !defined(CORBA_E_MICRO)

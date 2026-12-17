@@ -14,8 +14,7 @@
 class CSD_TP_Foo_C_Export Foo_C_ClientEngine : public ClientEngine
 {
 public:
-  Foo_C_ClientEngine(Foo_C_ptr obj,
-                     unsigned  client_id);
+  Foo_C_ClientEngine(Foo_C_ptr obj, unsigned  client_id);
   ~Foo_C_ClientEngine() override;
   Foo_C_ClientEngine (Foo_C_ClientEngine const &) = delete;
   Foo_C_ClientEngine (Foo_C_ClientEngine &&) = delete;

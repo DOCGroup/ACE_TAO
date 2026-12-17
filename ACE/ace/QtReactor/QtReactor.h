@@ -133,12 +133,9 @@ public:
         ACE_Time_Value const &delay_time,
         ACE_Time_Value const &interval) override;
 
-    int cancel_timer (ACE_Event_Handler *handler,
-        int dont_call_handle_close = 1) override;
+    int cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close = 1) override;
 
-    int cancel_timer (long timer_id,
-        void const **arg = nullptr,
-        int dont_call_handle_close = 1) override;
+    int cancel_timer (long timer_id, void const **arg = nullptr, int dont_call_handle_close = 1) override;
     /// @}
 
 protected:
@@ -173,9 +170,7 @@ protected:
         ACE_Select_Reactor_Handle_Set &handle_set,
         int ops) override;
 
-    int set_enable_flag_by_mask (bool enabled,
-                                ACE_HANDLE handle,
-                                ACE_Reactor_Mask mask);
+    int set_enable_flag_by_mask (bool enabled, ACE_HANDLE handle, ACE_Reactor_Mask mask);
     void create_notifiers_for_handle (ACE_HANDLE handle);
     void destroy_notifiers_for_handle (ACE_HANDLE handle);
 

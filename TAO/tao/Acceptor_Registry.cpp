@@ -323,8 +323,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
   vinfo.dwOSVersionInfoSize = sizeof (vinfo);
   int vres = GetVersionEx (std::addressof (vinfo));
   if ((vres == 0 || vinfo.dwMajorVersion < 6) &&
-      !orb_core->orb_params ()->connect_ipv6_only ()
-      && this->acceptors_.empty ())
+      !orb_core->orb_params ()->connect_ipv6_only () && this->acceptors_.empty ())
     {
       // Since Win32 has single-stack IPv4/IPv6 we need an additional
       // acceptor to open explicitly on IPv6 ANY *and* IPv4 ANY.
@@ -719,8 +718,7 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
                   // Open first acceptor on IPv4 ANY
                   ACE_INET_Addr addr(static_cast<unsigned short> (0)); // IPv4 ANY
 
-                  TAO_IIOP_Acceptor *iiop_acceptor =
-                    dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
+                  TAO_IIOP_Acceptor *iiop_acceptor = dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
 
                   if (!iiop_acceptor)
                     {

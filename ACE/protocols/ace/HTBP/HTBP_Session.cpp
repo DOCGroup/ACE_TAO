@@ -45,8 +45,7 @@ ACE::HTBP::Session::remove_session (ACE::HTBP::Session *s)
 }
 
 int
-ACE::HTBP::Session::find_session (ACE::HTBP::Session_Id_t const& sid,
-                                  ACE::HTBP::Session *&out)
+ACE::HTBP::Session::find_session (ACE::HTBP::Session_Id_t const& sid, ACE::HTBP::Session *&out)
 {
   ACE::HTBP::Session::Map_Entry *e {};
   if (session_map_.find (sid,e) == -1)
@@ -102,9 +101,7 @@ ACE::HTBP::Session::Session (ACE::HTBP::Addr const& peer,
   ACE_NEW (outbound_,ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id,
-                             ACE_INET_Addr *proxy,
-                             bool take_proxy)
+ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id, ACE_INET_Addr *proxy, bool take_proxy)
   : proxy_addr_ (proxy),
     destroy_proxy_addr_ (take_proxy),
     session_id_(id),
@@ -158,8 +155,7 @@ ACE::HTBP::Session::outbound () const
     return nullptr;
   }
   ACE::HTBP::Channel::State const state = this->outbound_->state ();
-  return state == ACE::HTBP::Channel::Init || state == ACE::HTBP::Channel::Ready ?
-    this->outbound_ : nullptr;
+  return state == ACE::HTBP::Channel::Init || state == ACE::HTBP::Channel::Ready ? this->outbound_ : nullptr;
 }
 
 void

@@ -56,9 +56,7 @@ namespace ACE
 
       ~Addr () override = default;
 
-      int set (u_short port,
-               char const host [],
-               char const* htid);
+      int set (u_short port, char const host [], char const* htid);
 
       /// Methods to help convert the OutSide_Addr to a String
       /// and vice versa

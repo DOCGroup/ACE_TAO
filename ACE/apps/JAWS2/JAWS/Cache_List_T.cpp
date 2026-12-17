@@ -92,8 +92,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::insert (EXT_ID const &ext_id,
 
   Cache_List_Item *item {};
   ACE_NEW_MALLOC_RETURN (item,
-                         static_cast<Cache_List_Item *> (
-                           this->allocator_->malloc (sizeof (Cache_List_Item))),
+                         static_cast<Cache_List_Item *> (this->allocator_->malloc (sizeof (Cache_List_Item))),
                          Cache_List_Item (ext_id, int_id), -1);
 
   this->insert_i (item);

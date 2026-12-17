@@ -73,8 +73,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
     int c;
     std::unique_ptr<ACE_Get_Opt> get_opt;
     if (!ACE_OS::strcmp(ACE_TEXT ("client-opts"), opts_set)){
-      get_opt = std::make_unique<ACE_Get_Opt> (
-        argc, argv, ACE_TEXT ("c:nt:m:M:x:b:C:i:p:H:s:h"));
+      get_opt = std::make_unique<ACE_Get_Opt> (argc, argv, ACE_TEXT ("c:nt:m:M:x:b:C:i:p:H:s:h"));
 
       get_opt->long_option (ACE_TEXT ("test_iterations"),         'c',
                             ACE_Get_Opt::ARG_REQUIRED);
@@ -101,8 +100,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
                             ACE_Get_Opt::ARG_REQUIRED);
       get_opt->long_option (ACE_TEXT ("help"),                    'h');
     } else if (!ACE_OS::strcmp (ACE_TEXT ("server-opts"), opts_set)){
-      get_opt = std::make_unique<ACE_Get_Opt> (
-        argc, argv, ACE_TEXT ("nt:p:a:u"));
+      get_opt = std::make_unique<ACE_Get_Opt> (argc, argv, ACE_TEXT ("nt:p:a:u"));
       get_opt->long_option (ACE_TEXT ("test_enable_nagle"),       'n');
       get_opt->long_option (ACE_TEXT ("test_transport_protocol"), 't',
                             ACE_Get_Opt::ARG_REQUIRED);

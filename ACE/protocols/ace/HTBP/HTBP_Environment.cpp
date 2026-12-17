@@ -2,9 +2,7 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE::HTBP::Environment::Environment (ACE_Configuration *config,
-                                     bool using_registry,
-                                     ACE_TCHAR const* persistent_file)
+ACE::HTBP::Environment::Environment (ACE_Configuration *config, bool using_registry, ACE_TCHAR const* persistent_file)
   : config_ (config),
     own_config_ (config != nullptr)
 {
@@ -37,8 +35,7 @@ ACE::HTBP::Environment::clear ()
 }
 
 int
-ACE::HTBP::Environment::initialize (bool use_registry,
-                                    ACE_TCHAR const* persistent_file)
+ACE::HTBP::Environment::initialize (bool use_registry, ACE_TCHAR const* persistent_file)
 {
   if (this->config_ == nullptr)
     {

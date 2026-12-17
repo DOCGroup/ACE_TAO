@@ -320,8 +320,7 @@ Gateway::parse_consumer_config_file ()
         {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) destination[%d] = %d\n"),
-                          i,
-                          cci_entry.consumers_[i]));
+                          i, cci_entry.consumers_[i]));
         }
         }
 
@@ -350,8 +349,7 @@ Gateway::parse_consumer_config_file ()
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%t) not found: destination[%d] = %d\n"),
-                          i,
-                          cci_entry.consumers_[i]));
+                          i, cci_entry.consumers_[i]));
             }
         }
 

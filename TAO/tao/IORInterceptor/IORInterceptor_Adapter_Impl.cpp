@@ -178,9 +178,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
 }
 
 void
-TAO_IORInterceptor_Adapter_Impl::adapter_manager_state_changed (
-      char const *id,
-      PortableInterceptor::AdapterState state)
+TAO_IORInterceptor_Adapter_Impl::adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state)
 {
   /// Whenever the POAManager state is changed, the
   /// adapter_manager_state_changed method is to be invoked on all the IOR

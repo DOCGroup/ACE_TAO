@@ -166,9 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "(%P|%t)client: test failed - expected is different from received. "
                              "expected %d/%d received %d/%d.\n",
                              options.expected_exception_kind,
-                             options.expected_exceptions,
-                             worker.received_ex_kind (),
-                             worker.num_received_ex ()),
+                             options.expected_exceptions, worker.received_ex_kind (), worker.num_received_ex ()),
                           1);
       }
 

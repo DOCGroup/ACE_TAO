@@ -18,9 +18,7 @@ class bug3688_Export TestBroadcaster
     TestBroadcaster& operator= (TestBroadcaster const&) = delete;
     TestBroadcaster& operator= (TestBroadcaster&&) = delete;
 
-    bool connect (
-      CORBA::ORB_ptr orb,
-      std::string const& channel_ior);
+    bool connect (CORBA::ORB_ptr orb, std::string const& channel_ior);
 
     bool disconnect ();
 

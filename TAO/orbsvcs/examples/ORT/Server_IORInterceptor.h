@@ -46,9 +46,7 @@ public:
   void components_established (
       PortableInterceptor::IORInfo_ptr info) override;
 
-  void adapter_manager_state_changed (
-      char const *id,
-      PortableInterceptor::AdapterState state) override;
+  void adapter_manager_state_changed (char const *id, PortableInterceptor::AdapterState state) override;
 
   void adapter_state_changed (
       PortableInterceptor::ObjectReferenceTemplateSeq const &templates,

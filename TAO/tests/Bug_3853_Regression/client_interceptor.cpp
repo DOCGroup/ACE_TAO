@@ -60,15 +60,13 @@ Echo_Client_Request_Interceptor::send_request (
       Demo::HelloWorld_var const hello = Demo::HelloWorld::_narrow (hello_obj.in ());
       if (CORBA::is_nil (hello.in ()))
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Echo_Client_Request_Interceptor::send_request(%d) ")
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Echo_Client_Request_Interceptor::send_request(%d) ")
                       ACE_TEXT ("hello reference is nil.\n"),
                       recursive_call_count));
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) Echo_Client_Request_Interceptor::send_request(%d) ")
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Echo_Client_Request_Interceptor::send_request(%d) ")
                       ACE_TEXT ("call server2 HelloWorld::sayHello()\n"),
                       recursive_call_count));
           char const *const message = " server2 say Hello";

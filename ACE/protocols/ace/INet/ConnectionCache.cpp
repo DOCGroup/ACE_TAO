@@ -247,8 +247,7 @@ namespace ACE
           }
       }
 
-    bool ConnectionCache::release_connection (ConnectionKey const& key,
-                                             connection_type* connection)
+    bool ConnectionCache::release_connection (ConnectionKey const& key, connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::release_connection");
 
@@ -285,8 +284,7 @@ namespace ACE
         }
       }
 
-    bool ConnectionCache::close_connection (ConnectionKey const& key,
-                                           connection_type* connection)
+    bool ConnectionCache::close_connection (ConnectionKey const& key, connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::close_connection");
 

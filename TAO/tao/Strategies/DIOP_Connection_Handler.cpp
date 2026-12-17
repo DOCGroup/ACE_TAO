@@ -383,18 +383,14 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
 # else /* !IPV6_TCLASS */
         {
           result = this->peer ().set_option (IPPROTO_IPV6,
-                                             IPV6_TCLASS,
-                                             &tos,
-                                             static_cast<int> (sizeof (tos)));
+                                             IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
         }
       else
 # endif /* IPV6_TCLASS */
 #endif /* ACE_HAS_IPV6 */
         {
           result = this->peer ().set_option (IPPROTO_IP,
-                                             IP_TOS,
-                                             &tos,
-                                             static_cast<int> (sizeof (tos)));
+                                             IP_TOS, &tos, static_cast<int> (sizeof (tos)));
         }
 
       if (TAO_debug_level)

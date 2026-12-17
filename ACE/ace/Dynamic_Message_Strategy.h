@@ -155,8 +155,7 @@ public:
   ~ACE_Deadline_Message_Strategy () override = default;
 
   /// Dynamic priority conversion function based on time to deadline.
-  void convert_priority (ACE_Time_Value &priority,
-                         ACE_Message_Block const &mb) override;
+  void convert_priority (ACE_Time_Value &priority, ACE_Message_Block const &mb) override;
 
   /// Dump the state of the strategy.
   void dump () const override;
@@ -193,8 +192,7 @@ public:
   ~ACE_Laxity_Message_Strategy () override = default;
 
   /// Dynamic priority conversion function based on laxity.
-  void convert_priority (ACE_Time_Value &priority,
-                         ACE_Message_Block const &mb) override;
+  void convert_priority (ACE_Time_Value &priority, ACE_Message_Block const &mb) override;
 
   /// Dump the state of the strategy.
   void dump () const override;

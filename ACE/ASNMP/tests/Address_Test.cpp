@@ -287,8 +287,7 @@ static void TestNetbiosAddress()
 
   n1 = n4;
   ACE_TEST_ASSERT(n1 == n4);
-  ACE_TEST_ASSERT(std::strcmp(static_cast<char const *> (n1),
-                         static_cast<char const *> (n4)) == 0);
+  ACE_TEST_ASSERT(std::strcmp(static_cast<char const *> (n1), static_cast<char const *> (n4)) == 0);
 
   n1.set_service_type(nb_server);
   ACE_TEST_ASSERT(nb_server == n1.get_service_type());

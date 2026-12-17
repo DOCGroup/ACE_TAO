@@ -51,8 +51,7 @@ TAO_EC_Default_Factory::init_svcs ()
 }
 
 void
-TAO_EC_Default_Factory::unsupported_option_value (ACE_TCHAR const *option_name,
-                                                  ACE_TCHAR const *option_value)
+TAO_EC_Default_Factory::unsupported_option_value (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value)
 {
   ORBSVCS_ERROR ((LM_ERROR,
               "EC_Default_Factory - "
@@ -601,8 +600,7 @@ TAO_EC_Default_Factory::fini ()
 }
 
 TAO_EC_Queue_Full_Service_Object*
-TAO_EC_Default_Factory::find_service_object (ACE_TCHAR const *wanted,
-                                             ACE_TCHAR const *fallback)
+TAO_EC_Default_Factory::find_service_object (ACE_TCHAR const *wanted, ACE_TCHAR const *fallback)
 {
   TAO_EC_Queue_Full_Service_Object* so {};
   so = ACE_Dynamic_Service<TAO_EC_Queue_Full_Service_Object>::instance (wanted);

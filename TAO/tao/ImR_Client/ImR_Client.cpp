@@ -478,9 +478,7 @@ namespace TAO
     }
 
     CORBA::Object_ptr
-    ImR_Client_Adapter_Impl::imr_key_to_object (TAO_Root_POA *poa,
-                                                TAO::ObjectKey const &key,
-                                                char const *type_id) const
+    ImR_Client_Adapter_Impl::imr_key_to_object (TAO_Root_POA *poa, TAO::ObjectKey const &key, char const *type_id) const
     {
       TAO_ORB_Core &orb_core = poa->orb_core ();
       // Check to see if we alter the IOR.

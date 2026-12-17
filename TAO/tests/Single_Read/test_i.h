@@ -25,8 +25,7 @@ public:
 
   /// @name Test interface methods
   /// @{
-  void method (CORBA::ULong request_number,
-               test::data const&) override;
+  void method (CORBA::ULong request_number, test::data const&) override;
 
   void shutdown () override;
   /// @}

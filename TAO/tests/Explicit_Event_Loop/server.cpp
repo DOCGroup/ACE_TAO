@@ -70,8 +70,7 @@ get_gmt ()
   return tod;
 }
 
-void
-do_something_else ()
+void do_something_else ()
 {
   // Sleep a bit so we don't eat up
   // a ton of cpu
@@ -96,8 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // Activate POA manager.
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
