@@ -24,23 +24,18 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
+#include <charconv>
 #include <cstring>
 #include <memory>
 
 #include "asnmp/oid.h"                  // include def for oid class
 #include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_ctype.h"
 #include <cerrno>
 #include <limits>
 #include <new>
 #include <utility>
-
-enum Defs {SNMPBUFFSIZE=300,
-           SNMPCHARSIZE=15};          // max oid value (4294967295UL)
-
-#define NO_MEM_STR "ERROR: Oid::to_string: memory allocation failure"
 
 SmiUINT32 Oid::get_syntax()
 {
@@ -173,47 +168,20 @@ Oid& Oid::operator+=( char const *a)
     return *this;
   }
 
-  if ( *a=='.')
-  {
-    ++a;
-  }
-  size_t const sz = std::strlen (a);
-
-  if (valid()) {
-    unsigned long const n = (smival.value.oid.len *SNMPCHARSIZE) + smival.value.oid.len + 1 + sz;
-    std::unique_ptr<char[]> const ptr (new (std::nothrow) char[n]);
-    if (!ptr)
-      {
-        errno = ENOMEM;
-        return *this;
-      }
-    size_t byte_counter;
-    if (OidToStr (&smival.value.oid, n, ptr.get (), byte_counter) > 0) {
-        set_invalid();
-        return *this;
-      }
-
-   if (std::strlen (ptr.get ()))
-   {
-     std::strcat (ptr.get (), ".");
-   }
-   std::strcat (ptr.get (), a);
-   if ( smival.value.oid.len !=0) {
-     set_invalid();
+  if (this->length () == 0)
+    {
+      this->set_data (*a == '.' ? a + 1 : a);
+      return *this;
     }
 
-   if (StrToOid (ptr.get (), &smival.value.oid, byte_counter) < 0) {
-       set_invalid();
-   }
-  }
-  else {
-    size_t byte_counter;
-    if (StrToOid (a, &smival.value.oid, byte_counter) < 0) {
-      set_invalid();
+  // An empty suffix leaves a trailing separator, which denotes a zero component.
+  Oid const suffix (*a == '\0' ? "." : a);
+  if (!suffix.valid ())
+    {
+      this->set_invalid ();
+      return *this;
     }
-  }
-
-  return *this;
+  return *this += suffix;
 }
 
 /// Compare two OIDs for equality.
@@ -427,23 +395,19 @@ Oid& Oid::append (SmiUINT32 const *components, SmiUINT32 count)
 /// Return this OID's dotted string representation.
 char const * Oid::to_string()
 {
-  unsigned long n;
   if (!valid())
   {
     return ""; // be consistent with other classes
   }
 
-  // the worst case char len of an oid can be..
-  // oid.len*3 + dots in between if each oid is XXXX
-  // so.. size = (len*4) + (len-1) + 1 , extra for a null
-
-  n = (smival.value.oid.len *SNMPCHARSIZE) + ( smival.value.oid.len -1) + 1 ;
-  if (n == 0)
-  {
-    n = 1; // need at least 1 byte for a null string
-  }
-
-  // adjust the len of output array in case size was adjusted
+  // Allow the maximum decimal width and one separator or terminator per component.
+  constexpr SmiUINT32 component_width = std::numeric_limits<SmiUINT32>::digits10 + 2;
+  if (smival.value.oid.len > (std::numeric_limits<SmiUINT32>::max) () / component_width)
+    {
+      errno = ENOMEM;
+      return "";
+    }
+  SmiUINT32 const n = smival.value.oid.len == 0 ? 1 : smival.value.oid.len * component_width;
   std::unique_ptr<char[]> new_string {new (std::nothrow) char[n]};
   if (!new_string)
     {
@@ -451,14 +415,10 @@ char const * Oid::to_string()
       return "";
     }
 
-  // convert to an output string
-  if (valid ())
+  size_t how_many {};
+  if (OidToStr (&smival.value.oid, n, new_string.get (), how_many) < 0)
     {
-      size_t how_many {};
-      if (OidToStr (&smival.value.oid, n, new_string.get (), how_many) < 0)
-        {
-          return "ERROR: Oid::OidToStr failed";
-        }
+      return "ERROR: Oid::OidToStr failed";
     }
   iv_str = std::move (new_string);
   return iv_str.get ();
@@ -683,47 +643,38 @@ int Oid::valid() const
 int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
                   char *string, size_t& how_many_bytes)
 {
-  unsigned long index = 0;
-  unsigned totLen = 0;
-  char szNumber[SNMPBUFFSIZE];
-
-  // init the string
-  string[totLen] = 0;
-
-  // verify there is something to copy
+  if (size == 0)
+    {
+      return -2;
+    }
+  *string = '\0';
   if (srcOid->len == 0)
-  {
-    return -1;
-  }
-
-  // loop through and build up a string
-  for (index=0; index < srcOid->len; ++index) {
-    // convert data element to a string
-    if (ACE_OS::sprintf( szNumber,"%lu", srcOid->ptr[index]) == -1)
     {
       return -1;
     }
 
-    // verify len is not over
-    if (totLen + std::strlen (szNumber) + 1 >= size)
+  char *out = string;
+  char * const end = string + size - 1;
+  for (SmiUINT32 index = 0; index < srcOid->len; ++index)
     {
-      return -2;
+      if (index != 0)
+        {
+          if (out == end)
+            {
+              return -2;
+            }
+          *out++ = '.';
+        }
+
+      std::to_chars_result const result = std::to_chars (out, end, srcOid->ptr[index]);
+      if (result.ec != std::errc {})
+        {
+          return -2;
+        }
+      out = result.ptr;
     }
-
-    // if not at end, pad with a dot
-    if (totLen!=0)
-    {
-      string[totLen++] = '.';
-    }
-
-    // copy the string token into the main string
-    std::strcpy (string + totLen, szNumber);
-
-    // adjust the total len
-    totLen += std::strlen (szNumber);
-  }
-
-  how_many_bytes = totLen + 1;
+  *out = '\0';
+  how_many_bytes = static_cast<size_t> (out - string) + 1;
   return 0;
 }
 

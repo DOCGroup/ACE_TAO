@@ -32,6 +32,7 @@ DAMAGES.
 #include <array>
 #include <cstring>
 #include <memory>
+#include <string>
 #include <utility>
 #include "ace/OS_main.h"
 #include "asnmp/oid.h"
@@ -178,6 +179,16 @@ static void OidTest()
   ACE_TEST_ASSERT(d1[1] == ll);
   ACE_TEST_ASSERT(d1[2] == ll);
   ACE_TEST_ASSERT(d1[3] == 0UL);
+
+  Oid wide;
+  wide += ULONG_MAX;
+  wide += ULONG_MAX;
+  std::string const expected = std::to_string (ULONG_MAX) + "." + std::to_string (ULONG_MAX);
+  ACE_TEST_ASSERT (expected == wide.to_string ());
+  wide += ".1";
+  ACE_TEST_ASSERT (expected + ".1" == wide.to_string ());
+  wide += "";
+  ACE_TEST_ASSERT (expected + ".1.0" == wide.to_string ());
 
   Oid slice ("1.3.6.1");
   slice.set_data (slice.oidval ()->ptr + 1, 3);
