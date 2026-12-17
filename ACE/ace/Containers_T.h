@@ -437,7 +437,7 @@ public:
 
   /// Returns true if the container is full.
   /**
-   * Always resturns 0 since the stack is unbounded.
+   * Always returns 0 since the stack is unbounded.
    */
   int is_full () const;
   /// @}

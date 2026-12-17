@@ -181,7 +181,7 @@ private:
   /// Factor out common code for initializing the @c Peer_Acceptor.
   int open_acceptor (u_short port);
 
-  /// Manually allocated; destroyed and cleared by Peer_Acceptor::close().
+  /// Handler used by the acceptor. Peer_Acceptor::close() calls its destroy() method.
   Peer_Handler *peer_handler_ {};
 
   /// Our acceptor addr.
