@@ -161,6 +161,7 @@ protected:
 
     /// initialize object data members
     void set_null();
+    Oid& append (SmiUINT32 const *components, SmiUINT32 count);
     void init_value( const SmiLPOID srcOid, size_t len);
     void init_value(unsigned long const *raw_oid, size_t oid_len);
 };

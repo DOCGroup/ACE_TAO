@@ -415,61 +415,32 @@ void Oid::set_null() {
 }
 
 /// Append an integer sub-identifier to this OID.
-Oid& Oid::operator+=( const unsigned long i)
+Oid& Oid::operator+= (unsigned long i)
 {
-  size_t const max_component_size =
-    std::numeric_limits<unsigned long>::digits10 + 1 > SNMPCHARSIZE
-      ? std::numeric_limits<unsigned long>::digits10 + 1
-      : SNMPCHARSIZE;
-  size_t const n = smival.value.oid.len * max_component_size
-    + smival.value.oid.len + std::numeric_limits<unsigned long>::digits10 + 2;
-
-  // two cases: null oid, existing oid
-  if (valid()) {
-    char buffer[SNMPBUFFSIZE];
-    // allocate some temporary space
-    char *ptr;
-    ACE_NEW_RETURN(ptr, char[ n], *this);
-    size_t byte_counter;
-    if (OidToStr(&smival.value.oid, n, ptr, byte_counter) < 0)  {
-       set_invalid();
-       delete [] ptr;
-       return *this;
-    }
-
-    if (std::strlen (ptr))
-    {
-      std::strcat (ptr, ".");
-    }
-
-    if (ACE_OS::sprintf( buffer,"%lu",i) != -1) {
-       std::strcat (ptr, buffer);
-       if ( smival.value.oid.ptr ) {
-         set_invalid();
-       }
-       if (StrToOid (ptr, &smival.value.oid, byte_counter) < 0) {
-         set_invalid();
-       }
-       delete [] ptr;
-    }
-  }
-  else {
-    init_value (std::addressof (i), 1);
-  }
-
-  return *this;
+  return this->append (std::addressof (i), 1);
 }
 
 /// Append another OID's sub-identifiers.
-Oid& Oid::operator+=( Oid const &o)
+Oid& Oid::operator+= (Oid const &o)
 {
-  if (o.smival.value.oid.len == 0)
-  {
-    return *this;
-  }
+  return this->append (o.smival.value.oid.ptr, o.smival.value.oid.len);
+}
 
-  size_t const old_length = smival.value.oid.len;
-  size_t const new_length = old_length + o.smival.value.oid.len;
+Oid& Oid::append (SmiUINT32 const *components, SmiUINT32 count)
+{
+  if (count == 0)
+    {
+      return *this;
+    }
+
+  SmiUINT32 const old_length = smival.value.oid.len;
+  if (count > (std::numeric_limits<SmiUINT32>::max) () - old_length)
+    {
+      errno = ENOMEM;
+      return *this;
+    }
+
+  SmiUINT32 const new_length = old_length + count;
   std::unique_ptr<SmiUINT32[]> new_oid (new (std::nothrow) SmiUINT32[new_length]);
   if (!new_oid)
     {
@@ -482,7 +453,7 @@ Oid& Oid::operator+=( Oid const &o)
       std::memcpy (new_oid.get (), smival.value.oid.ptr, old_length * sizeof (SmiUINT32));
     }
 
-  std::memcpy (new_oid.get () + old_length, o.smival.value.oid.ptr, o.smival.value.oid.len * sizeof (SmiUINT32));
+  std::memcpy (new_oid.get () + old_length, components, count * sizeof (SmiUINT32));
 
   delete [] smival.value.oid.ptr;
   smival.value.oid.ptr = new_oid.release ();
