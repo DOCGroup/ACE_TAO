@@ -143,70 +143,32 @@ TAO_TypeCodeFactory_i::create_union_tc (
     }
 
   CORBA::ULong const len = members.length ();
-  CORBA::ULong dups {};
   CORBA::ULong raw_default_index = ACE_UINT32_MAX;
   CORBA::Long default_index = -1;
   CORBA::Octet value = ACE_OCTET_MAX;
   ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> map;
 
-  // No getting around iterating over the members twice. We have
-  // to do it once *before* the overall length is written to the
-  // CDR stream, to know by how much, if any, the number of members
-  // differs from the number of labels.
-  //
-  // @@ Now that the TypeCode implementation has been rewritten, do we
-  // still need to iterate over the members twice?
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       CORBA::UnionMember const & member = members[i];
       char const * const member_name = member.name;
 
-      int trybind_status {};
-
-      if (i > 0)
+      // Consecutive labels can name the same member when their types agree.
+      if (i > 0 && std::strcmp (member_name, members[i - 1].name) == 0)
         {
-          // Is this a duplicate case label? If so, we have to adjust
-          // the 'length' we encode - a member gets encoded only once.
-          if (std::strcmp (member_name, members[i - 1].name) == 0)
+          if (!member.type.in ()->equivalent (members[i - 1].type.in ()))
             {
-              CORBA::Boolean const equiv =
-                member.type.in ()->equivalent (members[i - 1].type.in ());
-
-              // If adjacent names are the same and their types are
-              // equivalent, then they are duplicate case labels. If
-              // the types are not equivalent, then they are separate
-              // members with the same name, which is not allowed.
-              if (equiv)
-                {
-                  ++dups;
-                }
-              else
-                {
-                  throw ::CORBA::BAD_PARAM (
-                    CORBA::OMGVMCID | 17,
-                    CORBA::COMPLETED_NO);
-                }
-            }
-          else
-            {
-              // Only if we do not have a duplicate case label do we
-              // check for a duplicate member name.
-              ACE_CString const ext_id (member_name);
-              int int_id {};
-              trybind_status = map.trybind (ext_id, int_id);
+              throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
             }
         }
       else
         {
           ACE_CString const ext_id (member_name);
           int int_id {};
-          trybind_status = map.trybind (ext_id, int_id);
-        }
-
-      // Duplicate member name?
-      if (trybind_status != 0)
-        {
-          throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
+          if (map.trybind (ext_id, int_id) != 0)
+            {
+              throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
+            }
         }
 
       CORBA::TypeCode_ptr const tc_holder = member.type.in ();
@@ -228,9 +190,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
           if (value == 0)
             {
               raw_default_index = i;
-              // Only the multiple labels that come before the
-              // default label affect its adjusted value.
-              default_index = static_cast<CORBA::Long> (i - dups);
+              default_index = static_cast<CORBA::Long> (i);
             }
         }
       else
@@ -263,12 +223,10 @@ TAO_TypeCodeFactory_i::create_union_tc (
 
   using namespace TCF::Union;
 
-  case_array_type cases (len - dups);
+  case_array_type cases (len);
 
   CORBA::TCKind const kind =
     discriminator_type->kind ();
-
-  CORBA::ULong ci {};  // Case array index.
 
   bool is_recursive {};
   CORBA::TypeCode_var recursive_tc;
@@ -276,16 +234,6 @@ TAO_TypeCodeFactory_i::create_union_tc (
   for (CORBA::ULong index = 0; index < len; ++index)
     {
       CORBA::UnionMember const & member = members[index];
-
-      if (index > 0)
-        {
-          // Is this a duplicate case label? If so, skip it - a member
-          // goes into the TypeCode only once.
-          if (std::strcmp (member.name, members[index - 1].name) == 0)
-            {
-              continue;
-            }
-        }
 
       // Check if recursive.
       bool const recursion_detected =
@@ -301,7 +249,8 @@ TAO_TypeCodeFactory_i::create_union_tc (
           is_recursive = true;
         }
 
-      elem_type & element = cases[ci];
+      elem_type & element = cases[index];
+      // ACE::Value_Ptr below adopts this pointer.
       TAO::TypeCode::Case_Dynamic *the_case {};
 
       if (index == raw_default_index)
@@ -541,8 +490,6 @@ TAO_TypeCodeFactory_i::create_union_tc (
                 CORBA::COMPLETED_NO);
             }
         }
-
-      ++ci;
 
       elem_type case_value (the_case);
       element.swap (case_value);  // Exception-safe
