@@ -71,10 +71,12 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    "w");
 
   if (output_file == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output file for writing IOR: %s",
-                       filename),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output file for writing IOR: %s",
+                         filename),
+                        -1);
+    }
 
   ACE_OS::fprintf (output_file,
                    "%s",

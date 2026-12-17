@@ -35,7 +35,9 @@ void
 Nestea_i::drink (CORBA::Long cans)
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::drink %d cans\n", cans));
+  }
 
   this->cans_ += cans;
 
@@ -48,7 +50,9 @@ void
 Nestea_i::crush (CORBA::Long cans)
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::crush %d cans\n", cans));
+  }
 
   if (static_cast<ACE_UINT32> (cans) > this->cans_)
     {
@@ -68,7 +72,9 @@ CORBA::Long
 Nestea_i::bookshelf_size ()
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::bookshelf_size\n"));
+  }
 
   return this->cans_;
 }
@@ -79,7 +85,9 @@ char *
 Nestea_i::get_praise ()
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::get_praise\n"));
+  }
 
   if (this->cans_ > 500)
     {
@@ -107,7 +115,9 @@ void
 Nestea_i::shutdown ()
 {
   if (TAO_debug_level)
+  {
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::shutdown\n"));
+  }
 
   orb_->shutdown(0);
 }

@@ -49,8 +49,10 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree (ACE_Allocator 
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree (ACE_Allocator *alloc)");
   allocator_ = alloc;
   if (this->open (alloc) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_RB_Tree::ACE_RB_Tree\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_RB_Tree::ACE_RB_Tree\n")));
+    }
 }
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
@@ -138,32 +140,44 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rotate_right (ACE_RB_Tre
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rotate_right");
 
   if (!x)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("\nerror: x is a null pointer in ")
-                ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_right\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("\nerror: x is a null pointer in ")
+                  ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_right\n")));
+    }
   else if (! (x->left()))
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("\nerror: x->left () is a null pointer in ")
-                ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_right\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("\nerror: x->left () is a null pointer in ")
+                  ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_right\n")));
+    }
   else
     {
       ACE_RB_Tree_Node<EXT_ID, INT_ID> * y;
       y = x->left ();
       x->left (y->right ());
       if (y->right ())
-        y->right ()->parent (x);
+        {
+          y->right ()->parent (x);
+        }
       y->parent (x->parent ());
       if (x->parent ())
         {
           if (x == x->parent ()->right ())
-            x->parent ()->right (y);
+            {
+              x->parent ()->right (y);
+            }
           else
-            x->parent ()->left (y);
+            {
+              x->parent ()->left (y);
+            }
         }
       else
-        root_ = y;
+        {
+          root_ = y;
+        }
       y->right (x);
       x->parent (y);
     }
@@ -177,32 +191,44 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rotate_left (ACE_RB_Tree
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_rotate_left");
 
   if (! x)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("\nerror: x is a null pointer in ")
-                ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_left\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("\nerror: x is a null pointer in ")
+                  ACE_TEXT ("ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_left\n")));
+    }
   else if (! (x->right()))
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("\nerror: x->right () is a null pointer ")
-                ACE_TEXT ("in ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_left\n")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("\nerror: x->right () is a null pointer ")
+                  ACE_TEXT ("in ACE_RB_Tree<EXT_ID, INT_ID>::RB_rotate_left\n")));
+    }
   else
     {
       ACE_RB_Tree_Node<EXT_ID, INT_ID> * y;
       y = x->right ();
       x->right (y->left ());
       if (y->left ())
-        y->left ()->parent (x);
+        {
+          y->left ()->parent (x);
+        }
       y->parent (x->parent ());
       if (x->parent ())
         {
           if (x == x->parent ()->left ())
-            x->parent ()->left (y);
+            {
+              x->parent ()->left (y);
+            }
           else
-            x->parent ()->right (y);
+            {
+              x->parent ()->right (y);
+            }
         }
       else
-        root_ = y;
+        {
+          root_ = y;
+        }
       y->left (x);
       x->parent (y);
     }
@@ -250,7 +276,9 @@ RB_delete_fixup (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x,
                       || w->right ()->color () == ACE_RB_Tree_Node_Base::BLACK))
                 {
                   if (w->left ())
-                    w->left ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    {
+                      w->left ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    }
                   w->color (ACE_RB_Tree_Node_Base::RED);
                   RB_rotate_right (w);
                   w = parent->right ();
@@ -259,7 +287,9 @@ RB_delete_fixup (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x,
                 {
                   w->color (parent->color ());
                   if (w->right ())
-                    w->right ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    {
+                      w->right ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    }
                 }
               parent->color (ACE_RB_Tree_Node_Base::BLACK);
               RB_rotate_left (parent);
@@ -296,7 +326,9 @@ RB_delete_fixup (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x,
                 {
                   w->color (ACE_RB_Tree_Node_Base::RED);
                   if (w->right ())
-                    w->right ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    {
+                      w->right ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    }
                   RB_rotate_left (w);
                   w = parent->left ();
                 }
@@ -304,7 +336,9 @@ RB_delete_fixup (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x,
                 {
                   w->color (parent->color ());
                   if (w->left ())
-                    w->left ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    {
+                      w->left ()->color (ACE_RB_Tree_Node_Base::BLACK);
+                    }
                 }
               parent->color (ACE_RB_Tree_Node_Base::BLACK);
               RB_rotate_right (parent);
@@ -314,7 +348,9 @@ RB_delete_fixup (ACE_RB_Tree_Node<EXT_ID, INT_ID> *x,
     }
 
   if (x)
-    x->color (ACE_RB_Tree_Node_Base::BLACK);
+    {
+      x->color (ACE_RB_Tree_Node_Base::BLACK);
+    }
 }
 
 // Return a pointer to a matching node if there is one, a pointer to
@@ -457,10 +493,14 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_successor (ACE_RB_T
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_successor");
 
   if (x == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   if (x->right ())
-    return RB_tree_minimum (x->right ());
+    {
+      return RB_tree_minimum (x->right ());
+    }
 
   ACE_RB_Tree_Node<EXT_ID, INT_ID> *y = x->parent ();
   while ((y) && (x == y->right ()))
@@ -479,10 +519,14 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_predecessor (ACE_RB
 {
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_predecessor");
   if (x == nullptr)
-    return nullptr;
+    {
+      return nullptr;
+    }
 
   if (x->left ())
-    return RB_tree_maximum (x->left ());
+    {
+      return RB_tree_maximum (x->left ());
+    }
 
   ACE_RB_Tree_Node<EXT_ID, INT_ID> *y = x->parent ();
 
@@ -503,7 +547,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_minimum (ACE_RB_Tre
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_minimum");
 
   while ((x) && (x->left ()))
-    x = x->left ();
+    {
+      x = x->left ();
+    }
 
   return x;
 }
@@ -516,7 +562,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_maximum (ACE_RB_Tre
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::RB_tree_maximum");
 
   while ((x) && (x->right ()))
-    x = x->right ();
+    {
+      x = x->right ();
+    }
 
   return x;
 }
@@ -612,7 +660,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
     {
       // If the keys match, just return a pointer to the node's item.
       if (result == EXACT)
-        return std::addressof (current->item ());
+        {
+          return std::addressof (current->item ());
+        }
 
       // Otherwise if we're to the left of the insertion point, insert
       // into the right subtree.
@@ -988,17 +1038,27 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::remove_i (ACE_RB_Tree_Node<
   ACE_RB_Tree_Node<EXT_ID, INT_ID> *parent;
 
   if (z->left () && z->right ())
-    y = RB_tree_successor (z);
+    {
+      y = RB_tree_successor (z);
+    }
   else
-    y = z;
+    {
+      y = z;
+    }
 
   if (!y)
-    return -1;
+    {
+      return -1;
+    }
 
   if (y->left ())
-    x = y->left ();
+    {
+      x = y->left ();
+    }
   else
-    x = y->right ();
+    {
+      x = y->right ();
+    }
 
   parent = y->parent ();
   if (x)
@@ -1009,12 +1069,18 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::remove_i (ACE_RB_Tree_Node<
   if (parent)
     {
       if (y == parent->left ())
-        parent->left (x);
+        {
+          parent->left (x);
+        }
       else
-        parent->right (x);
+        {
+          parent->right (x);
+        }
     }
   else
-    this->root_ = x;
+    {
+      this->root_ = x;
+    }
 
   if (y != z)
     {
@@ -1071,7 +1137,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::remove_i (ACE_RB_Tree_Node<
 
   // CLR pp. 263 says that nil nodes are implicitly colored BLACK
   if (!y || y->color () == ACE_RB_Tree_Node_Base::BLACK)
-    RB_delete_fixup (x, parent);
+    {
+      RB_delete_fixup (x, parent);
+    }
 
   y->parent (nullptr);
   y->right (nullptr);
@@ -1093,9 +1161,13 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_I
 
   // Position the iterator at the first (or last) node in the tree.
   if (set_first)
-    node_ = tree_->RB_tree_minimum (tree_->root_);
+    {
+      node_ = tree_->RB_tree_minimum (tree_->root_);
+    }
   else
-    node_ = tree_->RB_tree_maximum (tree_->root_);
+    {
+      node_ = tree_->RB_tree_maximum (tree_->root_);
+    }
 }
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>

@@ -45,25 +45,31 @@ worker (void *c)
   // we'll have something to cleanup!
 
   if (ACE_Thread::keycreate (&key, cleanup) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_Thread::keycreate"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_Thread::keycreate"));
+    }
 
   ACE_NEW_RETURN (ip,
                   int,
                   ACE_THR_FUNC_RETURN_NULL);
 
   if (ACE_Thread::setspecific (key, (void *) ip) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%t) %p\n",
-                "ACE_Thread::setspecific"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%t) %p\n",
+                  "ACE_Thread::setspecific"));
+    }
 
   for (intptr_t i = 0; i < count; i++)
     {
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keycreate"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keycreate"));
+        }
 
       ACE_NEW_RETURN (ip,
                       int,
@@ -79,27 +85,35 @@ worker (void *c)
         void *tmp = reinterpret_cast <void *> (ip);
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::getspecific (key, &tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::setspecific (key, (void *) 0) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
       }
 
       delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keyfree"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keyfree"));
+        }
 
       // Cause an error.
       ACE_OS::read (ACE_INVALID_HANDLE, nullptr, 0);
@@ -126,9 +140,11 @@ worker (void *c)
       key = ACE_OS::NULL_key;
 
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keycreate"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keycreate"));
+        }
 
       ACE_NEW_RETURN (ip,
                       int,
@@ -144,27 +160,35 @@ worker (void *c)
         void *tmp (reinterpret_cast <void *> (ip));
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::getspecific (key, &tmp) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
 
         if (ACE_Thread::setspecific (key, (void *) 0) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "ACE_Thread::setspecific"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "(%t) %p\n",
+                        "ACE_Thread::setspecific"));
+          }
       }
 
       delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "ACE_Thread::keyfree"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "ACE_Thread::keyfree"));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -198,10 +222,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                ACE_THR_FUNC (&worker),
                                                reinterpret_cast<void *> (count),
                                                THR_BOUND | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "ACE_Thread_Manager::spawn_n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Thread_Manager::spawn_n"),
+                        -1);
+    }
 
   ACE_Thread_Manager::instance ()->wait ();
 #else

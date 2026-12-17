@@ -354,7 +354,9 @@ ACE_Ping_Socket::make_echo_check (ACE_INET_Addr & remote_addr,
 
   if ((rval_send = this->send_echo_check (remote_addr,
                                           to_connect)) == -1)
+  {
     return -1;
+  }
 
   ACELIB_DEBUG
     ((LM_DEBUG,

@@ -100,6 +100,8 @@ Notify_Structured_Push_Consumer::push_structured_event (
   // A BlockingPolicy > 1 second should allow the first event.
   // A BlockingPolicy < 1 second should discard the first event.
   if (count_ == 1)
+  {
     ACE_OS::sleep (CONSUMER_DELAY);
+  }
 }
 

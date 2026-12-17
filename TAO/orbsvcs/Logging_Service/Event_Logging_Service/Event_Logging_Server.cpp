@@ -30,9 +30,11 @@ void
 Logging_Svc_Shutdown::operator() (int which_signal)
 {
   if (TAO_debug_level > 0)
+  {
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "Event_Logging_Service: shutting down on signal %d\n",
                 which_signal));
+  }
 
   (void) this->svc_.shutdown ();
 }

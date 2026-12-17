@@ -254,9 +254,11 @@ namespace TAO
     if (TAO_debug_level)
       {
         if (max_wait_time && *max_wait_time == ACE_Time_Value::zero)
-          TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - Invocation_Adapter::invoke_remote_i, ")
-                      ACE_TEXT ("max wait time consumed during transport resolution\n")));
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO (%P|%t) - Invocation_Adapter::invoke_remote_i, ")
+                        ACE_TEXT ("max wait time consumed during transport resolution\n")));
+          }
       }
     // Update the request id now that we have a transport
     if (resolver.transport ())

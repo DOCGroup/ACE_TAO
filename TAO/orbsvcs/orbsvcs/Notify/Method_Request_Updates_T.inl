@@ -21,8 +21,10 @@ TAO_Notify_Method_Request_Updates_T<SEQ, PROXY, SEQ_PARAM, PROXY_PARAM>::execute
   catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
-        ex._tao_print_exception (
-          "TAO_Notify_Method_Request_Updates::execute error sending updates\n");
+        {
+          ex._tao_print_exception (
+            "TAO_Notify_Method_Request_Updates::execute error sending updates\n");
+        }
     }
 
   return 0;

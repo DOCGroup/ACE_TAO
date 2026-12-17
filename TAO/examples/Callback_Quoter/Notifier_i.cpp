@@ -43,10 +43,12 @@ Notifier_i::register_callback (char const *stock_name,
            "Insertion failed! Invalid Stock!\n");
        }
      else
-      ACE_DEBUG ((LM_DEBUG,
-                  "Inserted map entry: stockname %s threshold %d",
-                  stock_name,
-                  threshold_value));
+       {
+         ACE_DEBUG ((LM_DEBUG,
+                     "Inserted map entry: stockname %s threshold %d",
+                     stock_name,
+                     threshold_value));
+       }
     }
   else
     {
@@ -94,7 +96,9 @@ Notifier_i::unregister_callback (Callback_Quoter::Consumer_ptr consumer)
   // Check to see whether the hash_map still exists. Chances are there
   // that the notifier has exited closing the hash map.
   if (notifier_exited_ == 1)
+  {
     return;
+  }
 
   for (CONSUMER_MAP::ITERATOR iter = this->consumer_map_.begin ();
        iter != this->consumer_map_.end ();
@@ -120,8 +124,10 @@ Notifier_i::unregister_callback (Callback_Quoter::Consumer_ptr consumer)
              "Unregistration failed! Invalid Consumer Handle!\n");
          }
        else
-        ACE_DEBUG ((LM_DEBUG,
-                    "unregister_callback:consumer removed\n"));
+         {
+           ACE_DEBUG ((LM_DEBUG,
+                       "unregister_callback:consumer removed\n"));
+         }
     }
 }
 
@@ -168,8 +174,10 @@ Notifier_i::market_status (char const *stock_name,
         }
     }
   else
-    ACE_DEBUG ((LM_DEBUG,
-                " Stock Not Present!\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  " Stock Not Present!\n"));
+    }
   // Raising an exception caused problems as they were caught by the Market daemon
   // who exited prematurely.
 }
@@ -178,8 +186,10 @@ void
 Notifier_i::shutdown ()
 {
   if ( this->consumer_map_.close () > 0)
-    ACE_ERROR ((LM_ERROR,
-                "Consumer_map_close error!\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Consumer_map_close error!\n"));
+    }
   else
   // This marks the exit of the notifier. This should be taken care of
   // before the consumer tries to unregister after the notifier quits.

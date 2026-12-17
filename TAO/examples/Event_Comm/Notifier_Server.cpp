@@ -54,9 +54,11 @@ Notifier_Server::init_naming_service ()
       TAO_debug_level = 1;
 
       if (this->naming_server_.init (orb.in ()) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Failed to initialize TAO_Naming_Server\n"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Failed to initialize TAO_Naming_Server\n"),
+                            -1);
+        }
 
       // Register the object implementation with the POA.
       Event_Comm::Notifier_var notifier_obj =

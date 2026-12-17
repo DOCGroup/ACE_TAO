@@ -106,9 +106,11 @@ Activity::resolve_naming_service ()
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to resolve the Naming Service.\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         " (%P|%t) Unable to resolve the Naming Service.\n"),
+                        -1);
+    }
 
   this->naming_ =
     CosNaming::NamingContextExt::_narrow (naming_obj.in ());
@@ -140,7 +142,9 @@ Activity::activate_job_list ()
       job = list[i];
 
       if (TAO_debug_level > 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Activating job:%C\n", job->name ().c_str ()));
+      }
 
       // find your poa
       PortableServer::POA_var host_poa =
@@ -182,8 +186,10 @@ Activity::activate_schedule ()
   int count = builder_->task_list (list);
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG, "Activating schedule, task count = %d\n",
-                count));
+    {
+      ACE_DEBUG ((LM_DEBUG, "Activating schedule, task count = %d\n",
+                  count));
+    }
 
   ACE_NEW (barrier_, ACE_Barrier (count+1));
 

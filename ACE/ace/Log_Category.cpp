@@ -99,7 +99,9 @@ ACE_Log_Category::per_thr_obj()
       return nullptr; // This should not happen!
     }
   if (temp != nullptr)
+  {
     return static_cast <ACE_Log_Category_TSS *> (temp);
+  }
 
   ACE_Log_Category_TSS * result;
 

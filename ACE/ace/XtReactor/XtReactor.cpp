@@ -199,13 +199,17 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
 #if defined ACE_WIN32
   // Let's handle this special case before we do any real work.
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_NOTSUP_RETURN (-1);
+    {
+      ACE_NOTSUP_RETURN (-1);
+    }
 #endif /* ACE_WIN32 */
 
   int result = ACE_Select_Reactor::register_handler_i (handle,
                                                        handler, mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
@@ -230,7 +234,9 @@ ACE_XtReactor::remove_handler_i (ACE_HANDLE handle,
   int result  = ACE_Select_Reactor::remove_handler_i (handle,
                                                       mask);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
@@ -252,7 +258,9 @@ ACE_XtReactor::suspend_i (ACE_HANDLE handle)
   int result  = ACE_Select_Reactor::suspend_i (handle);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
@@ -266,7 +274,9 @@ ACE_XtReactor::resume_i (ACE_HANDLE handle)
   int result  =  ACE_Select_Reactor::resume_i (handle);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   synchronize_XtInput (handle);
   return 0;
@@ -343,16 +353,26 @@ ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
 
 #if !defined ACE_WIN32
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, XtInputReadMask);
+    {
+      ACE_SET_BITS (condition, XtInputReadMask);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, XtInputWriteMask);
+    {
+      ACE_SET_BITS (condition, XtInputWriteMask);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, XtInputExceptMask);
+    {
+      ACE_SET_BITS (condition, XtInputExceptMask);
+    }
 #else
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, XtInputReadWinsock);
+    {
+      ACE_SET_BITS (condition, XtInputReadWinsock);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, XtInputWriteWinsock);
+    {
+      ACE_SET_BITS (condition, XtInputWriteWinsock);
+    }
   // EXCEPT_MASK is not supported for WIN32. As this was
   // already handled in register_handler_i, no check here.
 #endif /* !ACE_WIN32 */

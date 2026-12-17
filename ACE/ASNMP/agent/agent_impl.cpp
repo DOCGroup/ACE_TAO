@@ -140,7 +140,9 @@ int agent_impl::process_requests ()
 
   // Read data from other side.
   if (reactor.register_handler (this, ACE_Event_Handler::READ_MASK) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, "ACE_Reactor::register_handler"), -1);
+  }
 
   // TODO: register signal handler to shut down gracefully here
 

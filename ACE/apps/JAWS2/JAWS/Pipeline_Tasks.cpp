@@ -87,7 +87,10 @@ JAWS_Pipeline_Accept_Task::handle_put (JAWS_Data_Block *data,
   JAWS_IO_Handler *handler = data->io_handler ();
   JAWS_Dispatch_Policy *policy = this->policy ();
 
-  if (policy == nullptr) policy = data->policy ();
+  if (policy == nullptr)
+  {
+    policy = data->policy ();
+  }
 
   // data->policy ()->update (handler);
 

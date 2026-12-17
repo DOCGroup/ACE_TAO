@@ -38,12 +38,16 @@ run_main (int, ACE_TCHAR *[])
   int rc = ACE::get_ip_interfaces (how_many, the_addr_array);
 
   if (rc != 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE::get_ip_interfaces failed")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE::get_ip_interfaces failed")));
+    }
   else if (how_many == 0)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("No interfaces presently configured in the kernel\n")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("No interfaces presently configured in the kernel\n")));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" there are %d interfaces\n"), how_many));
@@ -57,7 +61,9 @@ run_main (int, ACE_TCHAR *[])
             }
 #if defined (ACE_HAS_IPV6)
           else if (the_addr_array[i].get_type() == AF_INET6)
-            ++num_ipv6;
+            {
+              ++num_ipv6;
+            }
 #endif /* ACE_HAS_IPV6 */
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\t%C\n"),
                     the_addr_array[i].get_host_addr ()));

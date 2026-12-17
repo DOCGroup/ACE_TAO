@@ -93,18 +93,22 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
         orb->string_to_object (corbaloc_url_.c_str());
 
       if (CORBA::is_nil (naming_context_object.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot resolve Naming Service\n : client"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot resolve Naming Service\n : client"),
+                            -1);
+        }
 
       // Narrow to get the correct reference
       this->naming_context_ =
         CosNaming::NamingContextExt::_narrow (naming_context_object.in ());
 
       if (CORBA::is_nil (this->naming_context_.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot narrow Naming Service\n :client"),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot narrow Naming Service\n :client"),
+                            -1);
+        }
     }
   catch (CORBA::SystemException const &ex)
     {

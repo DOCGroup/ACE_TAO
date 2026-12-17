@@ -58,7 +58,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         server->request_server ();
 
       if (result == 0)
+      {
         ACE_DEBUG ((LM_DEBUG, "Successful invocation\n"));
+      }
 
       server->shutdown ();
     }

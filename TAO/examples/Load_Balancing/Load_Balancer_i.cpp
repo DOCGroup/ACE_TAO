@@ -65,13 +65,17 @@ Object_Group_Factory_i::make_group (int random,
       // Create an appropriate servant.
       Object_Group_i * group_servant {};
       if (random)
+      {
         ACE_NEW_THROW_EX (group_servant,
                           Random_Object_Group (id, this),
                           CORBA::NO_MEMORY ());
+      }
       else
+      {
         ACE_NEW_THROW_EX (group_servant,
                           RR_Object_Group (id, this),
                           CORBA::NO_MEMORY ());
+      }
 
       // Temporarily put the servant into the auto_ptr.
       std::unique_ptr<Object_Group_i> temp (group_servant);
@@ -458,7 +462,9 @@ RR_Object_Group::unbind (char const *id)
 
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
+  {
     next_--;
+  }
 
   else if (position == next_)
   {

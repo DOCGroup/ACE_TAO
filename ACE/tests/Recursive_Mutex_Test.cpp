@@ -146,9 +146,11 @@ test_timed_wait (int nesting_level,
           if (rm->acquire (timeout) != 0)
             {
               if (errno == ETIME)
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) = mutex acquisition ")
-                            ACE_TEXT ("timed out\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("(%P|%t) = mutex acquisition ")
+                              ACE_TEXT ("timed out\n")));
+                }
               else if (errno == ENOTSUP)
                 {
 #if !defined (ACE_HAS_MUTEX_TIMEOUTS)

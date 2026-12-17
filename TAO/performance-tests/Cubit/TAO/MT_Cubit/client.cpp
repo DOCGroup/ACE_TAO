@@ -90,7 +90,9 @@ Client_i::~Client_i ()
     for (u_int i = this->num_low_priority_;
          i > 0;
          i--)
+    {
       delete this->low_priority_client_[i - 1];
+    }
   delete [] this->low_priority_client_;
   delete this->util_thread_;
   delete this->ts_;
@@ -352,11 +354,13 @@ Client_i::activate_high_client ()
       0,
       0,
       &t_name) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p; priority is %d\n",
-                       "activate failed",
-                       this->high_priority_),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p; priority is %d\n",
+                         "activate failed",
+                         this->high_priority_),
+                        -1);
+    }
   return 0;
 }
 
@@ -612,16 +616,20 @@ Client_i::start_servant ()
        1,
        0,
        this->high_priority_) == -1)
-     ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) %p\n",
-                 "\thigh_priority_task->activate failed"));
+     {
+       ACE_ERROR ((LM_ERROR,
+                   "(%P|%t) %p\n",
+                   "\thigh_priority_task->activate failed"));
+     }
 
    ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, GLOBALS::instance ()->ready_mtx_,-1));
 
    // Wait on the condition variable till the high priority cubit_task
    // has finished argument processing.
    while (!GLOBALS::instance ()->ready_)
-     GLOBALS::instance ()->ready_cnd_.wait ();
+     {
+       GLOBALS::instance ()->ready_cnd_.wait ();
+     }
    // wait on the barrier till the servant writes its ior.
    GLOBALS::instance ()->barrier_->wait ();
 
@@ -755,8 +763,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
   // The high priority thread is parsing the arguments, so wait on the
   // condition variable until it wakes us up.
 
@@ -787,8 +797,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
                                                   priority,
@@ -802,8 +814,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
                                                   priority,
@@ -817,8 +831,10 @@ Client_i::do_thread_per_rate_test ()
        1,
        1,
        priority) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "(%P|%t) errno = %p: activate failed\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) errno = %p: activate failed\n"));
+    }
 
   // Wait for all the threads to exit.
   this->client_thread_manager_.wait ();

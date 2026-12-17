@@ -87,7 +87,9 @@ TAO_MCAST_Parser::multicast_to_service (char const *service_name,
       // If the IOR didn't fit into <buf>, memory for it was dynamically
       // allocated - make sure it gets deallocated.
       if (ior != buf)
+      {
         cleaner = ior;
+      }
 
       // Convert IOR to an object reference.
       return_value =
@@ -184,7 +186,9 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                     IPV6_MULTICAST_HOPS,
                     std::addressof (mcast_ttl_optval),
                     sizeof (mcast_ttl_optval)) != 0)
-                return -1;
+                {
+                  return -1;
+                }
             }
           else
 #endif  /* ACE_HAS_IPV6 */
@@ -193,7 +197,9 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                 IP_MULTICAST_TTL,
                 std::addressof (mcast_ttl_optval),
                 sizeof (mcast_ttl_optval)) != 0)
+          {
             result = -1;
+          }
 
           // Convert the acceptor port into network byte order.
           ACE_UINT16 response_port =
@@ -230,21 +236,27 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                                multicast_addr);
 
           if (TAO_debug_level > 0)
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("\nsent multicast request.")));
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("\nsent multicast request.")));
+            }
 
           // Check for errors.
           if (result == -1)
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("error sending IIOP multicast")));
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p\n"),
+                          ACE_TEXT ("error sending IIOP multicast")));
+            }
           else
             {
               if (TAO_debug_level > 0)
-                TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("\n%N; Sent multicast.")
-                            ACE_TEXT ("# of bytes sent is %d.\n"),
-                            result));
+                {
+                  TAOLIB_DEBUG ((LM_DEBUG,
+                              ACE_TEXT ("\n%N; Sent multicast.")
+                              ACE_TEXT ("# of bytes sent is %d.\n"),
+                              result));
+                }
               // Wait for response until timeout.
               ACE_Time_Value tv (
                 timeout == nullptr
@@ -314,13 +326,17 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                                                   0,
                                                   std::addressof (tv));
                           if (result == -1)
-                            TAOLIB_ERROR ((LM_ERROR,
-                                        ACE_TEXT ( "%p\n"),
-                                        ACE_TEXT ("error reading ior")));
+                            {
+                              TAOLIB_ERROR ((LM_ERROR,
+                                          ACE_TEXT ( "%p\n"),
+                                          ACE_TEXT ("error reading ior")));
+                            }
                           else if (TAO_debug_level > 0)
-                            TAOLIB_DEBUG ((LM_DEBUG,
-                                        ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
-                                        buf));
+                            {
+                              TAOLIB_DEBUG ((LM_DEBUG,
+                                          ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
+                                          buf));
+                            }
                         }
                     }
                 }
@@ -389,7 +405,9 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
           if (mcast_name_cstring[cp_pos + 1] == ':')    // Look for a port
             pos_colon1 = cp_pos + 1;
           else
-            pos_colon1 = cp_pos;
+            {
+              pos_colon1 = cp_pos;
+            }
           ipv6_in_host = true; // host string contains full IPv6 numeric address
         }
     }
@@ -408,9 +426,11 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
     {
 #if defined (ACE_HAS_IPV6)
       if (ipv6_in_host)
-        this->mcast_address_ =
-          mcast_name_cstring.substring (1,
-                                        pos_colon1 - 2).c_str ();
+        {
+          this->mcast_address_ =
+            mcast_name_cstring.substring (1,
+                                          pos_colon1 - 2).c_str ();
+        }
       else
 #endif  /* ACE_HAS_IPV6 */
       this->mcast_address_ =
@@ -447,7 +467,9 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
         ACE_OS::atoi (mcast_name_cstring.substring (0, pos_colon2).c_str ());
 
       if (the_port >= 0 && the_port <= ACE_MAX_DEFAULT_PORT)
+      {
         this->mcast_port_ = static_cast<unsigned short> (the_port);
+      }
     }
 
   mcast_name_cstring =

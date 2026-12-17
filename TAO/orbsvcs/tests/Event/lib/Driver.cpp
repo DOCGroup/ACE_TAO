@@ -139,12 +139,16 @@ EC_Driver::run_cleanup ()
   this->destroy_ec ();
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) channel destroyed\n"));
+  }
 
   this->deactivate_ec ();
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) channel deactivated\n"));
+  }
 
   this->cleanup_tasks ();
   this->cleanup_suppliers ();
@@ -241,8 +245,10 @@ EC_Driver::move_to_rt_class ()
           this->thr_create_flags_ = THR_NEW_LWP;
         }
       else
-        ACE_ERROR ((LM_ERROR,
-                    "EC_Driver (%P|%t): sched_params failed\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "EC_Driver (%P|%t): sched_params failed\n"));
+        }
     }
 
   if (ACE_OS::thr_setprio (priority) == -1)
@@ -338,7 +344,9 @@ EC_Driver::deactivate_ec ()
   }
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) EC deactivated\n"));
+  }
 }
 
 void
@@ -424,7 +432,9 @@ EC_Driver::connect_consumers ()
       this->connect_consumer (consumer_admin.in (), i);
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) connected consumer(s)\n"));
+  }
 }
 
 void
@@ -479,7 +489,9 @@ EC_Driver::connect_suppliers ()
     }
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) connected supplier(s)\n"));
+  }
 }
 
 void
@@ -534,7 +546,9 @@ EC_Driver::execute_test ()
   this->activate_tasks ();
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) suppliers are active\n"));
+  }
 
   // Wait for the supplier threads...
   if (ACE_Thread_Manager::instance ()->wait () == -1)
@@ -543,7 +557,9 @@ EC_Driver::execute_test ()
     }
 
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) suppliers finished\n"));
+  }
 }
 
 int
@@ -618,7 +634,9 @@ EC_Driver::disconnect_suppliers ()
       this->suppliers_[i]->disconnect ();
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) suppliers disconnected\n"));
+  }
 }
 
 void
@@ -633,7 +651,9 @@ EC_Driver::disconnect_consumers ()
       this->consumers_[i]->disconnect ();
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) consumers disconnected\n"));
+  }
 }
 
 void
@@ -648,7 +668,9 @@ EC_Driver::shutdown_suppliers ()
       this->suppliers_[i]->shutdown ();
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) suppliers deactivated\n"));
+  }
 }
 
 void
@@ -663,7 +685,9 @@ EC_Driver::shutdown_consumers ()
       this->consumers_[i]->shutdown ();
     }
   if (this->verbose ())
+  {
     ACE_DEBUG ((LM_DEBUG, "EC_Driver (%P|%t) consumers deactivated\n"));
+  }
 }
 
 void

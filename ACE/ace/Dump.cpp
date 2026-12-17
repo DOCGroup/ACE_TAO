@@ -69,9 +69,11 @@ ACE_ODB::instance ()
         ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
 
       if (ACE_ODB::instance_ == nullptr)
-        ACE_NEW_RETURN (ACE_ODB::instance_,
-                        ACE_ODB,
-                        nullptr);
+        {
+          ACE_NEW_RETURN (ACE_ODB::instance_,
+                          ACE_ODB,
+                          nullptr);
+        }
     }
 
   return ACE_ODB::instance_;

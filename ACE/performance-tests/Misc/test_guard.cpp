@@ -67,7 +67,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // binding).
 
   for (i = 0; i < iterations; i++)
-    test_function ();
+    {
+      test_function ();
+    }
 
   timer.stop ();
 

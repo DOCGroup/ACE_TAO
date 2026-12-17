@@ -682,7 +682,9 @@ ace_cc_yynewstate:
     }
 
   if (ace_cc_yyn == ACE_CC_YYFINAL)
+  {
     ACE_CC_YYACCEPT;
+  }
 
   /* Shift the lookahead token.  */
 
@@ -703,7 +705,10 @@ ace_cc_yynewstate:
 #endif
 
   /* count tokens shifted since error; after three, turn off error status.  */
-  if (ace_cc_yyerrstatus) ace_cc_yyerrstatus--;
+  if (ace_cc_yyerrstatus)
+  {
+    ace_cc_yyerrstatus--;
+  }
 
   ace_cc_yystate = ace_cc_yyn;
   goto ace_cc_yynewstate;
@@ -980,7 +985,10 @@ ace_cc_yyerrdefault:  /* current state does not do anything special for the erro
 
 ace_cc_yyerrpop:   /* pop the current state because it cannot handle the error token */
 
-  if (ace_cc_yyssp == ace_cc_yyss) ACE_CC_YYABORT;
+  if (ace_cc_yyssp == ace_cc_yyss)
+  {
+    ACE_CC_YYABORT;
+  }
   ace_cc_yyvsp--;
   ace_cc_yystate = *--ace_cc_yyssp;
 #ifdef ACE_CC_YYLSP_NEEDED
@@ -1026,7 +1034,9 @@ ace_cc_yyerrhandle:
     }
 
   if (ace_cc_yyn == ACE_CC_YYFINAL)
+  {
     ACE_CC_YYACCEPT;
+  }
 
 #if ACE_CC_YYDEBUG != 0
   if (ace_cc_yydebug)

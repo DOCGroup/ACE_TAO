@@ -105,7 +105,9 @@ public:
 
         // Invoke the method request.
         if (request->call () == -1)
-          break;
+          {
+            break;
+          }
       }
 
     return 0;

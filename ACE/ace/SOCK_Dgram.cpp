@@ -63,7 +63,9 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
   if (ACE_OS::ioctl (this->get_handle (),
                      FIONREAD,
                      &inlen) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (inlen > 0)
     {
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -145,16 +147,22 @@ ACE_SOCK_Dgram::shared_open (ACE_Addr const &local,
           )
         {
           if (ACE::bind_port (this->get_handle (), INADDR_ANY, protocol_family) == -1)
+          {
             error = true;
+          }
         }
     }
   else if (ACE_OS::bind (this->get_handle (),
                          reinterpret_cast<sockaddr *> (local.get_addr ()),
                          local.get_size ()) == -1)
-    error = true;
+    {
+      error = true;
+    }
 
   if (error)
+  {
     this->close ();
+  }
 
   return error ? -1 : 0;
 }
@@ -176,11 +184,17 @@ ACE_SOCK_Dgram::open (ACE_Addr const &local,
                       g,
                       flags,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (this->shared_open (local, protocol_family, ipv6_only) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 // Here's the general-purpose open routine.
@@ -194,7 +208,9 @@ ACE_SOCK_Dgram::open (ACE_Addr const &local,
   ACE_TRACE ("ACE_SOCK_Dgram::open");
 
   if (local != ACE_Addr::sap_any)
-    protocol_family = local.get_type ();
+    {
+      protocol_family = local.get_type ();
+    }
   else if (protocol_family == PF_UNSPEC)
     {
 #if defined (ACE_HAS_IPV6)
@@ -205,9 +221,13 @@ ACE_SOCK_Dgram::open (ACE_Addr const &local,
     }
 
   if (ACE_SOCK::open (SOCK_DGRAM, protocol_family, protocol, reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return this->shared_open (local, protocol_family, ipv6_only);
+    {
+      return this->shared_open (local, protocol_family, ipv6_only);
+    }
 }
 
 // Here's the general-purpose constructor used by a connectionless
@@ -225,9 +245,11 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   protocol,
                   reuse_addr,
                   ipv6_only) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_SOCK_Dgram")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_SOCK_Dgram")));
+    }
 }
 
 ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
@@ -248,9 +270,11 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   flags,
                   reuse_addr,
                   ipv6_only) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_SOCK_Dgram")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_SOCK_Dgram")));
+    }
 }
 
 #if defined (ACE_HAS_MSG)
@@ -570,7 +594,9 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
       if (this->make_multicast_ifaddr6 (&send_mreq,
                                         addr,
                                         net_if) == -1)
-        return -1;
+        {
+          return -1;
+        }
 
       // Only let this attempt to set unknown interface when INET6 is
       // specifically requested. Otherwise we will just try INET.
@@ -598,7 +624,9 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
       if (this->make_multicast_ifaddr (&send_mreq, addr, net_if) == -1)
         {
           if (!ipv6_mif_set)
-            return -1;
+            {
+              return -1;
+            }
         }
       else if (this->ACE_SOCK::set_option (IPPROTO_IP,
                                            IP_MULTICAST_IF,
@@ -606,7 +634,9 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
                                            sizeof send_mreq.imr_interface) == -1)
         {
           if (!ipv6_mif_set)
-            return -1;
+            {
+              return -1;
+            }
         }
     }
 # else /* ACE_HAS_IPV6 */
@@ -616,12 +646,16 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
   if (this->make_multicast_ifaddr (&send_mreq,
                                    addr,
                                    net_if) == -1)
+  {
     return -1;
+  }
   if (this->ACE_SOCK::set_option (IPPROTO_IP,
                                   IP_MULTICAST_IF,
                                   &(send_mreq.imr_interface),
                                   sizeof send_mreq.imr_interface) == -1)
+  {
     return -1;
+  }
 # endif /* !ACE_HAS_IPV6 */
 #else /* IP_MULTICAST_IF */
   // Send interface option not supported - ignore it.
@@ -731,7 +765,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
 #endif /* ACE_WIN32 */
     }
   else
+  {
     lmreq.imr_interface.s_addr = INADDR_ANY;
+  }
 
   lmreq.IMR_MULTIADDR.s_addr = ACE_HTONL (mcast_addr.get_ip_address ());
 

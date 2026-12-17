@@ -45,7 +45,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          argv);
 
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
        CORBA::Object_var object =
         orb->string_to_object (ior);
@@ -57,10 +59,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference <%s> is nil.\n",
-                           ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Object reference <%s> is nil.\n",
+                             ior),
+                            1);
+        }
 
       server->method (0);
 

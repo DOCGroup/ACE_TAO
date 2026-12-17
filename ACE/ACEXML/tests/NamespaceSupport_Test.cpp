@@ -27,9 +27,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                 ACE_TEXT ("Fail to resolve namespace name %s\n"),
                 n1));
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
-                uri, lName, n1));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
+                  uri, lName, n1));
+    }
 
   ACEXML_Char const *n2 = ACE_TEXT ("dc:title");
   if (xmlns.processName(n2, uri, lName, 0) != 0)
@@ -37,9 +39,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                 ACE_TEXT ("Fail to resolve namespace name %S\n"),
                 n2));
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
-                uri, lName, n2));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
+                  uri, lName, n2));
+    }
 
   ACEXML_Char const *n3 = ACE_TEXT ("xml:title");
   if (xmlns.processName(n3, uri, lName, 0) != 0)
@@ -47,9 +51,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                 ACE_TEXT ("Fail to resolve namespace name %S\n"),
                 n3));
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
-                uri, lName, n3));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Namespace URI: %s\nLocal name: %s\nRaw name: %s\n"),
+                  uri, lName, n3));
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n*** Checking getDeclaredPrefixes\n")));
@@ -64,7 +70,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       ACEXML_Char const **prefix = 0;
 
       for (; iter.next (prefix); iter.advance ())
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("prefix: \"%s\"\n"), *prefix));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("prefix: \"%s\"\n"), *prefix));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n*** Checking getPrefix\n")));
@@ -74,25 +82,31 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("Fail to get prefix of http://www.purl.org/dc#\n")));
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Prefix of http://www.purl.org/dc# is %s\n"),
-                prefix));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Prefix of http://www.purl.org/dc# is %s\n"),
+                  prefix));
+    }
 
   if ((prefix = xmlns.getPrefix (ACE_TEXT ("http://www.w3.org/1999/xhtml"))) == 0)
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Fail to get prefix of http://www.w3.org/1999/xhtml which is okay\n")));
   else
+  {
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("ERROR: Prefix of http://www.w3.org/1999/xhtml is %s\n"),
                 prefix));
+  }
 
   if ((prefix = xmlns.getPrefix (ACE_TEXT ("http://www.w3.org/XML/1998/namespace"))) == 0)
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("Fail to get prefix of http://www.w3.org/XML/1998/namespace\n")));
   else
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Prefix of http://www.w3.org/XML/1998/namespace is %s\n"),
-                prefix));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("Prefix of http://www.w3.org/XML/1998/namespace is %s\n"),
+                  prefix));
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n*** Checking getPrefixes with known URI\n")));
   prefixes.reset ();
@@ -128,19 +142,27 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   if ((URI = xmlns.getURI (ACE_TEXT ("dc"))) == 0)
     ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Fail to get URI for \"dc\"\n")));
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for \"dc\" is %s\n"), URI));
+  }
   if ((URI = xmlns.getURI (ACE_TEXT ("xc"))) == 0)
     ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Fail to get URI for \"xc\"\n")));
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for \"xc\" is %s\n"), URI));
+  }
   if ((URI = xmlns.getURI (ACE_TEXT ("xml"))) == 0)
     ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Fail to get URI for \"xml\"\n")));
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for \"xml\" is %s\n"), URI));
+  }
   if ((URI = xmlns.getURI (ACE_TEXT (""))) == 0)
     ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Fail to get default namespace URI\n")));
   else
+  {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URI for default namespace is %s\n"), URI));
+  }
 
   xmlns.popContext ();
 

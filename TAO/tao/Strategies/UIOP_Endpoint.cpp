@@ -29,7 +29,9 @@ int
 TAO_UIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
   if (length < (std::strlen (this->rendezvous_point ()) + 1))
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::strcpy (buffer, this->rendezvous_point ());
 
@@ -62,7 +64,9 @@ TAO_UIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
   TAO_UIOP_Endpoint *endpoint = dynamic_cast<TAO_UIOP_Endpoint *> (endpt);
 
   if (endpoint == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   return std::strcmp (this->rendezvous_point (), endpoint->rendezvous_point ()) == 0;
 }

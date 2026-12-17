@@ -15,11 +15,13 @@
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if ( argc < 2 )
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Usage: %s <rate> <PDU> <session> <host> <selector> [ host sel ] ...\n"
-                       "\tUse 0 for default values\n",
-                       argv[0]),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Usage: %s <rate> <PDU> <session> <host> <selector> [ host sel ] ...\n"
+                         "\tUse 0 for default values\n",
+                         argv[0]),
+                        1);
+    }
 
   int rate = ACE_OS::atoi( argv[ 1 ]);
   rate = ( rate != 0 ) ? rate : 170000;
@@ -65,10 +67,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // construct the options.
   ACE_OS::printf( "ATM_Client: to open a stream\n" );
   if (atm_stream.open () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "open failed"),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "open failed"),
+                        1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "ATM_Client: starting non-blocking connection\n"));
@@ -100,10 +104,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                      0 ) == -1)
     {
       if (errno != EWOULDBLOCK)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                            "%p\n",
-                            "ATM_Client: connection failed"),
-                            1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                              "%p\n",
+                              "ATM_Client: connection failed"),
+                              1);
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                     "ATM_Client: starting timed connection\n"));
@@ -116,14 +122,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (con.complete (atm_stream,
                         &hosts[ 0 ],
                         std::addressof (tv)) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "ATM_Client: connection failed"),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "ATM_Client: connection failed"),
+                             1);
+        }
       else
-        ACE_DEBUG ((LM_DEBUG,
-                    "ATM_Client: connected to %s\n",
-                    hosts[ 0 ].addr_to_string()));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "ATM_Client: connected to %s\n",
+                      hosts[ 0 ].addr_to_string()));
+        }
     }
   } else {
     // Point-to-multipoint connection
@@ -188,10 +198,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Explicitly close the connection.
   ACE_OS::printf( "ATM_Client: close connection\n" );
   if (atm_stream.close () == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "close"),
-                       -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "close"),
+                         -1);
+    }
   return 0;
 }
 #else

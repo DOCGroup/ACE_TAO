@@ -41,7 +41,9 @@ ACE_Naming_Context::info (ACE_TCHAR **strp,
                     ACE_TEXT ("Proxy for making calls to a Name Server"));
 
   if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
-    return -1;
+    {
+      return -1;
+    }
   else
     ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
@@ -94,22 +96,28 @@ ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
       else   // Use NODE_LOCAL or PROC_LOCAL name space.
         {
           if (lite)
-            ACE_NEW_RETURN (this->name_space_,
-                            LITE_LOCAL_NAME_SPACE (scope_in,
-                                                   this->name_options_),
-                            -1);
+            {
+              ACE_NEW_RETURN (this->name_space_,
+                              LITE_LOCAL_NAME_SPACE (scope_in,
+                                                     this->name_options_),
+                              -1);
+            }
           else
-            ACE_NEW_RETURN (this->name_space_,
-                            LOCAL_NAME_SPACE (scope_in,
-                                              this->name_options_),
-                            -1);
+            {
+              ACE_NEW_RETURN (this->name_space_,
+                              LOCAL_NAME_SPACE (scope_in,
+                                                this->name_options_),
+                              -1);
+            }
         }
     }
 
   if (ACE_LOG_MSG->op_status () != 0 || this->name_space_ == nullptr)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("NAME_SPACE::NAME_SPACE\n")),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("NAME_SPACE::NAME_SPACE\n")),
+                        -1);
+    }
   return 0;
 }
 
@@ -160,9 +168,11 @@ ACE_Naming_Context::ACE_Naming_Context (Context_Scope_Type scope_in,
 
   // Initialize.
   if (this->open (scope_in, lite) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Naming_Context::ACE_Naming_Context")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("ACE_Naming_Context::ACE_Naming_Context")));
+    }
 }
 
 ACE_Name_Options *
@@ -399,8 +409,10 @@ int
 ACE_Naming_Context::init (int argc, ACE_TCHAR *argv[])
 {
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE_Naming_Context::init\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ACE_Naming_Context::init\n")));
+    }
   this->name_options_->parse_args (argc, argv);
   return this->open (this->name_options_->context ());
 }
@@ -409,8 +421,10 @@ int
 ACE_Naming_Context::fini ()
 {
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE_Naming_Context::fini\n")));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ACE_Naming_Context::fini\n")));
+    }
   this->close_down ();
   return 0;
 }

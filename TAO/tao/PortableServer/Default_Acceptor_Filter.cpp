@@ -17,7 +17,9 @@ TAO_Default_Acceptor_Filter::fill_profile (TAO::ObjectKey const &object_key,
     {
       // Ask each acceptor to make a profile.
       if ((*acceptor)->create_profile (object_key, mprofile, priority) == -1)
+      {
         return -1;
+      }
     }
 
   return 0;

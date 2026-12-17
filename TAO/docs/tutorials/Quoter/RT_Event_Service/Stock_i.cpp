@@ -28,7 +28,9 @@ public:
     CORBA::ULong new_count = --this->ref_count_;
 
     if (new_count == 0)
+    {
       delete this;
+    }
   }
 };
 

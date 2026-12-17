@@ -34,7 +34,9 @@ ACE_INLINE CORBA::ULong
 ECM_Federation::supplier_ipaddr (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->supplier_types_))
-    return this->supplier_ipaddr_[i];
+    {
+      return this->supplier_ipaddr_[i];
+    }
   return 0;
 }
 
@@ -56,7 +58,9 @@ ACE_INLINE CORBA::ULong
 ECM_Federation::consumer_ipaddr (CORBA::ULong i) const
 {
   if (i < static_cast<CORBA::ULong> (this->consumer_types_))
-    return this->consumer_ipaddr_[i];
+    {
+      return this->consumer_ipaddr_[i];
+    }
   return 0;
 }
 

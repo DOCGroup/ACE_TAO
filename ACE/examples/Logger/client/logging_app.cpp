@@ -27,7 +27,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr addr (logger_port, logger_host);
 
   if (connector.connect (logger, addr) == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("open")), -1);
+  }
 
   for (int i = 0; i < max_iterations; i++)
     {
@@ -71,11 +73,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iov[1].iov_len  = length;
 
       if (logger.sendv_n (iov, 2) == -1)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), -1);
+      }
     }
 
   if (logger.close () == -1)
+  {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("close")), -1);
+  }
 
   return 0;
 }

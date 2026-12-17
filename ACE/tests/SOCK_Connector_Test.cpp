@@ -82,7 +82,9 @@ find_another_host (ACE_TCHAR other_host[])
       h = ACE_OS::gethostbyname (un.nodename);
 
       if (h == nullptr)
-        ACE_OS::strcpy (other_host, ACE_LOCALHOST);
+        {
+          ACE_OS::strcpy (other_host, ACE_LOCALHOST);
+        }
       else
         // Use me if can't find another
         ACE_OS::strcpy (other_host, ACE_TEXT_CHAR_TO_TCHAR (h->h_name));
@@ -138,7 +140,9 @@ find_another_host (ACE_TCHAR other_host[])
       ACE_OS::strcpy (cached_other_host, other_host);
     }
   else
+  {
     ACE_OS::strcpy (other_host, cached_other_host);
+  }
 }
 
 static int
@@ -289,8 +293,10 @@ succeed_nonblocking ()
             }
         }
       else
-        ACE_DEBUG((LM_DEBUG,
-                   ACE_TEXT("Connect which should succeed, did\n")));
+        {
+          ACE_DEBUG((LM_DEBUG,
+                     ACE_TEXT("Connect which should succeed, did\n")));
+        }
     }
 
   // Just in case.

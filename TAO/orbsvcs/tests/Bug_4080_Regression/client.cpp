@@ -51,9 +51,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ERROR: wrong arguments\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ERROR: wrong arguments\n")),
+                            -1);
+        }
 
       CORBA::Object_var obj = orb->string_to_object (ior);
 
@@ -62,9 +64,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         TAO::Narrow_Utils<Test::UIPMC_Object>::unchecked_narrow (obj.in ());
 
       if (CORBA::is_nil (test.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ERROR: IOR is not an UIPMC_Object\n")),
-                          -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ERROR: IOR is not an UIPMC_Object\n")),
+                            -1);
+        }
 
       for (CORBA::ULong j = 0u; j < threads; ++j)
         {

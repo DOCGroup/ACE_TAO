@@ -21,8 +21,10 @@ Service::Service ()
 Service::~Service ()
 {
   if (ACE_Reactor::instance ()->cancel_timer(this) == -1)
-    ACE_ERROR ((LM_ERROR,
-                "Service::~Service failed to cancel_timer.\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "Service::~Service failed to cancel_timer.\n"));
+    }
 }
 
 // This method is called when the service gets a control request.  It

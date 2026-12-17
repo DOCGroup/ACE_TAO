@@ -118,7 +118,9 @@ client (void *arg)
       Test_Result = 1;
     }
   else
-    ACE_TEST_ASSERT (len == 255);
+    {
+      ACE_TEST_ASSERT (len == 255);
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -326,9 +328,11 @@ spawn ()
   // Bind listener to any port and then find out what the port was.
   if (peer_acceptor.open (ACE_Addr::sap_any, 0, AF_INET6) == -1
       || peer_acceptor.get_local_addr (server_addr) == -1)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) %p\n"),
-                ACE_TEXT ("open")));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("open")));
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,

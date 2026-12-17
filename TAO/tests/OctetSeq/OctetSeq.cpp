@@ -32,7 +32,9 @@ test_write_octet (TAO_OutputCDR &cdr,
 
 
   if ((cdr << os) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -44,7 +46,9 @@ test_read_octet (TAO_InputCDR &cdr,
   Test::OctetSeq os;
 
   if ((cdr >> os) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -56,7 +60,9 @@ test_write_char (TAO_OutputCDR &cdr,
   Test::CharSeq cs (bufsize, bufsize, buf);
 
   if ((cdr << cs) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -68,7 +74,9 @@ test_read_char (TAO_InputCDR &cdr,
   Test::CharSeq cs;
 
   if ((cdr >> cs) == 0)
+  {
     return -1;
+  }
   return 0;
 }
 
@@ -222,12 +230,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (run (buf, hi,
                n, lo, s, quiet,
                ACE_TEXT ("OCTET"), test_write_octet, test_read_octet) != 0)
+      {
         return 1;
+      }
 
       if (run (buf, hi,
                n, lo, s, quiet,
                ACE_TEXT ("CHAR"), test_write_char, test_read_char) != 0)
+      {
         return 1;
+      }
       delete[] buf;
     }
   catch (CORBA::Exception const& ex)

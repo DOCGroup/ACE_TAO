@@ -221,10 +221,12 @@ Cubit_Client::parse_args ()
         result = ACE_OS::atoi (get_opts.opt_arg ());
 
         if (result <= 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Invalid number of bytes entered: <%s>\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Invalid number of bytes entered: <%s>\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         else
           {
             this->bytes_in_octet_sequence_ = (u_int) result;
@@ -271,10 +273,12 @@ Cubit_Client::parse_args ()
         result = ACE_OS::atoi (get_opts.opt_arg ());
 
         if (result <= 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Invalid number of iterations entered: <%s>\n",
-                             get_opts.opt_arg ()),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Invalid number of iterations entered: <%s>\n",
+                               get_opts.opt_arg ()),
+                              -1);
+          }
         else
           {
             this->loop_count_ = (u_int) result;
@@ -283,11 +287,13 @@ Cubit_Client::parse_args ()
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
         if (result < 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to read ior from <%s> : %p\n",
-                             get_opts.opt_arg (),
-                             ""),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to read ior from <%s> : %p\n",
+                               get_opts.opt_arg (),
+                               ""),
+                              -1);
+          }
         break;
       case 'k': // read the cubit IOR from the command-line.
         this->cubit_factory_key_ =
@@ -445,7 +451,9 @@ Cubit_Client::cube_union ()
       }
 
       if (TAO_debug_level > 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "cube union ..."));
+      }
       u.l (u.l () * u.l () * u.l ()) ;
 
       if (u.l () != r.l ())
@@ -470,7 +478,9 @@ Cubit_Client::cube_union ()
       }
 
       if (TAO_debug_level > 2)
+      {
         ACE_DEBUG ((LM_DEBUG, "cube union ..."));
+      }
       u.cm ().l = u.cm ().l * u.cm ().l * u.cm ().l;
       u.cm ().s = u.cm ().s * u.cm ().s * u.cm ().s;
       u.cm ().o = u.cm ().o * u.cm ().o * u.cm ().o;
@@ -815,7 +825,9 @@ Cubit_Client::cube_octet_sequence (int,
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
       for (int i = 1 ; i < l; i++)
+      {
         input[i]=10;
+      }
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
       Cubit::octet_seq_var output;

@@ -127,8 +127,10 @@ Sender::init (int argc, ACE_TCHAR *argv[])
                        this->filename_.c_str ()),
                       -1);
   else
-    ACE_DEBUG ((LM_DEBUG,
-                "File opened successfully\n"));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "File opened successfully\n"));
+    }
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
@@ -164,11 +166,13 @@ Sender::pace_data ()
   inter_frame_time.set (1.0 / ((double) this->frame_rate_));
 
   if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Frame Rate = %d / second\n"
-                "Inter Frame Time = %d (msec)\n",
-                this->frame_rate_,
-                inter_frame_time.msec ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Frame Rate = %d / second\n"
+                  "Inter Frame Time = %d (msec)\n",
+                  this->frame_rate_,
+                  inter_frame_time.msec ()));
+    }
 
   try
     {
@@ -193,7 +197,9 @@ Sender::pace_data ()
             {
               // At end of file break the loop and end the sender.
               if (TAO_debug_level > 0)
+              {
                 ACE_DEBUG ((LM_DEBUG, "Handle_Start:End of file\n"));
+              }
               break;
             }
 
@@ -213,9 +219,11 @@ Sender::pace_data ()
               elapsed_timer.elapsed_time (elapsed_time);
 
               if (TAO_debug_level > 0)
-                ACE_DEBUG ((LM_DEBUG,
-                            "Elapsed Time = %d\n",
-                            elapsed_time.msec ()));
+                {
+                  ACE_DEBUG ((LM_DEBUG,
+                              "Elapsed Time = %d\n",
+                              elapsed_time.msec ()));
+                }
 
               // Check to see if the inter frame time has elapsed.
               if (elapsed_time < inter_frame_time)
@@ -226,9 +234,11 @@ Sender::pace_data ()
                   ACE_Time_Value wait_time (inter_frame_time - elapsed_time);
 
                   if (TAO_debug_level > 0)
-                    ACE_DEBUG ((LM_DEBUG,
-                                "Wait Time = %d\n",
-                                wait_time.msec ()));
+                    {
+                      ACE_DEBUG ((LM_DEBUG,
+                                  "Wait Time = %d\n",
+                                  wait_time.msec ()));
+                    }
 
                   // Run the orb for the wait time so the sender can
                   // continue other orb requests.
@@ -251,10 +261,12 @@ Sender::pace_data ()
                 (*iterator).int_id_->send_frame (std::addressof (this->mb_));
 
               if (result < 0)
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   "send failed:%p",
-                                   "Sender::pace_data send\n"),
-                                  -1);
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     "send failed:%p",
+                                     "Sender::pace_data send\n"),
+                                    -1);
+                }
             }
 
           ACE_DEBUG ((LM_DEBUG,
@@ -307,8 +319,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "client::init failed\n"), -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "client::init failed\n"), -1);
+        }
 
       SENDER::instance ()->pace_data ();
     }

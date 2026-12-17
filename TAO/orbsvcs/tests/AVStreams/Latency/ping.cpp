@@ -253,7 +253,9 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
         }
     }
   else
-    TAO_AV_CORE::instance ()->orb ()->shutdown ();
+    {
+      TAO_AV_CORE::instance ()->orb ()->shutdown ();
+    }
   return 0;
 }
 
@@ -317,10 +319,12 @@ Pong_Send_Callback::send_response (ACE_hrtime_t stamp)
 
   int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Pong_Send_Callback::send - %p\n",
-                       ""),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Pong_Send_Callback::send - %p\n",
+                         ""),
+                        -1);
+    }
 
   return 0;
 }

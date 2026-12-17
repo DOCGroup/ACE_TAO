@@ -19,7 +19,9 @@ ACE_INLINE
 HTTP_Base::~HTTP_Base ()
 {
   if (this->line_)
-    ACE_OS::free (this->line_);
+    {
+      ACE_OS::free (this->line_);
+    }
   if (this->mb_)
     delete this->mb_;
   this->line_ = 0;

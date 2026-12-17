@@ -303,7 +303,9 @@ rwlock_test ()
 
   if (thr_mgr.spawn (ACE_THR_FUNC (run_writer),
                                    (void *) &writer, THR_BOUND) == -1)
-    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "second spawn"), -1);
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "second spawn"), -1);
+    }
 
   // Wait for all threads to exit.
   thr_mgr.wait ();
@@ -315,12 +317,16 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (rwlocks)
     rwlock_test ();
   else
-    mutex_test ();
+    {
+      mutex_test ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "test exiting.\n"));
   return 0;
