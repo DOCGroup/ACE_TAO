@@ -88,6 +88,15 @@ static void TestOctet()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"str\") [%s]\n",
     o1.to_string()));
 
+  OctetStr slice ("ab\0cd", 5);
+  slice.set_data (slice.data () + 1, 3);
+  ACE_TEST_ASSERT (slice.valid () && slice.length () == 3);
+  ACE_TEST_ASSERT (std::memcmp (slice.data (), "b\0c", 3) == 0);
+  slice = reinterpret_cast<char const *> (slice.data ());
+  ACE_TEST_ASSERT (slice == "b");
+  slice = "";
+  ACE_TEST_ASSERT (slice.valid () && slice.length () == 0);
+
   OctetStr o2(str);
   ACE_TEST_ASSERT(o2.valid() == 1);
   ACE_TEST_ASSERT(o2.data() != nullptr);

@@ -55,14 +55,15 @@ void reset_octet_smi(SmiVALUE& smi)
 }
 
 inline
-int copy_octet_smi (SmiVALUE &smi, SmiUINT32 size, char const *src, int &valid_flag)
+void copy_octet_smi (SmiVALUE &smi, SmiUINT32 size, void const *src, int &valid_flag)
 {
   std::unique_ptr<SmiBYTE[]> new_data {new (std::nothrow) SmiBYTE[size]};
   if (!new_data)
     {
+      reset_octet_smi (smi);
       valid_flag = 0;
       errno = ENOMEM;
-      return 1;
+      return;
     }
 
   std::memcpy (new_data.get (), src, size);
@@ -70,7 +71,6 @@ int copy_octet_smi (SmiVALUE &smi, SmiUINT32 size, char const *src, int &valid_f
   smi.value.string.ptr = new_data.release ();
   smi.value.string.len = size;
   valid_flag = 1;
-  return 0;
 }
 
 OctetStr::OctetStr (char const *string, long size)
@@ -118,15 +118,7 @@ void OctetStr::set_data (SmiBYTE const *string, long size)
       return;
     }
 
-  // free up already used space
-  if (smival.value.string.ptr)
-  {
-    reset_octet_smi (smival);
-  }
-  smival.value.string.len = 0;
-
-  copy_octet_smi (smival, static_cast<SmiUINT32> (size),
-                  reinterpret_cast<char const *> (string), validity);
+  copy_octet_smi (smival, static_cast<SmiUINT32> (size), string, validity);
 }
 
 OctetStr::OctetStr (OctetStr const &octet)
@@ -148,7 +140,7 @@ OctetStr::OctetStr (OctetStr const &octet)
 
   // get the mem needed
   copy_octet_smi (smival, octet.smival.value.string.len,
-                  reinterpret_cast<char const *> (octet.smival.value.string.ptr), validity);
+                  octet.smival.value.string.ptr, validity);
 }
 
 OctetStr::OctetStr (OctetStr &&octet) noexcept
@@ -166,16 +158,10 @@ OctetStr::~OctetStr ()
 
 OctetStr &OctetStr::operator= (char const *string)
 {
-   // free up previous memory if needed
-   if (smival.value.string.ptr)
-   {
-     reset_octet_smi (smival);
-   }
-
-   // if empty then we are done
    size_t const nz = string != nullptr ? std::strlen (string) : 0;
    if (nz == 0)
    {
+     reset_octet_smi (smival);
      validity = 1;
      return *this;
    }
@@ -211,20 +197,15 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
      return *this;
    }
 
-   // free up previous memory if needed
-   if (smival.value.string.ptr)
-   {
-     reset_octet_smi(smival);
-   }
-
    if (!octet.smival.value.string.len) {
+     reset_octet_smi (smival);
      validity = 1;
      return *this;
    }
 
    // get some memory
    copy_octet_smi (smival, octet.smival.value.string.len,
-                   reinterpret_cast<char const *> (octet.smival.value.string.ptr), validity);
+                   octet.smival.value.string.ptr, validity);
    return *this;                       // return self reference
 }
 
