@@ -6,6 +6,7 @@
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"
+#include <cstring>
 #include <memory>
 #include <utility>
 
@@ -217,7 +218,7 @@ public:
       (len == rhs.length()
        && (len == 0
            ? true
-           : ACE_OS::memcmp(&lhs[0], &rhs[0], len) == 0));
+           : std::memcmp (&lhs[0], &rhs[0], len) == 0));
   }
 
   inline bool operator!= (unbounded_value_sequence const &rhs) const
@@ -380,7 +381,7 @@ operator== (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::O
 
   CORBA::Octet const *rhs_buff = rhs.get_buffer ();
   CORBA::Octet const *lhs_buff = lhs.get_buffer ();
-  bool const result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) == 0);
+  bool const result = (std::memcmp (lhs_buff, rhs_buff, rlen) == 0);
 
   return result;
 }

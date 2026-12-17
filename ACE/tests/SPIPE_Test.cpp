@@ -19,6 +19,7 @@
 #include "ace/SPIPE_Acceptor.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 #if defined (ACE_HAS_STREAM_PIPES) || defined (ACE_HAS_WIN32_NAMED_PIPES)
 # define TEST_HAS_STREAM_PIPES
@@ -180,7 +181,7 @@ server (void *)
     }
   else
     {
-      ACE_TEST_ASSERT(ACE_OS::memcmp(ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
+      ACE_TEST_ASSERT(std::memcmp (ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("End of connection. Closing handle\n")));

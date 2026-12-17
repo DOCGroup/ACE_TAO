@@ -22,6 +22,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <cstring>
 #include <memory>
 #include <new>
 
@@ -919,9 +920,8 @@ Svc_Handler::recv_data ()
                         partOfBufferEnd - partOfBufferStart;
                     }
 
-                  if (ACE_OS::memcmp(partOfBufferStart,
-                                     &(expectedBuffer[expChar - START_CHAR]),
-                                     partOfBufferEnd - partOfBufferStart) != 0)
+                  if (std::memcmp (partOfBufferStart, &(expectedBuffer[expChar - START_CHAR]),
+                                   partOfBufferEnd - partOfBufferStart) != 0)
                     {
                       badData = true;
                     }

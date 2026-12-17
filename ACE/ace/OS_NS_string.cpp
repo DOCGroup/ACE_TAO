@@ -3,6 +3,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_string.inl"
@@ -247,7 +248,7 @@ ACE_OS::strnstr (char const *s1, char const *s2, size_t len2)
 
   for (size_t i = 0; i <= len; ++i)
     {
-      if (ACE_OS::memcmp (s1 + i, s2, len2) == 0)
+      if (std::memcmp (s1 + i, s2, len2) == 0)
         {
          // Found a match!  Return the index.
           return s1 + i;
@@ -274,7 +275,7 @@ ACE_OS::strnstr (ACE_WCHAR_T const *s1, ACE_WCHAR_T const *s2, size_t len2)
 
   for (size_t i = 0; i <= len; ++i)
     {
-      if (ACE_OS::memcmp (s1 + i, s2, len2 * sizeof (ACE_WCHAR_T)) == 0)
+      if (std::memcmp (s1 + i, s2, len2 * sizeof (ACE_WCHAR_T)) == 0)
         {
           // Found a match!  Return the index.
           return s1 + i;

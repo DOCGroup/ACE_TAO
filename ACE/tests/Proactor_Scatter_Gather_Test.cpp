@@ -42,6 +42,7 @@
 #include "ace/SOCK_Connector.h"
 #include <algorithm>
 
+#include <cstring>
 #include <memory>
 
 // For the Acceptor/Connector handlers maintenance lists
@@ -1542,9 +1543,7 @@ run_main (int argc, ACE_TCHAR *argv[])
             // compare lengths
             if ((original_file.size () == reconstructed_file.size ()) &&
                 // and if same size, compare file data
-                (0 == ACE_OS::memcmp (original_file.addr (),
-                                      reconstructed_file.addr (),
-                                      original_file.size ())))
+                (0 == std::memcmp (original_file.addr (), reconstructed_file.addr (), original_file.size ())))
               success = 0;
           }
       }

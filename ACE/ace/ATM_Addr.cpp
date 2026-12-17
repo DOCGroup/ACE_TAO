@@ -5,6 +5,7 @@
 
 #include "ace/Log_Category.h"
 
+#include <cstring>
 #include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
@@ -495,9 +496,7 @@ ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
                     & (sap.atm_addr_.atmsap),
                     0));
 #else
-  return ACE_OS::memcmp (&atm_addr_,
-                         &sap.atm_addr_,
-                         sizeof (ATM_Addr)) == 0;
+  return std::memcmp (&atm_addr_, &sap.atm_addr_, sizeof (ATM_Addr)) == 0;
 #endif /*  ACE_HAS_LINUX_ATM */
 }
 

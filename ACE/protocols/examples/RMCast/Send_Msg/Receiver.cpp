@@ -3,7 +3,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Basic_Types.h"
 #include "ace/OS_NS_errno.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h" // gettimeofday
 
@@ -87,9 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         {
           received[msg.sn] = 1;
 
-          if (ACE_OS::memcmp (expected_msg.payload,
-                              msg.payload,
-                              payload_size) != 0)
+          if (std::memcmp (expected_msg.payload, msg.payload, payload_size) != 0)
             {
               damaged[msg.sn] = 1;
             }

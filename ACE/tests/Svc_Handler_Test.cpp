@@ -14,6 +14,7 @@
 #include "ace/Null_Mutex.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Synch_Traits.h"
+#include <cstring>
 #include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -159,7 +160,7 @@ run_main (int argc, ACE_TCHAR *argv[])
         bool const valid = received == info.size_
           && result.iov_len == static_cast<size_t> (received)
           && result.iov_base != nullptr
-          && (received < 6 || ACE_OS::memcmp (result.iov_base, "hello ", 6) == 0);
+          && (received < 6 || std::memcmp (result.iov_base, "hello ", 6) == 0);
 #if defined (ACE_HAS_ALLOC_HOOKS)
         ACE_Allocator::instance ()->free (result.iov_base);
 #else
@@ -180,7 +181,7 @@ run_main (int argc, ACE_TCHAR *argv[])
             bool const remaining_valid = read_remaining == info.size_ - 3
               && remaining.iov_len == static_cast<size_t> (read_remaining)
               && remaining.iov_base != nullptr
-              && ACE_OS::memcmp (remaining.iov_base, "lo ", 3) == 0;
+              && std::memcmp (remaining.iov_base, "lo ", 3) == 0;
 #if defined (ACE_HAS_ALLOC_HOOKS)
             ACE_Allocator::instance ()->free (remaining.iov_base);
 #else

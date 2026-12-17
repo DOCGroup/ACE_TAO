@@ -10,6 +10,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include <iterator>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -179,7 +180,7 @@ client (void *arg)
             }
           else
             {
-              if (ACE_OS::memcmp (buf, TEST_DATA, sizeof (TEST_DATA)) != 0)
+              if (std::memcmp (buf, TEST_DATA, sizeof (TEST_DATA)) != 0)
                 {
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("(%P|%t) recv string should be %s; ")
@@ -250,7 +251,7 @@ server (void *arg)
         }
       else
         {
-          if (ACE_OS::memcmp (buf, TEST_DATA, sizeof (TEST_DATA)) != 0)
+          if (std::memcmp (buf, TEST_DATA, sizeof (TEST_DATA)) != 0)
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) recv string should be %s; ")
