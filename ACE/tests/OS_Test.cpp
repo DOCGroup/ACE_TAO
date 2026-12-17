@@ -338,6 +338,14 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp4) != 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp5) > 0);
 
+    wchar_t const low[] = {L'x', (std::numeric_limits<wchar_t>::min) (), 0};
+    wchar_t const high[] = {L'x', (std::numeric_limits<wchar_t>::max) (), 0};
+    ACE_TEST_ASSERT (ACE_OS::strcmp (low, high) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strcmp (high, low) > 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (low, high, 1) == 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (low, high, 2) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (high, low, 2) > 0);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strcpy (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcpy (wchar_t version)\n")));

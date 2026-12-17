@@ -83,12 +83,16 @@ int
 ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
                           ACE_WCHAR_T const *string2)
 {
-  while (*string1 == *string2++)
-    if (*string1++ == 0)
-      {
-        return 0;
-      }
-  return (*string1 - *--string2);
+  while (*string1 == *string2)
+    {
+      if (*string1 == 0)
+        {
+          return 0;
+        }
+      ++string1;
+      ++string2;
+    }
+  return *string1 < *string2 ? -1 : 1;
 }
 #endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCMP */
 
@@ -217,22 +221,20 @@ ACE_OS::wcsncmp_emulation (ACE_WCHAR_T const *s1,
                            ACE_WCHAR_T const *s2,
                            size_t len)
 {
-  if (len == 0)
+  while (len != 0)
     {
-      return 0;
-    }
-
-  do
-    {
-      if (*s1 != *s2++)
+      if (*s1 != *s2)
         {
-          return (*s1 - *--s2);
+          return *s1 < *s2 ? -1 : 1;
         }
-      if (*s1++ == 0)
+      if (*s1 == 0)
         {
           break;
         }
-    } while (--len != 0);
+      ++s1;
+      ++s2;
+      --len;
+    }
 
   return 0;
 }
