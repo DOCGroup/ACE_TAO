@@ -110,7 +110,7 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, int flags, ACE_Time_Value co
     {
       ACE_Message_Block *msg {};
       ACE_NEW_RETURN (msg,ACE_Message_Block(n),-1);
-      msg->copy ((char const *)buf,n);
+      msg->copy (static_cast<char const*> (buf),n);
       // probably ought to separately enqueue the flags and put the data buf
       // in a continuation message
       // Also, the timeout poses another interesting problem.
@@ -126,7 +126,7 @@ ACE::HTBP::Stream::send (const void *buf, size_t n, ACE_Time_Value const* timeou
     {
       ACE_Message_Block *msg {};
       ACE_NEW_RETURN (msg,ACE_Message_Block(n),-1);
-      msg->copy ((char const *)buf,n);
+      msg->copy (static_cast<char const*> (buf),n);
       return this->session_->enqueue(msg);
     }
   return this->session_->outbound()->send(buf,n,timeout);
@@ -144,7 +144,7 @@ ACE::HTBP::Stream::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* t
         total += iov[i].iov_len;
       ACE_NEW_RETURN (msg,ACE_Message_Block(total),-1);
       for (i = 0; i < iovcnt; i++)
-        msg->copy ((char const *)iov[i].iov_base,iov[i].iov_len);
+        msg->copy (static_cast<char const*> (iov[i].iov_base),iov[i].iov_len);
       return this->session_->enqueue(msg);
     }
   return this->session_->outbound()->sendv(iov,iovcnt,timeout);

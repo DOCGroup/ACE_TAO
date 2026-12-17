@@ -128,7 +128,7 @@ TAO_NT_Naming_Service::arg_manip (char *args, DWORD arglen, bool query)
                                              TAO_NAMING_SERVICE_OPTS_NAME,
                                              nullptr,
                                              &type,
-                                             (BYTE *)args,
+                                             reinterpret_cast<BYTE *> (args),
                                              &arglen);
           if (result != ERROR_SUCCESS)
             {
@@ -163,7 +163,7 @@ TAO_NT_Naming_Service::arg_manip (char *args, DWORD arglen, bool query)
                                            TAO_NAMING_SERVICE_OPTS_NAME,
                                            0,
                                            type,
-                                           (BYTE *)args,
+                                           reinterpret_cast<BYTE *> (args),
                                            bufSize);
           if (result != ERROR_SUCCESS)
             {
@@ -214,7 +214,7 @@ TAO_NT_Naming_Service::init (int argc,
       // case we use a 'destructive' args list processor - this way we
       // maintain the correct argv and argc for memory freeing
       // operations in the destructor.
-      argv_save_ = (ACE_TCHAR **) ACE_OS::malloc (sizeof (ACE_TCHAR *) * (argc + args.argc ()));
+      argv_save_ = static_cast<ACE_TCHAR **> (ACE_OS::malloc (sizeof (ACE_TCHAR *) * (argc + args.argc ())));
 
       // Copy the values into the internal args buffer.
       int i;

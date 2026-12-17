@@ -50,7 +50,7 @@ public:
 static void *
 run_thread (void *vp)
 {
-  Test_Params *tp = (Test_Params *) vp;
+  Test_Params *tp = static_cast<Test_Params *> (vp);
   ACE_Token_Collection collection (1, tp->collection_name_);
   collection.insert (*(tp->token1_));
   collection.insert (*(tp->token2_));

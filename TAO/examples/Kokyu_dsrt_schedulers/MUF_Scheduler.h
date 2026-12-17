@@ -44,7 +44,7 @@ struct MUF_Scheduler_Traits
   public:
     u_long operator () (Guid_t const &id)
       {
-        return ACE::hash_pjw ((char const *) id.get_buffer (),
+        return ACE::hash_pjw (reinterpret_cast<char const *> (id.get_buffer ()),
                               id.length ());
       }
   };

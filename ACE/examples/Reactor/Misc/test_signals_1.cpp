@@ -45,7 +45,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "%s\n",
-                (char const *) arg));
+                static_cast<char const *> (arg)));
     return 0;
   }
 };

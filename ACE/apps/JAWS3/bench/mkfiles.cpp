@@ -56,7 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           p = 1.0;
         }
-      size = (long) p;
+      size = static_cast<long> (p);
       if (i == (number - 1))
         if (! seen_max)
           {
@@ -74,7 +74,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       if (size > 15)
         {
-          ACE_OS::fprintf (fp, "%0*.0f\n", (int) (size - 1), p);
+          ACE_OS::fprintf (fp, "%0*.0f\n", static_cast<int> (size - 1), p);
         }
       else
         {

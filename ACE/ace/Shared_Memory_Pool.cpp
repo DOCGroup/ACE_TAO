@@ -139,8 +139,8 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
       st[counter].shmid_ = shmid;
       st[counter].used_ = 1;
 
-      void *address = (void *) (((char *) this->shm_addr_table_[0]) + offset);
-      void *shmem = ACE_OS::shmat (st[counter].shmid_, (char *) address, 0);
+      void *address = (void *) ((static_cast<char *> (this->shm_addr_table_[0])) + offset);
+      void *shmem = ACE_OS::shmat (st[counter].shmid_, static_cast<char *> (address), 0);
 
       if (shmem != address)
         ACELIB_ERROR_RETURN ((LM_ERROR,
@@ -182,8 +182,8 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
                   ACE_TEXT ("in_use")));
     }
   else if (!(siginfo->si_code == SEGV_MAPERR
-        && siginfo->si_addr < (((char *) this->shm_addr_table_[0]) + offset)
-        && siginfo->si_addr >= ((char *) this->shm_addr_table_[0])))
+        && siginfo->si_addr < ((static_cast<char *> (this->shm_addr_table_[0])) + offset)
+        && siginfo->si_addr >= (static_cast<char *> (this->shm_addr_table_[0]))))
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                           "(%P|%t) ACE_Shared_Memory_Pool::handle_signal, address %u out of range, base = %u, offset = %u\n",
@@ -204,10 +204,10 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
                          ACE_TEXT ("in_use")),
                         -1);
 
-  void *address = (void *) (((char *) this->shm_addr_table_[0]) + offset);
+  void *address = (void *) ((static_cast<char *> (this->shm_addr_table_[0])) + offset);
   SHM_TABLE *st = reinterpret_cast<SHM_TABLE *> (this->shm_addr_table_[0]);
 
-  void *shmem = ACE_OS::shmat (st[counter].shmid_, (char *) address, 0);
+  void *shmem = ACE_OS::shmat (st[counter].shmid_, static_cast<char *> (address), 0);
 
   if (shmem != address)
       ACELIB_ERROR_RETURN ((LM_ERROR,
@@ -307,7 +307,7 @@ ACE_Shared_Memory_Pool::acquire (size_t nbytes, size_t &rounded_bytes)
   }
 
   // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::acquire, acquired more chunks, nbytes = %d, rounded_bytes = %d\n"), nbytes, rounded_bytes));
-  return ((char *) this->shm_addr_table_[0]) + offset;
+  return (static_cast<char *> (this->shm_addr_table_[0])) + offset;
 }
 
 /// Ask system for initial chunk of shared memory.
@@ -390,7 +390,7 @@ ACE_Shared_Memory_Pool::init_acquire (size_t nbytes,
         }
     }
 
-  return (void *) (((char *) this->shm_addr_table_[0]) + shm_table_offset);
+  return (void *) ((static_cast<char *> (this->shm_addr_table_[0])) + shm_table_offset);
 }
 
 /// Instruct the memory pool to release all of its resources.

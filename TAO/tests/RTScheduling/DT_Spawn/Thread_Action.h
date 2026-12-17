@@ -32,7 +32,7 @@ Test_Thread_Action::Test_Thread_Action ()
 void
 Test_Thread_Action::_cxx_do (CORBA::VoidData data)
 {
-  Data* tmp = (Data*) data;
+  Data* tmp = static_cast<Data *> (data);
   ACE_DEBUG ((LM_DEBUG,
               "Test_Thread_Action::do %C\n",
               tmp->data.c_str ()));

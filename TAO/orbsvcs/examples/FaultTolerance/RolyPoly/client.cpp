@@ -138,11 +138,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         // Object group id
         ft_tag_component.object_group_id =
-          (CORBA::ULongLong) 10;
+          static_cast<CORBA::ULongLong> (10);
 
         // Version
         ft_tag_component.object_group_ref_version =
-          (CORBA::ULong) 5;
+          static_cast<CORBA::ULong> (5);
 
         // Construct the IOGR Property class
         TAO_FT_IOGR_Property iogr_prop (ft_tag_component);

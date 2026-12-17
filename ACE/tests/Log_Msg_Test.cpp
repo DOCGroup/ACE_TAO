@@ -247,7 +247,7 @@ test_log_msg_features (ACE_TCHAR const *program)
   big[ACE_Log_Record::MAXLOGMSGLEN] = ACE_TEXT ('\0');
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("This is too big:%l %s\n"), big));
 
-  ACE_HEX_DUMP((LM_INFO, (char const*)big, ACE_Log_Record::MAXLOGMSGLEN ));
+  ACE_HEX_DUMP((LM_INFO, reinterpret_cast<char const *> (big), ACE_Log_Record::MAXLOGMSGLEN ));
 
   // Exercise many different combinations of OSTREAM.
 

@@ -106,7 +106,7 @@ template <class TYPE> void
 ACE_TSS<TYPE>::cleanup (void *ptr)
 {
   // Cast this to the concrete TYPE * so the destructor gets called.
-  delete (TYPE *) ptr;
+  delete static_cast<TYPE *> (ptr);
 }
 
 template <class TYPE> int
@@ -439,7 +439,7 @@ template <class ACE_LOCK> void
 ACE_TSS_Guard<ACE_LOCK>::cleanup (void *ptr)
 {
   // Destructor releases lock.
-  delete (Guard_Type *) ptr;
+  delete static_cast<Guard_Type *> (ptr);
 }
 
 template <class ACE_LOCK>

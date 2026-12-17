@@ -64,7 +64,7 @@ parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'p':
-          proxy_port = (u_short)ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+          proxy_port = static_cast<u_short> (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ())));
           break;
 
         case 'o':
@@ -239,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       if (urlin)
         {
           std::cout << "Received response "
-                    << (int)my_rh.response ().get_status ().get_status ()
+                    << static_cast<int> (my_rh.response ().get_status ().get_status ())
                     << " "
                     << my_rh.response ().get_status ().get_reason ().c_str ()
                     << std::endl;

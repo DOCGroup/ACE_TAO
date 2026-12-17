@@ -109,7 +109,7 @@ void OctetStr::set_data (SmiBYTE const *string, long size)
   smival.value.string.len = 0;
 
 
-  copy_octet_smi(smival, size, (char const *)string, validity);
+  copy_octet_smi(smival, size, reinterpret_cast<char const *> (string), validity);
 }
 
 //============[ constructor using another octet object ]==============
@@ -131,8 +131,8 @@ OctetStr::OctetStr ( OctetStr const &octet):
     }
 
    // get the mem needed
-  copy_octet_smi (smival, octet.smival.value.string.len,
-                  (char const *)octet.smival.value.string.ptr, validity);
+  copy_octet_smi(smival, octet.smival.value.string.len,
+                  reinterpret_cast<char const *> (octet.smival.value.string.ptr), validity);
 }
 
 //=============[ destructor ]=========================================
@@ -189,8 +189,8 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
    }
 
    // get some memory
-   copy_octet_smi (smival, octet.smival.value.string.len,
-                 (char const*) octet.smival.value.string.ptr, validity);
+   copy_octet_smi(smival, octet.smival.value.string.len,
+                 reinterpret_cast<char const *> (octet.smival.value.string.ptr), validity);
    return *this;                       // return self reference
 }
 
@@ -502,8 +502,8 @@ SnmpSyntax &OctetStr::operator= (SnmpSyntax &val)
     switch (val.get_syntax()) {
       case sNMP_SYNTAX_OCTETS:
       case sNMP_SYNTAX_IPADDR:
-        set_data( ((OctetStr &)val).smival.value.string.ptr,
-                  ((OctetStr &)val).smival.value.string.len);
+        set_data( (static_cast<OctetStr &> (val)).smival.value.string.ptr,
+                  (static_cast<OctetStr &> (val)).smival.value.string.len);
         break;
     }
   }
@@ -518,7 +518,7 @@ char const *OctetStr::to_string_hex ()
   char *buf_ptr {};                  // pointer into ASCII listing
   char *line_ptr {};                 // pointer into Hex listing
   int  storageNeeded;             // how much space do we need ?
-  int  local_len = (int) smival.value.string.len;
+  int  local_len = static_cast<int> (smival.value.string.len);
   SmiBYTE *bytes = smival.value.string.ptr;
 
   storageNeeded = (int) ((smival.value.string.len/16)+1) * 72 + 1;

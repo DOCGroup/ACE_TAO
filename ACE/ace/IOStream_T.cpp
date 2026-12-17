@@ -109,7 +109,7 @@ ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
     STREAM (stream)
 {
   ACE_NEW (streambuf_,
-           ACE_Streambuf_T<STREAM> ((STREAM *) this,
+           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
                                     streambuf_size));
   iostream::init (this->streambuf_);
 }
@@ -119,7 +119,7 @@ ACE_IOStream<STREAM>::ACE_IOStream (u_int streambuf_size)
   : iostream (nullptr)
 {
   ACE_NEW (this->streambuf_,
-           ACE_Streambuf_T<STREAM> ((STREAM *) this,
+           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
                                     streambuf_size));
   iostream::init (this->streambuf_);
 }
