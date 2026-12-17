@@ -1087,8 +1087,8 @@ TAO_AV_UDP_QoS_Connector::open (TAO_Base_StreamEndPoint *endpoint,
 //                                   ACE_Flow_Spec *ace_flow_spec)
 //  {
 //    for (unsigned int i = 0;
-           //         i < qos_params.length ();
-           //         i++)
+//         i < qos_params.length ();
+//         i++)
 //      {
 //        if (ACE_OS::strcmp (qos_params [i].property_name, "Service_Type") == 0)
 //          {

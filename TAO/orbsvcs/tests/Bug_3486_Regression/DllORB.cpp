@@ -61,7 +61,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           // module and destroyed by this object when it is dynamically
           // unloaded.
           int register_with_object_manager {};
-TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
+          TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
           int const result = p_tsm->init (register_with_object_manager);
 
           if (result == -1)

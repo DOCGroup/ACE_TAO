@@ -373,7 +373,7 @@ DII_Cubit_Client::cube_short_dii ()
 
 
       CORBA::Short ret_short {};
-CORBA::Short const arg_short = -3;
+      CORBA::Short const arg_short = -3;
 
       // Add the short to the request arg list.
       req->add_in_arg () <<= arg_short;
@@ -412,7 +412,7 @@ DII_Cubit_Client::cube_long_dii ()
 
 
       CORBA::Long ret_long {};
-CORBA::Long const arg_long = -7;
+      CORBA::Long const arg_long = -7;
 
       // Add the long to the request arg list.
       req->add_in_arg () <<= arg_long;
@@ -451,7 +451,7 @@ DII_Cubit_Client::cube_octet_dii ()
 
 
       CORBA::Octet ret_octet {};
-CORBA::Octet const arg_octet = 5;
+      CORBA::Octet const arg_octet = 5;
 
       // Add the octet to the request arg list.
       CORBA::Any::from_octet from_arg_octet (arg_octet);

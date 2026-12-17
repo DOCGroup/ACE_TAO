@@ -134,7 +134,7 @@ int
 NSGROUP::start_orb ()
 {
   const int RC_SUCCESS {};
-constexpr int RC_ERROR = -1;
+  constexpr int RC_ERROR = -1;
 
   try
   {

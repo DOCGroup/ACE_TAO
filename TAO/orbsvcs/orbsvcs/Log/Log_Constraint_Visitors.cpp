@@ -661,7 +661,7 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
     {
       TAO_ETCL_Literal_Constraint subexpr_result;
       CORBA::Boolean result {};
-          int const op_type = unary_expr->type ();
+      int const op_type = unary_expr->type ();
 
       switch (op_type)
       {
