@@ -8,14 +8,12 @@
 #include <memory>
 # include "ace/OS_NS_string.h"
 
-
 template <class Servant>
 Server<Servant>::Server ()
   : ior_output_file_ (0),
     mem_pool_name_ (0)
 {
 }
-
 
 template <class Servant>
 Server<Servant>::~Server ()

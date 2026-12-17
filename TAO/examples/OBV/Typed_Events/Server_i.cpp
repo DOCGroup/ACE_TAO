@@ -145,12 +145,9 @@ Checkpoint_i::shutdown ()
   this->orb_->shutdown ();
 }
 
-
-
 Checkpoint_i::Checkpoint_i ()
 {
 }
-
 
 Checkpoint_i::~Checkpoint_i ()
 {

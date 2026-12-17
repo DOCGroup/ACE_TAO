@@ -49,7 +49,6 @@ public:
 
   ~TAO_ETCL_Literal_Constraint () override;
 
-  /// Assignment operator.
   void operator= (TAO_ETCL_Literal_Constraint const &co);
 
   /// @name Conversion routines

@@ -133,7 +133,6 @@ namespace CORBA
   protected:
     SystemException ();
 
-    /// Assignment operator.
     SystemException & operator= (SystemException const &src);
 
     /// Constructor using a repository id.

@@ -30,7 +30,6 @@ public:
   /// Constructor initializing the exception message.
   ACEXML_SAXException (ACEXML_Char const *msg);
 
-  /// Assignment operator
   ACEXML_SAXException& operator= (ACEXML_SAXException const& src);
 
   ACEXML_SAXException (ACEXML_SAXException const &ex);
@@ -75,7 +74,6 @@ public:
 
   ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex);
 
-  /// Assignment operator
   ACEXML_SAXNotSupportedException& operator= (ACEXML_SAXNotSupportedException const &ex);
 
   /// Constructor which accepts an informational message
@@ -117,7 +115,6 @@ public:
 
   ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex);
 
-  /// Assignment operator.
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
 
   ~ACEXML_SAXNotRecognizedException () override;
@@ -156,7 +153,6 @@ public:
 
   ACEXML_SAXParseException (ACEXML_SAXParseException const &ex);
 
-  /// Assignment operator.
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
 
   ~ACEXML_SAXParseException () override;

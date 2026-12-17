@@ -79,7 +79,6 @@ public:
    */
   virtual ACEXML_Char const *addr_to_string (int ipaddr_format = 1);
 
-  /// Assignment operator.
   void operator= (ACEXML_URL_Addr const &addr);
 
   ~ACEXML_URL_Addr () override;

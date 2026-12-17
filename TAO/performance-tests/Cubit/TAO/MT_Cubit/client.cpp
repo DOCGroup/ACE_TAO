@@ -62,7 +62,6 @@ switchHook (WIND_TCB *pOldTcb,    // pointer to old task's WIND_TCB.
 }
 #endif /* ACE_HAS_VXTHREADS */
 
-
 Client_i::Client_i ()
   : high_priority_client_ (0),
     low_priority_client_ (0),
@@ -78,7 +77,6 @@ Client_i::Client_i ()
     context_switch_ (0)
 {
 }
-
 
 Client_i::~Client_i ()
 {

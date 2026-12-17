@@ -67,7 +67,6 @@ public:
 
   ~ACE_URL_Property ();
 
-  /// Assignment operator.
   ACE_URL_Property &operator= (ACE_URL_Property const &rhs);
 
   /// Equals operator.
@@ -148,7 +147,6 @@ public:
 
   ~ACE_URL_Offer ();
 
-  /// Assignment operator.
   ACE_URL_Offer &operator= (ACE_URL_Offer const &rhs);
 
   /// Equality operator.

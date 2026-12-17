@@ -62,7 +62,6 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-
 CosNaming_Client::CosNaming_Client ()
   : argc_ (0),
     argv_ (0),

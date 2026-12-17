@@ -641,7 +641,6 @@ TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor () = default
 // TAO_RSE_Reset_Visitor //
 ///////////////////////////
 
-
 TAO_RSE_Reset_Visitor::TAO_RSE_Reset_Visitor ()
 {
 }

@@ -8,7 +8,6 @@ Notifier_Server::Notifier_Server ()
 {
 }
 
-
 Notifier_Server::~Notifier_Server ()
 {
 }

@@ -15,7 +15,6 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-
 Concurrency_Service::Concurrency_Service ()
 {
   ORBSVCS_DEBUG ((LM_DEBUG,

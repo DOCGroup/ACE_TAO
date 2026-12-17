@@ -11,7 +11,6 @@
 # include "ace/OS_NS_unistd.h"
 # include "ace/OS_NS_string.h"
 
-
 template <class Servant>
 Server<Servant>::Server ()
     : ior_output_file_ (0)
@@ -145,7 +144,6 @@ Server<Servant>::register_name ()
 {
   return -1;
 }
-
 
 template <class InterfaceObj, class Var>
 Client<InterfaceObj, Var>::Client ()

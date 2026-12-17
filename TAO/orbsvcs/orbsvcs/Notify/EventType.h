@@ -42,7 +42,6 @@ public:
   /// Assignment from CosNotification::EventType
   TAO_Notify_EventType& operator=(CosNotification::EventType const& event_type);
 
-  /// Assignment operator.
   TAO_Notify_EventType& operator=(TAO_Notify_EventType const& event_type);
 
   /// @name Comparison operators

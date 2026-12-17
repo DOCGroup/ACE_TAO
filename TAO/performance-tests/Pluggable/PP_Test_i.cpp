@@ -69,7 +69,6 @@ PP_Test_i::PP_Test_i (CORBA::ORB_ptr orb)
 {
 }
 
-
 PP_Test_i::~PP_Test_i ()
 {
 }

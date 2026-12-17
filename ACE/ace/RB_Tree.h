@@ -343,7 +343,6 @@ public:
   /// Returns the current number of nodes in the tree.
   size_t current_size () const;
 
-  /// Assignment operator.
   void operator= (const ACE_RB_Tree<EXT_ID,
                   INT_ID,
                   COMPARE_KEYS,

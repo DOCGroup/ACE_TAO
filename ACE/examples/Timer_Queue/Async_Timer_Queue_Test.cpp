@@ -216,7 +216,6 @@ register_signal_handlers ()
   ACE_UNUSED_ARG (sigint);
 }
 
-
 Async_Timer_Queue_Test_Driver::Async_Timer_Queue_Test_Driver ()
 {
 }

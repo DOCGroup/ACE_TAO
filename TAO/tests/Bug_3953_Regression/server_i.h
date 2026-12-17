@@ -27,7 +27,6 @@ private:
 
   /// Pointer to the ORB.
   CORBA::ORB_var orb_ {};
-  // Pointer to orb.
 
   bool exception_ {};
 };

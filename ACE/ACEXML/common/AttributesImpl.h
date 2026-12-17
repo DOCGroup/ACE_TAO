@@ -84,7 +84,6 @@ public:
   /// Set \a value_.
   void value (ACEXML_Char const *value);
 
-  /// Assignment operator.
   ACEXML_Attribute &operator= (ACEXML_Attribute const &rhs);
 
   /// Comparison operator.

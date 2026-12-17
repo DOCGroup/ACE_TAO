@@ -15,7 +15,6 @@
 ACE_Scheduler_Factory::POD_RT_Info *
 DOVE_Supplier::pod_rt_info_instance_ = 0;
 
-
 DOVE_Supplier::DOVE_Supplier ()
   : initialized_ (0),
     connected_ (0),
@@ -36,7 +35,6 @@ DOVE_Supplier::DOVE_Supplier ()
                   "supplier not allocated."));
     }
 }
-
 
 DOVE_Supplier::~DOVE_Supplier ()
 {

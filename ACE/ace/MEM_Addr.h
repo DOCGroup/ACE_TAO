@@ -32,7 +32,6 @@ public:
 
   ACE_MEM_Addr (ACE_MEM_Addr const &);
 
-  /// Assignment operator
   ACE_MEM_Addr& operator= (ACE_MEM_Addr const&) = default;
 
   /// Creates an ACE_MEM_Addr from a @a port_number

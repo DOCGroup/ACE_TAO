@@ -18,8 +18,6 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
 {
 }
 
-
-
 Quoter_Factory_i::~Quoter_Factory_i ()
 {
   for (size_t i = 0; i < this->quoter_num_; i++)
@@ -82,8 +80,6 @@ Quoter_Factory_i::create_quoter (char const *)
   return my_quoters_[this->next_quoter_]->_this ();
 }
 
-
-
 Quoter_i::Quoter_i (const char *name,
                     const unsigned char use_LifeCycle_Service,
                     PortableServer::POA_ptr poa_ptr)
@@ -92,8 +88,6 @@ Quoter_i::Quoter_i (const char *name,
 {
   ACE_UNUSED_ARG (name);
 }
-
-
 
 Quoter_i::~Quoter_i ()
 {

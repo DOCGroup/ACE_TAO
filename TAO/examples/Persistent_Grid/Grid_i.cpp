@@ -1,6 +1,5 @@
 #include "Grid_i.h"
 
-
 Grid_i::Grid_i ()
   : width_ (0),
     height_ (0),
@@ -8,7 +7,6 @@ Grid_i::Grid_i ()
 {
   //no-op
 }
-
 
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y,
@@ -49,7 +47,6 @@ Grid_i::Grid_i (CORBA::Short x,
     }
 
 }
-
 
 Grid_i::~Grid_i ()
 {
@@ -149,7 +146,6 @@ Grid_Factory_i::Grid_Factory_i ()
     pool_t_ (0)
 {
 }
-
 
 Grid_Factory_i::~Grid_Factory_i ()
 {

@@ -1,6 +1,5 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//
 // Note: don't explicitly initialize "instance_", because TYPE may not
 // have a default constructor.  Let the compiler figure it out . . .
 

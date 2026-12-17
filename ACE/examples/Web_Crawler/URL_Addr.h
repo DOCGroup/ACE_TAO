@@ -69,7 +69,6 @@ public:
    */
   virtual ACE_TCHAR const *addr_to_string (int ipaddr_format = 1) const;
 
-  /// Assignment operator.
   void operator= (ACE_URL_Addr const &addr);
 
   ~ACE_URL_Addr ();

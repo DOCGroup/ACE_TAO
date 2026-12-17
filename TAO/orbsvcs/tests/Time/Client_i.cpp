@@ -9,8 +9,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-
-
 Client_i::Client_i ()
   : ior_ (0),
     loop_count_ (10),

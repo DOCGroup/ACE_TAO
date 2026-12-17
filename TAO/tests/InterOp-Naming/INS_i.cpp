@@ -1,6 +1,5 @@
 #include "INS_i.h"
 
-
 INS_i::INS_i ()
 {
 }

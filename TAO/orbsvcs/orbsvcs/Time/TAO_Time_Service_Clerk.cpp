@@ -31,7 +31,6 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
     }
 }
 
-
 TAO_Time_Service_Clerk::~TAO_Time_Service_Clerk ()
 = default;
 

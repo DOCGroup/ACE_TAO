@@ -130,7 +130,6 @@ public:
     swap(tmp);
   }
 
-  /// Assignment operator
   generic_sequence & operator=(generic_sequence const & rhs)
   {
     generic_sequence tmp(rhs);
