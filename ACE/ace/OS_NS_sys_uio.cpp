@@ -5,10 +5,10 @@
 #endif /* ACE_HAS_INLINED_OSCALLS */
 
 #include "ace/OS_Errno.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <memory>
 #include <new>
@@ -91,7 +91,7 @@ namespace
 
 ssize_t
 ACE_OS::readv_emulation (ACE_HANDLE handle,
-                         const iovec *iov,
+                         iovec const *iov,
                          int n)
 {
   ACE_OS_TRACE ("ACE_OS::readv_emulation");
@@ -124,7 +124,7 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
           size_t const copied = (std::min) (remaining, static_cast<size_t> (iov[i].iov_len));
           if (copied != 0)
             {
-              ACE_OS::memcpy (iov[i].iov_base, ptr, copied);
+              std::memcpy (iov[i].iov_base, ptr, copied);
               ptr += copied;
               remaining -= copied;
             }
@@ -141,7 +141,7 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
 // thread-safe.
 
 ssize_t
-ACE_OS::writev_emulation (ACE_HANDLE handle, const iovec *iov, int n)
+ACE_OS::writev_emulation (ACE_HANDLE handle, iovec const *iov, int n)
 {
   ACE_OS_TRACE ("ACE_OS::writev_emulation");
 
@@ -170,7 +170,7 @@ ACE_OS::writev_emulation (ACE_HANDLE handle, const iovec *iov, int n)
     {
       if (iov[i].iov_len != 0)
         {
-          ACE_OS::memcpy (iter, iov[i].iov_base, iov[i].iov_len);
+          std::memcpy (iter, iov[i].iov_base, iov[i].iov_len);
           iter += iov[i].iov_len;
         }
     }
