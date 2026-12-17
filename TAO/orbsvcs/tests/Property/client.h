@@ -30,8 +30,11 @@
 class Client
 {
 public:
-  /// Constructor.
   Client ();
+  Client (Client const&) = delete;
+  Client& operator= (Client const&) = delete;
+  Client (Client&&) = delete;
+  Client& operator= (Client&&) = delete;
 
   /// Initialize the ORB etc, and bind the MMDevices.
   int init (int argc,

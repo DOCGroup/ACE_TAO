@@ -23,6 +23,10 @@ class FTP_Server_FlowEndPoint
 {
 public:
   FTP_Server_FlowEndPoint ();
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint const &) = delete;
+  FTP_Server_FlowEndPoint (FTP_Server_FlowEndPoint &&) = delete;
+  FTP_Server_FlowEndPoint &operator= (FTP_Server_FlowEndPoint &&) = delete;
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 };

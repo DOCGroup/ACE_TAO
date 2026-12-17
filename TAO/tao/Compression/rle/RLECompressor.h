@@ -24,6 +24,11 @@ namespace TAO
     class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
     {
     public:
+        RLECompressor () = delete;
+        RLECompressor (RLECompressor const &) = delete;
+        RLECompressor &operator= (RLECompressor const &) = delete;
+        RLECompressor (RLECompressor &&) = delete;
+        RLECompressor &operator= (RLECompressor &&) = delete;
         RLECompressor(::Compression::CompressorFactory_ptr);
 
         void compress (
@@ -33,12 +38,6 @@ namespace TAO
         void decompress (
             ::Compression::Buffer const &source,
             ::Compression::Buffer &target) override;
-
-    private:
-        RLECompressor (RLECompressor const &) = delete;
-        RLECompressor &operator= (RLECompressor const &) = delete;
-        RLECompressor (RLECompressor &&) = delete;
-        RLECompressor &operator= (RLECompressor &&) = delete;
     };
 }
 

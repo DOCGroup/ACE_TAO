@@ -28,12 +28,13 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
   public virtual POA_CosEventChannelAdmin::ProxyPushConsumer
 {
 public:
-  /// Constructor.
   TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer);
-
-  /// Destructor.
   ~TAO_CosEC_ProxyPushConsumer_i () override;
+  TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i const &) = delete;
+  TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i &&) = delete;
+  TAO_CosEC_ProxyPushConsumer_i &operator= (TAO_CosEC_ProxyPushConsumer_i const &) = delete;
+  TAO_CosEC_ProxyPushConsumer_i &operator= (TAO_CosEC_ProxyPushConsumer_i &&) = delete;
 
   /// Suppliers call this method to pass data to connected consumers.
   void push (CORBA::Any const &data) override;

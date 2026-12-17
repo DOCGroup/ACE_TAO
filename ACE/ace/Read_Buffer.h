@@ -39,6 +39,11 @@ class ACE_Allocator;
 class ACE_Export ACE_Read_Buffer
 {
 public:
+  ACE_Read_Buffer () = delete;
+  void operator= (ACE_Read_Buffer const &) = delete;
+  ACE_Read_Buffer (ACE_Read_Buffer const &) = delete;
+  void operator= (ACE_Read_Buffer &&) = delete;
+  ACE_Read_Buffer (ACE_Read_Buffer &&) = delete;
   /// Read from a FILE *.
   ACE_Read_Buffer (FILE *fp,
                    bool close_on_delete = false,
@@ -48,7 +53,6 @@ public:
   ACE_Read_Buffer (ACE_HANDLE handle,
                    bool close_on_delete = false,
                    ACE_Allocator * = nullptr);
-
   /// Closes the FILE *.
   ~ACE_Read_Buffer ();
 
@@ -78,12 +82,6 @@ public:
 
   /// Dump the state of the object.
   void dump () const;
-
-private:
-  void operator= (ACE_Read_Buffer const &) = delete;
-  ACE_Read_Buffer (ACE_Read_Buffer const &) = delete;
-  void operator= (ACE_Read_Buffer &&) = delete;
-  ACE_Read_Buffer (ACE_Read_Buffer &&) = delete;
 
 private:
   /// Recursive helper method that does the work...

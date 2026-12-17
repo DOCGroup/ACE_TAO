@@ -47,6 +47,10 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 class TAO_Trader : public TAO_Trader_Base
 {
 public:
+  TAO_Trader (TAO_Trader const&) = delete;
+  TAO_Trader& operator= (TAO_Trader const&) = delete;
+  TAO_Trader (TAO_Trader&&) = delete;
+  TAO_Trader& operator= (TAO_Trader&&) = delete;
   // The desired combination of interfaces to be passed to the
   // TAO_Trader constructor.
 
@@ -60,7 +64,6 @@ public:
    * in enumerated type above.
    */
   TAO_Trader (Trader_Components components = LOOKUP);
-
   ~TAO_Trader () override;
 
   /// Accessor for the structure with all the service offers.
@@ -80,13 +83,6 @@ protected:
   enum { LOOKUP_IF, REGISTER_IF, ADMIN_IF, PROXY_IF, LINK_IF };
 
   PortableServer::ServantBase* ifs_[5];
-
-private:
-  // = Disallow these operations.
-  TAO_Trader (TAO_Trader const&) = delete;
-  TAO_Trader& operator= (TAO_Trader const&) = delete;
-  TAO_Trader (TAO_Trader&&) = delete;
-  TAO_Trader& operator= (TAO_Trader&&) = delete;
 };
 
   // Template Attribute Classes
@@ -96,6 +92,10 @@ class TAO_Trader_Components :
   public virtual IF
 {
 public:
+  TAO_Trader_Components (TAO_Trader_Components const&) = delete;
+  TAO_Trader_Components& operator= (TAO_Trader_Components const&) = delete;
+  TAO_Trader_Components (TAO_Trader_Components&&) = delete;
+  TAO_Trader_Components& operator= (TAO_Trader_Components&&) = delete;
   TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
   /// @name CosTrading::TraderComponents operations
@@ -123,17 +123,16 @@ public:
 
 private:
   TAO_Trading_Components_i const& comps_;
-
-  TAO_Trader_Components (TAO_Trader_Components const&) = delete;
-  TAO_Trader_Components& operator= (TAO_Trader_Components const&) = delete;
-  TAO_Trader_Components (TAO_Trader_Components&&) = delete;
-  TAO_Trader_Components& operator= (TAO_Trader_Components&&) = delete;
 };
 
 template <class IF>
 class TAO_Support_Attributes : public virtual IF
 {
 public:
+  TAO_Support_Attributes (TAO_Support_Attributes const&) = delete;
+  TAO_Support_Attributes& operator= (TAO_Support_Attributes const&) = delete;
+  TAO_Support_Attributes (TAO_Support_Attributes&&) = delete;
+  TAO_Support_Attributes& operator= (TAO_Support_Attributes&&) = delete;
   TAO_Support_Attributes (const TAO_Support_Attributes_i& attrs);
 
   // = CosTrading::SupportAttributes methods.
@@ -148,17 +147,16 @@ public:
 
 private:
   TAO_Support_Attributes_i const& attrs_;
-
-  TAO_Support_Attributes (TAO_Support_Attributes const&) = delete;
-  TAO_Support_Attributes& operator= (TAO_Support_Attributes const&) = delete;
-  TAO_Support_Attributes (TAO_Support_Attributes&&) = delete;
-  TAO_Support_Attributes& operator= (TAO_Support_Attributes&&) = delete;
 };
 
 template <class IF>
 class TAO_Import_Attributes : public virtual IF
 {
 public:
+  TAO_Import_Attributes (TAO_Import_Attributes const&) = delete;
+  TAO_Import_Attributes& operator= (TAO_Import_Attributes const&) = delete;
+  TAO_Import_Attributes (TAO_Import_Attributes&&) = delete;
+  TAO_Import_Attributes& operator= (TAO_Import_Attributes&&) = delete;
   TAO_Import_Attributes (const TAO_Import_Attributes_i& attrs);
 
   // = CosTrading::ImportAttributes methods.
@@ -193,17 +191,16 @@ public:
 
 private:
   TAO_Import_Attributes_i const& attrs_;
-
-  TAO_Import_Attributes (TAO_Import_Attributes const&) = delete;
-  TAO_Import_Attributes& operator= (TAO_Import_Attributes const&) = delete;
-  TAO_Import_Attributes (TAO_Import_Attributes&&) = delete;
-  TAO_Import_Attributes& operator= (TAO_Import_Attributes&&) = delete;
 };
 
 template <class IF>
 class TAO_Link_Attributes : public virtual IF
 {
 public:
+  TAO_Link_Attributes (TAO_Link_Attributes const&) = delete;
+  TAO_Link_Attributes& operator= (TAO_Link_Attributes const&) = delete;
+  TAO_Link_Attributes (TAO_Link_Attributes&&) = delete;
+  TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
   TAO_Link_Attributes (const TAO_Link_Attributes_i& attrs);
 
   // = CosTrading::LinkAttributes methods
@@ -211,11 +208,6 @@ public:
 
 private:
   const TAO_Link_Attributes_i& attrs_;
-
-  TAO_Link_Attributes (TAO_Link_Attributes const&) = delete;
-  TAO_Link_Attributes& operator= (TAO_Link_Attributes const&) = delete;
-  TAO_Link_Attributes (TAO_Link_Attributes&&) = delete;
-  TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
 };
 
   // TAO_Sequence_Extracter

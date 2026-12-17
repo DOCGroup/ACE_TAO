@@ -21,6 +21,10 @@ public:
     : addr_ (addr)
   {
   }
+  Monitor_Checker (Monitor_Checker const &) = delete;
+  Monitor_Checker (Monitor_Checker &&) = delete;
+  Monitor_Checker &operator= (Monitor_Checker const &) = delete;
+  Monitor_Checker &operator= (Monitor_Checker &&) = delete;
 
   int svc () override
   {

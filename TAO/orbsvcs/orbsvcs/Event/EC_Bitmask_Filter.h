@@ -41,6 +41,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Bitmask_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter const &) = delete;
+  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter &&) = delete;
+  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter const &) = delete;
+  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter &&) = delete;
   /**
    * Constructor.
    * Events that do not satisfy:
@@ -55,8 +59,6 @@ public:
   TAO_EC_Bitmask_Filter (CORBA::ULong source_mask,
                          CORBA::ULong type_mask,
                          TAO_EC_Filter* child);
-
-  /// Destructor
   virtual ~TAO_EC_Bitmask_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in
@@ -77,12 +79,6 @@ public:
   virtual int can_match (RtecEventComm::EventHeader const& header) const override;
   virtual int add_dependencies (RtecEventComm::EventHeader const& header,
                                 TAO_EC_QOS_Info const &qos_info) override;
-
-private:
-  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter const &) = delete;
-  TAO_EC_Bitmask_Filter (TAO_EC_Bitmask_Filter &&) = delete;
-  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter const &) = delete;
-  TAO_EC_Bitmask_Filter& operator= (TAO_EC_Bitmask_Filter &&) = delete;
 
 private:
   /// The bitmasks

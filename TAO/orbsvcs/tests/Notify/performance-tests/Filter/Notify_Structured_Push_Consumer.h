@@ -19,6 +19,10 @@ public:
                         unsigned int expected,
                         Notify_Test_Client& client);
   ~Notify_Structured_Push_Consumer () override;
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
+  Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer&&) = delete;
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

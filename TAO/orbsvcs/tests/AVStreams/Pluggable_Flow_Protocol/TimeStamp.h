@@ -14,6 +14,10 @@ class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
 public:
   TimeStamp_Protocol_Object (TAO_AV_Callback *callback,
                              TAO_AV_Transport *transport);
+  TimeStamp_Protocol_Object (TimeStamp_Protocol_Object const &) = delete;
+  TimeStamp_Protocol_Object &operator= (TimeStamp_Protocol_Object const &) = delete;
+  TimeStamp_Protocol_Object (TimeStamp_Protocol_Object &&) = delete;
+  TimeStamp_Protocol_Object &operator= (TimeStamp_Protocol_Object &&) = delete;
 
   int handle_input () override;
 
@@ -42,6 +46,10 @@ public:
   /// Initialization hook.
   TimeStamp_Protocol_Factory ();
   ~TimeStamp_Protocol_Factory () override;
+  TimeStamp_Protocol_Factory (TimeStamp_Protocol_Factory const &) = delete;
+  TimeStamp_Protocol_Factory &operator= (TimeStamp_Protocol_Factory const &) = delete;
+  TimeStamp_Protocol_Factory (TimeStamp_Protocol_Factory &&) = delete;
+  TimeStamp_Protocol_Factory &operator= (TimeStamp_Protocol_Factory &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
   int match_protocol (char const *flow_string) override;
   // Note : Some platforms still don't support Covariant returns

@@ -16,8 +16,11 @@ public:
     {
     };
   // ctor
-
   ~Demux_Test_i () override;
+  Demux_Test_i (Demux_Test_i const &) = delete;
+  Demux_Test_i &operator= (Demux_Test_i const &) = delete;
+  Demux_Test_i (Demux_Test_i &&) = delete;
+  Demux_Test_i &operator= (Demux_Test_i &&) = delete;
   // dtor
 
   // Return the Default POA of this Servant

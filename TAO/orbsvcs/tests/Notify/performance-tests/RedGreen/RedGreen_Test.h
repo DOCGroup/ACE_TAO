@@ -36,8 +36,11 @@ class RedGreen_Test_StructuredPushSupplier;
 class Worker : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Worker ();
+  Worker (Worker const&) = delete;
+  Worker (Worker&&) = delete;
+  Worker& operator= (Worker const&) = delete;
+  Worker& operator= (Worker&&) = delete;
 
   void orb (CORBA::ORB_ptr orb);
 
@@ -64,6 +67,10 @@ class RedGreen_Test
  public:
   // = Initialization
   RedGreen_Test ();
+  RedGreen_Test (RedGreen_Test const&) = delete;
+  RedGreen_Test (RedGreen_Test&&) = delete;
+  RedGreen_Test& operator= (RedGreen_Test const&) = delete;
+  RedGreen_Test& operator= (RedGreen_Test&&) = delete;
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]);
@@ -158,8 +165,11 @@ class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
+  RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
+  RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
+  RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer const&) = delete;
+  RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer&&) = delete;
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -198,7 +208,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Methods
-  /// Destructor
   ~RedGreen_Test_StructuredPushConsumer () override;
 
   // = NotifyPublish method
@@ -217,6 +226,10 @@ class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 {
 public:
   SlowConsumer (RedGreen_Test* RedGreen_Test);
+  SlowConsumer (SlowConsumer const&) = delete;
+  SlowConsumer (SlowConsumer&&) = delete;
+  SlowConsumer& operator= (SlowConsumer const&) = delete;
+  SlowConsumer& operator= (SlowConsumer&&) = delete;
 
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 };
@@ -226,8 +239,11 @@ class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();
+  RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
+  RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;
+  RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier const&) = delete;
+  RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier&&) = delete;
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -258,7 +274,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Protected Methods
-  /// Destructor
   ~RedGreen_Test_StructuredPushSupplier () override;
 
   // = NotifyRedGreen_Test

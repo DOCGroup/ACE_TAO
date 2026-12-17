@@ -59,6 +59,10 @@ static const int DEFAULT_ITERATIONS = 100000000;
 class Thread_Mutex
 {
 public:
+  Thread_Mutex (Thread_Mutex const &) = delete;
+  Thread_Mutex &operator= (Thread_Mutex const &) = delete;
+  Thread_Mutex (Thread_Mutex &&) = delete;
+  Thread_Mutex &operator= (Thread_Mutex &&) = delete;
   Thread_Mutex ();
   ~Thread_Mutex ();
   int acquire ();
@@ -107,6 +111,10 @@ Mutex_Base::~Mutex_Base ()
 class Thread_Mutex_Derived : public Mutex_Base
 {
 public:
+  Thread_Mutex_Derived (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived const &) = delete;
+  Thread_Mutex_Derived (Thread_Mutex_Derived &&) = delete;
+  Thread_Mutex_Derived &operator= (Thread_Mutex_Derived &&) = delete;
   Thread_Mutex_Derived ();
   ~Thread_Mutex_Derived () override;
   int acquire () override;

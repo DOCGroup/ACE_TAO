@@ -29,6 +29,10 @@ class JAWS_Export JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 public:
   JAWS_Concurrency_Base ();
   ~JAWS_Concurrency_Base () override;
+  JAWS_Concurrency_Base (JAWS_Concurrency_Base const &) = delete;
+  JAWS_Concurrency_Base (JAWS_Concurrency_Base &&) = delete;
+  JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base const &) = delete;
+  JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base &&) = delete;
 
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
   int svc () override;

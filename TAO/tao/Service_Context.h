@@ -55,6 +55,10 @@ namespace TAO
 class TAO_Export TAO_Service_Context
 {
 public:
+  TAO_Service_Context (TAO_Service_Context const &) = delete;
+  TAO_Service_Context &operator= (TAO_Service_Context const &) = delete;
+  TAO_Service_Context (TAO_Service_Context &&) = delete;
+  TAO_Service_Context &operator= (TAO_Service_Context &&) = delete;
   /// Declare FW_Server_Request_Wrapper a friend
   /// This friendship makes the FW_Server_Request_Wrapper be able to
   /// clone the TAO_Service_Context data member in TAO_ServerRequest.
@@ -135,12 +139,6 @@ private:
 
   /// Helper methods to implement get_context()
   int get_context_i (IOP::ServiceContext &context) const;
-
-  // Prevent copying
-  TAO_Service_Context (TAO_Service_Context const &) = delete;
-  TAO_Service_Context &operator= (TAO_Service_Context const &) = delete;
-  TAO_Service_Context (TAO_Service_Context &&) = delete;
-  TAO_Service_Context &operator= (TAO_Service_Context &&) = delete;
 
 private:
   /// The ServiceContextList info.

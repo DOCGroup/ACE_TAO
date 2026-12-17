@@ -42,7 +42,11 @@ namespace TAO
       : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
     {
     public:
-      /// Virtual Destructor.
+      TP_Request () = delete;
+      TP_Request (TP_Request const &) = delete;
+      TP_Request &operator= (TP_Request const &) = delete;
+      TP_Request (TP_Request &&) = delete;
+      TP_Request &operator= (TP_Request &&) = delete;
       ~TP_Request() override;
 
       /// Prepare the request to be placed into the request queue.
@@ -67,7 +71,6 @@ namespace TAO
       /// servant object.
       bool is_target(PortableServer::Servant servant);
 
-
     protected:
       TP_Request(PortableServer::Servant servant,
                  TP_Servant_State*       servant_state);
@@ -90,11 +93,6 @@ namespace TAO
       virtual void cancel_i() = 0;
 
     private:
-      TP_Request (TP_Request const &) = delete;
-      TP_Request &operator= (TP_Request const &) = delete;
-      TP_Request (TP_Request &&) = delete;
-      TP_Request &operator= (TP_Request &&) = delete;
-
       /// The TP_Queue class is our friend since it needs access to
       /// the prev_ and next_ (private) data members.
       friend class TP_Queue;

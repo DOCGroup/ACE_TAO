@@ -30,6 +30,10 @@ class TAO_IOR_Manipulation_impl
     public ::CORBA::LocalObject
 {
 public:
+  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl const &) = delete;
+  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl const &) = delete;
+  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl &&) = delete;
+  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl &&) = delete;
   TAO_IOR_Manipulation_impl ();
 
   CORBA::Object_ptr merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList const &iors) override;
@@ -65,14 +69,7 @@ public:
   CORBA::ULong get_profile_count (CORBA::Object_ptr group) override;
 
 protected:
-  /// Destructor
   ~TAO_IOR_Manipulation_impl () override = default;
-
-private:
-  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl const &) = delete;
-  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl const &) = delete;
-  TAO_IOR_Manipulation_impl (TAO_IOR_Manipulation_impl &&) = delete;
-  TAO_IOR_Manipulation_impl &operator= (TAO_IOR_Manipulation_impl &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

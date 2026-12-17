@@ -36,9 +36,7 @@ class ACE_Timer_Heap_Iterator_T : public ACE_Timer_Queue_Iterator_T<TYPE>
 {
 public:
   using Heap = ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
-  /// Constructor.
   ACE_Timer_Heap_Iterator_T (Heap &);
-
   ~ACE_Timer_Heap_Iterator_T () override = default;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -117,10 +115,12 @@ public:
    */
   ACE_Timer_Heap_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const &time_policy = TIME_POLICY());
-
-  /// Destructor.
+                    TIME_POLICY const & time_policy = TIME_POLICY());
   ~ACE_Timer_Heap_T () override;
+  ACE_Timer_Heap_T (ACE_Timer_Heap_T const &) = delete;
+  ACE_Timer_Heap_T (ACE_Timer_Heap_T &&) = delete;
+  ACE_Timer_Heap_T &operator= (ACE_Timer_Heap_T const &) = delete;
+  ACE_Timer_Heap_T &operator= (ACE_Timer_Heap_T &&) = delete;
 
   /// True if heap is empty, else false.
   bool is_empty () const override;

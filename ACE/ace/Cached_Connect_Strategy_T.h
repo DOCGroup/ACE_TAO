@@ -42,6 +42,7 @@ class ACE_Cached_Connect_Strategy_Ex
  : public ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>
 {
 public:
+  ACE_Cached_Connect_Strategy_Ex () = delete;
   ACE_Cached_Connect_Strategy_Ex (
     CACHING_STRATEGY &caching_s,
     ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,
@@ -49,8 +50,6 @@ public:
     ACE_Recycling_Strategy<SVC_HANDLER> *rec_s = nullptr,
     MUTEX *lock = nullptr,
     int delete_lock = 0);
-
-  /// Destructor
   ~ACE_Cached_Connect_Strategy_Ex () override;
 
   /// Explicit purging of connection entries from the connection cache.
@@ -205,7 +204,7 @@ class ACE_Bounded_Cached_Connect_Strategy
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
 
 public:
-  /// Constructor
+  ACE_Bounded_Cached_Connect_Strategy () = delete;
   ACE_Bounded_Cached_Connect_Strategy (size_t  max_size,
                                        CACHING_STRATEGY &caching_s,
                                        ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,
@@ -213,9 +212,11 @@ public:
                                        ACE_Recycling_Strategy<SVC_HANDLER> *rec_s = nullptr,
                                        MUTEX *lock = nullptr,
                                        int delete_lock = 0);
-
-  /// Destructor
   ~ACE_Bounded_Cached_Connect_Strategy () override = default;
+  ACE_Bounded_Cached_Connect_Strategy (ACE_Bounded_Cached_Connect_Strategy const &) = delete;
+  ACE_Bounded_Cached_Connect_Strategy &operator= (ACE_Bounded_Cached_Connect_Strategy const &) = delete;
+  ACE_Bounded_Cached_Connect_Strategy (ACE_Bounded_Cached_Connect_Strategy &&) = delete;
+  ACE_Bounded_Cached_Connect_Strategy &operator= (ACE_Bounded_Cached_Connect_Strategy &&) = delete;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;

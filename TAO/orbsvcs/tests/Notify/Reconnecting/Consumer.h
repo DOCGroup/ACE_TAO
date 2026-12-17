@@ -19,6 +19,10 @@ class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPus
 {
 public:
   StructuredPushConsumer_i ();
+  StructuredPushConsumer_i (StructuredPushConsumer_i const&) = delete;
+  StructuredPushConsumer_i (StructuredPushConsumer_i&&) = delete;
+  StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
+  StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
   void offer_change (
       CosNotification::EventTypeSeq const & added,
       CosNotification::EventTypeSeq const& removed) override;
@@ -52,6 +56,10 @@ class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushCon
 {
 public:
   SequencePushConsumer_i ();
+  SequencePushConsumer_i (SequencePushConsumer_i const&) = delete;
+  SequencePushConsumer_i (SequencePushConsumer_i&&) = delete;
+  SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
+  SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
   void offer_change (
       const CosNotification::EventTypeSeq & added,
       const CosNotification::EventTypeSeq & removed) override;
@@ -86,6 +94,10 @@ class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
   AnyPushConsumer_i ();
+  AnyPushConsumer_i (AnyPushConsumer_i const&) = delete;
+  AnyPushConsumer_i (AnyPushConsumer_i&&) = delete;
+  AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
+  AnyPushConsumer_i& operator= (AnyPushConsumer_i&&) = delete;
 
   void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
@@ -118,8 +130,11 @@ class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallbac
 {
 public:
   ReconnectionCallback_i (Consumer_Main & consumer_main);
-
   ~ReconnectionCallback_i () override;
+  ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
+  ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
+  ReconnectionCallback_i& operator= (ReconnectionCallback_i const&) = delete;
+  ReconnectionCallback_i& operator= (ReconnectionCallback_i&&) = delete;
 
   void init (
     PortableServer::POA_ptr poa,
@@ -146,6 +161,8 @@ class Consumer_Main
  public:
   Consumer_Main ();
   ~Consumer_Main ();
+  Consumer_Main (Consumer_Main&&) = delete;
+  Consumer_Main& operator= (Consumer_Main&&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
   int parse_single_arg (int argc, ACE_TCHAR *argv[]);

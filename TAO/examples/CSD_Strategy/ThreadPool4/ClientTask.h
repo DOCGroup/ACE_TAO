@@ -13,9 +13,13 @@
 class ClientTask : public ACE_Task_Base
 {
 public:
-  ClientTask (Foo_ptr foo, Callback_ptr callback);
-
+  ClientTask(Foo_ptr foo,
+              Callback_ptr callback);
   ~ClientTask() override;
+  ClientTask (ClientTask const &) = delete;
+  ClientTask (ClientTask &&) = delete;
+  ClientTask & operator= (ClientTask const &) = delete;
+  ClientTask & operator= (ClientTask &&) = delete;
 
   virtual int open(void* x = 0);
   int svc () override;

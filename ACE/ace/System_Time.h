@@ -48,10 +48,12 @@ public:
    */
   enum Sync_Mode { Jump, Adjust };
 
-  /// Default constructor.
   ACE_System_Time (ACE_TCHAR const *poolname = nullptr);
-
   ~ACE_System_Time ();
+  ACE_System_Time (ACE_System_Time const &) = delete;
+  ACE_System_Time (ACE_System_Time &&) = delete;
+  ACE_System_Time &operator= (ACE_System_Time const &) = delete;
+  ACE_System_Time &operator= (ACE_System_Time &&) = delete;
 
   /// Get the local system time, i.e., the value returned by
   /// ACE_OS::time().

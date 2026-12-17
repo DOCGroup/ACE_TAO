@@ -13,6 +13,9 @@ public virtual POA_RtecEventComm::PushConsumer
 {
 public:
   PushConsumer_impl(CORBA::ORB_ptr orb);
+  PushConsumer_impl (PushConsumer_impl &&) = delete;
+  PushConsumer_impl &operator= (PushConsumer_impl const &) = delete;
+  PushConsumer_impl &operator= (PushConsumer_impl &&) = delete;
 
     void push (
         const RtecEventComm::EventSet & data) override;

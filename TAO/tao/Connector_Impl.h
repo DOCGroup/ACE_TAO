@@ -64,7 +64,7 @@ class TAO_Connect_Concurrency_Strategy :
   public ACE_Concurrency_Strategy<SVC_HANDLER>
 {
 public:
-  /// Constructor.
+  TAO_Connect_Concurrency_Strategy () = delete;
   TAO_Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
 

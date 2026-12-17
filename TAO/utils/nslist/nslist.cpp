@@ -53,6 +53,8 @@ namespace
   class NestedNamingContexts
   {
   public:
+    NestedNamingContexts (NestedNamingContexts &&) = delete;
+    NestedNamingContexts &operator= (NestedNamingContexts &&) = delete;
     static void add (CosNaming::NamingContext_ptr const nc)
     {
       (void) new NestedNamingContexts( nc ); // This is not a leak (see constructor)
@@ -88,12 +90,10 @@ namespace
     {
       this->pBottom= this; // Doesn't leak this (it's the new start)
     }
-
     ~NestedNamingContexts ()
     {
       this->pBottom= this->pNext; // this node removed from list.
     }
-
     // Outlaw copying
     NestedNamingContexts (NestedNamingContexts const &);
     NestedNamingContexts &operator= (NestedNamingContexts const &);

@@ -21,6 +21,10 @@ class Signal_Handler : public ACE_Event_Handler
 {
 public:
   Signal_Handler ();
+  Signal_Handler (Signal_Handler const &) = delete;
+  Signal_Handler &operator= (Signal_Handler const &) = delete;
+  Signal_Handler (Signal_Handler &&) = delete;
+  Signal_Handler &operator= (Signal_Handler &&) = delete;
 
   /// Override this method to implement graceful shutdown.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
@@ -36,8 +40,11 @@ public:
 class Distributer_Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  //// Constructor.
   Distributer_Receiver_Callback ();
+  Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
+  Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
+  Distributer_Receiver_Callback (Distributer_Receiver_Callback &&) = delete;
+  Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback &&) = delete;
 
   /// Receive and forward a frame from the sender.
   int receive_frame (ACE_Message_Block *frame,
@@ -152,10 +159,7 @@ using RECEIVER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_B
 class Distributer
 {
 public:
-  //// Constructor
   Distributer ();
-
-  //// Destructor.
   ~Distributer ();
   Distributer (Distributer const &) = delete;
   Distributer &operator= (Distributer const &) = delete;

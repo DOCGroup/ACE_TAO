@@ -89,6 +89,11 @@ class TAO_Async_IORTable_Export TAO_AMH_Locate_ResponseHandler
   : public virtual TAO_AMH_Response_Handler
 {
 public:
+  TAO_AMH_Locate_ResponseHandler () = delete;
+  TAO_AMH_Locate_ResponseHandler (TAO_AMH_Locate_ResponseHandler const &) = delete;
+  TAO_AMH_Locate_ResponseHandler &operator= (TAO_AMH_Locate_ResponseHandler const &) = delete;
+  TAO_AMH_Locate_ResponseHandler (TAO_AMH_Locate_ResponseHandler &&) = delete;
+  TAO_AMH_Locate_ResponseHandler &operator= (TAO_AMH_Locate_ResponseHandler &&) = delete;
   using _ptr_type = TAO_AMH_Locate_ResponseHandler_ptr;
   using _var_type = TAO_AMH_Locate_ResponseHandler_var;
 
@@ -117,11 +122,6 @@ protected:
   virtual void *_downcast (char const *repository_id);
 
 private:
-  TAO_AMH_Locate_ResponseHandler (TAO_AMH_Locate_ResponseHandler const &) = delete;
-  TAO_AMH_Locate_ResponseHandler &operator= (TAO_AMH_Locate_ResponseHandler const &) = delete;
-  TAO_AMH_Locate_ResponseHandler (TAO_AMH_Locate_ResponseHandler &&) = delete;
-  TAO_AMH_Locate_ResponseHandler &operator= (TAO_AMH_Locate_ResponseHandler &&) = delete;
-
   CORBA::ORB_var orb_;
 };
 

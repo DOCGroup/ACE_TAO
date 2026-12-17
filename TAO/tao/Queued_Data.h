@@ -40,9 +40,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Queued_Data
 {
 public:
+  TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;
+  TAO_Queued_Data (TAO_Queued_Data &&) = delete;
+  TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
   TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
-  /// Constructor.
   TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
 
   TAO_Queued_Data (TAO_Queued_Data const &qd);
@@ -101,10 +103,6 @@ public:
   TAO_GIOP_Message_State const &state () const;
 
 private:
-  TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;
-  TAO_Queued_Data (TAO_Queued_Data &&) = delete;
-  TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
-
   /// The message block that contains the message.
   ACE_Message_Block *msg_block_ {};
 

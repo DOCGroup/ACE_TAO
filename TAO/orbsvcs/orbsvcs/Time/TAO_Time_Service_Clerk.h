@@ -31,6 +31,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_Time_Service_Clerk : public POA_CosTime::TimeService
 {
 public:
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk &&) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk const &) = delete;
+  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk &&) = delete;
   /// Helper class to help in the updation of time.
   friend class Timer_Helper;
 
@@ -40,8 +44,6 @@ public:
   TAO_Time_Service_Clerk (int timer_value,
                           int timer_value_usecs,
                           IORS const & server);
-
-  /// Destructor.
   ~TAO_Time_Service_Clerk () override;
 
   /// This operation returns the global time and an estimate of
@@ -87,11 +89,6 @@ public:
   CORBA::ULongLong time_;
 
 private:
-  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk const &) = delete;
-  TAO_Time_Service_Clerk (TAO_Time_Service_Clerk &&) = delete;
-  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk const &) = delete;
-  TAO_Time_Service_Clerk &operator= (TAO_Time_Service_Clerk &&) = delete;
-
   /// Time displacement factor in minutes.
   CORBA::Short time_displacement_factor_;
 

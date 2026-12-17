@@ -149,6 +149,10 @@ class Peer_Handler : public MT_TASK, public ACE_Handler
 public:
   Peer_Handler (int argc, ACE_TCHAR *argv[]);
   ~Peer_Handler () override;
+  Peer_Handler (Peer_Handler const &) = delete;
+  Peer_Handler (Peer_Handler &&) = delete;
+  Peer_Handler &operator= (Peer_Handler const &) = delete;
+  Peer_Handler &operator= (Peer_Handler &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /**
@@ -230,6 +234,10 @@ class STDIN_Handler : public ACE_Task<ACE_NULL_SYNCH>
 public:
   /// Initialization.
   STDIN_Handler (MT_TASK &ph);
+  STDIN_Handler (STDIN_Handler const &) = delete;
+  STDIN_Handler (STDIN_Handler &&) = delete;
+  STDIN_Handler &operator= (STDIN_Handler const &) = delete;
+  STDIN_Handler &operator= (STDIN_Handler &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Activate object.

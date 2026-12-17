@@ -12,6 +12,10 @@ class Client
  public:
   Client (int argc, ACE_TCHAR *argv[]);
   ~Client ();
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
+  Client (Client &&) = delete;
+  Client &operator= (Client &&) = delete;
 
   bool run ();
 

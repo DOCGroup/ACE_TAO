@@ -39,10 +39,11 @@ class Object_Group_Factory_i :
 public:
   Object_Group_Factory_i (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
-
-  /// Destructor.
   ~Object_Group_Factory_i () override;
-
+  Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
+  Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
+  Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
+  Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
 
   /// Method for the POA that will return the persistent POA_ptr stored
   /// in here..
@@ -162,11 +163,13 @@ class Object_Group_i
 
 {
 public:
-  /// Constructor.
-  Object_Group_i (char const *id, PortableServer::POA_ptr poa);
-
-  /// Destructor.
+  Object_Group_i (char const * id,
+                  PortableServer::POA_ptr poa);
   ~Object_Group_i () override;
+  Object_Group_i (Object_Group_i const &) = delete;
+  Object_Group_i (Object_Group_i &&) = delete;
+  Object_Group_i &operator= (Object_Group_i const &) = delete;
+  Object_Group_i &operator= (Object_Group_i &&) = delete;
 
   // Persistent POA
   // Method for the POA
@@ -257,9 +260,12 @@ protected:
 class Random_Object_Group : public Object_Group_i
 {
 public:
-  /// Constructor.
   Random_Object_Group (char const *id,
                        PortableServer::POA_ptr poa);
+  Random_Object_Group (Random_Object_Group const &) = delete;
+  Random_Object_Group (Random_Object_Group &&) = delete;
+  Random_Object_Group &operator= (Random_Object_Group const &) = delete;
+  Random_Object_Group &operator= (Random_Object_Group &&) = delete;
 
   /// Returns a member object from this <Object_Group> in accordance with
   /// the "random" load balancing policy.
@@ -275,9 +281,12 @@ public:
 class RR_Object_Group: public Object_Group_i
 {
 public:
-  /// Constructor.
   RR_Object_Group (char const *id,
                    PortableServer::POA_ptr poa);
+  RR_Object_Group (RR_Object_Group const &) = delete;
+  RR_Object_Group (RR_Object_Group &&) = delete;
+  RR_Object_Group &operator= (RR_Object_Group const &) = delete;
+  RR_Object_Group &operator= (RR_Object_Group &&) = delete;
 
   /**
    * We need to override the implementation of @c unbind from

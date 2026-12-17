@@ -196,6 +196,10 @@ template <class T> class ACE_Cleanup_Adapter;
 class ACE_Export ACE_Object_Manager : public ACE_Object_Manager_Base
 {
 public:
+  ACE_Object_Manager (ACE_Object_Manager const &) = delete;
+  ACE_Object_Manager &operator= (ACE_Object_Manager const &) = delete;
+  ACE_Object_Manager (ACE_Object_Manager &&) = delete;
+  ACE_Object_Manager &operator= (ACE_Object_Manager &&) = delete;
   ACE_ALLOC_HOOK_DECLARE;
 
   /**
@@ -445,11 +449,6 @@ private:
 #if !defined (ACE_HAS_NONSTATIC_OBJECT_MANAGER)
   friend class ACE_Object_Manager_Manager;
 #endif /* ACE_HAS_NONSTATIC_OBJECT_MANAGER */
-
-  ACE_Object_Manager (ACE_Object_Manager const &) = delete;
-  ACE_Object_Manager &operator= (ACE_Object_Manager const &) = delete;
-  ACE_Object_Manager (ACE_Object_Manager &&) = delete;
-  ACE_Object_Manager &operator= (ACE_Object_Manager &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

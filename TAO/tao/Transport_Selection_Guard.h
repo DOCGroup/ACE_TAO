@@ -52,12 +52,16 @@ namespace TAO
   class TAO_Export Transport_Selection_Guard
   {
   public:
-    static Transport_Selection_Guard *current (TAO_ORB_Core *core, size_t tss_slot_id);
+    Transport_Selection_Guard () = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard &&) = delete;
+    Transport_Selection_Guard &operator= (Transport_Selection_Guard &&) = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard const&) = delete;
+    static Transport_Selection_Guard* current (TAO_ORB_Core* core,
+                                               size_t tss_slot_id);
 
   public:
     /// Ctor
     Transport_Selection_Guard (TAO_Transport* t);
-
     ~Transport_Selection_Guard ();
 
     /// getter
@@ -97,8 +101,6 @@ namespace TAO
   }
 
   private:
-    Transport_Selection_Guard (Transport_Selection_Guard const &) = delete;
-
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     /// This is pointing to the guard that was active prior to
     /// instantiating us.

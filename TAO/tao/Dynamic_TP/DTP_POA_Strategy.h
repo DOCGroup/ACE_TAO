@@ -50,6 +50,11 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   public TAO::CSD::Strategy_Base
 {
  public:
+  TAO_DTP_POA_Strategy () = delete;
+  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy const &) = delete;
+  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy const &) = delete;
+  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy &&) = delete;
+  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy &&) = delete;
   /// This constructor supports situations where dynamic instantiation
   /// of a thread pool for POAs is initiated from a svc.conf file.
   /// A configuration name is passed in such that the object can
@@ -62,8 +67,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// the use of the apply_to() method.
   TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config,
                               bool     serialize_servants = true);
-
-  /// Virtual Destructor.
   ~TAO_DTP_POA_Strategy () override;
 
   /// Turn on/off serialization of servants.
@@ -146,11 +149,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
      PortableServer::ObjectId const &oid) override;
 
  private:
-  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy const &) = delete;
-  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy const &) = delete;
-  TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy &&) = delete;
-  TAO_DTP_POA_Strategy &operator= (TAO_DTP_POA_Strategy &&) = delete;
-
   /**
    * Helper method that is responsible for looking up the servant
    * state object in the servant state map *if* the "serialize

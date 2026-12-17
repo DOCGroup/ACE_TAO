@@ -44,11 +44,14 @@ class TAO_Offer_Database
 {
   friend class TAO_Service_Offer_Iterator<LOCK_TYPE>;
 public:
+  TAO_Offer_Database (TAO_Offer_Database const&) = delete;
+  TAO_Offer_Database& operator= (TAO_Offer_Database const&) = delete;
+  TAO_Offer_Database (TAO_Offer_Database&&) = delete;
+  TAO_Offer_Database& operator= (TAO_Offer_Database&&) = delete;
   // Traits
   using offer_iterator = TAO_Service_Offer_Iterator<LOCK_TYPE>;
 
   TAO_Offer_Database ();
-
   ~TAO_Offer_Database ();
 
   /// Add an offer of type @ type and generate a CosTrading::OfferId
@@ -108,12 +111,6 @@ private:
                               char* &service_type,
                               CORBA::ULong& id);
 
-  // = Disallow these operations.
-  TAO_Offer_Database (TAO_Offer_Database const&) = delete;
-  TAO_Offer_Database& operator= (TAO_Offer_Database const&) = delete;
-  TAO_Offer_Database (TAO_Offer_Database&&) = delete;
-  TAO_Offer_Database& operator= (TAO_Offer_Database&&) = delete;
-
   LOCK_TYPE db_lock_;
 
   /// The protected data structure.
@@ -132,11 +129,14 @@ template <class LOCK_TYPE>
 class TAO_Service_Offer_Iterator
 {
 public:
+  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator const&) = delete;
+  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator const&) = delete;
+  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator&&) = delete;
+  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator&&) = delete;
   using Offer_Database = TAO_Offer_Database<LOCK_TYPE>;
 
   TAO_Service_Offer_Iterator (char const *type,
                               TAO_Offer_Database<LOCK_TYPE>& offer_database);
-
   /// Release all the locks acquired.
   ~TAO_Service_Offer_Iterator ();
 
@@ -153,11 +153,6 @@ public:
   void next_offer ();
 
  private:
-  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator const&) = delete;
-  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator const&) = delete;
-  TAO_Service_Offer_Iterator (TAO_Service_Offer_Iterator&&) = delete;
-  TAO_Service_Offer_Iterator& operator= (TAO_Service_Offer_Iterator&&) = delete;
-
   /// Lock the top_level map.
   TAO_Offer_Database<LOCK_TYPE>& stm_;
 

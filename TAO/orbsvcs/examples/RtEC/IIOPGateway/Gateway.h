@@ -20,8 +20,11 @@
 class Gateway
 {
 public:
-  /// Constructor
   Gateway ();
+  Gateway (Gateway const &) = delete;
+  Gateway (Gateway &&) = delete;
+  Gateway &operator= (Gateway const &) = delete;
+  Gateway &operator= (Gateway &&) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);

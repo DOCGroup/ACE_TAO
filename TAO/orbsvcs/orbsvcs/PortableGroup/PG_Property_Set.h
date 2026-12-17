@@ -57,6 +57,8 @@ namespace TAO
       ACE_SYNCH_NULL_MUTEX>;
 
   public:
+    PG_Property_Set(const PG_Property_Set & rhs) = delete;
+    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
     /**
      * constructor: empty set with no defaults.
      */
@@ -82,8 +84,9 @@ namespace TAO
      * @param defaults a propert set decoder that supplies default values.
      */
     PG_Property_Set (PG_Property_Set_var const & defaults);
-
     ~PG_Property_Set ();
+    PG_Property_Set (PG_Property_Set &&) = delete;
+    PG_Property_Set &operator= (PG_Property_Set &&) = delete;
 
     /**
      * general purpose find. returns a pointer to an Any
@@ -138,9 +141,6 @@ namespace TAO
 
     ////////////////////
     // Forbidden methods
-  private:
-    PG_Property_Set(const PG_Property_Set & rhs) = delete;
-    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
 
     ///////////////
     // Data Members

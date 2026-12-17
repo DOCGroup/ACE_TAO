@@ -16,6 +16,10 @@ class Server
 public:
   Server (int argc, ACE_TCHAR *argv[]);
   ~Server ();
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
+  Server (Server &&) = delete;
+  Server &operator= (Server &&) = delete;
 
   bool run (bool management);
   void shutdown ();

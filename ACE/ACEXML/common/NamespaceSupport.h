@@ -55,8 +55,11 @@ class ACEXML_Export ACEXML_Namespace_Context_Stack
 {
 public:
   ACEXML_Namespace_Context_Stack ();
-
   ~ACEXML_Namespace_Context_Stack ();
+  ACEXML_Namespace_Context_Stack (ACEXML_Namespace_Context_Stack const &) = delete;
+  ACEXML_Namespace_Context_Stack (ACEXML_Namespace_Context_Stack &&) = delete;
+  ACEXML_Namespace_Context_Stack &operator= (ACEXML_Namespace_Context_Stack const &) = delete;
+  ACEXML_Namespace_Context_Stack &operator= (ACEXML_Namespace_Context_Stack &&) = delete;
 
   /// Push the old namespace before entering into a new namespace scope.
   int push (ACEXML_NS_CONTEXT * old);
@@ -117,8 +120,11 @@ class ACEXML_Export ACEXML_NamespaceSupport
 {
 public:
   ACEXML_NamespaceSupport ();
-
   ~ACEXML_NamespaceSupport ();
+  ACEXML_NamespaceSupport (ACEXML_NamespaceSupport const &) = delete;
+  ACEXML_NamespaceSupport (ACEXML_NamespaceSupport &&) = delete;
+  ACEXML_NamespaceSupport &operator= (ACEXML_NamespaceSupport const &) = delete;
+  ACEXML_NamespaceSupport &operator= (ACEXML_NamespaceSupport &&) = delete;
 
   /**
    *  Initialize the namespace support object

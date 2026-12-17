@@ -45,6 +45,11 @@ class TAO_Adapter;
 class TAO_Export TAO_IIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_IIOP_Transport () = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport const &) = delete;
+  TAO_IIOP_Transport (TAO_IIOP_Transport &&) = delete;
+  TAO_IIOP_Transport &operator= (TAO_IIOP_Transport &&) = delete;
   TAO_IIOP_Transport (TAO_IIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
 
