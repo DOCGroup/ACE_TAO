@@ -172,7 +172,7 @@ ACE::HTBP::Outside_Squid_Filter::send_data_header (ssize_t data_len,
   ACE_OS::itoa (data_len,datalenstr,10);
   header += datalenstr;
   header += "\n\n";
-  ssize_t result = ch->ace_stream().send(header.c_str(),header.length());
+  ssize_t const result = ch->ace_stream().send(header.c_str(),header.length());
   ch->state(result == -1 ?
             ACE::HTBP::Channel::Closed : ACE::HTBP::Channel::Header_Sent);
   this->reset_http_code();

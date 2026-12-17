@@ -3,7 +3,7 @@
 #include "tao/OctetSeqC.h"
 #include <iostream>
 
-const IOP::ServiceId service_id = 0xdeed;
+constexpr IOP::ServiceId service_id = 0xdeed;
 const CORBA::Long allowed_gid[4] = { 9006, 9007, 9008 };
 char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
 

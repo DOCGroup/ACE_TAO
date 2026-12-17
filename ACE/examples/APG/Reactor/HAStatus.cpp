@@ -146,7 +146,7 @@ ClientService::open ()
 int
 ClientService::handle_input (ACE_HANDLE)
 {
-  const size_t INPUT_SIZE = 4096;
+  constexpr size_t INPUT_SIZE = 4096;
   char buffer[INPUT_SIZE];
   ssize_t recv_cnt, send_cnt;
 
@@ -177,7 +177,7 @@ ClientService::handle_input (ACE_HANDLE)
     static_cast<size_t> ((recv_cnt - send_cnt));
   ACE_NEW_RETURN (mb, ACE_Message_Block (remaining), -1);
   mb->copy (&buffer[send_cnt], remaining);
-  int output_off = this->output_queue_.is_empty ();
+  int const output_off = this->output_queue_.is_empty ();
   ACE_Time_Value nowait (ACE_OS::gettimeofday ());
   if (this->output_queue_.enqueue_tail (mb, std::addressof (nowait)) == -1)
     {
@@ -334,7 +334,7 @@ LogSwitcher::handle_exception (ACE_HANDLE)
 // Listing 11 code/ch07
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr port_to_listen ("HAStatus");
+  ACE_INET_Addr const port_to_listen ("HAStatus");
   ClientAcceptor acceptor;
   acceptor.reactor (ACE_Reactor::instance ());
   if (acceptor.open (port_to_listen) == -1)

@@ -62,20 +62,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            " (%P|%t) Panic: nil RootPOA\n"),
                           1);
 
-      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer (hello_impl);
+      PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (hello_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (hello.in ());
 

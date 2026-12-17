@@ -64,7 +64,7 @@ test_timeout ()
 
   ACE_Time_Value wait = ACE_OS::gettimeofday ();
 
-  ACE_Time_Value begin = wait;
+  ACE_Time_Value const begin = wait;
 
   wait.sec (wait.sec () + wait_secs);
 
@@ -78,7 +78,7 @@ test_timeout ()
           status = -1;
         }
     }
-  ACE_Time_Value wait_diff = ACE_OS::gettimeofday () - begin;
+  ACE_Time_Value const wait_diff = ACE_OS::gettimeofday () - begin;
 
   msecs_waited = wait_diff.msec ();
   msecs_expected = wait_secs * 1000;
@@ -162,7 +162,7 @@ worker (void *)
           }
           ACE_Time_Value diff = ACE_OS::gettimeofday ();
           diff = diff - tv;       // tv should have been reset to time acquired
-          long diff_msec = diff.msec ();
+          long const diff_msec = diff.msec ();
 
           if (diff_msec > ACE_ALLOWED_SLACK)
             {
@@ -221,7 +221,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->wait ();
 
-  size_t percent = (timeouts.value () * 100) / (n_workers * n_iterations);
+  size_t const percent = (timeouts.value () * 100) / (n_workers * n_iterations);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Worker threads timed out %B percent of the time\n"),

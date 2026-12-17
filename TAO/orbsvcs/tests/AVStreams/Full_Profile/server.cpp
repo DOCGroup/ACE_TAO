@@ -104,7 +104,7 @@ Server::init (int argc,
 
       mgr->activate ();
 
-      int result = this->parse_args (argc, argv);
+      int const result = this->parse_args (argc, argv);
       if (result == -1)
         ACE_ERROR_RETURN ((LM_ERROR,"parse args failed\n"),-1);
 

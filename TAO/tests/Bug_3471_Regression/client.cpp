@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             1);
         }
 
-      Test::ObjectSeq_var my_objs = hello->get_objects ();
+      Test::ObjectSeq_var const my_objs = hello->get_objects ();
 
       hello->shutdown ();
 

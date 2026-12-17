@@ -96,7 +96,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::power2bits (int n,
                                                         int min_bits,
                                                         int max_bits)
 {
-  int max = (1 << max_bits) - 1;
+  int const max = (1 << max_bits) - 1;
   if (n > max)
     return max_bits;
 
@@ -114,7 +114,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::power2bits (int n,
     return min_bits;
 
   // Which is nearest?
-  int a = (1 << i) - n;
+  int const a = (1 << i) - n;
   int b = (1 << (i - 1)) - n;
   if (b < 0)
     b = -b;
@@ -232,8 +232,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_i
     return nullptr;
 
   // Search the spoke where timer_id was originally scheduled
-  u_int spoke_mask = this->spoke_count_ - 1;
-  u_int start = timer_id & spoke_mask;
+  u_int const spoke_mask = this->spoke_count_ - 1;
+  u_int const start = timer_id & spoke_mask;
   ACE_Timer_Node_T<TYPE> *n = this->find_spoke_node (start, timer_id);
   if (n != nullptr)
     return n;
@@ -298,7 +298,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::calculate_spoke
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> long
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_int spoke)
 {
-  int cnt_bits = sizeof (long) * 8 - this->spoke_bits_;
+  int const cnt_bits = sizeof (long) * 8 - this->spoke_bits_;
   long max_cnt = ((long)1 << cnt_bits) - 1;
   if (spoke == this->spoke_count_)
     --max_cnt; // Because -1 is used as a special invalid timer_id.
@@ -371,8 +371,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i (TYPE const 
 
   if (n != nullptr)
     {
-      u_int spoke = calculate_spoke (future_time);
-      long id = generate_timer_id (spoke);
+      u_int const spoke = calculate_spoke (future_time);
+      long const id = generate_timer_id (spoke);
 
       //ACELIB_ERROR((LM_ERROR, "Scheduling %x spoke:%d id:%d\n", (long) n, spoke, id));
 
@@ -404,7 +404,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reschedule (ACE_Timer_N
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::reschedule");
   ACE_Time_Value const &expire = n->get_timer_value ();
-  u_int spoke = calculate_spoke (expire);
+  u_int const spoke = calculate_spoke (expire);
   this->schedule_i (n, spoke, expire);
 }
 
@@ -497,7 +497,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
   if (!this->is_empty ())
     {
       ACE_Timer_Node_T<TYPE>* first = this->get_first ();
-      ACE_Time_Value last = first->get_timer_value ();
+      ACE_Time_Value const last = first->get_timer_value ();
       int recalc = 0;
 
       for (u_int i = 0; i < this->spoke_count_; ++i)
@@ -576,9 +576,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
   ACE_Timer_Node_T<TYPE>* n = this->find_node (timer_id);
   if (n != nullptr)
     {
-      ACE_Time_Value last = n->get_timer_value ();
+      ACE_Time_Value const last = n->get_timer_value ();
 
-      int recalc = (this->get_first_i () == n);
+      int const recalc = (this->get_first_i () == n);
 
       // Call the close hooks.
       int cookie = 0;
@@ -640,7 +640,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
       ACE_Timer_Node_T<TYPE>* n = root->get_next ();
       if (n != root)
         {
-          ACE_Time_Value t = n->get_timer_value ();
+          ACE_Time_Value const t = n->get_timer_value ();
           if (t < last + this->wheel_time_)
             {
               this->earliest_spoke_ = spoke;
@@ -887,7 +887,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> void
 ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::goto_next (u_int start_spoke)
 {
   // Find the first non-empty entry.
-  u_int sc = this->timer_wheel_.spoke_count_;
+  u_int const sc = this->timer_wheel_.spoke_count_;
   for (u_int i = start_spoke; i < sc; ++i)
   {
     ACE_Timer_Node_T<TYPE>* root = this->timer_wheel_.spokes_[i];

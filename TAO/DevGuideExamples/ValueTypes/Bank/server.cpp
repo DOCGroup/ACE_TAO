@@ -109,7 +109,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         return 1;
 
       {
-        CORBA::ValueFactoryBase_var factory = new PersonFactory;
+        CORBA::ValueFactoryBase_var const factory = new PersonFactory;
         CORBA::String_var id = _tc_Person->id();
         orb->register_value_factory (id.in (), factory.in ());
       }

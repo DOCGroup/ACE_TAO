@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           corb->destroy ();
         }
 
-      CORBA::ULong errors = client_task.error_count () + server_task.error_count ();
+      CORBA::ULong const errors = client_task.error_count () + server_task.error_count ();
       if (errors == 0)
         {
           ACE_DEBUG((LM_DEBUG, "(%P|%t) test passed\n"));

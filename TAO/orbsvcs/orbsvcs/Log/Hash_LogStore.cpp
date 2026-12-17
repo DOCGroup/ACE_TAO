@@ -124,7 +124,7 @@ TAO_Hash_LogStore::remove (DsLogAdmin::LogId id)
 
   TAO_Hash_LogRecordStore *recordstore {};
 
-  int retval = this->hash_map_.unbind (id, recordstore);
+  int const retval = this->hash_map_.unbind (id, recordstore);
   if (retval == 0)
     {
       delete recordstore;

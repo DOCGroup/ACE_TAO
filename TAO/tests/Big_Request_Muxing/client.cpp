@@ -8,9 +8,9 @@ namespace
 {
   // There are 3 clients so the server should expect:
   // 3 * NUM_MSGS * NUM_THRDS total messages.
-  const int NUM_MSGS = 100;
-  const int NUM_THRDS = 2;
-  const int MSG_SIZE = 4096;
+  int constexpr NUM_MSGS = 100;
+  int constexpr NUM_THRDS = 2;
+  int constexpr MSG_SIZE = 4096;
 }
 
 int

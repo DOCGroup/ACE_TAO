@@ -211,7 +211,7 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
   Reference_Counted_Event_Handler *handler =
     new Reference_Counted_Event_Handler (events);
 
-  ACE_Event_Handler_var safe_handler (handler);
+  ACE_Event_Handler_var const safe_handler (handler);
 
   if (test_io)
     {
@@ -296,7 +296,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       Reference_Counted_Event_Handler *handler =
         new Reference_Counted_Event_Handler (events);
 
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
 
       result =
         reactor->register_handler (handler->pipe_.read_handle (),
@@ -314,7 +314,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
           reactor->handler (handler->pipe_.read_handle (),
                             ACE_Event_Handler::READ_MASK,
                             &result_handler);
-        ACE_Event_Handler_var safe_result_handler (result_handler);
+        ACE_Event_Handler_var const safe_result_handler (result_handler);
 
         if (result != 0)
           ACE_ERROR ((LM_ERROR,
@@ -334,7 +334,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
           reactor->handler (handler->pipe_.read_handle (),
                             ACE_Event_Handler::WRITE_MASK,
                             &result_handler);
-        ACE_Event_Handler_var safe_result_handler (result_handler);
+        ACE_Event_Handler_var const safe_result_handler (result_handler);
 
         if (result == 0)
           ACE_ERROR ((LM_ERROR,
@@ -357,7 +357,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       Reference_Counted_Event_Handler *handler =
         new Reference_Counted_Event_Handler (events);
 
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
 
       if (-1 == reactor->register_handler (handler->pipe_.read_handle (),
                                            handler,
@@ -383,7 +383,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       Reference_Counted_Event_Handler *handler =
         new Reference_Counted_Event_Handler (events);
 
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
 
       long timer_id =
         reactor->schedule_timer (handler,
@@ -406,7 +406,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       Reference_Counted_Event_Handler *handler =
         new Reference_Counted_Event_Handler (events);
 
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
 
       long timer_id =
         reactor->schedule_timer (handler,
@@ -619,7 +619,7 @@ simple_event_handler (ACE_Reactor *reactor)
           reactor->handler (handler.pipe_.read_handle (),
                             ACE_Event_Handler::READ_MASK,
                             &result_handler);
-        ACE_Event_Handler_var safe_result_handler (result_handler);
+        ACE_Event_Handler_var const safe_result_handler (result_handler);
         if (result != 0)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
@@ -638,7 +638,7 @@ simple_event_handler (ACE_Reactor *reactor)
           reactor->handler (handler.pipe_.read_handle (),
                             ACE_Event_Handler::WRITE_MASK,
                             &result_handler);
-        ACE_Event_Handler_var safe_result_handler (result_handler);
+        ACE_Event_Handler_var const safe_result_handler (result_handler);
         if (result != -1)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("line %l handler() suceeded but shouldn't\n")));
@@ -885,7 +885,7 @@ closed_in_upcall_event_handler (ACE_Reactor *reactor)
       Closed_In_Upcall_Event_Handler *handler {};
       ACE_NEW (handler, Closed_In_Upcall_Event_Handler (events));
 
-      ACE_Event_Handler_var safe_handler (handler);
+      ACE_Event_Handler_var const safe_handler (handler);
 
       ssize_t send_n_result =
         ACE::send_n (handler->pipe_.write_handle (),

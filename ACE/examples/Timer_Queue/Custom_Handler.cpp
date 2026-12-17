@@ -29,7 +29,7 @@ int
 Custom_Handler::on_timeout (ACE_Time_Value const &current_time,
                             void const *)
 {
-  ACE_Time_Value delay = current_time - this->expires_;
+  ACE_Time_Value const delay = current_time - this->expires_;
 
   // No need to protect this printf is always called from a Async safe
   // point.

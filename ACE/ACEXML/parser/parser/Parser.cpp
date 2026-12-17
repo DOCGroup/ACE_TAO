@@ -14,8 +14,8 @@
 #include "ace/OS_NS_strings.h"
 #include <memory>
 
-static const ACEXML_Char default_attribute_type[] = ACE_TEXT ("CDATA");
-static const ACEXML_Char empty_string[] = { 0 };
+static constexpr ACEXML_Char default_attribute_type[] = ACE_TEXT ("CDATA");
+static constexpr ACEXML_Char empty_string[] = { 0 };
 
 ACEXML_Char const
 ACEXML_Parser::simple_parsing_feature_[] = ACE_TEXT ("Simple");
@@ -608,7 +608,7 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
                                   ACEXML_Char *&systemId)
 {
   publicId = systemId = nullptr;
-  ACEXML_Char nextch = this->get ();
+  ACEXML_Char const nextch = this->get ();
   ACEXML_Char fwd = 0;
   switch (nextch)
     {
@@ -1017,7 +1017,7 @@ ACEXML_Parser::parse_cdata ()
       // Anything goes except the sequence "]]>".
       if (ch == ']' && this->peek() == ']')
         {
-          ACEXML_Char temp = ch;
+          ACEXML_Char const temp = ch;
           ch = this->get();
           if (ch == ']' && this->peek() == '>')
             {
@@ -1272,7 +1272,7 @@ int
 ACEXML_Parser::parse_defaultdecl ()
 {
   // DefaultDecl ::=  '#REQUIRED' | '#IMPLIED' | (('#FIXED' S)? AttValue)
-  ACEXML_Char nextch = this->peek ();
+  ACEXML_Char const nextch = this->peek ();
   ACEXML_Char *fixed_attr {};
   switch (nextch)
     {
@@ -1331,7 +1331,7 @@ ACEXML_Parser::parse_defaultdecl ()
 int
 ACEXML_Parser::parse_tokenized_type ()
 {
-  ACEXML_Char ch = this->get();
+  ACEXML_Char const ch = this->get();
   switch (ch)
     {
       case 'I':
@@ -1371,7 +1371,7 @@ ACEXML_Parser::parse_tokenized_type ()
       case 'E':               // ENTITY or ENTITIES
         if (this->parse_token (ACE_TEXT ("NTIT")) == 0)
           {
-            ACEXML_Char nextch = this->get ();
+            ACEXML_Char const nextch = this->get ();
             if (nextch == 'Y')
               {
                 // We have successfully identified the type of
@@ -1570,7 +1570,7 @@ ACEXML_Parser::parse_notation_decl ()
   // Gross hack but otherwise we need to go around a lot of loops to parse,
   // When the ExternalID starts with 'PUBLIC' we cannot distinguish a
   // PublicId from a ExternalID by looking using a one character read-ahead
-  ACEXML_ParserInt::ReferenceState temp = this->ref_state_;
+  ACEXML_ParserInt::ReferenceState const temp = this->ref_state_;
   this->ref_state_ = ACEXML_ParserInt::IN_NOTATION;
 
   this->parse_external_id (publicid, systemid);
@@ -1585,7 +1585,7 @@ ACEXML_Parser::parse_notation_decl ()
     }
   if (publicid)
     {
-      int retval = this->notations_.add_entity (notation, publicid);
+      int const retval = this->notations_.add_entity (notation, publicid);
       if (retval != 0 && !systemid && this->validate_)
         {
           this->fatal_error(ACE_TEXT ("Internal Parser Error"));
@@ -1628,7 +1628,7 @@ ACEXML_Parser::parse_element_decl ()
       this->fatal_error (ACE_TEXT ("Expecting a space between element name ")
                          ACE_TEXT ("and element definition"));
     }
-  ACEXML_Char nextch = this->peek();
+  ACEXML_Char const nextch = this->peek();
   switch (nextch)
     {
       case 'E':                   // EMPTY
@@ -1869,7 +1869,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
   if (ch != ';' || !more_digit)
     return -1;
   buf[i] = 0;
-  ACEXML_UCS4 sum = static_cast<ACEXML_UCS4> (ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10)));
+  ACEXML_UCS4 const sum = static_cast<ACEXML_UCS4> (ACE_OS::strtol (buf, nullptr, (hex ? 16 : 10)));
   // [WFC: Legal Character]
   if (!this->isChar (sum))
     return -1;
@@ -1915,7 +1915,7 @@ ACEXML_Parser::parse_reference_name ()
 int
 ACEXML_Parser::parse_attvalue (ACEXML_Char *&str)
 {
-  ACEXML_Char quote = this->get ();
+  ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   ACEXML_Char ch = this->get ();
@@ -2061,7 +2061,7 @@ ACEXML_Parser::parse_entity_reference ()
 
   // [WFC: No Recursion]
   ACEXML_Char *ref_name = replace;
-  int present = this->GE_reference_.insert (ref_name);
+  int const present = this->GE_reference_.insert (ref_name);
   if (present == 1 || present == -1)
     {
       while (this->GE_reference_.pop(ref_name) != -1)
@@ -2146,7 +2146,7 @@ ACEXML_Parser::parse_PE_reference ()
 
   // [WFC: No Recursion]
   ACEXML_Char *ref_name = replace;
-  int present = this->PE_reference_.insert (ref_name);
+  int const present = this->PE_reference_.insert (ref_name);
   if (present == 1 || present == -1)
     {
       while (this->PE_reference_.pop(ref_name) != -1)
@@ -2235,8 +2235,8 @@ ACEXML_Parser::parse_PE_reference ()
 int
 ACEXML_Parser::parse_entity_value (ACEXML_Char *&str)
 {
-  ACEXML_ParserInt::ReferenceState temp = this->ref_state_;
-  ACEXML_Char quote = this->get ();
+  ACEXML_ParserInt::ReferenceState const temp = this->ref_state_;
+  ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   ACEXML_Char ch = this->get ();
@@ -2328,13 +2328,13 @@ ACEXML_Parser::parse_nmtoken (ACEXML_Char ch)
 int
 ACEXML_Parser::parse_version_num (ACEXML_Char*& str)
 {
-  ACEXML_Char quote = this->get ();
+  ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   int numchars = 0;
   while (1)
     {
-      ACEXML_Char ch = this->get ();
+      ACEXML_Char const ch = this->get ();
       if (ch == quote && !numchars)
         return -1;
       else if (ch == quote)
@@ -2364,7 +2364,7 @@ ACEXML_Parser::parse_system_literal (ACEXML_Char*& str)
     return -1;
   while (1)
     {
-      ACEXML_Char ch = this->get ();
+      ACEXML_Char const ch = this->get ();
       if (ch == quote)
         {
           str = this->obstack_.freeze ();
@@ -2397,7 +2397,7 @@ ACEXML_Parser::parse_pubid_literal (ACEXML_Char*& str)
     return -1;
   while (1)
     {
-      ACEXML_Char ch = this->get ();
+      ACEXML_Char const ch = this->get ();
       if (ch == quote)
         {
           str = this->obstack_.freeze ();
@@ -2419,7 +2419,7 @@ ACEXML_Parser::parse_encname (ACEXML_Char*& str)
   int numchars = 0;
   while (1)
     {
-      ACEXML_Char ch = this->get ();
+      ACEXML_Char const ch = this->get ();
       if (ch == quote && !numchars)
         return -1;
       else if (ch == quote)
@@ -2447,13 +2447,13 @@ ACEXML_Parser::parse_encname (ACEXML_Char*& str)
 int
 ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
 {
-  ACEXML_Char quote = this->get ();
+  ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   int numchars = 0;
   while (1)
     {
-      ACEXML_Char ch = this->get ();
+      ACEXML_Char const ch = this->get ();
       if (ch == quote && numchars < 2)
         return -1;
       else if (ch == quote)
@@ -2800,7 +2800,7 @@ ACEXML_Parser::parse_comment ()
     // according to the spec, '--->' is not a valid closing comment
     // sequence. But we'll let it pass anyway.
     {
-      ACEXML_Char fwd = this->get ();
+      ACEXML_Char const fwd = this->get ();
       if ((fwd == '-' && state < 2) ||
           (fwd == '>' && state == 2))
         state += 1;

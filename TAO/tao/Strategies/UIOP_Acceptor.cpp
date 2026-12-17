@@ -63,7 +63,7 @@ TAO_UIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   if (this->base_acceptor_.acceptor ().get_local_addr (addr) == -1)
     return 0;
 
-  int count = mprofile.profile_count ();
+  int const count = mprofile.profile_count ();
   if ((mprofile.size () - count) < 1
       && mprofile.grow (count + 1) == -1)
     return -1;
@@ -220,7 +220,7 @@ TAO_UIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
   if (this->parse_options (options) == -1)
     return -1;
 
-  ACE_Auto_String_Free tempname (ACE_OS::tempnam (nullptr, "TAO"));
+  ACE_Auto_String_Free const tempname (ACE_OS::tempnam (nullptr, "TAO"));
 
   if (tempname.get () == nullptr)
     return -1;
@@ -395,7 +395,7 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  ACE_CString options (str);
+  ACE_CString const options (str);
 
   size_t const len = options.length ();
 
@@ -450,7 +450,7 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
                               -1);
 
           ACE_CString const name (opt.substring (0, slot));
-          ACE_CString value = opt.substring (slot + 1);
+          ACE_CString const value = opt.substring (slot + 1);
 
           begin = end + 1;
 

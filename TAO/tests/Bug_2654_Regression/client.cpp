@@ -104,8 +104,8 @@ Worker::svc ()
           }
           this->asynch_hello_->method (n);
 
-          ACE_Time_Value udelay (0, 400);
-          struct timespec ts = udelay;
+          ACE_Time_Value const udelay (0, 400);
+          struct timespec const ts = udelay;
           ACE_OS::nanosleep (&ts);
         }
       catch (CORBA::Exception const &ex)

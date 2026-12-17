@@ -17,7 +17,7 @@ void
 Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  CORBA::String_var orb_id = info->orb_id ();
+  CORBA::String_var const orb_id = info->orb_id ();
 
   CORBA::StringSeq_var args = info->arguments ();
 

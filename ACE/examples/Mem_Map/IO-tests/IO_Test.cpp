@@ -33,8 +33,8 @@ Slow_Read_Write_Test::run_test (int iterations,
                                 FILE *input_fp,
                                 FILE *output_fp)
 {
-  ACE_HANDLE ifd = ACE_OS::fileno (input_fp);
-  ACE_HANDLE ofd = ACE_OS::fileno (output_fp);
+  ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
+  ACE_HANDLE const ofd = ACE_OS::fileno (output_fp);
 
   this->tm_.start ();
 
@@ -91,7 +91,7 @@ Block_Read_Write_Test::run_test (int iterations,
                                  FILE *input_fp,
                                  FILE *output_fp)
 {
-  ACE_HANDLE ifd = ACE_OS::fileno (input_fp);
+  ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
   ACE_HANDLE ofd = ACE_OS::fileno (output_fp);
 
   this->tm_.start ();

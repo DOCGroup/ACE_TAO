@@ -746,7 +746,7 @@ operator () (TAO_DynSequence_i& dyn_any,
   int return_value = 0;
   try
     {
-    CORBA::Boolean value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
+    CORBA::Boolean const value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
       return_value = (value == element);
     }
   catch (CORBA::Exception const&){}

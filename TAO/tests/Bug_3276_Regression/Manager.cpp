@@ -42,8 +42,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       manager.activate_servant ();
 
-      CORBA::ORB_var orb = manager.orb ();
-      CORBA::Object_var server_ref = manager.server ();
+      CORBA::ORB_var const orb = manager.orb ();
+      CORBA::Object_var const server_ref = manager.server ();
 
       CORBA::String_var ior =
         orb->object_to_string (server_ref.in ());
@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // this is only to shutdown the manager afterwards
       Simple_Server_i server_impl (orb.in ());
 
-      Simple_Server_var server = server_impl._this ();
+      Simple_Server_var const server = server_impl._this ();
 
       ior =
         orb->object_to_string (server.in ());

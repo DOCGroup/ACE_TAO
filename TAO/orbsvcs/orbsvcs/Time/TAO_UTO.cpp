@@ -74,7 +74,7 @@ CosTime::TimeComparison
 TAO_UTO::compare_time (CosTime::ComparisonType comparison_type,
                        CosTime::UTO_ptr uto)
 {
-  TimeBase::TimeT uto_time = uto->time ();
+  TimeBase::TimeT const uto_time = uto->time ();
 
   TimeBase::InaccuracyT this_inaccuracy =
     this->inaccuracy ();
@@ -136,7 +136,7 @@ TAO_UTO::time_to_interval (CosTime::UTO_ptr uto)
 
   try
     {
-      TimeBase::TimeT uto_time = uto->time ();
+      TimeBase::TimeT const uto_time = uto->time ();
 
       if (this->time () > uto_time)
         {

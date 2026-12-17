@@ -181,7 +181,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
   // <ACE_Message_Queue> and ask the <ACE_Reactor> to inform us (via
   // <handle_output>) when it is possible to try again.
 
-  ssize_t n = this->send (mb);
+  ssize_t const n = this->send (mb);
 
   if (n == -1)
     // -1 is returned only when things have really gone wrong (i.e.,

@@ -58,9 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var merged_ior =
         orb_->object_to_string (merged.in ());
 
-      CORBA::ULong count1 = iorm->get_profile_count (iors [0]);
+      CORBA::ULong const count1 = iorm->get_profile_count (iors [0]);
 
-      CORBA::ULong count2 = iorm->get_profile_count (iors [1]);
+      CORBA::ULong const count2 = iorm->get_profile_count (iors [1]);
 
       CORBA::ULong count = iorm->get_profile_count (merged.in ());
 

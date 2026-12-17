@@ -8,7 +8,7 @@
 #include "ace/UUID.h"
 #include "ace/Arg_Shifter.h"
 
-static const char the_prefix[] = "uipmc";
+static constexpr char the_prefix[] = "uipmc";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

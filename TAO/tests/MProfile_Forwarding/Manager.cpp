@@ -122,7 +122,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
   policies[3] =
     root_poa_var->create_servant_retention_policy (PortableServer::NON_RETAIN);
 
-  ACE_CString name = "newPOA";
+  ACE_CString const name = "newPOA";
 
   new_poa_var_ =
     root_poa_var->create_POA (name.c_str (),
@@ -134,7 +134,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
        i < policies.length ();
        ++i)
     {
-      CORBA::Policy_ptr policy = policies[i];
+      CORBA::Policy_ptr const policy = policies[i];
       policy->destroy ();
     }
 

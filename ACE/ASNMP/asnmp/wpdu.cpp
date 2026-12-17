@@ -174,7 +174,7 @@ int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
   char localHostName[MAXHOSTNAMELEN];
   Snmp::get_host_name(localHostName, MAXHOSTNAMELEN);
   if (std::strlen (localHostName) > 0) {
-    GenAddress addr(localHostName);
+    GenAddress const addr(localHostName);
     OctetStr octet;
     addr.to_octet(octet);
     ACE_OS::memcpy(&(raw_pdu->agent_addr.sin_addr),
@@ -437,7 +437,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // timeticks
     case sNMP_SYNTAX_TIMETICKS:
     {
-       TimeTicks timeticks( (unsigned long) *(vp->val.integer));
+       TimeTicks const timeticks( (unsigned long) *(vp->val.integer));
        tempvb.set_value( timeticks);
     }
     break;
@@ -445,7 +445,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // Gauge32
     case sNMP_SYNTAX_GAUGE32:
     {
-       Gauge32 gauge32( (unsigned long) *(vp->val.integer));
+       Gauge32 const gauge32( (unsigned long) *(vp->val.integer));
        tempvb.set_value( gauge32);
     }
     break;
@@ -453,7 +453,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // 32 bit counter
     case sNMP_SYNTAX_CNTR32:
     {
-        Counter32 counter32( (unsigned long) *(vp->val.integer));
+        Counter32 const counter32( (unsigned long) *(vp->val.integer));
        tempvb.set_value( counter32);
       }
     break;
@@ -467,7 +467,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
                         vp->val.string[1],
                         vp->val.string[2],
                         vp->val.string[3]);
-       IpAddress ipaddress( buffer);
+       IpAddress const ipaddress( buffer);
        tempvb.set_value( ipaddress);
     }
     break;
@@ -475,7 +475,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // 32 bit integer
     case sNMP_SYNTAX_INT:
     {
-       SnmpInt32 int32( (long) *(vp->val.integer));
+       SnmpInt32 const int32( (long) *(vp->val.integer));
       tempvb.set_value( int32);
     }
     break;
@@ -483,7 +483,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // 32 bit unsigned integer
     case sNMP_SYNTAX_UINT32:
     {
-      SnmpUInt32 uint32( (unsigned long) *(vp->val.integer));
+      SnmpUInt32 const uint32( (unsigned long) *(vp->val.integer));
       tempvb.set_value( uint32);
     }
      break;
