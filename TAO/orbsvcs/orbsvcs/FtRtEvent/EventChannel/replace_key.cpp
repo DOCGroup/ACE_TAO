@@ -18,8 +18,8 @@ void replace_key(char* ior, char* end_ior,
   ACE_ASSERT(keylen == newkey.length());
 
   char* pos = ior;
-  char const* oldkey_begin = (char const*)oldkey.get_buffer();
-  char const *oldkey_end = oldkey_begin + keylen;
+  char const* oldkey_begin = reinterpret_cast<char const *> (oldkey.get_buffer());
+  char const* oldkey_end = oldkey_begin + keylen;
 
   while ((pos = std::search(pos, end_ior,oldkey_begin, oldkey_end)) != end_ior) {
     ACE_OS::memcpy(pos, newkey.get_buffer(), keylen);

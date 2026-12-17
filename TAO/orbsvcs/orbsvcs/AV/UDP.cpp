@@ -127,12 +127,12 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
       if(dscp_flag || ecn)
         {
           int tos;
-          tos = (int)(dscp << 2);
+          tos = static_cast<int> (dscp << 2);
           if(ecn)
             {
               tos |= ecn;
             }
-          ret = sock_dgram_.set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , (int)sizeof(tos));
+          ret = sock_dgram_.set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , static_cast<int> (sizeof(tos)));
 
           if(TAO_debug_level > 1)
             {

@@ -12,7 +12,7 @@ int
 TeraSS_State_READ::service (JAWS_Event_Completer *ec, void *data)
 {
   // Recover state.
-  TeraSS_Data *tdata = (TeraSS_Data *) data;
+  TeraSS_Data *tdata = static_cast<TeraSS_Data *> (data);
 
   // Read until we see a newline.
   JAWS_IO::instance ()->recv (tdata->peer ().get_handle (), std::addressof (tdata->mb ()), ec);

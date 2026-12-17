@@ -311,7 +311,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
       // for this implementation the HANDLE we receive the message on
       // is considered the "address."  A "real" application would want
       // to do something more sophisticated.
-      *(ACE_HANDLE *) hb->rd_ptr () = this->get_handle ();
+      *reinterpret_cast<ACE_HANDLE *> (hb->rd_ptr ()) = this->get_handle ();
 
       // Third, update the write pointer in the header block.
       hb->wr_ptr (sizeof (ACE_HANDLE));
@@ -350,7 +350,7 @@ Peer_Router::context () const
 int
 Peer_Router::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = (ACE_IO_Cntl_Msg *) mb->rd_ptr ();
+  ACE_IO_Cntl_Msg *ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())

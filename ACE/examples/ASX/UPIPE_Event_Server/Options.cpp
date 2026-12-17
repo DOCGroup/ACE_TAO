@@ -57,22 +57,22 @@ void Options::print_results ()
                       "%8d = involuntary context switches\n"
                       "%8d = system calls\n"
                       "%8d = chars read/written\n",
-                      (int) rusage.pr_lwpid,
-                      (int) rusage.pr_count,
-                      (int) rusage.pr_minf,
-                      (int) rusage.pr_majf,
-                      (int) rusage.pr_inblk,
-                      (int) rusage.pr_oublk,
-                      (int) rusage.pr_msnd,
-                      (int) rusage.pr_mrcv,
-                      (int) rusage.pr_sigs,
-                      (int) rusage.pr_wtime.tv_sec, (int) rusage.pr_wtime.tv_nsec / 1000000,
-                      (int) rusage.pr_ltime.tv_sec, (int) rusage.pr_ltime.tv_nsec / 1000000,
-                      (int) rusage.pr_slptime.tv_sec, (int) rusage.pr_slptime.tv_nsec / 1000000,
-                      (int) rusage.pr_vctx,
-                      (int) rusage.pr_ictx,
-                      (int) rusage.pr_sysc,
-                      (int) rusage.pr_ioch);
+                      static_cast<int> (rusage.pr_lwpid),
+                      static_cast<int> (rusage.pr_count),
+                      static_cast<int> (rusage.pr_minf),
+                      static_cast<int> (rusage.pr_majf),
+                      static_cast<int> (rusage.pr_inblk),
+                      static_cast<int> (rusage.pr_oublk),
+                      static_cast<int> (rusage.pr_msnd),
+                      static_cast<int> (rusage.pr_mrcv),
+                      static_cast<int> (rusage.pr_sigs),
+                      static_cast<int> (rusage.pr_wtime.tv_sec), static_cast<int> (rusage.pr_wtime.tv_nsec) / 1000000,
+                      static_cast<int> (rusage.pr_ltime.tv_sec), static_cast<int> (rusage.pr_ltime.tv_nsec) / 1000000,
+                      static_cast<int> (rusage.pr_slptime.tv_sec), static_cast<int> (rusage.pr_slptime.tv_nsec) / 1000000,
+                      static_cast<int> (rusage.pr_vctx),
+                      static_cast<int> (rusage.pr_ictx),
+                      static_cast<int> (rusage.pr_sysc),
+                      static_cast<int> (rusage.pr_ioch));
     }
 #endif /* ACE_HAS_PRUSAGE_T */
 

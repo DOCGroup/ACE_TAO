@@ -34,7 +34,7 @@ ACE_INLINE char const *
 HTTP_Headers::header_token (int name) const
 {
   HTTP_Hdr_Node const **hn = this->header_nodes_->find (name);
-  return ((hn && *hn) ? (char const *)**hn : 0);
+  return ((hn && *hn) ? static_cast<char const *> (**hn) : 0);
 }
 
 ACE_INLINE char const *

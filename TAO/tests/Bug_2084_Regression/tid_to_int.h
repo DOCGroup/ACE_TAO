@@ -15,7 +15,7 @@ namespace
     thread_id_type operator() (ace_thread_id_type tid)
     {
       // We assume sizeof(thread_id_type) >= sizeof(ace_thread_id_type).
-      return (thread_id_type) (tid);
+      return static_cast<thread_id_type> (tid);
     }
   };
 
@@ -29,7 +29,7 @@ namespace
       intptr_t const tmp = reinterpret_cast<intptr_t> (tid);
 
       // We assume sizeof(thread_id_type) >= sizeof(ace_thread_id_type).
-      return (thread_id_type) tmp;
+      return static_cast<thread_id_type> (tmp);
     }
   };
 

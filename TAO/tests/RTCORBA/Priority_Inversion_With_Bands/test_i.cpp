@@ -44,7 +44,7 @@ test_i::method (CORBA::ULong work, char const *iteration)
 
   /// Get the lane attribute in TSS.
   TAO_Thread_Lane *lane =
-    (TAO_Thread_Lane *) tss->lane_;
+    static_cast<TAO_Thread_Lane *> (tss->lane_);
 
   RTCORBA::Priority current_priority =
     this->rt_current_->the_priority ();

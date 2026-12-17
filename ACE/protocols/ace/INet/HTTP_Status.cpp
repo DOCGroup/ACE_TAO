@@ -84,7 +84,7 @@ namespace ACE
 
     void Status::set_status(ACE_CString const& status)
       {
-        Code istat = (Code)ACE_OS::atoi (status.c_str ());
+        Code istat = static_cast<Code> (ACE_OS::atoi (status.c_str ()));
         if (istat == HTTP_NONE || get_reason (istat) == HTTP_REASON_UNKNOWN)
           {
             this->code_ = INVALID;

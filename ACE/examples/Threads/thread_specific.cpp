@@ -205,7 +205,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->wait ();
 #else
-  worker ((void *) count);
+  worker (reinterpret_cast<void *> (count));
 #endif /* ACE_HAS_THREADS */
   return 0;
 }

@@ -310,7 +310,7 @@ ACE_DLList<T>::get (T *&item, size_t index)
   ACE_DLList_Node *node;
   int result = ACE_DLList_Base::get (node, index);
   if (result != -1)
-    item = (T *) node->item_;
+    item = static_cast<T *> (node->item_);
   return result;
 }
 
@@ -378,7 +378,7 @@ ACE_DLList_Iterator<T>::next (T *&ptr)
   ACE_DLList_Node *temp =
     ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::next ();
   if (temp)
-    ptr = (T *) temp->item_;
+    ptr = static_cast<T *> (temp->item_);
   return temp ? 1 : 0;
 }
 
@@ -386,7 +386,7 @@ template <class T> ACE_INLINE T *
 ACE_DLList_Iterator<T>::next () const
 {
   ACE_DLList_Node *temp = ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::next ();
-  return (T *) (temp ? temp->item_ : 0);
+  return static_cast<T *> (temp ? temp->item_ : 0);
 }
 
 template <class T> ACE_INLINE int
@@ -440,7 +440,7 @@ ACE_DLList_Reverse_Iterator<T>::next (T *&ptr)
     {
       return 0;
     }
-  ptr = (T *) temp->item_;
+  ptr = static_cast<T *> (temp->item_);
   return 1;
 }
 
@@ -448,7 +448,7 @@ template <class T> ACE_INLINE T *
 ACE_DLList_Reverse_Iterator<T>::next () const
 {
   ACE_DLList_Node *temp = ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::next ();
-  return (T *) (temp ? temp->item_ : 0);
+  return static_cast<T *> (temp ? temp->item_ : 0);
 }
 
 template <class T> ACE_INLINE void

@@ -116,7 +116,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
         {
           len = remote_addr->get_size ();
           len_ptr = &len;
-          addr = (sockaddr *) remote_addr->get_addr ();
+          addr = static_cast<sockaddr *> (remote_addr->get_addr ());
         }
 
       do
@@ -212,7 +212,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
         error = 1;
     }
   else if (ACE_OS::bind (this->get_handle (),
-                         (sockaddr *) local_sap.get_addr (),
+                         static_cast<sockaddr *> (local_sap.get_addr ()),
                          local_sap.get_size ()) == -1)
     error = 1;
 
@@ -405,7 +405,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
         }
     }
   else if (ACE_OS::bind (this->get_handle (),
-                         (sockaddr *) local_sap.get_addr (),
+                         static_cast<sockaddr *> (local_sap.get_addr ()),
                          local_sap.get_size ()) == -1)
     error = 1;
 

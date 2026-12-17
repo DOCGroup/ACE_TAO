@@ -362,7 +362,7 @@ Activator_Options::load_registry_options ()
   DWORD tmpint = 0;
   sz = sizeof(tmpint);
   err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("NotifyImR"), 0, &type,
-    (LPBYTE) &tmpint , &sz);
+    reinterpret_cast<LPBYTE> (&tmpint) , &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
