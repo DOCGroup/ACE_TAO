@@ -516,7 +516,6 @@ ACE_Object_Manager::get_singleton_lock (ACE_Null_Mutex *&lock)
         }
     }
   else
-    // Use the Object_Manager's preallocated lock.
     {
       // Use the Object_Manager's preallocated lock.
       lock = ACE_Managed_Object<ACE_Null_Mutex>::get_preallocated_object
