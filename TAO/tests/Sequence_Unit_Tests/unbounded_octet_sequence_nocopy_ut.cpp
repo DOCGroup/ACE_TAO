@@ -479,6 +479,23 @@ struct Tester
     tested_sequence a (8, mb.get ());
     CHECK_EQUAL(CORBA::Octet( 't'), a[0]);
     CHECK_EQUAL(CORBA::Octet( 'g'), a[6]);
+    tested_sequence copy (a);
+    CHECK_EQUAL (a.length (), copy.length ());
+    CHECK_EQUAL (a.maximum (), copy.maximum ());
+    CHECK (copy == a);
+    copy[0] = 'T';
+    CHECK_EQUAL (CORBA::Octet ('t'), a[0]);
+
+    ACE_Message_Block borrowed (mb->data_block (), ACE_Message_Block::DONT_DELETE);
+    borrowed.wr_ptr (mb->length ());
+    borrowed.rd_ptr (1);
+    tested_sequence detached (3, &borrowed);
+    CHECK_EQUAL (CORBA::Octet ('e'), detached[0]);
+    detached[0] = 'E';
+    CHECK_EQUAL ('e', *borrowed.rd_ptr ());
+    tested_sequence detached_copy (detached);
+    CHECK (detached_copy == detached);
+
     ACE_Message_Block * const retained_mb = a.mb ();
     tested_sequence moved (std::move (a));
     CHECK_EQUAL (retained_mb, moved.mb ());
