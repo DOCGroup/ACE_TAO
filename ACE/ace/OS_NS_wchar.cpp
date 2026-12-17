@@ -52,14 +52,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCAT)
 wchar_t *
-ACE_OS::wcscat_emulation (wchar_t *destination,
-                          const wchar_t *source)
+ACE_OS::wcscat_emulation (wchar_t *destination, wchar_t const *source)
 {
-  wchar_t *save = destination;
-
-  for (; *destination; ++destination);
-  while ((*destination++ = *source++));
-  return save;
+  ACE_OS::strcpy (destination + ACE_OS::strlen (destination), source);
+  return destination;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCAT */
 
@@ -100,13 +96,15 @@ ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCPY)
 wchar_t *
-ACE_OS::wcscpy_emulation (wchar_t *destination,
-                          const wchar_t *source)
+ACE_OS::wcscpy_emulation (wchar_t *destination, wchar_t const *source)
 {
-  wchar_t *save = destination;
-
-  for (; (*destination = *source); ++source, ++destination);
-  return save;
+  wchar_t *out = destination;
+  while (*source != L'\0')
+    {
+      *out++ = *source++;
+    }
+  *out = L'\0';
+  return destination;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCPY */
 
