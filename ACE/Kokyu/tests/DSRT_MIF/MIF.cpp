@@ -82,7 +82,7 @@ int MyTask::svc ()
 
   barrier_.wait ();
 
-  long prime_number = 9619899;
+  long const prime_number = 9619899;
 
   ACE_High_Res_Timer timer;
   ACE_Time_Value elapsed_time;

@@ -410,7 +410,7 @@ TAO_DIOP_Profile::to_string () const
         {
           // Don't publish scopeid if included.
           ACE_CString tmp (endp->host ());
-          ACE_CString::size_type pos = tmp.find ('%');
+          ACE_CString::size_type const pos = tmp.find ('%');
           if (pos != ACE_CString::npos)
             {
               tmp = tmp.substr (0, pos + 1);
@@ -516,7 +516,7 @@ TAO_DIOP_Profile::encode_endpoints ()
         {
           // Don't publish scopeid if included.
           ACE_CString tmp (endpoint->host ());
-          ACE_CString::size_type pos = tmp.find ('%');
+          ACE_CString::size_type const pos = tmp.find ('%');
           if (pos != ACE_CString::npos)
             {
               tmp = tmp.substr (0, pos + 1);

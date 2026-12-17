@@ -108,7 +108,7 @@ TAO_Notify_ProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
               ps = CosNotifyComm::PushSupplier::_unchecked_narrow(obj.in());
             }
           // minor hack: suppress generating subscription updates during reload.
-          bool save_updates = this->updates_off_;
+          bool const save_updates = this->updates_off_;
           this->updates_off_ = true;
           this->connect_any_push_supplier(ps.in());
           this->updates_off_ = save_updates;

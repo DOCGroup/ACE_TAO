@@ -29,7 +29,7 @@ client (void *arg)
   ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr, peer_addr;
   ACE_SOCK_Dgram cli_dgram;
-  ACE_Time_Value timeout (1);
+  ACE_Time_Value const timeout (1);
 
   ACE_TCHAR buf[20];
   ACE_TCHAR hostname_string[100];

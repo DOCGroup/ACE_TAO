@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         rp->activate_object (bogus_impl);
 
-      CORBA::Object_var object = rp->id_to_reference (id.in ());
+      CORBA::Object_var const object = rp->id_to_reference (id.in ());
 
       Test::bogus_var b = Test::bogus::_narrow (object.in ());
       CORBA::String_var ior =

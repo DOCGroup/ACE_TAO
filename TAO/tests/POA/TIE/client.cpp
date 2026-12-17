@@ -75,7 +75,7 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
       elapsed_time.user_time /= iterations;
       elapsed_time.system_time /= iterations;
 
-      double tmp = 1000 / elapsed_time.real_time;
+      double const tmp = 1000 / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\treal_time\t = %0.06f ms,\n"
@@ -105,7 +105,7 @@ public:
         CORBA::Object_var object = orb->string_to_object (IOR);
 
         // Try to narrow the object reference to a reference.
-        T_var test = T::_narrow (object.in ());
+        T_var const test = T::_narrow (object.in ());
 
         ACE_Profile_Timer timer;
         ACE_Profile_Timer::ACE_Elapsed_Time elapsed_time;

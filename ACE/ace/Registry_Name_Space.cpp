@@ -54,7 +54,7 @@ ACE_Registry_Name_Space::bind (ACE_NS_WString const &name,
   ACE_WSTRING_TYPE const *data = value.fast_rep ();
 
   // Size
-  size_t size = value.length () * sizeof (ACE_WSTRING_TYPE);
+  size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
   ACE_Registry::Object object ((void *) data,
@@ -81,7 +81,7 @@ ACE_Registry_Name_Space::rebind (ACE_NS_WString const &name,
   ACE_WSTRING_TYPE const *data = value.fast_rep ();
 
   // Size
-  size_t size = value.length () * sizeof (ACE_WSTRING_TYPE);
+  size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
   ACE_Registry::Object object ((void *) data,

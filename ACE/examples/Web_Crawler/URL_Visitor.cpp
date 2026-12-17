@@ -89,7 +89,7 @@ HTTP_Header_Processing_Strategy::execute ()
         {
           if (line.find ("text/html") != ACE_CString::npos)
             {
-              ACE_CString url_content_type("text/html");
+              ACE_CString const url_content_type("text/html");
               this->url_.content_type (url_content_type);
             }
         }
@@ -307,7 +307,7 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
 
   // See if we can get connected and send the GET request via the
   // <HTTP_URL>.
-  int result = url.send_request ();
+  int const result = url.send_request ();
   if (result == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -346,7 +346,7 @@ URL_Validation_Visitor::destroy ()
 int
 URL_Validation_Visitor::visit (HTTP_URL &http_url)
 {
-  int result = this->in_cache (http_url.url_addr ());
+  int const result = this->in_cache (http_url.url_addr ());
   if (result == 0)
     {
       Auto_Destroyer <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
@@ -369,7 +369,7 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
                            "%p\n",
                            "make_header_strategy"),
                           -1);
-      int phs_result = phs->execute ();
+      int const phs_result = phs->execute ();
       if (phs_result == -1)
         ACE_DEBUG ((LM_DEBUG,
                     "Invalid "));
@@ -489,7 +489,7 @@ URL_Download_Visitor::make_visitation_strategy_factory (URL &url)
   // <HTTP_URL>.
   while (1)
     {
-      int retval = url.send_request ();
+      int const retval = url.send_request ();
       if (retval != -1)
       {
         break;

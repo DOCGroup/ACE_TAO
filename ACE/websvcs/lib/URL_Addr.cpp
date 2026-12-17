@@ -319,7 +319,7 @@ path_copy (const ACE_TCHAR *begin,
   // previous '/'
   for (; *src != 0; ++src)
     {
-      ACE_TCHAR c = *src;
+      ACE_TCHAR const c = *src;
 
       switch (c)
         {
@@ -526,7 +526,7 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
                               ACE_TEXT ("http://"));
   if (flags == 0)
     {
-      ACE_INET_Addr inet = this->get_inet_address ();
+      ACE_INET_Addr const inet = this->get_inet_address ();
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, inet.get_host_addr ());
     }
   else
@@ -720,7 +720,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
 
   if (flags == 0)
     {
-      ACE_INET_Addr inet = this->get_inet_address ();
+      ACE_INET_Addr const inet = this->get_inet_address ();
       n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, inet.get_host_addr ());
     }
   else

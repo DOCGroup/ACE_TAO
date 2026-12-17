@@ -4,7 +4,7 @@
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_string.h"
 
-const IOP::ServiceId service_id = 0x08154711;
+constexpr IOP::ServiceId service_id = 0x08154711;
 const char * const request_msg = "TEST 0123456789 TEST";
 
 Echo_Client_Request_Interceptor::

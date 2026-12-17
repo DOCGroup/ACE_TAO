@@ -9,7 +9,7 @@
 #include "ace/OS_NS_sys_socket.h"
 
 const ssize_t Send_Size = 4*1024;
-const size_t Loops = 10;
+constexpr size_t Loops = 10;
 const size_t Total_Size = Send_Size * Loops;
 ACE_TCHAR const * remote_host {};
 ACE_TCHAR const * config_file {};

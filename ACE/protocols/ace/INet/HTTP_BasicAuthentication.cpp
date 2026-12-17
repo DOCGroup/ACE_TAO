@@ -36,7 +36,7 @@ namespace ACE
               std::unique_ptr<ACE_Byte[]> safe_buf (ACE_Base64::decode (reinterpret_cast<ACE_Byte const *> (info.c_str ()),
                                                                          std::addressof (out_len)));
               ACE_CString credentials ((char*)safe_buf.get (), out_len);
-              ACE_CString::size_type pos = credentials.find (':');
+              ACE_CString::size_type const pos = credentials.find (':');
               if (pos != ACE_CString::npos)
                 {
                   this->user_ = credentials.substr (0, pos);

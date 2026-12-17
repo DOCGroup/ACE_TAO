@@ -69,7 +69,7 @@ TAO_Profile::_incr_refcnt ()
 ACE_INLINE unsigned long
 TAO_Profile::_decr_refcnt ()
 {
-  unsigned long count = --this->refcount_;
+  unsigned long const count = --this->refcount_;
   if (count == 0)
     {
       // refcount is 0, so delete us!

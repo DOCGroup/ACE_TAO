@@ -18,8 +18,8 @@
 
 namespace
 {
-  const size_t N_THREADS = 20;
-  const size_t N_ITERATIONS = 100;
+  constexpr size_t N_THREADS = 20;
+  constexpr size_t N_ITERATIONS = 100;
 }
 
 class A_i : public virtual POA_A

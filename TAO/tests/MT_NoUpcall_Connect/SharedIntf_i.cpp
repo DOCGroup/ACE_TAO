@@ -31,7 +31,7 @@ Test_Idl_SharedIntf_i::do_upcall ()
    CORBA::PolicyManager_var policy_manager_ =
      CORBA::PolicyManager::_narrow (obj.in ());
 
-   TimeBase::TimeT timeout = 10000 * 100;
+   constexpr TimeBase::TimeT timeout = 10000 * 100;
 
    CORBA::Any any_orb;
    any_orb <<= timeout;

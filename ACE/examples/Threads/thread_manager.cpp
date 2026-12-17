@@ -43,8 +43,8 @@ worker (void *arg)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static const int DEFAULT_THREADS = ACE_DEFAULT_THREADS;
-static const intptr_t DEFAULT_ITERATIONS = 100000;
+static constexpr int DEFAULT_THREADS = ACE_DEFAULT_THREADS;
+static constexpr intptr_t DEFAULT_ITERATIONS = 100000;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -54,10 +54,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   daemon.open (argv[0]);
 
   // Register a signal handler.
-  ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGINT);
+  ACE_Sig_Action const sa ((ACE_SignalHandler) handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
-  int n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_THREADS;
+  int const n_threads = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_THREADS;
   intptr_t n_iterations =
     argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_ITERATIONS;
 

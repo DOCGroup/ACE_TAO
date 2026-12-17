@@ -75,7 +75,7 @@ TAO_DIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        CORBA::Short priority)
 {
   // Adding this->endpoint_count_ to the TAO_MProfile.
-  int count = mprofile.profile_count ();
+  int const count = mprofile.profile_count ();
   if ((mprofile.size () - count) < this->endpoint_count_
       && mprofile.grow (count + this->endpoint_count_) == -1)
     return -1;
@@ -461,7 +461,7 @@ TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
   // interface then the endpoint created on each interface will be on
   // the same port.  This is how a wildcard socket bind() is supposed
   // to work.
-  unsigned short port = address.get_port_number ();
+  unsigned short const port = address.get_port_number ();
   for (CORBA::ULong j = 0; j < this->endpoint_count_; ++j)
     this->addrs_[j].set_port_number (port, 1);
 
@@ -1032,7 +1032,7 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
         }
       else if (end != ACE_CString::npos)
         {
-          ACE_CString opt = options.substring (begin, end - begin);
+          ACE_CString const opt = options.substring (begin, end - begin);
 
           ACE_CString::size_type const slot = opt.find ("=");
 
@@ -1044,7 +1044,7 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
                                opt.c_str ()),
                               -1);
 
-          ACE_CString name = opt.substring (0, slot);
+          ACE_CString const name = opt.substring (0, slot);
           ACE_CString value = opt.substring (slot + 1);
 
           begin = end + 1;

@@ -35,7 +35,7 @@ TAO_EC_Timeout_Adapter::handle_timeout (ACE_Time_Value const & /* tv */,
       e.header.type = filter->type ();
       e.header.source = 0;
 
-      RtecEventComm::EventSet single_event (1, 1, &e, false);
+      RtecEventComm::EventSet const single_event (1, 1, &e, false);
 
       TAO_EC_QOS_Info qos_info = filter->qos_info ();
       filter->push_to_proxy (single_event,

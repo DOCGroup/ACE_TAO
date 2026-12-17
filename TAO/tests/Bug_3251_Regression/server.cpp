@@ -18,7 +18,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
 {
   int result = 0;
 #if !defined (ACE_LACKS_FORK)
-  ACE_Sig_Action sigUSR2 (ACE_SignalHandler (shutdown_func), SIGUSR2);
+  ACE_Sig_Action const sigUSR2 (ACE_SignalHandler (shutdown_func), SIGUSR2);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) SIGUSR2 shutdown handler installed\n")));
   ACE_UNUSED_ARG (sigUSR2);
 

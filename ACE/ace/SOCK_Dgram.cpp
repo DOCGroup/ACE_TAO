@@ -593,7 +593,7 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
   if (addr_family == AF_INET || addr_family == AF_UNSPEC)
 #   endif
     {
-      ACE_INET_Addr addr (static_cast<u_short> (0));
+      ACE_INET_Addr const addr (static_cast<u_short> (0));
       ip_mreq  send_mreq;
       if (this->make_multicast_ifaddr (&send_mreq, addr, net_if) == -1)
         {

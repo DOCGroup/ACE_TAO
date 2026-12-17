@@ -53,7 +53,7 @@ Client_Task::svc ()
       CORBA::PolicyCurrent_var policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
-      TimeBase::TimeT timeout_period = 10 * this->timeout_;
+      TimeBase::TimeT const timeout_period = 10 * this->timeout_;
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;
@@ -69,7 +69,7 @@ Client_Task::svc ()
 
       for (int i = 0; i != this->iterations_; ++i)
         {
-          int retval = this->one_iteration ();
+          int const retval = this->one_iteration ();
 
           if (retval == 1)
             ++successful_calls;
@@ -120,11 +120,11 @@ Client_Task::one_iteration ()
 {
   try
     {
-      ACE_Time_Value start = ACE_OS::gettimeofday ();
+      ACE_Time_Value const start = ACE_OS::gettimeofday ();
 
       this->sleep_service_->go_to_sleep (this->sleep_time_);
 
-      ACE_Time_Value end = ACE_OS::gettimeofday ();
+      ACE_Time_Value const end = ACE_OS::gettimeofday ();
 
       if (this->sleep_time_ > this->timeout_)
         {
@@ -136,16 +136,16 @@ Client_Task::one_iteration ()
           // requests accumulate, and the client always fails.
           CORBA::ULong remainder =
             this->sleep_time_ - this->timeout_;
-          ACE_Time_Value tv (0, remainder);
+          ACE_Time_Value const tv (0, remainder);
           ACE_OS::sleep (tv);
         }
 
       if (this->timeout_ > 0)
         {
-          CORBA::ULong max_milliseconds = this->timeout_ / 1000;
+          CORBA::ULong const max_milliseconds = this->timeout_ / 1000;
 
-          ACE_Time_Value elapsed = end - start;
-          CORBA::ULong elapsed_milliseconds = elapsed.msec ();
+          ACE_Time_Value const elapsed = end - start;
+          CORBA::ULong const elapsed_milliseconds = elapsed.msec ();
 
           if (elapsed_milliseconds > max_milliseconds)
             {

@@ -22,12 +22,12 @@
 #include "../IDL_Cubit/cubitC.h"
 
   // Some constants used below.
-const CORBA::ULong DEFAULT_LOOP_COUNT = 250;
+constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
 const char *DEFAULT_FACTORY_IOR = "ior00";
-const int SMALL_OCTET_SEQ_LENGTH = 16;
-const int LARGE_OCTET_SEQ_LENGTH = 4096;
-const int SMALL_LONG_SEQ_LENGTH = 4;
-const int LARGE_LONG_SEQ_LENGTH = 1024;
+constexpr int SMALL_OCTET_SEQ_LENGTH = 16;
+constexpr int LARGE_OCTET_SEQ_LENGTH = 4096;
+constexpr int SMALL_LONG_SEQ_LENGTH = 4;
+constexpr int LARGE_LONG_SEQ_LENGTH = 1024;
 const int NUMBER_OF_TESTS = 10;
 
 /**
@@ -365,7 +365,7 @@ DII_Cubit_Client::cube_short_dii ()
 
 
       CORBA::Short ret_short = 0;
-      CORBA::Short arg_short = -3;
+      CORBA::Short const arg_short = -3;
 
       // Add the short to the request arg list.
       req->add_in_arg () <<= arg_short;
@@ -404,7 +404,7 @@ DII_Cubit_Client::cube_long_dii ()
 
 
       CORBA::Long ret_long = 0;
-      CORBA::Long arg_long = -7;
+      CORBA::Long const arg_long = -7;
 
       // Add the long to the request arg list.
       req->add_in_arg () <<= arg_long;
@@ -443,7 +443,7 @@ DII_Cubit_Client::cube_octet_dii ()
 
 
       CORBA::Octet ret_octet = 0;
-      CORBA::Octet arg_octet = 5;
+      CORBA::Octet const arg_octet = 5;
 
       // Add the octet to the request arg list.
       CORBA::Any::from_octet from_arg_octet (arg_octet);

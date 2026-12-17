@@ -21,7 +21,7 @@ static ATOMIC_INT wait_count (zero);
 static int n_threads = 0;
 
 // Default number of tasks.
-static const int default_threads = ACE_DEFAULT_THREADS;
+static constexpr int default_threads = ACE_DEFAULT_THREADS;
 
 // Default number of times to run the test.
 static constexpr int default_iterations = 1000;

@@ -143,7 +143,7 @@ synchronous_signal_handler (void *)
     {
       // Block waiting for SIGINT, SIGTERM, or SIGHUP, depending on
       // whether we're the parent or child process.
-      int signr = ACE_OS::sigwait (sigset);
+      int const signr = ACE_OS::sigwait (sigset);
       if (signr == -1)
         {
           if (errno != EINTR)
@@ -187,7 +187,7 @@ asynchronous_signal_handler (void *)
 
   // Register the <handle_signal> method to process all the signals in
   // <sigset>.
-  ACE_Sig_Action sa (sigset, handle_signal_async);
+  ACE_Sig_Action const sa (sigset, handle_signal_async);
   ACE_UNUSED_ARG (sa);
 
   return ACE_THR_FUNC_RETURN_NULL;

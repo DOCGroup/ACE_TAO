@@ -83,7 +83,7 @@ Worker::svc ()
         PortableServer::ObjectId_var id =
           root_poa->activate_object (handler_impl);
 
-        CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+        CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
         // The servant var adopts the ACE_NEW_RETURN allocation until its upcalls finish.
         PortableServer::ServantBase_var auto_destroy (handler_impl);

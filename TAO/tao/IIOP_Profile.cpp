@@ -14,7 +14,7 @@
 #include <cstring>
 #include <memory>
 
-static const char the_prefix[] = "iiop";
+static constexpr char the_prefix[] = "iiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -507,7 +507,7 @@ TAO_IIOP_Profile::to_string () const
 #endif /* ACE_HAS_IPV6 */
     }
 
-  static const char digits [] = "0123456789";
+  static constexpr char digits [] = "0123456789";
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
@@ -655,7 +655,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
       IOP::TaggedComponent tagged_component;
       tagged_component.tag = IOP::TAG_ALTERNATE_IIOP_ADDRESS;
 
-      size_t length = out_cdr.total_length ();
+      size_t const length = out_cdr.total_length ();
       tagged_component.component_data.length
         (static_cast<CORBA::ULong>(length));
       CORBA::Octet *buf =

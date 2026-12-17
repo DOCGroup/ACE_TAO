@@ -351,7 +351,7 @@ ACE_High_Res_Timer::elapsed_time (struct timespec &elapsed_time) const
                                          global_scale_factor ());
 
   // Get just the microseconds (dropping any left over nanoseconds).
-  ACE_UINT32 useconds = (ACE_UINT32) (elapsed / global_scale_factor ());
+  ACE_UINT32 const useconds = (ACE_UINT32) (elapsed / global_scale_factor ());
 
   elapsed_time.tv_sec = (time_t) (useconds / ACE_ONE_SECOND_IN_USECS);
   // Transforms one second in microseconds into nanoseconds.
@@ -419,7 +419,7 @@ ACE_High_Res_Timer::print_ave (ACE_TCHAR const *str,
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t avg_nsecs = total_nanoseconds / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = total_nanoseconds / (ACE_UINT32) count;
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),
                         count,
@@ -461,7 +461,7 @@ ACE_High_Res_Timer::print_total (ACE_TCHAR const *str,
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t avg_nsecs = this->total_ / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = this->total_ / (ACE_UINT32) count;
 
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),

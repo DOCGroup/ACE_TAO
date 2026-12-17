@@ -17,7 +17,7 @@ namespace
 
 struct SupplierTask : ACE_Task_Base
 {
-  static const int N_ITERATIONS = 15;
+  static constexpr int N_ITERATIONS = 15;
 
   SupplierTask (CosEventChannelAdmin::ProxyPushConsumer_ptr ppc,
                 CORBA::ORB_ptr orb)
@@ -36,8 +36,8 @@ struct SupplierTask : ACE_Task_Base
   int svc () override
   {
     // Create an event (just a string in this case).
-    CORBA::String_var eventData = forty_bytes;
-    int delay_ms = 500;
+    CORBA::String_var const eventData = forty_bytes;
+    int const delay_ms = 500;
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Supplier starting...\n")));
 
@@ -50,7 +50,7 @@ struct SupplierTask : ACE_Task_Base
         // Now push the event to the consumer
         this->consumer_->push (any);
 
-        ACE_Time_Value event_delay (0, 1000 * delay_ms);
+        ACE_Time_Value const event_delay (0, 1000 * delay_ms);
         ACE_OS::sleep (event_delay);
       }
     this->orb_->shutdown ();
@@ -105,8 +105,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           obj = orb->resolve_initial_references ("RootPOA");
           PortableServer::POA_var poa =
             PortableServer::POA::_narrow (obj.in ());
-          PortableServer::ObjectId_var oid = poa->activate_object (std::addressof (servant));
-          CORBA::Object_var consumer_obj = poa->id_to_reference (oid.in ());
+          PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
+          CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
           CosEventComm::PushConsumer_var consumer =
             CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
@@ -124,7 +124,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumer connected\n")));
 
           // Activate the POA via its POAManager.
-          PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
+          PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
           poa_manager->activate ();
           servant.activate ();
         }
@@ -133,14 +133,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (supplier)
         {
           // The supplier will use its own ORB.
-          CORBA::String_var ec_str = orb->object_to_string (ec.in ());
+          CORBA::String_var const ec_str = orb->object_to_string (ec.in ());
 
           int no_args = 0;
           ACE_TCHAR **no_argv {};
           s_orb = CORBA::ORB_init (no_args, no_argv,
                                    "Supplier_pure_client_ORB");
 
-          CORBA::Object_var s_ec_obj = s_orb->string_to_object (ec_str.in ());
+          CORBA::Object_var const s_ec_obj = s_orb->string_to_object (ec_str.in ());
 
           CosEventChannelAdmin::EventChannel_var s_ec =
             CosEventChannelAdmin::EventChannel::_narrow (s_ec_obj.in ());

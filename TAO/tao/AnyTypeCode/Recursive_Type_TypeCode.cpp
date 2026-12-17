@@ -36,7 +36,7 @@ TAO::TypeCode::Recursive_Type<TypeCodeBase,
       // marshaling is done.
       //
       // Only reset the recursion flag at the top-level.
-      Reset flag (this->recursion_start_offset_);
+      Reset const flag (this->recursion_start_offset_);
 
       return this->TypeCodeBase::tao_marshal (cdr, offset);
     }
@@ -72,7 +72,7 @@ TAO::TypeCode::Recursive_Type<TypeCodeBase,
       // equality determination is done.
       //
       // Only reset the recursion flag at the top-level.
-      Reset flag (this->recursion_start_offset_);
+      Reset const flag (this->recursion_start_offset_);
 
       return this->TypeCodeBase::equal_i (tc);
     }
@@ -104,7 +104,7 @@ TAO::TypeCode::Recursive_Type<TypeCodeBase,
       // equivalence determination is done.
       //
       // Only reset the recursion flag at the top-level.
-      Reset flag (this->recursion_start_offset_);
+      Reset const flag (this->recursion_start_offset_);
 
       return this->TypeCodeBase::equivalent_i (tc);
     }

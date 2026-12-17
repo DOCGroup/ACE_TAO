@@ -123,8 +123,8 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_
   TP_Servant_State::HandleType servant_state =
                         this->get_servant_state(servant);
 
-  bool is_sync_with_server = server_request.sync_with_server();
-  bool is_synchronous      = server_request.response_expected();
+  bool const is_sync_with_server = server_request.sync_with_server();
+  bool const is_synchronous = server_request.response_expected();
 
   TP_Collocated_Synch_Request_Handle             synch_request;
   TP_Collocated_Synch_With_Server_Request_Handle synch_with_server_request;

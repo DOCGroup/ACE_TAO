@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (IOR);
 
       // Try to narrow the object reference to a <test> reference.
-      test_var test_object = test::_narrow (object.in ());
+      test_var const test_object = test::_narrow (object.in ());
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Sending a shutdown call..\n"));
       test_object->shutdown ();
