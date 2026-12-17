@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        "%p\n",
                        "send"),
                       -1);
-  else if (cc != (ssize_t) mmap.size ())
+  else if (cc != static_cast<ssize_t> (mmap.size ()))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "%p\n",
                        "Not all the contents of mmap file are sent."),

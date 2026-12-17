@@ -22,7 +22,7 @@ JAWS_FILE::mem_map (int length,
                     ACE_OFF_T offset,
                     LPSECURITY_ATTRIBUTES sa) const
 {
-  JAWS_FILE *mutable_this = (JAWS_FILE *) this;
+  JAWS_FILE *mutable_this = const_cast<JAWS_FILE *> (this);
   return mutable_this->mem_map (length, prot, share, addr, offset, sa);
 }
 

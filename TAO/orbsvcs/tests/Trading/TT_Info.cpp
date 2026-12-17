@@ -182,7 +182,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
           (*value) >>= str_seq;
 
           for (seq_length = str_seq->length (), i = 0; i < seq_length; i++)
-            ACE_DEBUG ((LM_DEBUG, "%C ", (char const *) (*str_seq)[i]));
+            ACE_DEBUG ((LM_DEBUG, "%C ", static_cast<char const *> ((*str_seq)[i])));
 
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }

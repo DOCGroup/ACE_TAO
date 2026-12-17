@@ -33,7 +33,7 @@ JAWS_FILE::mem_map (int length,
   if (this->can_map_ == 0)
     return 0;
 
-  JAWS_FILE *mutable_this = (JAWS_FILE *) this;
+  JAWS_FILE *mutable_this = const_cast<JAWS_FILE *> (this);
   return mutable_this->mem_map (length, prot, share, addr, offset, sa);
 }
 

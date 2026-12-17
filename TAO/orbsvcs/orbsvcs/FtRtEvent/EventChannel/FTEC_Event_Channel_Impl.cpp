@@ -399,7 +399,7 @@ void TAO_FTEC_Event_Channel_Impl::set_state (FTRT::State const & stat)
 {
   FtRtecEventChannelAdmin::EventChannelState state;
 
-  Safe_InputCDR cdr((char const*)stat.get_buffer(), stat.length());
+  Safe_InputCDR cdr(reinterpret_cast<char const *> (stat.get_buffer()), stat.length());
   cdr >> state;
 
   FtEventServiceInterceptor::instance()->set_state(state.cached_operation_results);
@@ -412,7 +412,7 @@ void TAO_FTEC_Event_Channel_Impl::set_update (FTRT::State const & s)
   FTRTEC::Replication_Service::instance()->check_validity();
 
   if (!Request_Context_Repository().is_executed_request()) {
-    Safe_InputCDR cdr((char const*)s.get_buffer(), s.length());
+    Safe_InputCDR cdr(reinterpret_cast<char const *> (s.get_buffer()), s.length());
 
     FtRtecEventChannelAdmin::Operation_var op(new FtRtecEventChannelAdmin::Operation);
     if (!(cdr >> *op)) {

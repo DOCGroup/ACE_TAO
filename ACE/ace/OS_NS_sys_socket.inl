@@ -427,8 +427,8 @@ ACE_OS::recvfrom (ACE_HANDLE handle,
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   DWORD bytes_recvd;
   DWORD the_flags = flags;
-  int result = ::WSARecvFrom ((SOCKET) handle,
-                              (WSABUF*)buffers,
+  int result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
+                              reinterpret_cast<WSABUF *> (buffers),
                               buffer_count,
                               &bytes_recvd,
                               &the_flags,
@@ -681,7 +681,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #elif defined (ACE_WIN32)
-  ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
+  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle),
                                  buf,
                                  static_cast<int> (len),
                                  flags,

@@ -137,7 +137,12 @@ FileImpl::Descriptor::fd ()
     PortableServer::ObjectId_to_string (oid1.in ());
 
   // Get the ACE_HANDLE from the string
-  return (ACE_HANDLE)(intptr_t)ACE_OS::atol (s.in ());
+  intptr_t const handle_value = ACE_OS::atol (s.in ());
+#if defined (ACE_WIN32)
+  return reinterpret_cast<ACE_HANDLE> (handle_value);
+#else
+  return static_cast<ACE_HANDLE> (handle_value);
+#endif
 }
 
 CORBA::Long
@@ -182,15 +187,15 @@ FileImpl::Descriptor::lseek (CORBA::ULong offset,
 {
   ACE_HANDLE file_descriptor = this->fd ();
 
-  CORBA::Long result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
+  CORBA::Long result = static_cast<CORBA::Long> (ACE_OS::lseek (file_descriptor,
                                                     offset,
-                                                    whence);
+                                                    whence));
   if (result == -1)
   {
     throw File::IOError ();
   }
 
-  return (CORBA::ULong) result;
+  return static_cast<CORBA::ULong> (result);
 }
 
 void

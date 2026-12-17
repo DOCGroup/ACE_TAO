@@ -198,7 +198,7 @@ int Vb::get_value (SnmpInt32 &i)
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_INT32 )) {
-     i = *((SnmpInt32 *) iv_vb_value_);
+     i = *(static_cast<SnmpInt32 *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -215,7 +215,7 @@ int Vb::get_value (SnmpUInt32 &u)
            syntax == sNMP_SYNTAX_TIMETICKS ||
            syntax == sNMP_SYNTAX_UINT32)
        {
-           u = *((SnmpUInt32 *) iv_vb_value_);
+           u = *(static_cast<SnmpUInt32 *> (iv_vb_value_));
            return SNMP_CLASS_SUCCESS;
        }
    }
@@ -231,7 +231,7 @@ int Vb::get_value (Gauge32 &g)
        iv_vb_value_->valid() &&
        ((iv_vb_value_->get_syntax() == sNMP_SYNTAX_GAUGE32) ||
             iv_vb_value_->get_syntax() == sNMP_SYNTAX_UINT32) ) {
-     g = *((Gauge32 *) iv_vb_value_);
+     g = *(static_cast<Gauge32 *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -243,7 +243,7 @@ int Vb::get_value (Counter32 &c)
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_CNTR32 )) {
-     c = *((Counter32 *) iv_vb_value_);
+     c = *(static_cast<Counter32 *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -267,7 +267,7 @@ int Vb::get_value (TimeTicks &t)
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_TIMETICKS )) {
-     t = *((TimeTicks *) iv_vb_value_);
+     t = *(static_cast<TimeTicks *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -279,7 +279,7 @@ int Vb::get_value (OctetStr &s)
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_OCTETS )) {
-     s = *((OctetStr *) iv_vb_value_);
+     s = *(static_cast<OctetStr *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -291,7 +291,7 @@ int Vb::get_value (Oid &s)
    if (iv_vb_value_ &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_OID )) {
-     s = *((Oid *) iv_vb_value_);
+     s = *(static_cast<Oid *> (iv_vb_value_));
      return SNMP_CLASS_SUCCESS;
    }
    else

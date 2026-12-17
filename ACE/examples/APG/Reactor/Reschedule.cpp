@@ -12,7 +12,7 @@ class MyTimerHandler : public ACE_Event_Handler
 public:
   int handle_timeout (ACE_Time_Value const &current_time, void const * = nullptr) override
   {
-    time_t epoch = ((timespec_t)current_time).tv_sec;
+    time_t epoch = (static_cast<timespec_t> (current_time)).tv_sec;
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("handle_timeout: %s"),
                 ACE_OS::ctime(&epoch)));

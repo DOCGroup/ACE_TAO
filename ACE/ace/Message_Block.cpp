@@ -224,7 +224,7 @@ ACE_Data_Block::size (size_t length)
       // We need to resize!
       char *buf {};
       ACE_ALLOCATOR_RETURN (buf,
-                            (char *) this->allocator_strategy_->malloc (length),
+                            static_cast<char *> (this->allocator_strategy_->malloc (length)),
                             -1);
 
       ACE_OS::memcpy (buf,
@@ -376,7 +376,7 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
   if (msg_data == nullptr)
     {
       ACE_ALLOCATOR (this->base_,
-                     (char *) this->allocator_strategy_->malloc (size));
+                     static_cast<char *> (this->allocator_strategy_->malloc (size)));
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
       (void) ACE_OS::memset (this->base_,
                              '\0',

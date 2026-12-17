@@ -1335,7 +1335,7 @@ ACE_POSIX_Asynch_Connect::connect_i (ACE_POSIX_Asynch_Connect_Result *result,
           ACE_OS::setsockopt (handle,
                               SOL_SOCKET,
                               SO_REUSEADDR,
-                              (char const*) &one,
+                              reinterpret_cast<char const *> (&one),
                               sizeof one) == -1 )
         {
           result->set_error (errno);
@@ -1495,7 +1495,7 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_OS::getsockopt (fd,
                       SOL_SOCKET,
                       SO_ERROR,
-                      (char*) &sockerror,
+                      reinterpret_cast<char *> (&sockerror),
                       &lsockerror);
 
   result->set_bytes_transferred (0);
@@ -2061,7 +2061,7 @@ ACE_POSIX_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
 sockaddr *
 ACE_POSIX_Asynch_Read_Dgram_Result::saddr () const
 {
-  return (sockaddr *) this->remote_address_->get_addr ();
+  return static_cast<sockaddr *> (this->remote_address_->get_addr ());
 }
 
 int

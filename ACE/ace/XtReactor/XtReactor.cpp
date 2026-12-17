@@ -330,8 +330,8 @@ ACE_XtReactor::synchronize_XtInput (ACE_HANDLE handle)
 
   // Finally, add input handler.
   (*XtID)->id_ = ::XtAppAddInput (this->context_,
-                                  (int) handle,
-                                  reinterpret_cast<XtPointer> (condition),
+                                  static_cast<int> (handle),
+                                  reinterpret_cast <XtPointer> (condition),
                                   InputCallbackProc,
                                   (XtPointer) this);
 }

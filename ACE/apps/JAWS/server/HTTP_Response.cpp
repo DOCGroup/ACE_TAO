@@ -210,7 +210,7 @@ HTTP_Response::normal_response ()
 
           if (mmapfile.map (ACE_TEXT ("jaws.auth")) != -1
               && auth != nullptr
-              && ACE_OS::strstr((char const *) mmapfile.addr (), auth) != 0)
+              && ACE_OS::strstr(static_cast<char const *> (mmapfile.addr ()), auth) != 0)
             this->io_.receive_file (this->request_.path (),
                                     this->request_.data (),
                                     this->request_.data_length (),

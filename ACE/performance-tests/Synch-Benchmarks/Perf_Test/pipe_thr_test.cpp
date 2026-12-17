@@ -44,7 +44,7 @@ Pipe_Thr_Test::init (int, ACE_TCHAR **)
 
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (Pipe_Thr_Test::reader),
-       (void *) this, performance_test_options.t_flags ()) == -1)
+       static_cast<void *> (this), performance_test_options.t_flags ()) == -1)
     ACE_OS::perror (ACE_TEXT("thr_create")), ACE_OS::exit (1);
 
   return 1;

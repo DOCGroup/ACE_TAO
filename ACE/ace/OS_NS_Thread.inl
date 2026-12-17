@@ -724,7 +724,7 @@ ACE_OS::recursive_mutex_init (ACE_recursive_thread_mutex_t *m,
   if (ACE_OS::thread_mutex_init (&m->nesting_mutex_, 0, name, arg) == -1)
     return -1;
   else if (ACE_OS::cond_init (&m->lock_available_,
-                              (short) USYNC_THREAD,
+                              static_cast<short> (USYNC_THREAD),
                               name,
                               0) == -1)
     return -1;
@@ -1486,9 +1486,9 @@ ACE_OS::sema_init (ACE_sema_t *s,
   int result = -1;
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
-                          (ACE_mutexattr_t *) arg) == 0
+                          static_cast<ACE_mutexattr_t *> (arg)) == 0
       && (attributes == 0 ?
-          ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
+          ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
     {
@@ -1688,9 +1688,9 @@ ACE_OS::sema_init (ACE_sema_t *s,
   int result = -1;
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
-                          (ACE_mutexattr_t *) arg) == 0
+                          static_cast<ACE_mutexattr_t *> (arg)) == 0
       && (attributes == 0 ?
-          ACE_OS::cond_init (&s->count_nonzero_, (short)type, name, arg) :
+          ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
     {
@@ -2729,7 +2729,7 @@ ACE_OS::thr_kill (ACE_thread_t thr_id, int signum)
   //FUZZ: enable check_for_lack_ACE_OS
 # elif defined (ACE_INTEGRITY)
   Error err;
-  ACE_OSCALL (::ExitTask (thr_id, (Value)signum), Error, err);
+  ACE_OSCALL (::ExitTask (thr_id, static_cast<Value> (signum)), Error, err);
   return err == Success ? 0 : -1;
 # else
   ACE_UNUSED_ARG (thr_id);
@@ -2750,7 +2750,7 @@ ACE_OS::thr_min_stack ()
 #if defined (ACE_HAS_THREADS)
 # if defined (ACE_HAS_PTHREADS)
 #   if defined (_SC_THREAD_STACK_MIN)
-  return (size_t) ACE_OS::sysconf (_SC_THREAD_STACK_MIN);
+  return static_cast<size_t> (ACE_OS::sysconf (_SC_THREAD_STACK_MIN));
 #   elif defined (PTHREAD_STACK_MIN)
   return PTHREAD_STACK_MIN;
 #   else

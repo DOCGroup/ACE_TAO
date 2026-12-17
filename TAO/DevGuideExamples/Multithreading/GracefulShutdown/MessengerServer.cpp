@@ -43,7 +43,7 @@ void MessengerServer::run (int seconds)
 {
   std::cout << "Running the ORB event loop for " << seconds
        << " seconds..." << std::endl;
-  ACE_Time_Value tv ((long)seconds, 0);
+  ACE_Time_Value tv (static_cast<long> (seconds), 0);
   orb_->run (tv);
   std::cout << "Finished running the ORB." << std::endl;
 }
@@ -73,7 +73,7 @@ void MessengerServer::schedule_shutdown_timer (int seconds)
   MessengerShutdownTimer * timer = new MessengerShutdownTimer (orb_.in());
 
   // Schedule the timer to shutdown the ORB, with no repeat.
-  ACE_Time_Value tv ((long)seconds, 0);
+  ACE_Time_Value tv (static_cast<long> (seconds), 0);
   std::cout << "Scheduling shutdown timer" << std::endl;
   orb_->orb_core ()->reactor ()->schedule_timer (
     timer, // handler : ACE_Event_Handler *

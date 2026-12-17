@@ -95,7 +95,7 @@ TAO_Tagged_Profile::unmarshall_object_key_i (TAO_InputCDR &input)
     {
       this->object_key_.replace (key_length,
                                  key_length,
-                                 (CORBA::Octet*)input.rd_ptr (),
+                                 reinterpret_cast<CORBA::Octet *> (input.rd_ptr ()),
                                  0);
       input.skip_bytes (key_length);
 

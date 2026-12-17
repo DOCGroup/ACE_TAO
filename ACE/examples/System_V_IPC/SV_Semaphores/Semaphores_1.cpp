@@ -61,7 +61,7 @@ child (char *shm)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  char *shm = (char *) alloc.malloc (27);
+  char *shm = static_cast<char *> (alloc.malloc (27));
 
   switch (ACE_OS::fork ())
     {
