@@ -135,6 +135,8 @@ private:
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Peer_Router (Peer_Router const &) = delete;
+  Peer_Router &operator= (Peer_Router const &) = delete;
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 
@@ -155,8 +157,6 @@ private:
   /// Non-owning context shared by the module's reader and writer.
   Peer_Router_Context *peer_router_context_ {};
 
-  Peer_Router (Peer_Router const &) = delete;
-  Peer_Router &operator= (Peer_Router const &) = delete;
 };
 
 #endif /* _PEER_ROUTER_H */

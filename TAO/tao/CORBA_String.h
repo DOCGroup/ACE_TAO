@@ -182,6 +182,8 @@ namespace TAO
 
     String_out (String_out<charT> const &) = default;
 
+    void operator= (typename s_traits::string_var const &) = delete;
+
     /// Assignment from a string_out.
     inline String_out &operator= (String_out<charT> const &s)
     {
@@ -218,9 +220,6 @@ namespace TAO
   private:
     /// Instance.
     character_type *&ptr_;
-
-    // Assignment from _var disallowed
-    void operator= (typename s_traits::string_var const &) = delete;
   };
 
   /**

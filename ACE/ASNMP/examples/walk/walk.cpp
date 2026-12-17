@@ -35,6 +35,7 @@
 class walkapp
 {
 public:
+  walkapp (walkapp const &) = delete;
   walkapp (walkapp &&) = delete;
   walkapp &operator= (walkapp const &) = delete;
   walkapp &operator= (walkapp &&) = delete;
@@ -44,8 +45,6 @@ public:
   static void usage ();           // operator help message
 
 private:
-  walkapp (walkapp const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

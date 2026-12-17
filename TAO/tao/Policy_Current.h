@@ -29,6 +29,10 @@ class TAO_Policy_Current
   , public ::CORBA::LocalObject
 {
 public:
+  TAO_Policy_Current (TAO_Policy_Current const &) = delete;
+  TAO_Policy_Current &operator= (TAO_Policy_Current const &) = delete;
+  TAO_Policy_Current (TAO_Policy_Current &&) = delete;
+  TAO_Policy_Current &operator= (TAO_Policy_Current &&) = delete;
   TAO_Policy_Current () = default;
 
   /// Obtain a single policy.
@@ -46,12 +50,6 @@ public:
 
   TAO_Policy_Current_Impl &implementation () const;
   TAO_Policy_Current_Impl &implementation (TAO_Policy_Current_Impl &);
-
-private:
-  TAO_Policy_Current (TAO_Policy_Current const &) = delete;
-  TAO_Policy_Current &operator= (TAO_Policy_Current const &) = delete;
-  TAO_Policy_Current (TAO_Policy_Current &&) = delete;
-  TAO_Policy_Current &operator= (TAO_Policy_Current &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

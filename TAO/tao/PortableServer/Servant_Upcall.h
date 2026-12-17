@@ -53,6 +53,9 @@ namespace TAO
     {
     public:
       Servant_Upcall (Servant_Upcall &&) = delete;
+      Servant_Upcall (Servant_Upcall const &) = delete;
+      void operator= (Servant_Upcall const &) = delete;
+      void operator= (Servant_Upcall &&) = delete;
       friend class ::TAO_RT_Collocation_Resolver;
 
       /**
@@ -216,11 +219,6 @@ namespace TAO
 
       /// Preinvoke data for the upcall.
       Pre_Invoke_State pre_invoke_state_;
-
-    private:
-      Servant_Upcall (Servant_Upcall const &) = delete;
-      void operator= (Servant_Upcall const &) = delete;
-      void operator= (Servant_Upcall &&) = delete;
     };
   }
 }

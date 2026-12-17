@@ -36,6 +36,10 @@ class TAO_Synch_Reply_Dispatcher;
 class TAO_Export TAO_Wait_Strategy
 {
 public:
+  TAO_Wait_Strategy (TAO_Wait_Strategy const &) = delete;
+  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy const &) = delete;
+  TAO_Wait_Strategy (TAO_Wait_Strategy &&) = delete;
+  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy &&) = delete;
   TAO_Wait_Strategy () = delete;
   explicit TAO_Wait_Strategy (TAO_Transport *transport);
   virtual ~TAO_Wait_Strategy () = default;
@@ -96,12 +100,6 @@ protected:
   /// above transport has been registered with the reactor or not. The
   /// default is false.
   bool is_registered_ {};
-
-private:
-  TAO_Wait_Strategy (TAO_Wait_Strategy const &) = delete;
-  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy const &) = delete;
-  TAO_Wait_Strategy (TAO_Wait_Strategy &&) = delete;
-  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -36,6 +36,7 @@
 class set
 {
 public:
+  set (set const &) = delete;
   set (set &&) = delete;
   set &operator= (set const &) = delete;
   set &operator= (set &&) = delete;
@@ -45,8 +46,6 @@ public:
   static void usage ();           // operator help message
 
 private:
-  set (set const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

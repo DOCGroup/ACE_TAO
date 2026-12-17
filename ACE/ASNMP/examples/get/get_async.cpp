@@ -34,6 +34,7 @@
 class getapp : public Snmp_Result
 {
 public:
+  getapp (getapp const &) = delete;
   getapp (getapp &&) = delete;
   getapp &operator= (getapp const &) = delete;
   getapp &operator= (getapp &&) = delete;
@@ -45,8 +46,6 @@ public:
   void result(Snmp * r, int rc) override;
 
 private:
-  getapp (getapp const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

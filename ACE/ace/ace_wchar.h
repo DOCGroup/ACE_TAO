@@ -140,6 +140,10 @@ class ACE_Wide_To_Ascii
 {
 public:
   ACE_Wide_To_Ascii () = delete;
+  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii const &) = delete;
+  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &&) = delete;
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii const &) = delete;
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii &&) = delete;
   /// Constructor must take a wchar string.
   explicit ACE_Wide_To_Ascii (wchar_t const *s);
 
@@ -159,12 +163,6 @@ private:
 #if defined (ACE_HAS_ICONV)
   static iconv_t ACE_Wide_To_Ascii_iconv_env;
 #endif /* ACE_HAS_ICONV */
-
-  /// Disallow these operation.
-  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii const &) = delete;
-  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &&) = delete;
-  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii const &) = delete;
-  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii &&) = delete;
 };
 
 /**
@@ -180,6 +178,8 @@ class ACE_Ascii_To_Wide
 {
 public:
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
+  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide const &) = delete;
+  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide const &) = delete;
   ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide () = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
@@ -203,10 +203,6 @@ private:
 #if defined (ACE_HAS_ICONV)
   static iconv_t ACE_Ascii_To_Wide_iconv_env;
 #endif /* ACE_HAS_ICONV */
-
-  /// Disallow these operation.
-  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide const &) = delete;
-  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide const &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

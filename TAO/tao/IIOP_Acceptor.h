@@ -41,6 +41,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &) = delete;
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor const &) = delete;
+  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor &&) = delete;
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor &&) = delete;
   TAO_IIOP_Acceptor ();
 
   ~TAO_IIOP_Acceptor () override;
@@ -191,13 +195,6 @@ protected:
   int create_shared_profile (TAO::ObjectKey const &object_key,
                              TAO_MProfile &mprofile,
                              CORBA::Short priority);
-
-private:
-  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &) = delete;
-  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor const &) = delete;
-  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor &&) = delete;
-  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor &&) = delete;
-
 protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a
   /// given network interface.

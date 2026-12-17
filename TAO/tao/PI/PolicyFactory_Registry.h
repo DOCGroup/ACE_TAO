@@ -48,6 +48,10 @@ public:
                                 ACE_Null_Mutex>;
 
 public:
+  TAO_PolicyFactory_Registry (TAO_PolicyFactory_Registry const &) = delete;
+  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry const &) = delete;
+  TAO_PolicyFactory_Registry (TAO_PolicyFactory_Registry &&) = delete;
+  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry &&) = delete;
   TAO_PolicyFactory_Registry ();
 
   /// Destructor.  Releases duplicated PolicyFactory references.
@@ -72,13 +76,6 @@ public:
   /// Check if a @c PolicyFactory corresponding to the given type,
   /// exists.
   bool factory_exists (CORBA::PolicyType type) const override;
-
-private:
-  TAO_PolicyFactory_Registry (TAO_PolicyFactory_Registry const &) = delete;
-  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry const &) = delete;
-  TAO_PolicyFactory_Registry (TAO_PolicyFactory_Registry &&) = delete;
-  TAO_PolicyFactory_Registry &operator= (TAO_PolicyFactory_Registry &&) = delete;
-
 private:
   /// The table that maps policy type to policy factory.
   TABLE factories_;

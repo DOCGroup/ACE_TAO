@@ -141,6 +141,10 @@ private:
 class Reactor_Timer_Handler : public ACE_Event_Handler
 {
 public:
+  Reactor_Timer_Handler (Reactor_Timer_Handler const &) = delete;
+  Reactor_Timer_Handler (Reactor_Timer_Handler &&) = delete;
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler const &) = delete;
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler &&) = delete;
   Reactor_Timer_Handler () = default;
 
   /// Hook method that is called by the reactor when a timer expires.
@@ -155,10 +159,6 @@ private:
   /// timer ID.
   long tid_ {};
 
-  Reactor_Timer_Handler (Reactor_Timer_Handler const &) = delete;
-  Reactor_Timer_Handler (Reactor_Timer_Handler &&) = delete;
-  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler const &) = delete;
-  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler &&) = delete;
 };
 
 #endif /* _REACTOR_TIMER_QUEUE_TEST_H_ */

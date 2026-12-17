@@ -37,6 +37,8 @@ template <class TYPE>
 class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
+  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> &&) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> &&) = delete;
   ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter ();
@@ -47,9 +49,6 @@ public:
   TYPE &object ();
 
 private:
-  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> &&) = delete;
-  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> &&) = delete;
-
   /// Contained object.
   TYPE object_;
 };
@@ -96,6 +95,8 @@ template <class TYPE>
 class ACE_Managed_Object
 {
 public:
+  ACE_Managed_Object (ACE_Managed_Object<TYPE> &&) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> &&) = delete;
   ACE_Managed_Object () = delete;
   ACE_Managed_Object (ACE_Managed_Object<TYPE> const &) = delete;
   ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> const &) = delete;
@@ -130,12 +131,6 @@ public:
       static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_array[identifier])->object ());
   }
 
-protected:
-  /// Disallow instantiation of this class.
-
-private:
-  ACE_Managed_Object (ACE_Managed_Object<TYPE> &&) = delete;
-  ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

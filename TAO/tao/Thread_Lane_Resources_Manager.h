@@ -35,6 +35,8 @@ class TAO_MProfile;
 class TAO_Export TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_Thread_Lane_Resources_Manager &operator= (
+    TAO_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Thread_Lane_Resources_Manager () = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
@@ -66,11 +68,6 @@ public:
 
   TAO_LF_Strategy &lf_strategy ();
   /// @}
-
-private:
-  TAO_Thread_Lane_Resources_Manager &operator= (
-    TAO_Thread_Lane_Resources_Manager &&) = delete;
-
 protected:
   /// The ORB Core.
   TAO_ORB_Core * const orb_core_;
@@ -91,6 +88,14 @@ class TAO_Export TAO_Thread_Lane_Resources_Manager_Factory
   : public ACE_Service_Object
 {
 public:
+  TAO_Thread_Lane_Resources_Manager_Factory (
+    TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory &operator= (
+    TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory (
+    TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory &operator= (
+    TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
   TAO_Thread_Lane_Resources_Manager_Factory () = default;
 
   ~TAO_Thread_Lane_Resources_Manager_Factory () override;
@@ -98,16 +103,6 @@ public:
   /// Factory method.
   virtual TAO_Thread_Lane_Resources_Manager *
   create_thread_lane_resources_manager (TAO_ORB_Core &core) = 0;
-
-private:
-  TAO_Thread_Lane_Resources_Manager_Factory (
-    TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
-  TAO_Thread_Lane_Resources_Manager_Factory &operator= (
-    TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
-  TAO_Thread_Lane_Resources_Manager_Factory (
-    TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
-  TAO_Thread_Lane_Resources_Manager_Factory &operator= (
-    TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

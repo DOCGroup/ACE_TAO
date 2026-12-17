@@ -38,6 +38,8 @@ template <class MUTEX>
 class TAO_Condition
 {
 public:
+  TAO_Condition (TAO_Condition<MUTEX> &&) = delete;
+  TAO_Condition &operator= (TAO_Condition<MUTEX> &&) = delete;
   TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
   TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
   using LOCK = MUTEX;
@@ -100,9 +102,6 @@ public:
   /// @}
 
 private:
-  TAO_Condition (TAO_Condition<MUTEX> &&) = delete;
-  TAO_Condition &operator= (TAO_Condition<MUTEX> &&) = delete;
-
   /// Internally owned mutex, empty when an external mutex is used.
   std::unique_ptr<MUTEX> owned_mutex_ {};
 

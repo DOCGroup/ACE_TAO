@@ -34,6 +34,10 @@ class TAO_Reply_Dispatcher;
 class TAO_Export TAO_Exclusive_TMS : public TAO_Transport_Mux_Strategy
 {
 public:
+  TAO_Exclusive_TMS (TAO_Exclusive_TMS const &) = delete;
+  TAO_Exclusive_TMS (TAO_Exclusive_TMS &&) = delete;
+  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS const &) = delete;
+  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS &&) = delete;
   TAO_Exclusive_TMS () = delete;
   explicit TAO_Exclusive_TMS (TAO_Transport *transport);
 
@@ -59,13 +63,6 @@ public:
   void connection_closed () override;
   bool has_request () override;
   /// @}
-
-private:
-  TAO_Exclusive_TMS (TAO_Exclusive_TMS const &) = delete;
-  TAO_Exclusive_TMS (TAO_Exclusive_TMS &&) = delete;
-  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS const &) = delete;
-  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS &&) = delete;
-
 protected:
   /// Lock protecting the request state.
   TAO_SYNCH_MUTEX lock_ {};

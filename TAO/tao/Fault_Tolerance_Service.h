@@ -37,6 +37,8 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Fault_Tolerance_Service
 {
 public:
+  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &) = delete;
+  TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service const &) = delete;
   TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service () = default;
@@ -47,11 +49,6 @@ public:
 
   /// Return the underlying callback object
   TAO_Service_Callbacks *service_callback ();
-
-private:
-  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &) = delete;
-  TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service const &) = delete;
-
 private:
   /// hook to callback on to the service
   std::unique_ptr<TAO_Service_Callbacks> ft_service_callback_ {};

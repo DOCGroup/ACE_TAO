@@ -50,6 +50,8 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
+      SecurityCurrent &operator= (SecurityCurrent const &) = delete;
+      SecurityCurrent &operator= (SecurityCurrent &&) = delete;
       SecurityCurrent (size_t tss_slot, TAO_ORB_Core * oc);
 
       /**
@@ -105,9 +107,6 @@ namespace TAO
       /// @}
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
-      SecurityCurrent &operator= (SecurityCurrent const &) = delete;
-      SecurityCurrent &operator= (SecurityCurrent &&) = delete;
-
     private:
       /// Thread-specific storage slot assigned to this object.
       size_t const tss_slot_;

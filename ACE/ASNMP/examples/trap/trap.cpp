@@ -36,6 +36,7 @@
 class trapapp
 {
 public:
+  trapapp (trapapp const &) = delete;
   trapapp (trapapp &&) = delete;
   trapapp &operator= (trapapp const &) = delete;
   trapapp &operator= (trapapp &&) = delete;
@@ -45,8 +46,6 @@ public:
   static void usage ();           // operator help message
 
 private:
-  trapapp (trapapp const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

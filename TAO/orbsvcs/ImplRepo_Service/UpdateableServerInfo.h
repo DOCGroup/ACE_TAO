@@ -20,6 +20,7 @@ using Repository_Ptr = ACE_Strong_Bound_Ptr<Locator_Repository, ACE_Null_Mutex>;
 class UpdateableServerInfo
 {
 public:
+  UpdateableServerInfo &operator= (UpdateableServerInfo const &) = delete;
   /// @param repo the repo to report updates to
   /// @param name the name of the server to retrieve
   /// @param pid an optional process id to further discriminate the server
@@ -63,8 +64,6 @@ public:
   bool null() const;
 
 private:
-  UpdateableServerInfo &operator= (UpdateableServerInfo const &) = delete;
-
   /// The repo
   Repository_Ptr repo_;
 

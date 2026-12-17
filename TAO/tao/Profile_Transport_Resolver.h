@@ -60,6 +60,8 @@ namespace TAO
   class TAO_Export Profile_Transport_Resolver
   {
   public:
+    Profile_Transport_Resolver (Profile_Transport_Resolver const &) = delete;
+    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver const &) = delete;
     Profile_Transport_Resolver () = delete;
     Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
     Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
@@ -153,9 +155,6 @@ namespace TAO
     /// Helper method to access get the connection timeout from the
     /// ORB.
     bool get_connection_timeout (ACE_Time_Value &max_wait_time);
-
-    Profile_Transport_Resolver (Profile_Transport_Resolver const &) = delete;
-    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver const &) = delete;
 
   private:
     bool try_connect_i (TAO_Transport_Descriptor_Interface *desc,

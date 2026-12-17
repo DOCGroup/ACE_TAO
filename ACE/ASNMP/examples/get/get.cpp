@@ -36,6 +36,7 @@
 class getapp
 {
 public:
+  getapp (getapp const &) = delete;
   getapp (getapp &&) = delete;
   getapp &operator= (getapp const &) = delete;
   getapp &operator= (getapp &&) = delete;
@@ -45,8 +46,6 @@ public:
   static void usage ();           // operator help message
 
 private:
-  getapp (getapp const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

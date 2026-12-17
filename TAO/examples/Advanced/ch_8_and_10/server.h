@@ -53,6 +53,8 @@ class Thermostat_impl :
     public virtual POA_CCS::Thermostat,
     public virtual Thermometer_impl {
 public:
+    Thermostat_impl (Thermostat_impl const&) = delete;
+    Thermostat_impl& operator= (Thermostat_impl const&) = delete;
     Thermostat_impl (Thermostat_impl&&) = delete;
     Thermostat_impl& operator= (Thermostat_impl&&) = delete;
     // CORBA operations
@@ -70,8 +72,6 @@ private:
     CCS::TempType get_nominal_temp();
     CCS::TempType set_nominal_temp(CCS::TempType new_temp);
 
-    Thermostat_impl (Thermostat_impl const&) = delete;
-    Thermostat_impl& operator= (Thermostat_impl const&) = delete;
 };
 
 class Controller_impl : public virtual POA_CCS::Controller {

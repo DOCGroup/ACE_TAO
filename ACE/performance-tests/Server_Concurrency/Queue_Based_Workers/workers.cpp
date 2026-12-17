@@ -49,16 +49,14 @@ parse_size (ACE_TCHAR const *argument, size_t &value)
 class Message_Block : public ACE_Message_Block
 {
 public:
-  Message_Block (ACE_Data_Block *data_block,
-                 ACE_hrtime_t start_of_burst);
-
-  ACE_hrtime_t start_of_burst_;
-
-private:
   Message_Block (Message_Block const &) = delete;
   Message_Block &operator= (Message_Block const &) = delete;
   Message_Block (Message_Block &&) = delete;
   Message_Block &operator= (Message_Block &&) = delete;
+  Message_Block (ACE_Data_Block *data_block,
+                 ACE_hrtime_t start_of_burst);
+
+  ACE_hrtime_t start_of_burst_;
 };
 
 Message_Block::Message_Block (ACE_Data_Block *data_block,
@@ -73,6 +71,10 @@ using TASK = ACE_Task<ACE_SYNCH>;
 class Worker_Task : public TASK
 {
 public:
+  Worker_Task (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task (Worker_Task &&) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
   Worker_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
   int svc () override;
 
@@ -80,25 +82,17 @@ public:
 
   Latency_Stats latency_stats_;
   Throughput_Stats throughput_stats_;
-
-private:
-  Worker_Task (Worker_Task const &) = delete;
-  Worker_Task &operator= (Worker_Task const &) = delete;
-  Worker_Task (Worker_Task &&) = delete;
-  Worker_Task &operator= (Worker_Task &&) = delete;
 };
 
 class IO_Task : public TASK
 {
 public:
-  IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
-  int svc () override;
-
-private:
   IO_Task (IO_Task const &) = delete;
   IO_Task &operator= (IO_Task const &) = delete;
   IO_Task (IO_Task &&) = delete;
   IO_Task &operator= (IO_Task &&) = delete;
+  IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
+  int svc () override;
 };
 
 Worker_Task::Worker_Task (ACE_Message_Queue<ACE_SYNCH> *mq)

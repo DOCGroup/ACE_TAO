@@ -63,6 +63,8 @@ namespace
   class NestedNamingContexts
   {
   public:
+    NestedNamingContexts (NestedNamingContexts const &) = delete;
+    NestedNamingContexts &operator= (NestedNamingContexts const &) = delete;
     NestedNamingContexts (NestedNamingContexts &&) = delete;
     NestedNamingContexts &operator= (NestedNamingContexts &&) = delete;
     explicit NestedNamingContexts (CosNaming::NamingContext_ptr const nc)
@@ -98,8 +100,6 @@ namespace
       pnc; // This level's Naming Context
     NestedNamingContexts const *const pNext; // Next highest level
 
-    NestedNamingContexts (NestedNamingContexts const &) = delete;
-    NestedNamingContexts &operator= (NestedNamingContexts const &) = delete;
   };
   NestedNamingContexts const *NestedNamingContexts::pBottom {};
 

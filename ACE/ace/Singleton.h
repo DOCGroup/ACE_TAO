@@ -71,6 +71,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_Singleton : public ACE_Cleanup
 {
 public:
+  ACE_Singleton (ACE_Singleton const &) = delete;
+  ACE_Singleton (ACE_Singleton &&) = delete;
+  ACE_Singleton &operator= (ACE_Singleton const &) = delete;
+  ACE_Singleton &operator= (ACE_Singleton &&) = delete;
   /// Global access point to the Singleton.
   static TYPE *instance ();
 
@@ -89,11 +93,6 @@ public:
 
 protected:
   ACE_Singleton ();
-
-  ACE_Singleton (ACE_Singleton const &) = delete;
-  ACE_Singleton (ACE_Singleton &&) = delete;
-  ACE_Singleton &operator= (ACE_Singleton const &) = delete;
-  ACE_Singleton &operator= (ACE_Singleton &&) = delete;
 
   /// Contained instance.
   TYPE instance_;

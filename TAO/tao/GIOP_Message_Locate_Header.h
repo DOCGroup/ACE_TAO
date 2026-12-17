@@ -25,6 +25,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_GIOP_Locate_Request_Header
 {
 public:
+  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header const &) = delete;
+  TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header const &) = delete;
+  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header &&) = delete;
+  TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header &&) = delete;
   TAO_GIOP_Locate_Request_Header () = delete;
   TAO_GIOP_Locate_Request_Header (TAO_InputCDR &msg,
                                   TAO_ORB_Core *core);
@@ -48,11 +52,6 @@ public:
   TAO_InputCDR &incoming_stream ();
 
 private:
-  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header const &) = delete;
-  TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header const &) = delete;
-  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header &&) = delete;
-  TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header &&) = delete;
-
   /// Request id
   CORBA::ULong request_id_ {};
 

@@ -36,6 +36,7 @@
 class nextapp
 {
 public:
+  nextapp (nextapp const &) = delete;
   nextapp (nextapp &&) = delete;
   nextapp &operator= (nextapp const &) = delete;
   nextapp &operator= (nextapp &&) = delete;
@@ -45,8 +46,6 @@ public:
   static void usage ();           // operator help message
 
 private:
-  nextapp (nextapp const &) = delete;
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;

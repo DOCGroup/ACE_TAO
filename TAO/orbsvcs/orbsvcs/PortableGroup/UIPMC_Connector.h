@@ -31,6 +31,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Connector : public TAO_Connector
 {
 public:
+  TAO_UIPMC_Connector (TAO_UIPMC_Connector const &) = delete;
+  TAO_UIPMC_Connector (TAO_UIPMC_Connector &&) = delete;
+  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector const &) = delete;
+  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector &&) = delete;
   TAO_UIPMC_Connector ();
 
   ~TAO_UIPMC_Connector () override = default;
@@ -62,10 +66,6 @@ protected:
   int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
   /// @}
 
-  TAO_UIPMC_Connector (TAO_UIPMC_Connector const &) = delete;
-  TAO_UIPMC_Connector (TAO_UIPMC_Connector &&) = delete;
-  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector const &) = delete;
-  TAO_UIPMC_Connector & operator= (TAO_UIPMC_Connector &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

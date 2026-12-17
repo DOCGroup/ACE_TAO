@@ -32,6 +32,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Wait_On_Leader_Follower : public TAO_Wait_Strategy
 {
 public:
+  TAO_Wait_On_Leader_Follower (TAO_Wait_On_Leader_Follower const &) = delete;
+  TAO_Wait_On_Leader_Follower &operator= (TAO_Wait_On_Leader_Follower const &) = delete;
+  TAO_Wait_On_Leader_Follower (TAO_Wait_On_Leader_Follower &&) = delete;
+  TAO_Wait_On_Leader_Follower &operator= (TAO_Wait_On_Leader_Follower &&) = delete;
   TAO_Wait_On_Leader_Follower () = delete;
   explicit TAO_Wait_On_Leader_Follower (TAO_Transport *transport);
   ~TAO_Wait_On_Leader_Follower () override = default;
@@ -50,12 +54,6 @@ public:
 
   /// @copydoc TAO_Wait_Strategy::can_process_upcalls()
   bool can_process_upcalls () const override;
-
-private:
-  TAO_Wait_On_Leader_Follower (TAO_Wait_On_Leader_Follower const &) = delete;
-  TAO_Wait_On_Leader_Follower &operator= (TAO_Wait_On_Leader_Follower const &) = delete;
-  TAO_Wait_On_Leader_Follower (TAO_Wait_On_Leader_Follower &&) = delete;
-  TAO_Wait_On_Leader_Follower &operator= (TAO_Wait_On_Leader_Follower &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

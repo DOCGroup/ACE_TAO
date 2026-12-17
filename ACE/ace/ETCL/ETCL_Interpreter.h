@@ -38,14 +38,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  */
 class ETCL_Parser_Export ETCL_Interpreter
 {
-protected:
-  ETCL_Interpreter ();
-  virtual ~ETCL_Interpreter ();
-
+public:
   ETCL_Interpreter (ETCL_Interpreter const &) = delete;
   ETCL_Interpreter &operator= (ETCL_Interpreter const &) = delete;
   ETCL_Interpreter (ETCL_Interpreter &&) = delete;
   ETCL_Interpreter &operator= (ETCL_Interpreter &&) = delete;
+
+protected:
+  ETCL_Interpreter ();
+  virtual ~ETCL_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
   /// representing @a constraints from the tokens returned by it.

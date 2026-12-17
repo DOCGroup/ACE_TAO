@@ -112,6 +112,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
+  Task (Task const &) = delete;
+  Task &operator= (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task &&) = delete;
   Task (ACE_Thread_Manager &thread_manager,
         CORBA::ORB_ptr orb,
         Server_Options const &options);
@@ -121,10 +125,6 @@ public:
 private:
   CORBA::ORB_var orb_;
   Server_Options const options_;
-  Task (Task const &) = delete;
-  Task &operator= (Task const &) = delete;
-  Task (Task &&) = delete;
-  Task &operator= (Task &&) = delete;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,

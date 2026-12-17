@@ -51,20 +51,19 @@ class TAO_IIOP_Connection_Handler_Array_Guard
 {
 public:
   TAO_IIOP_Connection_Handler_Array_Guard (
+    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
+    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard (
+    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
+    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard (
     std::vector<TAO_IIOP_Connection_Handler *> const &handlers,
     unsigned count);
   ~TAO_IIOP_Connection_Handler_Array_Guard ();
 
 private:
-  TAO_IIOP_Connection_Handler_Array_Guard (
-    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
-    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard (
-    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
-    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
-
   /// Handler.
   std::vector<TAO_IIOP_Connection_Handler *> const &handlers_;
   unsigned const count_;
@@ -450,8 +449,6 @@ TAO_IIOP_Connector::begin_connection (TAO_IIOP_Connection_Handler *&svc_handler,
   return result;
 }
 
-    void operator= (const TList_Holder &) = delete;
-    TList_Holder (const TList_Holder &) = delete;
 TAO_Transport *
 TAO_IIOP_Connector::complete_connection (int result,
                                          TAO_Transport_Descriptor_Interface &desc,
