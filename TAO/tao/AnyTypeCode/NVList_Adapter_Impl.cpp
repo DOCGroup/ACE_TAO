@@ -23,7 +23,7 @@ TAO_NVList_Adapter_Impl::create_list (
   // If count is greater than 0, create a list of NamedValues.
   if (count != 0)
     {
-      new_list->max_ = (CORBA::ULong) count;
+      new_list->max_ = static_cast<CORBA::ULong> (count);
 
       for (CORBA::Long i = 0; i < count; ++i)
         {

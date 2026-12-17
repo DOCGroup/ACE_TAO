@@ -88,8 +88,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::insert (EXT_ID const &ext_id,
 
   Cache_List_Item *item {};
   ACE_NEW_MALLOC_RETURN (item,
-                         (Cache_List_Item *)
-                         this->allocator_->malloc (sizeof (Cache_List_Item)),
+                         static_cast<Cache_List_Item *> (this->allocator_->malloc (sizeof (Cache_List_Item))),
                          Cache_List_Item (ext_id, int_id), -1);
 
   this->insert_i (item);
@@ -176,7 +175,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
       return 0;
     }
 
-  this->remove_i ((Cache_List_Item *) item);
+  this->remove_i (static_cast<Cache_List_Item *> (item));
   this->item_->int_id_->heap_item (nullptr);
 
   ACE_DES_FREE_TEMPLATE4(this->item_, this->allocator_->free,
@@ -196,7 +195,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::adjust (void *item)
       return 0;
     }
 
-  Cache_List_Item *real_item = (Cache_List_Item *) item;
+  Cache_List_Item *real_item = static_cast<Cache_List_Item *> (item);
 
   this->remove_i (real_item);
   this->insert_i (real_item);

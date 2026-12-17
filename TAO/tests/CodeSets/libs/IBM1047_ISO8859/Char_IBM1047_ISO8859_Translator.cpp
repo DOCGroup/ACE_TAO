@@ -65,7 +65,7 @@ IBM1047_ISO8859::read_char_array (ACE_InputCDR &in, ACE_CDR::Char *x, ACE_CDR::U
     {
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         {
-          x[i] = (unsigned char)to_IBM1047[(unsigned char)x[i]];
+          x[i] = (unsigned char)to_IBM1047[static_cast<unsigned char> (x[i])];
         }
 
       return 1;
@@ -103,7 +103,7 @@ IBM1047_ISO8859::write_char_array (ACE_OutputCDR &out, ACE_CDR::Char const *x, A
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         {
-          buf[i] = (unsigned char)from_IBM1047[(unsigned char)buf[i]];
+          buf[i] = (unsigned char)from_IBM1047[static_cast<unsigned char> (buf[i])];
         }
 
       return true;

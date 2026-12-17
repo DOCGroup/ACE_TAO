@@ -123,7 +123,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
             }
         }
 
-      buf[slot++] = (char) c;
+      buf[slot++] = static_cast<char> (c);
 
       // Substitutions must be made before checking for termination.
       if (done)
@@ -149,7 +149,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
     {
       // Use the allocator to acquire the memory.  The + 1 allows
       // space for the null terminator.
-      result = (char *) this->allocator_->malloc (this->size_ + 1);
+      result = static_cast<char *> (this->allocator_->malloc (this->size_ + 1));
 
       if (result == nullptr)
         {

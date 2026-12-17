@@ -41,7 +41,7 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
       if (events[i].data.payload.length() > 0)
         {
           out << "  text: " <<
-            (char const *)events[i].data.payload.get_buffer();
+            reinterpret_cast<char const *> (events[i].data.payload.get_buffer());
         }
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
       ACE_OS::printf("%s\n", out.str().c_str()); // printf is synchronized

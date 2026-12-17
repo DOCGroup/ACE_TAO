@@ -63,8 +63,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
     }
 
   ACE_NEW_MALLOC (this->hash_,
-                  (Cache_Hash *)
-                  this->allocator_->malloc (sizeof (Cache_Hash)),
+                  static_cast<Cache_Hash *> (this->allocator_->malloc (sizeof (Cache_Hash))),
                   Cache_Hash (alloc, hashsize));
 
   if (this->hash_ == 0)
@@ -74,8 +73,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
     }
 
   ACE_NEW_MALLOC (this->heap_,
-                  (Cache_Heap *)
-                  this->allocator_->malloc (sizeof (Cache_Heap)),
+                  static_cast<Cache_Heap *> (this->allocator_->malloc (sizeof (Cache_Heap))),
                   Cache_Heap (alloc, maxsize));
 
   if (this->heap_ == 0)
@@ -144,7 +142,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
       this->factory_ = Object_Factory::instance ();
     }
 
-  this->hash_ = (Cache_Hash *) this->allocator_->malloc (sizeof (Cache_Hash));
+  this->hash_ = static_cast<Cache_Hash *> (this->allocator_->malloc (sizeof (Cache_Hash)));
   if (this->hash_ == 0)
     {
       errno = ENOMEM;
@@ -154,7 +152,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
     }
   new (this->hash_) Cache_Hash (alloc, hashsize);
 
-  this->heap_ = (Cache_Heap *) this->allocator_->malloc (sizeof (Cache_Heap));
+  this->heap_ = static_cast<Cache_Heap *> (this->allocator_->malloc (sizeof (Cache_Heap)));
   if (this->heap_ == 0)
     {
       errno = ENOMEM;
@@ -358,7 +356,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
 
   if (obj->count () == 0)
     {
-      KEY *key = (KEY *) obj->internal ();
+      KEY *key = static_cast<KEY *> (obj->internal ());
       this->factory_->destroy (obj);
       delete key;
       obj = 0;
@@ -485,7 +483,7 @@ JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
     {
       if (obj->count () == 0)
         {
-          KEY *key = (KEY *) obj->internal ();
+          KEY *key = static_cast<KEY *> (obj->internal ());
           this->factory_->destroy (obj);
           delete key;
           obj = 0;
@@ -560,7 +558,7 @@ JAWS_Cache_Proxy<KEY, DATA, CACHE_MANAGER>::~JAWS_Cache_Proxy ()
 template <class KEY, class DATA, class CACHE_MANAGER> DATA *
 JAWS_Cache_Proxy<KEY, DATA, CACHE_MANAGER>::data () const
 {
-  return this->object_ ? (DATA *) this->object_->data () : nullptr;
+  return this->object_ ? static_cast<DATA *> (const_cast<void *> (this->object_->data ())) : nullptr;
 }
 
 template <class KEY, class DATA, class CACHE_MANAGER>

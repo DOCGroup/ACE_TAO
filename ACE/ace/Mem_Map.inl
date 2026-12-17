@@ -120,7 +120,7 @@ ACE_Mem_Map::unmap (ssize_t len)
   if (this->base_addr_ != MAP_FAILED)
     {
       int const result = ACE_OS::munmap (this->base_addr_,
-                                         len < 0 ? this->length_ : (size_t)len);
+                                         len < 0 ? this->length_ : static_cast<size_t> (len));
       this->base_addr_ = MAP_FAILED;
       return result;
     }
@@ -140,7 +140,7 @@ ACE_Mem_Map::unmap (void *addr, ssize_t len)
   this->close_filemapping_handle ();
 
   return ACE_OS::munmap (addr,
-                         len < 0 ? this->length_ : (size_t)len);
+                         len < 0 ? this->length_ : static_cast<size_t> (len));
 }
 
 // Sync <len> bytes of the memory region to the backing store starting
@@ -214,7 +214,7 @@ ACE_Mem_Map::advise (int behavior, int len)
   size_t const advise_len =
     len < 0 ? this->length_ : static_cast<size_t> (len);
 
-  return ACE_OS::madvise ((caddr_t) this->base_addr_,
+  return ACE_OS::madvise (static_cast<caddr_t> (this->base_addr_),
                           advise_len,
                           behavior);
 }

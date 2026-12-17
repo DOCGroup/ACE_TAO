@@ -46,8 +46,8 @@ inline
 double
 per_iteration (const ACE_hrtime_t elapsed /* nanoseconds */)
 {
-  double ms_per_iteration = (double) ACE_CU64_TO_CU32 (elapsed) / 1000.0 /
-                            (double) iterations;
+  double ms_per_iteration = static_cast<double> (ACE_CU64_TO_CU32 (elapsed)) / 1000.0 /
+                            static_cast<double> (iterations);
 
   // Don't print out "-0.000" or "-0.001" . . .
   return -0.002 < ms_per_iteration  &&  ms_per_iteration < 0.0
@@ -496,7 +496,7 @@ get_options (int argc, ACE_TCHAR *argv [])
           {
             int temp = ACE_OS::atoi (get_opt.opt_arg ());
             if (temp > 0)
-              iterations = (u_int) temp;
+              iterations = static_cast<u_int> (temp);
             else
               {
                 ACE_DEBUG ((LM_ERROR, "%s: number of iterations must be > 0\n",
@@ -511,7 +511,7 @@ get_options (int argc, ACE_TCHAR *argv [])
           break;
         default:
           ACE_DEBUG ((LM_ERROR, "%s: unknown arg, %c\n", argv [0],
-                                (char) opt));
+                                static_cast<char> (opt)));
           ACE_DEBUG ((LM_ERROR, "usage: %s %s\n", argv [0], usage));
           return 1;
         }

@@ -60,7 +60,7 @@ Pseudo_Barrier::wait ()
 static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
-  Pseudo_Barrier &thread_barrier = *(Pseudo_Barrier *) arg;
+  Pseudo_Barrier &thread_barrier = *static_cast<Pseudo_Barrier *> (arg);
 
   // work
   ACE_DEBUG ((LM_DEBUG, "(%t) working (%d secs)\n", ++::amount_of_work));

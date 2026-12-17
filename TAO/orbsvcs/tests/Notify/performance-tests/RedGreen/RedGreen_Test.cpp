@@ -300,7 +300,7 @@ RedGreen_Test::send_events ()
   green_event.header.fixed_header.event_name = CORBA::string_dup ("");
   green_event.header.variable_header.length (0); // put nothing here
   green_event.filterable_data.length (0);
-  green_event.remainder_of_body <<= (CORBA::Long)10;
+  green_event.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   // event 3
   CosNotification::StructuredEvent red_event;
@@ -311,7 +311,7 @@ RedGreen_Test::send_events ()
   red_event.header.fixed_header.event_name = CORBA::string_dup ("");
   red_event.header.variable_header.length (0); // put nothing here
   red_event.filterable_data.length (0);
-  red_event.remainder_of_body <<= (CORBA::Long)10;
+  red_event.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
   g_throughput_start_ = ACE_OS::gethrtime ();
 

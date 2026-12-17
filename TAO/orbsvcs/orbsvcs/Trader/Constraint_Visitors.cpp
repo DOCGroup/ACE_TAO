@@ -62,7 +62,7 @@ TAO_Constraint_Evaluator::evaluate_constraint (TAO_Constraint* root)
       if ((root->accept (this) == 0) &&
           (! this->queue_.is_empty ()))
         {
-          result = (CORBA::Boolean) this->queue_.get_operand();
+          result = static_cast<CORBA::Boolean> (this->queue_.get_operand());
           this->queue_.dequeue_operand ();
         }
     }
@@ -152,14 +152,14 @@ visit_and (TAO_Binary_Constraint* boolean_and)
 
   if (left->accept (this) == 0)
     {
-      result = (CORBA::Boolean) this->queue_.get_operand ();
+      result = static_cast<CORBA::Boolean> (this->queue_.get_operand ());
       this->queue_.dequeue_operand ();
 
       if (result)
         {
           if (right->accept(this) == 0)
             {
-              result = (CORBA::Boolean) this->queue_.get_operand();
+              result = static_cast<CORBA::Boolean> (this->queue_.get_operand());
               this->queue_.dequeue_operand ();
 
               return_value = 0;
@@ -190,14 +190,14 @@ visit_or (TAO_Binary_Constraint* boolean_or)
 
   if (left->accept (this) == 0)
     {
-      result = (CORBA::Boolean) this->queue_.get_operand ();
+      result = static_cast<CORBA::Boolean> (this->queue_.get_operand ());
       this->queue_.dequeue_operand ();
 
       if (result == (CORBA::Boolean) 0)
         {
           if (right->accept (this) == 0)
             {
-              result = (CORBA::Boolean) this->queue_.get_operand ();
+              result = static_cast<CORBA::Boolean> (this->queue_.get_operand ());
               this->queue_.dequeue_operand ();
               return_value = 0;
             }
@@ -223,7 +223,7 @@ visit_not (TAO_Unary_Constraint* unary_not)
 
   if (operand->accept (this) == 0)
     {
-      CORBA::Boolean result = ! (CORBA::Boolean)this->queue_.get_operand ();
+      CORBA::Boolean result = ! static_cast<CORBA::Boolean> (this->queue_.get_operand ());
       this->queue_.dequeue_operand ();
       this->queue_.enqueue_head (TAO_Literal_Constraint (result));
 
@@ -238,8 +238,8 @@ TAO_Constraint_Evaluator::
 visit_exist (TAO_Unary_Constraint* unary_exist)
 {
   TAO_Property_Constraint* operand =
-    (TAO_Property_Constraint*) unary_exist->operand ();
-  CORBA::String_var property_name ((char const*) operand->name ());
+    static_cast<TAO_Property_Constraint*> (unary_exist->operand ());
+  CORBA::String_var property_name (static_cast<char const*> (operand->name ()));
 
   // Determine if a property is defined on this offer.
 
@@ -282,8 +282,7 @@ TAO_Constraint_Evaluator::do_the_op (int operation)
     (operation <= TAO_NE)
     ?
     TAO_Literal_Constraint
-    ((CORBA::Boolean)
-     ((operation == TAO_GT) ? l_op > r_op :
+    (static_cast<CORBA::Boolean> ((operation == TAO_GT) ? l_op > r_op :
       (operation == TAO_GE) ? l_op >= r_op :
       (operation == TAO_LT) ? l_op < r_op :
       (operation == TAO_LE) ? l_op <= r_op :
@@ -373,8 +372,8 @@ visit_twiddle (TAO_Binary_Constraint* binary_twiddle)
           TAO_Literal_Constraint& right_operand = this->queue_.get_right_operand ();
 
           CORBA::Boolean result = (CORBA::Boolean)
-            (ACE_OS::strstr ((char const*)right_operand,
-                             (char const*)left_operand) != 0);
+            (ACE_OS::strstr (static_cast<char const*> (right_operand),
+                             static_cast<char const*> (left_operand)) != 0);
 
           this->queue_.dequeue_operand ();
           this->queue_.dequeue_operand ();
@@ -402,10 +401,10 @@ visit_in(TAO_Binary_Constraint* binary_in)
 
   if (left->accept (this) == 0)
     {
-      if (this->visit_property ((TAO_Property_Constraint*) right) == 0)
+      if (this->visit_property (static_cast<TAO_Property_Constraint*> (right)) == 0)
         {
           TAO_Literal_Constraint& left_value = this->queue_.get_left_operand();
-          CORBA::Any const* any = (CORBA::Any const*) this->queue_.get_right_operand();
+          CORBA::Any const* any = static_cast<CORBA::Any const*> (this->queue_.get_right_operand());
 
           if (any != nullptr)
             {
@@ -747,7 +746,7 @@ operator () (TAO_DynSequence_i& dyn_any,
   int return_value = 0;
   try
     {
-    CORBA::Boolean value = (CORBA::Boolean) dyn_any.get_short ();
+    CORBA::Boolean value = static_cast<CORBA::Boolean> (dyn_any.get_short ());
       return_value = (value == element);
     }
   catch (CORBA::Exception const&){}
@@ -1211,7 +1210,7 @@ TAO_Constraint_Validator::extract_type (TAO_Constraint* expr,
   type = expr->expr_type ();
   if (type == TAO_IDENT)
     {
-      TAO_Property_Constraint* prop = (TAO_Property_Constraint*) expr;
+      TAO_Property_Constraint* prop = static_cast<TAO_Property_Constraint*> (expr);
       CORBA::String_var prop_name (prop->name ());
 
       if (this->type_map_.find (prop_name, return_value) == 0)
