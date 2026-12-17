@@ -44,8 +44,11 @@ using TAO_ConnectorSetIterator = TAO_Connector**;
 class TAO_Export TAO_Connector_Registry
 {
 public:
+  TAO_Connector_Registry (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry const &) = delete;
+  TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
+  TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
   TAO_Connector_Registry ();
-
   ~TAO_Connector_Registry ();
 
   /// Return the connector bridges
@@ -71,12 +74,6 @@ public:
   // = Iterator.
   TAO_ConnectorSetIterator begin () const;
   TAO_ConnectorSetIterator end () const;
-
-private:
-  TAO_Connector_Registry (TAO_Connector_Registry const &) = delete;
-  TAO_Connector_Registry &operator= (TAO_Connector_Registry const &) = delete;
-  TAO_Connector_Registry (TAO_Connector_Registry &&) = delete;
-  TAO_Connector_Registry &operator= (TAO_Connector_Registry &&) = delete;
 
 private:
   /// List of connectors that are currently open.

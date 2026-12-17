@@ -8,7 +8,6 @@
 class B
 {
 public:
-private:
     B& operator= (B&& x) = delete;
 };
 

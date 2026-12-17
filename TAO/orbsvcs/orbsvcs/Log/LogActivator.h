@@ -33,11 +33,12 @@ class TAO_Log_Serv_Export TAO_LogActivator
   : public virtual PortableServer::ServantActivator
 {
 public:
-  /// @brief Constructor
+  TAO_LogActivator (TAO_LogActivator const &) = delete;
+  TAO_LogActivator (TAO_LogActivator &&) = delete;
+  TAO_LogActivator &operator= (TAO_LogActivator const &) = delete;
+  TAO_LogActivator &operator= (TAO_LogActivator &&) = delete;
   ///
   TAO_LogActivator (TAO_LogMgr_i & logmgr_i);
-
-  /// @brief Destructor
   ///
   ~TAO_LogActivator () override;
 
@@ -51,11 +52,6 @@ public:
                     CORBA::Boolean remaining_activations) override;
 
 private:
-  TAO_LogActivator (TAO_LogActivator const &) = delete;
-  TAO_LogActivator (TAO_LogActivator &&) = delete;
-  TAO_LogActivator &operator= (TAO_LogActivator const &) = delete;
-  TAO_LogActivator &operator= (TAO_LogActivator &&) = delete;
-
   TAO_LogMgr_i & logmgr_i_;
 };
 

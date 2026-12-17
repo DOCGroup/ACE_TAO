@@ -29,11 +29,12 @@ class TAO_Notify_ProxyConsumer;
 class TAO_Notify_Serv_Export TAO_Notify_Supplier : public TAO_Notify_Peer
 {
 public:
-  /// Constructor
   TAO_Notify_Supplier (TAO_Notify_ProxyConsumer* proxy);
-
-  /// Destructor
   ~TAO_Notify_Supplier () override;
+  TAO_Notify_Supplier (TAO_Notify_Supplier const &) = delete;
+  TAO_Notify_Supplier (TAO_Notify_Supplier &&) = delete;
+  TAO_Notify_Supplier &operator= (TAO_Notify_Supplier const &) = delete;
+  TAO_Notify_Supplier &operator= (TAO_Notify_Supplier &&) = delete;
 
   /// Access Specific Proxy.
   TAO_Notify_ProxyConsumer* proxy_consumer ();

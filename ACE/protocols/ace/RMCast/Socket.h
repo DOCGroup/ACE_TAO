@@ -21,13 +21,16 @@ namespace ACE_RMCast
   public:
     virtual
     ~Socket ();
-
     // If 'simulator' is 'true' then internal message loss and
     // reordering simulator (on IPv4 level) is turned on.
     //
     Socket (ACE_INET_Addr const& a,
             bool loop = true,
             Parameters const& params = Parameters ());
+    Socket (Socket const&) = delete;
+    Socket& operator= (Socket const&) = delete;
+    Socket (Socket&&) = delete;
+    Socket& operator= (Socket&&) = delete;
 
   public:
     virtual void

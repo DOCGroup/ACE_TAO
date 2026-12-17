@@ -47,6 +47,10 @@ class Event_impl : public virtual OBV_Event,
  public:
   Event_impl ();
   ~Event_impl () override;
+  Event_impl (Event_impl const&) = delete;
+  Event_impl (Event_impl&&) = delete;
+  Event_impl& operator= (Event_impl const&) = delete;
+  Event_impl& operator= (Event_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   void do_print () override;
@@ -116,8 +120,11 @@ public:
   Temperature_impl (CORBA::Float temp);
   // Constructor, should regularly be a factory create () method.
   // But it is more simple to do so here.
-
   ~Temperature_impl () override;
+  Temperature_impl (Temperature_impl const&) = delete;
+  Temperature_impl (Temperature_impl&&) = delete;
+  Temperature_impl& operator= (Temperature_impl const&) = delete;
+  Temperature_impl& operator= (Temperature_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   void do_print () override;
@@ -148,6 +155,10 @@ public:
   Position_impl ();
   Position_impl (Point &p);
   ~Position_impl () override;
+  Position_impl (Position_impl const&) = delete;
+  Position_impl (Position_impl&&) = delete;
+  Position_impl& operator= (Position_impl const&) = delete;
+  Position_impl& operator= (Position_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   CORBA::Float x () override;
@@ -184,6 +195,10 @@ public:
   Log_Msg_impl ();
   Log_Msg_impl (CORBA::Short urgency_p, char const *message_p);
   ~Log_Msg_impl () override;
+  Log_Msg_impl (Log_Msg_impl const&) = delete;
+  Log_Msg_impl (Log_Msg_impl&&) = delete;
+  Log_Msg_impl& operator= (Log_Msg_impl const&) = delete;
+  Log_Msg_impl& operator= (Log_Msg_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   void do_print () override;
@@ -219,6 +234,10 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
   Event_List_Link_impl ();
   Event_List_Link_impl (Event *e);
   ~Event_List_Link_impl () override;
+  Event_List_Link_impl (Event_List_Link_impl const&) = delete;
+  Event_List_Link_impl (Event_List_Link_impl&&) = delete;
+  Event_List_Link_impl& operator= (Event_List_Link_impl const&) = delete;
+  Event_List_Link_impl& operator= (Event_List_Link_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   Event *get_event () override;
@@ -250,6 +269,10 @@ class Event_List_impl : public virtual OBV_Event_List,
  public:
   Event_List_impl ();
   ~Event_List_impl () override;
+  Event_List_impl (Event_List_impl const&) = delete;
+  Event_List_impl (Event_List_impl&&) = delete;
+  Event_List_impl& operator= (Event_List_impl const&) = delete;
+  Event_List_impl& operator= (Event_List_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   void store_event (Event *e) override;
@@ -287,8 +310,11 @@ class Event_List_Iterator
   Event_List_Iterator ();
   Event_List_Iterator (Event_List *list);
   // Construct it to point to the first list link.
-
   virtual ~Event_List_Iterator ();
+  Event_List_Iterator (Event_List_Iterator const&) = delete;
+  Event_List_Iterator (Event_List_Iterator&&) = delete;
+  Event_List_Iterator& operator= (Event_List_Iterator const&) = delete;
+  Event_List_Iterator& operator= (Event_List_Iterator&&) = delete;
 
   void init (Event_List *list);
 
@@ -324,8 +350,11 @@ class Temperature_Criterion_impl :
 public:
   Temperature_Criterion_impl ();
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
-
   ~Temperature_Criterion_impl () override;
+  Temperature_Criterion_impl (Temperature_Criterion_impl const&) = delete;
+  Temperature_Criterion_impl (Temperature_Criterion_impl&&) = delete;
+  Temperature_Criterion_impl& operator= (Temperature_Criterion_impl const&) = delete;
+  Temperature_Criterion_impl& operator= (Temperature_Criterion_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   CORBA::Boolean is_critical (Event *e) override;
@@ -353,6 +382,10 @@ public:
                            Position *lb,
                            Position *tr);
   ~Position_Criterion_impl () override;
+  Position_Criterion_impl (Position_Criterion_impl const&) = delete;
+  Position_Criterion_impl (Position_Criterion_impl&&) = delete;
+  Position_Criterion_impl& operator= (Position_Criterion_impl const&) = delete;
+  Position_Criterion_impl& operator= (Position_Criterion_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   CORBA::Boolean is_critical (Event *e) override;
@@ -378,6 +411,10 @@ class Log_Msg_Criterion_impl : public virtual OBV_Log_Msg_Criterion,
 public:
   Log_Msg_Criterion_impl ();
   ~Log_Msg_Criterion_impl () override;
+  Log_Msg_Criterion_impl (Log_Msg_Criterion_impl const&) = delete;
+  Log_Msg_Criterion_impl (Log_Msg_Criterion_impl&&) = delete;
+  Log_Msg_Criterion_impl& operator= (Log_Msg_Criterion_impl const&) = delete;
+  Log_Msg_Criterion_impl& operator= (Log_Msg_Criterion_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   CORBA::Boolean is_critical (Event *e) override;
@@ -402,6 +439,10 @@ class Criterion_List_impl : public virtual OBV_Criterion_List,
  public:
   Criterion_List_impl ();
   ~Criterion_List_impl () override;
+  Criterion_List_impl (Criterion_List_impl const&) = delete;
+  Criterion_List_impl (Criterion_List_impl&&) = delete;
+  Criterion_List_impl& operator= (Criterion_List_impl const&) = delete;
+  Criterion_List_impl& operator= (Criterion_List_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
   void store_criterion (Criterion *c) override;
@@ -417,8 +458,11 @@ class Criterion_List_Iterator
  public:
   Criterion_List_Iterator (Criterion_List *list);
   // Construct it to point to the first list link.
-
   virtual ~Criterion_List_Iterator ();
+  Criterion_List_Iterator (Criterion_List_Iterator const&) = delete;
+  Criterion_List_Iterator (Criterion_List_Iterator&&) = delete;
+  Criterion_List_Iterator& operator= (Criterion_List_Iterator const&) = delete;
+  Criterion_List_Iterator& operator= (Criterion_List_Iterator&&) = delete;
 
   void init (Criterion_List *list);
 

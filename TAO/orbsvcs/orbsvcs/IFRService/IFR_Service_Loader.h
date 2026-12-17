@@ -22,8 +22,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_IFR_Service_Loader : public TAO_Object_Loader
 {
 public:
+  TAO_IFR_Service_Loader (TAO_IFR_Service_Loader const &) = delete;
+  TAO_IFR_Service_Loader (TAO_IFR_Service_Loader &&) = delete;
+  TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader const &) = delete;
+  TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader &&) = delete;
   TAO_IFR_Service_Loader ();
-
   ~TAO_IFR_Service_Loader () override;
 
   /// Called by the Service Configurator framework to initialize the
@@ -43,12 +46,6 @@ public:
 protected:
   /// Instance of the TAO_IFR_Server.
   TAO_IFR_Server ifr_server_;
-
-private:
-  TAO_IFR_Service_Loader (TAO_IFR_Service_Loader const &) = delete;
-  TAO_IFR_Service_Loader (TAO_IFR_Service_Loader &&) = delete;
-  TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader const &) = delete;
-  TAO_IFR_Service_Loader &operator= (TAO_IFR_Service_Loader &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

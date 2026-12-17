@@ -15,9 +15,12 @@ class Test_Unbounded_Struct_Sequence
 public:
   /// ctor
   Test_Unbounded_Struct_Sequence ();
-
   /// dtor
   ~Test_Unbounded_Struct_Sequence ();
+  Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence const &) = delete;
+  Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence &&) = delete;
+  Test_Unbounded_Struct_Sequence &operator= (Test_Unbounded_Struct_Sequence const &) = delete;
+  Test_Unbounded_Struct_Sequence &operator= (Test_Unbounded_Struct_Sequence &&) = delete;
 
   /// run the SII test
   int run_sii_test (Alt_Mapping_ptr objref);

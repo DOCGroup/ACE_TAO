@@ -39,12 +39,15 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Corba_Request : public TP_Request
     {
     public:
-      /// Virtual Destructor.
+      TP_Corba_Request () = delete;
       ~TP_Corba_Request() override;
+      TP_Corba_Request (TP_Corba_Request const &) = delete;
+      TP_Corba_Request &operator= (TP_Corba_Request const &) = delete;
+      TP_Corba_Request (TP_Corba_Request &&) = delete;
+      TP_Corba_Request &operator= (TP_Corba_Request &&) = delete;
 
     protected:
-      /// Constructor.
-      TP_Corba_Request(PortableServer::ObjectId const &object_id,
+      TP_Corba_Request(PortableServer::ObjectId const& object_id,
                        PortableServer::POA_ptr         poa,
                        char const *                    operation,
                        PortableServer::Servant         servant,

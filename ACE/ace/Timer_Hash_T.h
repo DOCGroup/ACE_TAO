@@ -117,7 +117,6 @@ class ACE_Timer_Hash_Iterator_T : public ACE_Timer_Queue_Iterator_T <TYPE>
 public:
   using Hash = ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
   ACE_Timer_Hash_Iterator_T (Hash &);
-
   ~ACE_Timer_Hash_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -159,6 +158,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_T : public ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>
 {
 public:
+  ACE_Timer_Hash_T (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
+  void operator= (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
   /// Type of iterator
   using HASH_ITERATOR = ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
 
@@ -188,10 +189,10 @@ public:
    */
   ACE_Timer_Hash_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const &time_policy = TIME_POLICY());
-
-  /// Destructor
+                    TIME_POLICY const & time_policy = TIME_POLICY());
   ~ACE_Timer_Hash_T () override;
+  ACE_Timer_Hash_T (ACE_Timer_Hash_T &&) = delete;
+  ACE_Timer_Hash_T &operator= (ACE_Timer_Hash_T &&) = delete;
 
   /// True if queue is empty, else false.
   bool is_empty () const override;
@@ -324,10 +325,6 @@ private:
   /// Hash_Token is usually allocated in schedule but its
   /// deallocation is problematic and token_list_ helps with this.
   ACE_Locked_Free_List<Hash_Token<TYPE>, ACE_Null_Mutex> token_list_;
-
-  // = Don't allow these operations for now.
-  ACE_Timer_Hash_T (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
-  void operator= (const ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

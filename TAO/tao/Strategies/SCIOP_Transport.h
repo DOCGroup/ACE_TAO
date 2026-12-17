@@ -40,6 +40,11 @@ class TAO_Acceptor;
 class TAO_Strategies_Export TAO_SCIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_SCIOP_Transport () = delete;
+  TAO_SCIOP_Transport (TAO_SCIOP_Transport const &) = delete;
+  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport const &) = delete;
+  TAO_SCIOP_Transport (TAO_SCIOP_Transport &&) = delete;
+  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport &&) = delete;
   TAO_SCIOP_Transport (TAO_SCIOP_Connection_Handler *handler,
                        TAO_ORB_Core *orb_core);
 
@@ -91,11 +96,6 @@ public:
   /// @}
 
 private:
-  TAO_SCIOP_Transport (TAO_SCIOP_Transport const &) = delete;
-  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport const &) = delete;
-  TAO_SCIOP_Transport (TAO_SCIOP_Transport &&) = delete;
-  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport &&) = delete;
-
   /// Set the Bidirectional context info in the service context list
   void set_bidir_context_info (TAO_Operation_Details &opdetails);
 

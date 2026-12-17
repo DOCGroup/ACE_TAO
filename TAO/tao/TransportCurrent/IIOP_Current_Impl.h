@@ -43,8 +43,12 @@ namespace TAO
       , public virtual Current_Impl
     {
     public:
-      /// Constructor.
-      IIOP_Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id);
+      IIOP_Current_Impl () = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl const &) = delete;
+      void operator= (IIOP_Current_Impl const &) = delete;
+      IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
+      void operator= (IIOP_Current_Impl &&) = delete;
+      IIOP_Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
       //@{
       ::CORBA::Long id () override;
@@ -61,7 +65,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
         * Protected destructor to enforce the fact this class is reference
         * counted, and should not be destroyed using delete() by anything
@@ -75,12 +78,6 @@ namespace TAO
       /// () == 0, or if transport->connection_handler () == 0. Will
       /// throw NoContext, if no transport has been selected yet.
       TAO_IIOP_Connection_Handler* handler ();
-
-    private:
-      IIOP_Current_Impl (IIOP_Current_Impl const &) = delete;
-      void operator= (IIOP_Current_Impl const &) = delete;
-      IIOP_Current_Impl (IIOP_Current_Impl &&) = delete;
-      void operator= (IIOP_Current_Impl &&) = delete;
     };
   }
 }

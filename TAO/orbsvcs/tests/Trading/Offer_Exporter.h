@@ -10,8 +10,11 @@ class TAO_TTest_Export TAO_Offer_Exporter
 public:
   TAO_Offer_Exporter (CosTrading::Lookup_ptr lookup_if,
                       CORBA::Boolean verbose);
-
   ~TAO_Offer_Exporter ();
+  TAO_Offer_Exporter (TAO_Offer_Exporter const &) = delete;
+  TAO_Offer_Exporter &operator= (TAO_Offer_Exporter const &) = delete;
+  TAO_Offer_Exporter (TAO_Offer_Exporter &&) = delete;
+  TAO_Offer_Exporter &operator= (TAO_Offer_Exporter &&) = delete;
 
   /// Export offers to the Trading Service.
   void export_offers ();

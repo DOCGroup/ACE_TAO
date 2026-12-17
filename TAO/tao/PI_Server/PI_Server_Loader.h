@@ -22,19 +22,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PI_Server_Export TAO_PI_Server_Loader : public ACE_Service_Object
 {
 public:
+  TAO_PI_Server_Loader (TAO_PI_Server_Loader const &) = delete;
+  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader const &) = delete;
+  TAO_PI_Server_Loader (TAO_PI_Server_Loader &&) = delete;
+  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader &&) = delete;
   TAO_PI_Server_Loader () = default;
-
   ~TAO_PI_Server_Loader () override = default;
 
   /// Initialize the PI_Server loader hooks.
   int init (int argc, ACE_TCHAR* []) override;
 
 private:
-  TAO_PI_Server_Loader (TAO_PI_Server_Loader const &) = delete;
-  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader const &) = delete;
-  TAO_PI_Server_Loader (TAO_PI_Server_Loader &&) = delete;
-  TAO_PI_Server_Loader &operator= (TAO_PI_Server_Loader &&) = delete;
-
   /// Set to true after init is called.
   bool initialized_ {};
 };

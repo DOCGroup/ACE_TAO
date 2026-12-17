@@ -23,11 +23,12 @@ class TAO_Notify_ThreadPool_Consumer;
 class TAO_Notify_ThreadPool_Consumer_Client  : public ACE_Task_Base
 {
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
-
-  /// Destructor
   ~TAO_Notify_ThreadPool_Consumer_Client () override;
+  TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ThreadPool_Consumer_Client const&) = delete;
+  TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ThreadPool_Consumer_Client&&) = delete;
+  TAO_Notify_ThreadPool_Consumer_Client& operator= (TAO_Notify_ThreadPool_Consumer_Client const&) = delete;
+  TAO_Notify_ThreadPool_Consumer_Client& operator= (TAO_Notify_ThreadPool_Consumer_Client&&) = delete;
 
   /// Init
   void _init ();

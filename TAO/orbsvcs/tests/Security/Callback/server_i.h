@@ -19,6 +19,10 @@ class server_i
 public:
   server_i (CORBA::ORB_ptr orb);
   ~server_i () override;
+  server_i (server_i const &) = delete;
+  server_i (server_i &&) = delete;
+  server_i &operator= (server_i const &) = delete;
+  server_i &operator= (server_i &&) = delete;
 
   void set_client (client_ptr c) override;
 

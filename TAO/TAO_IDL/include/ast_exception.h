@@ -82,7 +82,6 @@ public:
   AST_Exception (UTL_ScopedName *n,
                  bool local,
                  bool abstract);
-
   ~AST_Exception () override;
 
   bool in_recursion (std::vector<AST_Type *> &list) override;

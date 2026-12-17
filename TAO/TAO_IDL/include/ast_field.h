@@ -111,7 +111,6 @@ public:
   AST_Field (
     UTL_ScopedName *name,
     AST_Field *other);
-
   ~AST_Field () override;
 
   // Data Accessors.

@@ -16,6 +16,10 @@ public:
   Gateway_ObjRef_Factory (
     Gateway::Object_Factory_ptr gateway_object_factory,
     PortableInterceptor::ObjectReferenceFactory *old_factory);
+  Gateway_ObjRef_Factory (Gateway_ObjRef_Factory const &) = delete;
+  Gateway_ObjRef_Factory (Gateway_ObjRef_Factory &&) = delete;
+  Gateway_ObjRef_Factory &operator= (Gateway_ObjRef_Factory const &) = delete;
+  Gateway_ObjRef_Factory &operator= (Gateway_ObjRef_Factory &&) = delete;
 
   ::CORBA::ValueBase *_copy_value () override;
 

@@ -34,11 +34,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ctest_impl : public virtual POA_ctest
 {
 public:
-  /// Constructor
   ctest_impl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
+  ctest_impl (ctest_impl const &) = delete;
+  ctest_impl &operator= (ctest_impl const &) = delete;
+  ctest_impl (ctest_impl &&) = delete;
+  ctest_impl &operator= (ctest_impl &&) = delete;
 
   CORBA::Long ctestfn (CORBA::Long size, ctest::UCSeq_out data) override
   {

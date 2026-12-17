@@ -28,6 +28,10 @@ class Handler : public ACE_Svc_Handler<ACE_SOCK_IOStream, ACE_NULL_SYNCH>
 public:
   Handler ();
   ~Handler () override;
+  Handler (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   // = <Svc_Handler> hooks.
   int open (void *) override;

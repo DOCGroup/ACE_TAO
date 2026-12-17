@@ -23,7 +23,6 @@ public:
                  bool abstract,
                  bool truncatable,
                  bool custom);
-
   ~AST_EventType () override;
 
   void destroy () override;

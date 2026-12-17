@@ -29,8 +29,11 @@ class ReplicaController
 public:
   virtual
   ~ReplicaController ();
-
   ReplicaController (CORBA::ORB_ptr orb);
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController &operator= (ReplicaController const &) = delete;
+  ReplicaController &operator= (ReplicaController &&) = delete;
 
 public:
   char *name () override;

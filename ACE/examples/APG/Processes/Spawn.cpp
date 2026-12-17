@@ -18,6 +18,10 @@ public:
     ACE_TRACE ("Manager::Manager");
     ACE_OS::strcpy (programName_, program_name);
   }
+  Manager (Manager const &) = delete;
+  Manager (Manager &&) = delete;
+  Manager &operator= (Manager const &) = delete;
+  Manager &operator= (Manager &&) = delete;
 
   int doWork ()
   {

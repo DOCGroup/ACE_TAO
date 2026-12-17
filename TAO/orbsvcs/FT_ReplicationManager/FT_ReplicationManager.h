@@ -75,12 +75,16 @@ namespace TAO
     // non-CORBA interface
 
   public:
+    ////////////////
+    FT_ReplicationManager (FT_ReplicationManager const &) = delete;
+    FT_ReplicationManager (FT_ReplicationManager &&) = delete;
+    FT_ReplicationManager & operator= (FT_ReplicationManager const &) = delete;
+    FT_ReplicationManager & operator= (FT_ReplicationManager &&) = delete;
     /**
      * Default constructor.
      * Call init after constructing the object to prepare it for use.
      */
     FT_ReplicationManager ();
-
     /**
      * Destructor.
      * Actual cleanup happens in the fini function.
@@ -337,13 +341,6 @@ namespace TAO
     void register_fault_notifier_i (
         FT::FaultNotifier_ptr fault_notifier
       );
-
-    ////////////////
-    // Forbidden methods
-    FT_ReplicationManager (FT_ReplicationManager const &) = delete;
-    FT_ReplicationManager (FT_ReplicationManager &&) = delete;
-    FT_ReplicationManager & operator= (FT_ReplicationManager const &) = delete;
-    FT_ReplicationManager & operator= (FT_ReplicationManager &&) = delete;
 
   private:
     /// The orb

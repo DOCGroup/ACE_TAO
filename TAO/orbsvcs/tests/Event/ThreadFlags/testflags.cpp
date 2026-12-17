@@ -43,6 +43,10 @@ struct ThreadFlagsTest
   };
 
   ThreadFlagsTest (char const* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
+  ThreadFlagsTest (ThreadFlagsTest const &) = delete;
+  ThreadFlagsTest &operator= (ThreadFlagsTest const &) = delete;
+  ThreadFlagsTest (ThreadFlagsTest &&) = delete;
+  ThreadFlagsTest &operator= (ThreadFlagsTest &&) = delete;
 
   // Execute the test and pass back an ExpectedValues struct where the
   // values are zero if the values were not as expected or non-zero if

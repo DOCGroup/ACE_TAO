@@ -14,11 +14,12 @@
 class Server_i
 {
 public:
-  /// Constructor.
   Server_i ();
-
-  /// Destructor.
   ~Server_i ();
+  Server_i (Server_i const &) = delete;
+  Server_i &operator= (Server_i const &) = delete;
+  Server_i (Server_i &&) = delete;
+  Server_i &operator= (Server_i &&) = delete;
 
   /// Initialize the Server state - parsing arguments and waiting.
   int init (int argc,

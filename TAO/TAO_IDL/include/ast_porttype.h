@@ -17,7 +17,6 @@ class TAO_IDL_FE_Export AST_PortType
 public:
   AST_PortType () = delete;
   explicit AST_PortType (UTL_ScopedName *n);
-
   ~AST_PortType () override;
 
   void destroy () override;

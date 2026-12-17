@@ -30,11 +30,12 @@ class ASNMP_Export transaction : public ACE_Event_Handler
   transaction_result * result_ {};
 
 public:
-  /// constructor
-  /// destructor
-  transaction (Pdu const &pdu, UdpTarget const &target, ACE_SOCK_Dgram &io);
+  transaction(Pdu const& pdu, UdpTarget const& target, ACE_SOCK_Dgram& io);
   transaction(ACE_SOCK_Dgram& io);
   ~transaction();
+  transaction &operator= (transaction const &) = delete;
+  transaction (transaction &&) = delete;
+  transaction &operator= (transaction &&) = delete;
 
   /// begin polling for values
   int run ();

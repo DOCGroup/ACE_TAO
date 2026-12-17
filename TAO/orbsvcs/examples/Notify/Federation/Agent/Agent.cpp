@@ -34,7 +34,13 @@ using namespace CosNotifyChannelAdmin;
 class Agent : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  Agent (char const *space_craft_name, char const *agent_name, EventChannel_ptr ch)
+  Agent (Agent const &) = delete;
+  Agent (Agent &&) = delete;
+  Agent &operator= (Agent const &) = delete;
+  Agent &operator= (Agent &&) = delete;
+  Agent (char const* space_craft_name,
+         char const* agent_name,
+         EventChannel_ptr ch)
       : space_craft_name_ (space_craft_name),
         agent_name_ (agent_name),
         counter_ (0)

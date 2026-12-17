@@ -52,10 +52,12 @@ public:
   /// A code to indicate the type of block in persistent storage.
   using Block_Type = ACE_UINT16;
 
-  /// The constructor.
   Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
-
   ~Routing_Slip_Persistence_Manager();
+  Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
+  Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;
+  Routing_Slip_Persistence_Manager &operator= (Routing_Slip_Persistence_Manager const &) = delete;
+  Routing_Slip_Persistence_Manager &operator= (Routing_Slip_Persistence_Manager &&) = delete;
 
   /// Set up callbacks
   void set_callback(Persistent_Callback* callback);

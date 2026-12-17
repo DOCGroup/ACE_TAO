@@ -12,7 +12,6 @@ public:
   AST_Extended_Port (
     UTL_ScopedName *n,
     AST_PortType *porttype_ref);
-
   ~AST_Extended_Port () override;
   AST_Extended_Port (AST_Extended_Port const &) = delete;
   AST_Extended_Port (AST_Extended_Port &&) = delete;

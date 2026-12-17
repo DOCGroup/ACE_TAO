@@ -9,8 +9,11 @@ public:
   // Initialization and termination methods
   FactoryClient ();
   // constructor.
-
   virtual ~FactoryClient ();
+  FactoryClient (FactoryClient const &) = delete;
+  FactoryClient (FactoryClient &&) = delete;
+  FactoryClient &operator= (FactoryClient const &) = delete;
+  FactoryClient &operator= (FactoryClient &&) = delete;
   // destructor.
 
   /// Initializes the ORB.

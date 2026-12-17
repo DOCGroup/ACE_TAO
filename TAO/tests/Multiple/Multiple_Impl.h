@@ -27,6 +27,10 @@ public:
   // Ctor-Dtor
   Bottom_Impl (CORBA::ORB_ptr orb);
   virtual ~Bottom_Impl ();
+  Bottom_Impl (Bottom_Impl const &) = delete;
+  Bottom_Impl (Bottom_Impl &&) = delete;
+  Bottom_Impl &operator= (Bottom_Impl const &) = delete;
+  Bottom_Impl &operator= (Bottom_Impl &&) = delete;
 
   // IDL Interface Methods
   char *top_quote () override;
@@ -54,6 +58,10 @@ public:
   // Ctor-Dtor
   Delegated_Bottom_Impl (Multiple::Bottom_ptr delegate, CORBA::ORB_ptr orb);
   virtual ~Delegated_Bottom_Impl ();
+  Delegated_Bottom_Impl (Delegated_Bottom_Impl const &) = delete;
+  Delegated_Bottom_Impl (Delegated_Bottom_Impl &&) = delete;
+  Delegated_Bottom_Impl &operator= (Delegated_Bottom_Impl const &) = delete;
+  Delegated_Bottom_Impl &operator= (Delegated_Bottom_Impl &&) = delete;
 
   // IDL Interface Methods.
   char *top_quote () override;

@@ -26,7 +26,6 @@ public:
                  bool abstract,
                  bool truncatable,
                  bool custom);
-
   ~AST_ValueType () override;
 
   /// Check whether this type or a type in the list is involved in recursion.

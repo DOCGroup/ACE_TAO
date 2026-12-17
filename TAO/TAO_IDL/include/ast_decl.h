@@ -95,7 +95,6 @@ class TAO_IDL_FE_Export COMMON_Base
 protected:
   explicit COMMON_Base (bool local = false,
                         bool abstract = false);
-
   virtual ~COMMON_Base ();
 
 public:
@@ -203,7 +202,6 @@ public:
   AST_Decl (
     UTL_ScopedName *name,
     AST_Decl *other);
-
   ~AST_Decl () override;
 
   void destroy () override;

@@ -10,6 +10,10 @@ class CB : public ACE_Event_Handler
 {
 public:
   CB ();
+  CB (CB const &) = delete;
+  CB (CB &&) = delete;
+  CB &operator= (CB const &) = delete;
+  CB &operator= (CB &&) = delete;
 
   /// Set the timer id that is being handled by this instance.
   void setID (long timerID);

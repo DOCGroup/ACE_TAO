@@ -75,6 +75,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Sequence_Extracter_Base
 {
 public:
+  TAO_Sequence_Extracter_Base () = delete;
   static CORBA::TCKind sequence_type (CORBA::TypeCode* code);
   // Return the sequence element type for the sequence whose typecode
   // is <code>.

@@ -48,9 +48,11 @@ class TAO_EventLogFactory_i;
 class TAO_Event_LogConsumer : public virtual POA_CosEventComm::PushConsumer
 {
 public:
-  /// Constructor.
+  TAO_Event_LogConsumer (TAO_Event_LogConsumer const &) = delete;
+  TAO_Event_LogConsumer (TAO_Event_LogConsumer &&) = delete;
+  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer const &) = delete;
+  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer &&) = delete;
   TAO_Event_LogConsumer (TAO_EventLog_i * log);
-
   ~TAO_Event_LogConsumer () override;
 
   /// Connect to EventLog.
@@ -63,11 +65,6 @@ private:
   /// This method will call TAO_Log_i::log() to write
   /// the event to the Log.
   void push (CORBA::Any const & data) override;
-
-  TAO_Event_LogConsumer (TAO_Event_LogConsumer const &) = delete;
-  TAO_Event_LogConsumer (TAO_Event_LogConsumer &&) = delete;
-  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer const &) = delete;
-  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer &&) = delete;
 
   /// ProxyPushSupplier used to connect to EventLog.
   CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;

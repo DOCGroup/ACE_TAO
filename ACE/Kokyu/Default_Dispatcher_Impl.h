@@ -35,6 +35,10 @@ namespace Kokyu
   {
   public:
     Default_Dispatcher_Impl ();
+    Default_Dispatcher_Impl (Default_Dispatcher_Impl const &) = delete;
+    Default_Dispatcher_Impl (Default_Dispatcher_Impl &&) = delete;
+    Default_Dispatcher_Impl &operator= (Default_Dispatcher_Impl const &) = delete;
+    Default_Dispatcher_Impl &operator= (Default_Dispatcher_Impl &&) = delete;
 
   private:
     int activate_i () override;
@@ -54,7 +58,6 @@ namespace Kokyu
   class Shutdown_Task_Command : public Dispatch_Command
   {
   public:
-    /// Constructor
     Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
     /// Command callback

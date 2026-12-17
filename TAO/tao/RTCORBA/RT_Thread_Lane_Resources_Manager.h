@@ -35,8 +35,12 @@ class TAO_RTCORBA_Export TAO_RT_Thread_Lane_Resources_Manager :
   public TAO_Thread_Lane_Resources_Manager
 {
 public:
+  TAO_RT_Thread_Lane_Resources_Manager () = delete;
+  TAO_RT_Thread_Lane_Resources_Manager &operator= (TAO_RT_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_RT_Thread_Lane_Resources_Manager (TAO_RT_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_RT_Thread_Lane_Resources_Manager &operator= (TAO_RT_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_RT_Thread_Lane_Resources_Manager (TAO_RT_Thread_Lane_Resources_Manager &&) = delete;
   explicit TAO_RT_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_RT_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.
@@ -64,16 +68,6 @@ public:
   TAO_Thread_Pool_Manager &tp_manager ();
 
   /// @}
-
-private:
-  TAO_RT_Thread_Lane_Resources_Manager &operator= (
-    TAO_RT_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_RT_Thread_Lane_Resources_Manager (
-    TAO_RT_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_RT_Thread_Lane_Resources_Manager &operator= (
-    TAO_RT_Thread_Lane_Resources_Manager &&) = delete;
-  TAO_RT_Thread_Lane_Resources_Manager (
-    TAO_RT_Thread_Lane_Resources_Manager &&) = delete;
 
 protected:
   /// Default lane resources.
