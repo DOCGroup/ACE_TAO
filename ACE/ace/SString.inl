@@ -122,7 +122,7 @@ ACE_SString::operator < (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) < 0
-    : ((s.rep_) ? true : false);
+    : s.rep_ != nullptr;
 }
 
 // Greater than comparison operator.
@@ -134,7 +134,7 @@ ACE_SString::operator > (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) > 0
-    : ((this->rep_) ? true : false );
+    : this->rep_ != nullptr;
 }
 
 // Comparison operator.
