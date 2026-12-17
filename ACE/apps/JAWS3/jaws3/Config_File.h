@@ -28,6 +28,10 @@ public:
 
   JAWS_Config_File (ACE_TCHAR const *config_file,
                     ACE_TCHAR const *config_dir = "./");
+  JAWS_Config_File (JAWS_Config_File const &) = delete;
+  JAWS_Config_File (JAWS_Config_File &&) = delete;
+  JAWS_Config_File &operator= (JAWS_Config_File const &) = delete;
+  JAWS_Config_File &operator= (JAWS_Config_File &&) = delete;
   // Parse the specified <config_file> in the <config_dir>.
 
   // = Searching

@@ -23,8 +23,11 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  /// Constructor.
   Receiver_Callback ();
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
   /// Receive a frame sent by the sender.
   int receive_frame (ACE_Message_Block *frame,
@@ -69,10 +72,7 @@ private:
 class Receiver
 {
 public:
-  /// Constructor
   Receiver ();
-
-  /// Destructor.
   ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

@@ -31,6 +31,8 @@ template <class ACE_LOCK>
 class ACE_Locked_Data_Block : public ACE_Data_Block
 {
 public:
+  ACE_Locked_Data_Block<ACE_LOCK> &operator= (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
+  ACE_Locked_Data_Block (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
   /// Default "do-nothing" constructor.
   ACE_Locked_Data_Block ();
 
@@ -41,7 +43,6 @@ public:
                          ACE_Allocator *allocator_strategy,
                          ACE_Message_Block::Message_Flags flags,
                          ACE_Allocator *data_block_allocator);
-
   /// Delete all the resources held in the message.
   ~ACE_Locked_Data_Block () override;
 
@@ -56,10 +57,6 @@ public:
 private:
   /// The lock
   ACE_LOCK lock_;
-
-  // = Disallow these operations.
-  ACE_Locked_Data_Block<ACE_LOCK> &operator= (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
-  ACE_Locked_Data_Block (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -33,11 +33,9 @@ class TAO_Asynch_Timeout_Handler
   : public ACE_Event_Handler
 {
 public:
-  explicit TAO_Asynch_Timeout_Handler (ACE_Reactor *reactor);
-
-  ~TAO_Asynch_Timeout_Handler () override = default;
-
   TAO_Asynch_Timeout_Handler () = delete;
+  explicit TAO_Asynch_Timeout_Handler (ACE_Reactor *reactor);
+  ~TAO_Asynch_Timeout_Handler () override = default;
   TAO_Asynch_Timeout_Handler (TAO_Asynch_Timeout_Handler const &) = delete;
   TAO_Asynch_Timeout_Handler &operator= (TAO_Asynch_Timeout_Handler const &) = delete;
   TAO_Asynch_Timeout_Handler (TAO_Asynch_Timeout_Handler &&) = delete;

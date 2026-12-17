@@ -40,6 +40,10 @@
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Filter : public TAO_EC_Filter
 {
 public:
+  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter const &) = delete;
+  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter &&) = delete;
+  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter const &) = delete;
+  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter &&) = delete;
   /**
    * Constructor.
    * It assumes ownership of the @a body, makes a copy of the other
@@ -52,8 +56,6 @@ public:
                        RtecScheduler::handle_t body_info,
                        RtecScheduler::handle_t parent_info,
                        RtecScheduler::Info_Type_t info_type);
-
-  /// Destructor
   virtual ~TAO_EC_Kokyu_Filter () override;
 
   // = The TAO_EC_Filter methods, please check the documentation in
@@ -77,11 +79,6 @@ public:
   virtual void get_qos_info (TAO_EC_QOS_Info& qos_info) override;
 
 private:
-  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter const &) = delete;
-  TAO_EC_Kokyu_Filter (TAO_EC_Kokyu_Filter &&) = delete;
-  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter const &) = delete;
-  TAO_EC_Kokyu_Filter& operator= (TAO_EC_Kokyu_Filter &&) = delete;
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

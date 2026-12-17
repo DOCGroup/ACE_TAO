@@ -36,10 +36,12 @@
 class Quoter_Server
 {
 public:
-  /// Default constructor
   Quoter_Server ();
-
   ~Quoter_Server ();
+  Quoter_Server (Quoter_Server const &) = delete;
+  Quoter_Server &operator= (Quoter_Server const &) = delete;
+  Quoter_Server (Quoter_Server &&) = delete;
+  Quoter_Server &operator= (Quoter_Server &&) = delete;
 
   /// Initialize the Quoter_Server state - parsing arguments and ...
   int init (int argc, ACE_TCHAR *argv[]);

@@ -25,6 +25,10 @@ class TAO_FtNaming_Export TAO_FT_Persistent_Naming_Context :
       public TAO_Persistent_Naming_Context
 {
 public:
+  TAO_FT_Persistent_Naming_Context (TAO_FT_Persistent_Naming_Context const &) = delete;
+  TAO_FT_Persistent_Naming_Context (TAO_FT_Persistent_Naming_Context &&) = delete;
+  TAO_FT_Persistent_Naming_Context &operator= (TAO_FT_Persistent_Naming_Context const &) = delete;
+  TAO_FT_Persistent_Naming_Context &operator= (TAO_FT_Persistent_Naming_Context &&) = delete;
   /// Underlying data structure alias for ease of use.
   using HASH_MAP = TAO_Persistent_Naming_Context::HASH_MAP;
 
@@ -39,7 +43,6 @@ public:
                                     TAO_Persistent_Context_Index *context_index,
                                     HASH_MAP *map = nullptr,
                                     ACE_UINT32 *counter = nullptr);
-
   ~TAO_FT_Persistent_Naming_Context () override = default;
 
   /**
@@ -54,12 +57,6 @@ public:
 
 protected:
   static TAO_FT_Naming_Manager *naming_manager_impl_;
-
-private:
-  TAO_FT_Persistent_Naming_Context (TAO_FT_Persistent_Naming_Context const &) = delete;
-  TAO_FT_Persistent_Naming_Context (TAO_FT_Persistent_Naming_Context &&) = delete;
-  TAO_FT_Persistent_Naming_Context &operator= (TAO_FT_Persistent_Naming_Context const &) = delete;
-  TAO_FT_Persistent_Naming_Context &operator= (TAO_FT_Persistent_Naming_Context &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

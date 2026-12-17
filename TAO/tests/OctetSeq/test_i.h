@@ -18,9 +18,12 @@ class Database_i : public POA_Test::Database
 public:
   Database_i (CORBA::ORB_ptr orb,
               Test::Index max_range);
-
   /// dtor
   ~Database_i () override;
+  Database_i (Database_i const &) = delete;
+  Database_i &operator= (Database_i const &) = delete;
+  Database_i (Database_i &&) = delete;
+  Database_i &operator= (Database_i &&) = delete;
 
   // = The Simple_Server methods.
   void set (Test::Index i,

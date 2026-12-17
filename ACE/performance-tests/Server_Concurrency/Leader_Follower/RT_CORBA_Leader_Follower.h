@@ -40,6 +40,10 @@ class Leader_Follower_Task;
 class Synchronisers
 {
 public:
+  Synchronisers (Synchronisers const &) = delete;
+  Synchronisers &operator= (Synchronisers const &) = delete;
+  Synchronisers (Synchronisers &&) = delete;
+  Synchronisers &operator= (Synchronisers &&) = delete;
   friend class Leader_Follower_Task;
 
   Synchronisers ();
@@ -72,6 +76,10 @@ private:
 class Leader_Follower_Task : public ACE_Task_Base
 {
 public:
+  Leader_Follower_Task (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task const &) = delete;
+  Leader_Follower_Task (Leader_Follower_Task &&) = delete;
+  Leader_Follower_Task &operator= (Leader_Follower_Task &&) = delete;
   /// Ctor with a mutex and a condition variable
   Leader_Follower_Task (Synchronisers &synch);
 

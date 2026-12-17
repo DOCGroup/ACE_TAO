@@ -28,11 +28,15 @@ namespace TAO
   class TAO_Export Storable_FlatFileStream : public Storable_Base
   {
   public:
+    Storable_FlatFileStream () = delete;
+    Storable_FlatFileStream (Storable_FlatFileStream const &) = delete;
+    Storable_FlatFileStream &operator= (Storable_FlatFileStream const &) = delete;
+    Storable_FlatFileStream (Storable_FlatFileStream &&) = delete;
+    Storable_FlatFileStream &operator= (Storable_FlatFileStream &&) = delete;
     Storable_FlatFileStream(const ACE_CString & file, char const * mode,
                             bool use_backup = Storable_Base::use_backup_default,
                             bool retry_on_ebadf = Storable_Base::retry_on_ebadf_default);
-
-    ~Storable_FlatFileStream () override;
+    ~Storable_FlatFileStream() override;
 
     /// Check if a file exists on disk (file is not open)
     int exists () override;

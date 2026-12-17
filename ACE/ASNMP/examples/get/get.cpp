@@ -34,7 +34,10 @@
 class getapp
 {
 public:
-  getapp (int argc, char **argv); // process command line args
+  getapp (getapp &&) = delete;
+  getapp &operator= (getapp const &) = delete;
+  getapp &operator= (getapp &&) = delete;
+  getapp(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message

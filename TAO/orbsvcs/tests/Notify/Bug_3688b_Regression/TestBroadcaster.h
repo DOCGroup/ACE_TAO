@@ -12,8 +12,11 @@ class bug3688_Export TestBroadcaster
   // public types and methods
   public:
     TestBroadcaster ();
-
     ~TestBroadcaster () noexcept;
+    TestBroadcaster (TestBroadcaster const&) = delete;
+    TestBroadcaster (TestBroadcaster&&) = delete;
+    TestBroadcaster& operator= (TestBroadcaster const&) = delete;
+    TestBroadcaster& operator= (TestBroadcaster&&) = delete;
 
     bool connect (CORBA::ORB_ptr p_orb, std::string const & rc_channelIor);
 

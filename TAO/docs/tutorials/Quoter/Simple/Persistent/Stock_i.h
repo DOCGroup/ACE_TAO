@@ -9,6 +9,10 @@ public:
   Quoter_Stock_i (const char *symbol,
                   const char *full_name,
                   CORBA::Double price);
+  Quoter_Stock_i (Quoter_Stock_i const &) = delete;
+  Quoter_Stock_i (Quoter_Stock_i &&) = delete;
+  Quoter_Stock_i &operator= (Quoter_Stock_i const &) = delete;
+  Quoter_Stock_i &operator= (Quoter_Stock_i &&) = delete;
 
   char *symbol () override;
   char *full_name () override;

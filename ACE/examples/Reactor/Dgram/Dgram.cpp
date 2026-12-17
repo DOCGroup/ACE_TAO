@@ -39,6 +39,10 @@ class Dgram_Endpoint : public ACE_Event_Handler
 {
 public:
   Dgram_Endpoint (ACE_INET_Addr const &local_addr);
+  Dgram_Endpoint (Dgram_Endpoint const &) = delete;
+  Dgram_Endpoint (Dgram_Endpoint &&) = delete;
+  Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
+  Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
   // = Hook methods inherited from the <ACE_Event_Handler>.
   ACE_HANDLE get_handle () const override;

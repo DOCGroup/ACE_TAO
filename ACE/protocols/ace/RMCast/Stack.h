@@ -11,8 +11,11 @@ namespace ACE_RMCast
   {
     virtual
     ~Out_Element ();
-
     Out_Element ();
+    Out_Element (Out_Element const&) = delete;
+    Out_Element& operator= (Out_Element const&) = delete;
+    Out_Element (Out_Element&&) = delete;
+    Out_Element& operator= (Out_Element&&) = delete;
 
     virtual void
     out_stop ();
@@ -31,8 +34,11 @@ namespace ACE_RMCast
   {
     virtual
     ~In_Element ();
-
     In_Element ();
+    In_Element (In_Element const&) = delete;
+    In_Element& operator= (In_Element const&) = delete;
+    In_Element (In_Element&&) = delete;
+    In_Element& operator= (In_Element&&) = delete;
 
     virtual void
     in_stop ();

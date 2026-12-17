@@ -32,11 +32,13 @@
 class PP_Test_Client
 {
 public:
-  // = Constructor and destructor.
   /// Use <testing_collocation> to control some client's behaviors.
   PP_Test_Client (int shutdown = 0);
-
   ~PP_Test_Client ();
+  PP_Test_Client (PP_Test_Client const &) = delete;
+  PP_Test_Client (PP_Test_Client &&) = delete;
+  PP_Test_Client &operator= (PP_Test_Client const &) = delete;
+  PP_Test_Client &operator= (PP_Test_Client &&) = delete;
 
   /// Execute client example code.
   int run ();

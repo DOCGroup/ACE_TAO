@@ -26,7 +26,6 @@ namespace TAO
   {
   public:
     Storable_Base (bool use_backup, bool retry_ebadf);
-
     virtual ~Storable_Base ();
 
     /// The process-wide default policy for doing a backup when close ()
@@ -131,8 +130,8 @@ namespace TAO
   class TAO_Export Storable_Exception
   {
   public:
+    Storable_Exception () = delete;
     Storable_Exception (const ACE_CString & file_name);
-
     virtual ~Storable_Exception ();
 
     const ACE_CString & get_file_name () const;
@@ -146,6 +145,7 @@ namespace TAO
   class TAO_Export Storable_Read_Exception : public Storable_Exception
   {
   public:
+    Storable_Read_Exception () = delete;
     Storable_Read_Exception (Storable_Base::Storable_State state,
                              const ACE_CString & file_name);
 
@@ -160,6 +160,7 @@ namespace TAO
   class TAO_Export Storable_Write_Exception : public Storable_Exception
   {
   public:
+    Storable_Write_Exception () = delete;
     Storable_Write_Exception (Storable_Base::Storable_State state,
                               const ACE_CString & file_name);
 

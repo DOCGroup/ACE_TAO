@@ -21,11 +21,12 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  /// constructor
   Logger_i (const char* name);
-
-  /// destructor
   ~Logger_i () override;
+  Logger_i (Logger_i const&) = delete;
+  Logger_i (Logger_i&&) = delete;
+  Logger_i& operator= (Logger_i const&) = delete;
+  Logger_i& operator= (Logger_i&&) = delete;
 
   /// Writes the <log_rec> to the standard output.
   void log (const Logger::Log_Record &log_rec) override;
@@ -75,11 +76,12 @@ private:
 class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
-  /// Constructor.
   Logger_Factory_i ();
-
-  /// Destructor.
   ~Logger_Factory_i () override;
+  Logger_Factory_i (Logger_Factory_i const&) = delete;
+  Logger_Factory_i (Logger_Factory_i&&) = delete;
+  Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;
+  Logger_Factory_i& operator= (Logger_Factory_i&&) = delete;
 
   /**
    * This function returns a logger with name @a name. If @a name is

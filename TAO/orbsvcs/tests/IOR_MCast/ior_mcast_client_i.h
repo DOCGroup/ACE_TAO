@@ -8,9 +8,12 @@
 class ior_mcast_Client_i
 {
  public:
-  // = COnstructor and destructor.
   ior_mcast_Client_i ();
   ~ior_mcast_Client_i () = default;
+  ior_mcast_Client_i (ior_mcast_Client_i const&) = delete;
+  ior_mcast_Client_i (ior_mcast_Client_i&&) = delete;
+  ior_mcast_Client_i& operator= (ior_mcast_Client_i const&) = delete;
+  ior_mcast_Client_i& operator= (ior_mcast_Client_i&&) = delete;
 
   int run ();
   // Execute the client example code.

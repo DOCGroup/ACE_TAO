@@ -51,9 +51,12 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
  * Implementation of the CORBA::TypeCodeFactory interface
  */
 public:
+  TAO_TypeCodeFactory_i (const TAO_TypeCodeFactory_i &src) = delete;
+  TAO_TypeCodeFactory_i &operator= (const TAO_TypeCodeFactory_i &src) = delete;
+  TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i &&) = delete;
+  TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i &&) = delete;
   /// ctor
   TAO_TypeCodeFactory_i ();
-
   /// dtor
   ~TAO_TypeCodeFactory_i () override;
 
@@ -222,12 +225,6 @@ private:
   /// Make a recursive TypeCode with the given kind and repository ID.
   CORBA::TypeCode_ptr make_recursive_tc (CORBA::TCKind kind,
                                          char const * id);
-
-  /// Prohibited
-  TAO_TypeCodeFactory_i (const TAO_TypeCodeFactory_i &src) = delete;
-  TAO_TypeCodeFactory_i &operator= (const TAO_TypeCodeFactory_i &src) = delete;
-  TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i &&) = delete;
-  TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -7,6 +7,10 @@ class Manager
 {
   public:
   Manager ();
+    Manager (Manager const &) = delete;
+    Manager (Manager &&) = delete;
+    Manager &operator= (Manager const &) = delete;
+    Manager &operator= (Manager &&) = delete;
 
   // Ctor
 

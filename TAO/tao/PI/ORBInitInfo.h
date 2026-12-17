@@ -48,6 +48,11 @@ class TAO_PI_Export TAO_ORBInitInfo
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_ORBInitInfo () = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
+  void operator= (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
+  void operator= (TAO_ORBInitInfo &&) = delete;
   TAO_ORBInitInfo (TAO_ORB_Core *orb_core,
                    int argc,
                    char *argv[],
@@ -212,12 +217,6 @@ protected:
   /// has been called on each of the ORBInitializers, this ORBInitInfo
   /// is no longer valid.  Throw an exception in that case.
   void check_validity ();
-
-private:
-  TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
-  void operator= (TAO_ORBInitInfo const &) = delete;
-  TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
-  void operator= (TAO_ORBInitInfo &&) = delete;
 
 private:
   /// Reference to the ORB Core.

@@ -52,6 +52,11 @@ namespace TAO
   class TAO_Export Invocation_Base
   {
   public:
+    Invocation_Base () = delete;
+    Invocation_Base (Invocation_Base const &) = delete;
+    Invocation_Base &operator= (Invocation_Base const &) = delete;
+    Invocation_Base (Invocation_Base &&) = delete;
+    Invocation_Base &operator= (Invocation_Base &&) = delete;
     virtual ~Invocation_Base ();
 
     /// Accessor and mutator methods
@@ -136,12 +141,6 @@ namespace TAO
 
     /// A GIOP reply status of the invocation.
     GIOP::ReplyStatusType reply_status_;
-
-  private:
-    Invocation_Base (Invocation_Base const &) = delete;
-    Invocation_Base &operator= (Invocation_Base const &) = delete;
-    Invocation_Base (Invocation_Base &&) = delete;
-    Invocation_Base &operator= (Invocation_Base &&) = delete;
 
   private:
     /// @{

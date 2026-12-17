@@ -14,6 +14,10 @@ namespace XSCRT
   class Writer
   {
   public:
+    Writer (Writer const &) = delete;
+    Writer &operator= (Writer const &) = delete;
+    Writer (Writer &&) = delete;
+    Writer &operator= (Writer &&) = delete;
     explicit Writer (XML::Element<C> const &e)
     {
       push_ (e);
@@ -59,12 +63,6 @@ namespace XSCRT
 
     /// The active attribute is borrowed from the caller.
     XML::Attribute<C> *attr__{};
-
-  private:
-    Writer (Writer const &) = delete;
-    Writer &operator= (Writer const &) = delete;
-    Writer (Writer &&) = delete;
-    Writer &operator= (Writer &&) = delete;
   };
 }
 

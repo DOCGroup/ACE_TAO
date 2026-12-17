@@ -41,9 +41,11 @@ class ACE_Timer_Node_T
 {
 public:
   ACE_Timer_Node_T ();
-
-  /// Destructor
   ~ACE_Timer_Node_T ();
+  ACE_Timer_Node_T (ACE_Timer_Node_T const &) = delete;
+  ACE_Timer_Node_T (ACE_Timer_Node_T &&) = delete;
+  ACE_Timer_Node_T &operator= (ACE_Timer_Node_T const &) = delete;
+  ACE_Timer_Node_T &operator= (ACE_Timer_Node_T &&) = delete;
 
   using DISPATCH_INFO = ACE_Timer_Node_Dispatch_Info_T<TYPE>;
 
@@ -163,8 +165,6 @@ class ACE_Timer_Queue_Iterator_T
 {
 public:
   ACE_Timer_Queue_Iterator_T () = default;
-
-  /// Destructor.
   virtual ~ACE_Timer_Queue_Iterator_T ();
 
   /// Positions the iterator at the earliest node in the Timer Queue

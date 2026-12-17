@@ -53,6 +53,10 @@ class TAO_Codeset_Export TAO_Codeset_Manager_i :
   public TAO_Codeset_Manager
 {
 public:
+  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i const &) = delete;
+  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i const &) = delete;
+  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i &&) = delete;
+  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i &&) = delete;
   /// NCS for char is defaulted to ISO 8859-1:1987; Latin Alphabet
   /// No. 1
   static CONV_FRAME::CodeSetId default_char_codeset;
@@ -90,11 +94,6 @@ public:
   TAO_Codeset_Descriptor_Base *wchar_codeset_descriptor () override;
 
 private:
-  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i const &) = delete;
-  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i const &) = delete;
-  TAO_Codeset_Manager_i (TAO_Codeset_Manager_i &&) = delete;
-  TAO_Codeset_Manager_i &operator= (TAO_Codeset_Manager_i &&) = delete;
-
   // Compute the TCS for Char/WChar asper the CORBA Specification
   CONV_FRAME::CodeSetId computeTCS (CONV_FRAME::CodeSetComponent &,
                                     CONV_FRAME::CodeSetComponent &);

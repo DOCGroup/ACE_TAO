@@ -39,10 +39,13 @@ class TAO_Strategies_Export TAO_DIOP_Connection_Handler
   , public TAO_Connection_Handler
 {
 public:
+  TAO_DIOP_Connection_Handler (TAO_DIOP_Connection_Handler const &) = delete;
+  TAO_DIOP_Connection_Handler &operator= (TAO_DIOP_Connection_Handler const &) = delete;
+  TAO_DIOP_Connection_Handler (TAO_DIOP_Connection_Handler &&) = delete;
+  TAO_DIOP_Connection_Handler &operator= (TAO_DIOP_Connection_Handler &&) = delete;
   explicit TAO_DIOP_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   explicit TAO_DIOP_Connection_Handler (TAO_ORB_Core *orb_core);
-
   ~TAO_DIOP_Connection_Handler ();
 
   /// Called by the @c Strategy_Acceptor when the handler is completely
@@ -118,11 +121,6 @@ protected:
   /// @}
 
 private:
-  TAO_DIOP_Connection_Handler (TAO_DIOP_Connection_Handler const &) = delete;
-  TAO_DIOP_Connection_Handler &operator= (TAO_DIOP_Connection_Handler const &) = delete;
-  TAO_DIOP_Connection_Handler (TAO_DIOP_Connection_Handler &&) = delete;
-  TAO_DIOP_Connection_Handler &operator= (TAO_DIOP_Connection_Handler &&) = delete;
-
   /// Stores the type of service value.
   int dscp_codepoint_;
 };

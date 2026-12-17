@@ -28,11 +28,12 @@ typedef Nestea_i_ptr Nestea_i_ref;
 class Nestea_i: public POA_Nestea_Bookshelf
 {
 public:
-  /// Constructor
   Nestea_i (CORBA::ORB_ptr orb, ACE_TCHAR const *filename = ACE_TEXT("nestea.dat"));
-
-  /// Destructor
   ~Nestea_i () override;
+  Nestea_i (Nestea_i const &) = delete;
+  Nestea_i &operator= (Nestea_i const &) = delete;
+  Nestea_i (Nestea_i &&) = delete;
+  Nestea_i &operator= (Nestea_i &&) = delete;
 
   /// Add <cans> number of cans to the bookshelf.
   void drink (CORBA::Long cans) override;

@@ -34,10 +34,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSchedEvent_Export TAO_EC_Priority_Scheduling : public TAO_EC_Scheduling_Strategy
 {
 public:
-  /// Constructor.
+  TAO_EC_Priority_Scheduling (TAO_EC_Priority_Scheduling const &) = delete;
+  TAO_EC_Priority_Scheduling (TAO_EC_Priority_Scheduling &&) = delete;
+  TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling const &) = delete;
+  TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling &&) = delete;
   TAO_EC_Priority_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
-
-  /// Destructor
   virtual ~TAO_EC_Priority_Scheduling () override;
 
   virtual void add_proxy_supplier_dependencies (
@@ -48,11 +49,6 @@ public:
                                TAO_EC_Supplier_Filter *filter) override;
 
 private:
-  TAO_EC_Priority_Scheduling (TAO_EC_Priority_Scheduling const &) = delete;
-  TAO_EC_Priority_Scheduling (TAO_EC_Priority_Scheduling &&) = delete;
-  TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling const &) = delete;
-  TAO_EC_Priority_Scheduling& operator= (TAO_EC_Priority_Scheduling &&) = delete;
-
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
 

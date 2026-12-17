@@ -297,8 +297,10 @@ public:
                    ACE_Name_Node *head);
 
     ACE_Name_Node ();
-
     ~ACE_Name_Node ();
+    ACE_Name_Node (ACE_Name_Node &&) = delete;
+    ACE_Name_Node &operator= (ACE_Name_Node const &) = delete;
+    ACE_Name_Node &operator= (ACE_Name_Node &&) = delete;
 
     /// Initialize a name node pointer.
     static void init_ptr (ACE_Name_Node **ptr,
@@ -323,7 +325,6 @@ public:
     /// Dump the state of the object.
     void dump () const;
   private:
-    /// Copy constructor.
     ACE_Name_Node (const ACE_Name_Node &);
   };
 

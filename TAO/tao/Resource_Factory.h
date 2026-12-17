@@ -45,10 +45,14 @@ class TAO_Transport;
 class TAO_Export TAO_Protocol_Item
 {
 public:
+  TAO_Protocol_Item () = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item const&) = delete;
+  void operator= (TAO_Protocol_Item const&) = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item&&) = delete;
+  void operator= (TAO_Protocol_Item&&) = delete;
   /// Creator method, the protocol name can only be set when the
   /// object is created.
   TAO_Protocol_Item (const ACE_CString &name);
-
   /// Destructor that deallocates the factory object if the
   /// Protocol_Item retains ownership.
   ~TAO_Protocol_Item ();
@@ -62,12 +66,6 @@ public:
 
   /// Set the factory pointer's value.
   void factory (TAO_Protocol_Factory *factory, int owner = 0);
-
-private:
-  TAO_Protocol_Item (TAO_Protocol_Item const &) = delete;
-  void operator= (TAO_Protocol_Item const&) = delete;
-  TAO_Protocol_Item (TAO_Protocol_Item &&) = delete;
-  void operator= (TAO_Protocol_Item&&) = delete;
 
 private:
   /// Protocol factory name.

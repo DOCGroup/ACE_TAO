@@ -12,8 +12,11 @@ class  Messenger_i : public virtual POA_Messenger
 {
 public:
   Messenger_i (CORBA::ORB_ptr orb);
-
   virtual ~Messenger_i ();
+  Messenger_i (Messenger_i const &) = delete;
+  Messenger_i (Messenger_i &&) = delete;
+  Messenger_i &operator= (Messenger_i const &) = delete;
+  Messenger_i &operator= (Messenger_i &&) = delete;
 
   void send_message (const CORBA::OctetSeq & user_name) override;
 

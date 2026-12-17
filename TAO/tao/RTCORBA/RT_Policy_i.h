@@ -707,6 +707,7 @@ protected:
 class TAO_RTCORBA_Export TAO_Protocol_Properties_Factory
 {
 public:
+  TAO_Protocol_Properties_Factory () = delete;
   /**
    * Creates the proper transport ProtocolProperties subclass that matches
    * the IOP::ProfileId.
@@ -726,9 +727,6 @@ public:
    * describes the ORB messaging protocol.
    */
   static RTCORBA::ProtocolProperties *create_orb_protocol_property (IOP::ProfileId id);
-
-private:
-  TAO_Protocol_Properties_Factory () = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

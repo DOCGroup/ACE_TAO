@@ -34,10 +34,12 @@ class TAO_DynamicAny_Export TAO_DynArray_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  explicit TAO_DynArray_i (CORBA::Boolean allow_truncation = true);
-
-  /// Destructor.
+  // Use copy() or assign() instead of these.
+  TAO_DynArray_i (TAO_DynArray_i const &src) = delete;
+  TAO_DynArray_i &operator= (TAO_DynArray_i const &src) = delete;
+  TAO_DynArray_i (TAO_DynArray_i &&) = delete;
+  TAO_DynArray_i &operator= (TAO_DynArray_i &&) = delete;
+  explicit TAO_DynArray_i (CORBA::Boolean allow_truncation=true);
   ~TAO_DynArray_i () override;
 
   /// Initialize using just a TypeCode.
@@ -90,12 +92,6 @@ private:
 
   /// Called by both versions of init().
   void init_common ();
-
-  // Use copy() or assign() instead of these.
-  TAO_DynArray_i (TAO_DynArray_i const &src) = delete;
-  TAO_DynArray_i &operator= (TAO_DynArray_i const &src) = delete;
-  TAO_DynArray_i (TAO_DynArray_i &&) = delete;
-  TAO_DynArray_i &operator= (TAO_DynArray_i &&) = delete;
 
 private:
   /// Each component is also a DynAny.

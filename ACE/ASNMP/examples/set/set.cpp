@@ -34,7 +34,10 @@
 class set
 {
 public:
-  set (int argc, char **argv); // process command line args
+  set (set &&) = delete;
+  set &operator= (set const &) = delete;
+  set &operator= (set &&) = delete;
+  set(int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message

@@ -38,9 +38,11 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Servant_State_Map
     {
     public:
+      TP_Servant_State_Map (TP_Servant_State_Map const &) = delete;
+      TP_Servant_State_Map &operator= (TP_Servant_State_Map const &) = delete;
+      TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
+      TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map() = default;
-
-      /// Destructor.
       ~TP_Servant_State_Map();
 
       /// Accessor for the servant busy flag.
@@ -53,11 +55,6 @@ namespace TAO
       void remove(PortableServer::Servant servant);
 
     private:
-      TP_Servant_State_Map (TP_Servant_State_Map const &) = delete;
-      TP_Servant_State_Map &operator= (TP_Servant_State_Map const &) = delete;
-      TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
-      TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
-
       /// Underlying Map Type - Hash-Based -
       /// Key Type: void*, Value Type: TP_Servant_State::HandleType
       using MapType = ACE_Hash_Map_Manager_Ex<void*,

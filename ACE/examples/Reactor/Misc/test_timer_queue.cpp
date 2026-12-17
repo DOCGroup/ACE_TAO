@@ -13,6 +13,10 @@ public:
   Example_Handler ()
     : count_ (1)
   {}
+  Example_Handler (Example_Handler const &) = delete;
+  Example_Handler (Example_Handler &&) = delete;
+  Example_Handler &operator= (Example_Handler const &) = delete;
+  Example_Handler &operator= (Example_Handler &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {

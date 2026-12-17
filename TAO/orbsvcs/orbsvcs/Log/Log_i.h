@@ -40,12 +40,15 @@ class TAO_LogMgr_i;
 class TAO_Log_Serv_Export TAO_Log_i : public virtual POA_DsLogAdmin::Log
 {
 public:
+  TAO_Log_i (TAO_Log_i const &) = delete;
+  TAO_Log_i (TAO_Log_i &&) = delete;
+  TAO_Log_i &operator= (TAO_Log_i const &) = delete;
+  TAO_Log_i &operator= (TAO_Log_i &&) = delete;
   TAO_Log_i (CORBA::ORB_ptr orb,
              TAO_LogMgr_i & logmgr_i,
              DsLogAdmin::LogMgr_ptr factory,
              DsLogAdmin::LogId id,
              TAO_LogNotification *log_notifier);
-
   ~TAO_Log_i () override;
 
   /// Initlialize the Log.
@@ -283,12 +286,6 @@ protected:
 
   /// Log Flush Interval
   static ACE_Time_Value const log_flush_interval_;
-
-private:
-  TAO_Log_i (TAO_Log_i const &) = delete;
-  TAO_Log_i (TAO_Log_i &&) = delete;
-  TAO_Log_i &operator= (TAO_Log_i const &) = delete;
-  TAO_Log_i &operator= (TAO_Log_i &&) = delete;
 };
 
 bool TAO_Log_Serv_Export

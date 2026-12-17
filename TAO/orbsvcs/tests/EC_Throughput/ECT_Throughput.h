@@ -19,8 +19,11 @@ class ECT_Throughput : public ECT_Driver
 {
 public:
   ECT_Throughput ();
-
   ~ECT_Throughput () override;
+  ECT_Throughput (ECT_Throughput const&) = delete;
+  ECT_Throughput (ECT_Throughput&&) = delete;
+  ECT_Throughput& operator= (ECT_Throughput const&) = delete;
+  ECT_Throughput& operator= (ECT_Throughput&&) = delete;
 
   enum {
     MAX_CONSUMERS = 16,

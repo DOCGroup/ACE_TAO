@@ -13,7 +13,11 @@ class OrbShutdownTask : public ACE_Task_Base
 {
 public:
   OrbShutdownTask();
-  ~OrbShutdownTask () override = default;
+  ~OrbShutdownTask() override = default;
+  OrbShutdownTask (OrbShutdownTask const &) = delete;
+  OrbShutdownTask (OrbShutdownTask &&) = delete;
+  OrbShutdownTask &operator= (OrbShutdownTask const &) = delete;
+  OrbShutdownTask &operator= (OrbShutdownTask &&) = delete;
 
   void orb(CORBA::ORB_ptr orb);
 

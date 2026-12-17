@@ -33,7 +33,6 @@ class URL_Processing_Strategy
 public:
   URL_Processing_Strategy (URL &,
                            URL_Iterator &);
-
   virtual ~URL_Processing_Strategy ();
 
   /// Perform the strategy.
@@ -118,7 +117,6 @@ class URL_Visitation_Strategy_Factory
 {
 public:
   URL_Visitation_Strategy_Factory (URL *);
-
   virtual ~URL_Visitation_Strategy_Factory ();
 
   /// @name Factory methods
@@ -154,7 +152,6 @@ protected:
 class URL_Download_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  /// Constructor.
   URL_Download_Visitation_Strategy_Factory (URL *);
 
   // = Factory Methods.
@@ -290,6 +287,10 @@ public:
 
   /// Cleanup the resources.
   URL_Validation_Visitor ();
+  URL_Validation_Visitor (URL_Validation_Visitor const &) = delete;
+  URL_Validation_Visitor &operator= (URL_Validation_Visitor const &) = delete;
+  URL_Validation_Visitor (URL_Validation_Visitor &&) = delete;
+  URL_Validation_Visitor &operator= (URL_Validation_Visitor &&) = delete;
   int destroy () override;
 
   /// Returns a reference to the URL cache.

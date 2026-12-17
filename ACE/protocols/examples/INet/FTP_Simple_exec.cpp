@@ -70,6 +70,10 @@ class My_Authenticator
   public:
     My_Authenticator () {}
     ~My_Authenticator () {}
+    My_Authenticator (My_Authenticator const &) = delete;
+    My_Authenticator (My_Authenticator &&) = delete;
+    My_Authenticator &operator= (My_Authenticator const &) = delete;
+    My_Authenticator &operator= (My_Authenticator &&) = delete;
 
     bool authenticate(ACE::INet::AuthenticationBase& auth) const override
       {
@@ -100,6 +104,10 @@ class My_FTP_RequestHandler
   public:
     My_FTP_RequestHandler () : read_length_ (0) {}
     ~My_FTP_RequestHandler () override {}
+    My_FTP_RequestHandler (My_FTP_RequestHandler const &) = delete;
+    My_FTP_RequestHandler (My_FTP_RequestHandler &&) = delete;
+    My_FTP_RequestHandler &operator= (My_FTP_RequestHandler const &) = delete;
+    My_FTP_RequestHandler &operator= (My_FTP_RequestHandler &&) = delete;
 
   protected:
     void handle_request_error (ACE::FTP::URL const& url) override

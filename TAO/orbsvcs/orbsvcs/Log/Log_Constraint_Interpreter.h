@@ -32,6 +32,10 @@ class TAO_Log_Serv_Export TAO_Log_Constraint_Interpreter :
   public ETCL_Interpreter
 {
 public:
+  TAO_Log_Constraint_Interpreter (TAO_Log_Constraint_Interpreter const &) = delete;
+  TAO_Log_Constraint_Interpreter (TAO_Log_Constraint_Interpreter &&) = delete;
+  TAO_Log_Constraint_Interpreter &operator= (TAO_Log_Constraint_Interpreter const &) = delete;
+  TAO_Log_Constraint_Interpreter &operator= (TAO_Log_Constraint_Interpreter &&) = delete;
   /**
    * This constructor builds an expression tree representing the
    * constraint specified in @a constraints, and throws an Illegal
@@ -39,18 +43,11 @@ public:
    * semantic errors, such as mismatched types.
    */
   TAO_Log_Constraint_Interpreter (char const * constraints);
-
   ~TAO_Log_Constraint_Interpreter () override;
 
   /// Returns true if the constraint is evaluated successfully by
   /// the evaluator.
   CORBA::Boolean evaluate (TAO_Log_Constraint_Visitor &evaluator);
-
-private:
-  TAO_Log_Constraint_Interpreter (TAO_Log_Constraint_Interpreter const &) = delete;
-  TAO_Log_Constraint_Interpreter (TAO_Log_Constraint_Interpreter &&) = delete;
-  TAO_Log_Constraint_Interpreter &operator= (TAO_Log_Constraint_Interpreter const &) = delete;
-  TAO_Log_Constraint_Interpreter &operator= (TAO_Log_Constraint_Interpreter &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

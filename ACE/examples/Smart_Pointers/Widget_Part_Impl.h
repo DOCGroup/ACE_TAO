@@ -17,11 +17,12 @@
 class Widget_Part_Impl : public Widget_Part
 {
 public:
-  /// Constructor.
-  Widget_Part_Impl (Widget *owner, char const *name, int size);
-
-  /// Destructor.
+  Widget_Part_Impl (Widget *owner, char const* name, int size);
   ~Widget_Part_Impl () override;
+  Widget_Part_Impl (Widget_Part_Impl const &) = delete;
+  Widget_Part_Impl (Widget_Part_Impl &&) = delete;
+  Widget_Part_Impl &operator= (Widget_Part_Impl const &) = delete;
+  Widget_Part_Impl &operator= (Widget_Part_Impl &&) = delete;
 
   /// Ask the part to print information about itself.
   void print_info () override;

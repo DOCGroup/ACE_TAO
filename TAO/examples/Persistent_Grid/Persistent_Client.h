@@ -21,11 +21,12 @@
 class Persistent_Client_i
 {
 public:
-  /// Constructor
   Persistent_Client_i ();
-
-  /// Destructor
   virtual ~Persistent_Client_i ();
+  Persistent_Client_i (Persistent_Client_i const&) = delete;
+  Persistent_Client_i (Persistent_Client_i&&) = delete;
+  Persistent_Client_i& operator= (Persistent_Client_i const&) = delete;
+  Persistent_Client_i& operator= (Persistent_Client_i&&) = delete;
 
   /// Execute the methods.
   virtual int run (char const *, int, ACE_TCHAR *[]);

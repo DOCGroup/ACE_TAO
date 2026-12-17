@@ -24,9 +24,12 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorSupplierAdmin:
 public:
   /// Construct a monitor supplier admin
   TAO_MonitorSupplierAdmin ();
-
   /// Remove the statistics for this event channel
   ~TAO_MonitorSupplierAdmin () override;
+  TAO_MonitorSupplierAdmin (TAO_MonitorSupplierAdmin const&) = delete;
+  TAO_MonitorSupplierAdmin (TAO_MonitorSupplierAdmin&&) = delete;
+  TAO_MonitorSupplierAdmin& operator= (TAO_MonitorSupplierAdmin const&) = delete;
+  TAO_MonitorSupplierAdmin& operator= (TAO_MonitorSupplierAdmin&&) = delete;
 
   /// Register our statistic and control objects
   void register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &name);

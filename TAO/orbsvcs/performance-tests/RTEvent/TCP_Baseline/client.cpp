@@ -25,6 +25,10 @@ public:
   Scavenger_Task (ACE_TCHAR const * endpoint,
                   ACE_Barrier * the_barrier,
                   int period_in_usecs);
+  Scavenger_Task (Scavenger_Task const &) = delete;
+  Scavenger_Task (Scavenger_Task &&) = delete;
+  Scavenger_Task &operator= (Scavenger_Task const &) = delete;
+  Scavenger_Task &operator= (Scavenger_Task &&) = delete;
 
   void stop();
 
@@ -45,6 +49,10 @@ public:
                   ACE_Barrier *the_barrier,
                   int iterations,
                   int period_in_usecs);
+  Measuring_Task (Measuring_Task const &) = delete;
+  Measuring_Task (Measuring_Task &&) = delete;
+  Measuring_Task &operator= (Measuring_Task const &) = delete;
+  Measuring_Task &operator= (Measuring_Task &&) = delete;
 
   int svc () override;
 

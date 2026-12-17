@@ -33,6 +33,10 @@ class TAO_Contained_i;
 class TAO_IFRService_Export TAO_IFR_Server
 {
 public:
+  TAO_IFR_Server (TAO_IFR_Server const &) = delete;
+  TAO_IFR_Server (TAO_IFR_Server &&) = delete;
+  TAO_IFR_Server &operator= (TAO_IFR_Server const &) = delete;
+  TAO_IFR_Server &operator= (TAO_IFR_Server &&) = delete;
   TAO_IFR_Server ();
 
   /// Initialize the IFR Service with the command line arguments and
@@ -85,19 +89,16 @@ protected:
 
   /// Interface Repository's IOR.
   CORBA::String_var ifr_ior_;
-
-private:
-  TAO_IFR_Server (TAO_IFR_Server const &) = delete;
-  TAO_IFR_Server (TAO_IFR_Server &&) = delete;
-  TAO_IFR_Server &operator= (TAO_IFR_Server const &) = delete;
-  TAO_IFR_Server &operator= (TAO_IFR_Server &&) = delete;
 };
 
 class TAO_IFR_Service_Utils
 {
 public:
+  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils const &) = delete;
+  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils &&) = delete;
+  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils const &) = delete;
+  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils &&) = delete;
   TAO_IFR_Service_Utils ();
-
   ~TAO_IFR_Service_Utils ();
 
   using name_clash_checker = int (*) (char const *);
@@ -216,12 +217,6 @@ public:
 
   /// Copy and octet sequence to a string..
   static char *oid_to_string (PortableServer::ObjectId &oid);
-
-private:
-  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils const &) = delete;
-  TAO_IFR_Service_Utils (TAO_IFR_Service_Utils &&) = delete;
-  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils const &) = delete;
-  TAO_IFR_Service_Utils &operator= (TAO_IFR_Service_Utils &&) = delete;
 
 public:
   /// To hold a key created by one method for another method to use.

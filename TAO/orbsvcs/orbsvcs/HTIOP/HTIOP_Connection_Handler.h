@@ -42,10 +42,12 @@ namespace TAO
     public:
       Connection_Handler (ACE_Thread_Manager* t = nullptr);
 
-      /// Constructor.
       Connection_Handler (TAO_ORB_Core *orb_core);
-
       ~Connection_Handler () override;
+      Connection_Handler (Connection_Handler const&) = delete;
+      Connection_Handler (Connection_Handler&&) = delete;
+      Connection_Handler& operator= (Connection_Handler const&) = delete;
+      Connection_Handler& operator= (Connection_Handler&&) = delete;
 
       /// Called by @c Strategy_Acceptor when the handler is completely
       /// connected.  Argument is unused.

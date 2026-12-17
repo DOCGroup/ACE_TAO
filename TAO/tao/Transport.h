@@ -91,6 +91,8 @@ namespace TAO
   class Drain_Constraints
   {
   public:
+    Drain_Constraints (Drain_Constraints const &) = delete;
+    Drain_Constraints &operator= (Drain_Constraints const &) = delete;
     Drain_Constraints()
       : timeout_(nullptr)
       , block_on_io_(false)
@@ -124,9 +126,6 @@ namespace TAO
     }
 
   private:
-    Drain_Constraints (Drain_Constraints const &) = delete;
-    Drain_Constraints &operator= (Drain_Constraints const &) = delete;
-
     ACE_Time_Value * timeout_;
     bool block_on_io_;
   };
@@ -301,11 +300,15 @@ namespace TAO
 class TAO_Export TAO_Transport
 {
 public:
+  TAO_Transport () = delete;
+  TAO_Transport (TAO_Transport &&) = delete;
+  TAO_Transport &operator= (TAO_Transport &&) = delete;
+  TAO_Transport (TAO_Transport const &) = delete;
+  TAO_Transport &operator= (TAO_Transport const &) = delete;
   /// Default creator, requires the tag value be supplied.
   TAO_Transport (CORBA::ULong tag,
                  TAO_ORB_Core *orb_core,
                  size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
-
   virtual ~TAO_Transport ();
 
   /// Return the protocol tag.
@@ -1027,9 +1030,6 @@ protected:
   int notify_reactor_now ();
 
 private:
-  TAO_Transport (TAO_Transport const &) = delete;
-  TAO_Transport &operator= (TAO_Transport const &) = delete;
-
   /// Assume the lock is held
   void send_connection_closed_notifications_i ();
 
@@ -1168,9 +1168,14 @@ private:
   class Active_Request_Guard
   {
   public:
+    Active_Request_Guard () = delete;
+    /// A guard represents one dispatch and cannot transfer ownership.
+    Active_Request_Guard (Active_Request_Guard const &) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;
+    Active_Request_Guard (Active_Request_Guard &&) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
     /// Start tracking a synchronous request when idle expiry is enabled.
     explicit Active_Request_Guard (TAO_Transport &transport);
-
     /// Finish tracking and record request completion activity.
     ~Active_Request_Guard ();
 
@@ -1178,12 +1183,6 @@ private:
     bool acquired () const;
 
   private:
-    /// A guard represents one dispatch and cannot transfer ownership.
-    Active_Request_Guard (Active_Request_Guard const &) = delete;
-    Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;
-    Active_Request_Guard (Active_Request_Guard &&) = delete;
-    Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
-
     /// Transport whose synchronous request is being tracked.
     TAO_Transport &transport_;
 

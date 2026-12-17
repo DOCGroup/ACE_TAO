@@ -15,6 +15,10 @@ const unsigned long DEFAULT_ITERATIONS = 1000000;
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
 {
 public:
+  Baseline_Test_Base (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base (Baseline_Test_Base &&) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base const &) = delete;
+  Baseline_Test_Base &operator= (Baseline_Test_Base &&) = delete;
   enum {
     TEST_LOCK,
     TEST_READLOCK,
@@ -72,6 +76,10 @@ public:
   };
 
   Baseline_Test_Options ();
+  Baseline_Test_Options (Baseline_Test_Options const &) = delete;
+  Baseline_Test_Options (Baseline_Test_Options &&) = delete;
+  Baseline_Test_Options &operator= (Baseline_Test_Options const &) = delete;
+  Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
   // ctor.
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -123,6 +131,10 @@ class ACE_Svc_Export Baseline_Test : public Benchmark_Method_Base
 {
 public:
   Baseline_Test ();
+  Baseline_Test (Baseline_Test const &) = delete;
+  Baseline_Test (Baseline_Test &&) = delete;
+  Baseline_Test &operator= (Baseline_Test const &) = delete;
+  Baseline_Test &operator= (Baseline_Test &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]) override;
   int pre_run_test (Benchmark_Base *bp) override;
   int run_test () override;

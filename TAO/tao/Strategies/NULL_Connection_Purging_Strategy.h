@@ -28,6 +28,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_NULL_Connection_Purging_Strategy: public TAO_Connection_Purging_Strategy
 {
 public:
+  TAO_NULL_Connection_Purging_Strategy () = delete;
+  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy const &) = delete;
+  TAO_NULL_Connection_Purging_Strategy &operator= (TAO_NULL_Connection_Purging_Strategy const &) = delete;
+  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy &&) = delete;
+  TAO_NULL_Connection_Purging_Strategy &operator= (TAO_NULL_Connection_Purging_Strategy &&) = delete;
   explicit TAO_NULL_Connection_Purging_Strategy (int cache_maximum);
 
   /// Does nothing.
@@ -35,14 +40,6 @@ public:
 
   /// Returns -1 to signify no maximum
   int cache_maximum () const override;
-
-private:
-  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy const &) = delete;
-  TAO_NULL_Connection_Purging_Strategy &operator= (
-    TAO_NULL_Connection_Purging_Strategy const &) = delete;
-  TAO_NULL_Connection_Purging_Strategy (TAO_NULL_Connection_Purging_Strategy &&) = delete;
-  TAO_NULL_Connection_Purging_Strategy &operator= (
-    TAO_NULL_Connection_Purging_Strategy &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

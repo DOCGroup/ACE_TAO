@@ -51,16 +51,18 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Remote_Request : public TP_Corba_Request
     {
     public:
+      TP_Remote_Request () = delete;
       TP_Remote_Request(TAO_ServerRequest&              server_request,
                         PortableServer::ObjectId const &object_id,
                         PortableServer::POA_ptr         poa,
                         char const *                    operation,
                         PortableServer::Servant         servant,
                         TP_Servant_State*               servant_state);
-
-      /// Virtual Destructor.
       ~TP_Remote_Request() override;
-
+      TP_Remote_Request (TP_Remote_Request const &) = delete;
+      TP_Remote_Request &operator= (TP_Remote_Request const &) = delete;
+      TP_Remote_Request (TP_Remote_Request &&) = delete;
+      TP_Remote_Request &operator= (TP_Remote_Request &&) = delete;
 
     protected:
       /// Prepare this TP_Remote_Request object to be placed into the

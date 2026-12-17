@@ -69,8 +69,11 @@ namespace TAO
 
   public:
     PG_Group_Factory ();
-
     virtual ~PG_Group_Factory ();
+    PG_Group_Factory (PG_Group_Factory const &) = delete;
+    PG_Group_Factory (PG_Group_Factory &&) = delete;
+    PG_Group_Factory & operator= (PG_Group_Factory const &) = delete;
+    PG_Group_Factory & operator= (PG_Group_Factory &&) = delete;
 
     void init (
       CORBA::ORB_ptr orb,

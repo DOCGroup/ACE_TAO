@@ -29,8 +29,11 @@ class Web_Crawler
 {
 public:
   Web_Crawler ();
-
   ~Web_Crawler ();
+  Web_Crawler (Web_Crawler const &) = delete;
+  Web_Crawler &operator= (Web_Crawler const &) = delete;
+  Web_Crawler (Web_Crawler &&) = delete;
+  Web_Crawler &operator= (Web_Crawler &&) = delete;
 
   /// Parses the command-line options and initializes the
   /// @c URL_Visitor_Factory.

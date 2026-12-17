@@ -25,21 +25,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Dynamic_TP_Export TAO_DTP_POA_Loader : public ACE_Service_Object
 {
 public:
-  /// Constructor.
+  TAO_DTP_POA_Loader (TAO_DTP_POA_Loader const &) = delete;
+  TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader const &) = delete;
+  TAO_DTP_POA_Loader (TAO_DTP_POA_Loader &&) = delete;
+  TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader &&) = delete;
   TAO_DTP_POA_Loader ();
-
-  /// Destructor.
   ~TAO_DTP_POA_Loader () override;
 
   /// Initialize the DynamicTP loader hooks.
   int init (int argc, ACE_TCHAR* []) override;
 
 private:
-  TAO_DTP_POA_Loader (TAO_DTP_POA_Loader const &) = delete;
-  TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader const &) = delete;
-  TAO_DTP_POA_Loader (TAO_DTP_POA_Loader &&) = delete;
-  TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader &&) = delete;
-
   /// Set to true after init is called.
   int load_poa_map (ACE_TCHAR *map_str,
                     TAO_CSD_Strategy_Repository * reg);

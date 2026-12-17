@@ -15,6 +15,10 @@ public:
       : orb_(CORBA::ORB::_duplicate(orb))
   {
   }
+  OrbTask (OrbTask const &) = delete;
+  OrbTask (OrbTask &&) = delete;
+  OrbTask &operator= (OrbTask const &) = delete;
+  OrbTask &operator= (OrbTask &&) = delete;
 
   int svc() override
   {

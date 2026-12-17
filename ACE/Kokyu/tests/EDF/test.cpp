@@ -18,7 +18,11 @@ public:
     :Kokyu::Dispatch_Command(1),id_(i)
   {
   }
-  int execute () override;
+  MyCommand (MyCommand const &) = delete;
+  MyCommand (MyCommand &&) = delete;
+  MyCommand &operator= (MyCommand const &) = delete;
+  MyCommand &operator= (MyCommand &&) = delete;
+  int execute() override;
 
 private:
   int id_;
