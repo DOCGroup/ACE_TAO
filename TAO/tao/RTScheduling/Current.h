@@ -65,6 +65,10 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
     public ::CORBA::LocalObject
 {
  public:
+  TAO_RTScheduler_Current (TAO_RTScheduler_Current const &) = delete;
+  TAO_RTScheduler_Current &operator= (TAO_RTScheduler_Current const &) = delete;
+  TAO_RTScheduler_Current (TAO_RTScheduler_Current &&) = delete;
+  TAO_RTScheduler_Current &operator= (TAO_RTScheduler_Current &&) = delete;
   static std::atomic<long> guid_counter;
 
   TAO_RTScheduler_Current () = default;
@@ -141,11 +145,6 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   /// @}
 
 private:
-  TAO_RTScheduler_Current (TAO_RTScheduler_Current const &) = delete;
-  TAO_RTScheduler_Current &operator= (TAO_RTScheduler_Current const &) = delete;
-  TAO_RTScheduler_Current (TAO_RTScheduler_Current &&) = delete;
-  TAO_RTScheduler_Current &operator= (TAO_RTScheduler_Current &&) = delete;
-
   RTCORBA::Current_var rt_current_;
   TAO_ORB_Core* orb_ {};
   DT_Hash_Map dt_hash_;
@@ -158,6 +157,8 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current_var
   : private TAO_Base_var
 {
 public:
+  TAO_RTScheduler_Current_var (TAO_Base_var const &rhs) = delete;
+  TAO_RTScheduler_Current_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Current_var ();
   TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_ptr p) : ptr_ (p) {}
   TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_var const &); // copy constructor
@@ -185,13 +186,16 @@ public:
 
 private:
   TAO_RTScheduler_Current_ptr ptr_ {};
-  TAO_RTScheduler_Current_var (TAO_Base_var const &rhs) = delete;
-  TAO_RTScheduler_Current_var &operator= (TAO_Base_var const &rhs) = delete;
 };
 
 class TAO_RTScheduler_Export TAO_RTScheduler_Current_i
 {
 public:
+  TAO_RTScheduler_Current_i () = delete;
+  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i const &) = delete;
+  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i const &) = delete;
+  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i &&) = delete;
+  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i &&) = delete;
   TAO_RTScheduler_Current_i (TAO_ORB_Core* orb,
                              DT_Hash_Map* dt_hash);
 
@@ -203,7 +207,6 @@ public:
                              CORBA::Policy_ptr implicit_sched_param,
                              RTScheduling::DistributableThread_ptr dt,
                              TAO_RTScheduler_Current_i* prev_current);
-
   virtual ~TAO_RTScheduler_Current_i ();
 
   virtual RTScheduling::DistributableThread_ptr
@@ -263,11 +266,6 @@ public:
   void DT (RTScheduling::DistributableThread_ptr);
 
 private:
-  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i const &) = delete;
-  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i const &) = delete;
-  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i &&) = delete;
-  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i &&) = delete;
-
   RTScheduling::Scheduler_var scheduler_;
   TAO_ORB_Core* orb_ {};
   RTScheduling::Current::IdType guid_ {};
@@ -284,6 +282,11 @@ private:
 class DTTask : public ACE_Task <ACE_SYNCH>
 {
 public:
+  DTTask () = delete;
+  DTTask (DTTask const &) = delete;
+  DTTask &operator= (DTTask const &) = delete;
+  DTTask (DTTask &&) = delete;
+  DTTask &operator= (DTTask &&) = delete;
   DTTask (TAO_ORB_Core* orb,
           DT_Hash_Map* ,
           TAO_RTScheduler_Current_i*,
@@ -292,7 +295,6 @@ public:
           char const *name,
           CORBA::Policy_ptr sched_param,
           CORBA::Policy_ptr implicit_sched_param);
-
   ~DTTask () override;
 
   int activate_task (RTCORBA::Priority base_priority,
@@ -301,11 +303,6 @@ public:
   int svc () override;
 
 private:
-  DTTask (DTTask const &) = delete;
-  DTTask &operator= (DTTask const &) = delete;
-  DTTask (DTTask &&) = delete;
-  DTTask &operator= (DTTask &&) = delete;
-
   TAO_ORB_Core* orb_ {};
   TAO_RTScheduler_Current_i* current_ {};
   RTScheduling::ThreadAction_var start_;

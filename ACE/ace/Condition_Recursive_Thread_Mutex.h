@@ -31,13 +31,15 @@ template<>
 class ACE_Export ACE_Condition<ACE_Recursive_Thread_Mutex>
 {
 public:
+  ACE_Condition () = delete;
+  void operator= (const ACE_Condition<ACE_Recursive_Thread_Mutex> &) = delete;
+  ACE_Condition (const ACE_Condition<ACE_Recursive_Thread_Mutex> &) = delete;
   /// Initialize the condition variable with a recursive mutex.
   ACE_Condition (ACE_Recursive_Thread_Mutex &m);
 
   /// Initialize the condition variable.
   ACE_Condition (ACE_Recursive_Thread_Mutex &m,
                  ACE_Condition_Attributes const &attributes);
-
   /// Implicitly destroy the condition variable.
   ~ACE_Condition ();
 
@@ -79,10 +81,6 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
-
-private:
-  void operator= (const ACE_Condition<ACE_Recursive_Thread_Mutex> &) = delete;
-  ACE_Condition (const ACE_Condition<ACE_Recursive_Thread_Mutex> &) = delete;
 
 private:
   /// A normal (i.e., non-recursive) condition variable.

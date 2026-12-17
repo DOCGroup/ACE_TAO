@@ -14,6 +14,10 @@ namespace XSCRT
   class Parser
   {
   public:
+    Parser (Parser const &) = delete;
+    Parser &operator= (Parser const &) = delete;
+    Parser (Parser &&) = delete;
+    Parser &operator= (Parser &&) = delete;
     explicit Parser (XML::Element<C> const &e)
       : e_ (e.dom_element ()->getChildNodes ())
       , a_ (e.dom_element ()->getAttributes ())
@@ -62,12 +66,6 @@ namespace XSCRT
 
     xercesc::DOMNamedNodeMap const *a_;
     XMLSize_t ai_{};
-
-  private:
-    Parser (Parser const &) = delete;
-    Parser &operator= (Parser const &) = delete;
-    Parser (Parser &&) = delete;
-    Parser &operator= (Parser &&) = delete;
   };
 }
 

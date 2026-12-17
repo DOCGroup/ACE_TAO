@@ -28,6 +28,10 @@ class Demo_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
   Demo_Consumer ();
+  Demo_Consumer (Demo_Consumer const &) = delete;
+  Demo_Consumer (Demo_Consumer &&) = delete;
+  Demo_Consumer &operator= (Demo_Consumer const &) = delete;
+  Demo_Consumer &operator= (Demo_Consumer &&) = delete;
 
   /**
    * Uses the name server to obtain a reference to the supplier

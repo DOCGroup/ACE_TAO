@@ -129,6 +129,8 @@ private:
 template<class T, class H> class CDR_Test
 {
 public:
+  CDR_Test (const CDR_Test<T, H>&) = delete;
+  CDR_Test<T, H>& operator= (const CDR_Test<T, H>&) = delete;
   CDR_Test (int total, int niter, int use_array);
   static void do_test (int total, int niter, int use_array,
                        char* srcbuf, char* dstbuf,
@@ -137,10 +139,6 @@ public:
 
   static void ttoh (T const & t, char* s);
   static T checkval(int i);
-
-private:
-  CDR_Test (const CDR_Test<T, H>&) = delete;
-  CDR_Test<T, H>& operator= (const CDR_Test<T, H>&) = delete;
 };
 
 static ACE_UINT32 seal = 0xdeadbeef;

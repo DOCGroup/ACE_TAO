@@ -47,6 +47,10 @@ public:
 class Async_Timer_Queue
 {
 public:
+  Async_Timer_Queue (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue (Async_Timer_Queue &&) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue const &) = delete;
+  Async_Timer_Queue &operator= (Async_Timer_Queue &&) = delete;
   using ACTION = int (Async_Timer_Queue::*) (void *);
 
    /// Singleton access point.

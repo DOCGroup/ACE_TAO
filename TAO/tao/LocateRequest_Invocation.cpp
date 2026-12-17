@@ -32,16 +32,14 @@ namespace TAO
   class First_Request_Guard
   {
   public:
-    First_Request_Guard (TAO_Transport &transport);
-
-    ~First_Request_Guard ();
-
-  private:
     First_Request_Guard (First_Request_Guard const &) = delete;
     First_Request_Guard &operator= (First_Request_Guard const &) = delete;
     First_Request_Guard (First_Request_Guard &&) = delete;
     First_Request_Guard &operator= (First_Request_Guard &&) = delete;
+    First_Request_Guard (TAO_Transport &transport);
+    ~First_Request_Guard ();
 
+  private:
     /// The transport that we guard.
     TAO_Transport &transport_;
 

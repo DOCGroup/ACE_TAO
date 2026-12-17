@@ -29,11 +29,12 @@ namespace Test
     , public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
-    IIOP_Server_Request_Interceptor (char const *orbid, TEST test);
-
-    /// Destructor.
+    IIOP_Server_Request_Interceptor (char const* orbid, TEST test);
     ~IIOP_Server_Request_Interceptor () override = default;
+    IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor const &) = delete;
+    IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor &&) = delete;
+    IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor const &) = delete;
+    IIOP_Server_Request_Interceptor &operator= (IIOP_Server_Request_Interceptor &&) = delete;
 
     /// queries the status of the test
     bool self_test () override;

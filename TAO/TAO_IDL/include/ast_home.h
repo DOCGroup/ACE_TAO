@@ -12,6 +12,7 @@ class AST_ValueType;
 class TAO_IDL_FE_Export AST_Home : public virtual AST_Interface
 {
 public:
+  AST_Home () = delete;
   AST_Home (AST_Home const &) = delete;
   AST_Home (AST_Home &&) = delete;
   AST_Home &operator= (AST_Home const &) = delete;
@@ -24,7 +25,6 @@ public:
             long n_supports,
             AST_Interface_List const& supports_flat,
             size_t n_supports_flat);
-
   ~AST_Home () override;
 
   /// Extend lookup to the base home.

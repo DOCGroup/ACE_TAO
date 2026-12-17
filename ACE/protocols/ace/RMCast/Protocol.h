@@ -68,6 +68,7 @@ namespace ACE_RMCast
   struct Profile
   {
   public:
+    Profile& operator= (Profile const&) = delete;
     class Header
     {
     public:
@@ -134,10 +135,6 @@ namespace ACE_RMCast
 
     virtual Profile_ptr
     clone_ () = 0;
-
-  private:
-    Profile&
-    operator= (Profile const&) = delete;
 
   public:
     u16
@@ -244,6 +241,8 @@ namespace ACE_RMCast
         : profiles_ (4)
     {
     }
+    Message (Message&&) = delete;
+    Message& operator= (Message&&) = delete;
 
     Message_ptr
     clone ()
@@ -530,7 +529,6 @@ namespace ACE_RMCast
       if (buf_)
         operator delete (buf_);
     }
-
     Data (Header const& h, istream& is)
         : Profile (h),
           buf_ {},
@@ -558,6 +556,9 @@ namespace ACE_RMCast
 
       Profile::size (calculate_size ());
     }
+    Data& operator= (Data const&) = delete;
+    Data (Data&&) = delete;
+    Data& operator= (Data&&) = delete;
 
     Data_ptr
     clone ()

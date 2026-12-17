@@ -39,8 +39,11 @@ public:
   /// Sets the @c receiver_ of the Command to recvr, and the
   /// @c action_ of the Command to @a action.
   Command (RECEIVER &recvr, ACTION action);
-
   virtual ~Command ();
+  Command (Command const &) = delete;
+  Command (Command &&) = delete;
+  Command &operator= (Command const &) = delete;
+  Command &operator= (Command &&) = delete;
 
   /// Invokes the method <action_> from the object <receiver_>.
   virtual int execute (void *arg);
@@ -70,7 +73,6 @@ template <class TQ, class RECEIVER, class ACTION>
 class Timer_Queue_Test_Driver
 {
 public:
-  /// Default destructor
   virtual ~Timer_Queue_Test_Driver ();
 
   /// Breaks up the input string buffer into pieces and executes

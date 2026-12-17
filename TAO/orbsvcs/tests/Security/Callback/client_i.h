@@ -21,6 +21,10 @@ class client_i
 public:
   client_i (server_ptr s);
   ~client_i () override;
+  client_i (client_i const &) = delete;
+  client_i (client_i &&) = delete;
+  client_i &operator= (client_i const &) = delete;
+  client_i &operator= (client_i &&) = delete;
 
   void test_reply (char const *msg) override;
 

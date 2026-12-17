@@ -15,6 +15,10 @@ class Client_Task : public ACE_Task_Base
 public:
   Client_Task (Test::Process_Factory_ptr process_Factory,
                int iterations);
+  Client_Task (Client_Task const &) = delete;
+  Client_Task (Client_Task &&) = delete;
+  Client_Task &operator= (Client_Task const &) = delete;
+  Client_Task &operator= (Client_Task &&) = delete;
 
   /// Return the total number of successful calls
   int successful_calls () const;

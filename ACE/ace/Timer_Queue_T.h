@@ -42,7 +42,6 @@ public:
   ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base const &) = delete;
   ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base &&) = delete;
 
-  /// Destructor
   ~ACE_Timer_Queue_Upcall_Base () override;
 
   /// Accessor to the upcall functor
@@ -81,11 +80,14 @@ public:
    */
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const &time_policy = TIME_POLICY());
-
+                    TIME_POLICY const & time_policy = TIME_POLICY());
   /// Destructor - make virtual for proper destruction of inherited
   /// classes.
   ~ACE_Timer_Queue_T () override;
+  ACE_Timer_Queue_T (ACE_Timer_Queue_T const &) = delete;
+  ACE_Timer_Queue_T (ACE_Timer_Queue_T &&) = delete;
+  ACE_Timer_Queue_T &operator= (ACE_Timer_Queue_T const &) = delete;
+  ACE_Timer_Queue_T &operator= (ACE_Timer_Queue_T &&) = delete;
 
   /**
    * Implement ACE_Abstract_Timer_Queue<TYPE>::schedule () with the right

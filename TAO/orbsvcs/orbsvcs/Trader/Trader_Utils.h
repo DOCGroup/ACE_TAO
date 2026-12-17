@@ -34,6 +34,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Trading_Serv_Export TAO_Property_Evaluator
 {
 public:
+  TAO_Property_Evaluator (TAO_Property_Evaluator const&) = delete;
+  TAO_Property_Evaluator& operator= (TAO_Property_Evaluator const&) = delete;
+  TAO_Property_Evaluator (TAO_Property_Evaluator&&) = delete;
+  TAO_Property_Evaluator& operator= (TAO_Property_Evaluator&&) = delete;
   TAO_Property_Evaluator (CosTrading::PropertySeq const& properties,
                           CORBA::Boolean supports_dp = true);
 
@@ -44,7 +48,6 @@ public:
    */
   TAO_Property_Evaluator (CosTrading::Offer& offer,
                           CORBA::Boolean supports_dp = true);
-
   /// Clean up dynamic properties.
   virtual ~TAO_Property_Evaluator ();
 
@@ -93,12 +96,6 @@ protected:
    * whether or not the return value should be freed.
    */
   CORBA::Any** dp_cache_;
-
-private:
-  TAO_Property_Evaluator (TAO_Property_Evaluator const&) = delete;
-  TAO_Property_Evaluator& operator= (TAO_Property_Evaluator const&) = delete;
-  TAO_Property_Evaluator (TAO_Property_Evaluator&&) = delete;
-  TAO_Property_Evaluator& operator= (TAO_Property_Evaluator&&) = delete;
 };
 
 /**
@@ -116,6 +113,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Property_Evaluator_By_Name : public TAO_Property_Evaluator
 {
 public:
+  TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name const&) = delete;
+  TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name const&) = delete;
+  TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name&&) = delete;
+  TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name&&) = delete;
   TAO_Property_Evaluator_By_Name (CosTrading::PropertySeq const& properties,
                                   CORBA::Boolean supports_dp = true);
 
@@ -151,11 +152,6 @@ public:
   CosTrading::Property const* get_property (char const* property_name);
 
 private:
-  TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name const&) = delete;
-  TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name const&) = delete;
-  TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name&&) = delete;
-  TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name&&) = delete;
-
   /// The instance of the above mapping for the offer provided in the
   TAO_Lookup_Table table_;
 };
@@ -206,6 +202,10 @@ private:
 class TAO_Policies
 {
 public:
+  TAO_Policies (TAO_Policies const&) = delete;
+  TAO_Policies& operator= (TAO_Policies const&) = delete;
+  TAO_Policies (TAO_Policies&&) = delete;
+  TAO_Policies& operator= (TAO_Policies&&) = delete;
 #define TAO_NUM_POLICIES  11
   /**
     * This enum represents the relative order that properties are
@@ -232,7 +232,6 @@ public:
 
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
-
   // BEGIN SPEC
   // The "policies" parameter allows the importer to specify how the
   // search should be performed as opposed to what sort of services
@@ -254,7 +253,6 @@ public:
   // is included two or more times in this parameter, then the
   // DuplicatePolicyName exception is raised.
   // END SPEC
-
   ~TAO_Policies ();
 
   /// The "search_card" policy indicates to the trader the maximum
@@ -416,11 +414,6 @@ private:
   /// Reconcile a Boolean property with its debault.
   CORBA::Boolean boolean_prop (POLICY_TYPE pol) const;
 
-  TAO_Policies (TAO_Policies const&) = delete;
-  TAO_Policies& operator= (TAO_Policies const&) = delete;
-  TAO_Policies (TAO_Policies&&) = delete;
-  TAO_Policies& operator= (TAO_Policies&&) = delete;
-
   /// The policies indexable from the enumerated type.
   CosTrading::Policy* policies_[TAO_NUM_POLICIES];
 
@@ -438,6 +431,10 @@ private:
 class TAO_Trading_Serv_Export TAO_Policy_Creator
 {
 public:
+  TAO_Policy_Creator (TAO_Policy_Creator const&) = delete;
+  TAO_Policy_Creator& operator= (TAO_Policy_Creator const&) = delete;
+  TAO_Policy_Creator (TAO_Policy_Creator&&) = delete;
+  TAO_Policy_Creator& operator= (TAO_Policy_Creator&&) = delete;
   TAO_Policy_Creator (int num_policies = 0);
 
   // = Routines to set policies.
@@ -490,11 +487,6 @@ public:
   CosTrading::PolicySeq const& policy_seq () const;
 
 private:
-  TAO_Policy_Creator (TAO_Policy_Creator const&) = delete;
-  TAO_Policy_Creator& operator= (TAO_Policy_Creator const&) = delete;
-  TAO_Policy_Creator (TAO_Policy_Creator&&) = delete;
-  TAO_Policy_Creator& operator= (TAO_Policy_Creator&&) = delete;
-
   /// Method to prepare the next slot in the policies_ sequence for
   /// policy insertion.
   CosTrading::Policy& fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type);
@@ -519,12 +511,15 @@ private:
 class TAO_Offer_Modifier
 {
 public:
+  TAO_Offer_Modifier (TAO_Offer_Modifier const&) = delete;
+  TAO_Offer_Modifier& operator= (TAO_Offer_Modifier const&) = delete;
+  TAO_Offer_Modifier (TAO_Offer_Modifier&&) = delete;
+  TAO_Offer_Modifier& operator= (TAO_Offer_Modifier&&) = delete;
   /// Modify an @a offer of type @a type, whose properties are described
   /// by @a type_struct
   TAO_Offer_Modifier (char const *type,
                       CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                       CosTrading::Offer* offer);
-
   ~TAO_Offer_Modifier ();
 
   /// Delete the properties whose names were given to the
@@ -543,11 +538,6 @@ public:
   void affect_change (CosTrading::PropertySeq const& modifies);
 
 private:
-  TAO_Offer_Modifier (TAO_Offer_Modifier const&) = delete;
-  TAO_Offer_Modifier& operator= (TAO_Offer_Modifier const&) = delete;
-  TAO_Offer_Modifier (TAO_Offer_Modifier&&) = delete;
-  TAO_Offer_Modifier& operator= (TAO_Offer_Modifier&&) = delete;
-
   using Property_Table = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                                   CosTrading::Property*,
                                                   ACE_Hash<CORBA::String_var>,
@@ -591,6 +581,10 @@ private:
 class TAO_Offer_Filter
 {
 public:
+  TAO_Offer_Filter (TAO_Offer_Filter const&) = delete;
+  TAO_Offer_Filter& operator= (TAO_Offer_Filter const&) = delete;
+  TAO_Offer_Filter (TAO_Offer_Filter&&) = delete;
+  TAO_Offer_Filter& operator= (TAO_Offer_Filter&&) = delete;
   /// Glean from the TypeStruct and Policy setting the appropriate way
   /// to screen unsuitable offers from consideration.
   TAO_Offer_Filter (TAO_Policies& policies);
@@ -638,11 +632,6 @@ public:
   CORBA::ULong match_card_remaining () const;
 
 private:
-  TAO_Offer_Filter (TAO_Offer_Filter const&) = delete;
-  TAO_Offer_Filter& operator= (TAO_Offer_Filter const&) = delete;
-  TAO_Offer_Filter (TAO_Offer_Filter&&) = delete;
-  TAO_Offer_Filter& operator= (TAO_Offer_Filter&&) = delete;
-
   /// The set of the name of modifiable properties.
   TAO_String_Set not_mod_props_;
 

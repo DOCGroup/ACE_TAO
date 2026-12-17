@@ -23,9 +23,11 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_SupplierAdmin_i :
 {
 public:
   TAO_CosEC_SupplierAdmin_i ();
-
-  /// Destructor.
   ~TAO_CosEC_SupplierAdmin_i () override = default;
+  TAO_CosEC_SupplierAdmin_i (TAO_CosEC_SupplierAdmin_i const &) = delete;
+  TAO_CosEC_SupplierAdmin_i (TAO_CosEC_SupplierAdmin_i &&) = delete;
+  TAO_CosEC_SupplierAdmin_i &operator= (TAO_CosEC_SupplierAdmin_i const &) = delete;
+  TAO_CosEC_SupplierAdmin_i &operator= (TAO_CosEC_SupplierAdmin_i &&) = delete;
 
   /// Initializes the SupplierAdmin.  Returns 0 on success, -1 on
   /// error.

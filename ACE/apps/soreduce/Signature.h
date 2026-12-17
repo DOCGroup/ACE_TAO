@@ -31,6 +31,10 @@ public:
   };
 
   Signature (ACE_CString const &);
+  Signature (Signature const &) = delete;
+  Signature (Signature &&) = delete;
+  Signature &operator= (Signature const &) = delete;
+  Signature &operator= (Signature &&) = delete;
   void used ();
   int used_count() const;
 

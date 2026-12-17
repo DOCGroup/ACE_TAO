@@ -268,7 +268,6 @@ struct LockGuard
   {
     ACE_OS::thread_mutex_lock (&lock_);
   }
-
   ~LockGuard ()
   {
     ACE_OS::thread_mutex_unlock (&lock_);
@@ -948,7 +947,6 @@ private:
 class ACE_TSS_Ref
 {
 public:
-  /// Constructor
   ACE_TSS_Ref (ACE_thread_t id);
 
   ACE_TSS_Ref ();
@@ -2025,9 +2023,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_OS_Thread_Mutex_Guard
 {
 public:
+  ACE_OS_Thread_Mutex_Guard &operator= (const ACE_OS_Thread_Mutex_Guard &) = delete;
+  ACE_OS_Thread_Mutex_Guard (const ACE_OS_Thread_Mutex_Guard &) = delete;
   /// Implicitly and automatically acquire the lock.
   ACE_OS_Thread_Mutex_Guard (ACE_thread_mutex_t &m);
-
   /// Implicitly release the lock.
   ~ACE_OS_Thread_Mutex_Guard ();
 
@@ -2043,9 +2042,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
-  ACE_OS_Thread_Mutex_Guard &operator= (const ACE_OS_Thread_Mutex_Guard &) = delete;
-  ACE_OS_Thread_Mutex_Guard (const ACE_OS_Thread_Mutex_Guard &) = delete;
 };
 
 /**
@@ -2069,11 +2065,14 @@ protected:
 class ACE_OS_Recursive_Thread_Mutex_Guard
 {
 public:
+  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
   /// Implicitly and automatically acquire the lock.
   ACE_OS_Recursive_Thread_Mutex_Guard (ACE_recursive_thread_mutex_t &m);
-
   /// Implicitly release the lock.
   ~ACE_OS_Recursive_Thread_Mutex_Guard ();
+  ACE_OS_Recursive_Thread_Mutex_Guard (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
+  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (ACE_OS_Recursive_Thread_Mutex_Guard &&) = delete;
 
   /// Explicitly acquire the lock.
   int acquire ();
@@ -2087,9 +2086,6 @@ protected:
 
   /// Keeps track of whether we acquired the lock or failed.
   int owner_;
-
-  ACE_OS_Recursive_Thread_Mutex_Guard &operator= (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
-  ACE_OS_Recursive_Thread_Mutex_Guard (const ACE_OS_Recursive_Thread_Mutex_Guard &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

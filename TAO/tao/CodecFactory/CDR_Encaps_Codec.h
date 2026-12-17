@@ -40,6 +40,7 @@ class TAO_CDR_Encaps_Codec
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_CDR_Encaps_Codec () = delete;
   TAO_CDR_Encaps_Codec (CORBA::Octet major,
                         CORBA::Octet minor,
                         TAO_ORB_Core * orb_core,

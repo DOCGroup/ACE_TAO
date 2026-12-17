@@ -49,6 +49,10 @@ class TAO_Export TAO_IIOP_Connection_Handler : public TAO_IIOP_SVC_HANDLER,
                                                public TAO_Connection_Handler
 {
 public:
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler const &) = delete;
+  TAO_IIOP_Connection_Handler (TAO_IIOP_Connection_Handler &&) = delete;
+  TAO_IIOP_Connection_Handler &operator= (TAO_IIOP_Connection_Handler &&) = delete;
 #ifdef TAO_LOG_CH_REF_COUNTS
   Reference_Count add_reference ();
   Reference_Count remove_reference ();
@@ -56,10 +60,7 @@ public:
 
   TAO_IIOP_Connection_Handler (ACE_Thread_Manager * = nullptr);
 
-  /// Constructor.
   TAO_IIOP_Connection_Handler (TAO_ORB_Core *orb_core);
-
-  /// Destructor.
   ~TAO_IIOP_Connection_Handler () override;
 
   /// Called by the @c Strategy_Acceptor when the handler is completely

@@ -90,6 +90,10 @@ public:
                           ACE_Thread_Manager &tm,
                           int threads,
                           HTTP_Handler_Factory &factory);
+  Synch_Thread_Pool_Task (Synch_Thread_Pool_Task const &) = delete;
+  Synch_Thread_Pool_Task (Synch_Thread_Pool_Task &&) = delete;
+  Synch_Thread_Pool_Task &operator= (Synch_Thread_Pool_Task const &) = delete;
+  Synch_Thread_Pool_Task &operator= (Synch_Thread_Pool_Task &&) = delete;
   int svc () override;
 
 private:
@@ -113,6 +117,10 @@ public:
                            ACE_Thread_Manager &tm,
                            int &grp_id,
                            HTTP_Handler_Factory &factory);
+  Thread_Per_Request_Task (Thread_Per_Request_Task const &) = delete;
+  Thread_Per_Request_Task (Thread_Per_Request_Task &&) = delete;
+  Thread_Per_Request_Task &operator= (Thread_Per_Request_Task const &) = delete;
+  Thread_Per_Request_Task &operator= (Thread_Per_Request_Task &&) = delete;
   int open (void *args = nullptr) override;
   int close (u_long) override;
   int svc () override;
@@ -137,6 +145,10 @@ class Asynch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 public:
   Asynch_Thread_Pool_Task (ACE_Proactor &proactor,
                            ACE_Thread_Manager &tm);
+  Asynch_Thread_Pool_Task (Asynch_Thread_Pool_Task const &) = delete;
+  Asynch_Thread_Pool_Task (Asynch_Thread_Pool_Task &&) = delete;
+  Asynch_Thread_Pool_Task &operator= (Asynch_Thread_Pool_Task const &) = delete;
+  Asynch_Thread_Pool_Task &operator= (Asynch_Thread_Pool_Task &&) = delete;
   int svc () override;
 
 private:

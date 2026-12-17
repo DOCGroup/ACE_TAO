@@ -28,9 +28,11 @@ class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_POA_Command : public TAO_Not
 {
 public:
   TAO_Notify_Tests_RT_POA_Command ();
-
-  /// Destructor
   ~TAO_Notify_Tests_RT_POA_Command () override;
+  TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command const&) = delete;
+  TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command&&) = delete;
+  TAO_Notify_Tests_RT_POA_Command& operator= (TAO_Notify_Tests_RT_POA_Command const&) = delete;
+  TAO_Notify_Tests_RT_POA_Command& operator= (TAO_Notify_Tests_RT_POA_Command&&) = delete;
 
   /// Parse args and populate options.
   /// The arg_shifter options are read in the following manner: -Create <name> -PriorityModel <CLIENT|SERVER> <priority> -Lanes <count> (-Lane <priority> ,<static_threads> <dynamic_threads>)* -Bands <count> (-Band <low> <high>)*

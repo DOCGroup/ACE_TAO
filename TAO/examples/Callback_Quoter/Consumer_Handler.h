@@ -38,9 +38,11 @@ class Consumer_Handler
 {
 public:
   Consumer_Handler ();
-
-  /// Destructor.
   ~Consumer_Handler ();
+  Consumer_Handler (Consumer_Handler const &) = delete;
+  Consumer_Handler &operator= (Consumer_Handler const &) = delete;
+  Consumer_Handler (Consumer_Handler &&) = delete;
+  Consumer_Handler &operator= (Consumer_Handler &&) = delete;
 
   /// Initialize the client communication with the server.
   int init (int argc, ACE_TCHAR *argv[]);

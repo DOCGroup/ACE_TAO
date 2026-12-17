@@ -34,6 +34,11 @@ namespace TAO
     : public PG_Object_Group_Storable
   {
   public:
+    FT_PG_Object_Group_Storable () = delete;
+    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable const &) = delete;
+    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable &&) = delete;
+    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable const &) = delete;
+    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable &&) = delete;
     /**
      * This constructor is suitable for creating an object group from
      * scratch.
@@ -61,7 +66,6 @@ namespace TAO
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory,
       TAO_FT_Naming_Replication_Manager *replicator);
-
     ~FT_PG_Object_Group_Storable () override = default;
 
   public:
@@ -78,12 +82,6 @@ namespace TAO
     PortableGroup::ObjectGroup_ptr add_member_to_iogr (CORBA::Object_ptr member) override;
 
   private:
-    FT_PG_Object_Group_Storable () = delete;
-    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable const &) = delete;
-    FT_PG_Object_Group_Storable (FT_PG_Object_Group_Storable &&) = delete;
-    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable const &) = delete;
-    FT_PG_Object_Group_Storable &operator= (FT_PG_Object_Group_Storable &&) = delete;
-
     /// Replication persistence support
     bool stale_;
 

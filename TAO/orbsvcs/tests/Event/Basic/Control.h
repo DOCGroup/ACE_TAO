@@ -20,8 +20,12 @@
 class Consumer : public EC_Counting_Consumer
 {
 public:
-  /// Constructor
-  Consumer (char const *name, int event_count);
+  Consumer (char const* name,
+            int event_count);
+  Consumer (Consumer const &) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer &&) = delete;
 
   // = The RtecEventComm::PushConsumer methods
 

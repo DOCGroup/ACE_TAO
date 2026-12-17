@@ -21,6 +21,10 @@ class Signal_Handler : public ACE_Event_Handler
 {
 public:
   Signal_Handler ();
+  Signal_Handler (Signal_Handler const &) = delete;
+  Signal_Handler &operator= (Signal_Handler const &) = delete;
+  Signal_Handler (Signal_Handler &&) = delete;
+  Signal_Handler &operator= (Signal_Handler &&) = delete;
 
   /// Override this method to implement graceful shutdown.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
@@ -36,8 +40,11 @@ public:
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  //// Constructor.
   Receiver_Callback ();
+  Receiver_Callback (Receiver_Callback const &) = delete;
+  Receiver_Callback &operator= (Receiver_Callback const &) = delete;
+  Receiver_Callback (Receiver_Callback &&) = delete;
+  Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
   /// Receive a frame from a sender.
   int receive_frame (ACE_Message_Block *frame,
@@ -91,10 +98,7 @@ private:
 class Receiver
 {
 public:
-  //// Constructor
   Receiver ();
-
-  //// Destructor.
   virtual ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

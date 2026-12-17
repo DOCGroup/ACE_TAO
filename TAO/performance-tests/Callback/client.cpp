@@ -26,6 +26,10 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (Test::Server_ptr server, int iterations);
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
 
   /// Return 1 when all the messages have been sent
   int done ();

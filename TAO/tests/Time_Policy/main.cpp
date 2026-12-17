@@ -37,6 +37,10 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb)),
       timeout_triggered_ (false)
   {}
+  TestHandler (TestHandler const &) = delete;
+  TestHandler &operator= (TestHandler const &) = delete;
+  TestHandler (TestHandler &&) = delete;
+  TestHandler &operator= (TestHandler &&) = delete;
 
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;

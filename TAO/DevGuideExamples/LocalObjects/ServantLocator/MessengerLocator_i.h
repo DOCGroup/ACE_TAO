@@ -10,6 +10,10 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
 {
  public:
   Messenger_Locator_i();
+  Messenger_Locator_i (Messenger_Locator_i const &) = delete;
+  Messenger_Locator_i (Messenger_Locator_i &&) = delete;
+  Messenger_Locator_i &operator= (Messenger_Locator_i const &) = delete;
+  Messenger_Locator_i &operator= (Messenger_Locator_i &&) = delete;
 
   // Preinvoke function
   PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,

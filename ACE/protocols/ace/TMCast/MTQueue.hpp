@@ -24,7 +24,6 @@ namespace ACE_TMCast
     using QueueType = Q;
 
   public:
-
     MTQueue ()
         : mutexp_ (new MutexType),
           mutex_ (*mutexp_),
@@ -40,6 +39,10 @@ namespace ACE_TMCast
           signal_ (false)
     {
     }
+    MTQueue (MTQueue const&) = delete;
+    MTQueue (MTQueue&&) = delete;
+    MTQueue& operator= (MTQueue const&) = delete;
+    MTQueue& operator= (MTQueue&&) = delete;
 
   public:
     bool

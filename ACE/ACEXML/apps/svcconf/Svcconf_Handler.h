@@ -16,6 +16,10 @@ class ACE_Parsed_Info
 public:
   ACE_Parsed_Info ();
   ~ACE_Parsed_Info ();
+  ACE_Parsed_Info (ACE_Parsed_Info const &) = delete;
+  ACE_Parsed_Info (ACE_Parsed_Info &&) = delete;
+  ACE_Parsed_Info &operator= (ACE_Parsed_Info const &) = delete;
+  ACE_Parsed_Info &operator= (ACE_Parsed_Info &&) = delete;
 
   /**
    * Set/get name of a parsed entity.
@@ -82,11 +86,14 @@ public:
    * Default constructor.
    */
   ACEXML_Svcconf_Handler ();
-
   /*
    * Default destructor.
    */
   ~ACEXML_Svcconf_Handler () override;
+  ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler const &) = delete;
+  ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler &&) = delete;
+  ACEXML_Svcconf_Handler &operator= (ACEXML_Svcconf_Handler const &) = delete;
+  ACEXML_Svcconf_Handler &operator= (ACEXML_Svcconf_Handler &&) = delete;
 
   // Methods inherit from ACEXML_ContentHandler.
 

@@ -48,12 +48,15 @@ namespace CORBA
   class TAO_DynamicInterface_Export ExceptionList
   {
   public:
+    ExceptionList (ExceptionList const &) = delete;
+    ExceptionList &operator= (ExceptionList const &) = delete;
+    ExceptionList (ExceptionList &&) = delete;
+    ExceptionList &operator= (ExceptionList &&) = delete;
     ExceptionList () = default;
 
     /// Constructor - initialize given a length and an array of
     /// TypeCodes.
     ExceptionList (CORBA::ULong len, CORBA::TypeCode_ptr *tc_list);
-
     ~ExceptionList ();
 
     /// Return the number of elements.
@@ -91,12 +94,6 @@ namespace CORBA
     using _out_type = CORBA::ExceptionList_out;
 
   private:
-    // = Not allowed.
-    ExceptionList (ExceptionList const &) = delete;
-    ExceptionList &operator= (ExceptionList const &) = delete;
-    ExceptionList (ExceptionList &&) = delete;
-    ExceptionList &operator= (ExceptionList &&) = delete;
-
     /// Reference counter.
     std::atomic<uint32_t> refcount_ { 1 };
 

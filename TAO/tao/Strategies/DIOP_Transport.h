@@ -44,9 +44,13 @@ using TAO_DIOP_SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_DGRAM, ACE_NULL_SYNCH>;
 class TAO_Strategies_Export TAO_DIOP_Transport : public TAO_Transport
 {
 public:
+  TAO_DIOP_Transport () = delete;
+  TAO_DIOP_Transport (TAO_DIOP_Transport const &) = delete;
+  TAO_DIOP_Transport &operator= (TAO_DIOP_Transport const &) = delete;
+  TAO_DIOP_Transport (TAO_DIOP_Transport &&) = delete;
+  TAO_DIOP_Transport &operator= (TAO_DIOP_Transport &&) = delete;
   TAO_DIOP_Transport (TAO_DIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
-
   ~TAO_DIOP_Transport () override = default;
 
   /// Look for the documentation in Transport.h.
@@ -90,11 +94,6 @@ public:
                     ACE_Time_Value *max_time_wait = nullptr) override;
 
 private:
-  TAO_DIOP_Transport (TAO_DIOP_Transport const &) = delete;
-  TAO_DIOP_Transport &operator= (TAO_DIOP_Transport const &) = delete;
-  TAO_DIOP_Transport (TAO_DIOP_Transport &&) = delete;
-  TAO_DIOP_Transport &operator= (TAO_DIOP_Transport &&) = delete;
-
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_DIOP_Connection_Handler *connection_handler_;

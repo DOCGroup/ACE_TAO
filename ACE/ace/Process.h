@@ -73,8 +73,11 @@ public:
                        size_t env_buf_len = ENVIRONMENT_BUFFER,
                        size_t max_env_args = MAX_ENVIRONMENT_ARGS,
                        size_t max_cmdline_args = MAX_COMMAND_LINE_OPTIONS);
-
   ~ACE_Process_Options ();
+  ACE_Process_Options (ACE_Process_Options const &) = delete;
+  ACE_Process_Options (ACE_Process_Options &&) = delete;
+  ACE_Process_Options &operator= (ACE_Process_Options const &) = delete;
+  ACE_Process_Options &operator= (ACE_Process_Options &&) = delete;
 
   // = Methods to set process creation options portably.
 
@@ -498,11 +501,14 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
+  ACE_Process (const ACE_Process &) = delete;
+  void operator= (const ACE_Process &) = delete;
+  ACE_Process (ACE_Process &&) = delete;
+  void operator= (ACE_Process &&) = delete;
   friend class ACE_Process_Manager;
 
   /// Default construction.  Use ACE_Process::spawn() to start a process.
   ACE_Process ();
-
   virtual ~ACE_Process ();
 
   /**
@@ -623,12 +629,6 @@ public:
 #if defined (ACE_WIN32)
   PROCESS_INFORMATION process_info ();
 #endif /* ACE_WIN32 */
-
-private:
-  ACE_Process (const ACE_Process &) = delete;
-  void operator= (const ACE_Process &) = delete;
-  ACE_Process (ACE_Process &&) = delete;
-  void operator= (ACE_Process &&) = delete;
 
 protected:
   /// Set this process's exit code.  ACE_Process_Manager uses this

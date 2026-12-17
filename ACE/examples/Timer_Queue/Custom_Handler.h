@@ -25,8 +25,11 @@ class Custom_Handler
 {
     public:
         Custom_Handler (ACE_Time_Value const &expiration_time);
-
         virtual ~Custom_Handler ();
+        Custom_Handler (Custom_Handler const &) = delete;
+        Custom_Handler (Custom_Handler &&) = delete;
+        Custom_Handler &operator= (Custom_Handler const &) = delete;
+        Custom_Handler &operator= (Custom_Handler &&) = delete;
 
         // Set the custom handler's id
         void set_id (int id);
@@ -57,11 +60,13 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall()
         {
         }
-
-        // Destructor.
         ~Custom_Handler_Upcall()
         {
         }
+        Custom_Handler_Upcall (Custom_Handler_Upcall const &) = delete;
+        Custom_Handler_Upcall (Custom_Handler_Upcall &&) = delete;
+        Custom_Handler_Upcall &operator= (Custom_Handler_Upcall const &) = delete;
+        Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
 
         // This method is called when a timer is registered.
         int registration (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);

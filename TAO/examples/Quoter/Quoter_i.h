@@ -31,9 +31,11 @@ public:
   Quoter_i (const char *obj_name = "",
             const unsigned char use_LifeCycle_Service = 0,
             PortableServer::POA_ptr poa_ptr = nullptr);
-
-  /// Destructor
   ~Quoter_i () override;
+  Quoter_i (Quoter_i const &) = delete;
+  Quoter_i &operator= (Quoter_i const &) = delete;
+  Quoter_i (Quoter_i &&) = delete;
+  Quoter_i &operator= (Quoter_i &&) = delete;
 
   /// Returns the current quote for the stock <stock_name>
   CORBA::Long get_quote (char const *stock_name) override;
@@ -77,9 +79,11 @@ class Quoter_Factory_i: public POA_Stock::Quoter_Factory
 public:
   /// Constructor that takes in the number of quoters in the pool.
   Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr);
-
-  /// Destructor.
   ~Quoter_Factory_i () override;
+  Quoter_Factory_i (Quoter_Factory_i const &) = delete;
+  Quoter_Factory_i &operator= (Quoter_Factory_i const &) = delete;
+  Quoter_Factory_i (Quoter_Factory_i &&) = delete;
+  Quoter_Factory_i &operator= (Quoter_Factory_i &&) = delete;
 
   /// Initialize everything in the factory
   int init ();

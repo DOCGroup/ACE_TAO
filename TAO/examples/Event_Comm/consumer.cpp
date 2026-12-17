@@ -12,8 +12,11 @@ class Consumer : public ACE_Event_Handler, public ShutdownCallback
 {
 public:
   Consumer () = default;
-
   ~Consumer () override = default;
+  Consumer (Consumer const &) = delete;
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer (Consumer &&) = delete;
+  Consumer &operator= (Consumer &&) = delete;
   // Destructor.
 
   int initialize (int argc, ACE_TCHAR *argv[]);

@@ -56,6 +56,7 @@ class JAWS_HTTP_10_Helper
 // Static functions to enhance the lives of HTTP programmers everywhere.
 {
 public:
+  JAWS_HTTP_10_Helper () = delete;
   static char *HTTP_decode_string (char *path);
   // Decode '%' escape codes in a URI
 };

@@ -40,7 +40,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Name_Proxy : public ACE_Event_Handler
 {
 public:
-  /// Default constructor.
+  ACE_Name_Proxy (const ACE_Name_Proxy &) = delete;
+  ACE_Name_Proxy &operator= (const ACE_Name_Proxy &) = delete;
   ACE_Name_Proxy ();
 
   /// @name Establishing a binding with the ACE_Name Server
@@ -78,10 +79,6 @@ private:
 
   /// Connection to ACE_Name Server peer.
   ACE_SOCK_Stream peer_;
-
-private:
-  ACE_Name_Proxy (const ACE_Name_Proxy &) = delete;
-  ACE_Name_Proxy &operator= (const ACE_Name_Proxy &) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

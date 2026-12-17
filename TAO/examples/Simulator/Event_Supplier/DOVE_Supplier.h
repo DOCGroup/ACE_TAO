@@ -25,9 +25,11 @@ class DOVE_Supplier
 {
 public:
   DOVE_Supplier ();
-
-  /// Destructor.
   ~DOVE_Supplier ();
+  DOVE_Supplier (DOVE_Supplier const &) = delete;
+  DOVE_Supplier (DOVE_Supplier &&) = delete;
+  DOVE_Supplier &operator= (DOVE_Supplier const &) = delete;
+  DOVE_Supplier &operator= (DOVE_Supplier &&) = delete;
 
   /// Initialize the ORB and the connection to the Name Service
   int init ();

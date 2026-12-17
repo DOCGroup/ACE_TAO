@@ -8,11 +8,6 @@
 #include "ace/SString.h"
 #include "Fill_ACE_QoS.h"
 
-// Constructor.
-Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler ()
-{
-}
-
 Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
                                                         &dgram_mcast_qos,
                                                         ACE_QoS_Session *qos_session)

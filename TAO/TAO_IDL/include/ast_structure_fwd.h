@@ -10,13 +10,13 @@ class AST_Structure;
 class TAO_IDL_FE_Export AST_StructureFwd : public virtual AST_Type
 {
 public:
+  AST_StructureFwd () = delete;
   AST_StructureFwd (AST_StructureFwd const &) = delete;
   AST_StructureFwd (AST_StructureFwd &&) = delete;
   AST_StructureFwd &operator= (AST_StructureFwd const &) = delete;
   AST_StructureFwd &operator= (AST_StructureFwd &&) = delete;
   AST_StructureFwd (AST_Structure *full_defn,
                     UTL_ScopedName *n);
-
   ~AST_StructureFwd () override;
 
   AST_Structure *full_definition ();
