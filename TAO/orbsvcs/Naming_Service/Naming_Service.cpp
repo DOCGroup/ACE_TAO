@@ -40,7 +40,9 @@ TAO_Naming_Service::init (int argc, ACE_TCHAR * argv[])
                                                                 this->orb_.in ());
 
       if (result == -1)
+      {
         return result;
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -65,7 +67,9 @@ TAO_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
           {
             int const time = ACE_OS::atoi (get_opts.opt_arg ());
             if (time >= 0)
+            {
               this->time_ = time;
+            }
 
             // Remove the option '-t' from argv []
             // to avoid any confusion that might result.
@@ -81,7 +85,9 @@ TAO_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
           {
             int const nt = ACE_OS::atoi (get_opts.opt_arg ());
             if (nt >= 1)
+            {
               this->num_threads_ = nt;
+            }
 
             // Remove the option '-n' from argv []
             // to avoid any confusion that might result.
@@ -146,7 +152,9 @@ TAO_Naming_Service::run ()
 {
   ORB_Runner runner (this->orb_.in (), this->time_);
   if (this->num_threads_ == 1)
-    return runner.svc ();
+    {
+      return runner.svc ();
+    }
   else
     {
       int const grpid = runner.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,

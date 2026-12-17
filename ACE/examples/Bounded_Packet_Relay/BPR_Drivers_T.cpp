@@ -193,7 +193,9 @@ Bounded_Packet_Relay_Driver<TQ>::run ()
 
   for (;;)
     if (this->get_next_request () == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   ACE_NOTREACHED (return 0);
 }
@@ -209,7 +211,9 @@ Bounded_Packet_Relay_Driver<TQ>::get_next_request ()
 
   // Reads input from the user.
   if (this->read_input (buf, sizeof buf) <= 0)
-    return -1;
+    {
+      return -1;
+    }
 
   // Parse and run the command.
   return this->parse_commands (buf);

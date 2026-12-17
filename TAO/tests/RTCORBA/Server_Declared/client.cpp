@@ -56,7 +56,9 @@ check_policy (Test_ptr server)
     RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (check_for_nil (priority_policy.in (), "PriorityModelPolicy") == -1)
+  {
     return -1;
+  }
 
   RTCORBA::PriorityModel priority_model =
     priority_policy->priority_model ();
@@ -90,14 +92,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test_var server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
+      {
         return -1;
+      }
 
       // Test object 2.
       object = orb->string_to_object (ior2);
 
       Test_var server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
+      {
         return -1;
+      }
 
       // Check that test objects are configured with SERVER_DECLARED
       // PriorityModelPolicy, and get their server priorities.
@@ -107,13 +113,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         check_policy (server1.in ());
 
       if (server1_priority == -1)
+      {
         return -1;
+      }
 
       // Test object 2.
       CORBA::Short server2_priority =
         check_policy (server2.in ());
       if (server2_priority == -1)
+      {
         return -1;
+      }
 
       // Testing: make several invocations on test objects.
       for (int i = 0; i < 5; ++i)

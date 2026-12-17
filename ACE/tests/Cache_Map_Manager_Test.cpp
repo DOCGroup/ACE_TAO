@@ -263,9 +263,13 @@ purge_test_cache (MAP_CACHE &cache)
 
   size_t resultant_size = 0;
   if (caching_strategy_type == ACE_NULL)
-    resultant_size = current_map_size;
+    {
+      resultant_size = current_map_size;
+    }
   else
-    resultant_size = current_map_size - entries_to_remove;
+    {
+      resultant_size = current_map_size - entries_to_remove;
+    }
 
   // Make sure the purge took out the appropriate number of entries.
   ACE_TEST_ASSERT (cache.current_size () == resultant_size);
@@ -291,9 +295,13 @@ purge_test_hash_cache (HASH_MAP_CACHE &cache)
 
   size_t resultant_size = 0;
   if (caching_strategy_type == ACE_NULL)
-    resultant_size = current_map_size;
+    {
+      resultant_size = current_map_size;
+    }
   else
-    resultant_size = current_map_size - entries_to_remove;
+    {
+      resultant_size = current_map_size - entries_to_remove;
+    }
 
   // Make sure the purge took out the appropriate number of entries.
   ACE_TEST_ASSERT (cache.current_size () == resultant_size);
@@ -451,13 +459,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'c':
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
+        {
           caching_strategy_type = ACE_NULL;
+        }
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
+        {
           caching_strategy_type = ACE_LRU;
+        }
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
+        {
           caching_strategy_type = ACE_LFU;
+        }
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
+        {
           caching_strategy_type = ACE_FIFO;
+        }
         break;
       case 'i':
         iterations = ACE_OS::atoi (get_opt.opt_arg ());
@@ -498,7 +514,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Validate options.
   int result = parse_args (argc, argv);
   if (result != 0)
+  {
     return result;
+  }
 
   // Start the test only if options are valid.
   ACE_START_TEST (ACE_TEXT ("Cache_Map_Manager_Test"));
@@ -523,9 +541,13 @@ run_main (int argc, ACE_TCHAR *argv[])
        ++k)
     {
       if (randomize_lookups != 0)
-        lookup_array[k] = ACE_OS::rand () % iterations;
+        {
+          lookup_array[k] = ACE_OS::rand () % iterations;
+        }
       else
-        lookup_array[k] = k % iterations;
+        {
+          lookup_array[k] = k % iterations;
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%d  "),

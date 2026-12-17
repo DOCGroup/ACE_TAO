@@ -53,7 +53,9 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
         // PER_REQUEST -> thread per request
         // THROTTLE    -> thread per request with throttling
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("POOL")) == 0)
-          thr_strategy = JAWS::JAWS_POOL;
+          {
+            thr_strategy = JAWS::JAWS_POOL;
+          }
         else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PER_REQUEST")) == 0)
           {
             thr_strategy = JAWS::JAWS_PER_REQUEST;
@@ -81,18 +83,26 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
         // SYNCH  -> synchronous I/O
         // ASYNCH -> asynchronous I/O
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("SYNCH")) == 0)
-          io_strategy = JAWS::JAWS_SYNCH;
+          {
+            io_strategy = JAWS::JAWS_SYNCH;
+          }
         else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("ASYNCH")) == 0)
-          io_strategy = JAWS::JAWS_ASYNCH;
+          {
+            io_strategy = JAWS::JAWS_ASYNCH;
+          }
         break;
       case 'b':
         this->backlog_ = ACE_OS::atoi (get_opt.opt_arg ());
         break;
       case 'c':
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NO_CACHE")) == 0)
-          this->caching_ = false;
+          {
+            this->caching_ = false;
+          }
         else
-          this->caching_ = true;
+          {
+            this->caching_ = true;
+          }
         break;
         default:
         break;
@@ -100,12 +110,18 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
   // No magic numbers.
   if (this->port_ <= 0)
+  {
     this->port_ = 5432;
+  }
   if (this->threads_ <= 0)
+  {
     this->threads_ = 5;
+  }
   // Don't use number of threads as default
   if (this->backlog_ <= 0)
+  {
     this->backlog_ = this->threads_;
+  }
 
   this->strategy_ = thr_strategy | io_strategy;
 
@@ -274,11 +290,15 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
       // Throttling is not allowing too many threads to run away.
       // Should really use some sort of condition variable here.
       if (!this->throttle_)
-        continue;
+        {
+          continue;
+        }
 
       // This works because each task has only one thread.
       while (this->tm_.num_tasks_in_group (grp_id) > this->threads_)
-        this->tm_.wait (std::addressof (wait_time));
+        {
+          this->tm_.wait (std::addressof (wait_time));
+        }
     }
 
   ACE_NOTREACHED(return 0);
@@ -304,10 +324,14 @@ Thread_Per_Request_Task::open (void *)
   int status = -1;
 
   if (this->grp_id_ == -1)
-    status = this->grp_id_ = this->activate (THR_DETACHED | THR_NEW_LWP);
+    {
+      status = this->grp_id_ = this->activate (THR_DETACHED | THR_NEW_LWP);
+    }
   else
-    status = this->activate (THR_DETACHED | THR_NEW_LWP,
-                             1, 0, -1, this->grp_id_, nullptr);
+    {
+      status = this->activate (THR_DETACHED | THR_NEW_LWP,
+                               1, 0, -1, this->grp_id_, nullptr);
+    }
 
   if (status == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

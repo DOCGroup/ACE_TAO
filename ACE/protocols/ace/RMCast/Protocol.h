@@ -841,10 +841,14 @@ namespace ACE_RMCast
         ss << sn;
 
         if (ss.total_length () <= max_size)
-          ++n;
+          {
+            ++n;
+          }
 
         if (ss.total_length () >= max_size)
-          break;
+          {
+            break;
+          }
       }
 
       return n;
@@ -1013,10 +1017,14 @@ namespace ACE_RMCast
         ss << port;
 
         if (ss.total_length () <= max_size)
-          ++n;
+          {
+            ++n;
+          }
 
         if (ss.total_length () >= max_size)
-          break;
+          {
+            break;
+          }
       }
 
       return n;

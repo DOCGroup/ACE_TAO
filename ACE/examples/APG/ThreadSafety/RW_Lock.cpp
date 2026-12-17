@@ -64,7 +64,9 @@ HA_DiscoveryAgent::list_contains_item_i (Device *device)
   while (!iter.done ())
     {
       if (iter.next () == device)
+      {
         return 1;
+      }
       iter++;
     }
 

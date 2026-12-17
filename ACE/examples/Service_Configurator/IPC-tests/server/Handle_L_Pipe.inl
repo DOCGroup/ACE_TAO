@@ -17,11 +17,17 @@ ACE_INLINE int
 Handle_L_Pipe::open (ACE_UNIX_Addr const &suap, int async)
 {
   if (this->ACE_LSOCK_Acceptor::open (suap) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else if (async && this->ACE_LSOCK_Acceptor::enable (ACE_SIGIO) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
-    return 0;
+    {
+      return 0;
+    }
 }
 
 ACE_INLINE int
@@ -31,7 +37,9 @@ Handle_L_Pipe::info (ACE_TCHAR **strp, size_t length) const
   ACE_UNIX_Addr sa;
 
   if (ACE_LSOCK_Acceptor::get_local_addr (sa) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   ACE_OS::strcpy (buf, ACE_TEXT_CHAR_TO_TCHAR (sa.get_path_name ()));
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local pipe\n"));

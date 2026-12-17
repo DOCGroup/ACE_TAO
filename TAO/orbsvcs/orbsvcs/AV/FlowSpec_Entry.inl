@@ -13,9 +13,13 @@ TAO_FlowSpec_Entry::set_direction (char const *direction)
       return -1;
     }
   if (ACE_OS::strcasecmp (direction,"in") == 0)
-    this->direction_ = TAO_AV_DIR_IN;
+    {
+      this->direction_ = TAO_AV_DIR_IN;
+    }
   else if (ACE_OS::strcasecmp (direction,"out") == 0)
-    this->direction_ = TAO_AV_DIR_OUT;
+    {
+      this->direction_ = TAO_AV_DIR_OUT;
+    }
   return 0;
 }
 
@@ -24,7 +28,9 @@ int
 TAO_FlowSpec_Entry::parse_flow_protocol_string (char const *flow_string)
 {
   if (flow_string == nullptr)
-    return 0;
+    {
+      return 0;
+    }
 
   if (ACE_OS::strcmp (flow_string,"") == 0)
         return 0;
@@ -142,7 +148,9 @@ TAO_FlowSpec_Entry::set_peer_addr (ACE_Addr *peer_addr)
   this->peer_addr_ = peer_addr;
 
   if (this->handler_ != nullptr)
-    this->handler_->set_remote_address (peer_addr);
+    {
+      this->handler_->set_remote_address (peer_addr);
+    }
   return 0;
 }
 

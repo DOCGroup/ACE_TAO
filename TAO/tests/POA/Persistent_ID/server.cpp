@@ -208,7 +208,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int result = parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
@@ -236,7 +238,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int write_result =
         write_ior_to_file (ior.in ());
       if (write_result != 0)
+      {
         return write_result;
+      }
 
       poa_manager->activate ();
 

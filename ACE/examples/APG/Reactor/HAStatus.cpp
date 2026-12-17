@@ -160,14 +160,18 @@ ClientService::handle_input (ACE_HANDLE)
   send_cnt =
     this->sock_.send (buffer, static_cast<size_t> (recv_cnt));
   if (send_cnt == recv_cnt)
+  {
     return 0;
+  }
   if (send_cnt == -1 && ACE_OS::last_error () != EWOULDBLOCK)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("send")),
                       0);
   if (send_cnt == -1)
+  {
     send_cnt = 0;
+  }
   ACE_Message_Block *mb = nullptr;
   size_t remaining =
     static_cast<size_t> ((recv_cnt - send_cnt));
@@ -184,8 +188,10 @@ ClientService::handle_input (ACE_HANDLE)
       return 0;
     }
   if (output_off)
-    return this->reactor ()->register_handler
-      (this, ACE_Event_Handler::WRITE_MASK);
+    {
+      return this->reactor ()->register_handler
+        (this, ACE_Event_Handler::WRITE_MASK);
+    }
   return 0;
 }
 // Listing 8
@@ -223,7 +229,9 @@ int
 ClientService::handle_close (ACE_HANDLE, ACE_Reactor_Mask mask)
 {
   if (mask == ACE_Event_Handler::WRITE_MASK)
+  {
     return 0;
+  }
   mask = ACE_Event_Handler::ALL_EVENTS_MASK |
          ACE_Event_Handler::DONT_CALL;
   this->reactor ()->remove_handler (this, mask);
@@ -330,7 +338,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ClientAcceptor acceptor;
   acceptor.reactor (ACE_Reactor::instance ());
   if (acceptor.open (port_to_listen) == -1)
+  {
     return 1;
+  }
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
 

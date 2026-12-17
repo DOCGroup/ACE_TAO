@@ -128,7 +128,9 @@ public:
             }
 
             if (c >= this->call_count_)
+            {
               break;
+            }
 
             this->hello_->say_hello (c);
 

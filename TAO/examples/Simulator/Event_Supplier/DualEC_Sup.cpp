@@ -737,7 +737,9 @@ DualEC_Supplier::load_schedule_data ()
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
-                ++temp;
+                {
+                  ++temp;
+                }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data

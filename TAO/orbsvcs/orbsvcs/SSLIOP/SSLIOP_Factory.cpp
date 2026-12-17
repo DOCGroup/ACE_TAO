@@ -453,7 +453,9 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
                                    argv[curarg]),
                                   -1);
               else
-                this->timeout_.set (timeout);
+                {
+                  this->timeout_.set (timeout);
+                }
             }
         }
 
@@ -594,7 +596,9 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
     }
 
     if (errors > 0)
+    {
       return -1;
+    }
   }
 
   // Load any trusted certificates explicitely rather than relying on
@@ -786,10 +790,14 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
     }
 
   if (this->register_orb_initializer () != 0)
+  {
     return -1;
+  }
 
   if (prevdebug != -1)
+  {
     TAO_debug_level = prevdebug;
+  }
 
   return 0;
 }

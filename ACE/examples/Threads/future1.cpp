@@ -229,7 +229,9 @@ Scheduler::svc ()
       ACE_DEBUG ((LM_DEBUG, "(%t) calling method object\n"));
       // Call it.
       if (mo->call () == -1)
+      {
         break;
+      }
       // Destructor automatically deletes it.
     }
 

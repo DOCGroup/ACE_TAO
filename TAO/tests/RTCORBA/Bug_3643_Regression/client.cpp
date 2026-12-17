@@ -190,7 +190,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result =
         parse_args (argc, argv);
       if (result != 0)
+      {
         return result;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;

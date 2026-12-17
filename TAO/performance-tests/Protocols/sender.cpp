@@ -684,7 +684,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int parse_args_result =
         parse_args (argc, argv);
       if (parse_args_result != 0)
+      {
         return parse_args_result;
+      }
 
       // Resolve the Network priority Mapping Manager
       object =

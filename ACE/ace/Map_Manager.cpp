@@ -35,7 +35,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::open (size_t size,
 
   // Use the user specified allocator or the default singleton one.
   if (alloc == nullptr)
-    alloc = ACE_Allocator::instance ();
+    {
+      alloc = ACE_Allocator::instance ();
+    }
 
   this->allocator_ = alloc;
 
@@ -104,7 +106,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::next_free (ACE_UINT32 &free_slot)
 
   // If we do find a free slot, return successfully.
   if (free_slot != this->free_list_id ())
-    return 0;
+    {
+      return 0;
+    }
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
@@ -116,7 +120,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::next_free (ACE_UINT32 &free_slot)
 
   // If we do find a free slot, return successfully.
   if (free_slot != this->free_list_id ())
-    return 0;
+    {
+      return 0;
+    }
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
 
@@ -195,17 +201,25 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::shared_move (ACE_UINT32 slot,
   ACE_UINT32 current_list_prev = entry.prev ();
 
   if (current_list_prev == current_list_id)
-    current_list.next (entry.next ());
+    {
+      current_list.next (entry.next ());
+    }
   else
-    this->search_structure_[current_list_prev].next (entry.next ());
+    {
+      this->search_structure_[current_list_prev].next (entry.next ());
+    }
 
   // Fix the entry after us.
   ACE_UINT32 current_list_next = entry.next ();
 
   if (current_list_next == current_list_id)
-    current_list.prev (entry.prev ());
+    {
+      current_list.prev (entry.prev ());
+    }
   else
-    this->search_structure_[current_list_next].prev (entry.prev ());
+    {
+      this->search_structure_[current_list_next].prev (entry.prev ());
+    }
 
   // Add to new list.
 
@@ -219,9 +233,13 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::shared_move (ACE_UINT32 slot,
 
   // Fix entry after us.
   if (new_list_next == new_list_id)
-    new_list.prev (slot);
+    {
+      new_list.prev (slot);
+    }
   else
-    this->search_structure_[new_list_next].prev (slot);
+    {
+      this->search_structure_[new_list_next].prev (slot);
+    }
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
@@ -354,8 +372,10 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
     }
   else
     // We didn't find it, so let's bind it!
-    return this->bind_i (ext_id,
-                         int_id);
+    {
+      return this->bind_i (ext_id,
+                           int_id);
+    }
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
@@ -369,7 +389,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find_and_return_index (EXT_ID const &
     {
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
       if (this->search_structure_[i].free_)
-        continue;
+        {
+          continue;
+        }
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
 
       if (this->equal (this->search_structure_[i].ext_id_,
@@ -412,7 +434,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_all ()
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
       if (current_slot.free_)
-        continue;
+        {
+          continue;
+        }
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
 
       this->unbind_slot (position_of_current_slot);
@@ -443,7 +467,9 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_and_return_index (EXT_ID const
                                             slot);
 
   if (result == 0)
-    this->unbind_slot (slot);
+    {
+      this->unbind_slot (slot);
+    }
 
   return result;
 }

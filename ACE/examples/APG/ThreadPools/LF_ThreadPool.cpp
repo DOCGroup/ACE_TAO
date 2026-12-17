@@ -117,7 +117,9 @@ LF_ThreadPool::svc ()
       if (this->getq (mb, std::addressof (tv)) < 0)
         {
           if (elect_new_leader () == 0)
+          {
             break;
+          }
           continue;
         }
 
@@ -188,7 +190,9 @@ LF_ThreadPool::elect_new_leader ()
       // Get the old follower.
       Follower *fw;
       if (this->followers_.dequeue_head (fw) != 0)
+      {
         return -1;
+      }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Resigning and Electing %d\n"),
                   fw->owner ()));

@@ -129,8 +129,10 @@ STDIN_Token::parse_args (int argc, ACE_TCHAR *argv[])
     }
 
   if (remote_)
-    ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (server_port_,
-                                                         server_host_));
+    {
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (server_port_,
+                                                           server_host_));
+    }
 
   return 0;
 }
@@ -139,7 +141,9 @@ int
 STDIN_Token::open (int argc, char *argv[])
 {
   if (this->parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   // Register for signals.
   if (ACE_Reactor::instance ()->register_handler
@@ -189,7 +193,9 @@ STDIN_Token::handle_input (ACE_HANDLE fd)
     this->get_proxy (tid, token, type[0]);
 
   if (proxy == nullptr)
-    return -1;
+    {
+      return -1;
+    }
 
   switch (operation[0])
     {

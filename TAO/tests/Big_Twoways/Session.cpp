@@ -87,12 +87,16 @@ void
 Session::start (Test::Session_List const &other_sessions)
 {
   if (other_sessions.length () == 0)
+  {
     throw Test::No_Peers ();
+  }
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
     if (this->running_)
+    {
       throw Test::Already_Running ();
+    }
 
     this->other_sessions_ = other_sessions;
 
@@ -122,7 +126,9 @@ Session::start (Test::Session_List const &other_sessions)
       }
 
     if (this->active_thread_count_ != this->thread_count_)
+    {
       return;
+    }
   }
 
   this->validate_connections ();
@@ -174,7 +180,9 @@ Session::echo_payload (Test::Payload const &the_payload)
                     this->expected_messages_));
       }
     if (this->more_work ())
+    {
       return retval._retn ();
+    }
   }
   this->terminate (1);
 

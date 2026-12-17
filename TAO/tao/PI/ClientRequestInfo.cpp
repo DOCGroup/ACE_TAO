@@ -158,7 +158,9 @@ TAO_ClientRequestInfo::received_exception ()
     invocation_->caught_exception ();
 
   if (caught_exception != nullptr)
+  {
     *temp <<= *(caught_exception);
+  }
 
   return caught_exception_var._retn ();
 }
@@ -343,9 +345,11 @@ TAO_ClientRequestInfo::request_id ()
 
   // 32 bit address
   if (sizeof (this) == 4)
-    id =
-      static_cast<CORBA::ULong> (
-        reinterpret_cast<ptrdiff_t> (this->invocation_));
+    {
+      id =
+        static_cast<CORBA::ULong> (
+          reinterpret_cast<ptrdiff_t> (this->invocation_));
+    }
 
   // 64 bit address -- bits 8 through 39  (see notes above!)
   // In this case, we make sure this object is large enough to safely
@@ -359,9 +363,11 @@ TAO_ClientRequestInfo::request_id ()
 
   // 64 bit address -- lower 32 bits
   else if (sizeof (this) == 8)
-    id =
-      static_cast<CORBA::ULong> (
-        reinterpret_cast<ptrdiff_t> (this->invocation_)) & 0xFFFFFFFFu;
+    {
+      id =
+        static_cast<CORBA::ULong> (
+          reinterpret_cast<ptrdiff_t> (this->invocation_)) & 0xFFFFFFFFu;
+    }
 
   // @@ The following request ID generator prevents the
   //    PortableInterceptor::ClientRequestInterceptor::send_request()
@@ -608,7 +614,9 @@ void
 TAO_ClientRequestInfo::check_validity ()
 {
   if (this->invocation_ == nullptr)
+  {
     throw ::CORBA::BAD_INV_ORDER (CORBA::OMGVMCID | 14, CORBA::COMPLETED_NO);
+  }
 }
 
 void

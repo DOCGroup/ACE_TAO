@@ -49,7 +49,9 @@ ACE_INLINE TAO::ObjectKey const *
 TAO_Target_Specification::object_key ()
 {
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)
-    return this->u_.object_key_;
+    {
+      return this->u_.object_key_;
+    }
 
   return nullptr;
 }
@@ -58,7 +60,9 @@ ACE_INLINE IOP::TaggedProfile const *
 TAO_Target_Specification::profile ()
 {
   if (this->specifier_ == TAO_Target_Specification::Profile_Addr)
-    return this->u_.profile_;
+    {
+      return this->u_.profile_;
+    }
 
   return nullptr;
 }

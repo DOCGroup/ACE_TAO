@@ -67,7 +67,9 @@ Connection_Manager::load_ep_addr (char const *file_name)
           return;
         }
       else
+      {
         flowname += addr_tokenizer [0];
+      }
 
       if (addr_tokenizer [1] != nullptr)
         {
@@ -467,7 +469,9 @@ void
 Connection_Manager::connect_to_sender ()
 {
   if (CORBA::is_nil (this->sender_.in ()))
+  {
     return;
+  }
 
   ACE_CString flowname =
     this->sender_name_ +

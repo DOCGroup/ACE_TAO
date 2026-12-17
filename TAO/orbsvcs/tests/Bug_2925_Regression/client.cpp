@@ -134,7 +134,9 @@ public:
             }
 
             if (c >= this->call_count_)
+            {
               break;
+            }
 
             this->hello_->say_hello (c);
 
@@ -180,7 +182,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::Hello::_unchecked_narrow (miop_ref.in ());
 
       if (CORBA::is_nil (hello.in ()))
+      {
         return 5;
+      }
 
       TAO::DiffservCodepoint request_dscp = dscp[12];
       TAO::DiffservCodepoint reply_dscp = dscp[13];

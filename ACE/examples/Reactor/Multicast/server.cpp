@@ -182,7 +182,9 @@ Server_Events::handle_input (ACE_HANDLE)
         {
           *message_end-- = '\0';
           if (message_end == this->message_)
+          {
             break;
+          }
         }
 
       ACE_DEBUG ((LM_DEBUG,
@@ -210,7 +212,9 @@ Server_Events::handle_input (ACE_HANDLE)
       return 0;
     }
   else
+  {
     return -1;
+  }
 }
 
 int
@@ -235,7 +239,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
               "starting up server\n"));
 
   for (;;)
+  {
     reactor.handle_events (server_events.wait_time ());
+  }
 
   ACE_NOTREACHED (return 0;)
 }

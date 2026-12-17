@@ -238,7 +238,9 @@ STDIN_Handler::handle_input (ACE_HANDLE handle)
     {
     case -1:
       if (errno == EINTR)
-        return 0;
+        {
+          return 0;
+        }
         /* NOTREACHED */
       else
         ACE_ERROR ((LM_ERROR,
@@ -380,7 +382,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Loop handling signals and I/O events until SIGQUIT occurs.
 
   while (ACE_Reactor::instance ()->event_loop_done () == 0)
-    ACE_Reactor::instance ()->run_reactor_event_loop ();
+    {
+      ACE_Reactor::instance ()->run_reactor_event_loop ();
+    }
 
   // Deactivate the message queue.
   mh.msg_queue ()->deactivate ();

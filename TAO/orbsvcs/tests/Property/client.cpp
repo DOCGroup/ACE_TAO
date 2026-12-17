@@ -646,7 +646,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Client client;
 
       if (client.init (argc, argv) == -1)
+      {
         return 1;
+      }
 
       //  client.run ();
       int ret = client.property_tester ();

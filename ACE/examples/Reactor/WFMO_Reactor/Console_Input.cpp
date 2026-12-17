@@ -51,7 +51,9 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
     }
 
   if (ACE_OS::strcmp (ACE_TEXT("quit\r\n"), buffer) == 0)
-    this->reactor ()->close ();
+    {
+      this->reactor ()->close ();
+    }
 
   ACE_DEBUG ((LM_DEBUG, "User input: %s", buffer));
 
@@ -74,7 +76,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   int result = 0;
   while (result != -1)
-    result = reactor.handle_events ();
+    {
+      result = reactor.handle_events ();
+    }
 
   return 0;
 }

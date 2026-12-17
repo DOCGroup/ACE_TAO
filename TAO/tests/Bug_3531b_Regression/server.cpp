@@ -130,7 +130,9 @@ int Worker::process_cmd ()
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error calling getq: $!\n")));
       // Strangely, message queues return this instead of ETIME
       if (errno == EWOULDBLOCK || errno == ESHUTDOWN)
+      {
         return 0;
+      }
       return -1;
     }
   Command* cmd = dynamic_cast <Command*> (mb);
@@ -271,7 +273,9 @@ protected:
   {
     if (this->state_ == TAO_LF_Event::LFS_TIMEOUT ||
         this->state_ == TAO_LF_Event::LFS_FAILURE)
+    {
       return true;
+    }
     return false;
   }
 };
@@ -430,7 +434,9 @@ public:
     // method
     --this->ref_count_;
     if (this->ref_count_ == 0)
+    {
       return ACE_Message_Block::release ();
+    }
     return this;
   }
 
@@ -1059,7 +1065,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
       if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
 
       // Make sure the reactor is initialised in the leader_follower
       ACE_Reactor* reactor = orb->orb_core ()->leader_follower ().reactor ();

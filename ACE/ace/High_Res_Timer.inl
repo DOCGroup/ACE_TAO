@@ -48,11 +48,15 @@ ACE_High_Res_Timer::gettimeofday (ACE_OS::ACE_HRTimer_Op const op)
 #if defined (ACE_WIN32)
   // Get the global scale factor if there isn't one yet.
   if (ACE_High_Res_Timer::global_scale_factor_status_ == 0)
-    ACE_High_Res_Timer::global_scale_factor ();
+    {
+      ACE_High_Res_Timer::global_scale_factor ();
+    }
 
   // If there isn't a high-res timer, use gettimeofday ();
   if (ACE_High_Res_Timer::global_scale_factor_status_ == -1)
-    return ACE_OS::gettimeofday ();
+    {
+      return ACE_OS::gettimeofday ();
+    }
 #endif /* ACE_WIN32 */
 
   ACE_Time_Value tv;
@@ -78,7 +82,9 @@ ACE_High_Res_Timer::gettime (ACE_OS::ACE_HRTimer_Op const op)
 #if defined (ACE_WIN32)
   // Get the global scale factor if there isn't one yet.
   if (ACE_High_Res_Timer::global_scale_factor_status_ == 0)
-    ACE_High_Res_Timer::global_scale_factor ();
+    {
+      ACE_High_Res_Timer::global_scale_factor ();
+    }
 
   // If there isn't a high-res timer, use gettimeofday ();
   if (ACE_High_Res_Timer::global_scale_factor_status_ == -1)
@@ -98,7 +104,9 @@ ACE_High_Res_Timer::elapsed_hrtime (ACE_hrtime_t const end,
                                     ACE_hrtime_t const start)
 {
   if (end > start)
-    return end - start;
+    {
+      return end - start;
+    }
   return (~start + 1 + end);     // Wrapped-around counter diff
 }
 

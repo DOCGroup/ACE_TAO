@@ -30,7 +30,9 @@ namespace FTRTEC {
 
     // Only allow initialization once.
     if (initialized)
+    {
       return 0;
+    }
 
     initialized = 1;
 

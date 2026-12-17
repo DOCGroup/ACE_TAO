@@ -223,7 +223,9 @@ Thread_Handler::handle_input (ACE_HANDLE handle)
       return 0;
     }
   else
+  {
     return -1;
+  }
 }
 
 // Perform a task that will test the ACE_Reactor's multi-threading
@@ -239,7 +241,9 @@ Thread_Handler::svc ()
        --i)
     {
       if (this->shutdown_ != 0)
+      {
         break;
+      }
 
       // Block for delay_.secs () / 2, then notify the Reactor.
       ACE_OS::sleep (sleep_timeout);
@@ -339,9 +343,13 @@ Thread_Handler::svc_run (void *eh)
     reinterpret_cast<Thread_Handler *> (eh);
 
   if (this_handler->svc () == 0)
-    return nullptr;
+    {
+      return nullptr;
+    }
   else
+  {
     return reinterpret_cast<void *> (-1);
+  }
 }
 
 int

@@ -39,10 +39,14 @@ ACE_Activation_Queue::ACE_Activation_Queue (ACE_Message_Queue<ACE_SYNCH> *new_qu
   , data_block_allocator_ (db_alloc)
 {
   if (this->allocator_ == nullptr)
+  {
     this->allocator_ = ACE_Allocator::instance ();
+  }
 
   if (new_queue)
-    this->queue_ = new_queue;
+    {
+      this->queue_ = new_queue;
+    }
   else
     {
       ACE_NEW (this->queue_,
@@ -94,7 +98,9 @@ ACE_Activation_Queue::dequeue (ACE_Time_Value *tv)
       return mr;
     }
   else
+  {
     return nullptr;
+  }
 }
 
 int

@@ -245,8 +245,10 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
           // @@ This is a hack, we need a better approach!
           if (this->map_.unbind (me->ext_id_,
                                  nr_entry) == -1)
-            throw Event_Comm::Notifier::CannotUnsubscribe (
-              "Internal map unbind failed.");
+            {
+              throw Event_Comm::Notifier::CannotUnsubscribe (
+                "Internal map unbind failed.");
+            }
           else
             delete nr_entry;
         }

@@ -102,7 +102,9 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                        msg),
                       -1);
   else
+  {
     return 0;
+  }
 }
 
 int
@@ -158,7 +160,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
+      {
         return -1;
+      }
 
       // RootPOA.
       object =
@@ -166,7 +170,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
+      {
         return -1;
+      }
 
       // POAManager.
       PortableServer::POAManager_var poa_manager =
@@ -202,14 +208,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       result = create_object (poa.in (), orb.in (), &server_impl,
                               ior_output_file1);
       if (result == -1)
+      {
         return -1;
+      }
 
       // Create object 2.
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
       result = create_object (root_poa.in (), orb.in (), &server_impl,
                               ior_output_file2);
       if (result == -1)
+      {
         return -1;
+      }
 
       // Run ORB Event loop.
       poa_manager->activate ();

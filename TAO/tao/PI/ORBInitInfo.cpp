@@ -136,15 +136,21 @@ TAO_ORBInitInfo::register_initial_reference (char const *id, CORBA::Object_ptr o
   this->check_validity ();
 
   if (id == nullptr || std::strlen (id) == 0)
+  {
     throw PortableInterceptor::ORBInitInfo::InvalidName ();
+  }
 
   if (CORBA::is_nil (obj))
+  {
     throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 27, CORBA::COMPLETED_NO);
+  }
 
   TAO_Object_Ref_Table &table = this->orb_core_->object_ref_table ();
 
   if (table.register_initial_reference (id, obj) == -1)
+  {
     throw PortableInterceptor::ORBInitInfo::InvalidName ();
+  }
 }
 
 CORBA::Object_ptr
@@ -153,7 +159,9 @@ TAO_ORBInitInfo::resolve_initial_references (char const *id)
   this->check_validity ();
 
   if (id == nullptr || std::strlen (id) == 0)
+  {
     throw PortableInterceptor::ORBInitInfo::InvalidName ();
+  }
 
   // The ORB is practically fully initialized by the time this point
   // is reached so just use the ORB's resolve_initial_references()
@@ -314,11 +322,13 @@ TAO_ORBInitInfo::allocate_tss_slot_id (ACE_CLEANUP_FUNC cleanup)
   int const result = this->orb_core_->add_tss_cleanup_func (cleanup, slot_id);
 
   if (result != 0)
-    throw ::CORBA::INTERNAL (
-      CORBA::SystemException::_tao_minor_code (
-        0,
-        errno),
-      CORBA::COMPLETED_NO);
+    {
+      throw ::CORBA::INTERNAL (
+        CORBA::SystemException::_tao_minor_code (
+          0,
+          errno),
+        CORBA::COMPLETED_NO);
+    }
 
   return slot_id;
 }

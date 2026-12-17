@@ -71,9 +71,13 @@ JAWS_Synch_IO::accept (JAWS_IO_Handler *ioh,
   ACE_SOCK_Stream new_stream;
   new_stream.set_handle (ACE_INVALID_HANDLE);
   if (this->acceptor_->accept (new_stream) == -1)
-    ioh->accept_error ();
+    {
+      ioh->accept_error ();
+    }
   else
+  {
     ioh->accept_complete (new_stream.get_handle ());
+  }
 }
 
 void
@@ -89,7 +93,9 @@ JAWS_Synch_IO::read (JAWS_IO_Handler *ioh,
   int result = stream.recv (mb->wr_ptr (), size);
 
   if (result <= 0)
-    ioh->read_error ();
+    {
+      ioh->read_error ();
+    }
   else
     {
       JAWS_TRACE ("JAWS_Synch_IO::read success");
@@ -124,13 +130,19 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
                                  handle.address () + initial_data_length,
                                  bytes_to_read);
       if (bytes == bytes_to_read)
-        ioh->receive_file_complete ();
+        {
+          ioh->receive_file_complete ();
+        }
       else
+      {
         result = -1;
+      }
     }
 
   if (result != ACE_Filecache_Handle::ACE_SUCCESS)
+  {
     ioh->receive_file_error (result);
+  }
 }
 
 void
@@ -161,7 +173,9 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
             {
               count = ACE_OS::read (handle, buf, sizeof (buf));
               if (count <= 0)
+              {
                 break;
+              }
 
               if (stream.send_n (buf, count) < count)
                 {
@@ -179,9 +193,13 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
     }
 
   if (result == 0)
-    ioh->transmit_file_complete ();
+    {
+      ioh->transmit_file_complete ();
+    }
   else
+  {
     ioh->transmit_file_error (result);
+  }
 }
 
 void
@@ -347,7 +365,9 @@ JAWS_Asynch_IO::accept (JAWS_IO_Handler *ioh,
   size_t bytes_to_read = JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE;
 
   if (db->policy ()->acceptor ()->accept (bytes_to_read, ioh) == -1)
+  {
     ioh->accept_error ();
+  }
 }
 
 void
@@ -366,7 +386,9 @@ JAWS_Asynch_IO::read (JAWS_IO_Handler *ioh,
 
   if (ar.open (*(aioh->handler ()), aioh->handle ()) == -1
       || ar.read (*mb, size) == -1)
+  {
     aioh->read_error ();
+  }
 }
 
 void
@@ -412,7 +434,9 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
 
           if (ar.open (*(aioh->handler ()), aioh->handle ()) == -1
               || ar.read (*mb, mb->size () - mb->length (), handle) == -1)
+          {
             result = -1;
+          }
         }
     }
 
@@ -466,7 +490,9 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                0,  // flags
                                nullptr // act
                                ) == -1)
+      {
         result = -1;
+      }
     }
 
   if (result != 0)
@@ -516,7 +542,9 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                0,  // flags
                                cf // act
                                ) == -1)
+      {
         result = -1;
+      }
     }
 
   if (result != 0)
@@ -570,9 +598,13 @@ JAWS_Asynch_IO::send_message (JAWS_IO_Handler *ioh,
       mb->release ();
 
       if (act == CONFIRMATION)
-        ioh->confirmation_message_complete ();
+        {
+          ioh->confirmation_message_complete ();
+        }
       else
+      {
         ioh->error_message_complete ();
+      }
     }
 }
 

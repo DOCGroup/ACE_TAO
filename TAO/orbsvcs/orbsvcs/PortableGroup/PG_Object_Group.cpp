@@ -279,7 +279,9 @@ TAO::PG_Object_Group::add_member (PortableGroup::Location const & the_location,
     }
 
   if (CORBA::is_nil (new_reference.in ()))
+  {
     throw PortableGroup::ObjectNotAdded ();
+  }
 
   // Convert new member back to a (non group) ior.
   CORBA::Object_var member_ior =
@@ -518,7 +520,9 @@ TAO::PG_Object_Group::distribute_iogr ()
 {
   // Check if the object group is configured to distribute
   if (!this->distribute_)
+  {
     return;
+  }
 
   // assume internals is locked
   CORBA::String_var iogr =

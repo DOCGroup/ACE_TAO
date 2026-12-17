@@ -46,7 +46,9 @@ Test_i::test_method (CORBA::Short priority)
     RTCORBA::Current::_narrow (obj.in ());
 
   if (CORBA::is_nil (obj.in ()))
+  {
     throw CORBA::INTERNAL ();
+  }
 
   CORBA::Short servant_thread_priority =
     current->the_priority ();
@@ -245,7 +247,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Make sure we can support multiple priorities that are required
       // for this test.
       if (!check_supported_priorities (orb.in ()))
+      {
         return 2;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;

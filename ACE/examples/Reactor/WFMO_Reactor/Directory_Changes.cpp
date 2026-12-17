@@ -66,7 +66,9 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 {
   ::FindNextChangeNotification (this->handle_);
   if (stop_test)
-    this->reactor ()->close ();
+    {
+      this->reactor ()->close ();
+    }
   return 0;
 }
 

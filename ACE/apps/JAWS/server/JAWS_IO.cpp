@@ -64,7 +64,9 @@ JAWS_Synch_IO::read (ACE_Message_Block &mb,
   int result = stream.recv (mb.wr_ptr (), size);
 
   if (result <= 0)
-    this->handler_->read_error ();
+    {
+      this->handler_->read_error ();
+    }
   else
     {
       mb.wr_ptr (result);
@@ -95,13 +97,19 @@ JAWS_Synch_IO::receive_file (char const *filename,
       int bytes = stream.recv_n ((char *) handle.address () + initial_data_length,
                                  bytes_to_read);
       if (bytes == bytes_to_read)
-        this->handler_->receive_file_complete ();
+        {
+          this->handler_->receive_file_complete ();
+        }
       else
-        result = -1;
+        {
+          result = -1;
+        }
     }
 
   if (result != ACE_Filecache_Handle::ACE_SUCCESS)
+  {
     this->handler_->receive_file_error (result);
+  }
 }
 
 void
@@ -152,14 +160,20 @@ JAWS_Synch_IO::transmit_file (char const *filename,
           iovcnt++;
         }
       if (ACE_OS::writev (this->handle_, iov, iovcnt) < 0)
-        result = -1;
+        {
+          result = -1;
+        }
       else
-        this->handler_->transmit_file_complete ();
+        {
+          this->handler_->transmit_file_complete ();
+        }
 #endif /* ACE_JAWS_BASELINE */
     }
 
   if (result != ACE_Filecache_Handle::ACE_SUCCESS)
+  {
     this->handler_->transmit_file_error (result);
+  }
 }
 
 void
@@ -223,7 +237,9 @@ JAWS_Asynch_IO::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result
       if (result.success () && result.bytes_transferred () != 0)
         {
           if (result.message_block ().length () == result.message_block ().size ())
-            code = ACE_Filecache_Handle::ACE_SUCCESS;
+            {
+              code = ACE_Filecache_Handle::ACE_SUCCESS;
+            }
           else
             {
               ACE_Asynch_Read_Stream ar;
@@ -233,16 +249,24 @@ JAWS_Asynch_IO::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result
                               result.act ()) == -1)
                 code = -1;
               else
-                return;
+                {
+                  return;
+                }
             }
         }
       else
-        code = -1;
+        {
+          code = -1;
+        }
 
       if (code == ACE_Filecache_Handle::ACE_SUCCESS)
-        this->handler_->receive_file_complete ();
+        {
+          this->handler_->receive_file_complete ();
+        }
       else
-        this->handler_->receive_file_error (code);
+        {
+          this->handler_->receive_file_error (code);
+        }
 
       delete &result.message_block ();
       delete (ACE_Filecache_Handle *) result.act ();
@@ -254,7 +278,9 @@ JAWS_Asynch_IO::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result
           && result.bytes_transferred () != 0)
         this->handler_->read_complete (result.message_block ());
       else
-        this->handler_->read_error ();
+        {
+          this->handler_->read_error ();
+        }
     }
 }
 
@@ -353,9 +379,13 @@ void
 JAWS_Asynch_IO::handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result)
 {
   if (result.success ())
-    this->handler_->transmit_file_complete ();
+    {
+      this->handler_->transmit_file_complete ();
+    }
   else
-    this->handler_->transmit_file_error (-1);
+    {
+      this->handler_->transmit_file_error (-1);
+    }
 
   delete result.header_and_trailer ();
   delete (ACE_Filecache_Handle *) result.act ();
@@ -396,9 +426,13 @@ JAWS_Asynch_IO::send_message (char const *buffer,
       mb->release ();
 
       if (act == CONFORMATION)
-        this->handler_->confirmation_message_complete ();
+        {
+          this->handler_->confirmation_message_complete ();
+        }
       else
-        this->handler_->error_message_complete ();
+        {
+          this->handler_->error_message_complete ();
+        }
     }
 }
 
@@ -447,7 +481,9 @@ JAWS_Synch_IO_No_Cache::read (ACE_Message_Block &mb, int size)
   int result = stream.recv (mb.wr_ptr (), size);
 
   if (result <= 0)
-    this->handler_->read_error ();
+    {
+      this->handler_->read_error ();
+    }
   else
     {
       mb.wr_ptr (result);

@@ -201,7 +201,9 @@ Inline_Call_Test::run ()
   this->start_timing ();
 
   for (u_int i = 0; i < iterations; ++i)
-    inline_func ();
+    {
+      inline_func ();
+    }
 
   this->stop_timing ();
 }
@@ -237,7 +239,9 @@ Noninline_Call_Test::run ()
   this->start_timing ();
 
   for (u_int i = 0; i < iterations; ++i)
-    func ();
+    {
+      func ();
+    }
 
   this->stop_timing ();
 }
@@ -462,7 +466,9 @@ Virtual_Member_Call_Test::run ()
   this->start_timing ();
 
   for (u_int i = 0; i < iterations; ++i)
-    fv->v_func ();
+    {
+      fv->v_func ();
+    }
 
   this->stop_timing ();
 

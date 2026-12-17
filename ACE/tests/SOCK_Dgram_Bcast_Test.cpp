@@ -68,7 +68,9 @@ int run_sender( )
         while (dgrams_no-- != 0)
           {
             if (send_datagram (socket, dgrams_no) < 0)
+            {
               break;
+            }
             ACE_OS::sleep (1);
           }
         socket.close ();
@@ -177,12 +179,16 @@ int run_auto_test (ACE_TCHAR const *prog_name)
           if (ACE_Process_Manager::instance ()->wait (child_pid,
                                                       child_timeout,
                                                       &receiver_exit_code) == child_pid)
-            break;
+            {
+              break;
+            }
 #else /* ACE_HAS_THREADS */
           // sleep 1 second or wait for child thread
           child_timeout += ACE_OS::gettimeofday () ;
           if (ACE_Thread_Manager::instance ()->wait (&child_timeout) == 0)
-            break;
+            {
+              break;
+            }
 #endif
         }
       socket.close ();

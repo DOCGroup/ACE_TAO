@@ -56,9 +56,13 @@ ACE_OS::uname (ACE_utsname *name)
       // Get information from the two structures
       char const *os {};
       if (vinfo.dwPlatformId == VER_PLATFORM_WIN32_NT)
-        os = "Windows NT %d.%d";
+        {
+          os = "Windows NT %d.%d";
+        }
       else
-        os = "Windows CE %d.%d";
+        {
+          os = "Windows CE %d.%d";
+        }
       ACE_OS::snprintf (name->release, maxnamelen,
                         os,
                         (int) vinfo.dwMajorVersion,
@@ -225,7 +229,9 @@ ACE_OS::uname (ACE_utsname *name)
     }
 
   if (::gethostname (name->nodename, __SYS_NMLN) != 0)
-    return -1;
+    {
+      return -1;
+    }
 
 # if defined (ACE_INTEGRITY178B)
   ACE_OS::strcpy (name->sysname, "INTEGRITY-178B");

@@ -243,7 +243,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
         {
           int tnum = ACE_OS::atoi(get_opts.opt_arg());
           if (tnum >= 0 && tnum < LAST_TEST)
-            tests_to_run |= (1 << tnum);
+            {
+              tests_to_run |= (1 << tnum);
+            }
           else
             ACE_ERROR_RETURN ((LM_ERROR,"test %d is out of range\n",tnum),-1);
           break;
@@ -273,7 +275,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
 
   if (tests_to_run == 0)
-    tests_to_run = ALL_TESTS;
+    {
+      tests_to_run = ALL_TESTS;
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -291,7 +295,9 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
     if (parse_args(argc, argv) == -1)
-      return 0;
+      {
+        return 0;
+      }
 
     // Destringify ior
     CORBA::Object_var obj = orb->string_to_object(ior);

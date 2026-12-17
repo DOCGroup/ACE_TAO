@@ -52,7 +52,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_ATM_Addr remote_addr (host);
   if (selector_specified)
-    remote_addr.set_selector (selector);
+    {
+      remote_addr.set_selector(selector);
+    }
   char hostname[MAXNAMELEN];
   ACE_OS::hostname(hostname, MAXNAMELEN);
   ACE_ATM_Addr local_addr (hostname);

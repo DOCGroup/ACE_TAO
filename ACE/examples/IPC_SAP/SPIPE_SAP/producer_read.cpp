@@ -21,7 +21,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char *buf = new char[size];
 
   if (argc > 3)
-    rendezvous = argv[3];
+    {
+      rendezvous = argv[3];
+    }
 
   ACE_SPIPE_Stream cli_stream;
   ACE_SPIPE_Connector con;

@@ -101,7 +101,9 @@ Process::parse_args (int argc, ACE_TCHAR* argv[])
       opt_install = 1;
       opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
       if (opt_startup <= 0)
-         print_usage_and_die ();
+        {
+          print_usage_and_die ();
+        }
       break;
     case 'r':
       opt_remove = 1;
@@ -116,7 +118,9 @@ Process::parse_args (int argc, ACE_TCHAR* argv[])
       opt_type = 1;
       opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
       if (opt_startup <= 0)
-         print_usage_and_die ();
+        {
+          print_usage_and_die ();
+        }
       break;
     case 'd':
       opt_debug = 1;
@@ -179,7 +183,9 @@ Process::run (int argc, ACE_TCHAR* argv[])
     }
 
   if (opt_start && opt_kill)
-    print_usage_and_die ();
+    {
+      print_usage_and_die ();
+    }
 
   if (opt_start)
     {

@@ -313,7 +313,9 @@ Gateway::parse_consumer_config_file ()
           // if found.
           if (this->event_channel_.find_proxy (cci_entry.consumers_[i],
                                                connection_handler) != -1)
-            dispatch_set->insert (connection_handler);
+            {
+              dispatch_set->insert (connection_handler);
+            }
           else
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("(%t) not found: destination[%d] = %d\n"),

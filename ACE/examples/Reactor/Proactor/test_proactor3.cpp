@@ -162,7 +162,9 @@ MyTask::svc ()
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
 
   while (ACE_Proactor::event_loop_done () == 0)
-    ACE_Proactor::run_event_loop ();
+    {
+      ACE_Proactor::run_event_loop ();
+    }
 
   delete_proactor ();
 
@@ -235,7 +237,9 @@ Receiver::check_destroy ()
     ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, locker, mutex_, -1);
 
     if (io_count_ > 0)
-      return 1;
+      {
+        return 1;
+      }
   }
 
   delete this;
@@ -260,7 +264,9 @@ Receiver::open (ACE_HANDLE handle,
                 "%p\n",
                 "ACE_Asynch_Read_Stream::open"));
   else
-    initiate_read_stream ();
+    {
+      initiate_read_stream ();
+    }
 
   check_destroy ();
 }
@@ -392,7 +398,9 @@ Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
       // ACE_ASSERT (result.bytes_to_write () == result.bytes_transferred ());
 
       if (duplex == 0)
-        initiate_read_stream ();
+        {
+          initiate_read_stream ();
+        }
     }
 
   {
@@ -510,12 +518,16 @@ int Sender::open (ACE_TCHAR const *host, u_short port)
 
   // Start an asynchronous transmit file
   if (this->initiate_write_stream () == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   if (duplex != 0)
     // Start an asynchronous read file
     if (this->initiate_read_stream () == -1)
-      return -1;
+      {
+        return -1;
+      }
 
   return 0;
 }
@@ -595,9 +607,13 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   if (result.success () && result.bytes_transferred () != 0)
     {
       if (duplex != 0)  // full duplex, continue write
-        initiate_write_stream ();
+        {
+          initiate_write_stream ();
+        }
       else  // half-duplex   read reply, after read we will start write
-        initiate_read_stream ();
+        {
+          initiate_read_stream ();
+        }
     }
 
   {
@@ -639,9 +655,13 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       // in <handle_write_stream>.
 
       if (duplex != 0)  // full duplex, continue read
-        initiate_read_stream ();
+        {
+          initiate_read_stream ();
+        }
       else  // half-duplex  writey, after write we will start read
-        initiate_write_stream ();
+        {
+          initiate_write_stream ();
+        }
     }
 
   {
@@ -654,7 +674,9 @@ static int
 set_proactor_type (char const *ptype)
 {
   if (!ptype)
-    return false;
+    {
+      return false;
+    }
 
   switch (ACE_OS::ace_toupper (*ptype))
     {
@@ -689,14 +711,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 's': // number of senders
         senders = ACE_OS::atoi (get_opt.opt_arg ());
         if (senders > MaxSenders)
-          senders = MaxSenders;
+          {
+            senders = MaxSenders;
+          }
         break;
       case 'o': // max number of aio for proactor
         max_aio_operations = ACE_OS::atoi (get_opt.opt_arg ());
         break;
       case 't': //  Proactor Type
         if (set_proactor_type (get_opt.opt_arg ()))
-          break;
+          {
+            break;
+          }
       case 'u':
       default:
         ACE_ERROR ((LM_ERROR, "%p.",
@@ -725,7 +751,9 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
 
@@ -757,7 +785,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   else
     {
       for (i = 0; i < senders; ++i)
-        send_list[i] = new Sender;
+        {
+          send_list[i] = new Sender;
+        }
 
       for (i = 0; i < senders; ++i)
         if (send_list[i]->open (host, port) == 0)
@@ -776,7 +806,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (host != 0) // we are sender
     {
       for (i = 0; i < senders; ++i)
-        send_list[i]->close ();
+        {
+          send_list[i]->close ();
+        }
     }
 
   ACE_Thread_Manager *tm =
@@ -851,7 +883,9 @@ print_sigmask ()
         COUT (member)
 
         if (member == -1)
-          break;
+          {
+            break;
+          }
     }
 
 #endif /* ACE_WIN32 */

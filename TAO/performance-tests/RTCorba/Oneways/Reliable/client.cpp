@@ -92,19 +92,29 @@ print_params ()
     {
       const char *one_way_style {};
       if (sync_scope == Messaging::SYNC_NONE)
-        one_way_style = "SYNC_NONE";
+        {
+          one_way_style = "SYNC_NONE";
+        }
       else if (sync_scope == Messaging::SYNC_WITH_TRANSPORT)
-        one_way_style = "SYNC_WITH_TRANSPORT";
+        {
+          one_way_style = "SYNC_WITH_TRANSPORT";
+        }
       else if (sync_scope == Messaging::SYNC_WITH_SERVER)
         one_way_style = "SYNC_WITH_SERVER";
       else if (sync_scope == Messaging::SYNC_WITH_TARGET)
-        one_way_style = "SYNC_WITH_TARGET";
+        {
+          one_way_style = "SYNC_WITH_TARGET";
+        }
 
       const char *payload_style {};
       if (payload_test)
-        payload_style = "Payload based";
+        {
+          payload_style = "Payload based";
+        }
       else
-        payload_style = "Work based";
+        {
+          payload_style = "Work based";
+        }
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTesting oneway requests: %C : %C\n",
@@ -291,17 +301,29 @@ parse_args (int argc, ACE_TCHAR *argv[])
           ACE_TCHAR *tmp = get_opts.opt_arg ();
 
           if (!ACE_OS::strcmp (tmp, ACE_TEXT("none")))
-            sync_scope = Messaging::SYNC_NONE;
+            {
+              sync_scope = Messaging::SYNC_NONE;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("transport")))
-            sync_scope = Messaging::SYNC_WITH_TRANSPORT;
+            {
+              sync_scope = Messaging::SYNC_WITH_TRANSPORT;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("server")))
-            sync_scope = Messaging::SYNC_WITH_SERVER;
+            {
+              sync_scope = Messaging::SYNC_WITH_SERVER;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("target")))
-            sync_scope = Messaging::SYNC_WITH_TARGET;
+            {
+              sync_scope = Messaging::SYNC_WITH_TARGET;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("twoway")))
-            test_twoway = 1;
+            {
+              test_twoway = 1;
+            }
           else
-            error = 1;
+            {
+              error = 1;
+            }
           break;
         }
 
@@ -310,13 +332,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
           ACE_TCHAR *tmp = get_opts.opt_arg ();
 
           if (!ACE_OS::strcmp (tmp, ACE_TEXT("orb")))
-            level = ORB_LEVEL;
+            {
+              level = ORB_LEVEL;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("thread")))
-            level = THREAD_LEVEL;
+            {
+              level = THREAD_LEVEL;
+            }
           else if (!ACE_OS::strcmp (tmp, ACE_TEXT("object")))
-            level = OBJECT_LEVEL;
+            {
+              level = OBJECT_LEVEL;
+            }
           else
-            error = 1;
+            {
+              error = 1;
+            }
           break;
         }
 
@@ -409,7 +439,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int result = set_rt_mode ();
   if (result != 0)
+  {
     return result;
+  }
 
   try
     {
@@ -532,9 +564,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           // Run the oneway test.
           if (payload_test)
-            oneway_payload_test (server.in ());
+            {
+              oneway_payload_test (server.in ());
+            }
           else
-            oneway_work_test (server.in ());
+            {
+              oneway_work_test (server.in ());
+            }
         }
 
       if (shutdown_server)

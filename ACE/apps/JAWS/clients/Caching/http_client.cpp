@@ -35,7 +35,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       int len = std::strlen (s);
 
       if (len > 0 && s[len - 1] == '\n')
-        s[len - 1] = 0;
+        {
+          s[len - 1] = 0;
+        }
 
       while (ACE_OS::ace_isspace (*s))
         s++;
