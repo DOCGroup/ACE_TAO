@@ -61,7 +61,7 @@ private:
   int num_of_objs_;
 
   /// Naming Service context
-  CosNaming::NamingContext_var namingContext_var_;
+  CosNaming::NamingContext_var namingContext_var_ {};
 
   /// Instantiate the Quoter Factory
   Quoter_Factory_i  *quoter_Factory_i_ptr_;
@@ -70,7 +70,7 @@ private:
   TAO_ORB_Manager orb_manager_;
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;

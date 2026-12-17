@@ -63,7 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Variable used to keep track of when file retrieval has
       // completed.
-      int request_count = 0;
+      int request_count {};
 
       ::invoke_requests (argc,
                          argv,

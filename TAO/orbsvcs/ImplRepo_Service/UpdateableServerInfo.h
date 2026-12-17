@@ -71,7 +71,7 @@ private:
   Server_Info_Ptr si_;
 
   /// The server info has changes and needs to be updated to the repo
-  bool needs_update_;
+  bool needs_update_ {};
 };
 
 #endif /* UPDATEABLE_SERVER_INFO_H */

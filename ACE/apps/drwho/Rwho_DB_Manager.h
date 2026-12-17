@@ -32,8 +32,8 @@ public:
 private:
   ACE_Dirent rwho_dir;
   whod host_data;
-  int number_of_users;
-  int current_user;
+  int number_of_users {};
+  int current_user {};
   int const WHOD_HEADER_SIZE;
   char original_pathname[MAXPATHLEN + 1];
   char const *rwho_dir_name;

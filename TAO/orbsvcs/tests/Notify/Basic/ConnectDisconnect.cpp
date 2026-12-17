@@ -192,7 +192,7 @@ ConnectDisconnect::run_test ()
 {
   for (int iterations = 0; iterations < count_; ++iterations)
     {
-      int i = 0;
+      int i {};
 
       for (i = 0; i < this->consumers_; ++i)
         {
@@ -318,7 +318,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  int status = 0;
+  int status {};
 
   try
     {

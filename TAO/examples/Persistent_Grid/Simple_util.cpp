@@ -30,7 +30,7 @@ template <class Servant> int
 Server<Servant>::parse_args ()
 {
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("do:m:"));
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -192,8 +192,8 @@ template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("df:k:x"));
-  int c = 0;
-  int result = 0;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

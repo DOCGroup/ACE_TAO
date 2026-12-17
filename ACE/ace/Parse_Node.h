@@ -335,7 +335,7 @@ protected:
    * Location Node should be deleted or not
    * (ACE_Service_Type::DELETE_OBJ.)
    */
-  int must_delete_;
+  int must_delete_ {};
 
   /// The open shared library.
   ACE_DLL dll_;

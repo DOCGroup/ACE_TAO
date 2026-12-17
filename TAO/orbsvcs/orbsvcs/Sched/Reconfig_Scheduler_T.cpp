@@ -163,8 +163,8 @@ init (int config_count,
   ACE_GUARD_THROW_EX (ACE_LOCK, ace_mon, this->mutex_,
                       RtecScheduler::SYNCHRONIZATION_FAILURE ());
 
-  int result = 0;
-  int i = 0;
+  int result {};
+  int i {};
 
 /* WSOA merge - commented out
   // Clear out the previous entries, if any.
@@ -1310,7 +1310,7 @@ get_dependency_set (RtecScheduler::Dependency_Set_out dependencies)
     }
   dependencies->length (this->dependency_count_);
   RtecScheduler::Dependency_Set *dependency_set {};
-  int i = 0;
+  int i {};
   for (typename DEPENDENCY_SET_MAP::iterator
          dependency_iter (this->called_dependency_set_map_);
        dependency_iter.done () == 0 && i < this->dependency_count_;
@@ -1483,7 +1483,7 @@ create_i (char const *entry_point,
 
   TAO_RT_Info_Ex* new_rt_info {};
   TAO_Reconfig_Scheduler_Entry* new_sched_entry {};
-  int result = 0;
+  int result {};
 
   // If we're ignoring duplicates, check for and return the existing
   // entry if there is one.

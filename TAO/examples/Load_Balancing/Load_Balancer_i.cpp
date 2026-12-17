@@ -450,7 +450,7 @@ RR_Object_Group::unbind (char const *id)
 
   // As we remove the id from the <member_id_list>, we note the
   // position of the id in the list.
-  size_t position = 0;
+  size_t position {};
   Object_Group_i::ITERATOR iter (member_id_list_);
   while (member_id != *(iter.next ()))
     {

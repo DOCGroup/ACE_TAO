@@ -11,7 +11,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   constexpr size_t extra_argc = 4;
   constexpr size_t second_extra_argc = 3;
 

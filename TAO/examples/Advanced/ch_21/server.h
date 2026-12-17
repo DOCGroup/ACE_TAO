@@ -54,8 +54,8 @@ private:
     void set_loc (char const *new_loc);
 
     ACE_Mutex    m_count_mutex;
-    CORBA::ULong m_ref_count;
-    bool         m_removed;
+    CORBA::ULong m_ref_count {};
+    bool         m_removed {};
 
     // Copy and assignment not supported
     Thermometer_impl(const Thermometer_impl &);

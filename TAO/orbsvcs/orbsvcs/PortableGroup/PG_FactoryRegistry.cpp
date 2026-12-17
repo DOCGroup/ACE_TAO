@@ -166,7 +166,7 @@ void TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb, PortableServer::POA_ptr 
 
 int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
@@ -614,7 +614,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
 
-  size_t result_length = 0;
+  size_t result_length {};
 
   // iterate through the registery
   for (RegistryType_Iterator it = this->registry_.begin();

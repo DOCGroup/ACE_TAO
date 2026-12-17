@@ -25,5 +25,5 @@ public:
   // "Smartify" the method call!
 
  private:
-  CORBA::Short price_;
+  CORBA::Short price_ {};
 };

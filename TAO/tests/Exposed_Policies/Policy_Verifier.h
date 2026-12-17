@@ -46,13 +46,13 @@ private:
                                   char const *msg);
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   RT_Properties *rt_object_properties_;
   RT_Properties *rt_poa_properties_;
   unsigned int priority_bands_;
-  Counter_var base_object_;
-  Counter_var overridden_object_;
+  Counter_var base_object_ {};
+  Counter_var overridden_object_ {};
 
   ACE_TCHAR base_object_ref_[256];
   ACE_TCHAR overridden_object_ref_[256];

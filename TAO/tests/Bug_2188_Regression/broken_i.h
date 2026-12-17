@@ -68,7 +68,7 @@ private:
   LongArrayArray_slice * longArrayArray_;
   MyEnumArray_slice * enumArray_;
 
-  CORBA::Char char_;
+  CORBA::Char char_ {};
 public:
   ArrayTest_i ();
   //Destructor

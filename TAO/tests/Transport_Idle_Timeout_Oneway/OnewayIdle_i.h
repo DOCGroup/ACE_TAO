@@ -19,8 +19,8 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  bool test_failed_ { false };
-  bool request_received_ { false };
+  bool test_failed_ {};
+  bool request_received_ {};
 };
 
 #endif /* TRANSPORT_IDLE_TIMEOUT_ONEWAY_I_H */

@@ -111,10 +111,10 @@ private:
   URL_Visitor *visitor_ {};
 
   /// Port no.
-  int port_no_;
+  int port_no_ {};
 
   /// The limit of the number of descriptors to be given for this process.
-  int handle_limit_;
+  int handle_limit_ {};
 };
 
 // Typedef an Options Singleton.

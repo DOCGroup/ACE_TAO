@@ -61,10 +61,10 @@ public:
   char *find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel) override;
 protected:
   /// The POA with which we activate all the Event Channels.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
   /// The naming context to use.
-  CosNaming::NamingContext_var naming_;
+  CosNaming::NamingContext_var naming_ {};
 };
 
 #include /**/ "ace/post.h"

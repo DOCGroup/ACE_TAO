@@ -203,7 +203,7 @@ int DllORB::svc ()
 {
   mp_barrier_->wait ();
 
-  int result = 0;
+  int result {};
 
   try
     {

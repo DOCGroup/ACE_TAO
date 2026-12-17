@@ -85,7 +85,7 @@ private:
   size_t thr_count_;
   // Number of threads to spawn.
 
-  long t_flags_;
+  long t_flags_ {};
   // Flags to <thr_create>.
 
   size_t high_water_mark_;
@@ -97,7 +97,7 @@ private:
   size_t message_size_;
   // Size of a message.
 
-  size_t initial_queue_length_;
+  size_t initial_queue_length_ {};
   // Initial number of items in the queue.
 
   size_t iterations_;

@@ -8,7 +8,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int i = 0;
+  int i {};
 
   try
     {

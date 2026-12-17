@@ -78,7 +78,7 @@ private:
   private:
     Map& map_;
     ACE_CString const &name_;
-    bool released_;
+    bool released_ {};
   };
 
   TAO_SYNCH_RW_MUTEX mutex_;

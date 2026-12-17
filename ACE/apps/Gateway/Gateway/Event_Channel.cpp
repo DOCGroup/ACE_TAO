@@ -43,8 +43,8 @@ Event_Channel::compute_performance_statistics ()
                   "(%t) suspending all threads..."));
     }
 
-  size_t total_bytes_in = 0;
-  size_t total_bytes_out = 0;
+  size_t total_bytes_in {};
+  size_t total_bytes_out {};
 
   // Iterate through the connection map summing up the number of bytes
   // sent/received.

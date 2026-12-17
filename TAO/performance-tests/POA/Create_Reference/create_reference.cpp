@@ -88,7 +88,7 @@ object_creation_test (PortableServer::POA_ptr poa,
 
   for (int i = 0; i != niterations; ++i)
     {
-      char buf[16];
+      char buf[16] {};
       ACE_OS::sprintf (buf, "Object_%8.8x", i);
       PortableServer::ObjectId_var oid
         (PortableServer::string_to_ObjectId (buf));

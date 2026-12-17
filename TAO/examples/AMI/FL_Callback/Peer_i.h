@@ -66,16 +66,16 @@ private:
   Peer_Handler_i reply_handler_;
 
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The interface to report back progress.
-  Progress_var progress_;
+  Progress_var progress_ {};
 
   /// The delay on each request
-  ACE_Time_Value delay_;
+  ACE_Time_Value delay_ {};
 
   /// The id assigned by the progress interface
-  CORBA::Long id_;
+  CORBA::Long id_ {};
 };
 
 /**
@@ -104,7 +104,7 @@ private:
   PeerSet the_peers_;
 
   /// The number of iterations
-  CORBA::Long iterations_;
+  CORBA::Long iterations_ {};
 
   /// To report progress
   Progress_var progress_;
@@ -113,7 +113,7 @@ private:
   AMI_PeerHandler_var handler_;
 
   /// Our id
-  CORBA::Long id_;
+  CORBA::Long id_ {};
 };
 
 #endif /* PEER_I_H */

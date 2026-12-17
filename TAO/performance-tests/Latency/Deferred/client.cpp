@@ -151,7 +151,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               request[j]->get_response ();
 
-              CORBA::ULongLong retval;
+              CORBA::ULongLong retval {};
               if ((request[j]->return_value () >>= retval) == 1)
                 {
                   ACE_hrtime_t const now = ACE_OS::gethrtime ();

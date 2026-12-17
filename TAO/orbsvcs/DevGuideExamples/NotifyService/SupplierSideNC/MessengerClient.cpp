@@ -15,7 +15,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     CosNaming::NamingContext_var rootContext =
       CosNaming::NamingContext::_narrow(rootObj.in());
 
-    CosNaming::Name name;
+    CosNaming::Name name {};
     name.length (1);
     name[0].id = CORBA::string_dup ("MessengerService");
 

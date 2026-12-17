@@ -64,10 +64,10 @@ protected:
   virtual int receive_reply ();
 
   ACE_Message_Block *mb_ {};
-  size_t length_;
-  size_t offset_;
+  size_t length_ {};
+  size_t offset_ {};
   ACE_TCHAR *filename_;
-  int bytecount_;
+  int bytecount_ {};
   enum
   {
     /// The handler assumes that the first 2048 bytes of a server response

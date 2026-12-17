@@ -31,7 +31,7 @@ public:
 
 private:
   /// The ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_BUFFERED_AMI_TEST_I_H */

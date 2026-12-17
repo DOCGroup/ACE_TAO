@@ -96,7 +96,7 @@ int
 MessageLog::report_statistics ()
 {
   int i;
-  int lmco = 0;
+  int lmco {};
 
   for (i = 0; i < this->expected_; i++)
     {

@@ -36,7 +36,7 @@ int
 Life_Cycle_Service_Server::init (int argc,
                                  ACE_TCHAR * argv[])
 {
-  int retval = 0;
+  int retval {};
 
   // Copy command line parameter.
   ACE_Argv_Type_Converter command(argc, argv);
@@ -155,7 +155,7 @@ Life_Cycle_Service_Server::parse_args (int argc,
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("?d:"));
   int opt;
-  int exit_code = 0;
+  int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
     switch (opt)

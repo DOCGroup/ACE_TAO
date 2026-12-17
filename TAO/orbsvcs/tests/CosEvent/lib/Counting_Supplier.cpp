@@ -50,7 +50,7 @@ CEC_Counting_Supplier::push (CORBA::Any const &)
     return;
   }
 
-  CORBA::Any event;
+  CORBA::Any event {};
   event <<= CORBA::Long(0);
 
   this->consumer_proxy_->push (event);
@@ -105,7 +105,7 @@ CEC_Counting_Supplier_Task::push_count ()
 void
 CEC_Counting_Supplier_Task::run ()
 {
-  CORBA::Any event;
+  CORBA::Any event {};
   event <<= CORBA::Long(0);
 
   int stop = 0;
@@ -186,7 +186,7 @@ CEC_Pull_Counting_Supplier::pull ()
     }
 
   this->event_count++;
-  CORBA::Any event;
+  CORBA::Any event {};
   event <<= CORBA::Long(0);
 
   return new CORBA::Any (event);

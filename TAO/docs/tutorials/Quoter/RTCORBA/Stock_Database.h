@@ -72,9 +72,9 @@ public:
     {};
 
     std::string name_;
-    int high_;
-    int low_;
-    int last_;
+    int high_ {};
+    int low_ {};
+    int last_ {};
   };
 
   /**
@@ -125,7 +125,7 @@ private:
 
   Callback_Map callbacks_;
 
-  bool active_;
+  bool active_ {};
 };
 
 #include "Stock_Database.tpp"

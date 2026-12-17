@@ -46,7 +46,7 @@ public:
 
 protected:
   //  FTP_Client_Flow_Handler *handler_;
-  int count_;
+  int count_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
 };
 

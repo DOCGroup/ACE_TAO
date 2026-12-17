@@ -42,7 +42,7 @@ ServerInterceptor::receive_request_service_contexts (PortableInterceptor::Server
 void
 ServerInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool permission_granted = false;
+  bool permission_granted {};
   std::cout << "Calling receive_request()." << std::endl;
 
   if (ri->target_is_a(restricted_interfaces[0])){

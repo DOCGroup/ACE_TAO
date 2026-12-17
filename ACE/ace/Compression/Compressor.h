@@ -111,8 +111,8 @@ private:
   // Ensure we can lock with immutability (i.e. const)
   mutable ACE_SYNCH_MUTEX mutex_;
 
-  ACE_UINT64          compressed_bytes_;
-  ACE_UINT64          uncompressed_bytes_;
+  ACE_UINT64          compressed_bytes_ {};
+  ACE_UINT64          uncompressed_bytes_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -69,34 +69,34 @@ public:
   void send_events ();
 
   /// Reference to the root poa.
-  PortableServer::POA_var root_poa_;
+  PortableServer::POA_var root_poa_ {};
 
   /// The ORB that we use.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Handle to the name service.
-  CosNaming::NamingContext_var naming_context_;
+  CosNaming::NamingContext_var naming_context_ {};
 
   /// Channel factory.
-  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
+  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_ {};
 
   /// The one channel that we create using the factory.
-  CosNotifyChannelAdmin::EventChannel_var ec_;
+  CosNotifyChannelAdmin::EventChannel_var ec_ {};
 
   /// The group operator between admin-proxy's.
   CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_;
 
   /// Initial qos specified to the factory when creating the EC.
-  CosNotification::QoSProperties initial_qos_;
+  CosNotification::QoSProperties initial_qos_ {};
 
   /// Initial admin props specified to the factory when creating the EC.
-  CosNotification::AdminProperties initial_admin_;
+  CosNotification::AdminProperties initial_admin_ {};
 
   /// The consumer admin used by consumers.
-  CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin_;
+  CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 
   /// The supplier admin used by suppliers.
-  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
+  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
   Subscribe_StructuredPushConsumer* consumer_1_;
   Subscribe_StructuredPushConsumer* consumer_2_;
@@ -132,13 +132,13 @@ public:
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
 
   // public data member for evaluating the results of subscription.
-  CosNotification::EventTypeSeq expected_subscription_;
+  CosNotification::EventTypeSeq expected_subscription_ {};
 protected:
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_;
+  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_ {};
 
   /// The proxy_supplier id.
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   /// callback <done>
   Subscribe* subscribe_ {};
@@ -183,10 +183,10 @@ public:
 
 protected:
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
+  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_ {};
 
   /// This supplier's id.
-  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   // = Protected Methods
   ~Subscribe_StructuredPushSupplier () override;

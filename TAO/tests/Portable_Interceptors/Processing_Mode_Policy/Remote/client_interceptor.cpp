@@ -58,8 +58,8 @@ Echo_Client_Request_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -101,8 +101,8 @@ Echo_Client_Request_Interceptor::receive_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long param {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
     }
@@ -112,7 +112,7 @@ Echo_Client_Request_Interceptor::receive_reply (
         ri->arguments ();
 
       CORBA::Long param1, param2, result;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;

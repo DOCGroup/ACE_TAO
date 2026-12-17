@@ -24,7 +24,7 @@ TAO_EC_Prefix_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   return this->recursive_build (supplier, qos, pos);
 }
 

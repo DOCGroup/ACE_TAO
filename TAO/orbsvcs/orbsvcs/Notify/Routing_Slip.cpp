@@ -851,11 +851,11 @@ Routing_Slip::marshal (TAO_OutputCDR & cdr)
 bool
 Routing_Slip::unmarshal (TAO_Notify_EventChannelFactory &ecf, TAO_InputCDR & cdr)
 {
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   cdr.read_ulong (count);
   for (size_t nreq = 0; nreq < count; ++nreq)
   {
-    ACE_CDR::Octet code = 0;
+    ACE_CDR::Octet code {};
     while (cdr.read_octet(code))
     {
       try

@@ -8,7 +8,7 @@
 const ACE_TCHAR *host = ACE_TEXT("localhost");
 static int port = 10008;
 const int iter = 55;
-int purged_handles = 0;
+int purged_handles {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -69,8 +69,8 @@ protected:
   /// Lock to serialize access to data members.
   TAO_SYNCH_MUTEX lock_;
 
-  CORBA::ULong expected_pool_id_;
-  CORBA::ULong expected_lane_id_;
+  CORBA::ULong expected_pool_id_ {};
+  CORBA::ULong expected_lane_id_ {};
 };
 
 #if defined(_MSC_VER)

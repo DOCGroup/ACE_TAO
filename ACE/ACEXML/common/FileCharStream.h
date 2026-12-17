@@ -116,14 +116,14 @@ private:
 
   ACEXML_Char*  filename_;
   ACEXML_Char*  encoding_;
-  ACE_OFF_T     size_;
+  ACE_OFF_T     size_ {};
   FILE*         infile_ {};
   bool          close_infile_;
   // This is needed to ensure that we can implement a peek operation on a
   // UTF-16 encoded file. It is a bit hackish, but there is no other way of
   // implementing a peek() as the standard I/O FILE* guarantees only one
   // pushback.
-  ACEXML_Char   peek_;
+  ACEXML_Char   peek_ {};
 };
 
 #include /**/ "ace/post.h"

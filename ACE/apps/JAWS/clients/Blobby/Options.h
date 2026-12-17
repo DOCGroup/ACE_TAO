@@ -40,10 +40,10 @@ public:
   ACE_TCHAR *filename_;
 
   /// number of bytes to read/write
-  int length_;
+  int length_ {};
 
   /// offset to read/write
-  int offset_;
+  int offset_ {};
 
   /// "r" means download (read), and "w" means upload (write).
   char operation_;

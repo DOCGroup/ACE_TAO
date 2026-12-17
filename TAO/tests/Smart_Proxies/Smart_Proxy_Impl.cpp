@@ -48,7 +48,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
   ACE_DEBUG ((LM_DEBUG,
               "Yahoo, I am smart\n"));
 
-  CORBA::Short retval = 0;
+  CORBA::Short retval {};
   try
     {
       retval = TAO_Test_Smart_Proxy_Base::method (boo);

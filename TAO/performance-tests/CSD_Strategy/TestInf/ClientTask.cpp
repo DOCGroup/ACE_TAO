@@ -52,8 +52,8 @@ ClientTask::open (void *)
 int
 ClientTask::svc ()
 {
-  ClientEngine_Handle engine;
-  unsigned num_loops;
+  ClientEngine_Handle engine {};
+  unsigned num_loops {};
 
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);

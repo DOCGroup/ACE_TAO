@@ -87,13 +87,13 @@ namespace TAO
         PortableInterceptor::ServerRequestInfo_ptr ri);
 
   private:
-    CORBA::ULong object_group_ref_version_;
+    CORBA::ULong object_group_ref_version_ {};
 
-    CORBA::Boolean is_primary_;
+    CORBA::Boolean is_primary_ {};
 
-    CORBA::Object_var iogr_;
+    CORBA::Object_var iogr_ {};
 
-    CORBA::ORB_var orb_;
+    CORBA::ORB_var orb_ {};
   };
 }
 

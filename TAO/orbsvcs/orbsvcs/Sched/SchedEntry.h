@@ -230,7 +230,7 @@ private:
   RT_Info *rt_info_ {};
 
   // The effective period for the task entry.
-  u_long effective_period_;
+  u_long effective_period_ {};
 
   /// The set of arrivals in the entry's effective period.
   ACE_Ordered_MultiSet<Dispatch_Entry_Link> dispatches_;

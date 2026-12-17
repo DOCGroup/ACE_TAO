@@ -275,7 +275,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           else
             {
-              CORBA::ULong reply_number = 0;
+              CORBA::ULong reply_number {};
 
               // Invoke the regular method.
               test_object->method (i,

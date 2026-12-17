@@ -5,7 +5,7 @@
 #include "tao/ORBInitializer_Registry.h"
 
 const ACE_TCHAR *ior1 = 0;
-bool interceptor_invoked = false;
+bool interceptor_invoked {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   try
     {

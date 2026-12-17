@@ -51,7 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     {
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
-      int p = 0;
+      int p {};
       (void) ping_1 (&p, cl);
 
       ACE_hrtime_t const end = ACE_OS::gethrtime ();

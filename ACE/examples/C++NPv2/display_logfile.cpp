@@ -114,7 +114,7 @@ public:
         // on rec, we release it upon return to prevent leaks.
         // The cdr 'read' methods return 0 on failure, 1 on success.
         ACE_InputCDR cdr (rec); rec->release ();
-        ACE_CDR::Boolean byte_order;
+        ACE_CDR::Boolean byte_order {};
         if (!cdr.read_boolean (byte_order)) {
           head->release (); rec->release (); break;
         }
@@ -122,7 +122,7 @@ public:
 
         // Now read the length of the record. From there, we'll know
         // if rec contains the complete record or not.
-        ACE_CDR::ULong length;
+        ACE_CDR::ULong length {};
         if (!cdr.read_ulong (length)) {
           head->release (); mblk.rd_ptr (name_p); break;
         }
@@ -173,7 +173,7 @@ public:
 
         // Demarshal the length of the message text, then demarshal
         // the text into the block.
-        ACE_CDR::ULong text_len;
+        ACE_CDR::ULong text_len {};
         cdr >> text_len;
         cdr.read_char_array (temp->wr_ptr (), text_len);
         temp->wr_ptr (text_len);

@@ -382,9 +382,9 @@ TAO_LB_LoadMinimum::get_location (
   CORBA::Float min_load = FLT_MAX;  // Start out with the largest
                                     // positive value.
 
-  CORBA::ULong location_index = 0;
-  CORBA::Boolean found_location = 0;
-  CORBA::Boolean found_load = 0;
+  CORBA::ULong location_index {};
+  CORBA::Boolean found_location {};
+  CORBA::Boolean found_load {};
 
   CORBA::ULong const len = locations.length ();
 

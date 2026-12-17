@@ -27,7 +27,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create the test policy.
 
       CORBA::ULong const val = 40442;
-      CORBA::Any any;
+      CORBA::Any any {};
       any <<= val;
 
       CORBA::Policy_var p (orb->create_policy (Test::POLICY_TYPE,

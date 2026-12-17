@@ -193,7 +193,7 @@ private:
    * addition to another value that makes it unique to a given Load
    * Balancer.
    */
-  CORBA::ULong next_fcid_;
+  CORBA::ULong next_fcid_ {};
 
   /// Lock used to synchronize access to the factory creation id
   /// index (i.e. next_fcid_).

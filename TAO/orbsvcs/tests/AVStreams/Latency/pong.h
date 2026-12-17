@@ -56,7 +56,7 @@ private:
 
   /// Preallocated message block for sending.
   ACE_Message_Block frame_;
-  int count_;
+  int count_ {};
 };
 
 class Ping_Send : public TAO_FlowProducer

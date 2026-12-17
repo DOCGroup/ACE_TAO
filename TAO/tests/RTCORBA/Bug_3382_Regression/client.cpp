@@ -61,7 +61,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
 int
 Task::svc ()
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::Object_var object =
@@ -131,7 +131,7 @@ Task::svc ()
       CORBA::Short native_priority =
         (max_priority - min_priority) / 2;
 
-      CORBA::Short desired_priority = 0;
+      CORBA::Short desired_priority {};
 
       for (int i = 0; i < 3; ++i)
         {
@@ -184,7 +184,7 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       // Register the interceptors to check for the RTCORBA

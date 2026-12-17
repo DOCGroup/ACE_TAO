@@ -33,7 +33,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -61,13 +61,13 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Callback Object
-  Callback_var callback_;
+  Callback_var callback_ {};
 
   /// Number of times the callback needs to be called
-  int no_iterations_;
+  int no_iterations_ {};
 };
 
 #if defined(__ACE_INLINE__)

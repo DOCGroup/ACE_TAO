@@ -325,7 +325,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
           pub.publications.length (sub.dependencies.length () + 1);
           pub.is_gateway = true;
 
-          int c = 0;
+          int c {};
 
           RtecEventComm::EventSourceID const sid = (*j).ext_id_;
           for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
@@ -368,7 +368,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
   RtecEventChannelAdmin::SupplierQOS pub;
   pub.publications.length (sub.dependencies.length () + 1);
   pub.is_gateway = true;
-  int c = 0;
+  int c {};
   for (CORBA::ULong k = 0; k < sub.dependencies.length (); ++k)
     {
       RtecEventComm::EventHeader const &h =

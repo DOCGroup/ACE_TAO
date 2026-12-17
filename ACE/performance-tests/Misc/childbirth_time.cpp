@@ -66,7 +66,7 @@
 
 size_t MULTIPLY_FACTOR = 10;
 using Profiler = double (*) (size_t);
-static bool do_exec_after_fork = false;
+static bool do_exec_after_fork {};
 
 /// do nothing thread function
 #if defined (ACE_HAS_WTHREADS)
@@ -100,7 +100,7 @@ prof_ace_process (size_t iteration)
 
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
       pid_t result;
 
       for (size_t c = 0; c < iteration; c++)
@@ -141,7 +141,7 @@ prof_fork (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       iteration *= MULTIPLY_FACTOR;
 
@@ -184,7 +184,7 @@ prof_native_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -228,7 +228,7 @@ prof_ace_os_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -269,7 +269,7 @@ prof_tm_thread (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {
@@ -310,7 +310,7 @@ prof_mutex_base (size_t iteration)
     {
       ACE_Profile_Timer ptimer;
       ACE_Profile_Timer::ACE_Elapsed_Time et;
-      double time = 0;
+      double time {};
 
       for (size_t i = 0; i < iteration; i++)
         {

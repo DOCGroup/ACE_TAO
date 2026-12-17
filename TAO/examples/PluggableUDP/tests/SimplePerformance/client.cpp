@@ -69,10 +69,10 @@ public:
 
 private:
   /// The server.
-  Simple_Server_var server_;
+  Simple_Server_var server_ {};
 
   /// The number of iterations on each client thread.
-  ACE_UINT32 niterations_;
+  ACE_UINT32 niterations_ {};
 };
 
 
@@ -166,7 +166,7 @@ Client::svc ()
         }
       timer.stop ();
 
-      ACE_Time_Value measured;
+      ACE_Time_Value measured {};
       timer.elapsed_time (measured);
 
       //ACE_DEBUG ((LM_DEBUG, "...finished\n"));

@@ -48,7 +48,7 @@ Object_B_i::foo (Object_A_ptr theObject_A_ptr)
 void
 Object_B_i::shutdown ()
 {
-  int argc = 0;
+  int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 

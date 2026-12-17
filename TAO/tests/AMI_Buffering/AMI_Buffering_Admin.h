@@ -34,10 +34,10 @@ private:
   CORBA::ORB_var orb_;
 
   /// Keep track of the number of requests received
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// Keep track of the number of requests received
-  CORBA::ULong bytes_received_count_;
+  CORBA::ULong bytes_received_count_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -6,7 +6,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server<Echo_i> server;
+  Server<Echo_i> server {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\tEcho server\n\n")));

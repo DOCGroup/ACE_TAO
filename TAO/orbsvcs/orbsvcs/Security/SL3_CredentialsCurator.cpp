@@ -85,7 +85,7 @@ TAO::SL3::CredentialsCurator::supported_methods ()
 
   methods->length (this->acquirer_factories_.current_size ());
 
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
 
   Factory_Iterator const end = this->acquirer_factories_.end ();
   for (Factory_Iterator i = this->acquirer_factories_.begin ();
@@ -132,7 +132,7 @@ TAO::SL3::CredentialsCurator::default_creds_list ()
 
   creds_list->length (this->credentials_table_.current_size ());
 
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
 
   Credentials_Iterator const end = this->credentials_table_.end ();
   for (Credentials_Iterator i = this->credentials_table_.begin ();
@@ -162,7 +162,7 @@ TAO::SL3::CredentialsCurator::default_creds_ids ()
 
   creds_ids->length (this->credentials_table_.current_size ());
 
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
 
   Credentials_Iterator const end = this->credentials_table_.end ();
   for (Credentials_Iterator i = this->credentials_table_.begin ();

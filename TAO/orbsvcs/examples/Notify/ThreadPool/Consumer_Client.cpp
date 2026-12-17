@@ -118,13 +118,13 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
     this->orb_objects_.rt_orb_->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED
                                                               , 0);
 
-  CORBA::ULong stacksize = 0;
+  CORBA::ULong stacksize {};
   CORBA::ULong static_threads = 1;
-  CORBA::ULong dynamic_threads = 0;
+  CORBA::ULong dynamic_threads {};
   RTCORBA::Priority default_priority = 0;
-  CORBA::Boolean allow_request_buffering = 0;
-  CORBA::ULong max_buffered_requests = 0;
-  CORBA::ULong max_request_buffer_size = 0;
+  CORBA::Boolean allow_request_buffering {};
+  CORBA::ULong max_buffered_requests {};
+  CORBA::ULong max_request_buffer_size {};
 
   // Create the thread-pool.
   RTCORBA::ThreadpoolId threadpool_id =

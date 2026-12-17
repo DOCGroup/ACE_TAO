@@ -212,8 +212,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
 
-      int timeout_count_total = 0;
-      int in_time_count_total = 0;
+      int timeout_count_total {};
+      int in_time_count_total {};
       for (int i = 0; i < 4; ++i) {
         timeout_count_total += timeout_count[i];
         in_time_count_total += in_time_count[i];

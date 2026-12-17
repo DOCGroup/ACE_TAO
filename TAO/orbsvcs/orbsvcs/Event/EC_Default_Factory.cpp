@@ -275,9 +275,9 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current ();
               ACE_TCHAR *opt = ACE_OS::strdup (current_arg);
-              int collection_type = 0;
-              int synch_type = 0;
-              int iteration_type = 0;
+              int collection_type {};
+              int synch_type {};
+              int iteration_type {};
 
               ACE_TCHAR* aux {};
               for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
@@ -338,9 +338,9 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current();
               ACE_TCHAR* opt = ACE_OS::strdup(current_arg);
-              int collection_type = 0;
-              int synch_type = 0;
-              int iteration_type = 0;
+              int collection_type {};
+              int synch_type {};
+              int iteration_type {};
 
               ACE_TCHAR* aux {};
               for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
@@ -760,7 +760,7 @@ TAO_EC_Default_Factory::create_timeout_generator (TAO_EC_Event_Channel_Base *)
 {
   if (this->timeout_ == 0)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
@@ -1149,7 +1149,7 @@ TAO_EC_Default_Factory::create_consumer_control (TAO_EC_Event_Channel_Base* ec)
   }
   else if (this->consumer_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
@@ -1175,7 +1175,7 @@ TAO_EC_Default_Factory::create_supplier_control (TAO_EC_Event_Channel_Base* ec)
   }
   else if (this->supplier_control_ == 1)
     {
-      int argc = 0;
+      int argc {};
       ACE_TCHAR **argv {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());

@@ -24,11 +24,11 @@ public:
 private:
   Test_i *server_ {};
 
-  int priority_;
+  int priority_ {};
   // Corba priority at which this thread is running.  (This number is
   // used for creating the name of the orb.)
 
-  int argc_;
+  int argc_ {};
   ACE_TCHAR *argv_[256] {};
 };
 

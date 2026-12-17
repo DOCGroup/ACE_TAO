@@ -36,7 +36,7 @@ private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Instantiate the client object.
-  Client<Echo> client_;
+  Client<Echo> client_ {};
 
   size_t payload_length_ {};
 };

@@ -48,7 +48,7 @@ AppShutdown::client_done ()
       return;
     }
 
-  unsigned cur_shutdown;
+  unsigned cur_shutdown {};
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);

@@ -7,10 +7,10 @@
 const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
 int client_num = 1;
 int report_exception = 1;
-bool is_shutdown = false;
+bool is_shutdown {};
 int num_threads = 1;
 const ACE_TCHAR *test = ACE_TEXT("");
-int goal = 0;
+int goal {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -63,7 +63,7 @@ class ClientTask : public ACE_Task_Base
 {
 public:
   ClientTask (Test::Hello_ptr h)
-  : replies_(0),
+  : replies_ {},
     nis_(0),
     exs_(0),
     lock_(),
@@ -87,7 +87,7 @@ private:
 
 int ClientTask::svc ()
 {
-  int ndx = 0;
+  int ndx {};
   {
     ACE_GUARD_RETURN (ACE_Mutex, mon, this->lock_, -1);
     ndx = client_num++;
@@ -146,7 +146,7 @@ int ClientTask::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::ORB_var orb =

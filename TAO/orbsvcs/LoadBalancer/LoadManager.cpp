@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:i:t:h"));
 
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {

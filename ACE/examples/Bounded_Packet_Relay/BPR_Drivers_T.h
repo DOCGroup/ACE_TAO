@@ -156,7 +156,7 @@ private:
   u_long duration_limit_;
 
   /// Logging level.
-  int logging_level_;
+  int logging_level_ {};
 };
 
 #include "BPR_Drivers_T.cpp"

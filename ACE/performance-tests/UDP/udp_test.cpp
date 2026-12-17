@@ -191,21 +191,21 @@ int
 Client::run ()
 {
   int ndist = 0;
-  int i;
-  int j;
+  int i {};
+  int j {};
   int n;
-  int maxindx = 0;
-  int minindx = 0;
+  int maxindx {};
+  int minindx {};
   char *sbuf = SendBuf;
   char *rbuf = RxBuf;
 
   ACE_High_Res_Timer timer;
-  ACE_hrtime_t sample;
+  ACE_hrtime_t sample {};
 
   int d;
-  double std_dev = 0.0;
-  double std_err = 0.0;
-  double sample_mean = 0.0;
+  double std_dev {};
+  double std_err {};
+  double sample_mean {};
 
   int                tracking_last_over = 0;
   ACE_High_Res_Timer since_over;
@@ -582,7 +582,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int c, dstport = DEFPORT;
-  int so_bufsz = 0;
+  int so_bufsz {};
 
   cmd = argv;
 

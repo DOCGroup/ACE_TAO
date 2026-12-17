@@ -42,7 +42,7 @@ private:
   void process_message (ACE_Message_Block *mb)
   {
     ACE_TRACE ("Workers::process_message");
-    int msgId;
+    int msgId {};
     ACE_OS::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
     mb->release ();
 

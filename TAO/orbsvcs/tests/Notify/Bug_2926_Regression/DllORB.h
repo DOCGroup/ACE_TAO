@@ -31,9 +31,9 @@ protected:
 private:
   unsigned int                   failPrePostInit_;
   ACE_Thread_Barrier*            mp_barrier_;
-  CORBA::ORB_var                 mv_orb_;
-  PortableServer::POA_var        mv_rootPOA_;
-  PortableServer::POAManager_var mv_poaManager_;
+  CORBA::ORB_var                 mv_orb_ {};
+  PortableServer::POA_var        mv_rootPOA_ {};
+  PortableServer::POAManager_var mv_poaManager_ {};
 };
 
 ACE_FACTORY_DECLARE (bug2926, DllORB)

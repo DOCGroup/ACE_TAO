@@ -33,15 +33,15 @@ private:
   int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  UDP_var udp_;
+  UDP_var udp_ {};
 
   UDP_i *udpHandler_;
 
-  ACE_UINT32 last_wrong_messages_;
+  ACE_UINT32 last_wrong_messages_ {};
 
-  ACE_UINT32 burst_messages_;
+  ACE_UINT32 burst_messages_ {};
 };
 
 #endif /* UDP_PERFORMANCECLIENT_H */

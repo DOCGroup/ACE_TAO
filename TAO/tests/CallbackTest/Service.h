@@ -39,7 +39,7 @@ private:
 
 private:
   /// Count the number of tests executed
-  int test_count_;
+  int test_count_ {};
 
   /// Use an ORB reference to shutdown the application.
   CORBA::ORB_var orb_;

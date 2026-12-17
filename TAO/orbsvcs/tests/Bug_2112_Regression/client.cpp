@@ -6,7 +6,7 @@
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       // Initialise ORB
@@ -19,12 +19,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (obj.in ());
 
-      CORBA::PolicyList policy_list;
+      CORBA::PolicyList policy_list {};
       policy_list.length(0);
       policy_manager->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       TimeBase::TimeT timeout = timeout_secs * 10000000;
-      CORBA::Any orb_timeout;
+      CORBA::Any orb_timeout {};
       orb_timeout <<= timeout;
       policy_list.length (1);
       policy_list[0] = Orb->create_policy(
@@ -38,7 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       obj = Orb->string_to_object(obj_ref);
 
-      CosNaming::NamingContext_var inc;
+      CosNaming::NamingContext_var inc {};
       if (!CORBA::is_nil (obj.in ()))
         {
           ACE_DEBUG ((LM_INFO, "Attempting to contact %C\n", obj_ref));

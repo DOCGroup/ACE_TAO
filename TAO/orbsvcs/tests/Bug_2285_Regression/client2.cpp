@@ -10,7 +10,7 @@
 
 //const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 TAO_IOP::TAO_IOR_Manipulation_var iorm = 0;
-CORBA::ULong number_of_servers = 0;
+CORBA::ULong number_of_servers {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -91,7 +91,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result {};
   try
     {
       CORBA::ORB_var orb =
@@ -143,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test::Hello_var hello_iogr = Test::Hello::_narrow(iogr.in ());
 
-      CORBA::ULong last_server = 0;
+      CORBA::ULong last_server {};
 
       try
         {

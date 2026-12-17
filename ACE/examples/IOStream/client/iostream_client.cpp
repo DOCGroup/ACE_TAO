@@ -31,8 +31,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Buffer up some things to send to the server.
   server << "1 2.3 testing" << endl;
 
-  int i;
-  float f;
+  int i {};
+  float f {};
 
   ACE_IOStream_String s1;
   ACE_IOStream_String s2;

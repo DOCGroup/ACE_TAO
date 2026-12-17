@@ -58,8 +58,8 @@ private:
 
   // = Keep track of the "command-line" arguments.
   /// Argument count.
-  int argc_;
-  int argc_save_;
+  int argc_ {};
+  int argc_save_ {};
 
   /// Argument list.
   ACE_TCHAR **argv_ {};

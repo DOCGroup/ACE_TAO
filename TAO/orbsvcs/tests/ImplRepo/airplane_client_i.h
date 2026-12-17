@@ -44,7 +44,7 @@ private:
   int get_planes (size_t count);
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_ {};
@@ -59,7 +59,7 @@ private:
   Paper_Airplane_Server_ptr server_;
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* AIRPLANE_CLIENT_I_H */

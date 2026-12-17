@@ -24,7 +24,7 @@ void
 MFC_Log::log (ACE_Log_Record& log_record)
 {
   unsigned long priority = log_record.type();
-  ACE_TCHAR Message[512];
+  ACE_TCHAR Message[512] {};
 
   ACE_OS::sprintf (Message,
                    ACE_TEXT ("%d.%03ld %s"),

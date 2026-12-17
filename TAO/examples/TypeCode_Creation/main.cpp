@@ -48,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       foo_members[3].name = CORBA::string_dup ("foo_iface_member");
       foo_members[3].type = CORBA::TypeCode::_duplicate (iface_tc.in ());
       foo_members[3].type_def = CORBA::IDLType::_nil ();
-      CORBA::Octet default_label_value = 0;
+      CORBA::Octet default_label_value {};
       foo_members[3].label <<= CORBA::Any::from_octet (default_label_value);
 
       // The last member is the same type as the previous one, but has

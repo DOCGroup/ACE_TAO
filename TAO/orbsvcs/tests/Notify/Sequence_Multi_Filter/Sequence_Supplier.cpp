@@ -66,7 +66,7 @@ public:
 
 private:
   CORBA::ORB_ptr orb_;
-  bool started_;
+  bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
@@ -120,9 +120,9 @@ static void
 SendEvents (int id)
 {
   static char const* types[] = { "good", "bad", "ugly" };
-  CosNotification::EventBatch events;
+  CosNotification::EventBatch events {};
 
-  CosNotification::StructuredEvent event;
+  CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup("Orbix 2000 Demos");
@@ -187,7 +187,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   std::unique_ptr<sig_i> sig_impl;
-  int status = 0;
+  int status {};
   try
   {
     Supplier_Client client;

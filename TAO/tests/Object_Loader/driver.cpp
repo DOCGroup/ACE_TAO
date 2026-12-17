@@ -16,10 +16,10 @@ ACE_TMAIN(int, ACE_TCHAR *[])
         {
           for (int j = 0; j != norbs; ++j)
             {
-              char buf[16];
+              char buf[16] {};
               ACE_OS::sprintf (buf, "ORB_%4.4d", j);
 
-              int argc = 0;
+              int argc {};
               ACE_TCHAR **argv {};
               CORBA::ORB_var orb =
                 CORBA::ORB_init (argc, argv, buf);
@@ -53,10 +53,10 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
       for (int j = 0; j != norbs; ++j)
         {
-          char buf[16];
+          char buf[16] {};
           ACE_OS::sprintf (buf, "ORB_%4.4d", j);
 
-          int argc = 0;
+          int argc {};
           ACE_TCHAR **argv {};
           CORBA::ORB_var orb =
             CORBA::ORB_init (argc, argv, buf);

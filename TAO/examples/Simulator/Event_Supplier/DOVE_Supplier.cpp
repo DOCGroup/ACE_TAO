@@ -388,7 +388,7 @@ DOVE_Supplier::connect_Supplier ()
 
     // Set the publications to report them to the event channel.
 
-    CORBA::Short x = 0;
+    CORBA::Short x {};
     RtecEventChannelAdmin::SupplierQOS qos;
     qos.publications.length (1);
     qos.publications[0].event.header.source = SOURCE_ID;

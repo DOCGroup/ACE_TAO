@@ -60,7 +60,7 @@ private:
 
   /// Should we override the default behaviour (whatever it is) to listen on
   /// all interfaces
-  bool listen_on_all_;
+  bool listen_on_all_ {};
 
   /// Any specified and valid -ORBListenerInterfaces option string
   ACE_CString listener_interfaces_;

@@ -93,10 +93,10 @@ private:
   bool const original_type_;
 
   /// true indicates wchar_t type argv has been passed.
-  bool wchar_passed_;
+  bool wchar_passed_ {};
 
   /// true indicates char type argv has been passed.
-  bool char_passed_;
+  bool char_passed_ {};
 #endif  /* ACE_USES_WCHAR */
 };
 

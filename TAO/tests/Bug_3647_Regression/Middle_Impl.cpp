@@ -43,7 +43,7 @@ ping ()
   }
   try
   {
-    Payload p;
+    Payload p {};
     p.length(1024);
     backend_->ping(p);
   }

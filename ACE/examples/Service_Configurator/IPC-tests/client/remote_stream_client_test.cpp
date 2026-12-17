@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr const sa (port_number, host_name);
   void *cp {};
   char buf[BUFSIZ];
-  int n;
+  int n {};
   ACE_SOCK_CODgram dc;
 
   if (dc.open (sa, ACE_Addr::sap_any) == -1)
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // First send the name of the file as a datagram.
 
-  iovec iov[2];
+  iovec iov[2] {};
 
   iov[0].iov_base = (char *) "filename: ";
   iov[0].iov_len  = 11;

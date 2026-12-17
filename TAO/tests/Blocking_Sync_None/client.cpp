@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       payload.length (payload_length);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test running . . .\n"));
-      int blocked_calls = 0;
+      int blocked_calls {};
       for (int i = 0; i != iterations; ++i)
         {
           ACE_Time_Value const start = ACE_OS::gettimeofday ();

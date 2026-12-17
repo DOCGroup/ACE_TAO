@@ -45,8 +45,8 @@ private:
   void stat_dump (const char * statName);
   void consumer_stats_check ();
 private:
-  ACE_CString base_;
-  CosNotification::NotificationServiceMonitorControl_var nsm_;
+  ACE_CString base_ {};
+  CosNotification::NotificationServiceMonitorControl_var nsm_ {};
 };
 
 void
@@ -389,7 +389,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  int status = 0;
+  int status {};
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 

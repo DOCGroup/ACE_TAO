@@ -23,7 +23,7 @@ TAO_EC_Sched_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   CORBA::Object_var tmp =
     this->event_channel_->scheduler ();
 

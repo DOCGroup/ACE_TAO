@@ -42,7 +42,7 @@ Quoter_Client::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("n:d:lx"));
   int opt;
-  int exit_code = 0;
+  int exit_code {};
 
   while ((opt = get_opts ()) != -1)
     switch (opt)

@@ -45,7 +45,7 @@ private:
   int max_timeouts_;
   // Maximum number of timeouts before shutting down the test.
 
-  int cur_timeouts_;
+  int cur_timeouts_ {};
   // Current number of timeouts.
 };
 

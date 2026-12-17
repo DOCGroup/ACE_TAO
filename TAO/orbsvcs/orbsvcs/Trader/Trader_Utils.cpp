@@ -131,7 +131,7 @@ TAO_Policy_Creator::policy_seq () const
 CosTrading::Policy&
 TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
 {
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
 
   if (this->poltable_[pol_type] == -1)
     {
@@ -380,7 +380,7 @@ TAO_Property_Evaluator_By_Name::
 is_dynamic_property(char const *property_name)
 {
   int predicate = 0;
-  int index = 0;
+  int index {};
   CORBA::String_var prop_name (property_name);
 
   // If the property name is in the map, delegate evaluation to our
@@ -396,7 +396,7 @@ is_dynamic_property(char const *property_name)
 CORBA::Any*
 TAO_Property_Evaluator_By_Name::property_value (char const *property_name)
 {
-  int index = 0;
+  int index {};
   CORBA::Any* prop_value {};
   CORBA::String_var prop_name (property_name);
 
@@ -414,7 +414,7 @@ TAO_Property_Evaluator_By_Name::property_value (char const *property_name)
 CORBA::TypeCode_ptr
 TAO_Property_Evaluator_By_Name::property_type (char const *property_name)
 {
-  int index = 0;
+  int index {};
   CORBA::String_var prop_name (property_name);
   CORBA::TypeCode_ptr prop_type = CORBA::TypeCode::_nil();
 
@@ -431,7 +431,7 @@ TAO_Property_Evaluator_By_Name::property_type (char const *property_name)
 CosTrading::Property const*
 TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
 {
-  int index = 0;
+  int index {};
   CosTrading::Property* property {};
   CORBA::String_var prop_name (property_name);
 
@@ -903,7 +903,7 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
          : trader_max_follow_policy);
     }
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   for (i = 0; i < policy_seq.length (); i++)
     if (std::strcmp (policy_seq[i].name, POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
       {
@@ -924,7 +924,7 @@ TAO_Policies::
 copy_to_pass (CosTrading::PolicySeq& policy_seq,
               CosTrading::Admin::OctetSeq const& request_id) const
 {
-  CORBA::ULong counter = 0;
+  CORBA::ULong counter {};
   CosTrading::Policy* policy_buffer =
     CosTrading::PolicySeq::allocbuf (REQUEST_ID + 1);
 
@@ -981,7 +981,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
   // Create a new policy sequence, shortening the starting trader
   // policy by one link.
 
-  CORBA::ULong counter = 0;
+  CORBA::ULong counter {};
   CosTrading::Policy* policy_buffer =
     CosTrading::PolicySeq::allocbuf (REQUEST_ID + 1);
 
@@ -1429,7 +1429,7 @@ TAO_Offer_Filter::match_card_remaining () const
 CosTrading::PolicyNameSeq*
 TAO_Offer_Filter::limits_applied ()
 {
-  int i = 0;
+  int i {};
   CORBA::ULong size = static_cast<CORBA::ULong> (this->limits_.size ());
   CosTrading::PolicyName* temp =
     CosTrading::PolicyNameSeq::allocbuf (size);

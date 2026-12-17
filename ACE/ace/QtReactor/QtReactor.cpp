@@ -661,7 +661,7 @@ ACE_QtReactor::wait_for_multiple_events (
 {
   ACE_TRACE ("ACE_QtReactor::wait_for_multiple_events");
 
-  int nfound = 0;
+  int nfound {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);

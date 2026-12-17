@@ -6,7 +6,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   char const *str = "Some string";
   constexpr CORBA::ULong sequence_length = 1;
 
-  CORBA::StringSeq seq;
+  CORBA::StringSeq seq {};
   seq.length (sequence_length);
   seq[0] = str;
   char const * const before_ptr = seq[0].in ();

@@ -24,7 +24,7 @@ public:
 
 private:
     CORBA::ORB_var orb_;
-    int count_;
+    int count_ {};
 };
 
 #endif

@@ -172,7 +172,7 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
       timeout = ACE_OS::gettimeofday ();
       timeout += FLUSH_TIMEOUT;
     }
-    ACE_Message_Block *mblk = nullptr;
+    ACE_Message_Block *mblk {};
     if (msg_queue_.dequeue_head (mblk, std::addressof (timeout)) == -1) {
       if (errno != EWOULDBLOCK)
         {
