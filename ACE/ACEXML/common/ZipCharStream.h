@@ -121,11 +121,11 @@ private:
 
   ACEXML_Char*  filename_;
   ACEXML_Char*  encoding_;
-  ACE_OFF_T     size_;
+  ACE_OFF_T     size_ {};
   ZZIP_FILE*    infile_ {};
-  char          buf_[80];
-  int           pos_;
-  int           limit_;
+  char          buf_[80] {};
+  int           pos_ {};
+  int           limit_ {};
 };
 
 #include /**/ "ace/post.h"

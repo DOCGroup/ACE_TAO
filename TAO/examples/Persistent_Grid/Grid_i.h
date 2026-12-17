@@ -107,10 +107,10 @@ public:
 
 private:
   /// Width of the grid.
-  CORBA::Short width_;
+  CORBA::Short width_ {};
 
   /// Height of the grid.
-  CORBA::Short height_;
+  CORBA::Short height_ {};
 
   /// Pointer to the matrix.  This is organized as an "array of arrays."
   CORBA::Long **array_ {};

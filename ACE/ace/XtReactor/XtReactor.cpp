@@ -55,7 +55,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_XtReactor::wait_for_multiple_events");
-  int nfound;
+  int nfound {};
 
   do
     {
@@ -349,7 +349,7 @@ ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
   if (mask == -1) // No active mask.
     return 0;
 
- int condition = 0;
+ int condition {};
 
 #if !defined ACE_WIN32
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))

@@ -44,7 +44,7 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  IOP::ServiceContext sc;
+  IOP::ServiceContext sc {};
   sc.context_id = ::service_id;
 
   CORBA::Octet *buf = CORBA::OctetSeq::allocbuf(magic_cookie_len);

@@ -38,7 +38,7 @@ private:
   // The ORB
   TAO_SYNCH_MUTEX lock_;
   TAO_SYNCH_CONDITION cond_;
-  bool                timer_registed_;
+  bool                timer_registed_ {};
 };
 
 #if defined(__ACE_INLINE__)

@@ -22,9 +22,9 @@
  */
 struct ExpectedValues
 {
-  long flags;
-  long scope;
-  long sched;
+  long flags {};
+  long scope {};
+  long sched {};
 
   ExpectedValues(long f = 0, long sco = 0, long sch = 0)
     : flags(f)
@@ -159,7 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     CHECK_ALL)
   };
 
-  int returnval = 0;
+  int returnval {};
   size_t const numtests = sizeof(static_tests)/sizeof(static_tests[0]);
   if (argc > 1)
     {

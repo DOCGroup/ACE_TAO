@@ -169,7 +169,7 @@ private:
 private:
   /// Keep track of how many ACE_DLL objects have a reference to this
   /// dll.
-  sig_atomic_t refcount_;
+  sig_atomic_t refcount_ {};
 
   /// Name of the shared library.
   ACE_TCHAR *dll_name_ {};
@@ -283,10 +283,10 @@ private:
   ACE_DLL_Handle **handle_vector_ {};
 
   /// Current number of handles.
-  int current_size_;
+  int current_size_ {};
 
   /// Maximum number of handles.
-  int total_size_;
+  int total_size_ {};
 
   /// Unload strategy.
   u_long unload_policy_;

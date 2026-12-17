@@ -92,8 +92,8 @@ public:
 
 private:
   signed char is_server_;
-  std::unique_ptr<Abstract_Worker> worker_;
-  std::unique_ptr<ACE_ARGV> argv_;
+  std::unique_ptr<Abstract_Worker> worker_ {};
+  std::unique_ptr<ACE_ARGV> argv_ {};
 };
 
 ACE_FACTORY_DECLARE (Service_Config_ORB_DLL, Service_Config_ORB_DLL)

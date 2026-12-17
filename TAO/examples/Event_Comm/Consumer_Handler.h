@@ -59,16 +59,16 @@ private:
   int get_notifier ();
 
   /// Remember our orb.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// The @c Consumer implementation.
   Consumer_i receiver_i_;
 
   /// Pointer to an IDL <Consumer> proxy object.
-  Event_Comm::Consumer_var receiver_;
+  Event_Comm::Consumer_var receiver_ {};
 
   /// Pointer to an IDL <Notifier> proxy object.
-  Event_Comm::Notifier_var notifier_;
+  Event_Comm::Notifier_var notifier_ {};
 
   /// An instance of the name client used for resolving the factory
   /// objects.

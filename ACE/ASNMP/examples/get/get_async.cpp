@@ -160,7 +160,7 @@ int getapp::run ()
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " GET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
-   int rc;
+   int rc {};
    char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
@@ -184,7 +184,7 @@ int getapp::run ()
 
 void getapp::result (Snmp *, int rc)
 {
-    Vb vb;
+    Vb vb {};
     if (rc < 0)
     {
       char const *ptr = snmp_.error_string();

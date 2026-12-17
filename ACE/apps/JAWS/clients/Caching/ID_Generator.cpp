@@ -14,8 +14,8 @@ ACE_SYNCH_MUTEX *ACE_ID_Generator::lock_ = 0;
 char *
 ACE_ID_Generator::get_new_id (char *id)
 {
-  time_t t;
-  size_t sn;
+  time_t t {};
+  size_t sn {};
 
   ACE_ID_Generator::get_serial_id (t, sn);
   ACE_NEW_RETURN (id, char [ACE_OFFER_ID_LENGTH], nullptr);

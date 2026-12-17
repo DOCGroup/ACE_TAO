@@ -345,7 +345,7 @@ Logger_Client::init_record (Logger::Log_Record &newrec,
   newrec.app_id = pid;
 
   // Get and store the IP of the local host .
-  char name[MAXHOSTNAMELEN];
+  char name[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (name, MAXHOSTNAMELEN);
   hostent *he = ACE_OS::gethostbyname (name);
   newrec.host_addr =

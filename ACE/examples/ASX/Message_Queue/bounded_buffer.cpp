@@ -68,7 +68,7 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 
 static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 {
-  int result = 0;
+  int result {};
 
   // Keep looping, reading a message out of the queue, until we timeout
   // or get a message with a length == 0, which signals us to quit.

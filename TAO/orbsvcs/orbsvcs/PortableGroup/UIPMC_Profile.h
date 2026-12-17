@@ -128,13 +128,13 @@ private:
   ACE_CString group_domain_id_;
 
   /// Our group ID within the group domain.
-  PortableGroup::ObjectGroupId group_id_;
+  PortableGroup::ObjectGroupId group_id_ {};
 
   /// The group reference's version.
-  PortableGroup::ObjectGroupRefVersion ref_version_;
+  PortableGroup::ObjectGroupRefVersion ref_version_ {};
 
   /// A sign whether ref_version is really present
-  bool has_ref_version_;
+  bool has_ref_version_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

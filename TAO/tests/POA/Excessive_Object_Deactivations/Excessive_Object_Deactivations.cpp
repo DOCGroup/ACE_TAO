@@ -17,9 +17,9 @@ public:
 
   PortableServer::POA_ptr _default_POA () override;
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
-  PortableServer::ObjectId id_;
+  PortableServer::ObjectId id_ {};
 };
 
 PortableServer::POA_ptr

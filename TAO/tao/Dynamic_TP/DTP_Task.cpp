@@ -340,7 +340,7 @@ TAO_DTP_Task::svc ()
 
               {
                 ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->work_lock_, false);
-                int wait_state = 0;
+                int wait_state {};
                 while (!(this->shutdown_ || this->check_queue_) && wait_state != -1)
                   {
                     wait_state = this->thread_idle_time_.sec () == 0

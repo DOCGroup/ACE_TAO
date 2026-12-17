@@ -65,7 +65,7 @@ class ASNMP_Export Snmp : public transaction_result
 {
   Snmp_Result * result_ {};
   Pdu * pdu_ {};
-  unsigned hold_req_id_;
+  unsigned hold_req_id_ {};
 public:
   Snmp(unsigned short port = INADDR_ANY);
   ~Snmp() override;
@@ -124,10 +124,10 @@ protected:
   int construct_status_;
 
   /// result code from last transaction
-  int last_transaction_status_;
+  int last_transaction_status_ {};
 
   /// transaction request id
-  unsigned req_id_;
+  unsigned req_id_ {};
 
   static char host_name_[MAXHOSTNAMELEN];
 };

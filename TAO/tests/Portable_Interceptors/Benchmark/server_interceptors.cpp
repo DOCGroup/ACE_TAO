@@ -63,8 +63,8 @@ Vault_Server_Request_Interceptor::receive_request (
         ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
-      CORBA::Long id;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long id {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= id;
       paramlist[i].argument >>= record;
@@ -79,7 +79,7 @@ Vault_Server_Request_Interceptor::send_reply (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      CORBA::Long result;
+      CORBA::Long result {};
       CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
@@ -198,7 +198,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
         ri->arguments ();
 
       char const *user {};
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= user;
     }
@@ -209,8 +209,8 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
         ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
-      CORBA::Long id;
-      CORBA::ULong i = 0;  // index -- explicitly used to avoid
+      CORBA::Long id {};
+      CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= id;
       paramlist[i].argument >>= record;
@@ -232,7 +232,7 @@ Vault_Server_Request_Dynamic_Interceptor::send_reply (
 
   if (std::strcmp (op.in (), "ready") == 0)
     {
-      CORBA::Short result;
+      CORBA::Short result {};
       CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;
@@ -240,7 +240,7 @@ Vault_Server_Request_Dynamic_Interceptor::send_reply (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      CORBA::Long result;
+      CORBA::Long result {};
       CORBA::Any_var const result_any = ri->result ();
 
       (result_any.in ()) >>= result;

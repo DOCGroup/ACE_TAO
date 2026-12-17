@@ -102,7 +102,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
         (ACE_Dynamic_Service<ACE_Service_Object>::instance
          (gestalt, "DTP_Config_Registry", true));
 
-      TAO_DTP_Definition def;
+      TAO_DTP_Definition def {};
 
       if (config_registry == nullptr || !config_registry->find (dtp_name, def))
         {

@@ -74,7 +74,7 @@ template <class HANDLER> void
 ACE_Asynch_Connector<HANDLER>::handle_connect (ACE_Asynch_Connect::Result const &result)
 {
   // Variable for error tracking
-  bool error = false;
+  bool error {};
 
   // If the asynchronous connect fails.
   if (!result.success () ||

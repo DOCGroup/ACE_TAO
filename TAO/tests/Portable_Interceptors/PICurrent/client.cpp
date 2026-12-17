@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Insert some data into the allocated PICurrent slot.
-      CORBA::Any data;
+      CORBA::Any data {};
       CORBA::Long number = 46;
 
       data <<= number;
@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // BUG 2656 testing - _get_policy_overrides() should return an empty
       // sequence rather than nill.
-      CORBA::PolicyTypeSeq types;
+      CORBA::PolicyTypeSeq types {};
       CORBA::PolicyList_var policies = server->_get_policy_overrides (types);
 
       if (policies.ptr () == nullptr)

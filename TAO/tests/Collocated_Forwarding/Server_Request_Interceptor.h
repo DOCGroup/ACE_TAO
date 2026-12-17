@@ -69,7 +69,7 @@ private:
   CORBA::ULong request_pass_count_;
 
   /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
+  CORBA::ULong request_count_ {};
 
   /// References to the object used in this test.
   CORBA::Object_ptr to_;

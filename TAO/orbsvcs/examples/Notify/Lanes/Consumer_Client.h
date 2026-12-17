@@ -58,7 +58,7 @@ protected:
   int consumer_done_count_;
 
   /// The Priority that we want the consumer lane to be at.
-  RTCORBA::Priority lane_priority_;
+  RTCORBA::Priority lane_priority_ {};
 
   /// The Consumer.
   TAO_Notify_Lanes_Consumer* consumer_ {};

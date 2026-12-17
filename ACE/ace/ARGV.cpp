@@ -173,8 +173,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] + CHAR_TYPE *[] to CHAR_TYPE[]");
 
-  int first_argc = 0;
-  int second_argc = 0;
+  int first_argc {};
+  int second_argc {};
 
   CHAR_TYPE *first_buf {};
   CHAR_TYPE *second_buf {};
@@ -374,7 +374,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 
   ACE_ARGV_Queue_Entry_T<CHAR_TYPE> *arg {};
   CHAR_TYPE *ptr = this->buf_;
-  size_t len;
+  size_t len {};
 
   while (!iter.done ())
     {

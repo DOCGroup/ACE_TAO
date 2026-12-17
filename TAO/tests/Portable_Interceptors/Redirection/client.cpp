@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Short number = 0;
+      CORBA::Short number {};
       for (int i = 1; i <= 4; ++i)
         {
           ACE_DEBUG ((LM_INFO,

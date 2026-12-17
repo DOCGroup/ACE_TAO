@@ -38,7 +38,7 @@ struct TAO_PG_MemberInfo
   PortableGroup::Location location;
 
   /// Flag indicates that the member is alive.
-  bool is_alive;
+  bool is_alive {};
 
   /// Equality operator.
   /**

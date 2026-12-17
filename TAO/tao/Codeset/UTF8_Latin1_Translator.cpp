@@ -80,7 +80,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
                       0);
       // pos keeps track of the character position, it will never be
       // greater than len
-      size_t pos = 0;
+      size_t pos {};
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
@@ -132,7 +132,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
 
       // pos keeps track of the character position, it will never be
       // greater than len
-      size_t pos = 0;
+      size_t pos {};
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
@@ -238,7 +238,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
           if (this->write_char_i (cdr,x[i]) == 0)
             return 0;
         }
-      ACE_CDR::Octet s = 0;
+      ACE_CDR::Octet s {};
       return this->write_1 (cdr, &s);
     }
   return 0;

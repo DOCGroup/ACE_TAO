@@ -206,7 +206,7 @@ private:
   friend class ACE_Log_Category;
   ACE_Log_Category* category_;
   ACE_Log_Msg* logger_;
-  u_long priority_mask_;
+  u_long priority_mask_ {};
 };
 
 /**
@@ -285,7 +285,7 @@ private:
   ACE_Log_Category& operator = (const ACE_Log_Category&);
 
   char const * name_;
-  unsigned int id_;
+  unsigned int id_ {};
   u_long priority_mask_;
 
   /// we couldn't directly use ACE_TSS because it would

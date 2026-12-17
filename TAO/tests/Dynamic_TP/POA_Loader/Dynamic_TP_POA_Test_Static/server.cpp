@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
 
 
-      TAO_DTP_Definition dtp_config;
+      TAO_DTP_Definition dtp_config {};
 
       set_parms(&dtp_config);
 

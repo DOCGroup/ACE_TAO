@@ -161,7 +161,7 @@ public:
         }
 
         try{
-          CORBA::ULongLong dummy = 0;
+          CORBA::ULongLong dummy {};
           (void) session->sample (dummy);
         } catch (CORBA::Exception const &) {
         }

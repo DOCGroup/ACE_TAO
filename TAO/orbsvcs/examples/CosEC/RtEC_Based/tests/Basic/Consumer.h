@@ -48,10 +48,10 @@ private:
   CORBA::ORB_var orb_;
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
+  CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_ {};
 
   /// We talk to the EC using this proxy.
-  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
+  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 };
 
 #endif /* COSECCONSUMER_H_ */

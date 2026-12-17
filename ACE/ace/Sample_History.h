@@ -71,10 +71,10 @@ public:
 
 private:
   /// The maximum number of samples
-  size_t max_samples_;
+  size_t max_samples_ {};
 
   /// The current number of samples
-  size_t sample_count_;
+  size_t sample_count_ {};
 
   /// The samples
   ACE_UINT64 *samples_;

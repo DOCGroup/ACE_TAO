@@ -43,7 +43,7 @@ TAO_Notify_EventTypeSeq::populate (CosNotification::EventTypeSeq& event_type_seq
 
   TAO_Notify_EventType* event_type = nullptr;
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   for (iter.first (); iter.next (event_type); iter.advance (), ++i)
     event_type_seq[i] = event_type->native ();
 }
@@ -67,7 +67,7 @@ TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& eve
 
   TAO_Notify_EventType* event_type = nullptr;
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   for (iter.first (); iter.next (event_type); iter.advance (), ++i)
     {
       if (event_type->is_special () == 0) // if its not the special event type.

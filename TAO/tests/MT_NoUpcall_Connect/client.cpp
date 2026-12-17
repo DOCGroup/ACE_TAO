@@ -76,7 +76,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb_;
-  int result = 0;
+  int result {};
 
   try
   {

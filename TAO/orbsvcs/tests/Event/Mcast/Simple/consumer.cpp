@@ -29,7 +29,7 @@ private:
   void disconnect ();
 
   /// Number of events pushed to us by EC.
-  size_t n_events_;
+  size_t n_events_ {};
 
   /// Cache these pointers for cleanup.
   CORBA::ORB_var orb_;
@@ -157,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::ProxyPushSupplier_var supplier =
         consumer_admin->obtain_push_supplier ();
 
-      ACE_ConsumerQOS_Factory qos;
+      ACE_ConsumerQOS_Factory qos {};
       qos.start_disjunction_group (1);
       qos.insert_type (ACE_ES_EVENT_ANY, 0);
       supplier->connect_push_consumer (consumer.in (),

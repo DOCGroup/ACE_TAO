@@ -207,7 +207,7 @@ PortableGroup::Properties *
 TAO_PG_PropertyManager::get_properties (
     PortableGroup::ObjectGroup_ptr object_group)
 {
-  CORBA::ULong properties_len = 0;
+  CORBA::ULong properties_len {};
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, property_map_guard, this->lock_, nullptr);
 
@@ -224,7 +224,7 @@ TAO_PG_PropertyManager::get_properties (
   CORBA::String_var type_id =
     this->object_group_manager_.type_id (object_group);
 
-  CORBA::ULong type_props_len = 0;
+  CORBA::ULong type_props_len {};
   PortableGroup::Properties * type_properties {};
   Type_Prop_Table::ENTRY * type_entry {};
   if (this->type_properties_.find (type_id.in (), type_entry) == 0)
@@ -295,7 +295,7 @@ TAO_PG_PropertyManager::remove_properties (
   // @@ Slow O(n^2) operation.  Switching to a faster container for
   //    the default properties might be a good idea at some point in
   //    the future.
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
   for (CORBA::ULong i = 0; i < num_removed; ++i)
     {
       CORBA::ULong const old_n = n;

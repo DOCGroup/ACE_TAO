@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 void test_colocal (Collocated_ForwardRequestTest::test_ptr server)
 {
-  CORBA::ULong number = 0;
+  CORBA::ULong number {};
   for (int i = 1; i <= 10; ++i)
     {
       ACE_DEBUG ((LM_INFO,

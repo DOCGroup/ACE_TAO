@@ -48,10 +48,10 @@ private:
   Quoter_Factory_Finder_i *quoter_Factory_Finder_i_ptr_;
 
   /// reference to the Quoter naming context
-  CosNaming::NamingContext_var quoterNamingContext_var_;
+  CosNaming::NamingContext_var quoterNamingContext_var_ {};
 
   /// Number of commandline arguments.
-  int argc_;
+  int argc_ {};
 
   /// commandline arguments.
   ACE_TCHAR **argv_;

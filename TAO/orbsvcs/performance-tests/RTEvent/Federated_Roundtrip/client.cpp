@@ -26,11 +26,11 @@
 #include "ace/Barrier.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-int nthreads   = 0;
-int high_priority_period = 0;
-int high_priority_workload = 0;
-int low_priority_period  = 0;
-int low_priority_workload = 0;
+int nthreads {};
+int high_priority_period {};
+int high_priority_workload {};
+int low_priority_period {};
+int low_priority_workload {};
 int disable_low_priority = 0;
 int use_rt_corba = 0;
 

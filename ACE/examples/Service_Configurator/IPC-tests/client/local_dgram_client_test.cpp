@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  char name[ACE_MAX_USERID];
+  char name[ACE_MAX_USERID] {};
 #if !defined (ACE_LACKS_CUSERID)
   ACE_OS::cuserid (name);
 #else

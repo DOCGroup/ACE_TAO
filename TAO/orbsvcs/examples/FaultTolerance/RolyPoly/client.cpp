@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // IOR occurs during the various interceptions executed during
       // this test.
 
-      CORBA::Object_var object;
+      CORBA::Object_var object {};
 
       if (ior_strs.size () > 1)
       {
@@ -177,12 +177,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-      CORBA::Short number = 0;
+      CORBA::Short number {};
 
 
       for (int i = 1; i < 500; ++i)
       {
-        CORBA::String_var str;
+        CORBA::String_var str {};
 
         try
         {

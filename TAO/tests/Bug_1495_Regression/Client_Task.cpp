@@ -25,7 +25,7 @@ Client_Task::svc ()
   try
     {
       // The test was designed so that we have to wait here.
-      ACE_stat st;
+      ACE_stat st {};
       int timeout = 10;
       while (--timeout)
         {
@@ -61,7 +61,7 @@ Client_Task::svc ()
           using Bug1495_Regression::ThreadId;
 
           // call the thread_id function on the test object
-          ThreadId remote_thread_id;
+          ThreadId remote_thread_id {};
 
           server->get_thread_id (remote_thread_id);
 

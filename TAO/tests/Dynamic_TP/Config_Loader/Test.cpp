@@ -34,7 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  TAO_DTP_Definition entry;
+  TAO_DTP_Definition entry {};
 
   const ACE_TCHAR *name_list [] =
     { ACE_TEXT ("ORB"),

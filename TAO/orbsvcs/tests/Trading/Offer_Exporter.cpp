@@ -314,7 +314,7 @@ TAO_Offer_Exporter::grab_offerids ()
       if (!CORBA::is_nil (offer_id_iter.in ()))
         {
           CosTrading::OfferIdSeq_var offer_id_seq_remaining;
-          CORBA::Boolean any_left = 0;
+          CORBA::Boolean any_left {};
           do
             {
               any_left =

@@ -39,15 +39,15 @@ public:
   ::VBlongarray *array_op1 (::VBlongarray *p1, ::VBlongarray *&p2, ::VBlongarray_out p3) override;
 
 
-  virtual void array_op2 (::LongArray const p1,
-                          ::LongArray p2,
-                          ::LongArray_out p3);
+  void array_op2 (::LongArray const p1,
+                  ::LongArray p2,
+                  ::LongArray_out p3) override;
 
   ::VBstringarray *array_op3 (::VBstringarray *p1, ::VBstringarray *&p2, ::VBstringarray_out p3) override;
 
-  virtual void array_op4 (::StringArray const p1,
-                          ::StringArray p2,
-                          ::StringArray_out p3);
+  void array_op4 (::StringArray const p1,
+                  ::StringArray p2,
+                  ::StringArray_out p3) override;
 
   ::VBfixed_union1 *union_op1 (::VBfixed_union1 *p1, ::VBfixed_union1 *&p2, ::VBfixed_union1_out p3) override;
 

@@ -249,7 +249,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
 
   CORBA::Boolean hdr_status = input.good_bit ();
 
-  CORBA::ULong req_id = 0;
+  CORBA::ULong req_id {};
   // Get the rest of the request header ...
   hdr_status = hdr_status && input.read_ulong (req_id);
 
@@ -271,7 +271,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
   hdr_status =
     hdr_status && request.profile ().unmarshall_target_address(input);
 
-  CORBA::ULong length = 0;
+  CORBA::ULong length {};
   hdr_status = hdr_status && input.read_ulong (length);
 
   if (hdr_status)
@@ -333,7 +333,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_locate_header (
   TAO_InputCDR &msg = request.incoming_stream ();
 
   // Get the request id.
-  CORBA::ULong req_id = 0;
+  CORBA::ULong req_id {};
   CORBA::Boolean hdr_status = msg.read_ulong (req_id);
 
   // Store it in the Locate request classes

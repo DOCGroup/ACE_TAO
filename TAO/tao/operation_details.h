@@ -182,10 +182,10 @@ private:
   CORBA::ULong const opname_len_;
 
   /// Request ID of this operation.
-  CORBA::ULong request_id_;
+  CORBA::ULong request_id_ {};
 
   /// Response flags
-  CORBA::Octet response_flags_;
+  CORBA::Octet response_flags_ {};
 
   /// The ServiceContextList sent to the server side. Only valid
   /// when sending a request.
@@ -218,14 +218,14 @@ private:
 
   /// Boolean flag to indicate whether in the skeletons the stub arguments
   /// stored in these operation details should be used or not.
-  CORBA::Boolean use_stub_args_;
+  CORBA::Boolean use_stub_args_ {};
 
 #if TAO_HAS_INTERCEPTORS == 1
   /// FT request expiration time (absolute gregorian)
-  TimeBase::TimeT ft_expiration_time_;
+  TimeBase::TimeT ft_expiration_time_ {};
 
   /// FT request retention id
-  CORBA::Long ft_retention_id_;
+  CORBA::Long ft_retention_id_ {};
 #endif /*TAO_HAS_INTERCEPTORS == 1*/
 
   /// The optional collocated arguments converter

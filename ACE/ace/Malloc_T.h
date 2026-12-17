@@ -667,10 +667,10 @@ private:
   ACE_LOCK *lock_ {};
 
   /// True if destructor should delete the lock
-  bool delete_lock_;
+  bool delete_lock_ {};
 
   /// Keep track of failure in constructor.
-  int bad_flag_;
+  int bad_flag_ {};
 };
 
 /**

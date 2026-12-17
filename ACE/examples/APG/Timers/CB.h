@@ -28,8 +28,8 @@ public:
                     ACE_Reactor_Mask close_mask) override;
 
 private:
-  long timerID_;
-  int count_;
+  long timerID_ {};
+  int count_ {};
 };
 // Listing 1
 

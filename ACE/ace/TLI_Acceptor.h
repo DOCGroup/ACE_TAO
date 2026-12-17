@@ -91,10 +91,10 @@ private:
   char const *device_ {};
 
   /// Number of connections to queue.
-  int backlog_;
+  int backlog_ {};
 
   /// Are we using "tirdwr" mod?
-  int rwflag_;
+  int rwflag_ {};
 
   /// Handle TLI accept insanity...
   int handle_async_event (bool restart, int rwflag);

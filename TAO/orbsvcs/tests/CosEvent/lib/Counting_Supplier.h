@@ -47,10 +47,10 @@ public:
   /// @}
 
   /// Count the number of events sent
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Count the number of disconnect_push_supplier calls
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 private:
   /// Our proxy
@@ -84,7 +84,7 @@ private:
   int stop_flag_;
 
   /// Count the number of push() calls
-  CORBA::ULong push_count_;
+  CORBA::ULong push_count_ {};
 
   /// If nonzero, pause for @c milliseconds_ before each
   /// event.
@@ -123,10 +123,10 @@ public:
   /// @}
 
   /// Count the number of events sent
-  CORBA::ULong event_count;
+  CORBA::ULong event_count {};
 
   /// Count the number of disconnect_pull_supplier calls
-  CORBA::ULong disconnect_count;
+  CORBA::ULong disconnect_count {};
 
 private:
   /// Our proxy

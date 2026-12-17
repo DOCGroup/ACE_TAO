@@ -198,7 +198,7 @@ protected:
   ACE_hthread_t thr_handle_;
 
   /// Group ID.
-  int grp_id_;
+  int grp_id_ {};
 
   /// Current state of the thread.
   ACE_UINT32 thr_state_;
@@ -342,7 +342,7 @@ private:
   ACE_DEFAULT_THREAD_MANAGER_LOCK *sync_;
 
   /// Keep track of termination status.
-  bool terminated_;
+  bool terminated_ {};
 };
 
 // Forward declaration.

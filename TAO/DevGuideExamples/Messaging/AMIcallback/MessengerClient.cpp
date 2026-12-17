@@ -8,7 +8,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://MessengerServer.ior");
-bool automated = false;
+bool automated {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

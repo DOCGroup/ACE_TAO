@@ -122,7 +122,7 @@ protected:
   size_t inc_;
 
   /// Keeps track of the size of the list.
-  size_t size_;
+  size_t size_ {};
 
   /// Synchronization variable for ACE_Timer_Queue.
   ACE_LOCK mutex_;

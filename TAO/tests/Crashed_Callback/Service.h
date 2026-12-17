@@ -24,7 +24,7 @@ public:
   // = The skeleton methods
   void run_test (Test::Crashed_Callback_ptr callback) override;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
 private:
   /// Call the are_you_there callback multiple times.

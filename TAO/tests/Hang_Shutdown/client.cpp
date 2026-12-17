@@ -9,7 +9,7 @@ namespace Test
   const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
 
   ACE_Profile_Timer profile_timer;
-  bool blocked = false;
+  bool blocked {};
 
   bool
   parse_args (int argc, ACE_TCHAR *argv[])

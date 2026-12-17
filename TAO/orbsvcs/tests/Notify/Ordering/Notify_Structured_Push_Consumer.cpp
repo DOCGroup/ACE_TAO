@@ -82,7 +82,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
     this->client_.consumer_done (this);
   }
 
-  CORBA::Long id = 0;
+  CORBA::Long id {};
 
   ACE_ASSERT (event.header.variable_header.length() == 3);
   ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "id") == 0);

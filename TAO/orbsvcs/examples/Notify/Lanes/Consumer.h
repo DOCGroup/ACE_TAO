@@ -43,16 +43,16 @@ protected:
   TAO_Notify_ORB_Objects orb_objects_;
 
   /// The proxy that we are connected to.
-  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_;
+  CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_ {};
 
   /// The proxy_supplier id.
-  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   // POA.
-  PortableServer::POA_var default_POA_;
+  PortableServer::POA_var default_POA_ {};
 
   // The Consumer Admin
-  CosNotifyChannelAdmin::ConsumerAdmin_var admin_;
+  CosNotifyChannelAdmin::ConsumerAdmin_var admin_ {};
 
   /// The Type the Consumer should subscribe to.
   ACE_CString event_type_;

@@ -39,7 +39,7 @@ public:
 
 private:
   /// Keep track of the number of events received.
-  CORBA::ULong event_count_;
+  CORBA::ULong event_count_ {};
 
   /// The orb, just a pointer because the ORB does not outlive the
   /// run() method...

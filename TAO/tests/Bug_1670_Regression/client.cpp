@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Long result;
+      CORBA::Long result {};
       result = cobject->op1 ();
       if (result != 1)
         {

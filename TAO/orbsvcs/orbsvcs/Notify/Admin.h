@@ -93,7 +93,7 @@ protected:
   TAO_Notify_Proxy_Container& proxy_container();
 
   /// The EventChannel.
-  TAO_Notify_EventChannel::Ptr ec_;
+  TAO_Notify_EventChannel::Ptr ec_ {};
 
   /// The types that we've subscribed our proxy objects with the event manager.
   TAO_Notify_EventTypeSeq subscribed_types_;
@@ -104,7 +104,7 @@ protected:
   /// Filter operator
   CosNotifyChannelAdmin::InterFilterGroupOperator filter_operator_;
 
-  bool is_default_;
+  bool is_default_ {};
 private:
   /// Remove type from container_
   void remove (TAO_Notify_Proxy *proxy);

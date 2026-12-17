@@ -17,8 +17,8 @@
 class Endpoint_Addresses
 {
  public:
-  ACE_CString sender_addr;
-  ACE_CString receiver_addr;
+  ACE_CString sender_addr {};
+  ACE_CString receiver_addr {};
 };
 
 /**

@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             1);
         }
 
-      Test::Hello_var v;
+      Test::Hello_var v {};
       hello->method (v.out ());
 
       hello->shutdown ();

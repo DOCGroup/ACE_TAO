@@ -58,7 +58,7 @@ private:
   CC_LockSetFactory lock_set_factory_;
 
   /// The POA which the lock set factory servant was registered.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

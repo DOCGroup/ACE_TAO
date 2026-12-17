@@ -102,7 +102,7 @@ Handle_L_Dgram::handle_input (int)
 {
   ACE_UNIX_Addr sa;
   char buf[8 * 1024]; /* 8 k buffer */
-  int n;
+  int n {};
 
   if ((n = this->recv (buf, sizeof buf, sa)) == -1)
     {

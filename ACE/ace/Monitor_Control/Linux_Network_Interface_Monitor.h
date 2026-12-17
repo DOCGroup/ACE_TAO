@@ -45,7 +45,7 @@ namespace ACE
       void clear_impl ();
 
     protected:
-      ACE_UINT64 value_;
+      ACE_UINT64 value_ {};
 
     private:
       /// Common code.
@@ -53,8 +53,8 @@ namespace ACE
 
     private:
       static constexpr unsigned long MAX_INTERFACES = 10UL;
-      ACE_UINT64 value_array_[MAX_INTERFACES];
-      ACE_UINT64 start_;
+      ACE_UINT64 value_array_[MAX_INTERFACES] {};
+      ACE_UINT64 start_ {};
       ACE_CString scan_format_;
     };
   }

@@ -140,7 +140,7 @@ protected:
   ACE_Message_Block *msg_frag_;
 
   /// The total number of bytes sent/received to the gatewayd thus far.
-  size_t total_bytes_;
+  size_t total_bytes_ {};
 
   /// Used to call register_stdin_handle only once.  Otherwise, thread
   /// leak will occur on Win32.

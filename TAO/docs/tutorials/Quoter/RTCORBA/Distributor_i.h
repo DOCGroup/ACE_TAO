@@ -119,7 +119,7 @@ private:
   ACE_RW_Thread_Mutex lock_;
 
   /// The active state of the  StockDistributor object.
-  bool active_;
+  bool active_ {};
 
   /// Cache a copy of the RTCORBA::POA.
   RTPortableServer::POA_var rt_poa_;

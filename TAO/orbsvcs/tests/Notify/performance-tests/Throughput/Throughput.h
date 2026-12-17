@@ -46,7 +46,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 class Notify_Throughput;
@@ -79,13 +79,13 @@ protected:
   TAO_SYNCH_MUTEX lock_;
 
   /// The timestamp for the first message received
-  ACE_hrtime_t throughput_start_;
+  ACE_hrtime_t throughput_start_ {};
 
   /// Used for reporting stats
   ACE_Throughput_Stats throughput_;
 
   /// The number of push() calls
-  int push_count_;
+  int push_count_ {};
 };
 
 class Throughput_StructuredPushSupplier
@@ -114,10 +114,10 @@ protected:
   Notify_Throughput* test_client_;
 
   /// Count the number of push() calls
-  int push_count_;
+  int push_count_ {};
 
   /// The time for the first event sent
-  ACE_hrtime_t throughput_start_;
+  ACE_hrtime_t throughput_start_ {};
 
   /// Measure the elapsed time spent while sending the events.
   ACE_Throughput_Stats throughput_;
@@ -179,7 +179,7 @@ protected:
   int supplier_count_;
 
   /// Number of events received that each consumer expects to see.
-  int perconsumer_count_;
+  int perconsumer_count_ {};
 
   /// The name of the EC to resolve.
   ACE_CString ec_name_;
@@ -203,7 +203,7 @@ protected:
 
   // = Helpers to signal done.
   /// how many peers are done.
-  int peer_done_count_;
+  int peer_done_count_ {};
 
   /// The lock to serialize access to members.
   TAO_SYNCH_MUTEX lock_;

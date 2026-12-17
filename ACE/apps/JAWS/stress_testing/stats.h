@@ -8,7 +8,7 @@
 
 class Init_Fini_t {
 public:
-  int type; // 0 is start, 1 is end
+  int type {}; // 0 is start, 1 is end
   ACE_Time_Value timestamp;
 };
 
@@ -28,6 +28,6 @@ private:
   float *throughput_;
   float *latency_;
   Init_Fini_t *init_fini_; // Array (2n deep) to count peak no. of active threads
-  int thread_count_;
+  int thread_count_ {};
 };
 #endif

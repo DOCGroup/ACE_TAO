@@ -317,27 +317,27 @@ private:
   /// The temporary file name and the real file name.  The real file is
   /// copied into the temporary file for safety reasons.
   ACE_TCHAR *tempname_ {};
-  ACE_TCHAR filename_[MAXPATHLEN + 1];
+  ACE_TCHAR filename_[MAXPATHLEN + 1] {};
 
   /// Holds the memory mapped version of the temporary file.
-  ACE_Mem_Map mmap_;
+  ACE_Mem_Map mmap_ {};
 
   /// The descriptor to the temporary file.
   ACE_HANDLE handle_;
 
   /// Used to compare against the real file to test if an update is needed.
-  ACE_stat stat_;
-  ACE_OFF_T size_;
+  ACE_stat stat_ {};
+  ACE_OFF_T size_ {};
 
   /// Status indicators.
-  int action_;
+  int action_ {};
   int error_;
 
   /// If set to 1, means the object is flagged for removal.
-  int stale_;
+  int stale_ {};
 
   /// Security attribute object.
-  LPSECURITY_ATTRIBUTES sa_;
+  LPSECURITY_ATTRIBUTES sa_ {};
 
   /// The default initializer
   ACE_SYNCH_RW_MUTEX junklock_;

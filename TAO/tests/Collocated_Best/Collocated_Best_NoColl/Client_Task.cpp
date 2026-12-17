@@ -14,7 +14,7 @@ Client_Task::Client_Task (const ACE_TCHAR *ior,
 int
 Client_Task::svc ()
 {
-  int status = 0;
+  int status {};
 
   try
     {

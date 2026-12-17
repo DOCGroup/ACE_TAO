@@ -22,7 +22,7 @@ public:
   operator int () const { return val_; };
 
 private:
-  int val_;
+  int val_ {};
 };
 
 template<>

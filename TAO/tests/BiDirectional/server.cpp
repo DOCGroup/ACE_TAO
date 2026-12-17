@@ -123,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
 
-      int retval = 0;
+      int retval {};
       while (retval == 0)
         {
           // Just process one upcall. We know that we would get the

@@ -39,11 +39,11 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   // @@ Please rename to Notifier.
   /// Smart pointer to the Notifier object.
-  Notifier_var server_;
+  Notifier_var server_ {};
 };
 
 #endif /* CONSUMER_I_H  */

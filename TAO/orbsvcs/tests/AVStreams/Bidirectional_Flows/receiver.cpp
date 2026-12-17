@@ -115,7 +115,7 @@ Receiver_Callback::handle_destroy ()
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::handle_destroy\n"));
 
-  static int count = 0;
+  static int count {};
   ++count;
 
   if (count < 2)

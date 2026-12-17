@@ -38,7 +38,7 @@ Test_Consumer::connect (RtecScheduler::Scheduler_ptr scheduler,
   // The worst case execution time is far less than 2
   // milliseconds, but that is a safe estimate....
   ACE_Time_Value tv (0, 2000);
-  TimeBase::TimeT time;
+  TimeBase::TimeT time {};
   ORBSVCS_Time::Time_Value_to_TimeT (time, tv);
   scheduler->set (rt_info,
                   RtecScheduler::VERY_HIGH_CRITICALITY,
@@ -154,7 +154,7 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
         }
       else
         {
-          ACE_hrtime_t creation;
+          ACE_hrtime_t creation {};
           ORBSVCS_Time::TimeT_to_hrtime (creation,
                                          e.header.creation_time);
 

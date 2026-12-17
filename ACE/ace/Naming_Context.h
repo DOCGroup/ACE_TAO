@@ -260,7 +260,7 @@ private:
   ACE_TCHAR const *netnameserver_host_ {};
 
   /// Holds port number of the net name server.
-  int netnameserver_port_;
+  int netnameserver_port_ {};
 
   /// 1 if we're on the same local machine as the name server, else 0.
   int local ();

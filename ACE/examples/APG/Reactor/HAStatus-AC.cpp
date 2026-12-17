@@ -22,8 +22,8 @@ ClientService::open (void *p)
     return -1;
   }
 
-  ACE_TCHAR peer_name[MAXHOSTNAMELEN];
-  ACE_INET_Addr peer_addr;
+  ACE_TCHAR peer_name[MAXHOSTNAMELEN] {};
+  ACE_INET_Addr peer_addr {};
   if (this->peer ().get_remote_addr (peer_addr) == 0 &&
       peer_addr.addr_to_string (peer_name, MAXHOSTNAMELEN) == 0)
     {
@@ -40,7 +40,7 @@ int
 ClientService::handle_input (ACE_HANDLE)
 {
   constexpr size_t INPUT_SIZE = 4096;
-  char buffer[INPUT_SIZE];
+  char buffer[INPUT_SIZE] {};
   ssize_t recv_cnt, send_cnt;
 
   recv_cnt = this->peer ().recv (buffer, sizeof(buffer));

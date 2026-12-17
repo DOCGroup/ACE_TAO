@@ -13,7 +13,7 @@ public:
 
   void test_poa (PortableServer::POA_ptr poa);
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 void

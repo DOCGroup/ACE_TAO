@@ -174,7 +174,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int sign_;
+  int sign_ {};
   ETCL_Literal_Constraint *integer_;
   ETCL_Literal_Constraint *string_;
 };
@@ -388,7 +388,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int type_;
+  int type_ {};
   ETCL_Constraint *subexpr_;
 };
 
@@ -411,7 +411,7 @@ public:
   int accept (ETCL_Constraint_Visitor *visitor) override;
 
 private:
-  int type_;
+  int type_ {};
   ETCL_Constraint *lhs_;
   ETCL_Constraint *rhs_;
 };
