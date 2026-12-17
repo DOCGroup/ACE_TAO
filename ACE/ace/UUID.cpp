@@ -69,28 +69,20 @@ namespace ACE_Utils
         return this->as_string_.get ();
       }
 
-    // Get a buffer exactly the correct size. Use the nil UUID as a
-    // gauge.  Don't forget the trailing nul.
-    std::unique_ptr<char[], ACE_Array_Deleter<char>> auto_clean;
-    size_t UUID_STRING_LENGTH = 36 + thr_id_.length () + pid_.length ();
+    size_t const id_length = this->thr_id_.length () + this->pid_.length ();
+    // The extended form adds two hyphens before the thread and process IDs.
+    size_t const string_length = 36 + (id_length == 0 ? 0 : id_length + 2);
     char *buf {};
-
-    if (36 == UUID_STRING_LENGTH)
-      {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        ACE_ALLOCATOR_RETURN (buf,
-                              static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (char) * (UUID_STRING_LENGTH + 1))),
-                              nullptr);
+    ACE_ALLOCATOR_RETURN (buf, static_cast<char *> (ACE_Allocator::instance ()->malloc (string_length + 1)), nullptr);
 #else
-        ACE_NEW_RETURN (buf,
-                        char[UUID_STRING_LENGTH + 1],
-                        nullptr);
-#endif /* ACE_HAS_ALLOC_HOOKS */
+    ACE_NEW_RETURN (buf, char[string_length + 1], nullptr);
+#endif
+    std::unique_ptr<char[], ACE_Array_Deleter<char>> const buffer_owner (buf);
 
-        // Let the auto array pointer manage the buffer.
-        auto_clean.reset (buf);
-
-        ACE_OS::snprintf (buf, UUID_STRING_LENGTH + 1,
+    if (id_length == 0)
+      {
+        ACE_OS::snprintf (buf, string_length + 1,
                           "%8.8x-%4.4x-%4.4x-%2.2x%2.2x-%2.2x%2.2x%2.2x%2.2x%2.2x%2.2x",
                           this->uuid_.time_low_,
                           this->uuid_.time_mid_,
@@ -106,22 +98,7 @@ namespace ACE_Utils
       }
     else
       {
-        UUID_STRING_LENGTH += 2; //for '-'
-
-#if defined (ACE_HAS_ALLOC_HOOKS)
-        ACE_ALLOCATOR_RETURN (buf,
-                              static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (char) * (UUID_STRING_LENGTH + 1))),
-                              nullptr);
-#else
-        ACE_NEW_RETURN (buf,
-                        char[UUID_STRING_LENGTH + 1],
-                        nullptr);
-#endif /* ACE_HAS_ALLOC_HOOKS */
-
-        // Let the auto array pointer manage the buffer.
-        auto_clean.reset (buf);
-
-        ACE_OS::snprintf (buf, UUID_STRING_LENGTH + 1,
+        ACE_OS::snprintf (buf, string_length + 1,
                           "%8.8x-%4.4x-%4.4x-%2.2x%2.2x-%2.2x%2.2x%2.2x%2.2x%2.2x%2.2x-%s-%s",
                           this->uuid_.time_low_,
                           this->uuid_.time_mid_,
@@ -142,7 +119,7 @@ namespace ACE_Utils
     ACE_CString * as_string {};
 
     ACE_NEW_RETURN (as_string,
-                    ACE_CString (buf, UUID_STRING_LENGTH),
+                    ACE_CString (buf, string_length),
                     nullptr);
 
     this->as_string_.reset (as_string);
