@@ -55,68 +55,23 @@ namespace ACE_Utils
    *
    * @internal This structure is not meant for general use.
    */
-  template<typename LEFT,
-           typename RIGHT,
-           bool IS_LEFT_SIGNED,
-           bool IS_RIGHT_SIGNED> struct Safe_Comparator;
-
-  // LEFT: signed, RIGHT: unsigned
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, true, false>
+  template<typename LEFT, typename RIGHT, bool IS_LEFT_SIGNED, bool IS_RIGHT_SIGNED>
+  struct Safe_Comparator
   {
     static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
     {
-      // Prevent wrap-around when casting to unsigned.
-      if (lhs < 0)
+      if constexpr (IS_LEFT_SIGNED == IS_RIGHT_SIGNED)
         {
-          return false;  // since rhs is always positive
+          return lhs > rhs;
+        }
+      else if constexpr (IS_LEFT_SIGNED)
+        {
+          return lhs >= 0 && To_Unsigned<LEFT> {} (lhs) > rhs;
         }
       else
         {
-          // Implicit promotion of unsigned LEFT and RIGHT types here.
-          return To_Unsigned<LEFT>() (lhs) > rhs;
+          return rhs < 0 || lhs > To_Unsigned<RIGHT> {} (rhs);
         }
-    }
-  };
-
-  // LEFT: unsigned, RIGHT: signed
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, false, true>
-  {
-    static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Prevent wrap-around when casting to unsigned.
-      if (rhs < 0)
-        {
-          return true;  // since lhs is always positive
-        }
-      else
-        {
-          // Implicit promotion of unsigned LEFT and RIGHT types here.
-          return lhs > To_Unsigned<RIGHT>() (rhs);
-        }
-    }
-  };
-
-  // LEFT: unsigned, RIGHT: unsigned
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, false, false>
-  {
-    static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Implicit promotion of unsigned LEFT and RIGHT types here.
-      return lhs > rhs;
-    }
-  };
-
-  // LEFT: signed, RIGHT: signed
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, true, true>
-  {
-    static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Implicit promotion of signed LEFT and RIGHT types here.
-      return lhs > rhs;
     }
   };
 
