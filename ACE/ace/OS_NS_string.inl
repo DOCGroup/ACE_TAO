@@ -63,7 +63,7 @@ ACE_OS::strcat (wchar_t *s, const wchar_t *t)
 ACE_INLINE char const *
 ACE_OS::strchr (char const *s, int c)
 {
-  return ::strchr (s, c);
+  return std::strchr (s, c);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -81,7 +81,7 @@ ACE_OS::strchr (const wchar_t *s, wchar_t c)
 ACE_INLINE char *
 ACE_OS::strchr (char *s, int c)
 {
-  return ::strchr (s, c);
+  return std::strchr (s, c);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -321,7 +321,7 @@ ACE_OS::strnstr (ACE_WCHAR_T *s, ACE_WCHAR_T const *t, size_t len)
 ACE_INLINE char const *
 ACE_OS::strpbrk (char const *s1, char const *s2)
 {
-  return const_cast <char const *> (::strpbrk (s1, s2));
+  return std::strpbrk (s1, s2);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -339,7 +339,7 @@ ACE_OS::strpbrk (const wchar_t *s, const wchar_t *t)
 ACE_INLINE char *
 ACE_OS::strpbrk (char *s1, char const *s2)
 {
-  return ::strpbrk (s1, s2);
+  return std::strpbrk (s1, s2);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -353,7 +353,7 @@ ACE_OS::strpbrk (wchar_t *s, const wchar_t *t)
 ACE_INLINE char const *
 ACE_OS::strrchr (char const *s, int c)
 {
-  return (char const *) ::strrchr (s, c);
+  return std::strrchr (s, c);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -371,7 +371,7 @@ ACE_OS::strrchr (const wchar_t *s, wchar_t c)
 ACE_INLINE char *
 ACE_OS::strrchr (char *s, int c)
 {
-  return ::strrchr (s, c);
+  return std::strrchr (s, c);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -404,7 +404,7 @@ ACE_OS::strspn (const wchar_t *s, const wchar_t *t)
 ACE_INLINE char const *
 ACE_OS::strstr (char const *s, char const *t)
 {
-  return (char const *) ::strstr (s, t);
+  return std::strstr (s, t);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -422,7 +422,7 @@ ACE_OS::strstr (const wchar_t *s, const wchar_t *t)
 ACE_INLINE char *
 ACE_OS::strstr (char *s, char const *t)
 {
-  return ::strstr (s, t);
+  return std::strstr (s, t);
 }
 
 #if defined (ACE_HAS_WCHAR)
