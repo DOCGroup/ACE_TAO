@@ -9,6 +9,7 @@
 
 #include "Char_IBM1047_ISO8859_Translator.h"
 #include "ace/OS_Memory.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 IBM1047_ISO8859::IBM1047_ISO8859 ()
@@ -99,7 +100,7 @@ IBM1047_ISO8859::write_char_array (ACE_OutputCDR &out, ACE_CDR::Char const *x, A
 
   if (this->adjust (out, len, 1, buf) == 0)
     {
-      ACE_OS::memcpy (buf, x, len);
+      std::memcpy (buf, x, len);
 
       for (ACE_CDR::ULong i = 0; i != len; ++i)
         {

@@ -2,6 +2,7 @@
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"
 
 #include "tao/debug.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 //#define DEBUG_LEVEL 9
@@ -38,7 +39,7 @@ Persistent_Storage_Block::Persistent_Storage_Block(
   , allocator_owns_(psb.allocator_owns_)
 {
   ACE_NEW(this->data_, unsigned char[this->block_size_]);
-  ACE_OS::memcpy(this->data_, psb.data(), this->block_size_);
+  std::memcpy(this->data_, psb.data(), this->block_size_);
 }
 
 Persistent_Storage_Block::~Persistent_Storage_Block()
@@ -251,7 +252,7 @@ Persistent_File_Allocator::read(Persistent_Storage_Block* psb)
       // this needs to be done in the guarded section
       if (cached && (0 != psbtemp))
       {
-        ACE_OS::memcpy(psb->data(), (*psbtemp)->data(), this->block_size());
+        std::memcpy(psb->data(), (*psbtemp)->data(), this->block_size());
       }
     }
     if (!cached)

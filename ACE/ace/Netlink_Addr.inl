@@ -1,5 +1,7 @@
 #ifdef ACE_HAS_NETLINK
 
+#include <cstring>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE ACE_Netlink_Addr::ACE_Netlink_Addr ()
@@ -36,7 +38,7 @@ ACE_INLINE int ACE_Netlink_Addr::get_addr_size () const
 }
 
 ACE_INLINE void ACE_Netlink_Addr::set_addr (void const *addr, int len) {
-  ACE_OS::memcpy (&this->nl_, addr, static_cast<size_t> (len));
+  std::memcpy (&this->nl_, addr, static_cast<size_t> (len));
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
