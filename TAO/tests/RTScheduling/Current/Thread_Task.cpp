@@ -1,6 +1,7 @@
 #include "Thread_Task.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 Thread_Task::Thread_Task (CORBA::ORB_ptr orb)
  : orb_ (CORBA::ORB::_duplicate (orb))
@@ -100,9 +101,7 @@ Thread_Task::svc ()
 
       size_t count {};
       RTScheduling::Current::IdType_var id = this->current_->id ();
-      ACE_OS::memcpy (&count,
-                      id->get_buffer (),
-                      id->length ());
+      std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "Starting Distributable Thread %d with 3 nested scheduling segments....\n",

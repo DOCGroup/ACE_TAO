@@ -15,9 +15,7 @@
         TYPE ace_result_; \
         ACE_OSCALL (OP, TYPE, ace_result_); \
         if (ace_result_ != FAILVALUE) \
-          ACE_OS::memcpy (TARGET, \
-                    ace_result_, \
-                    SIZE < sizeof (TYPE) ? SIZE : sizeof (TYPE)); \
+          std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
         ACE_OS::netdb_release (); \
         return ace_result_; \
       } \
@@ -29,9 +27,7 @@
         TYPE ace_result_; \
         ACE_OSCALL(OP,TYPE,ace_result_); \
         if (ace_result_ != FAILVALUE) \
-          ACE_OS::memcpy (TARGET, \
-                    ace_result_, \
-                    SIZE < sizeof (TYPE) ? SIZE : sizeof (TYPE)); \
+          std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
         return ace_result_; \
   } while(0)
 # endif /* ACE_MT_SAFE && ACE_MT_SAFE != 0 */
@@ -148,7 +144,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
     result->h_addr_list = (char **) buffer;
     // Store the actual address _after_ the address list.
     result->h_addr_list[0] = (char *) &result->h_addr_list[2];
-    ACE_OS::memcpy (result->h_addr_list[0], hp->h_addr_list[0], hp->h_length);
+    std::memcpy (result->h_addr_list[0], hp->h_addr_list[0], hp->h_length);
     // Null-terminate the list of addresses.
     result->h_addr_list[1] = 0;
     // And no aliases, so null-terminate h_aliases.
@@ -318,7 +314,7 @@ ACE_OS::gethostbyname_r (char const *name,
     result->h_addr_list = (char **) buffer;
     // Store the actual address _after_ the address list.
     result->h_addr_list[0] = (char *) &result->h_addr_list[2];
-    ACE_OS::memcpy (result->h_addr_list[0], hp->h_addr_list[0], hp->h_length);
+    std::memcpy (result->h_addr_list[0], hp->h_addr_list[0], hp->h_length);
     // Null-terminate the list of addresses.
     result->h_addr_list[1] = 0;
     // And no aliases, so null-terminate h_aliases.
