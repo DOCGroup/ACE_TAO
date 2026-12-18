@@ -298,7 +298,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
 
   RTScheduling::Current::IdType_var guid_var;
-  char *name = nullptr;
+  CORBA::String_var name;
   CORBA::Policy_var sched_param = nullptr;
   CORBA::Policy_var implicit_sched_param = nullptr;
 
@@ -320,7 +320,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   RTScheduling::Scheduler_var scheduler = new_current->scheduler();
   scheduler->receive_request (ri,
                               guid_var.out (),
-                              name,
+                              name.out (),
                               sched_param.out (),
                               implicit_sched_param.out ());
 
@@ -359,7 +359,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   // Create new temporary current. Note that the new <sched_param> is
   // the current <implicit_sched_param> and there is no segment name.
   new_current->id (guid);
-  new_current->name (name);
+  new_current->name (name.in ());
   new_current->scheduling_parameter (sched_param.in ());
   new_current->implicit_scheduling_parameter (implicit_sched_param.in ());
   new_current->DT (dt.in ());
