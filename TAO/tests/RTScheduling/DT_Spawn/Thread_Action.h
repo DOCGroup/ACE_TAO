@@ -3,6 +3,7 @@
 
 #include "tao/RTScheduling/RTScheduler.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/SString.h"
 
@@ -39,9 +40,7 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
 
   size_t count {};
   RTScheduling::Current::IdType_var id = tmp->current->id ();
-  ACE_OS::memcpy (&count,
-                  id->get_buffer (),
-                  id->length ());
+  std::memcpy (&count, id->get_buffer (), id->length ());
 
   ACE_DEBUG ((LM_DEBUG,
               "The spawned DT Guid is %d\n",

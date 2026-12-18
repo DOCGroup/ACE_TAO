@@ -2,6 +2,7 @@
 #include "ace/Atomic_Op.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 ACE_Atomic_Op<TAO_SYNCH_MUTEX, long> guid_index;
 
@@ -63,9 +64,7 @@ Thread_Task::svc ()
 
       size_t count {};
       RTScheduling::Current::IdType_var id = this->current_->id ();
-      ACE_OS::memcpy (&count,
-                      id->get_buffer (),
-                      id->length ());
+      std::memcpy (&count, id->get_buffer (), id->length ());
 
 
       this->current_->begin_scheduling_segment ("Potter",
