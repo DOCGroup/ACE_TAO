@@ -40,7 +40,7 @@ ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_CONJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = true;
+  this->designator_set_ = 1;
   return 0;
 }
 
@@ -56,7 +56,7 @@ ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_DISJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = true;
+  this->designator_set_ = 1;
   return 0;
 }
 
@@ -72,7 +72,7 @@ ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_LOGICAL_AND_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = true;
+  this->designator_set_ = 1;
   return 0;
 }
 
@@ -87,7 +87,7 @@ ACE_ConsumerQOS_Factory::start_negation ()
   }
   qos_.dependencies[l].event.header.type = ACE_ES_NEGATION_DESIGNATOR;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = true;
+  this->designator_set_ = 1;
   return 0;
 }
 
@@ -109,7 +109,7 @@ ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
   qos_.dependencies[l+1].event.header.type = type_mask;
   qos_.dependencies[l+1].rt_info = 0;
 
-  this->designator_set_ = true;
+  this->designator_set_ = 1;
   return 0;
 }
 
@@ -128,7 +128,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
       qos_.dependencies[l].rt_info = 0;
       qos_.dependencies[l].event.header.type = ACE_ES_GLOBAL_DESIGNATOR;
 
-      this->designator_set_ = true;
+      this->designator_set_ = 1;
     }
 
   int const l = qos_.dependencies.length ();

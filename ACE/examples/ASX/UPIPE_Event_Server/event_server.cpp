@@ -123,7 +123,7 @@ consumer (void *)
                   << static_cast<char> (* (mb_p->rd_ptr ())) << endl;
             }
           c_stream.close ();
-          done = true;
+          done = 1;
         }
     }
 

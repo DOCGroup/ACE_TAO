@@ -106,7 +106,7 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
           // DSCP value can only be 6 bits wide
           if(!((dscp >= 0) && (dscp <= 63)))
             {
-              dscp_flag = false;
+              dscp_flag = 0;
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               return -1;
             }
@@ -464,7 +464,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
       while (get_new_port)
         {
           // assume the ports will be OK
-          get_new_port = false;
+          get_new_port = 0;
 
           result = TAO_AV_UDP_Connection_Setup::setup (flow_handler,
                                                        inet_addr,
@@ -491,7 +491,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
                       delete local_addr;
                       local_addr = nullptr;
                       delete flow_handler;
-                      get_new_port = true;
+                      get_new_port = 1;
                     }
                   else
                     {
@@ -517,7 +517,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
                           delete flow_handler;
                           delete local_control_addr;
                           delete control_flow_handler;
-                          get_new_port = true;
+                          get_new_port = 1;
                         }
                       else
                         {
@@ -662,7 +662,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
       while (get_new_port)
         {
           // assume the ports will be OK
-          get_new_port = false;
+          get_new_port = 0;
 
           ACE_Addr *addr;
           if ((addr = entry->get_peer_addr ()) != nullptr)
@@ -688,7 +688,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                   delete local_addr;
                   local_addr = nullptr;
                   delete flow_handler;
-                  get_new_port = true;
+                  get_new_port = 1;
                 }
               else
                 {
@@ -738,7 +738,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                       delete flow_handler;
                       delete local_control_addr;
                       delete control_flow_handler;
-                      get_new_port = true;
+                      get_new_port = 1;
                     }
                   else
                     {

@@ -85,7 +85,7 @@ parse_args (int argc,
     switch (c)
       {
       case 'q':
-        quiet = true;
+        quiet = 1;
         break;
 
       case 't':

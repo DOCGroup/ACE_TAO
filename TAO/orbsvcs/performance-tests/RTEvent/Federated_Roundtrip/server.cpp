@@ -44,11 +44,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'r':
-        use_rt_corba = true;
+        use_rt_corba = 1;
         break;
 
       case 'd':
-        do_dump_history = true;
+        do_dump_history = 1;
         break;
 
       case '?':

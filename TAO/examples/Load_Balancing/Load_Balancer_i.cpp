@@ -17,7 +17,7 @@ Object_Group_Factory_i::~Object_Group_Factory_i ()
 
 void
 Object_Group_Factory_i::remove_group (const ACE_CString &id,
-                                      int random)
+                                      bool random)
 {
   // Remove the entry from the appropriate map of groups.
   if (random)
@@ -45,7 +45,7 @@ Object_Group_Factory_i::make_random (char const * id)
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_group (int random,
+Object_Group_Factory_i::make_group (bool random,
                                     char const * id)
 {
   ACE_CString group_id (id);
@@ -131,7 +131,7 @@ Object_Group_Factory_i::resolve (char const * id)
 }
 
 Load_Balancer::Group_List *
-Object_Group_Factory_i::list_groups (int random)
+Object_Group_Factory_i::list_groups (bool random)
 {
   Load_Balancer::Group_List * list {};
 

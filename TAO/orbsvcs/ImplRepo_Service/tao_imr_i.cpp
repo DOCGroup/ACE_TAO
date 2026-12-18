@@ -619,13 +619,13 @@ TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
       switch (c)
       {
       case 'v': // verbose server display
-        this->verbose_server_information_ = true;
+        this->verbose_server_information_ = 1;
         break;
       case 't':
-        this->terse_ = true;
+        this->terse_ = 1;
         break;
       case 'a':
-        this->list_only_active_servers_ = true;
+        this->list_only_active_servers_ = 1;
         break;
       case 'n':
         this->how_many_ = ACE_OS::atoi (get_opts.opt_arg ());
@@ -1239,7 +1239,7 @@ TAO_IMR_Op_List::run ()
           this->imr_->find (this->server_name_.c_str (), si);
           if (std::strlen (si->server.in()) > 0)
             {
-              this->verbose_server_information_ = true;
+              this->verbose_server_information_ = 1;
               this->display_server_information (si.in ());
             }
           else

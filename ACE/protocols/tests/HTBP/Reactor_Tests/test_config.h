@@ -136,7 +136,7 @@ class ACE_Test_Output
 public:
   ACE_Test_Output ();
   ~ACE_Test_Output ();
-  int set_output (ACE_TCHAR const *filename, int append = 0);
+  int set_output (ACE_TCHAR const *filename, bool append = false);
   OFSTREAM *output_file ();
   void close ();
 
@@ -173,7 +173,7 @@ ACE_Test_Output::output_file ()
 }
 
 inline int
-ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   ACE_TCHAR temp[MAXPATHLEN];
   // Ignore the error value since the directory may already exist.

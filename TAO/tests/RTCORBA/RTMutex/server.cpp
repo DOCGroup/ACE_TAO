@@ -28,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 't':
-        test_try_lock_flag = false;
+        test_try_lock_flag = 0;
         break;
 
       case '?':

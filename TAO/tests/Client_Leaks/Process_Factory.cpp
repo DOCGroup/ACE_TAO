@@ -108,6 +108,6 @@ Process_Factory::noop ()
 void
 Process_Factory::shutdown ()
 {
-  this->shutdown_received_ = true;
+  this->shutdown_received_ = 1;
   this->orb_->shutdown (false);
 }

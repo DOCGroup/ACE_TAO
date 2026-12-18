@@ -769,7 +769,7 @@ seen_request_id (TAO_Policies& policies,
 
       if (**old_seq == *seq)
         {
-          return_value = true;
+          return_value = 1;
           break;
         }
     }

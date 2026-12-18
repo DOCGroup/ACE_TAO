@@ -91,11 +91,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'z':
-        disable_low_priority = true;
+        disable_low_priority = 1;
         break;
 
       case 'r':
-        use_rt_corba = true;
+        use_rt_corba = 1;
         break;
 
       case '?':

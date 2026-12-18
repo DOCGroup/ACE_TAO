@@ -152,12 +152,12 @@ TAO_SHMIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return false;
+    return 0;
   }
 
   if (endp->port () != this->address_.get_port_number ())
   {
-    return false;
+    return 0;
   }
 
   return this->address_.same_host (endp->object_addr ());

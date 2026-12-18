@@ -173,7 +173,7 @@ Session::echo_payload (Test::Payload const &the_payload)
 #endif /* 0 */
     if (this->expected_messages_ < 5)
     {
-      verbose = true;
+      verbose = 1;
     }
 
     if (verbose)
@@ -213,7 +213,7 @@ Session::more_work () const
       || this->running_ == 0)
     return 1;
 
-  return false;
+  return 0;
 }
 
 void

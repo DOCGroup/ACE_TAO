@@ -231,7 +231,7 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
               min = (*iter).int_id_.second;
               key_to_remove = std::addressof ((*iter).ext_id_);
               value_to_remove = std::addressof ((*iter).int_id_);
-              found = true;
+              found = 1;
             }
           else
             {
@@ -366,7 +366,7 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
               min = (*iter).int_id_.second ();
               key_to_remove = std::addressof ((*iter).ext_id_);
               value_to_remove = std::addressof ((*iter).int_id_);
-              found = true;
+              found = 1;
             }
           else
             {

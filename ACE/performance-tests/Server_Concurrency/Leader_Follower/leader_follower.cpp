@@ -14,7 +14,7 @@ static size_t number_of_threads = 10;
 static size_t burst_size = 10;
 static size_t timeout_between_bursts = 1;
 
-static size_t leader_available = 0;
+static bool leader_available {};
 static size_t messages_in_this_burst {};
 static size_t total_messages_consumed {};
 static size_t burst = 1;

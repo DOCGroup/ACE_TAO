@@ -86,7 +86,7 @@ Persistent_Client_i::run (char const *name,
         client->shutdown ();
       }
 
-      if (this->remove_ == 1) {
+      if (this->remove_) {
         client->cleanup ();
       }
     }

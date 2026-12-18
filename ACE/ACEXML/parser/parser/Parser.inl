@@ -92,7 +92,7 @@ ACEXML_Parser::isIdeographic (ACEXML_Char const c) const
   return ACEXML_ParserInt::isIdeographic_i (c);
 #else
   ACE_UNUSED_ARG (c);
-  return false;
+  return 0;
 #endif /* ACE_USES_WCHAR */
 }
 
@@ -161,9 +161,9 @@ ACEXML_Parser::is_whitespace (ACEXML_Char const c) const
     {
       case '\x0A': case '\x20':
       case '\x09': case '\x0D':
-      return true;
+      return 1;
     default:
-      return false;
+      return 0;
     }
 }
 

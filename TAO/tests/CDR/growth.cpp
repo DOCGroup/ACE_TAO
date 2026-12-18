@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           s = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'q':
-          quiet = true;
+          quiet = 1;
           break;
         case '?':
         default:

@@ -30,7 +30,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback)
 {
   if (do_callback)
     {
-      this->flag_ = true;
+      this->flag_ = 1;
     }
 
   return 0;
@@ -65,7 +65,7 @@ Simple_Server_i::call_client ()
         }
 
       this->callback_->shutdown ();
-      this->flag_ = false;
+      this->flag_ = 0;
 
       return 1;
     }

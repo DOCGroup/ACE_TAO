@@ -98,7 +98,7 @@ public:
   ACE_Test_Output (ACE_Test_Output &&) = delete;
   ACE_Test_Output &operator= (ACE_Test_Output const &) = delete;
   ACE_Test_Output &operator= (ACE_Test_Output &&) = delete;
-  int set_output (ACE_TCHAR const *filename, int append = 0);
+  int set_output (ACE_TCHAR const *filename, bool append = false);
   ofstream *output_file ();
   void close ();
 
@@ -117,7 +117,7 @@ ACE_Test_Output::~ACE_Test_Output ()
 }
 
 int
-ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   char temp[BUFSIZ];
   // Ignore the error value since the directory may already exist.

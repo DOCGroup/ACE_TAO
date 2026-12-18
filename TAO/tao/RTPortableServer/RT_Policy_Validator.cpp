@@ -248,7 +248,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
               if (priority <= bands[i].high &&
                   priority >= bands[i].low)
                 {
-                  match = true;
+                  match = 1;
                   break;
                 }
             }

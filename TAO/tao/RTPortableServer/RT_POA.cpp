@@ -429,7 +429,7 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
         }
     }
 
-  return false;
+  return 0;
 }
 
 CORBA::PolicyList *

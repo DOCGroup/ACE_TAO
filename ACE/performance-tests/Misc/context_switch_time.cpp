@@ -1206,7 +1206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   // probably, are supported.
   if (ACE_OS::thr_continue (self) == 0  ||  errno != ENOTSUP)
   {
-    suspend_resume_supported = true;
+    suspend_resume_supported = 1;
   }
 
  while (forever  ||  counter-- > 0)

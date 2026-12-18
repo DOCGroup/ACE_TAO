@@ -24,7 +24,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
     return 0;
   }
 
-  initialized = true;
+  initialized = 1;
   TAO_CSD_Strategy_Repository *repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
       (ACE_TEXT ("TAO_CSD_Strategy_Repository"));

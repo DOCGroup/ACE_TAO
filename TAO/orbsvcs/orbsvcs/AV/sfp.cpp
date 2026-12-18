@@ -488,7 +488,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
       }
       // if bit 1 is not set then there are
       // no more fragments.
-      fragment_entry->last_received_ = true;
+      fragment_entry->last_received_ = 1;
       // since fragment number starts from 0 to n-1 we add 1.
       fragment_entry->num_fragments_ = fragment.frag_number + 1;
     }
@@ -979,7 +979,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
                             TAO_AV_frame_info *frame_info)
 {
   TAO_OutputCDR out_stream;
-  CORBA::Boolean result = false;
+  CORBA::Boolean result = 0;
   if (TAO_debug_level > 0)
   {
     ORBSVCS_DEBUG ((LM_DEBUG,"TAO_SFP_Object::send_frame\n"));

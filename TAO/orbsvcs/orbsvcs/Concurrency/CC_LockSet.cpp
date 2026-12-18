@@ -203,7 +203,7 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
   //  this->dump ();
 }
 
-int
+bool
 CC_LockSet::lock_i (CC_LockModeEnum lm)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
@@ -226,7 +226,7 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
   return false;
 }
 
-int
+bool
 CC_LockSet::try_lock_i (CC_LockModeEnum lm)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
@@ -246,7 +246,7 @@ CC_LockSet::try_lock_i (CC_LockModeEnum lm)
   return true;
 }
 
-int
+bool
 CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
                           CC_LockModeEnum lm_new)
 {
@@ -274,14 +274,14 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
     }
 }
 
-int
+bool
 CC_LockSet::lock_held (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, 1);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
   if (lock_[lm] > 0)
-    return 1;
+    return true;
   else
-    return 0;
+    return false;
 }
 
 void

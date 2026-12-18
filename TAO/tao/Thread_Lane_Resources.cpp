@@ -66,7 +66,7 @@ TAO_Thread_Lane_Resources::is_collocated (TAO_MProfile const & mprofile)
 {
   if (!this->has_acceptor_registry_been_created ())
     {
-      return false;
+      return 0;
     }
 
   return this->acceptor_registry ().is_collocated (mprofile);

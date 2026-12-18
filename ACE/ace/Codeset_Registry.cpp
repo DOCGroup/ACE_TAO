@@ -104,7 +104,7 @@ ACE_Codeset_Registry::is_compatible_i (ACE_CDR::ULong codeset_id,
 
   if (lhs == nullptr || rhs == nullptr)
   {
-    return false;
+    return 0;
   }
 
   for (ACE_CDR::UShort l = 0; l < lhs->num_sets_; l++)

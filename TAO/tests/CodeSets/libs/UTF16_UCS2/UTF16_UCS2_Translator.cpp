@@ -156,7 +156,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
     {
       ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
 #if defined (ACE_LITTLE_ENDIAN)
-          must_swap = true;
+          must_swap = 1;
 #endif // ACE_LITTLE_ENDIAN
 
       for (size_t i = 0; i < length; ++i)

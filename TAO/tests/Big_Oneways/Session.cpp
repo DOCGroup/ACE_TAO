@@ -186,7 +186,7 @@ Session::receive_payload (Test::Payload const &the_payload)
     if (this->expected_messages_ < 100)
       verbose = (this->expected_messages_ % 10 == 0);
     if (this->expected_messages_ < 5)
-      verbose = true;
+      verbose = 1;
 
     if (verbose)
       {
@@ -225,7 +225,7 @@ Session::more_work () const
       || this->running_ == 0)
     return 1;
 
-  return false;
+  return 0;
 }
 
 void

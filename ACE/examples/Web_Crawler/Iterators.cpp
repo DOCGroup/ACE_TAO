@@ -111,7 +111,7 @@ HTTP_Header_Iterator::next (ACE_CString &line)
               if (this->url_.stream ().peek_char (1) == '\r'
                   && this->url_.stream ().peek_char (2) == '\n')
                 {
-                  this->end_of_header_ = true;
+                  this->end_of_header_ = 1;
                   // We're at the end of the header section.
                   this->url_.stream ().seek (3);
                 }
@@ -136,7 +136,7 @@ HTTP_Header_Iterator::next (ACE_CString &line)
                 {
                   // We're at the end of the header section.
                   this->url_.stream ().seek (1);
-                  this->end_of_header_ = true;
+                  this->end_of_header_ = 1;
                 }
 
               return 1;

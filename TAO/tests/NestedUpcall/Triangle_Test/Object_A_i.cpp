@@ -11,7 +11,7 @@
 #include "ace/Reactor.h"
 
 Object_A_i::Object_A_i ()
-  : finish_two_way_call_ (0)
+  : finish_two_way_call_ (false)
 {
 }
 

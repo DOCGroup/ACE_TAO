@@ -239,7 +239,7 @@ TAO_EC_Sched_Filter::init_rt_info ()
               info->entry_point.in ()));
 #endif /* 0 */
 
-  this->rt_info_computed_ = true;
+  this->rt_info_computed_ = 1;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

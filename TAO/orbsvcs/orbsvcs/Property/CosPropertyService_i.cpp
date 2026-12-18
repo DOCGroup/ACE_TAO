@@ -1349,7 +1349,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
   property_modes->length (sequence_length);
 
   // Intialize thre return value.
-  CORBA::Boolean ret = true;
+  CORBA::Boolean ret = 1;
 
   // Invoking get_property_mode for each name.
   CosPropertyService::PropertyModeType mode;
@@ -1367,7 +1367,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
       catch (CORBA::Exception const &)
         {
           // Return value becomes false.
-          ret = true;
+          ret = 1;
 
           // Assign this property to the out parameter with undefined
           // mode.

@@ -161,7 +161,7 @@ public:
   ACE_Test_Output ();
   ~ACE_Test_Output ();
   static ACE_Test_Output *instance ();
-  int set_output (ACE_TCHAR const *filename, int append = 0);
+  int set_output (ACE_TCHAR const *filename, bool append = false);
   OFSTREAM *output_file ();
   void close ();
   ACE_TCHAR const *dll_name ();

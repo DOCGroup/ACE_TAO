@@ -116,7 +116,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind (
   ACE_NS_WString const &name,
   ACE_NS_WString const &value,
   char const *type,
-  int rebind)
+  bool rebind)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -137,7 +137,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
   ACE_NS_WString const &name,
   ACE_NS_WString const &value,
   char const *type,
-  int rebind)
+  bool rebind)
 {
   ACE_TRACE ("ACE_Local_Name_Space::shared_bind_i");
   size_t const name_len = (name.length () + 1) * sizeof (ACE_WCHAR_T);

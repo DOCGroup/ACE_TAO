@@ -192,7 +192,7 @@ TAO::PG_Object_Group::add_member_to_iogr (CORBA::Object_ptr member)
       cleaned =
         this->manipulator_.remove_profiles (cleaned.in (),
                                             this->reference_.in ());
-      this->empty_ = false;
+      this->empty_ = 0;
     }
 
   // create a list of references to be merged
@@ -421,7 +421,7 @@ TAO::PG_Object_Group::remove_member (
         }
       else
         {
-          empty_ = true;
+          empty_ = 1;
         }
 
       delete info;
@@ -749,7 +749,7 @@ TAO::PG_Object_Group::create_member (
                 {
                   this->distribute_iogr ();
                 }
-              created = true;
+              created = 1;
             }
         }
       if (! created)

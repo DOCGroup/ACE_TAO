@@ -151,7 +151,7 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = true;
+        this->quit_on_idle_ = 1;
         break;
       }
 
@@ -192,7 +192,7 @@ int TAO::FT_FaultDetectorFactory_i::idle (int & result)
       ORBSVCS_ERROR (( LM_INFO,
         "FaultDetectorFactory exits due to quit on idle option.\n"
         ));
-      quit = true;
+      quit = 1;
     }
   }
 
@@ -282,7 +282,7 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
           ORBSVCS_DEBUG ((LM_DEBUG,
             "FaultDetector Registration complete.\n"
             ));
-          this->registered_ = true;
+          this->registered_ = 1;
         }
         else
         {
@@ -358,7 +358,7 @@ int TAO::FT_FaultDetectorFactory_i::fini ()
     this->factory_registry_->unregister_factory(
       FT::FAULT_DETECTOR_ROLE_NAME,
       this->location_);
-    this->registered_ = false;
+    this->registered_ = 0;
   }
   return 0;
 }
@@ -463,7 +463,7 @@ void TAO::FT_FaultDetectorFactory_i::shutdown ()
   METHOD_ENTRY(TAO::FT_FaultDetectorFactory_i::shutdown);
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->internals_);
   shutdown_i ();
-  this->quit_requested_ = true;
+  this->quit_requested_ = 1;
   METHOD_RETURN(TAO::FT_FaultDetectorFactory_i::shutdown);
 }
 
@@ -496,7 +496,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
         "FaultDetectorFactory::create_object: Missing parameter %s\n",
         ::FT::FT_NOTIFIER
         ));
-      missingParameter = true;
+      missingParameter = 1;
       missingParameterName = ::FT::FT_NOTIFIER;
     }
   }
@@ -508,7 +508,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
       "FaultDetectorFactory::create_object: Missing parameter %s\n",
       ::FT::FT_MONITORABLE
       ));
-    missingParameter = true;
+    missingParameter = 1;
     missingParameterName = ::FT::FT_MONITORABLE;
   }
 

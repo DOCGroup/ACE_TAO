@@ -324,8 +324,8 @@ Consumer_Handler::run ()
                                             this->consumer_var_.in ());
 
           // Note the registration.
-          this->registered_ = true;
-          this->unregistered_ = false;
+          this->registered_ = 1;
+          this->unregistered_ = 0;
 
           ACE_DEBUG ((LM_DEBUG,
                       "registeration done!\n"));

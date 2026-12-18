@@ -27,13 +27,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = true;
+        debug = 1;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
         break;
       case 'x':
-        shutdown_flag = true;
+        shutdown_flag = 1;
         break;
       case '?':
       default:

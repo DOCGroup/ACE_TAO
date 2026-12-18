@@ -20,7 +20,7 @@ static size_t number_of_messages_left {};
 static size_t number_of_threads = 2;
 
 // Global variable for the availability of the leader
-static size_t leader_available = 0;
+static bool leader_available {};
 
 // Number of threads that are ready to go/dispatch
 static size_t ready_threads {};

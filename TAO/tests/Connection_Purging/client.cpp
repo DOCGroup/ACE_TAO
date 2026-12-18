@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           else
             {
-              done = true;
+              done = 1;
             }
         }
 

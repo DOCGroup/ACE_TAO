@@ -26,7 +26,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
                       "In the signal handler\n"));
         }
 
-      done = true;
+      done = 1;
     }
   return 0;
 }

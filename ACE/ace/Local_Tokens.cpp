@@ -666,7 +666,7 @@ ACE_Mutex_Token::owners (OWNER_STACK &stack,
   return 0;
 }
 
-int
+bool
 ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_waiting_for");
@@ -692,7 +692,7 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
   return false;
 }
 
-int
+bool
 ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_owner");
@@ -1068,7 +1068,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   return id_is_owner;
 }
 
-int
+bool
 ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_waiting_for");
@@ -1095,7 +1095,7 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   return false;
 }
 
-int
+bool
 ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_owner");

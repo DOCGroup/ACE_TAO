@@ -26,7 +26,7 @@ TAO_EC_Object_Deactivator::deactivate ()
   {
     try
     {
-      this->deactivate_ = false;
+      this->deactivate_ = 0;
       this->poa_->deactivate_object (id_);
     }
     catch (CORBA::Exception const&)
@@ -51,13 +51,13 @@ TAO_EC_Object_Deactivator::poa () const
 ACE_INLINE void
 TAO_EC_Object_Deactivator::allow_deactivation ()
 {
-  this->deactivate_ = true;
+  this->deactivate_ = 1;
 }
 
 ACE_INLINE void
 TAO_EC_Object_Deactivator::disallow_deactivation ()
 {
-  this->deactivate_ = false;
+  this->deactivate_ = 0;
 }
 
 ACE_INLINE void
@@ -66,7 +66,7 @@ TAO_EC_Object_Deactivator::set_values (PortableServer::POA_ptr poa,
 {
   this->poa_ = PortableServer::POA::_duplicate (poa);
   this->id_ = id;
-  this->deactivate_ = true;
+  this->deactivate_ = 1;
 }
 
 ACE_INLINE void
@@ -80,7 +80,7 @@ TAO_EC_Object_Deactivator::set_values (TAO_EC_Object_Deactivator & deactivator)
   this->poa_ = deactivator.poa_._retn ();
   this->id_ = deactivator.id_;
   this->deactivate_ = deactivator.deactivate_;
-  deactivator.deactivate_ = false;
+  deactivator.deactivate_ = 0;
 }
 
 ACE_INLINE

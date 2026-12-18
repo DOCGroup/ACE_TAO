@@ -249,24 +249,24 @@ TAO_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = true;
+        f_opt_used = 1;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
-        this->use_redundancy_ = true;
-        this->use_storable_context_ = true;
+        this->use_redundancy_ = 1;
+        this->use_storable_context_ = 1;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = true;
+        r_opt_used = 1;
         break;
       case 'u':
-        this->use_storable_context_ = true;
+        this->use_storable_context_ = 1;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = true;
+        u_opt_used = 1;
         break;
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
 #endif /* !CORBA_E_MICRO */
       case 'z':
-        this->use_round_trip_timeout_ = true;
+        this->use_round_trip_timeout_ = 1;
         this->round_trip_timeout_ = (int)1.0e7 * ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':

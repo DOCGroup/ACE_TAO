@@ -2442,8 +2442,8 @@ namespace tao_yy {
           if (s != 0)
             {
               f = idl_global->gen ()->create_interface_fwd (&n,
-                                                            false,
-                                                            false);
+                                                            0,
+                                                            0);
               (void) s->fe_add_interface_fwd (f);
             }
 
@@ -2471,8 +2471,8 @@ namespace tao_yy {
           if (s != 0)
             {
               f = idl_global->gen ()->create_interface_fwd (&n,
-                                                            true,
-                                                            false);
+                                                            1,
+                                                            0);
               (void) s->fe_add_interface_fwd (f);
             }
 
@@ -2500,8 +2500,8 @@ namespace tao_yy {
           if (s != 0)
             {
               f = idl_global->gen ()->create_interface_fwd (&n,
-                                                            false,
-                                                            true);
+                                                            0,
+                                                            1);
               (void) s->fe_add_interface_fwd (f);
             }
 
@@ -5709,8 +5709,8 @@ namespace tao_yy {
                                         &sn,
                                         array_dims->length (),
                                         array_dims,
-                                        false,
-                                        false
+                                        0,
+                                        0
                                       );
               array->base_type_annotations (*base_type_annotations);
               sn.destroy ();

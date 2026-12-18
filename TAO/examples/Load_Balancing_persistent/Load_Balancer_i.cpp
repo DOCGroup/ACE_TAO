@@ -216,7 +216,7 @@ Object_Group_Factory_i::unbind_random (char const *id)
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_group (int random, char const *id)
+Object_Group_Factory_i::make_group (bool random, char const *id)
 {
   // Store our result here for return.
   Load_Balancer::Object_Group_var group;
@@ -419,7 +419,7 @@ Object_Group_Factory_i::resolve (char const *id)
 }
 
 Load_Balancer::Group_List *
-Object_Group_Factory_i::list_groups (int random)
+Object_Group_Factory_i::list_groups (bool random)
 {
   Load_Balancer::Group_List * list;
 
@@ -479,7 +479,7 @@ Object_Group_Factory_i::random_groups ()
 }
 
 void
-Object_Group_Factory_i::update_flags (int random)
+Object_Group_Factory_i::update_flags (bool random)
 {
   //First check whether we have memory for flags_
   if (!this->flags_)

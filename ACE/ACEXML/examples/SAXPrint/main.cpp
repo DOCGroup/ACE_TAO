@@ -44,10 +44,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
           case 's':
-            sax = true;
+            sax = 1;
             break;
           case 'l':
-            str = true;
+            str = 1;
             break;
           case 'f':
             filename = get_opt.opt_arg ();
@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("information.\n")));
             return -1;
 #else
-            zip = true;
+            zip = 1;
             break;
 #endif /* USE_ZZIP */
           default:

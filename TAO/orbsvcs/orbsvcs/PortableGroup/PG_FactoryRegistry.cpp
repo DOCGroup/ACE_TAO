@@ -79,7 +79,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = true;
+        this->quit_on_idle_ = 1;
         break;
       }
 
@@ -123,7 +123,7 @@ int TAO::PG_FactoryRegistry::idle (int &result)
     }
     else
     {
-      quit = true;
+      quit = 1;
     }
   }
   return quit;
@@ -349,7 +349,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
       PortableGroup::FactoryInfo & info = infos[nInfo];
       if (info.the_location == location)
       {
-        found = true;
+        found = 1;
 
         ORBSVCS_ERROR(( LM_INFO,
           "%s: Unregistering  factory %s@%s\n",
@@ -497,7 +497,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
           role.c_str(),
           static_cast<char const *> (location[0].id)
           ));
-        found = true;
+        found = 1;
         if (length > 1)
         {
           while (nInfo + 1 < length)
@@ -633,7 +633,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
       PortableGroup::FactoryInfo & info = found_infos[nInfo];
       if (info.the_location == location)
       {
-        found = true;
+        found = 1;
         result_length += 1;
         result->length (static_cast<CORBA::ULong> (result_length));
         (*result)[static_cast<CORBA::ULong> (result_length-1u)] = info;

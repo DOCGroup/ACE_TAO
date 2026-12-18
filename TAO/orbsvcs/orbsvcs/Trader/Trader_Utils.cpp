@@ -243,7 +243,7 @@ TAO_Property_Evaluator::is_dynamic_property (int index)
 
       if (equal)
       {
-        return_value = true;
+        return_value = 1;
       }
     }
 

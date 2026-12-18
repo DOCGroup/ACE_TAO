@@ -187,7 +187,7 @@ JAWS_IO_Reactive_Handler::handle_timeout (ACE_Time_Value const &, void const *)
 {
   if (this->was_active_)
     {
-      this->was_active_ = false;
+      this->was_active_ = 0;
 
       this->timer_id_ =
         ACE_Reactor::instance ()->schedule_timer (this, nullptr, this->tv_);
@@ -294,7 +294,7 @@ JAWS_IO_Reactive_Handler::handle_exception (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 {
-  this->was_active_ = true;
+  this->was_active_ = 1;
 
   ssize_t count = ACE::send ( handle
                             , this->mb_->rd_ptr ()
@@ -378,7 +378,7 @@ JAWS_IO_Reactive_Recv::handle_input (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Transmit::handle_output (ACE_HANDLE handle)
 {
-  this->was_active_ = true;
+  this->was_active_ = 1;
 
   if (this->header_ && this->header_->length () > 0)
     {
@@ -570,7 +570,7 @@ JAWS_IO_Reactive_Transmit::handle_timeout (ACE_Time_Value const &, void const *)
 {
   if (this->was_active_)
     {
-      this->was_active_ = false;
+      this->was_active_ = 0;
 
       this->timer_id_ =
         ACE_Reactor::instance ()->schedule_timer (this, nullptr, this->tv_);

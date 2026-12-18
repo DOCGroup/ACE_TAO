@@ -21,9 +21,9 @@ Task_Entry::Task_Entry ()
     dfs_status_ (NOT_VISITED),
     discovered_ (-1),
     finished_ (-1),
-    is_thread_delineator_ (0),
-    has_unresolved_remote_dependencies_ (0),
-    has_unresolved_local_dependencies_ (0),
+    is_thread_delineator_ (false),
+    has_unresolved_remote_dependencies_ (false),
+    has_unresolved_local_dependencies_ (false),
     calls_ (),
     callers_ ()
 {
@@ -466,7 +466,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
 
           if ((*proxy_iter)->done ())
           {
-            more_dispatches = false;
+            more_dispatches = 0;
           }
         }
 

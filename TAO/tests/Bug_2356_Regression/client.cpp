@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = true;
+        debug = 1;
         break;
       case 'k':
         ior = get_opts.opt_arg ();

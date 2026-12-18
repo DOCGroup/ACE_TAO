@@ -25,11 +25,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'h':
-        do_dump_history = true;
+        do_dump_history = 1;
         break;
 
       case 'x':
-        do_shutdown = false;
+        do_shutdown = 0;
         break;
 
       case 'k':

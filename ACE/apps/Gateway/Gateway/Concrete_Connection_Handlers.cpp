@@ -662,7 +662,7 @@ Thr_Consumer_Handler::put (ACE_Message_Block *mb, ACE_Time_Value *)
 int
 Thr_Consumer_Handler::svc ()
 {
-  for (in_thread_ = true;;)
+  for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) Thr_Consumer_Handler's handle = %H\n",
@@ -780,7 +780,7 @@ Thr_Supplier_Handler::open (void *)
 int
 Thr_Supplier_Handler::svc ()
 {
-  for (in_thread_ = true;;)
+  for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) Thr_Supplier_Handler's handle = %H\n",

@@ -71,7 +71,7 @@ Callback_i::next_chunk (Web_Server::Chunk_Type const& chunk_data, CORBA::Boolean
                            guard,
                            this->lock_));
 
-        this->last_chunk_ = true;  // Received entire content.
+        this->last_chunk_ = 1;  // Received entire content.
       }
 
       ACE_DEBUG ((LM_INFO,

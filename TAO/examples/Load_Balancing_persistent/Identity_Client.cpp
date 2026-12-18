@@ -14,7 +14,7 @@
 Identity_Client::Identity_Client ()
   : group_factory_ior_ (0),
     number_of_invocations_ (5),
-    use_random_ (0),
+    use_random_ (false),
     iterations_ (0)
 {
 }

@@ -1049,7 +1049,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handl
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
   if (this->handler_rep_.find (handle) == nullptr)
     {
-      return false;
+      return 0;
     }
 
   return this->suspend_set_.rd_mask_.is_set (handle) ||

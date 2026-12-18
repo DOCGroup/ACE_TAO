@@ -17,11 +17,11 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::isprime (size_t number) const
 
   if (number <= 2) return (number == 2);
 
-  if (number % 2 == 0) return 0;
+  if (number % 2 == 0) return false;
 
   while (d <= number/d)
     {
-      if (number % d == 0) return 0;
+      if (number % d == 0) return false;
       d += 2;
     }
 

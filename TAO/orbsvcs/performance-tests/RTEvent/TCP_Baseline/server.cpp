@@ -186,7 +186,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'r':
-        use_rt = true;
+        use_rt = 1;
         break;
 
       case '?':

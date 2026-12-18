@@ -143,7 +143,7 @@ TAO_CEC_TypedProxyPushConsumer::shutdown ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     supplier = this->typed_supplier_._retn ();
-    this->connected_ = false;
+    this->connected_ = 0;
   }
 
   this->deactivate ();
@@ -169,7 +169,7 @@ TAO_CEC_TypedProxyPushConsumer::cleanup_i ()
 {
   this->typed_supplier_ =
     CosEventComm::PushSupplier::_nil ();
-  this->connected_ = false;
+  this->connected_ = 0;
 }
 
 CORBA::ULong
@@ -237,7 +237,7 @@ TAO_CEC_TypedProxyPushConsumer::connect_push_supplier (
         }
       }
     this->typed_supplier_ = apply_policy (push_supplier);
-    this->connected_ = true;
+    this->connected_ = 1;
   }
 
   // Notify the event channel...
@@ -385,7 +385,7 @@ TAO_CEC_TypedProxyPushConsumer_Guard::
     return;
   }
 
-  this->locked_ = true;
+  this->locked_ = 1;
   ++this->refcount_;
 }
 

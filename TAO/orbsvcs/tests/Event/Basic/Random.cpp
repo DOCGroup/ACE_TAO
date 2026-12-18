@@ -100,7 +100,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             {
               arg_shifter.consume_arg ();
 
-              this->verbose_ = true;
+              this->verbose_ = 1;
             }
           else
           {

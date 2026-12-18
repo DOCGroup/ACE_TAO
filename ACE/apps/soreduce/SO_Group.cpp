@@ -83,7 +83,7 @@ SO_Group::add_executable (char const *path)
       {
         if (!bogus && ++len == max_line_length)
           {
-            bogus = true;
+            bogus = 1;
             break;
           }
       }
@@ -130,7 +130,7 @@ SO_Group::add_executable (char const *path)
         {
           if (!bogus && ++len == max_line_length)
             {
-              bogus = true;
+              bogus = 1;
               break;
             }
         }

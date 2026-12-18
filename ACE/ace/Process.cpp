@@ -879,7 +879,7 @@ ACE_Process_Options::inherit_environment ()
     {
       return;
     }
-  environment_inherited_ = true;
+  environment_inherited_ = 1;
 
   // Get the existing environment.
   ACE_TCHAR *existing_environment {};
@@ -1132,7 +1132,7 @@ ACE_Process_Options::set_handles (ACE_HANDLE std_in,
                                   ACE_HANDLE std_out,
                                   ACE_HANDLE std_err)
 {
-  this->set_handles_called_ = true;
+  this->set_handles_called_ = 1;
 #if defined (ACE_WIN32)
 
   // Tell the new process to use our std handles.
@@ -1222,7 +1222,7 @@ ACE_Process_Options::release_handles ()
       stdout_ = ACE_INVALID_HANDLE;
       stderr_ = ACE_INVALID_HANDLE;
 #endif /* ACE_WIN32 */
-      set_handles_called_ = false;
+      set_handles_called_ = 0;
     }
 }
 

@@ -658,7 +658,7 @@ TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return false;
+  return 0;
 }
 
 int
@@ -764,7 +764,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return false;
+  return 0;
 }
 
 RTCORBA::ThreadpoolId

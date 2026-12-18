@@ -270,13 +270,13 @@ RTP_Packet::is_valid ()
   // make sure the RTP version is correct
   if (this->ver() != RTP_VERSION)
     {
-      return false;
+      return 0;
     }
 
   // make sure the payload type is not SR or RR
   if ((this->pt() == RTCP_PT_SR) || (this->pt() == RTCP_PT_RR))
     {
-      return false;
+      return 0;
     }
 
   // if the p bit is set, the last octet of the packet must contain a valid
@@ -292,7 +292,7 @@ RTP_Packet::is_valid ()
   // The length of the packet must be consistent with CC and payload type (if
   // payloads have a known length)
 
-  return true;
+  return 1;
 }
 
 void
@@ -342,7 +342,7 @@ TAO_AV_RTP_Object::handle_input ()
     {
       if ((errno == EADDRNOTAVAIL) || (errno == ECONNRESET))
         {
-          this->connection_gone_ = true;
+          this->connection_gone_ = 1;
           return -1;
         }
       else

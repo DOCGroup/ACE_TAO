@@ -56,19 +56,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'c':
-        run_message_count_test = true;
+        run_message_count_test = 1;
         break;
 
       case 't':
-        run_timeout_test = true;
+        run_timeout_test = 1;
         break;
 
       case 'b':
-        run_buffer_size_test = true;
+        run_buffer_size_test = 1;
         break;
 
       case 'r':
-        run_timeout_reactive_test = true;
+        run_timeout_reactive_test = 1;
         break;
 
       case '?':

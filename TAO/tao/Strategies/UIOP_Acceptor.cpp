@@ -168,14 +168,14 @@ TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return false;
+      return 0;
     }
 
   // For UNIX Files this is relatively cheap.
   ACE_UNIX_Addr address;
   if (this->base_acceptor_.acceptor ().get_local_addr (address) == -1)
     {
-      return false;
+      return 0;
     }
 
   return endp->object_addr () == address;

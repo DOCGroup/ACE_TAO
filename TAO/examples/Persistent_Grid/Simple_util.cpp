@@ -208,7 +208,7 @@ Client<InterfaceObj, Var>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->shutdown_ = true;
+        this->shutdown_ = 1;
         break;
       }
 

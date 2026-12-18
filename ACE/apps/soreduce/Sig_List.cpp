@@ -30,7 +30,7 @@ Sig_List::add (ACE_CString const &s)
   {
     return;
   }
-  modified_ = true;
+  modified_ = 1;
   if (has_nulls_)
     for (int i = 0; i < size_; i++)
       if (array_[i] == 0) {

@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = true;
+        debug = 1;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -296,7 +296,7 @@ Client::svc ()
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
-      invalid_exception = true;
+      invalid_exception = 1;
     }
   return 0;
 }

@@ -1842,7 +1842,7 @@ TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return true;
+  return 1;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }

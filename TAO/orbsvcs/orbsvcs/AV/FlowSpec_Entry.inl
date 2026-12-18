@@ -37,7 +37,7 @@ TAO_FlowSpec_Entry::parse_flow_protocol_string (char const *flow_string)
         return 0;
     }
 
-  this->use_flow_protocol_ = true;
+  this->use_flow_protocol_ = 1;
   // do some flow protocol processing.
   this->flow_protocol_ = flow_string;
 

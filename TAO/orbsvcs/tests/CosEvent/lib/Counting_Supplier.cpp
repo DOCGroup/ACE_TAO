@@ -93,7 +93,7 @@ void
 CEC_Counting_Supplier_Task::stop ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->stop_flag_ = true;
+  this->stop_flag_ = 1;
 }
 
 CORBA::ULong

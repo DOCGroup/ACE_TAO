@@ -2031,7 +2031,7 @@ unmap_dependency_i (RtecScheduler::handle_t key,
                 {
                   // we found the dependency to delete: set our
                   // found flag to true and compact the array
-                  found = true;
+                  found = 1;
                   for (int j = i+1; j < prev_length; ++j)
                     {
                       (*dependency_set) [j - 1].rt_info = (*dependency_set) [j].rt_info;
@@ -2096,7 +2096,7 @@ map_dependency_enable_state_i (RtecScheduler::handle_t key,
                   &&  (*dependency_set) [i].dependency_type == dependency_type)
                 {
                   // we found the dependency to update
-                  found = true;
+                  found = 1;
                   (*dependency_set) [i].enabled = enabled;
                   break;
                 }

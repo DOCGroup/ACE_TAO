@@ -54,7 +54,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-v")) == 0)
       {
-        verbose = true;
+        verbose = 1;
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-h")) == 0)
       {

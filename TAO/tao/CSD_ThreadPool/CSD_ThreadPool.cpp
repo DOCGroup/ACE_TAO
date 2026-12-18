@@ -19,7 +19,7 @@ TAO_CSD_ThreadPool::init ()
   {
     return 0;
   }
-  initialized = true;
+  initialized = 1;
 
   TAO_CSD_Framework_Loader::static_init();
 

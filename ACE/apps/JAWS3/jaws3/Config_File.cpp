@@ -165,7 +165,7 @@ JAWS_Config_File_Impl::parse_file ()
                   buffer.wr_ptr (1);
                 }
 
-              last_line_was_read = true;
+              last_line_was_read = 1;
             }
 
           buffer.wr_ptr ()[0] = '\0';

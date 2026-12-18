@@ -231,7 +231,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return false;
+    return 0;
   }
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
@@ -255,7 +255,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         }
     }
 
-  return false;
+  return 0;
 }
 
 int

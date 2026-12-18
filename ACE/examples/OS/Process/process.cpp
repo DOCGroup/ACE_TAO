@@ -57,19 +57,19 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 't':
-        run_tokenizer = true;
+        run_tokenizer = 1;
         break;
       case 's':
-        run_setenv = true;
+        run_setenv = 1;
         break;
       case 'a':
-        run_all = true;
+        run_all = 1;
         break;
       case 'd':
-        run_date = true;
+        run_date = 1;
         break;
       case 'l':
-        run_ls = true;
+        run_ls = 1;
         break;
       case 'x':
         executable = get_opt.opt_arg ();
@@ -81,10 +81,10 @@ parse_args (int argc, ACE_TCHAR **argv)
         environment_string = get_opt.opt_arg ();
         break;
       case 'g':
-        get_env = true;
+        get_env = 1;
         break;
       case 'w':
-        run_wait = true;
+        run_wait = 1;
         break;
       case 'u':
       default:

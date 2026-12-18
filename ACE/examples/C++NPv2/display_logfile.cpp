@@ -232,7 +232,7 @@ public:
     for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
         {
-          stop = true;
+          stop = 1;
         }
       else
       {

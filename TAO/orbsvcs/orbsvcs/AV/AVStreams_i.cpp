@@ -317,7 +317,7 @@ MMDevice_Map_Hash_Key::~MMDevice_Map_Hash_Key ()
 bool
 MMDevice_Map_Hash_Key::operator == (MMDevice_Map_Hash_Key const &hash_key) const
 {
-  CORBA::Boolean result = false;
+  CORBA::Boolean result = 0;
   try
     {
       result =
@@ -1526,7 +1526,7 @@ TAO_Base_StreamEndPoint::set_protocol_object (char const * /*flowname*/,
 void
 TAO_Base_StreamEndPoint::protocol_object_set ()
 {
-  this->protocol_object_set_ = true;
+  this->protocol_object_set_ = 1;
 }
 
 
@@ -2870,7 +2870,7 @@ TAO_VDev::set_peer (AVStreams::StreamCtrl_ptr the_ctrl,
   ACE_UNUSED_ARG (the_qos);
   ACE_UNUSED_ARG (the_spec);
 
-  CORBA::Boolean result = false;
+  CORBA::Boolean result = 0;
   try
     {
       if (TAO_debug_level > 0)
@@ -3647,7 +3647,7 @@ TAO_FlowConnection::connect_devs (AVStreams::FDev_ptr a_party,
                                   AVStreams::FDev_ptr b_party,
                                   AVStreams::QoS & flow_qos)
 {
-  CORBA::Boolean result = false;
+  CORBA::Boolean result = 0;
   try
     {
       AVStreams::FlowConnection_var flowconnection = this->_this ();
@@ -3806,7 +3806,7 @@ TAO_FlowConnection::add_producer (AVStreams::FlowProducer_ptr producer,
               else
                 {
                   // ATM Multicasting is in use.
-                  this->ip_multicast_ = false;
+                  this->ip_multicast_ = 0;
                 }
             }
           // set the multicast peer.
@@ -4213,7 +4213,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
               peer_protocol_string = CORBA::string_dup (peer_protocol_spec[j]);
               if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
                 {
-                  protocol_match = true;
+                  protocol_match = 1;
                   break;
                 }
             }
@@ -4301,7 +4301,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
           if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
             {
               listen_protocol = my_protocol_string;
-              protocol_match = true;
+              protocol_match = 1;
               break;
             }
         }

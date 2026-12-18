@@ -355,7 +355,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_factories (
 int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
   PortableGroup::ObjectGroup_ptr const iogr,
   PortableGroup::Location const & location,
-  int & object_is_primary)
+  bool & object_is_primary)
 {
   // To determine if this was a primary that faulted:
   // Get the TagFTGroupTaggedComponent from the IOGR and search
@@ -669,7 +669,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::single_replica_failure (
       the_object_group = new_object_group;
     }
 
-    if (fault_event_desc.object_is_primary == 1)
+    if (fault_event_desc.object_is_primary)
     {
       if (TAO_debug_level > 6)
       {

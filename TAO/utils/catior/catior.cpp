@@ -191,7 +191,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = false;
+                    have_some_input = 0;
 
                     while (!ifstr.eof ())
                       {
@@ -229,7 +229,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = false;
+                    have_some_input = 0;
 
                     while (!feof (ifstr))
                       {
@@ -319,7 +319,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = false;
+                    have_some_input = 0;
 
                     while (!cin.eof ())
                       {
@@ -356,7 +356,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = false;
+                    have_some_input = 0;
 
                     while (!feof (ifstr))
                       {

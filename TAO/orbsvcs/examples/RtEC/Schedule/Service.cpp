@@ -329,7 +329,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'c':
-        config_run = true;
+        config_run = 1;
         break;
 
       case '?':

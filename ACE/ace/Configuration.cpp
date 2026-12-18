@@ -472,7 +472,7 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
                                                bool create,
                                                ACE_Configuration_Section_Key& result)
 {
-  if (validate_name (sub_section, true))
+  if (validate_name (sub_section, 1))
     {
       return -1;
     }

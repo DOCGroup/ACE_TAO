@@ -184,7 +184,7 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return false;
+      return 0;
     }
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
@@ -198,11 +198,11 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       if (endp->port() == this->addrs_[i].get_port_number()
           && std::strcmp(endp->host(), this->hosts_[i]) == 0)
         {
-          return true;
+          return 1;
         }
     }
 
-  return false;
+  return 0;
 }
 
 int

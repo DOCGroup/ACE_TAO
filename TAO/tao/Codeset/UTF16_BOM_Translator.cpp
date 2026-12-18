@@ -246,12 +246,12 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
       if (*sb == ACE_UNICODE_BOM_CORRECT || *sb == ACE_UNICODE_BOM_SWAPPED)
         {
           must_swap = (*sb == ACE_UNICODE_BOM_SWAPPED);
-          has_bom = true;
+          has_bom = 1;
         }
       else
         {
 #if defined (ACE_LITTLE_ENDIAN)
-          must_swap = true;
+          must_swap = 1;
 #endif // ACE_LITTLE_ENDIAN
         }
 

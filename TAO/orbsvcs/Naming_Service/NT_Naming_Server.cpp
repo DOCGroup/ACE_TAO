@@ -119,11 +119,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'c':
-        opt_setargs = true;
+        opt_setargs = 1;
         opt_args = get_opt.opt_arg ();
         break;
       case 'i':
-        opt_install = true;
+        opt_install = 1;
         opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
         if (opt_startup <= 0)
           {
@@ -131,16 +131,16 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           }
         break;
       case 'r':
-        opt_remove = true;
+        opt_remove = 1;
         break;
       case 's':
-        opt_start = true;
+        opt_start = 1;
         break;
       case 'k':
-        opt_kill = true;
+        opt_kill = 1;
         break;
       case 't':
-        opt_type = true;
+        opt_type = 1;
         opt_startup = ACE_OS::atoi (get_opt.opt_arg ());
         if (opt_startup <= 0)
           {
@@ -156,12 +156,12 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         ACE_TCHAR const *lastarg = get_opt.argv ()[get_opt.opt_ind () - 1];
         if (ACE_OS::strcmp (lastarg, ACE_TEXT ("-i")) == 0)
           {
-            opt_install = true;
+            opt_install = 1;
             opt_startup = DEFAULT_SERVICE_INIT_STARTUP;
           }
         else if (ACE_OS::strcmp (lastarg, ACE_TEXT ("-c")) == 0)
           {
-            opt_setargs = true;
+            opt_setargs = 1;
             opt_args = nullptr;
           }
         else

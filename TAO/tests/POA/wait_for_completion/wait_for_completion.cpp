@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (CORBA::BAD_INV_ORDER const &)
         {
           // This is the correct exception! Ignore
-          expected_exception_raised = true;
+          expected_exception_raised = 1;
         }
       catch (CORBA::Exception const &ex)
         {

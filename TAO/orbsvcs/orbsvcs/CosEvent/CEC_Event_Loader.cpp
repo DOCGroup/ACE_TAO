@@ -109,24 +109,24 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               break;
 
             case 'x':
-              this->bind_to_naming_service_ = false;
+              this->bind_to_naming_service_ = 0;
               break;
 
             case 'r':
-              use_rebind = true;
+              use_rebind = 1;
               break;
 
             case 'b':
-              disconnect_callbacks = true;
+              disconnect_callbacks = 1;
               break;
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
             case 't':
-              typed_ec = true;
+              typed_ec = 1;
               break;
 
             case 'd':
-              destroy = true;
+              destroy = 1;
               break;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -303,7 +303,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
                                                                              interface_repository.in ());
           if (destroy == 1)
             {
-              this->typed_attributes_->destroy_on_shutdown = true;
+              this->typed_attributes_->destroy_on_shutdown = 1;
             }
 
           this->typed_attributes_->disconnect_callbacks = disconnect_callbacks;

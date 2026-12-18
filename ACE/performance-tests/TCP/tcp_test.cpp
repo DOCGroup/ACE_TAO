@@ -561,11 +561,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       switch ((char) c)
         {
         case 'v':
-          VERBOSE = true;
+          VERBOSE = 1;
           break;
 
         case 'h':
-          dump_history = true;
+          dump_history = 1;
           break;
 
         case 'm':
@@ -658,12 +658,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           break;
 
         case 'c':
-          server = false;
-          client = true;
+          server = 0;
+          client = 1;
           break;
         case 's':
-          client = false;
-          server = true;
+          client = 0;
+          server = 1;
           break;
         default:
           usage ();

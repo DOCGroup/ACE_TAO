@@ -97,8 +97,8 @@ Consumer_Input_Handler::register_consumer ()
                                                            this->consumer_handler_->consumer_var_.in ());
 
       // Note the registration.
-      consumer_handler_->registered_ = true;
-      consumer_handler_->unregistered_ = false;
+      consumer_handler_->registered_ = 1;
+      consumer_handler_->unregistered_ = 0;
 
       // @@ Up to this point..
       ACE_DEBUG ((LM_DEBUG, "Registration done!\n"));
@@ -124,8 +124,8 @@ Consumer_Input_Handler::unregister_consumer ()
 
       ACE_DEBUG ((LM_DEBUG,
                   " Consumer Unregistered \n"));
-      consumer_handler_->unregistered_ = true;
-      consumer_handler_->registered_ = false;
+      consumer_handler_->unregistered_ = 1;
+      consumer_handler_->registered_ = 0;
     }
   else
     {
@@ -153,8 +153,8 @@ Consumer_Input_Handler::quit_consumer_process ()
 
           ACE_DEBUG ((LM_DEBUG,
                       " Consumer Unregistered \n"));
-          consumer_handler_->unregistered_ = false;
-          consumer_handler_->registered_ = false;
+          consumer_handler_->unregistered_ = 0;
+          consumer_handler_->registered_ = 0;
         }
       this->consumer_handler_->consumer_servant_->shutdown ();
     }

@@ -158,7 +158,7 @@ test_factory_i::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               "factory_i::shutdown() called\n"));
 
-  done = true;
+  done = 1;
   this->orb_->shutdown (false);
 }
 

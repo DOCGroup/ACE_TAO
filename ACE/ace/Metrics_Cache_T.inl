@@ -21,7 +21,7 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_start (u_long i)
 
       if (! this->interval_initialized_)
         {
-          this->interval_initialized_ = true;
+          this->interval_initialized_ = 1;
           ACE_hrtime_t hrtime_now = ACE_OS::gethrtime ();
           ACE_High_Res_Timer::hrtime_to_tv (this->interval_start_,
                                             hrtime_now);
@@ -105,7 +105,7 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_dequeue_start (u_long i)
 
       if (! this->interval_initialized_)
         {
-          this->interval_initialized_ = true;
+          this->interval_initialized_ = 1;
           ACE_hrtime_t hrtime_now = ACE_OS::gethrtime ();
           ACE_High_Res_Timer::hrtime_to_tv (this->interval_start_,
                                                     hrtime_now);
@@ -180,7 +180,7 @@ template <class ACE_LOCK, class ALLOCATOR>
 ACE_INLINE void
 ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::reset_base_statistics ()
 {
-  this->interval_initialized_ = false;
+  this->interval_initialized_ = 0;
   this->interval_start_.set (0, 0);
   this->interval_end_.set (0, 0);
 

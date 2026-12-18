@@ -57,13 +57,13 @@ parse_args (int argc, ACE_TCHAR **argv)
       {
       case 'n': // We want to use named pipe.
 #if !defined (ACE_WIN32)
-        use_named_pipe = true;
+        use_named_pipe = 1;
 #else
         ACE_ERROR_RETURN ((LM_ERROR, "Named pipes not supported on Win32\n"), -1);
 #endif /* !ACE_WIN32 */
         break;
       case 'u':  // Use unnamed pipe.
-        use_named_pipe = false;
+        use_named_pipe = 0;
         break;
       default:  // What are you talking about?
         usage ();

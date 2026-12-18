@@ -446,7 +446,7 @@ TAO::FT_ReplicationManager::get_factory_registry (
 //public
 void TAO::FT_ReplicationManager::shutdown ()
 {
-  this->quit_ = true;
+  this->quit_ = 1;
 }
 
 // Get the type_id associated with an object group.

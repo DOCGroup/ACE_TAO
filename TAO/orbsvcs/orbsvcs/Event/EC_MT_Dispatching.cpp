@@ -31,7 +31,7 @@ TAO_EC_MT_Dispatching::activate ()
     return;
   }
 
-  this->active_ = true;
+  this->active_ = 1;
 
   if (this->task_.activate (this->thread_creation_flags_,
                             this->nthreads_,

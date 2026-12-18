@@ -138,8 +138,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   // Put in a special-case check for child process.
   if (ACE_OS::strcmp (this->program_name_, slave_name_) == 0)
     {
-      this->child_ = true;
-      this->use_mmap_ = true;
+      this->child_ = 1;
+      this->use_mmap_ = 1;
     }
 
   for (int c;
@@ -149,33 +149,33 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'd':
-          this->debug_ = true;
+          this->debug_ = 1;
           break;
         case 'e':
-          this->exec_slave_ = true;
+          this->exec_slave_ = 1;
           break;
         case 'h':
           this->print_usage_and_die ();
           /* NOTREACHED */
           break;
         case 'l':
-          this->use_sbrk_ = false;
+          this->use_sbrk_ = 0;
           break;
         case 'L':
           this->max_msg_size_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'm':
-          this->use_mmap_ = true;
+          this->use_mmap_ = 1;
           break;
         case 'n':
           this->iteration_count_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'p': // Spawn processes rather than threads
-          this->spawn_threads_ = false;
+          this->spawn_threads_ = 0;
           break;
         case 's':
           // Use System V shared memory...
-          this->use_shmem_ = true;
+          this->use_shmem_ = 1;
           break;
         case 't':
           this->spawn_count_ = ACE_OS::atoi (get_opt.opt_arg ());

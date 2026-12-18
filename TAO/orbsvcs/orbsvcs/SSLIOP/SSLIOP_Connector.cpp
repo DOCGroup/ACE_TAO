@@ -269,7 +269,7 @@ TAO::SSLIOP::Connector::corbaloc_scan (char const *endpoint, size_t &len)
    int ssl_only = 0;
    if (this->check_prefix (endpoint) == 0)
    {
-       ssl_only = true;
+       ssl_only = 1;
    }
    else
    {

@@ -118,7 +118,7 @@ ACE_URL_Addr::create_address (const ACE_TCHAR *url)
   return addr;
 }
 
-int
+bool
 ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
 {
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)

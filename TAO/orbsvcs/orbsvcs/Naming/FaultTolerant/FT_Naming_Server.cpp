@@ -511,24 +511,24 @@ TAO_FT_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = true;
+        f_opt_used = 1;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
         this->use_redundancy_ = true;
         this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = true;
+        r_opt_used = 1;
         break;
       case 'u':
         this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = true;
+        u_opt_used = 1;
         break;
       case 'v':
-        this->use_object_group_persistence_ = true;
+        this->use_object_group_persistence_ = 1;
         this->object_group_dir_ = get_opts.opt_arg ();
-        v_opt_used = true;
+        v_opt_used = 1;
         break;
 
 #endif /* TAO_HAS_MINIMUM_POA == 0 */

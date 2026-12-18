@@ -286,7 +286,7 @@ Client::run ()
               since_over.reset ();
             }
 
-          tracking_last_over = true;
+          tracking_last_over = 1;
           since_over.start ();
           --i;
           continue;
@@ -340,7 +340,7 @@ Client::run ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Unable to open dist file!\n\n"));
-          logfile = false;
+          logfile = 0;
         }
       if (logfile && (sampfp = ACE_OS::fopen (sampfile, ACE_TEXT("w"))) == 0)
         {
@@ -611,7 +611,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           logfile = 1;
           break;
         case 'v':
-          VERBOSE = true;
+          VERBOSE = 1;
           break;
         case 'b':
           bufsz = ACE_OS::atoi (getopt.opt_arg ());
@@ -631,7 +631,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 'a':
-          use_reactor = true;
+          use_reactor = 1;
           break;
         case 's':
           so_bufsz = ACE_OS::atoi (getopt.opt_arg ());
@@ -665,12 +665,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 't':
-          server = false;
-          client = true;
+          server = 0;
+          client = 1;
           break;
         case 'r':
-          client = false;
-          server = true;
+          client = 0;
+          server = 1;
           break;
         default:
           usage ();

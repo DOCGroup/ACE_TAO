@@ -63,8 +63,8 @@ Logger::log (ACE_Log_Record &log_record)
 
   if (this->recursive_)
     {
-      this->recursive_ = false;
-      use_log_msg = true;
+      this->recursive_ = 0;
+      use_log_msg = 1;
     }
 
   if (!this->verbose_logging_)
@@ -107,7 +107,7 @@ Logger::log (ACE_Log_Record &log_record)
   // Cleanup on the way out.
   if (use_log_msg)
   {
-    this->recursive_ = true;
+    this->recursive_ = 1;
   }
 }
 

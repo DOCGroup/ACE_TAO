@@ -104,7 +104,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 
       if (cdr_component >> this->ssl_endpoint_.ssl_component_)
       {
-        ssl_component_found = true;
+        ssl_component_found = 1;
       }
       else
       {

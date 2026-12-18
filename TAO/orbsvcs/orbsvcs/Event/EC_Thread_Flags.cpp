@@ -103,7 +103,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
                     {
                       this->scope_ = supported_flags_[i].v;
                     }
-                  found = true;
+                  found = 1;
                 }
             }
           if (!found)

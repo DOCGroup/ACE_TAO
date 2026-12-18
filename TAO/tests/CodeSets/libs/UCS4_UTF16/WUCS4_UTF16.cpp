@@ -403,7 +403,7 @@ ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar (ACE_OutputCDR &cdr,
                           ACE_CDR::WChar x)
 {
-  int encode_len = 1;
+  bool encode_len = true;
   if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 0)
     { // wchar is not allowed with GIOP 1.0
       errno = EINVAL;
@@ -421,7 +421,7 @@ ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
                             ACE_CDR::WChar x,
                             int use_BOM,
-                            int encode_len)
+                            bool encode_len)
 {
   // If the desired char cannot be translated into a single unicode char,
   // we must raise a marshal exception.
@@ -530,7 +530,7 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, AC
     length + count_potential_surrogates (x, length));
 #endif
 
-  int encode_len = 1;
+  bool encode_len = true;
   if (static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 0)
     { // wchar is not allowed with GIOP 1.0
       errno = EINVAL;
