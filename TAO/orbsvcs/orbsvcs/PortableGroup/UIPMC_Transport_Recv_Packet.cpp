@@ -3,6 +3,7 @@
 #include "orbsvcs/PortableGroup/UIPMC_Mcast_Transport.h"
 
 #include "ace/OS_NS_sys_time.h"
+#include <cstring>
 
 #include <cstring>
 

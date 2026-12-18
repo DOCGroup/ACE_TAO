@@ -10,6 +10,7 @@
 #include "Protocol.hpp"
 #include "Messaging.hpp"
 
+#include <cstring>
 #include <typeinfo>
 #include <cstring>
 

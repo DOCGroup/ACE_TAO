@@ -1,6 +1,7 @@
 // MEM_IO.cpp
 #include "ace/MEM_IO.h"
 #include "ace/Handle_Set.h"
+#include <cstring>
 
 #include <cstring>
 

@@ -1,4 +1,5 @@
 #include "ace/UTF8_Encoding_Converter.h"
+#include <cstring>
 
 #include <cstring>
 

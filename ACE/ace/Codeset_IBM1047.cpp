@@ -8,6 +8,7 @@
  */
 
 #include "ace/Codeset_IBM1047.h"
+#include <cstring>
 
 #if defined (ACE_HAS_EBCDIC)
 

@@ -25,6 +25,7 @@
 
 #include "Socket.h"
 #include <memory>
+#include <cstring>
 
 /*
 #include <iostream>

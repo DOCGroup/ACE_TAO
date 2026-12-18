@@ -1,4 +1,5 @@
 #include "tao/ZIOP/ZIOP_Service_Context_Handler.h"
+#include <cstring>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 #include "tao/CDR.h"

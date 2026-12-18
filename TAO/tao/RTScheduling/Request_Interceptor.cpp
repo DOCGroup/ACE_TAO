@@ -318,10 +318,10 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
                               sched_param.out (),
                               implicit_sched_param.out ());
 
-  if (guid_var.ptr () == nullptr || guid_var->length () < sizeof (size_t))
+  if (guid_var.ptr () == nullptr || guid_var->length () != sizeof (size_t))
     {
       TAOLIB_ERROR ((LM_ERROR,
-                     "The scheduler must return a GUID of at least %B bytes\n",
+                     "The scheduler must return a GUID of %B bytes\n",
                      sizeof (size_t)));
       return;
     }

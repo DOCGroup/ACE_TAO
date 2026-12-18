@@ -2,6 +2,7 @@
 #include <cstring>
 #include "Reassemble.h"
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 namespace ACE_RMCast
 {

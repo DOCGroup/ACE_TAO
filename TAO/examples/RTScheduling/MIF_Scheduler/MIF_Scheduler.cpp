@@ -372,7 +372,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
 
       if (serv_cxt->context_data.length () != sizeof (size_t) + sizeof (int))
         {
-          throw CORBA::BAD_PARAM ();
+          throw CORBA::MARSHAL ();
         }
 
       RTScheduling::Current::IdType *guid_ptr {};

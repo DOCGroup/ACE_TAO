@@ -5,6 +5,7 @@
 #include "tao/Stub.h"
 #include "tao/Tagged_Components.h"
 #include "tao/CDR.h"
+#include <cstring>
 
 #include <cstring>
 

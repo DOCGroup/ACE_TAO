@@ -5,6 +5,7 @@
 #include "ace/OS_Memory.h"
 #include "ace/OS_QoS.h"
 #include "ace/Global_Macros.h"
+#include <cstring>
 
 #include <cstring>
 

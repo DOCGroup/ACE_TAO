@@ -6,6 +6,7 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/arpa/os_inet.h"
+#include <cstring>
 
 #include <cstring>
 

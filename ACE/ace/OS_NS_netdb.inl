@@ -18,7 +18,7 @@
         TYPE const ace_result_ = (OP); \
         if (ace_result_ != FAILVALUE) \
           { \
-            std::memcpy (TARGET, ace_result_, SIZE < sizeof (TYPE) ? SIZE : sizeof (TYPE)); \
+            std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
           } \
         ACE_OS::netdb_release (); \
         return ace_result_; \
@@ -31,7 +31,7 @@
         TYPE const ace_result_ = (OP); \
         if (ace_result_ != FAILVALUE) \
           { \
-            std::memcpy (TARGET, ace_result_, SIZE < sizeof (TYPE) ? SIZE : sizeof (TYPE)); \
+            std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
           } \
         return ace_result_; \
   } while(0)

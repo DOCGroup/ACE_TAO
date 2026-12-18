@@ -9,6 +9,7 @@
 
 #include <cstring>
 #include <memory>
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once

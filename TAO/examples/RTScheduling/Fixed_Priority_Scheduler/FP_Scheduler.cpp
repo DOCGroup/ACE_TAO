@@ -160,6 +160,10 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 
   if (serv_cxt != 0)
     {
+      if (serv_cxt->context_data.length () != sizeof (size_t))
+        {
+          throw CORBA::MARSHAL ();
+        }
       size_t const gu_id = rtscheduling_guid_value (serv_cxt->context_data);
 
       ACE_TCHAR msg [BUFSIZ];
