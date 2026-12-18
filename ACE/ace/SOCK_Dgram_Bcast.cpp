@@ -6,6 +6,7 @@
 #include "ace/os_include/net/os_if.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_Memory.h"
+#include <cstring>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -162,13 +163,13 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           return -1;
         }
       else
-        ACE_OS::memcpy ((char *) &host_addr.sin_addr.s_addr,
+        std::memcpy (&host_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                        (char *) hp->ACE_HOSTENT_H_ADDR,
+                    (char *) hp->ACE_HOSTENT_H_ADDR,
 # else
-                        (char *) hp->h_addr,
+                    (char *) hp->h_addr,
 # endif
-                        hp->h_length);
+                    hp->h_length);
     }
 
 #if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (ACE_VXWORKS) && !defined(__APPLE__)
@@ -203,9 +204,7 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
         {
           struct sockaddr_in if_addr;
 
-          ACE_OS::memcpy (&if_addr,
-                          &ifr->ifr_addr,
-                          sizeof if_addr);
+          std::memcpy (&if_addr, &ifr->ifr_addr, sizeof if_addr);
 
           if (host_addr.sin_addr.s_addr != if_addr.sin_addr.s_addr)
           {

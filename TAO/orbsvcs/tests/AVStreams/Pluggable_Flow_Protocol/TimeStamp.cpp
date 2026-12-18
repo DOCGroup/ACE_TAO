@@ -2,6 +2,7 @@
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"
+#include <cstring>
 
 //TimeStamp Protocol Object
 
@@ -136,7 +137,7 @@ TimeStamp_Protocol_Object::send_frame (ACE_Message_Block *frame,
               "Time Stamp %u usecs\n",
               val_1));
 
-  ACE_OS::memcpy (timestamp->wr_ptr (), &now, sizeof (now));
+  std::memcpy (timestamp->wr_ptr (), &now, sizeof (now));
   timestamp->wr_ptr (sizeof (now));
 
   frame->cont (timestamp);

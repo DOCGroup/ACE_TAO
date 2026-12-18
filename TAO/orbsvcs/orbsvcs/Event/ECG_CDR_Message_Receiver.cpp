@@ -6,6 +6,7 @@
 
 #include "ace/SOCK_Dgram.h"
 #include "ace/ACE.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 #include <memory>
@@ -481,9 +482,7 @@ TAO_ECG_CDR_Message_Receiver::process_fragment (
 
   // Add the fragment to the request entry.
   (*request)->mark_received (header.fragment_id);
-  ACE_OS::memcpy ((*request)->fragment_buffer (header.fragment_offset),
-                  data_buf,
-                  header.fragment_size);
+  std::memcpy ((*request)->fragment_buffer (header.fragment_offset), data_buf, header.fragment_size);
 
   // The request is not yet complete.
   if (!(*request)->complete ())

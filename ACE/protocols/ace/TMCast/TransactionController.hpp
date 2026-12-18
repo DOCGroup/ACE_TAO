@@ -8,6 +8,7 @@
 #include "Protocol.hpp"
 #include "Messaging.hpp"
 
+#include <cstring>
 #include <typeinfo>
 
 namespace ACE_TMCast
@@ -22,7 +23,7 @@ namespace ACE_TMCast
     Send (void const* msg, size_t size)
         : size_ (size)
     {
-      ACE_OS::memcpy (payload_, msg, size_);
+      std::memcpy (payload_, msg, size_);
     }
 
     void const*
@@ -51,7 +52,7 @@ namespace ACE_TMCast
     Recv (void const* msg, size_t size)
         : size_ (size)
     {
-      ACE_OS::memcpy (payload_, msg, size_);
+      std::memcpy (payload_, msg, size_);
     }
 
     void const*
@@ -181,7 +182,7 @@ namespace ACE_TMCast
           // transfer payload
 
           size = send_->size ();
-          ACE_OS::memcpy (payload, send_->payload (), size);
+          std::memcpy (payload, send_->payload (), size);
 
           send_ = SendPtr ();
 
