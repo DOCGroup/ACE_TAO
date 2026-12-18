@@ -606,8 +606,8 @@ ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
   if (alist != nullptr)
     {
       ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
-                               std::addressof (this->parsed_info_) :
-                               std::addressof (this->stream_info_));
+                                      std::addressof (this->parsed_info_) :
+                                      std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)
         {
           if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
@@ -685,8 +685,8 @@ ACEXML_Svcconf_Handler::get_initializer_attrs (ACEXML_Attributes *alist)
   if (alist != nullptr)
     {
       ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
-                               std::addressof (this->parsed_info_) :
-                               std::addressof (this->stream_info_));
+                                      std::addressof (this->parsed_info_) :
+                                      std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)
         {
           if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("init")) == 0)
@@ -723,8 +723,8 @@ ACEXML_Svcconf_Handler::get_static_attrs (ACEXML_Attributes *alist)
   if (alist != nullptr)
     {
       ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
-                               std::addressof (this->parsed_info_) :
-                               std::addressof (this->stream_info_));
+                                      std::addressof (this->parsed_info_) :
+                                      std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)
         {
           if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)

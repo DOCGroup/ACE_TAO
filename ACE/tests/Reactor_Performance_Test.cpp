@@ -212,9 +212,9 @@ client (void *arg)
 
   // Connection all <opt_nconnections> svc_handlers
   int const result = connector.connect_n (opt_nconnections,
-                                    writers.get (),
-                                    addresses.get (),
-                                    failed_svc_handlers.get ());
+                                          writers.get (),
+                                          addresses.get (),
+                                          failed_svc_handlers.get ());
   if (result == -1)
     {
       // Print out the connections that failed...

@@ -329,8 +329,7 @@ ECT_Throughput::connect_consumers
                               this->consumers_ + i,
                               this->n_suppliers_));
 
-      int const start = this->consumer_type_start_
-        + i * this->consumer_type_shift_;
+      int const start = this->consumer_type_start_ + i * this->consumer_type_shift_;
 
       this->consumers_[i]->connect (scheduler,
                                     buf,

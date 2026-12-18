@@ -190,8 +190,7 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            bool const reactor_thread =
-              ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            bool const reactor_thread = ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
 
             if (this->connected_)
               {
@@ -391,9 +390,7 @@ namespace ACE
             // normalize to total nr of char_size elements available in mb [+ mb_remain]
             size_t const total_char_len = ((mb->length () + copy_len)/ char_size) * char_size;
             // what was the max we could copy?
-            size_t const max_copy_len = (total_char_len > char_length) ?
-                                        char_length :
-                                        total_char_len;
+            size_t const max_copy_len = (total_char_len > char_length) ? char_length : total_char_len;
             // subtract what we possibly already copied from mb_remain
             copy_len = max_copy_len - copy_len;
 

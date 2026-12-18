@@ -114,8 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int const parse_args_result =
-        parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
       {
         return parse_args_result;

@@ -416,9 +416,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
     {
       const ACE_TCHAR *path = this->get_path ();
       ACE_TCHAR *buf;
-      size_t const n = ACE_OS::strlen (url)
-        + ACE_OS::strlen (path)
-        + 2;
+      size_t const n = ACE_OS::strlen (url) + ACE_OS::strlen (path) + 2;
       ACE_NEW_RETURN (buf,
                       ACE_TCHAR [n],
                       nullptr);

@@ -85,8 +85,7 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   ACE_Service_Gestalt * const gestalt = tao_info->orb_core ()->configuration();
 
-  char const * const dtp_name =
-    tao_info->orb_core ()->orb_params ()->dynamic_thread_pool_config_name ();
+  char const * const dtp_name = tao_info->orb_core ()->orb_params ()->dynamic_thread_pool_config_name ();
 
   if (dtp_name != nullptr && dtp_name[0] != 0)
     {

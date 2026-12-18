@@ -354,9 +354,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   second_ior.in (),
                   third_ior.in ()));
 
-      int const write_result = write_iors_to_file (first_ior.in (),
-                                             second_ior.in (),
-                                             third_ior.in ());
+      int const write_result = write_iors_to_file (first_ior.in (), second_ior.in (), third_ior.in ());
       if (write_result != 0)
       {
         return write_result;

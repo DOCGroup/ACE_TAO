@@ -302,8 +302,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
       return -1;
     }
 
-  ssize_t const n = this->peer ().recv (db->rd_ptr (),
-                                  db->size ());
+  ssize_t const n = this->peer ().recv (db->rd_ptr (), db->size ());
 
   if (n == -1)
     {

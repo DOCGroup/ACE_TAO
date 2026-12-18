@@ -147,8 +147,7 @@ test_no_implicit_activation (
   try
     {
       // Implicit activation should fail
-      Test_var const myservant =
-          myhello._this ();
+      Test_var const myservant = myhello._this ();
     }
   catch (PortableServer::POA::WrongPolicy const &)
     {

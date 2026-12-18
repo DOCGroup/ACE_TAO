@@ -88,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var forward_test_obj =
         root_poa->id_to_reference (forward_id.in ());
 
-      Echo_Server_Request_Interceptor * const server_interceptor =
-        temp_initializer->server_interceptor ();
+      Echo_Server_Request_Interceptor * const server_interceptor = temp_initializer->server_interceptor ();
 
       if (server_interceptor == nullptr)
         {

@@ -120,9 +120,7 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Running the event loop\n")));
 
-    int const result =
-      ACE_Reactor::instance ()->run_reactor_event_loop
-        (&reactor_event_hook);
+    int const result = ACE_Reactor::instance ()->run_reactor_event_loop (&reactor_event_hook);
 
     if (result == -1)
       {
@@ -154,8 +152,7 @@ class Client : public ACE_Task_Base
     int svc () override
     {
       ACE_OS::sleep (3);
-      ACE_TCHAR const * const msg =
-        ACE_TEXT ("Message from Connection worker");
+      ACE_TCHAR const * const msg = ACE_TEXT ("Message from Connection worker");
 
       ACE_TCHAR buf [BUFSIZ];
       buf[0] =

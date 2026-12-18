@@ -49,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
 
-      Test_var const server =
-        Test::_narrow (tmp.in ());
+      Test_var const server = Test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

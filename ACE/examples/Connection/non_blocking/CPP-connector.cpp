@@ -76,9 +76,7 @@ Peer_Handler<PEER_STREAM>::connected ()
 {
   char buf[BUFSIZ];
 
-  ssize_t const n = ACE_OS::read (ACE_STDIN,
-                            buf,
-                            sizeof buf);
+  ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
 
   if (n > 0
       && this->peer ().send_n (buf,
@@ -113,9 +111,7 @@ Peer_Handler<PEER_STREAM>::stdio ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("in stdio\nplease enter input..: ")));
 
-  ssize_t const n = ACE_OS::read (ACE_STDIN,
-                            buf,
-                            sizeof buf);
+  ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
   if (n > 0)
     {
       if (ACE_OS::write (ACE_STDOUT,

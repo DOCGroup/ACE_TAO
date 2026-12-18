@@ -279,8 +279,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Initiator_Server initiator_Server;
 
-      int const retval =
-        initiator_Server.init (argc, argv);
+      int const retval = initiator_Server.init (argc, argv);
 
       if (retval == -1)
       {

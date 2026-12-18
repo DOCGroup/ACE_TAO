@@ -77,8 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      MyInterface_var const test_ref =
-        MyInterface::_narrow (object.in ());
+      MyInterface_var const test_ref = MyInterface::_narrow (object.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (test_ref.in ());

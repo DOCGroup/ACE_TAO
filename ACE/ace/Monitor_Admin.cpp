@@ -50,8 +50,7 @@ namespace ACE
                                   ACE_Time_Value const& time)
     {
       /// This call checks for a null monitor_point.
-      bool const good_reg_add =
-        Monitor_Point_Registry::instance ()->add (monitor_point);
+      bool const good_reg_add = Monitor_Point_Registry::instance ()->add (monitor_point);
 
       if (!good_reg_add)
         {

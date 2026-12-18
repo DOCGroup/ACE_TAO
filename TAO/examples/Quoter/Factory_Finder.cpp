@@ -45,8 +45,7 @@ Quoter_Factory_Finder_Server::init (int argc,
   try
     {
       exception_message = "While ORB_Manager::init";
-      int const initvalue = this->orb_manager_.init (argc,
-                                               argv);
+      int const initvalue = this->orb_manager_.init (argc, argv);
 
       if (initvalue == -1)
         {

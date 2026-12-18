@@ -78,8 +78,7 @@ Monitor_Impl::get_statistics (::Monitor::NameList const & names)
                     CORBA::NO_MEMORY ());
 
   /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
 
   for (CORBA::ULong index = 0; index < names.length (); ++index)
@@ -113,8 +112,7 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const & names)
                     CORBA::NO_MEMORY ());
 
   /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index = 0; index < names.length (); ++index)
     {
@@ -214,8 +212,7 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const & names)
   namelist->length (0UL);
 
   /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index = 0; index < names.length (); ++index)
     {
@@ -248,8 +245,7 @@ Monitor_Impl::register_constraint (
                     CORBA::NO_MEMORY ());
   constraintlist->length (0UL);
 
-  MC_ADMINMANAGER* const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index = 0; index < names.length (); ++index)
     {
@@ -278,8 +274,7 @@ void
 Monitor_Impl::unregister_constraints (
   ::Monitor::ConstraintStructList const & constraint)
 {
-  MC_ADMINMANAGER* const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index = 0; index < constraint.length (); ++index)
     {

@@ -20,8 +20,7 @@ static TAO_Queued_Message *
 create_new_message ()
 {
   // First create a message block
-  size_t const block_size =
-    64 + ACE_OS::rand () % (max_block_length - 64);
+  size_t const block_size = 64 + ACE_OS::rand () % (max_block_length - 64);
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
 
@@ -86,8 +85,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   // using command line options.
 
   ACE_hrtime_t const current_hrtime = ACE_OS::gethrtime ();
-  ACE_UINT32 const seed =
-    ACE_CU64_TO_CU32(current_hrtime);
+  ACE_UINT32 const seed = ACE_CU64_TO_CU32(current_hrtime);
   ACE_OS::srand (seed);
 
   ACE_DEBUG ((LM_DEBUG, "Running test SEED = %d\n", seed));

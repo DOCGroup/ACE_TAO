@@ -333,8 +333,7 @@ TAO_AV_RTP_Object::handle_input ()
   // Handles the incoming RTP packet input.
   this->frame_.rd_ptr (this->frame_.base ());
 
-  int const n = this->transport_->recv (this->frame_.rd_ptr (),
-                                  this->frame_.size ());
+  int const n = this->transport_->recv (this->frame_.rd_ptr (), this->frame_.size ());
   if (n == 0)
   {
     ORBSVCS_ERROR_RETURN ( (LM_ERROR,"TAO_AV_RTP::handle_input:connection closed\n"),-1);
@@ -464,9 +463,9 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 const ts = (ACE_UINT32)
-                      (now.sec () * samples_per_sec +
-                       ((double)now.usec () * samples_per_usec) +
-                       this->timestamp_offset_);
+                            (now.sec () * samples_per_sec +
+                             ((double)now.usec () * samples_per_usec) +
+                             this->timestamp_offset_);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -596,9 +595,9 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 const ts = (ACE_UINT32)
-                      (now.sec () * samples_per_sec +
-                       ((double)now.usec () * samples_per_usec) +
-                       this->timestamp_offset_);
+                            (now.sec () * samples_per_sec +
+                             ((double)now.usec () * samples_per_usec) +
+                             this->timestamp_offset_);
       ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,

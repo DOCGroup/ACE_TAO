@@ -151,10 +151,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
 
   do
     {
-      ssize_t const rval_recv = inherited::recv (icmp_recv_buff_,
-                                           sizeof icmp_recv_buff_,
-                                           0,
-                                           wait_time);
+      ssize_t const rval_recv = inherited::recv (icmp_recv_buff_, sizeof icmp_recv_buff_, 0, wait_time);
       if (rval_recv < 0)
         {
           if (errno == EINTR)

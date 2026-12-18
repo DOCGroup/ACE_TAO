@@ -54,8 +54,7 @@ TAO_EC_RTCORBA_Dispatching::shutdown ()
 {
   for (CORBA::ULong i = 0; i != this->lanes_.length (); ++i)
     {
-      int const nthreads =
-        this->thread_manager_.num_threads_in_task (std::addressof (this->tasks_[i]));
+      int const nthreads = this->thread_manager_.num_threads_in_task (std::addressof (this->tasks_[i]));
       if (nthreads <= 0)
       {
         continue;

@@ -127,8 +127,8 @@ run_main (int, ACE_TCHAR *[])
 
 
   int const result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
-                                                      ACE_THR_FUNC(producer),
-                                                      static_cast<void*> (&c));
+                                                            ACE_THR_FUNC(producer),
+                                                            static_cast<void*> (&c));
   if (result==-1)
   {
     ACE_ERROR_RETURN((LM_ERROR,

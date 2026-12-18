@@ -209,12 +209,12 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
 
   // The following method call only applies to Win32 currently.
   int const result = this->subscribe_ifs (mcast_addr,
-                                    qos_params,
-                                    net_if,
-                                    protocol_family,
-                                    protocol,
-                                    reuse_addr,
-                                    protocolinfo);
+                                          qos_params,
+                                          net_if,
+                                          protocol_family,
+                                          protocol,
+                                          reuse_addr,
+                                          protocolinfo);
   // Check for the "short-circuit" return value of 1 (for NT).
   if (result != 0)
     {

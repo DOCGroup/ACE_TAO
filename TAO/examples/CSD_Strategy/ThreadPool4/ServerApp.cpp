@@ -123,8 +123,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy ();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy ();
 
   // We need create multiple working threads otherwise it would deadlock
   // with the callback test.
@@ -138,11 +137,9 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  Foo_var const foo1 = this->create_foo(child_poa_1.in(),
-                                  "foo_applied_strategy");
+  Foo_var const foo1 = this->create_foo(child_poa_1.in(), "foo_applied_strategy");
 
-  Foo_var const foo2 = this->create_foo(child_poa_2.in(),
-                                  "foo_not_applied_strategy");
+  Foo_var const foo2 = this->create_foo(child_poa_2.in(), "foo_not_applied_strategy");
 
   Callback_var callback1
     = this->create_callback(child_poa_1.in(),

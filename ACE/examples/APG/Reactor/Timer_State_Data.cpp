@@ -67,8 +67,7 @@ public:
 
     TemperatureSensor const *const_sensor =
       reinterpret_cast<TemperatureSensor const *> (arg);
-    TemperatureSensor * const sensor =
-      const_cast<TemperatureSensor *> (const_sensor);
+    TemperatureSensor * const sensor = const_cast<TemperatureSensor *> (const_sensor);
 
     int queryCount = sensor->querySensor ();
     this->updateAverageTemperature (sensor);

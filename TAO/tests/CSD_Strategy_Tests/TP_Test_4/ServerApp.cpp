@@ -65,8 +65,7 @@ ServerApp::init(int argc, ACE_TCHAR* argv[])
       return result;
     }
 
-  unsigned const num_clients = this->num_remote_clients_ +
-                         this->num_collocated_clients_;
+  unsigned const num_clients = this->num_remote_clients_ + this->num_collocated_clients_;
 
   TheAppShutdown->init(this->orb_.in(), num_clients);
 

@@ -314,10 +314,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // simultaneously. In this test we could just call accept on the
     // one socket.
     int const result = ACE_OS::select((int) (acceptor_socket.get_handle()) +1,
-                                (fd_set *) temp,
-                                nullptr,
-                                nullptr,
-                                timeout);
+                                      (fd_set *) temp,
+                                      nullptr,
+                                      nullptr,
+                                      timeout);
 
     // check that select did not end with an error.
     if (result == -1)

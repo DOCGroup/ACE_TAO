@@ -49,8 +49,7 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
     PortableServer::ObjectId_to_string (oid.in ());
 
   // Get the operation name for this request
-  char const * const operation =
-    request->operation ();
+  char const * const operation = request->operation ();
 
   if (std::strcmp (operation, "_is_a") == 0)
     {
@@ -83,8 +82,7 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
   char const *value {};
   *ap >>= value;
 
-  char const * const object_id =
-    CORBA::_tc_Object->id ();
+  char const * const object_id = CORBA::_tc_Object->id ();
 
   CORBA::Boolean result;
   if (std::strcmp (value, "IDL:Database/Employee:1.0") == 0
@@ -204,8 +202,7 @@ DatabaseImpl::Agent::find_entry (char const *key,
   Database::Entry_var entry;
   if (DATABASE::instance ()->find (key, temp) == 0)
     {
-      Employee * const employee =
-        reinterpret_cast<Employee *> (temp);
+      Employee * const employee = reinterpret_cast<Employee *> (temp);
       ACE_DEBUG ((LM_DEBUG,
                   "Employee with key = %C found: name = %C and id = %d\n",
                   key,

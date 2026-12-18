@@ -265,9 +265,7 @@ Event_Channel::initiate_connection_connection (Connection_Handler *connection_ha
 int
 Event_Channel::complete_connection_connection (Connection_Handler *connection_handler)
 {
-  int const option = connection_handler->connection_role () == 'S'
-    ? SO_RCVBUF
-    : SO_SNDBUF;
+  int const option = connection_handler->connection_role () == 'S' ? SO_RCVBUF : SO_SNDBUF;
   int socket_queue_size =
     Options::instance ()->socket_queue_size ();
 
@@ -518,8 +516,7 @@ Event_Channel::find_proxy (ACE_INT32 connection_id,
 int
 Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 {
-  int const result = this->connection_map_.bind (connection_handler->connection_id (),
-                                           connection_handler);
+  int const result = this->connection_map_.bind (connection_handler->connection_id (), connection_handler);
 
   switch (result)
     {

@@ -77,11 +77,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 2 code/ch07
   MyTimerHandler *handler = new MyTimerHandler ();
-  long const timerId =
-    ACE_Reactor::instance ()->schedule_timer (handler,
-                                              nullptr,
-                                              initialDelay,
-                                              interval);
+  long const timerId = ACE_Reactor::instance ()->schedule_timer (handler, nullptr, initialDelay, interval);
   // Listing 2
 
 #if !defined (ACE_LACKS_UNIX_SIGNALS)

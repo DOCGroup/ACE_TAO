@@ -277,10 +277,7 @@ Sender::pace_data ()
       while (1)
         {
           // Read from the file into a message block.
-          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (),
-                                    1,
-                                    this->mb_.size (),
-                                    this->input_file_);
+          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_);
 
           if (n == 0)
             {

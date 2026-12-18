@@ -439,8 +439,7 @@ int
 Sender::transmit_file ()
 {
   // Open file (in SEQUENTIAL_SCAN mode)
-  ACE_HANDLE const file_handle =
-    ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
+  ACE_HANDLE const file_handle = ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
   if (file_handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -605,9 +604,7 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   if (result.success ())
     {
       // Partial write to socket
-      int const unsent_data =
-        ACE_Utils::truncate_cast<int> (
-          result.bytes_to_write () - result.bytes_transferred ());
+      int const unsent_data = ACE_Utils::truncate_cast<int> ( result.bytes_to_write () - result.bytes_transferred ());
 
       if (unsent_data != 0)
         {

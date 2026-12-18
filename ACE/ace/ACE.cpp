@@ -301,10 +301,7 @@ ACE::execname (ACE_TCHAR const *old_name)
     {
       ACE_TCHAR *new_name {};
 
-      size_t const size =
-        ACE_OS::strlen (old_name)
-        + ACE_OS::strlen (ACE_TEXT (".exe"))
-        + 1;
+      size_t const size = ACE_OS::strlen (old_name) + ACE_OS::strlen (ACE_TEXT (".exe")) + 1;
 
       ACE_NEW_RETURN (new_name,
                       ACE_TCHAR[size],
@@ -477,8 +474,7 @@ ACE::recv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t const bytes_transferred =
-            ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
+          ssize_t const bytes_transferred = ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -591,8 +587,7 @@ ACE::recvfrom (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t const bytes_transferred =
-            ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
+          ssize_t const bytes_transferred = ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -2714,7 +2709,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
       int sock_err = 0;
       int sock_err_len = sizeof (sock_err);
       int const sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
-                                            reinterpret_cast<char *> (&sock_err), &sock_err_len);
+                                                  reinterpret_cast<char *> (&sock_err), &sock_err_len);
       if (sockopt_ret < 0)
         {
           h = ACE_INVALID_HANDLE;

@@ -76,11 +76,9 @@ UDP_PerformanceClient::svc ()
           ACE_Time_Value tv1 (1, 0); // 1 s
           ACE_OS::sleep (tv1);
 
-          ACE_UINT32 const current_wrong_messages =
-            udpHandler_->getWrongMessagesCount ();
+          ACE_UINT32 const current_wrong_messages = udpHandler_->getWrongMessagesCount ();
 
-          ACE_UINT32 const current_message_count =
-            udpHandler_->getMessagesCount ();
+          ACE_UINT32 const current_message_count = udpHandler_->getMessagesCount ();
 
           // Reset expected request ID
           udp_->reset (corba_client_name.in ());

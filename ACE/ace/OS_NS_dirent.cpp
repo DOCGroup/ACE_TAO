@@ -240,9 +240,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (sizeof (ACE_DIRENT)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #else
-      size_t const dsize =
-        sizeof (ACE_DIRENT) +
-        ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR));
+      size_t const dsize = sizeof (ACE_DIRENT) + ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR));
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance()->malloc (dsize));
 #else

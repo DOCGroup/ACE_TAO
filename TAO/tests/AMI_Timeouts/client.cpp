@@ -63,8 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      TimeoutObj_var const timeout_var =
-        TimeoutObj::_narrow (object.in ());
+      TimeoutObj_var const timeout_var = TimeoutObj::_narrow (object.in ());
 
       if (CORBA::is_nil (timeout_var.in ()))
         {
@@ -102,8 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      AMI_TimeoutObjHandler_var const timeoutHandler_var =
-        AMI_TimeoutObjHandler::_narrow (object_act.in ());
+      AMI_TimeoutObjHandler_var const timeoutHandler_var = AMI_TimeoutObjHandler::_narrow (object_act.in ());
 
       // Instantiate client
       TimeoutClient client (orb.in (),

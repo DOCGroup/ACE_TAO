@@ -223,9 +223,7 @@ test_reactor_upcall (ACE_Reactor &reactor)
   Event_Loop_Task event_loop_task (reactor);
 
   // Start up the event loop threads.
-  int const result =
-    event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                              number_of_event_loop_threads);
+  int const result = event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE, number_of_event_loop_threads);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -355,8 +353,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);
 
-  int const result =
-    parse_args (argc, argv);
+  int const result = parse_args (argc, argv);
 
   if (result != 0)
   {

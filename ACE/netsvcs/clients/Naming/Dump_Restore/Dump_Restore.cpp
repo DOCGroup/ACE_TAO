@@ -416,9 +416,7 @@ Dump_Restore::bind (const char *key,
                     const char *value,
                     const char *type)
 {
-  int const result = ns_context_->bind (key,
-                                  value,
-                                  type);
+  int const result = ns_context_->bind (key, value, type);
   if (result == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,

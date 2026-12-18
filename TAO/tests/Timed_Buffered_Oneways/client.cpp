@@ -186,8 +186,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var const test_object_no_policy = test::_narrow (object.in ());
 
       // Setup buffering and timeout
-      test_var const test_object = setup_policies (orb.in (),
-                                             test_object_no_policy.in ());
+      test_var const test_object = setup_policies (orb.in (), test_object_no_policy.in ());
 
       test::data the_data (data_bytes);
       the_data.length (data_bytes);

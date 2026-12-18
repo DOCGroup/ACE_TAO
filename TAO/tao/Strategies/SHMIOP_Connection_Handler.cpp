@@ -194,8 +194,7 @@ TAO_SHMIOP_Connection_Handler::handle_input (ACE_HANDLE h)
 int
 TAO_SHMIOP_Connection_Handler::handle_output (ACE_HANDLE handle)
 {
-  int const result =
-    this->handle_output_eh (handle, this);
+  int const result = this->handle_output_eh (handle, this);
 
   if (result == -1)
     {

@@ -2041,8 +2041,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   {
                     // On some platforms sizeof (wchar_t) can be 2
                     // on the others 4 ...
-                    wchar_t const wtchar =
-                      static_cast<wchar_t> (va_arg (argp, int));
+                    wchar_t const wtchar = static_cast<wchar_t> (va_arg (argp, int));
 #if defined (ACE_WIN32)
 # if defined (ACE_USES_WCHAR)
                     ACE_OS::strcpy (fp, ACE_TEXT ("c"));

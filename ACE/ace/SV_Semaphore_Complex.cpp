@@ -234,8 +234,7 @@ ACE_SV_Semaphore_Complex::close ()
     }
   else
     {
-      int const result = ACE_OS::semop (this->internal_id_,
-                                  &ACE_SV_Semaphore_Complex::op_unlock_[0], 1);
+      int const result = ACE_OS::semop (this->internal_id_, &ACE_SV_Semaphore_Complex::op_unlock_[0], 1);
 #ifdef ACE_HAS_SYSV_IPC
       this->init ();
 #endif

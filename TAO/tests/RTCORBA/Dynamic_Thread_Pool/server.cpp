@@ -137,8 +137,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 
   CORBA::Object_var object = poa->id_to_reference (id.in ());
 
-  test_var const test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   int result =
     write_ior_to_file (orb,
@@ -206,8 +205,7 @@ Task::svc ()
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
-      test_var const test =
-        test::_narrow (object_act.in ());
+      test_var const test = test::_narrow (object_act.in ());
 
       int result =
         write_ior_to_file (this->orb_.in (),

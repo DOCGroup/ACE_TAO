@@ -140,9 +140,7 @@ get_if_index (char const *const interface, int &if_index)
                         -1);
     }
 
-  int const result = ACE_OS::ioctl (s,
-                              SIOCGIFINDEX,
-                              reinterpret_cast<char *> (std::addressof (if_req)));
+  int const result = ACE_OS::ioctl (s, SIOCGIFINDEX, reinterpret_cast<char *> (std::addressof (if_req)));
 
   if (result == -1)
     {

@@ -79,8 +79,7 @@ Default_Dispatcher_Impl::activate_i ()
 
   for(i=0; i<ntasks_; ++i)
     {
-      Priority_t const priority =
-        tasks_[i]->get_curr_config_info ().thread_priority_;
+      Priority_t const priority = tasks_[i]->get_curr_config_info ().thread_priority_;
 
       if (this->tasks_[i]->activate (this->thr_creation_flags_,
                                      1, 1, priority) == -1)

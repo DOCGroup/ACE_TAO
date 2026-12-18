@@ -44,9 +44,7 @@ int ACE_TMAIN (int, ACE_TCHAR*[])
 
 void test_http_addr ()
 {
-  static ACE_TCHAR const * const addresses[] = {
-    HTTP_TEST_ARRAY
-  };
+  static ACE_TCHAR const * const addresses[] = { HTTP_TEST_ARRAY };
   static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
   for (int i = 0; i < naddresses; ++i)
     {
@@ -84,9 +82,7 @@ void test_http_addr ()
 
 void test_ftp_addr ()
 {
-  static ACE_TCHAR const * const addresses[] = {
-    FTP_TEST_ARRAY
-  };
+  static ACE_TCHAR const * const addresses[] = { FTP_TEST_ARRAY };
   static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
   for (int i = 0; i < naddresses; ++i)
     {
@@ -124,9 +120,7 @@ void test_ftp_addr ()
 
 void test_mailto_addr ()
 {
-  static ACE_TCHAR const * const addresses[] = {
-    MAILTO_TEST_ARRAY
-  };
+  static ACE_TCHAR const * const addresses[] = { MAILTO_TEST_ARRAY };
   static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
   for (int i = 0; i < naddresses; ++i)
     {
@@ -164,12 +158,7 @@ void test_mailto_addr ()
 
 void test_url_addr ()
 {
-  static ACE_TCHAR const * const addresses[] = {
-    HTTP_TEST_ARRAY,
-    FTP_TEST_ARRAY,
-    MAILTO_TEST_ARRAY,
-    URL_TEST_ARRAY
-  };
+  static ACE_TCHAR const * const addresses[] = { HTTP_TEST_ARRAY, FTP_TEST_ARRAY, MAILTO_TEST_ARRAY, URL_TEST_ARRAY };
   static int naddresses = sizeof(addresses)/sizeof(addresses[0]);
   for (int i = 0; i < naddresses; ++i)
     {

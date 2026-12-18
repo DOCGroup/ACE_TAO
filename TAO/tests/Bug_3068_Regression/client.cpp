@@ -113,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Send the callback object to the server
       server->callback_object (callback.in ());
 
-      int const pre_call_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       // A method to kickstart callbacks from the server
       CORBA::Long r = server->test_method (1);
@@ -128,8 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      int const cur_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const cur_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       if (cur_connections > pre_call_connections)
         {

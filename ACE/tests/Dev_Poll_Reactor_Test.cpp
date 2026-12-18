@@ -108,8 +108,7 @@ Client::handle_output (ACE_HANDLE)
 
       ACE_OS::snprintf (buffer, BUFSIZ, "test message %d.\n", i);
 
-      ssize_t const bytes_sent =
-        this->peer ().send (buffer, ACE_OS::strlen (buffer));
+      ssize_t const bytes_sent = this->peer ().send (buffer, ACE_OS::strlen (buffer));
 
       if (bytes_sent == -1)
         {

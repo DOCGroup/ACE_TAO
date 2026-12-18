@@ -213,18 +213,18 @@ TAO_COIOP_Profile::to_string () const
 
   ACE_CString const * const uuidstr = this->endpoint_.uuid_.to_string ();
   size_t const buflen = (8 /* "corbaloc" */ +
-                   1 /* colon separator */ +
-                   std::strlen (::the_prefix) +
-                   1 /* colon separator */ +
-                   1 /* major version */ +
-                   1 /* decimal point */ +
-                   1 /* minor version */ +
-                   1 /* `@' character */ +
-                   uuidstr->length() +
-                   1 /* colon separator */ +
-                   5 /* port number */ +
-                   1 /* object key separator */ +
-                   std::strlen (key.in ()));
+                         1 /* colon separator */ +
+                         std::strlen (::the_prefix) +
+                         1 /* colon separator */ +
+                         1 /* major version */ +
+                         1 /* decimal point */ +
+                         1 /* minor version */ +
+                         1 /* `@' character */ +
+                         uuidstr->length() +
+                         1 /* colon separator */ +
+                         5 /* port number */ +
+                         1 /* object key separator */ +
+                         std::strlen (key.in ()));
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 

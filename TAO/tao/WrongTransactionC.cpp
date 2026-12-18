@@ -75,8 +75,7 @@ CORBA::WrongTransaction::operator= (::CORBA::WrongTransaction const &_tao_excp)
 
 void CORBA::WrongTransaction::_tao_any_destructor (void *_tao_void_pointer)
 {
-  WrongTransaction * const _tao_tmp_pointer =
-    static_cast<WrongTransaction *> (_tao_void_pointer);
+  WrongTransaction * const _tao_tmp_pointer = static_cast<WrongTransaction *> (_tao_void_pointer);
   delete _tao_tmp_pointer;
 }
 

@@ -201,8 +201,7 @@ TAO_GOA::create_request_processing_policy (PortableServer::RequestProcessingPoli
 char *
 TAO_GOA::the_name ()
 {
-  char * const name =
-    this->TAO_Regular_POA::the_name ();
+  char * const name = this->TAO_Regular_POA::the_name ();
   return name;
 }
 

@@ -341,10 +341,7 @@ ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
   // Retrieve current wait mask from base class.
   // The returned value is either a combination of READ/WRITE/EXCEPT_MASK
   // or -1.
-  int const mask =this->bit_ops(handle,
-                          0,
-                          this->wait_set_,
-                          ACE_Reactor::GET_MASK);
+  int const mask =this->bit_ops(handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
 
   if (mask == -1) // No active mask.
     return 0;

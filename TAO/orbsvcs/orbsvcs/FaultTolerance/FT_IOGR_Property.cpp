@@ -85,8 +85,7 @@ CORBA::Object_ptr
 TAO_FT_IOGR_Property::get_primary (
     CORBA::Object_ptr ior)
 {
-  TAO_Profile * const pfile =
-    this->get_primary_profile (ior);
+  TAO_Profile * const pfile = this->get_primary_profile (ior);
 
   if (pfile == nullptr)
   {
@@ -321,8 +320,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
 CORBA::Boolean
 TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::TagFTGroupTaggedComponent &fgtc) const
 {
-  TAO_Stub * const stub =
-    iogr->_stubobj ();
+  TAO_Stub * const stub = iogr->_stubobj ();
 
   if (stub == nullptr)
   {

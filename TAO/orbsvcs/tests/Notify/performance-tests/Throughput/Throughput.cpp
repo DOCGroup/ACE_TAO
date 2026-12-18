@@ -384,7 +384,8 @@ Notify_Throughput::create_EC ()
 {
   if (this->collocated_ec_ == 1)
     {
-      TAO_Notify_Service* const notify_service = ACE_Dynamic_Service<TAO_Notify_Service>::instance (TAO_NOTIFICATION_SERVICE_NAME);
+      TAO_Notify_Service* const notify_service =
+        ACE_Dynamic_Service<TAO_Notify_Service>::instance (TAO_NOTIFICATION_SERVICE_NAME);
 
       if (notify_service == nullptr)
         {

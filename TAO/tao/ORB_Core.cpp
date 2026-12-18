@@ -1272,8 +1272,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   if (env_endpoint != nullptr)
     {
-      int const result =
-        this->orb_params ()->add_endpoints (TAO_DEFAULT_LANE, env_endpoint);
+      int const result = this->orb_params ()->add_endpoints (TAO_DEFAULT_LANE, env_endpoint);
 
       if (result != 0)
         {

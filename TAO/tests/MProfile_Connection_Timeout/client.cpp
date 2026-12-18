@@ -113,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Combined IOR stuff
-      Simple_Server_var const server =
-        Simple_Server::_narrow (merged.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (merged.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

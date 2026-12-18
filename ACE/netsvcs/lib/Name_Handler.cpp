@@ -516,8 +516,7 @@ ACE_Name_Handler::lists ()
                           this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // Get the index into the list table
-  int const index = ACE_LIST_MAP (this->name_request_.msg_type (),
-                            ACE_Name_Request::LIST_OP_MASK);
+  int const index = ACE_LIST_MAP (this->name_request_.msg_type (), ACE_Name_Request::LIST_OP_MASK);
 
   // Print the message type
   ACE_DEBUG ((LM_DEBUG, list_table_[index].description_));

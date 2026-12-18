@@ -162,9 +162,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   TAO_SHMIOP_Connection_Handler *svc_handler {};
 
   // Connect.
-  int const result = this->base_connector_.connect (svc_handler,
-                                              remote_address,
-                                              synch_options);
+  int const result = this->base_connector_.connect (svc_handler, remote_address, synch_options);
 
   // Make sure that we always do a remove_reference
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);

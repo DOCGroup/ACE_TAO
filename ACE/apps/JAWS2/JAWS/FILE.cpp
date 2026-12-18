@@ -44,12 +44,12 @@ JAWS_FILE::mem_map (int length,
           if (this->map_ != nullptr)
             {
               int const r = this->map_->map (this->get_handle (),
-                                       static_cast<size_t> (length),
-                                       prot,
-                                       share,
-                                       addr,
-                                       offset,
-                                       sa);
+                                             static_cast<size_t> (length),
+                                             prot,
+                                             share,
+                                             addr,
+                                             offset,
+                                             sa);
               if (r < 0)
                 {
                   delete this->map_;

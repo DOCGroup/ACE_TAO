@@ -1048,11 +1048,9 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   this->no_static_svcs_ = ignore_static_svcs;
 
   // Record the current log setting upon entering this thread.
-  u_long const old_process_mask = log_msg->priority_mask
-    (ACE_Log_Msg::PROCESS);
+  u_long const old_process_mask = log_msg->priority_mask (ACE_Log_Msg::PROCESS);
 
-  u_long const old_thread_mask = log_msg->priority_mask
-    (ACE_Log_Msg::THREAD);
+  u_long const old_thread_mask = log_msg->priority_mask (ACE_Log_Msg::THREAD);
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -1122,8 +1120,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   if (!ignore_default_svc_conf_file)
     {
       bool add_default = true;
-      bool const has_files = this->svc_conf_file_queue_ &&
-        !this->svc_conf_file_queue_->is_empty ();
+      bool const has_files = this->svc_conf_file_queue_ && !this->svc_conf_file_queue_->is_empty ();
       bool const has_cmdline = this->svc_queue_ && !this->svc_queue_->is_empty ();
       if (has_files || has_cmdline)
         {

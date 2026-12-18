@@ -76,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //
       // Downcast the IOR to the appropriate object type.
       //
-      server_var const server_obj =
-        server::_narrow (obj.in ());
+      server_var const server_obj = server::_narrow (obj.in ());
 
       if (CORBA::is_nil (server_obj.in ()))
         {

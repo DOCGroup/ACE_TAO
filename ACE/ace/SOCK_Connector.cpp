@@ -232,8 +232,8 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
 #endif
 
   int const result = ACE_OS::connect (new_stream.get_handle (),
-                                reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
-                                remote_sap.get_size ());
+                                      reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
+                                      remote_sap.get_size ());
 
   return this->shared_connect_finish (new_stream, timeout, result);
 }
@@ -283,9 +283,9 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
 #endif
 
   int const result = ACE_OS::connect (new_stream.get_handle (),
-                                reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
-                                remote_sap.get_size (),
-                                qos_params);
+                                      reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
+                                      remote_sap.get_size (),
+                                      qos_params);
 
   return this->shared_connect_finish (new_stream, timeout, result);
 }

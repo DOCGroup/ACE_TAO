@@ -272,8 +272,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
           return candidate;
         }
       ACE_INET_Addr const &addr = candidate->object_addr ();
-      bool const allowed = addr.get_type () == AF_INET6 &&
-        !addr.is_ipv4_mapped_ipv6 ();
+      bool const allowed = addr.get_type () == AF_INET6 && !addr.is_ipv4_mapped_ipv6 ();
 
       return allowed ? candidate :
         candidate->next_filtered_i(root, ipv6_only, prefer_ipv6, true);
@@ -292,8 +291,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
         }
 
       ACE_INET_Addr const &addr = candidate->object_addr ();
-      bool const really_ipv6 = addr.get_type () == AF_INET6 &&
-                         !addr.is_ipv4_mapped_ipv6 ();
+      bool const really_ipv6 = addr.get_type () == AF_INET6 && !addr.is_ipv4_mapped_ipv6 ();
       return (want_ipv6 == really_ipv6) ? candidate :
         candidate->next_filtered_i(root, ipv6_only, prefer_ipv6, want_ipv6);
     }

@@ -809,8 +809,7 @@ ACEXML_Parser::parse_element (int is_root)
                       }
 
                     ACEXML_Char* name = ACE_OS::strchr (attname, ':');
-                    ACEXML_Char const* const ns_name = (name == nullptr)?
-                                                 empty_string:name+1;
+                    ACEXML_Char const* const ns_name = (name == nullptr)? empty_string:name+1;
                     if (this->xml_namespace_.declarePrefix (ns_name,
                                                             attvalue) == -1)
                       {

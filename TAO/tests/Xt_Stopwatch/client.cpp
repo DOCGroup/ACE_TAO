@@ -8,15 +8,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   XtAppContext app {};
-  Widget const toplevel = XtAppInitialize (&app,
-                                     "Start & Stop",
-                                     0,
-                                     nullptr,
-                                     &argc,
-                                     argv,
-                                     nullptr,
-                                     nullptr,
-                                     0);
+  Widget const toplevel = XtAppInitialize (&app, "Start & Stop", 0, nullptr, &argc, argv, nullptr, nullptr, 0);
 
   TAO::XtResource_Loader xt_loader (app);
 

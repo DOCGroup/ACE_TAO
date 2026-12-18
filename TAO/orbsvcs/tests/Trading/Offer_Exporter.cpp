@@ -262,8 +262,7 @@ withdraw_offers_using_constraints ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Withdrawing with constraint.\n"));
 
-  char const* const constraint =
-    "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
+  char const* const constraint = "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
   {
@@ -390,10 +389,8 @@ TAO_Offer_Exporter::create_offers ()
           ulong_seq[j] = counter * 10000;
         }
 
-      TAO_Dynamic_Property* const user_queue =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
-      TAO_Dynamic_Property* const file_sizes =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
+      TAO_Dynamic_Property* const user_queue = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
+      TAO_Dynamic_Property* const file_sizes = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
 
       this->clean_up_.enqueue_head (user_queue);
       this->clean_up_.enqueue_head (file_sizes);
@@ -448,10 +445,8 @@ TAO_Offer_Exporter::create_offers ()
           ulong_seq[j] = counter * 10000;
         }
 
-      TAO_Dynamic_Property* const user_queue =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
-      TAO_Dynamic_Property* const file_sizes =
-        new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
+      TAO_Dynamic_Property* const user_queue = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::StringSeq> (string_seq);
+      TAO_Dynamic_Property* const file_sizes = new TAO_Simple_Dynamic_Property<TAO_Trader_Test::ULongSeq> (ulong_seq);
 
       this->clean_up_.enqueue_head (user_queue);
       this->clean_up_.enqueue_head (file_sizes);
@@ -501,8 +496,7 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a File System. It stores stuff.",
                        name);
 
-      TAO_Dynamic_Property* const space_left =
-        new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
+      TAO_Dynamic_Property* const space_left = new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
 
       this->clean_up_.enqueue_head (space_left);
 

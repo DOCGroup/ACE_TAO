@@ -344,11 +344,8 @@ ACE_High_Res_Timer::elapsed_time (struct timespec &elapsed_time) const
   // Then it converts that to nanoseconds by dividing by the scale
   // factor to convert to usec, and multiplying by 1000.)  The cast
   // avoids a MSVC 4.1 compiler warning about narrowing.
-  ACE_hrtime_t const elapsed =
-    ACE_High_Res_Timer::elapsed_hrtime (this->end_, this->start_);
-  u_long const nseconds = static_cast<u_long> (elapsed %
-                                         global_scale_factor () * 1000u /
-                                         global_scale_factor ());
+  ACE_hrtime_t const elapsed = ACE_High_Res_Timer::elapsed_hrtime (this->end_, this->start_);
+  u_long const nseconds = static_cast<u_long> (elapsed % global_scale_factor () * 1000u / global_scale_factor ());
 
   // Get just the microseconds (dropping any left over nanoseconds).
   ACE_UINT32 const useconds = (ACE_UINT32) (elapsed / global_scale_factor ());
@@ -411,10 +408,8 @@ ACE_High_Res_Timer::print_ave (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs =
-    static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs =
-    static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
 
   ACE_TCHAR buf[100];
   if (count > 1)
@@ -455,10 +450,8 @@ ACE_High_Res_Timer::print_total (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs =
-    static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs =
-    static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
 
   ACE_TCHAR buf[100];
   if (count > 1)

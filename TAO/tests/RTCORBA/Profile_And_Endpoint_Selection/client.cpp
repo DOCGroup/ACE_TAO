@@ -265,10 +265,7 @@ Client::priority_invocations (int debug)
                                        priorities[i]),
                         CORBA::NO_MEMORY ());
 
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
       result =
         workers[i]->activate (flags);
@@ -296,12 +293,7 @@ Client::set_client_protocols_policies (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result =
-    get_protocols ("client",
-                   protocols_file,
-                   this->rt_orb_.in (),
-                   policies,
-                   debug);
+  int const result = get_protocols ("client", protocols_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -319,12 +311,7 @@ Client::set_priority_bands (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result =
-    get_priority_bands ("client",
-                        bands_file,
-                        this->rt_orb_.in (),
-                        policies,
-                        debug);
+  int const result = get_priority_bands ("client", bands_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -480,8 +467,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int const parse_args_result =
-        parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -502,10 +488,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int result =

@@ -192,9 +192,9 @@ ACE::HTBP::Session::reconnect_i (ACE::HTBP::Channel *s) const
 #if !defined (ACE_LACKS_TCP_NODELAY)
       int no_delay = 1;
       int const result = s->ace_stream().set_option (ACE_IPPROTO_TCP,
-                                               TCP_NODELAY,
-                                               (void *) &no_delay,
-                                               sizeof (no_delay));
+                                                     TCP_NODELAY,
+                                                     (void *) &no_delay,
+                                                     sizeof (no_delay));
       if (result == -1)
       {
         ACE_DEBUG ((LM_DEBUG, "HTBP::Session::reconnect_i, %p\n", "set_option" ));

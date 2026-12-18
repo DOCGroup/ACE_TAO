@@ -160,9 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      test_i * const base_servant =
-        new test_i (orb.in (),
-                    child_poa.in ());
+      test_i * const base_servant = new test_i (orb.in (), child_poa.in ());
 
       PortableServer::ServantBase_var safe_base_servant (base_servant);
 
@@ -180,9 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var base_test =
         test::_narrow (object_act.in ());
 
-      test_i * const first_servant =
-        new test_i (orb.in (),
-                    child_poa.in ());
+      test_i * const first_servant = new test_i (orb.in (), child_poa.in ());
 
       PortableServer::ServantBase_var safe_first_servant (first_servant);
 
@@ -214,9 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var second_test =
         test::_narrow (object.in ());
 
-      test_i * const second_servant =
-        new test_i (orb.in (),
-                    child_poa.in ());
+      test_i * const second_servant = new test_i (orb.in (), child_poa.in ());
 
       PortableServer::ServantBase_var safe_second_servant (second_servant);
 
@@ -243,9 +237,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var third_test =
         test::_narrow (object.in ());
 
-      test_i * const third_servant =
-        new test_i (orb.in (),
-                    child_poa.in ());
+      test_i * const third_servant = new test_i (orb.in (), child_poa.in ());
 
       PortableServer::ServantBase_var safe_third_servant (third_servant);
 

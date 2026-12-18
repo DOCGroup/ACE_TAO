@@ -30,12 +30,10 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
   // Lookup the target POA.  Note that Object Adapter lock is held
   // until <servant_upcall> dies.
   TAO::Portable_Server::Servant_Upcall servant_upcall (orb_core);
-  TAO_Root_POA * const poa =
-    servant_upcall.lookup_POA (object->_stubobj ()->object_key ());
+  TAO_Root_POA * const poa = servant_upcall.lookup_POA (object->_stubobj ()->object_key ());
 
   // Get the thread pool associated with this POA.
-  TAO_Thread_Pool * const target_thread_pool =
-    static_cast <TAO_Thread_Pool *> (poa->thread_pool ());
+  TAO_Thread_Pool * const target_thread_pool = static_cast <TAO_Thread_Pool *> (poa->thread_pool ());
 
   // If the target POA does not have a dedicated thread pool, then all
   // calls to it are collocated.
@@ -49,8 +47,7 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
     *orb_core->get_tss_resources ();
 
   // Get the lane for this thread.
-  TAO_Thread_Lane * const current_thread_lane =
-    static_cast <TAO_Thread_Lane *> (tss.lane_);
+  TAO_Thread_Lane * const current_thread_lane = static_cast <TAO_Thread_Lane *> (tss.lane_);
 
   TAO_Thread_Pool *current_thread_pool = nullptr;
 

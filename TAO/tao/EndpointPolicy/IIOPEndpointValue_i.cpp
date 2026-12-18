@@ -27,8 +27,7 @@ IIOPEndpointValue_i::IIOPEndpointValue_i (char const* host, CORBA::UShort port)
 CORBA::Boolean
 IIOPEndpointValue_i::is_equivalent (TAO_Endpoint const* endpoint) const
 {
-  TAO_IIOP_Endpoint const* const iep =
-    dynamic_cast<TAO_IIOP_Endpoint const*> (endpoint);
+  TAO_IIOP_Endpoint const* const iep = dynamic_cast<TAO_IIOP_Endpoint const*> (endpoint);
   if (iep == nullptr)
   {
     return false;

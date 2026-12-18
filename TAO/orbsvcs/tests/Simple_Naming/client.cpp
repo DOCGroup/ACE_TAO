@@ -302,8 +302,7 @@ MT_Test::svc ()
       CORBA::Object_var result_obj_ref =
         name_service->resolve (test_name_);
 
-      Test_Object_var const result_object =
-        Test_Object::_narrow (result_obj_ref.in ());
+      Test_Object_var const result_object = Test_Object::_narrow (result_obj_ref.in ());
 
       if (!CORBA::is_nil (result_object.in ()))
         {
@@ -362,8 +361,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
   // Create data which will be used by all threads.
 
   // Dummy object instantiation.
-  My_Test_Object * const test_obj_impl =
-    new My_Test_Object (CosNaming_Client::OBJ1_ID);
+  My_Test_Object * const test_obj_impl = new My_Test_Object (CosNaming_Client::OBJ1_ID);
 
   try
     {
@@ -430,8 +428,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
 
       CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
-      Test_Object_var const test_obj_ref =
-        Test_Object::_narrow (object_act.in ());
+      Test_Object_var const test_obj_ref = Test_Object::_narrow (object_act.in ());
 
       // Give ownership of this object to POA.
       test_obj_impl->_remove_ref ();
@@ -448,8 +445,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
       // Resolve the object from the Naming Context.
       CORBA::Object_var result_obj_ref =
         root_context->resolve (test_name);
-      Test_Object_var const result_object =
-        Test_Object::_narrow (result_obj_ref.in ());
+      Test_Object_var const result_object = Test_Object::_narrow (result_obj_ref.in ());
       if (!CORBA::is_nil (result_object.in ()))
         {
           CORBA::Short const id = result_object->id ();
@@ -499,8 +495,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       level2_context = root_context->new_context ();
 
       // Instantiate a dummy object and bind it under the new context.
-      My_Test_Object * const impl1 =
-        new My_Test_Object (CosNaming_Client::OBJ1_ID);
+      My_Test_Object * const impl1 = new My_Test_Object (CosNaming_Client::OBJ1_ID);
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl1);
 
@@ -575,8 +570,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
 
-      My_Test_Object * const impl2 =
-        new My_Test_Object (CosNaming_Client::OBJ2_ID);
+      My_Test_Object * const impl2 = new My_Test_Object (CosNaming_Client::OBJ2_ID);
       id_act = this->poa_->activate_object (impl2);
 
       object_act = this->poa_->id_to_reference (id_act.in ());

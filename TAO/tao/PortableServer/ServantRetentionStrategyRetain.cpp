@@ -338,8 +338,7 @@ namespace TAO
       bool &wait_occurred_restart_call)
     {
       bool deactivated {};
-      int const servant_in_map =
-        this->active_object_map_->is_servant_in_map (servant, deactivated);
+      int const servant_in_map = this->active_object_map_->is_servant_in_map (servant, deactivated);
 
       if (!servant_in_map)
         {
@@ -689,8 +688,7 @@ namespace TAO
           throw PortableServer::POA::WrongPolicy ();
         }
 
-      bool const may_activate =
-        this->poa_->is_servant_activation_allowed (servant, wait_occurred_restart_call);
+      bool const may_activate = this->poa_->is_servant_activation_allowed (servant, wait_occurred_restart_call);
 
       if (!may_activate)
         {
@@ -763,11 +761,7 @@ namespace TAO
       // active in this POA (there is a servant bound to it in the Active
       // Object Map), the ObjectAlreadyActive exception is raised.
       bool priorities_match = true;
-      bool const result =
-        this->is_user_id_in_map (id,
-                                 priority,
-                                 priorities_match,
-                                 wait_occurred_restart_call);
+      bool const result = this->is_user_id_in_map (id, priority, priorities_match, wait_occurred_restart_call);
 
     // @johnny the implementation is not complete, this does the spec also say
     // If the POA has the UNIQUE_ID policy and the servant is already

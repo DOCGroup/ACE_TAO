@@ -230,8 +230,7 @@ Invoker_Task::svc ()
                     "set_grp"));
       }
 
-  size_t const n_tasks =
-    thr_mgr->num_tasks_in_group (1);
+  size_t const n_tasks = thr_mgr->num_tasks_in_group (1);
   ACE_DEBUG ((LM_DEBUG,
               "Number of tasks in group 1: %d\n",
               n_tasks)) ;

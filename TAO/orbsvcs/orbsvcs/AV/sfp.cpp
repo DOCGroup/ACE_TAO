@@ -731,9 +731,7 @@ TAO_SFP_Base::peek_message_type (TAO_AV_Transport *transport,
   char peek_buffer [TAO_SFP_MAGIC_NUMBER_LEN+2];// 2 is for flags + message_type.
   int peek_len = TAO_SFP_MAGIC_NUMBER_LEN +2;
   char magic_number [TAO_SFP_MAGIC_NUMBER_LEN+1];
-  ssize_t const n =transport->recv (peek_buffer,
-                              peek_len,
-                              MSG_PEEK);
+  ssize_t const n =transport->recv (peek_buffer, peek_len, MSG_PEEK);
   ACE_OS::strncpy (magic_number,
                    peek_buffer,
                    TAO_SFP_MAGIC_NUMBER_LEN);

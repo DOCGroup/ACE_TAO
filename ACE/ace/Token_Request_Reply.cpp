@@ -69,9 +69,9 @@ ACE_Token_Request::decode ()
   // ':'
   // client_id_ plus '\0'
   size_t const data_size = ACE_TOKEN_REQUEST_HEADER_SIZE
-                     + ACE_OS::strlen (this->token_name_) + 1
-                     + ACE_OS::strlen (this->client_id_) + 1
-                     + 1;
+                           + ACE_OS::strlen (this->token_name_) + 1
+                           + ACE_OS::strlen (this->client_id_) + 1
+                           + 1;
 
   // Make sure the message was correctly received and framed.
   return this->length () == data_size ? 0 : -1;

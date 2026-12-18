@@ -332,8 +332,7 @@ DII_Cubit_Client::print_stats (char const *call_name,
       && this->error_count_ == 0)
     {
       // elapsed_time.real_time is in units of seconds.
-      double const calls_per_sec =
-        this->call_count_ / elapsed_time.real_time;
+      double const calls_per_sec = this->call_count_ / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\treal_time\t= %0.06f ms, \n\t"

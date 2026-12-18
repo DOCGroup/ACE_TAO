@@ -131,8 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      AMI_ChildHandler_var const reply_handler_object =
-        AMI_ChildHandler::_narrow (object_act.in ());
+      AMI_ChildHandler_var const reply_handler_object = AMI_ChildHandler::_narrow (object_act.in ());
 
       // Invoke the AMI parentMethod
       child->sendc_parentMethod (reply_handler_object.in ());

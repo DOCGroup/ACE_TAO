@@ -277,12 +277,7 @@ CDR_Test<T, H>::ttoh (T const & t, char* s)
   const unsigned char *const p =
     reinterpret_cast<const unsigned char*> (&t);
 
-  static char const digits[16] = {
-    '0', '1', '2', '3',
-    '4', '5', '6', '7',
-    '8', '9', 'a', 'b',
-    'c', 'd', 'e', 'f'
-  };
+  static char const digits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
 
   const unsigned char* q;
   for (q = p; q < p + H::size (); ++q)
@@ -381,8 +376,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
     int n;
     for (n = 0; n < niter; n++)
       {
-        size_t const size = H::size () * (dst_offset + total) +
-                      ACE_CDR::MAX_ALIGNMENT;
+        size_t const size = H::size () * (dst_offset + total) + ACE_CDR::MAX_ALIGNMENT;
         ACE_OutputCDR os (dstbuf, size);
 
         // This is intrusive...

@@ -103,9 +103,9 @@ ACE_Blob_Reader::send_request ()
 
   // Create a message to send to the server requesting retrieval of the file
   int const len = ACE_OS::sprintf (mesg, "%s %s %s",
-                             request_prefix_,
-                             ACE_TEXT_ALWAYS_CHAR (filename_),
-                             request_suffix_);
+                                   request_prefix_,
+                                   ACE_TEXT_ALWAYS_CHAR (filename_),
+                                   request_suffix_);
 
   // Send the message to server
   if (peer ().send_n (mesg, len) != len)
@@ -323,7 +323,8 @@ ACE_Blob_Writer::receive_reply ()
 
   // Receive the reply from the server
   size_t num_recvd {};
-  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd)); // reserve one byte to store the \0
+  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr,
+                                     std::addressof (num_recvd)); // reserve one byte to store the \0
   if (len == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);

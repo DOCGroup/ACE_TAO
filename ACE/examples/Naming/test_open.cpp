@@ -23,8 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
     port,
     nullptr
   };
-  int const m_argc =
-    sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
+  int const m_argc = sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
 
   name_options->parse_args (m_argc,
                             (ACE_TCHAR **) m_argv);

@@ -129,8 +129,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
               if (control_flow_factory != nullptr)
                 {
-                  TAO_AV_Connector * const control_connector =
-                    transport_factory->make_connector ();
+                  TAO_AV_Connector * const control_connector = transport_factory->make_connector ();
 
                   if (control_connector != nullptr)
                     {
@@ -388,8 +387,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
   }
 
   // make an acceptor
-  TAO_AV_Acceptor * const acceptor =
-    transport_factory->make_acceptor();
+  TAO_AV_Acceptor * const acceptor = transport_factory->make_acceptor();
 
   if (acceptor == nullptr)
   {

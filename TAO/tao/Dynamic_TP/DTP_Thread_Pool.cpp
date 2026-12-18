@@ -322,9 +322,7 @@ TAO_DTP_Thread_Pool::create_threads_i (size_t count)
 
   TAO_ORB_Core &orb_core = manager_.orb_core ();
 
-  long const flags =
-    thread_flags |
-    orb_core.orb_params ()->thread_creation_flags ();
+  long const flags = thread_flags | orb_core.orb_params ()->thread_creation_flags ();
 
   int default_priority {};
   int result {};

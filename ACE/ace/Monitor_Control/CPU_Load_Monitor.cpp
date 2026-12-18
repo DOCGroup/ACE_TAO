@@ -54,8 +54,7 @@ namespace ACE
 
 #if defined (ACE_LINUX)
       double const delta_idle = this->idle_ - this->prev_idle_;
-      double const total =
-        this->user_ + this->wait_ + this->kernel_ + this->idle_;
+      double const total = this->user_ + this->wait_ + this->kernel_ + this->idle_;
       double const delta_total = total - this->prev_total_;
 
       if (ACE::is_equal (delta_total, 0.0))

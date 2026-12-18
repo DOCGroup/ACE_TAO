@@ -49,8 +49,7 @@ create_os_monitor (char const* name = nullptr,
       ACE_VERSIONED_NAMESPACE_NAME::MC_ADMINMANAGER>::instance (
         "MC_ADMINMANAGER");
 
-  char const* const working_name =
-    (name == nullptr ? OS_MP_TYPE::default_name () : name);
+  char const* const working_name = (name == nullptr ? OS_MP_TYPE::default_name () : name);
 
   retval = mgr->admin ().monitor_point (working_name);
 

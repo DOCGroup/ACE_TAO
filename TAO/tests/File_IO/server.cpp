@@ -65,9 +65,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_HANDLE const handle = ACE_OS::open ("big.txt",
-                                    O_RDWR | O_CREAT,
-                                    ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const handle = ACE_OS::open ("big.txt", O_RDWR | O_CREAT, ACE_DEFAULT_FILE_PERMS);
 
   ACE_OS::lseek (handle, 1024*1024*10, SEEK_SET);
   ACE_OS::write (handle, "", 1);

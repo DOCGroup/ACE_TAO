@@ -163,8 +163,7 @@ Leader_Follower_Task::svc ()
           //
           // Record stats for this message.
           //
-          ACE_hrtime_t const latency_from_start_of_burst =
-            ACE_OS::gethrtime () - start_of_burst;
+          ACE_hrtime_t const latency_from_start_of_burst = ACE_OS::gethrtime () - start_of_burst;
           this->latency_stats_.sample (latency_from_start_of_burst);
 
           this->throughput_stats_.sample ();

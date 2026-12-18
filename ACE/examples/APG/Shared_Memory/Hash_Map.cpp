@@ -91,8 +91,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
   // Delete everything we processed.
   for (int j = 0; j < i ; j++)
     {
-      int const result = map->unbind (todelete[j],
-                                shmem_allocator);
+      int const result = map->unbind (todelete[j], shmem_allocator);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

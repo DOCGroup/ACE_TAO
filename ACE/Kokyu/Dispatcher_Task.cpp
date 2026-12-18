@@ -108,8 +108,7 @@ Dispatcher_Task::svc ()
 
       //ACE_DEBUG ((LM_DEBUG, "(%t) : next command got from queue\n"));
 
-      Dispatch_Queue_Item * const qitem =
-        dynamic_cast<Dispatch_Queue_Item*> (mb);
+      Dispatch_Queue_Item * const qitem = dynamic_cast<Dispatch_Queue_Item*> (mb);
 
       if (qitem == nullptr)
         {

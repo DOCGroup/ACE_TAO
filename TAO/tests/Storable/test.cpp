@@ -137,16 +137,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                   ACE_TEXT ("String read != num written.\n")));
                     }
 
-                  unsigned int const unsigned_int_read =
-                    savable.unsigned_int_get (read_index);
+                  unsigned int const unsigned_int_read = savable.unsigned_int_get (read_index);
                   if (unsigned_int_read != unsigned_int_write_value)
                     {
                       ACE_ERROR ((LM_ERROR,
                                   ACE_TEXT ("Int read != num written.\n")));
                     }
 
-                  int const bytes_read_size =
-                    savable.bytes_get (read_index, bytes_read);
+                  int const bytes_read_size = savable.bytes_get (read_index, bytes_read);
                   if (bytes_read_size != bytes_size)
                     {
                       ACE_ERROR ((LM_ERROR,

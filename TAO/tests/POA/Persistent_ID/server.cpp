@@ -231,14 +231,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      test_var const test =
-        test::_narrow (object.in ());
+      test_var const test = test::_narrow (object.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (test.in ());
 
-      int const write_result =
-        write_ior_to_file (ior.in ());
+      int const write_result = write_ior_to_file (ior.in ());
       if (write_result != 0)
       {
         return write_result;

@@ -199,8 +199,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   else
     {
       // Get the protocol hooks.
-      TAO_Protocols_Hooks * const protocol_hooks =
-        r.stub ()->orb_core ()->get_protocols_hooks ();
+      TAO_Protocols_Hooks * const protocol_hooks = r.stub ()->orb_core ()->get_protocols_hooks ();
 
       if (protocol_hooks != nullptr)
         {

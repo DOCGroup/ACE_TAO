@@ -73,11 +73,11 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   int reset_new_handle = this->reactor_->uses_event_associations ();
 
   int const result = this->acceptor ().accept (svc_handler->peer (), // stream
-                                         nullptr, // remote address
-                                         nullptr, // timeout
-                                         1, // restart
-                                         reset_new_handle  // reset new handler
-                                         );
+                                               nullptr, // remote address
+                                               nullptr, // timeout
+                                               1, // restart
+                                               reset_new_handle  // reset new handler
+                                               );
   if (result == 0)
     {
       if (debug)
@@ -204,8 +204,7 @@ cached_connect (STRATEGY_CONNECTOR &con,
   // Perform a blocking connect to the server using the Strategy
   // Connector with a connection caching strategy.
   Client_Svc_Handler *svc_handler {};
-  int const result = con.connect (svc_handler,
-                            remote_addr);
+  int const result = con.connect (svc_handler, remote_addr);
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

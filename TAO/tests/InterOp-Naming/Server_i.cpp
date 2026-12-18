@@ -92,9 +92,7 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
 {
   // Call the init of <TAO_ORB_Manager> to initialize the ORB and
   // create a child POA under the root POA.
-  int const result = this->orb_manager_.init_child_poa (argc,
-                                                  argv,
-                                                  "child_poa");
+  int const result = this->orb_manager_.init_child_poa (argc, argv, "child_poa");
 
   if (result == -1)
   {

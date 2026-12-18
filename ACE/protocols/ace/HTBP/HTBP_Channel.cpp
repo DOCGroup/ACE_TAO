@@ -53,10 +53,7 @@ ACE::HTBP::Channel::Channel (ACE_SOCK_Stream &s)
 {
 #if !defined (ACE_LACKS_TCP_NODELAY)
   int no_delay = 1;
-  int const result = this->ace_stream_.set_option (ACE_IPPROTO_TCP,
-                                             TCP_NODELAY,
-                                             (void *) &no_delay,
-                                             sizeof (no_delay));
+  int const result = this->ace_stream_.set_option (ACE_IPPROTO_TCP, TCP_NODELAY, (void *) &no_delay, sizeof (no_delay));
   if (result == -1)
   {
     ACE_DEBUG ((LM_DEBUG, "HTBP::Channel ctor(stream), %p\n", "set_option" ));
@@ -80,10 +77,7 @@ ACE::HTBP::Channel::Channel (ACE_HANDLE h)
 {
 #if !defined (ACE_LACKS_TCP_NODELAY)
   int no_delay = 1;
-  int const result = this->ace_stream_.set_option (ACE_IPPROTO_TCP,
-                                             TCP_NODELAY,
-                                             (void *) &no_delay,
-                                             sizeof (no_delay));
+  int const result = this->ace_stream_.set_option (ACE_IPPROTO_TCP, TCP_NODELAY, (void *) &no_delay, sizeof (no_delay));
   if (result == -1)
   {
     ACE_DEBUG ((LM_DEBUG, "HTBP::Channel(handle) ctor, %p\n", "set_option" ));
@@ -439,8 +433,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
       std::unique_ptr<iovec[]> guard (iov2);
       for (int i = 0; i < iovcnt; i++)
         {
-          size_t const n = (std::min) ((size_t) iov[i].iov_len ,
-                              (size_t) this->leftovers_.length());
+          size_t const n = (std::min) ((size_t) iov[i].iov_len , (size_t) this->leftovers_.length());
           if (n > 0)
             {
               std::memcpy (iov[i].iov_base,this->leftovers_.rd_ptr(), n);
