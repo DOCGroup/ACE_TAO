@@ -8,6 +8,8 @@
 #include "tao/TSS_Resources.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+#include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -42,9 +44,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           guid.length (sizeof(size_t));
 
           size_t temp = ++TAO_RTScheduler_Current::guid_counter;
-          ACE_OS::memcpy (guid.get_buffer (),
-                          &temp,
-                          sizeof(size_t));
+          std::memcpy (guid.get_buffer (), &temp, sizeof(size_t));
 
           size_t id;
           ACE_OS::memcpy (&id,
@@ -298,7 +298,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
 
   RTScheduling::Current::IdType_var guid_var;
-  char *name = nullptr;
+  CORBA::String_var name;
   CORBA::Policy_var sched_param = nullptr;
   CORBA::Policy_var implicit_sched_param = nullptr;
 
@@ -312,17 +312,19 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
                              ENOMEM),
                            CORBA::COMPLETED_NO));
 
+  std::unique_ptr<TAO_RTScheduler_Current_i> current_guard (new_current);
+
   // Scheduler retrieves scheduling parameters
   // from request and populates the out
   // parameters.
   RTScheduling::Scheduler_var scheduler = new_current->scheduler();
   scheduler->receive_request (ri,
                               guid_var.out (),
-                              name,
+                              name.out (),
                               sched_param.out (),
                               implicit_sched_param.out ());
 
-  if (guid_var->length () == 0)
+  if (guid_var.ptr () == nullptr || guid_var->length () != sizeof (size_t))
     {
       TAOLIB_ERROR ((LM_ERROR,
                   "The scheduler MUST retrieve and return the "
@@ -331,14 +333,10 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
   RTScheduling::Current::IdType guid;
   guid.length (sizeof (size_t));
-  ACE_OS::memcpy (guid.get_buffer (),
-                  guid_var->get_buffer (),
-                  sizeof (size_t));
+  std::memcpy (guid.get_buffer (), guid_var->get_buffer (), sizeof (size_t));
 
   size_t id;
-  ACE_OS::memcpy (&id,
-                  guid.get_buffer (),
-                  guid.length ());
+  std::memcpy (&id, guid.get_buffer (), guid.length ());
 
   if (TAO_debug_level > 0)
     {
@@ -361,7 +359,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   // Create new temporary current. Note that the new <sched_param> is
   // the current <implicit_sched_param> and there is no segment name.
   new_current->id (guid);
-  new_current->name (name);
+  new_current->name (name.in ());
   new_current->scheduling_parameter (sched_param.in ());
   new_current->implicit_scheduling_parameter (implicit_sched_param.in ());
   new_current->DT (dt.in ());
@@ -372,6 +370,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   TAO_TSS_Resources *tss = TAO_TSS_Resources::instance ();
 
   tss->rtscheduler_previous_current_impl_ = this->current_->implementation (new_current);
+  current_guard.release ();
 }
 
 void
