@@ -154,15 +154,17 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
                                            CORBA::Policy_out /*sched_param*/,
                                            CORBA::Policy_out /*implicit_sched_param*/)
 {
-  IOP::ServiceContext* serv_cxt =
+  IOP::ServiceContext_var serv_cxt =
     request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
 
   if (serv_cxt != 0)
     {
-      size_t gu_id;
-      ACE_OS::memcpy (&gu_id,
-                      serv_cxt->context_data.get_buffer (),
-                      serv_cxt->context_data.length ());
+      size_t gu_id {};
+      if (serv_cxt->context_data.length () != sizeof (gu_id))
+        {
+          throw CORBA::MARSHAL ();
+        }
+      std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
 
       ACE_TCHAR msg [BUFSIZ];
       ACE_OS::sprintf (msg,
