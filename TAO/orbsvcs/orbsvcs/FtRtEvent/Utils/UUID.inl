@@ -1,3 +1,5 @@
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO_FtRt
 {
@@ -17,7 +19,7 @@ UUID::UUID(int)
 ACE_INLINE
 UUID::UUID(unsigned char const* id)
 {
-  ACE_OS::memcpy(rep_.uuid, id, 16);
+  std::memcpy(rep_.uuid, id, 16);
 }
 
 ACE_INLINE
@@ -41,7 +43,7 @@ bool UUID::is_valid() const
 ACE_INLINE
 void UUID::to_binary(unsigned char *binary_rep) const
 {
-  ACE_OS::memcpy(binary_rep, rep_.uuid, 16);
+  std::memcpy(binary_rep, rep_.uuid, 16);
 }
 
 ACE_INLINE

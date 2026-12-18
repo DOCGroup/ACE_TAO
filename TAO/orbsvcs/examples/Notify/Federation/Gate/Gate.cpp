@@ -219,7 +219,7 @@ push_structured_event (StructuredEvent const& e)
          mb != nullptr;
          mb = mb->cont ())
     {
-      ACE_OS::memcpy (buf, mb->rd_ptr (), mb->length ());
+      std::memcpy (buf, mb->rd_ptr (), mb->length ());
       buf += mb->length ();
     }
   }

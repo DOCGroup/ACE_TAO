@@ -6,6 +6,7 @@
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_ctype.h"
+#include <cstring>
 #include <memory>
 
 // Initialize all the static member vars.
@@ -93,12 +94,8 @@ Multicast_Manager::get_next_host_addr (in_addr &host_addr)
         }
 
       Multicast_Manager::received_host_count++;
-      ACE_OS::memcpy (std::addressof (host_addr),
-                      hp->h_addr,
-                      sizeof host_addr);
-      ACE_OS::memcpy (std::addressof (Multicast_Manager::current_ptr->host_addr),
-                      hp->h_addr,
-                      sizeof host_addr);
+      std::memcpy (std::addressof (host_addr), hp->h_addr, sizeof host_addr);
+      std::memcpy (std::addressof (Multicast_Manager::current_ptr->host_addr), hp->h_addr, sizeof host_addr);
       return 1;
     }
 
@@ -137,7 +134,7 @@ Multicast_Manager::get_host_entry (char const *host)
     }
 
 
-  return hp == 0 ? 0 : static_cast<hostent *> (ACE_OS::memcpy (std::addressof (host_entry), hp, sizeof *hp));
+  return hp == 0 ? 0 : static_cast<hostent *> (std::memcpy (std::addressof (host_entry), hp, sizeof *hp));
 }
 
 // Adds an additional new host to the list of host machines.
