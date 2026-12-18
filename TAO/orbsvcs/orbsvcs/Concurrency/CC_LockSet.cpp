@@ -4,7 +4,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
+#include "ace/CORBA_macros.h"
 #include "orbsvcs/Concurrency/CC_LockSet.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -206,7 +206,7 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
 bool
 CC_LockSet::lock_i (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
+  ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
   // If the lock is not compatible with the locks we hold allready or
   // there is lock requests in the queue we cannot grant the lock and
   // thus we queue the request. Otherwise update the lock count.
@@ -250,7 +250,7 @@ bool
 CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
                           CC_LockModeEnum lm_new)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
+  ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
   // If the new mode is compatible with the modes we hold we change
   // the counts for the two locks. If not we must queue the new
   // request. We can decrement the count for the old mode without

@@ -1335,7 +1335,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
   // Allocate memory for the out parameter.
   ACE_NEW_RETURN (property_modes,
                   CosPropertyService::PropertyModes,
-                  true);
+                  false);
 
   // Validate the length of names sequence.
   CORBA::ULong sequence_length = property_names.length ();
