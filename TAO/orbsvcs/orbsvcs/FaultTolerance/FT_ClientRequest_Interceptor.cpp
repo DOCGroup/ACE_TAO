@@ -227,7 +227,7 @@ namespace TAO
           // We send the whole tagged component as a service context.
           sc.context_data.length (tp->component_data.length ());
           CORBA::Octet *sc_buf = sc.context_data.get_buffer ();
-          ACE_OS::memcpy (sc_buf, tp->component_data.get_buffer (), tp->component_data.length ());
+          std::memcpy (sc_buf, tp->component_data.get_buffer (), tp->component_data.length ());
         }
       else
         {
@@ -270,7 +270,7 @@ namespace TAO
             i != nullptr;
             i = i->cont ())
           {
-            ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
+            std::memcpy (buf, i->rd_ptr (), i->length ());
             buf += i->length ();
           }
         }
@@ -348,7 +348,7 @@ namespace TAO
         i != nullptr;
         i = i->cont ())
       {
-        ACE_OS::memcpy (buf, i->rd_ptr (), i->length ());
+        std::memcpy (buf, i->rd_ptr (), i->length ());
         buf += i->length ();
       }
 

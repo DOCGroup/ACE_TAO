@@ -6,6 +6,8 @@
 #include "tao/TSS_Resources.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_errno.h"
+#include <algorithm>
+#include <cstring>
 #include <memory>
 #include "ace/OS_NS_string.h"
 
@@ -318,9 +320,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
       //Generate GUID
       size_t temp = ++TAO_RTScheduler_Current::guid_counter;
       this->guid_.length (sizeof(size_t));
-      ACE_OS::memcpy (this->guid_.get_buffer (),
-                      &temp,
-                      sizeof(size_t));
+      std::memcpy (this->guid_.get_buffer (), &temp, sizeof(size_t));
 
       size_t guid;
       ACE_OS::memcpy (&guid,
@@ -663,9 +663,11 @@ void
 TAO_RTScheduler_Current_i::cancel_thread ()
 {
   size_t guid {};
-  ACE_OS::memcpy (&guid,
-                  this->guid_.get_buffer (),
-                  this->guid_.length ());
+  size_t const length = (std::min) (sizeof (guid), static_cast<size_t> (this->guid_.length ()));
+  if (length != 0)
+    {
+      std::memcpy (&guid, this->guid_.get_buffer (), length);
+    }
 
   TAOLIB_DEBUG ((LM_DEBUG,
               "Distributable Thread - %d is cancelled\n",
