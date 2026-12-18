@@ -55,8 +55,6 @@ private:
 
   /// Hold the pool of name pool_name_
   pool_t *pool_t_ {};
-
-  void operator= (const Grid_Factory_i &);
 };
 
 

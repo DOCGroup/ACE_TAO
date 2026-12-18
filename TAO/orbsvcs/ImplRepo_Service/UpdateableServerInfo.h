@@ -63,8 +63,6 @@ public:
   bool null() const;
 
 private:
-  const UpdateableServerInfo& operator=(const UpdateableServerInfo& );
-
   /// The repo
   Repository_Ptr repo_;
 

@@ -90,8 +90,6 @@ public:
   CORBA::ULong num_policies () const;
 
 private:
-  TAO_Policy_Set & operator= (TAO_Policy_Set const&);
-
   /// Remove and destroy all the policy objects owned by this policy
   /// manager.
   void cleanup_i ();

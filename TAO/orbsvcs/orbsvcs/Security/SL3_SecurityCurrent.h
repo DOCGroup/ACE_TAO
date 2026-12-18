@@ -99,8 +99,6 @@ namespace TAO
     public:
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
-      void operator= (SecurityCurrent const &) = delete;
-      void operator= (SecurityCurrent &&) = delete;
 
     private:
       /// Thread-specific storage slot assigned to this object.

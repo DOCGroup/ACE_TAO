@@ -45,8 +45,6 @@ public:
 
 private:
   T *& ptr_;
-  // Assignment from T_var not allowed.
-  void operator= (const T_var &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
