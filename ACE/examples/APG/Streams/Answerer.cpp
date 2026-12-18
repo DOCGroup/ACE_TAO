@@ -72,7 +72,7 @@ protected:
     ACE_FILE_Addr outgoing_message =
       this->get_outgoing_message (message);
 
-    int pmrv =
+    int const pmrv =
       message->recorder ()->play_message (outgoing_message);
     if (pmrv < 0)
       {

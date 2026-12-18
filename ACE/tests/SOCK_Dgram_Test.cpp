@@ -140,7 +140,7 @@ client (void *arg)
       iov[0].iov_base = reinterpret_cast<char *> (buf);
       iov[0].iov_len = sizeof buf;
 
-      ssize_t rcv_cnt = cli_dgram.recv (iov,
+      ssize_t const rcv_cnt = cli_dgram.recv (iov,
                                         1,
                                         peer_addr,
                                         0,
@@ -166,7 +166,7 @@ client (void *arg)
       else
         {
           // recv() ok, check data, 'from', and 'to' address
-          size_t rcv_siz = static_cast<size_t> (rcv_cnt);
+          size_t const rcv_siz = static_cast<size_t> (rcv_cnt);
           if (rcv_siz != sizeof (TEST_DATA))
             {
               ACE_ERROR ((LM_ERROR,
@@ -227,7 +227,7 @@ server (void *arg)
   else
     {
       // recv() ok, check data and 'from' address
-      size_t rcv_siz = static_cast<size_t> (rcv_cnt);
+      size_t const rcv_siz = static_cast<size_t> (rcv_cnt);
       if (rcv_siz != sizeof (TEST_DATA))
         {
           ACE_ERROR ((LM_ERROR,

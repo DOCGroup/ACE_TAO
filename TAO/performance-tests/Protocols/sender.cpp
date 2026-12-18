@@ -422,10 +422,10 @@ Worker::print_stats ()
     }
   else
     {
-      ACE_hrtime_t elapsed_time =
+      ACE_hrtime_t const elapsed_time =
         this->test_end_ - this->test_start_;
 
-      double seconds =
+      double const seconds =
         to_seconds (elapsed_time, gsf);
 
       ACE_hrtime_t bits = iterations;
@@ -627,7 +627,7 @@ Worker::run ()
       if (test_type == PACED ||
           test_type == LATENCY)
         {
-          ACE_hrtime_t time_after_call =
+          ACE_hrtime_t const time_after_call =
             ACE_OS::gethrtime ();
 
           if (test_type == LATENCY)
@@ -698,7 +698,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
 
-      int parse_args_result =
+      int const parse_args_result =
         parse_args (argc, argv);
       if (parse_args_result != 0)
       {

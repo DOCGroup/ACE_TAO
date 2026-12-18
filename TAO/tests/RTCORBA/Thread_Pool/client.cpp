@@ -78,7 +78,7 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      test_var test =
+      test_var const test =
         test::_narrow (object.in ());
 
       object =
@@ -90,7 +90,7 @@ Task::svc ()
       // We need to set the client thread CORBA priority
       current->the_priority (get_implicit_thread_CORBA_priority (this->orb_.in ()));
 
-      pid_t pid =
+      pid_t const pid =
         ACE_OS::getpid ();
 
       for (int i = 0; i != iterations; ++i)
@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();

@@ -95,7 +95,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
+      Simple_Server_var const server =
         Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -137,7 +137,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         server->_set_policy_overrides (policy_list,
                                        CORBA::SET_OVERRIDE);
 
-      Simple_Server_var timeout_server =
+      Simple_Server_var const timeout_server =
         Simple_Server::_narrow (object.in ());
 
       policy_list[0]->destroy ();

@@ -347,7 +347,7 @@ Sender::Sender ()
     transmit_file_done_ (0)
 {
   // Moment of inspiration... :-)
-  static char const *data = "Welcome to Irfan World! Irfan RULES here !!\n";
+  static char const * const data = "Welcome to Irfan World! Irfan RULES here !!\n";
   this->welcome_message_.init (data,
                                std::strlen (data));
   this->welcome_message_.wr_ptr (std::strlen (data));
@@ -439,7 +439,7 @@ int
 Sender::transmit_file ()
 {
   // Open file (in SEQUENTIAL_SCAN mode)
-  ACE_HANDLE file_handle =
+  ACE_HANDLE const file_handle =
     ACE_OS::open (file, GENERIC_READ | FILE_FLAG_SEQUENTIAL_SCAN);
   if (file_handle == ACE_INVALID_HANDLE)
     {
@@ -605,7 +605,7 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   if (result.success ())
     {
       // Partial write to socket
-      int unsent_data =
+      int const unsent_data =
         ACE_Utils::truncate_cast<int> (
           result.bytes_to_write () - result.bytes_transferred ());
 

@@ -343,10 +343,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // generated file, but in the future we may just use the
       // "logical" priorities and define the mapping to OS
       // priorities at run-time.
-      int min_os_priority =
+      int const min_os_priority =
         ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,
                                         ACE_SCOPE_THREAD);
-      int max_os_priority =
+      int const max_os_priority =
         ACE_Sched_Params::priority_max (ACE_SCHED_FIFO,
                                         ACE_SCOPE_THREAD);
       scheduler->compute_scheduling (min_os_priority,

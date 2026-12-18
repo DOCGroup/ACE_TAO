@@ -67,7 +67,7 @@ public:
 
     for (;; mblk.crunch ()) {
       // Read as much as will fit in the message block.
-      ssize_t bytes_read = logfile_.recv (mblk.wr_ptr (),
+      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (),
                                           mblk.space ());
       if (bytes_read <= 0)
       {
@@ -88,14 +88,14 @@ public:
       // extract what's needed, crunch the block to move all remaining
       // data to the beginning and read more from the file.
       for (;;) {
-        size_t name_len = ACE_OS::strnlen
+        size_t const name_len = ACE_OS::strnlen
                              (mblk.rd_ptr (), mblk.length ());
         if (name_len == mblk.length ())
         {
           break;
         }
 
-        char *name_p = mblk.rd_ptr ();
+        char * const name_p = mblk.rd_ptr ();
         ACE_Message_Block *rec, *head, *temp;
         ACE_NEW_RETURN
           (head, ACE_Message_Block (name_len, MB_CLIENT), 0);
@@ -259,7 +259,7 @@ public:
       for (ACE_Message_Block *temp = mblk;
            temp != nullptr;
            temp = temp->cont ()) {
-        int mb_type =
+        int const mb_type =
           temp->msg_type () - ACE_Message_Block::MB_USER;
         (*format_[mb_type])(temp);
       }

@@ -30,7 +30,7 @@ TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (ACE_CString const &name,
                     CORBA::NO_MEMORY ());
 
 
-  TAO_CSD_Strategy_Repository *repo =
+  TAO_CSD_Strategy_Repository * const repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance ("TAO_CSD_Strategy_Repository");
 
   if (repo == nullptr)

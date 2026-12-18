@@ -67,7 +67,7 @@ client (void *arg)
   // Test Bug 3606
   ACE_Time_Value const def_timeout (ACE_DEFAULT_TIMEOUT);
   ACE_Time_Value tv (def_timeout);
-  int result = ACE::handle_ready (cli_stream.get_handle (), std::addressof (tv),
+  int const result = ACE::handle_ready (cli_stream.get_handle (), std::addressof (tv),
                                   true, // read_ready
                                   true, // write_ready
                                   false);

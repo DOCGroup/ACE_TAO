@@ -213,7 +213,7 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
 
       // make_cubit takes a char* arg that it doesn't use, but we must
       // still include it in the request.
-      char const * dummy = "";
+      char const * const dummy = "";
 
       mc_req->add_in_arg () <<= dummy;
 
@@ -332,7 +332,7 @@ DII_Cubit_Client::print_stats (char const *call_name,
       && this->error_count_ == 0)
     {
       // elapsed_time.real_time is in units of seconds.
-      double calls_per_sec =
+      double const calls_per_sec =
         this->call_count_ / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,

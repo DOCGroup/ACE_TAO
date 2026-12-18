@@ -63,7 +63,7 @@ ACE_Service_Repository::instance (ACE_Service_Repository *s)
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
                             *ACE_Static_Object_Lock::instance (), nullptr));
 
-  ACE_Service_Repository *t = ACE_Service_Repository::svc_rep_;
+  ACE_Service_Repository * const t = ACE_Service_Repository::svc_rep_;
   // We can't safely delete it since we don't know who created it!
   ACE_Service_Repository::delete_svc_rep_ = false;
 
@@ -125,7 +125,7 @@ ACE_Service_Repository::fini ()
   {
     for (size_t i = this->service_array_.size (); i-- != 0;)
     {
-      ACE_Service_Type *s =
+      ACE_Service_Type * const s =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
       if (s == nullptr)
         {
@@ -143,7 +143,7 @@ ACE_Service_Repository::fini ()
   for (size_t i = this->service_array_.size (); i-- != 0;)
   {
     // <fini> the services in reverse order.
-    ACE_Service_Type *s =
+    ACE_Service_Type * const s =
       const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
     if (s != nullptr &&
@@ -175,7 +175,7 @@ ACE_Service_Repository::fini ()
   for (size_t i = this->service_array_.size (); i-- != 0;)
   {
     // <fini> the services in reverse order.
-    ACE_Service_Type *s =
+    ACE_Service_Type * const s =
       const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
     if (s != nullptr &&
@@ -225,7 +225,7 @@ ACE_Service_Repository::close ()
   for (size_t i = this->service_array_.size(); i-- != 0; )
     {
       // Delete services in reverse order.
-      ACE_Service_Type *s =
+      ACE_Service_Type * const s =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
 #ifndef ACE_NLOGGING
@@ -328,14 +328,14 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 int
 ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
-  ACE_SHLIB_HANDLE new_handle = adll.get_handle (0);
+  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (0);
 
   for (size_t i = begin; i < end; i++)
     {
-      ACE_Service_Type *type =
+      ACE_Service_Type * const type =
         const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
-      ACE_SHLIB_HANDLE old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
+      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
                                                 : type->dll ().get_handle (0);
 
 #ifndef ACE_NLOGGING

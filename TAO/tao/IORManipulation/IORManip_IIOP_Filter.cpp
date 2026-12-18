@@ -97,7 +97,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
             // Set the main endpoint on the profile
             if (i == 0)
               {
-                TAO_IIOP_Endpoint* ep = dynamic_cast<TAO_IIOP_Endpoint*> (
+                TAO_IIOP_Endpoint* const ep = dynamic_cast<TAO_IIOP_Endpoint*> (
                                           new_profile->endpoint ());
                 if (ep == nullptr)
                   {

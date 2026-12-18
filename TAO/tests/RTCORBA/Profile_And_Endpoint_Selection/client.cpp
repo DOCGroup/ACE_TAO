@@ -265,7 +265,7 @@ Client::priority_invocations (int debug)
                                        priorities[i]),
                         CORBA::NO_MEMORY ());
 
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -296,7 +296,7 @@ Client::set_client_protocols_policies (int debug)
 {
   CORBA::PolicyList policies;
 
-  int result =
+  int const result =
     get_protocols ("client",
                    protocols_file,
                    this->rt_orb_.in (),
@@ -319,7 +319,7 @@ Client::set_priority_bands (int debug)
 {
   CORBA::PolicyList policies;
 
-  int result =
+  int const result =
     get_priority_bands ("client",
                         bands_file,
                         this->rt_orb_.in (),
@@ -480,7 +480,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int parse_args_result =
+      int const parse_args_result =
         parse_args (argc, argv);
       if (parse_args_result != 0)
       {
@@ -502,7 +502,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();

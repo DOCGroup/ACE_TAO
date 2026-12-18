@@ -332,7 +332,7 @@ ACE_SOCK_Dgram_Bcast::send (void const *buf,
     {
       temp->bcast_addr_.set_port_number (port_number);
 
-      ssize_t bytes_sent = ACE_SOCK_Dgram::send (buf,
+      ssize_t const bytes_sent = ACE_SOCK_Dgram::send (buf,
                                                  n,
                                                  temp->bcast_addr_,
                                                  flags);

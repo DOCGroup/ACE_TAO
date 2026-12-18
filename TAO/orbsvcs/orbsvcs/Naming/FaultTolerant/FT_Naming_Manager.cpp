@@ -184,7 +184,7 @@ TAO_FT_Naming_Manager::get_object_group_ref_from_name (char const * group_name)
 TAO_FT_Naming_Manager::groups (::FT_Naming::LoadBalancingStrategyValue target_strategy)
 {
   PortableGroup::ObjectGroups_var all_groups = this->group_factory_.all_groups ();
-  int num_groups = all_groups->length ();
+  int const num_groups = all_groups->length ();
 
   ::FT_Naming::GroupNames* group_names;
   ACE_NEW_THROW_EX (

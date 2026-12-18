@@ -42,7 +42,7 @@ run_main (int, ACE_TCHAR *[])
   int result = 0;
 
   std::unique_ptr<ACE_Reactor> reactor(new ACE_Reactor(new ACE_Select_Reactor, true));
-  ACE_Event_Handler_var v =
+  ACE_Event_Handler_var const v =
     ACE::make_event_handler<Simple_Handler> (reactor.get());
 
   ACE_Event_Handler::Reference_Count pre_notify_count =

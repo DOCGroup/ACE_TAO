@@ -139,7 +139,7 @@ int Worker::process_cmd ()
       }
       return -1;
     }
-  Command* cmd = dynamic_cast <Command*> (mb);
+  Command* const cmd = dynamic_cast <Command*> (mb);
   ACE_ASSERT (cmd != nullptr);
   cmd->execute (this);
   cmd->release ();
@@ -378,7 +378,7 @@ public:
                     elt_count_, clt_count_, leader_available_));
       }
     TAO_Leader_Follower &leader_follower = orb_core_->leader_follower ();
-    TAO_ORB_Core_TSS_Resources* tss = orb_core_->get_tss_resources ();
+    TAO_ORB_Core_TSS_Resources* const tss = orb_core_->get_tss_resources ();
     TSS_ASSERT (tss, leader_follower,
                 elt_count_, clt_count_, leader_available_);
     return 0;
@@ -513,7 +513,7 @@ private:
 void synch_with_worker (Worker &worker)
 {
   // The command is shared by this thread and the worker; its reference count tracks both lifetimes.
-  Cond_Signal* cond = new Cond_Signal;
+  Cond_Signal* const cond = new Cond_Signal;
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, guard, cond->lock ());
     worker.put (cond);
@@ -528,7 +528,7 @@ void Test_1 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources* const tss = orb_core->get_tss_resources ();
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #1 - Simple Event Loop call\n")));
@@ -550,7 +550,7 @@ void Test_2 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources* const tss = orb_core->get_tss_resources ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #2 - 2 nested Event Loop calls\n")));
 
@@ -578,7 +578,7 @@ void Test_3 (TAO_ORB_Core* orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
-  TAO_ORB_Core_TSS_Resources* tss = orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources* const tss = orb_core->get_tss_resources ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TEST #3 - 2 nested Event Loop calls with set_upcall_thread\n")));
 
@@ -1090,7 +1090,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Make sure the reactor is initialised in the leader_follower
-      ACE_Reactor* reactor = orb->orb_core ()->leader_follower ().reactor ();
+      ACE_Reactor* const reactor = orb->orb_core ()->leader_follower ().reactor ();
       TEST_ASSERT ((reactor != nullptr));
 
       // Ready to go

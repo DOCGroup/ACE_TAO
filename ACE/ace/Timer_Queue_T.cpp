@@ -359,7 +359,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recompute_next_abs_inte
       // modulo arithmetic accomodates the likely case that
       // the current time doesn't fall precisely on a timer
       // firing interval.
-      ACE_UINT64 new_timer_usec =
+      ACE_UINT64 const new_timer_usec =
         interval_usec - (old_diff_usec % interval_usec);
 
       // Compute the absolute time in the future when this

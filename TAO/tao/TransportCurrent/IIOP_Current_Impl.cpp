@@ -19,13 +19,13 @@ namespace TAO
     IIOP_Current_Impl::handler ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      TAO_Transport const* t = this->transport ();
+      TAO_Transport const* const t = this->transport ();
       if (t == nullptr)
       {
         throw NoContext ();
       }
 
-      TAO_Connection_Handler *ch = const_cast<TAO_Transport*>(t)->connection_handler ();
+      TAO_Connection_Handler * const ch = const_cast<TAO_Transport*>(t)->connection_handler ();
       if (ch == nullptr)
       {
         throw NoContext ();
@@ -33,7 +33,7 @@ namespace TAO
 
       // Make sure that this connection handler is for IIOP.  This
       // implementation is not intended to operate under SSLIOP.
-      TAO_IIOP_Connection_Handler* iiop_ch =
+      TAO_IIOP_Connection_Handler* const iiop_ch =
         dynamic_cast <TAO_IIOP_Connection_Handler*> (ch);
       if (iiop_ch == nullptr)
       {
@@ -85,7 +85,7 @@ namespace TAO
     IIOP_Current_Impl::remote_port ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      TAO_IIOP_Connection_Handler *iiopch =
+      TAO_IIOP_Connection_Handler * const iiopch =
         this->handler ();
 
       ACE_INET_Addr a;
@@ -101,7 +101,7 @@ namespace TAO
     IIOP_Current_Impl::remote_host ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      TAO_IIOP_Connection_Handler *iiopch =
+      TAO_IIOP_Connection_Handler * const iiopch =
         this->handler ();
 
       ACE_INET_Addr a;
@@ -117,7 +117,7 @@ namespace TAO
     IIOP_Current_Impl::local_port ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      TAO_IIOP_Connection_Handler *iiopch =
+      TAO_IIOP_Connection_Handler * const iiopch =
         this->handler ();
 
       ACE_INET_Addr a;
@@ -133,7 +133,7 @@ namespace TAO
     IIOP_Current_Impl::local_host ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      TAO_IIOP_Connection_Handler *iiopch =
+      TAO_IIOP_Connection_Handler * const iiopch =
         this->handler ();
 
       ACE_INET_Addr a;

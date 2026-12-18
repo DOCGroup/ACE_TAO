@@ -237,7 +237,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
                   svc_handler->get_handle ()));
     }
 
-  TAO_Transport *transport = svc_handler->transport ();
+  TAO_Transport * const transport = svc_handler->transport ();
 
   // In case of errors transport is zero
   if (transport == nullptr)

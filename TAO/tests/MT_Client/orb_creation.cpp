@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
+      Simple_Server_var const server =
         Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -137,7 +137,7 @@ Client::svc ()
           CORBA::Object_var object =
             orb->string_to_object (this->ior_);
 
-          Simple_Server_var server =
+          Simple_Server_var const server =
             Simple_Server::_narrow (object.in ());
 
           if (CORBA::is_nil (server.in ()))

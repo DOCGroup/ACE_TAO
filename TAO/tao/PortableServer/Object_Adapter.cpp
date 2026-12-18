@@ -1045,7 +1045,7 @@ TAO_Object_Adapter::No_Hint_Strategy::bind_persistent_poa (
   TAO_Root_POA *poa,
   poa_name_out system_name)
 {
-  int result =
+  int const result =
     this->object_adapter_->persistent_poa_name_map_->bind (folded_name, poa);
   if (result == 0)
     {

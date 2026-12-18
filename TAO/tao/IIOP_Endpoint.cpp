@@ -272,7 +272,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
           return candidate;
         }
       ACE_INET_Addr const &addr = candidate->object_addr ();
-      bool allowed = addr.get_type () == AF_INET6 &&
+      bool const allowed = addr.get_type () == AF_INET6 &&
         !addr.is_ipv4_mapped_ipv6 ();
 
       return allowed ? candidate :
@@ -292,7 +292,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
         }
 
       ACE_INET_Addr const &addr = candidate->object_addr ();
-      bool really_ipv6 = addr.get_type () == AF_INET6 &&
+      bool const really_ipv6 = addr.get_type () == AF_INET6 &&
                          !addr.is_ipv4_mapped_ipv6 ();
       return (want_ipv6 == really_ipv6) ? candidate :
         candidate->next_filtered_i(root, ipv6_only, prefer_ipv6, want_ipv6);
@@ -502,7 +502,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
         {
           wild_local = csvPreferred.substr (assign + 1, comma - assign - 1);
         }
-      ACE_CString wild_remote = csvPreferred.substr (index, assign - index);
+      ACE_CString const wild_remote = csvPreferred.substr (index, assign - index);
       index = comma + 1;
 
       // For now, we just try to match against the host literally. In

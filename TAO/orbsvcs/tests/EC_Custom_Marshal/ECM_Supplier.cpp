@@ -83,7 +83,7 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
             }
         }
 
-      int min_priority =
+      int const min_priority =
         ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
       // Enable FIFO scheduling
 
@@ -226,7 +226,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
         ACE_ERROR ((LM_ERROR, "Problem marshalling C++ data\n"));
       }
 
-      ACE_Message_Block const* mb = cdr.begin ();
+      ACE_Message_Block const* const mb = cdr.begin ();
       // NOTE: total_length () return the length of the complete
       // chain.
       CORBA::ULong mblen = cdr.total_length ();

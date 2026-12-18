@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
-      TAO_DTP_Thread_Pool *pool =
+      TAO_DTP_Thread_Pool * const pool =
         static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
       if (pool == nullptr)

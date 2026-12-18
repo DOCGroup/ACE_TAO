@@ -54,7 +54,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
 {
   ACE_TCHAR buffer[BUFSIZ];
   ACE_TCHAR len {};
-  ssize_t result = this->peer ().recv (&len, sizeof (ACE_TCHAR));
+  ssize_t const result = this->peer ().recv (&len, sizeof (ACE_TCHAR));
 
   if (result > 0
       && this->peer ().recv_n (buffer, len * sizeof (ACE_TCHAR))
@@ -120,7 +120,7 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Running the event loop\n")));
 
-    int result =
+    int const result =
       ACE_Reactor::instance ()->run_reactor_event_loop
         (&reactor_event_hook);
 
@@ -154,7 +154,7 @@ class Client : public ACE_Task_Base
     int svc () override
     {
       ACE_OS::sleep (3);
-      ACE_TCHAR const *msg =
+      ACE_TCHAR const * const msg =
         ACE_TEXT ("Message from Connection worker");
 
       ACE_TCHAR buf [BUFSIZ];
@@ -176,7 +176,7 @@ class Client : public ACE_Task_Base
       ACE_SOCK_Stream stream;
       ACE_SOCK_Connector connect;
       ACE_Time_Value delay (0, req_delay);
-      size_t len = * reinterpret_cast<ACE_TCHAR *> (arg);
+      size_t const len = * reinterpret_cast<ACE_TCHAR *> (arg);
 
       for (size_t i = 0 ; i < cli_conn_no; i++)
         {
@@ -222,7 +222,7 @@ class Client : public ACE_Task_Base
                       ACE_TEXT ("connect")));
         }
 
-      ACE_TCHAR const *sbuf = ACE_TEXT ("\011shutdown");
+      ACE_TCHAR const * const sbuf = ACE_TEXT ("\011shutdown");
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("shutdown stream handle = %H\n"),

@@ -605,7 +605,7 @@ client (void *arg)
       // the call to ACE_OS::strrchr ().
       buf [bytes_read] = '\0';
 
-      size_t count = ACE_OS::atoi (ACE_OS::strrchr (ACE_TEXT_CHAR_TO_TCHAR (buf),
+      size_t const count = ACE_OS::atoi (ACE_OS::strrchr (ACE_TEXT_CHAR_TO_TCHAR (buf),
                                                     ACE_TEXT (' ')));
 
       ACE_DEBUG ((LM_DEBUG,
@@ -701,7 +701,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #if !defined (ACE_LACKS_FORK)
       // We're running the client and serve as separate processes.
-      pid_t pid = ACE::fork (ACE_TEXT ("child"),
+      pid_t const pid = ACE::fork (ACE_TEXT ("child"),
                              1); // Avoid zombies.
 
       switch (pid)

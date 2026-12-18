@@ -216,7 +216,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
     ORBSVCS_DEBUG ((LM_DEBUG,"Reading simple frame\n"));
   }
   // Check to see what the length of the message is.
-  int byte_order = frame_header.flags & 0x1;
+  int const byte_order = frame_header.flags & 0x1;
   int message_len = frame_header.message_size;
 
 //       ACE_NEW_RETURN (message_block,
@@ -731,7 +731,7 @@ TAO_SFP_Base::peek_message_type (TAO_AV_Transport *transport,
   char peek_buffer [TAO_SFP_MAGIC_NUMBER_LEN+2];// 2 is for flags + message_type.
   int peek_len = TAO_SFP_MAGIC_NUMBER_LEN +2;
   char magic_number [TAO_SFP_MAGIC_NUMBER_LEN+1];
-  ssize_t n =transport->recv (peek_buffer,
+  ssize_t const n =transport->recv (peek_buffer,
                               peek_len,
                               MSG_PEEK);
   ACE_OS::strncpy (magic_number,

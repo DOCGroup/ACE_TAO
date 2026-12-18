@@ -41,7 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Service_Config::open (argc, argv);
 
   // Dump the POA to Strategy map
-  TAO_CSD_Strategy_Repository* dtp_poa_strat_repo =
+  TAO_CSD_Strategy_Repository* const dtp_poa_strat_repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
     ("TAO_CSD_Strategy_Repository");
 

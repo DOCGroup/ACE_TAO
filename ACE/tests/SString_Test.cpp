@@ -219,7 +219,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString const s2 ("world");
     ACE_CString const s3 ("ll");
     ACE_CString const s4 ("ello");
-    ACE_CString s5 = s1 + " " + s2;
+    ACE_CString const s5 = s1 + " " + s2;
 
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
@@ -378,7 +378,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_CString const s2 ("world", nullptr, false);
     ACE_CString const s3 ("ll", nullptr, false);
     ACE_CString const s4 ("ello", nullptr, false);
-    ACE_CString s5 = s1 + " " + s2;
+    ACE_CString const s5 = s1 + " " + s2;
 
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
@@ -545,8 +545,8 @@ run_main (int, ACE_TCHAR *[])
     ACE_NS_WString const s2 ("world");
     ACE_NS_WString const s3 ("ll");
     ACE_NS_WString const s4 ("ello");
-    ACE_NS_WString s5 = s1 + " " + s2;
-    ACE_NS_WString s6 = ("hella"); // Same length as s1, off by one char.
+    ACE_NS_WString const s5 = s1 + " " + s2;
+    ACE_NS_WString const s6 = ("hella"); // Same length as s1, off by one char.
 
     ACE_WCHAR_T const single_character = 'z';
     ACE_NS_WString const single_character_string (single_character);
@@ -833,7 +833,7 @@ run_main (int, ACE_TCHAR *[])
 
     sstr.rep (const_cast<char *>(str));
 
-    ACE_SString tmp =
+    ACE_SString const tmp =
       sstr.substring (2, 300);
 
     if (tmp.length () == 300)

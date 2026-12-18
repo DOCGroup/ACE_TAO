@@ -103,7 +103,7 @@ load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
               // expecting high surrogate
               if (rc < ACE_UTF16_SURROGATE_HIGH_END)
               {
-                ACE_UTF16_T low = load_raw_wchar (buffer, pos, do_byte_swap);
+                ACE_UTF16_T const low = load_raw_wchar (buffer, pos, do_byte_swap);
                 if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
                   && low < ACE_UTF16_SURROGATE_LOW_END)
                   {
@@ -141,7 +141,7 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
   // test that has to run on machines with 4 byte wchars, this cast
   // avoids compile time issues of comparing a value that starts out
   // as a short with a constant that is too big for a short.
-  unsigned long ul_value = static_cast<unsigned long>(value);
+  unsigned long const ul_value = static_cast<unsigned long>(value);
   if (value >= ACE_UTF16_SURROGATE_HIGH_BEGIN)
     {
       if (value < ACE_UTF16_SURROGATE_LOW_END)
@@ -179,7 +179,7 @@ size_t count_potential_surrogates (
   for (size_t i = 0; i < len; ++i)
     {
       // see comments above in encode_utf16().
-      unsigned long ul_value = static_cast<unsigned long>(buffer[i]);
+      unsigned long const ul_value = static_cast<unsigned long>(buffer[i]);
       if (ul_value >= ACE_UTF16_RAW_END &&
           ul_value < ACE_UTF16_END)
         {
@@ -211,7 +211,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
           return 0;
         }
 
-      int old_bo = cdr.byte_order();
+      int const old_bo = cdr.byte_order();
 
       ACE_UTF16_T sx = 0;
       if (!this->read_2 (cdr, &sx))
@@ -427,7 +427,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
   // we must raise a marshal exception.
   //
   // see the comment in encode_utf16() regarding the cast.
-  unsigned long ul_x = static_cast<unsigned long>(x);
+  unsigned long const ul_x = static_cast<unsigned long>(x);
   if (ul_x >= ACE_UTF16_RAW_END &&
       ul_x < ACE_UTF16_END)
   {
@@ -458,7 +458,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
 
   if (encode_len)
     {
-      unsigned char tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
+      unsigned char const tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
       if (this->write_1 (cdr, &tcsize))
         {
           return this->write_array(cdr, &buffer, tcsize, 1, 1);

@@ -139,7 +139,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 
   CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  test_var test = test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   int const result = write_ior_to_file (orb, test.in ());
 
@@ -205,7 +205,7 @@ Task::svc ()
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      test_var test =
+      test_var const test =
         test::_narrow (object_act.in ());
 
       int result =
@@ -319,7 +319,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();

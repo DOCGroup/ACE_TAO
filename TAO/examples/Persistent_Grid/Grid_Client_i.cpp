@@ -72,7 +72,7 @@ Grid_Client_i::run (char const *name,
     {
       // Make the Grid.
 
-      Grid_ptr grid = client->make_grid (width_,
+      Grid_ptr const grid = client->make_grid (width_,
                                          height_);
 
       ACE_DEBUG ((LM_DEBUG,

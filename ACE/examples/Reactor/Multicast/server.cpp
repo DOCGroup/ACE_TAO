@@ -167,7 +167,7 @@ Server_Events::handle_input (ACE_HANDLE)
   iovp[1].iov_base = &buf_[sizeof (log_record_)];
   iovp[1].iov_len  = 4 * BUFSIZ - sizeof (log_record_);
 
-  ssize_t retcode =
+  ssize_t const retcode =
     this->mcast_dgram_.recv (iovp,
                              2,
                              this->remote_addr_);

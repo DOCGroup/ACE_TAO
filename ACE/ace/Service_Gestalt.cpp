@@ -167,7 +167,7 @@ ACE_Service_Gestalt::intrusive_remove_ref (ACE_Service_Gestalt* g)
 {
   if (g != nullptr)
     {
-      long tmp = --g->refcnt_;
+      long const tmp = --g->refcnt_;
       if (tmp <= 0)
         {
           delete g;
@@ -1048,10 +1048,10 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   this->no_static_svcs_ = ignore_static_svcs;
 
   // Record the current log setting upon entering this thread.
-  u_long old_process_mask = log_msg->priority_mask
+  u_long const old_process_mask = log_msg->priority_mask
     (ACE_Log_Msg::PROCESS);
 
-  u_long old_thread_mask = log_msg->priority_mask
+  u_long const old_thread_mask = log_msg->priority_mask
     (ACE_Log_Msg::THREAD);
 
 #ifndef ACE_NLOGGING
@@ -1122,7 +1122,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   if (!ignore_default_svc_conf_file)
     {
       bool add_default = true;
-      bool has_files = this->svc_conf_file_queue_ &&
+      bool const has_files = this->svc_conf_file_queue_ &&
         !this->svc_conf_file_queue_->is_empty ();
       bool const has_cmdline = this->svc_queue_ && !this->svc_queue_->is_empty ();
       if (has_files || has_cmdline)
@@ -1140,7 +1140,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
 
           if (add_default)
             {
-              FILE *fp = ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r"));
+              FILE * const fp = ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r"));
               if (fp != nullptr)
                 {
                   ACE_OS::fclose(fp);
@@ -1178,7 +1178,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
       result = this->process_directives ();
       if (result != -1)
         {
-          int temp = this->process_commandline_directives ();
+          int const temp = this->process_commandline_directives ();
           if (temp == -1)
             {
               result = -1;

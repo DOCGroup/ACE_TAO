@@ -100,10 +100,10 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      test_var test =
+      test_var const test =
         test::_narrow (object.in ());
 
-      pid_t pid =
+      pid_t const pid =
         ACE_OS::getpid ();
 
       CORBA::Long tc = 0;
@@ -112,7 +112,7 @@ Task::svc ()
       millis.tv_sec  = 0L;
       millis.tv_nsec = 50 * 1000000L; // 1e6 nanos per milli
 
-      ACE_hrtime_t start = ACE_OS::gethrtime();
+      ACE_hrtime_t const start = ACE_OS::gethrtime();
 
       for (int i = 0; i != iterations; ++i)
         {
@@ -143,7 +143,7 @@ Task::svc ()
               tc = mtc;
             }
         }
-      ACE_hrtime_t duration = ACE_OS::gethrtime() - start;
+      ACE_hrtime_t const duration = ACE_OS::gethrtime() - start;
       double tp = ((double) iterations) / (duration / 1000000);
       tp *= 1000.0;
       ACE_DEBUG ((LM_DEBUG, "Throughput: %d\n", tp));
@@ -202,7 +202,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();

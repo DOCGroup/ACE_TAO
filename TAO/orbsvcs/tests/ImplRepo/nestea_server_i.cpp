@@ -94,7 +94,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
   printEnvVars();
   // Since the Implementation Repository keys off of the POA name, we need
   // to use the SERVER_NAME as the POA's name.
-  char const *poa_name = SERVER_NAME;
+  char const * const poa_name = SERVER_NAME;
 
   try
     {
@@ -164,7 +164,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
         ACE_DEBUG ((LM_DEBUG, "The IOR is: <%s>\n", ior.in ()));
       }
 
-      TAO_Root_POA* tmp_poa = dynamic_cast<TAO_Root_POA*>(nestea_poa_.in());
+      TAO_Root_POA* const tmp_poa = dynamic_cast<TAO_Root_POA*>(nestea_poa_.in());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
       CORBA::String_var rawior =
         this->orb_->object_to_string (obj.in ());

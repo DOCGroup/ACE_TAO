@@ -95,7 +95,7 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
     }
   else if (current_count == -1)
     {
-      int result = ACE_Reactor::instance ()->reset_timer_interval (this->timer_id (),
+      int const result = ACE_Reactor::instance ()->reset_timer_interval (this->timer_id (),
                                                                    std::chrono::seconds {the_count + 1});
       if (result == -1)
         {

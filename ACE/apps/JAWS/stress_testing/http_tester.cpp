@@ -73,7 +73,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
 
   int missed_deadlines {};
   // sleep_time is in microseconds, and requests_sec is per second, hence the pow(10,6)
-  float sleep_time = (1/requests_sec) * (1000.0 * 1000.0); // pow(10,6);
+  float const sleep_time = (1/requests_sec) * (1000.0 * 1000.0); // pow(10,6);
   float delta {};
   ACE_OS::srand(ACE_OS::time(nullptr));
   for(int i = 0; i < total_num; i++) { // i is used as a id for threads
@@ -91,7 +91,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
       }
     Client_Parameters *cp = new Client_Parameters(i);
 
-    double r = (static_cast<double> (ACE_OS::rand())/(double)RAND_MAX);
+    double const r = (static_cast<double> (ACE_OS::rand())/(double)RAND_MAX);
     // cerr << " choosing between " << url1 << url2 << url3 << " with r == " << r;
     if(r <= p1)   cp->url = new URL(url1);
     if( (r > p1) && (r <= (p1 + p2)))   cp->url = new URL(url2);

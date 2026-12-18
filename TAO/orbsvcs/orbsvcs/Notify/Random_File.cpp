@@ -60,7 +60,7 @@ Random_File::open(ACE_TCHAR const* filename, size_t block_size)
       ACE_TEXT ("(%P|%t) Opening file %s\n")
       , filename
       ));
-    ACE_HANDLE handle = ACE_OS::open(filename,
+    ACE_HANDLE const handle = ACE_OS::open(filename,
       O_CREAT | O_RDWR | O_BINARY,
       ACE_DEFAULT_FILE_PERMS);
 
@@ -143,7 +143,7 @@ Random_File::read(size_t const block_number, void* buf)
 bool
 Random_File::seek (size_t const block_number)
 {
-  ssize_t destloc = block_number * this->block_size_;
+  ssize_t const destloc = block_number * this->block_size_;
   bool result = (destloc == this->ACE_FILE::seek(destloc, SEEK_SET));
   return result;
 }

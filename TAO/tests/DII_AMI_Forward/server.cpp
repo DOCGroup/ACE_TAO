@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Create the interceptor.
-      ForwardTest_Request_Interceptor * server_interceptor =
+      ForwardTest_Request_Interceptor * const server_interceptor =
         temp_initializer->server_interceptor ();
 
       Forward_Test_i *final_impl = new Forward_Test_i(orb.in ());

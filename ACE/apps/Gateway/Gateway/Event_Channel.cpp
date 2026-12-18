@@ -265,7 +265,7 @@ Event_Channel::initiate_connection_connection (Connection_Handler *connection_ha
 int
 Event_Channel::complete_connection_connection (Connection_Handler *connection_handler)
 {
-  int option = connection_handler->connection_role () == 'S'
+  int const option = connection_handler->connection_role () == 'S'
     ? SO_RCVBUF
     : SO_SNDBUF;
   int socket_queue_size =
@@ -518,7 +518,7 @@ Event_Channel::find_proxy (ACE_INT32 connection_id,
 int
 Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 {
-  int result = this->connection_map_.bind (connection_handler->connection_id (),
+  int const result = this->connection_map_.bind (connection_handler->connection_id (),
                                            connection_handler);
 
   switch (result)
@@ -554,7 +554,7 @@ int
 Event_Channel::subscribe (Event_Key const &event_addr,
                           Consumer_Dispatch_Set *cds)
 {
-  int result = this->efd_.bind (event_addr, cds);
+  int const result = this->efd_.bind (event_addr, cds);
 
   // Bind with consumer map, keyed by peer address.
   switch (result)

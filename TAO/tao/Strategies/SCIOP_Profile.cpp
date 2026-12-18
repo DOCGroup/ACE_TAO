@@ -321,7 +321,7 @@ TAO_SCIOP_Profile::to_string () const
   TAO::ObjectKey::encode_sequence_to_string (key.inout(),
                                              this->ref_object_key_->object_key());
 
-  size_t buflen = (8 /* "corbaloc" */ +
+  size_t const buflen = (8 /* "corbaloc" */ +
                    1 /* colon separator */ +
                    std::strlen (::prefix_) +
                    1 /* colon separator */ +

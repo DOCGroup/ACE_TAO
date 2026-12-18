@@ -311,7 +311,7 @@ TAO_Root_POA::~TAO_Root_POA ()
 void
 TAO_Root_POA::complete_destruction_i ()
 {
-  bool doing_complete_destruction =
+  bool const doing_complete_destruction =
     this->waiting_destruction_ != false;
 
   // No longer awaiting destruction.
@@ -348,7 +348,7 @@ TAO_Root_POA::complete_destruction_i ()
     }
 
   // Remove POA from the Object Adapter.
-  int result = this->object_adapter ().unbind_poa (this,
+  int const result = this->object_adapter ().unbind_poa (this,
                                                    this->folded_name_,
                                                    this->system_name_.in ());
   if (result != 0)
@@ -1047,7 +1047,7 @@ TAO_Root_POA::add_ior_component (TAO_MProfile & mprofile,
 
   for (CORBA::ULong i = 0; i < profile_count; ++i)
     {
-      TAO_Profile *profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       profile->add_tagged_component (component);
     }
@@ -1067,7 +1067,7 @@ TAO_Root_POA::add_ior_component_to_profile (
 
   for (CORBA::ULong i = 0; i < profile_count; ++i)
     {
-      TAO_Profile *profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       if (profile->tag () == profile_id)
         {

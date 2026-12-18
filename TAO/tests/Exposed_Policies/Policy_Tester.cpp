@@ -95,7 +95,7 @@ Policy_Tester::init (int argc,
       return -1;
     }
 
-  int result =
+  int const result =
     this->create_objects ();
 
   if (result != 0)

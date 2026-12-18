@@ -16,7 +16,7 @@ public:
   int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
+    MC_ADMINMANAGER* const mgr =
       ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
@@ -54,7 +54,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// passing a vanilla reactor to show how it works, but in real
   /// life it could be some specialized reactor.
   ACE_Reactor new_reactor;
-  MC_ADMINMANAGER* mgr =
+  MC_ADMINMANAGER* const mgr =
     ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
   mgr->admin ().reactor (std::addressof (new_reactor));
 

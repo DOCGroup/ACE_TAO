@@ -22,7 +22,7 @@ TAO::Security::ORBInitializer::pre_init (
 {
   // Narrow to a TAO_ORBInitInfo object to get access to the
   // allocate_tss_slot_id() TAO extension.
-  TAO_ORBInitInfo_var tao_info =
+  TAO_ORBInitInfo_var const tao_info =
     TAO_ORBInitInfo::_narrow (info);
 
   if (CORBA::is_nil (tao_info.in ()))
@@ -41,7 +41,7 @@ TAO::Security::ORBInitializer::pre_init (
 
   // Reserve a TSS slot in the ORB core internal TSS resources for the
   // thread-specific portion of Security::Current.
-  size_t tss_slot = tao_info->allocate_tss_slot_id (0 /* no cleanup function */);
+  size_t const tss_slot = tao_info->allocate_tss_slot_id (0 /* no cleanup function */);
 
 #if 1
 

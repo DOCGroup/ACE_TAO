@@ -148,7 +148,7 @@ Client::handle_input (ACE_HANDLE)
   char buf[BUFSIZ];
   ACE_INET_Addr from_addr;
 
-  ssize_t n = endpoint_.recv (buf, sizeof buf, from_addr);
+  ssize_t const n = endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
     {
@@ -196,8 +196,8 @@ Client::run ()
   int n;
   int maxindx {};
   int minindx {};
-  char *sbuf = SendBuf;
-  char *rbuf = RxBuf;
+  char * const sbuf = SendBuf;
+  char * const rbuf = RxBuf;
 
   ACE_High_Res_Timer timer;
   ACE_hrtime_t sample {};
@@ -525,7 +525,7 @@ Server::handle_input (ACE_HANDLE)
   char buf[BUFSIZ];
   ACE_INET_Addr from_addr;
 
-  ssize_t n = endpoint_.recv (buf, sizeof buf, from_addr);
+  ssize_t const n = endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
     {

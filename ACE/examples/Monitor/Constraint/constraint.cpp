@@ -37,7 +37,7 @@ public:
   int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
+    MC_ADMINMANAGER* const mgr =
       ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
@@ -78,12 +78,12 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Add two constraints, each with its own triggered action.
 
   Trigger8k *trigger8k = new Trigger8k;
-  long id8 = bytes_monitor->add_constraint ("value > 8192", trigger8k);
+  long const id8 = bytes_monitor->add_constraint ("value > 8192", trigger8k);
 
   ACE_DEBUG ((LM_DEBUG, "trigger8k id = %d\n", id8));
 
   Trigger16k *trigger16k = new Trigger16k;
-  long id16 = bytes_monitor->add_constraint ("value > 16384", trigger16k);
+  long const id16 = bytes_monitor->add_constraint ("value > 16384", trigger16k);
 
   ACE_DEBUG ((LM_DEBUG, "trigger16k id = %d\n", id16));
 

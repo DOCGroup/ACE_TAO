@@ -56,7 +56,7 @@ My_Handler::handle_input (ACE_HANDLE)
               ACE_TEXT ("Activity occurred on handle %H!\n"),
               ACE_SOCK_Dgram::get_handle ()));
 
-  ssize_t n = ACE_SOCK_Dgram::recv (buf,
+  ssize_t const n = ACE_SOCK_Dgram::recv (buf,
                                     sizeof buf,
                                     from_addr);
   if (n == -1)

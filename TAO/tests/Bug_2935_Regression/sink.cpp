@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-          ThreeTier_var server =
+          ThreeTier_var const server =
             ThreeTier::_narrow (object.in ());
 
           CORBA::String_var ior =

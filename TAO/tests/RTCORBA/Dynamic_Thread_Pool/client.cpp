@@ -78,10 +78,10 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      test_var test =
+      test_var const test =
         test::_narrow (object.in ());
 
-      pid_t pid =
+      pid_t const pid =
         ACE_OS::getpid ();
 
       object =
@@ -174,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var object =
             orb->string_to_object (ior);
 
-          test_var test =
+          test_var const test =
             test::_narrow (object.in ());
 
           test->shutdown ();
@@ -189,7 +189,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                    orb.in ());
 
         // Task activation flags.
-        long flags =
+        long const flags =
           THR_NEW_LWP |
           THR_JOINABLE |
           orb->orb_core ()->orb_params ()->thread_creation_flags ();

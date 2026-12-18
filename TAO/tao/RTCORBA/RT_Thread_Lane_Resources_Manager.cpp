@@ -36,7 +36,7 @@ TAO_RT_Thread_Lane_Resources_Manager::~TAO_RT_Thread_Lane_Resources_Manager ()
 int
 TAO_RT_Thread_Lane_Resources_Manager::open_default_resources ()
 {
-  TAO_ORB_Parameters *params =
+  TAO_ORB_Parameters * const params =
     this->orb_core_->orb_params ();
 
   TAO_EndpointSet endpoint_set;
@@ -99,7 +99,7 @@ TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
     *this->orb_core_->get_tss_resources ();
 
   // Get the lane for this thread.
-  TAO_Thread_Lane *lane =
+  TAO_Thread_Lane * const lane =
     static_cast <TAO_Thread_Lane *> (tss.lane_);
 
   // If we have a valid lane, use that lane's resources.

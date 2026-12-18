@@ -103,7 +103,7 @@ ACE_Message_Block::copy (char const *buf)
   // Note that for this to work correct, end() *must* be >= wr_ptr().
   size_t const len = this->space ();
 
-  size_t buflen = std::strlen (buf) + 1;
+  size_t const buflen = std::strlen (buf) + 1;
 
   if (len < buflen)
     {

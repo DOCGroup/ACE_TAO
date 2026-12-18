@@ -148,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      PingObject_var server =
+      PingObject_var const server =
         PingObject::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -166,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      PingObject_var callback =
+      PingObject_var const callback =
         PingObject::_narrow (object_act.in ());
 
 

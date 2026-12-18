@@ -42,7 +42,7 @@ struct ArgStruct {
 static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   // unbundle the arguments
   ArgStruct * args = reinterpret_cast<ArgStruct *> (arg);
-  ACE_SOCK_Stream * dataModeStream = args->stream;
+  ACE_SOCK_Stream * const dataModeStream = args->stream;
   ACE_CDR::ULong numIterations = args->numIters;
   delete args;
 
@@ -321,7 +321,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int result = ACE_OS::select(ACE_Utils::truncate_cast<int> ((intptr_t)acceptor_socket.get_handle()) +1,
+    int const result = ACE_OS::select(ACE_Utils::truncate_cast<int> ((intptr_t)acceptor_socket.get_handle()) +1,
                                 (fd_set *) temp,
                                 0,
                                 0,

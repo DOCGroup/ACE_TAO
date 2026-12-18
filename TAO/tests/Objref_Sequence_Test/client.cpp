@@ -47,7 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object(ior);
 
-      Server_var server = Server::_narrow (tmp.in ());
+      Server_var const server = Server::_narrow (tmp.in ());
 
       // Create object instances
       // This portion of the test was given by Petr Tuma and am just

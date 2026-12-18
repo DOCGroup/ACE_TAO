@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      test_i *base_servant =
+      test_i * const base_servant =
         new test_i (orb.in (),
                     child_poa.in ());
 
@@ -180,7 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var base_test =
         test::_narrow (object_act.in ());
 
-      test_i *first_servant =
+      test_i * const first_servant =
         new test_i (orb.in (),
                     child_poa.in ());
 
@@ -214,7 +214,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var second_test =
         test::_narrow (object.in ());
 
-      test_i *second_servant =
+      test_i * const second_servant =
         new test_i (orb.in (),
                     child_poa.in ());
 
@@ -243,7 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var third_test =
         test::_narrow (object.in ());
 
-      test_i *third_servant =
+      test_i * const third_servant =
         new test_i (orb.in (),
                     child_poa.in ());
 

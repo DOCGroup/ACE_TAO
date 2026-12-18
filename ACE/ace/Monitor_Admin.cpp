@@ -19,7 +19,7 @@ namespace ACE
     {
       Monitor_Base const* const_mp =
         reinterpret_cast<Monitor_Base const*> (monitor_point);
-      Monitor_Base* mp = const_cast<Monitor_Base*> (const_mp);
+      Monitor_Base* const mp = const_cast<Monitor_Base*> (const_mp);
       mp->update ();
       return 0;
     }
@@ -50,7 +50,7 @@ namespace ACE
                                   ACE_Time_Value const& time)
     {
       /// This call checks for a null monitor_point.
-      bool good_reg_add =
+      bool const good_reg_add =
         Monitor_Point_Registry::instance ()->add (monitor_point);
 
       if (!good_reg_add)

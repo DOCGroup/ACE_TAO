@@ -217,7 +217,7 @@ Options::shared_client_test (u_short port,
                   remote_addr.get_port_number ()));
     }
 
-  ACE_INT32 len =
+  ACE_INT32 const len =
     ACE_HTONL (ACE_Utils::truncate_cast<ACE_INT32> (this->message_len ()));
 
   // Allocate the transmit buffer.
@@ -259,7 +259,7 @@ Options::oneway_client_test (void *)
 
   // Keep track of return value.
   intptr_t result = 0;
-  ACE_INT32 len =
+  ACE_INT32 const len =
     ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
 
   ACE_DEBUG ((LM_DEBUG,
@@ -319,7 +319,7 @@ Options::twoway_client_test (void *)
   // Timer business.
   ACE_High_Res_Timer timer;
 
-  ACE_INT32 len =
+  ACE_INT32 const len =
     ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
 
   ACE_DEBUG ((LM_DEBUG,

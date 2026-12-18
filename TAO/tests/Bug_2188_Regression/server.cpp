@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-      ArrayTest_var atobj =
+      ArrayTest_var const atobj =
         ArrayTest::_narrow (object.in ());
 
       ServerAdmin_i *servant {};

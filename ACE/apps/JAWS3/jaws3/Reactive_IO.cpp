@@ -296,7 +296,7 @@ JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 {
   this->was_active_ = 1;
 
-  ssize_t count = ACE::send ( handle
+  ssize_t const count = ACE::send ( handle
                             , this->mb_->rd_ptr ()
                             , this->mb_->length ()
                             );
@@ -345,7 +345,7 @@ JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Recv::handle_input (ACE_HANDLE handle)
 {
-  ssize_t count = ACE::recv ( handle
+  ssize_t const count = ACE::recv ( handle
                             , this->mb_->wr_ptr ()
                             , this->mb_->space ()
                             );

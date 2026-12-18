@@ -109,7 +109,7 @@ Sender_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &flowspec)
       Connection_Manager &connection_manager =
         SENDER::instance ()->connection_manager ();
 
-      int result =
+      int const result =
         connection_manager.protocol_objects ().find (flowname);
 
       // If the flowname is found.
@@ -390,7 +390,7 @@ Sender::pace_data ()
                iterator != protocol_objects.end ();
                ++iterator)
             {
-              int result =
+              int const result =
                 (*iterator).int_id_->send_frame (std::addressof (this->mb_));
 
               if (result < 0)

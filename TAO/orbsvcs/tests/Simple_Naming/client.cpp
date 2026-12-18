@@ -302,7 +302,7 @@ MT_Test::svc ()
       CORBA::Object_var result_obj_ref =
         name_service->resolve (test_name_);
 
-      Test_Object_var result_object =
+      Test_Object_var const result_object =
         Test_Object::_narrow (result_obj_ref.in ());
 
       if (!CORBA::is_nil (result_object.in ()))
@@ -362,7 +362,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
   // Create data which will be used by all threads.
 
   // Dummy object instantiation.
-  My_Test_Object *test_obj_impl =
+  My_Test_Object * const test_obj_impl =
     new My_Test_Object (CosNaming_Client::OBJ1_ID);
 
   try
@@ -424,13 +424,13 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
   try
     {
       // Dummy object instantiation.
-      My_Test_Object *test_obj_impl = new My_Test_Object (CosNaming_Client::OBJ1_ID);
+      My_Test_Object * const test_obj_impl = new My_Test_Object (CosNaming_Client::OBJ1_ID);
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (test_obj_impl);
 
       CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
-      Test_Object_var test_obj_ref =
+      Test_Object_var const test_obj_ref =
         Test_Object::_narrow (object_act.in ());
 
       // Give ownership of this object to POA.
@@ -448,7 +448,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
       // Resolve the object from the Naming Context.
       CORBA::Object_var result_obj_ref =
         root_context->resolve (test_name);
-      Test_Object_var result_object =
+      Test_Object_var const result_object =
         Test_Object::_narrow (result_obj_ref.in ());
       if (!CORBA::is_nil (result_object.in ()))
         {
@@ -499,7 +499,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       level2_context = root_context->new_context ();
 
       // Instantiate a dummy object and bind it under the new context.
-      My_Test_Object *impl1 =
+      My_Test_Object * const impl1 =
         new My_Test_Object (CosNaming_Client::OBJ1_ID);
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl1);
@@ -575,7 +575,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
 
-      My_Test_Object *impl2 =
+      My_Test_Object * const impl2 =
         new My_Test_Object (CosNaming_Client::OBJ2_ID);
       id_act = this->poa_->activate_object (impl2);
 
@@ -635,7 +635,7 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       level2_context = level1_context->bind_new_context (context_name);
 
       // Bind a dummy object foo under each context.
-      My_Test_Object *impl = new My_Test_Object;
+      My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl);
 
@@ -703,7 +703,7 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
       CosNaming::Name test_name;
       test_name.length (1);
       test_name[0].id = CORBA::string_dup ("foo");
-      My_Test_Object *impl = new My_Test_Object;
+      My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl);
 
@@ -738,7 +738,7 @@ Exceptions_Test::already_bound_test2 (TAO_Naming_Client &root_context)
       test_name.length (2);
       test_name[0].id = CORBA::string_dup ("level1_context");
       test_name[1].id = CORBA::string_dup ("foo");
-      My_Test_Object *impl = new My_Test_Object;
+      My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl);
 
@@ -888,7 +888,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
   try
     {
       // Instantiate four dummy objects.
-      My_Test_Object *impl = new My_Test_Object;
+      My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ObjectId_var id_act =
         this->poa_->activate_object (impl);
 

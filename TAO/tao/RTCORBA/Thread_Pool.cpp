@@ -211,7 +211,7 @@ TAO_Thread_Lane::new_dynamic_thread ()
                       this->dynamic_threads_number_));
         }
 
-      int result =
+      int const result =
         this->create_threads_i (this->dynamic_threads_,
                                 1,
                                 THR_BOUND | THR_DETACHED);
@@ -268,7 +268,7 @@ TAO_Thread_Lane::validate_and_map_priority ()
   CORBA::Object_var obj =
     orb->resolve_initial_references (TAO_OBJID_PRIORITYMAPPINGMANAGER);
 
-  TAO_Priority_Mapping_Manager_var mapping_manager =
+  TAO_Priority_Mapping_Manager_var const mapping_manager =
     TAO_Priority_Mapping_Manager::_narrow (obj.in ());
 
   RTCORBA::PriorityMapping *pm = mapping_manager.in ()->mapping ();
@@ -467,12 +467,12 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   TAO_ORB_Core &orb_core =
     this->pool ().manager ().orb_core ();
 
-  long flags =
+  long const flags =
     thread_flags |
     orb_core.orb_params ()->thread_creation_flags ();
 
   // Activate the threads.
-  int result =
+  int const result =
     thread_pool.activate (flags,
                           number_of_threads,
                           force_active,

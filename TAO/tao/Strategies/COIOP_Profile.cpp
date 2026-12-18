@@ -211,8 +211,8 @@ TAO_COIOP_Profile::to_string () const
   TAO::ObjectKey::encode_sequence_to_string (key.inout(),
                                             this->ref_object_key_->object_key ());
 
-  ACE_CString const * uuidstr = this->endpoint_.uuid_.to_string ();
-  size_t buflen = (8 /* "corbaloc" */ +
+  ACE_CString const * const uuidstr = this->endpoint_.uuid_.to_string ();
+  size_t const buflen = (8 /* "corbaloc" */ +
                    1 /* colon separator */ +
                    std::strlen (::the_prefix) +
                    1 /* colon separator */ +
@@ -326,7 +326,7 @@ TAO_COIOP_Profile::encode_endpoints ()
        iterator != nullptr;
        iterator = iterator->cont ())
     {
-      size_t i_length = iterator->length ();
+      size_t const i_length = iterator->length ();
       std::memcpy (buf, iterator->rd_ptr (), i_length);
 
       buf += i_length;

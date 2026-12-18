@@ -106,7 +106,7 @@ Service_Config_ORB_DLL::svc ()
                 this->argv_->argc (),
                 this->argv_->buf ()));
 
-    int ret = this->worker_->test_main (this->argv_->argc (),
+    int const ret = this->worker_->test_main (this->argv_->argc (),
                                         this->argv_->argv ());
 
     ACE_DEBUG ((LM_DEBUG,

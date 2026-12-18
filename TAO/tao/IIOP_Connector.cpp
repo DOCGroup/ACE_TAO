@@ -140,7 +140,7 @@ TAO_IIOP_Connector::supports_parallel_connects() const
 int
 TAO_IIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
 {
-  TAO_IIOP_Endpoint *iiop_endpoint = this->remote_endpoint (endpoint);
+  TAO_IIOP_Endpoint * const iiop_endpoint = this->remote_endpoint (endpoint);
 
   if (iiop_endpoint == nullptr)
   {
@@ -248,7 +248,7 @@ TAO_IIOP_Connector::make_parallel_connection (
   TAO_Transport_Descriptor_Interface & desc,
   ACE_Time_Value * timeout)
 {
-  TAO_Endpoint *root_ep = desc.endpoint();
+  TAO_Endpoint * const root_ep = desc.endpoint();
   unsigned max_count = 1;
   long ns_stagger =
     this->orb_core ()->orb_params ()->parallel_connect_delay ();
@@ -393,7 +393,7 @@ TAO_IIOP_Connector::begin_connection (TAO_IIOP_Connection_Handler *&svc_handler,
   svc_handler = nullptr;
 
   int result = -1;
-  u_short span = this->orb_core ()->orb_params ()->iiop_client_port_span ();
+  u_short const span = this->orb_core ()->orb_params ()->iiop_client_port_span ();
   for (u_short offset = 0; offset <= span; ++offset)
     {
       local_addr.set_port_number (port + offset);
@@ -744,7 +744,7 @@ TAO_IIOP_Connector::check_prefix (char const *endpoint)
   if (!endpoint || !*endpoint)
     return -1;  // Failure
 
-  static char const *protocol[] = { "iiop", "iioploc" };
+  static char const * const protocol[] = { "iiop", "iioploc" };
 
   size_t const slot = std::strchr (endpoint, ':') - endpoint;
   if (slot == 0) // an empty string is valid for corbaloc.
@@ -798,7 +798,7 @@ int
 TAO_IIOP_Connector::cancel_svc_handler (
   TAO_Connection_Handler * svc_handler)
 {
-  TAO_IIOP_Connection_Handler* handler=
+  TAO_IIOP_Connection_Handler* const handler=
     dynamic_cast<TAO_IIOP_Connection_Handler*>(svc_handler);
 
   // Cancel from the connector

@@ -85,7 +85,7 @@ Time_Handler::Time_Handler ()
 void
 Time_Handler::handle_time_out (ACE_Time_Value const &, void const *arg)
 {
-  size_t current_counter = *(reinterpret_cast<size_t const *> (arg));
+  size_t const current_counter = *(reinterpret_cast<size_t const *> (arg));
   if (current_counter != counter)
     {
       ACE_ERROR ((LM_ERROR,
@@ -152,7 +152,7 @@ Repeat_Timer_Handler::handle_time_out (ACE_Time_Value const &, void const *)
   if (this->expirations_ == 2)
     {
       ACE_OS::sleep (this->repeat_secs_ + 1);
-      int canceled = this->proactor ()->cancel_timer (*this);
+      int const canceled = this->proactor ()->cancel_timer (*this);
       if (canceled != 1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -280,7 +280,7 @@ test_cancel_repeat_timer ()
 {
   Repeat_Timer_Handler *handler = new Repeat_Timer_Handler;
   ACE_Time_Value const timeout (Repeat_Timer_Handler::REPEAT_INTERVAL);
-  long t_id = ACE_Proactor::instance ()->schedule_repeating_timer
+  long const t_id = ACE_Proactor::instance ()->schedule_repeating_timer
     (*handler, nullptr, timeout);
   if (t_id == -1)
     {

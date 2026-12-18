@@ -79,7 +79,7 @@ int Map_Example::run ()
   for (int j = 0; j < 100; j++)
     {
       DataElement d;
-      int result = map_.find (j,d);
+      int const result = map_.find (j,d);
       if (result == 0)
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), d.getData ()));

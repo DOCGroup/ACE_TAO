@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int retval =
+      int const retval =
         object_A_Server.init (argc,argv);
 
       if (retval == -1)

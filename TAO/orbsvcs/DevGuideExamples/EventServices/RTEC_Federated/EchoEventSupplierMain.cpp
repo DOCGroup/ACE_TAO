@@ -73,7 +73,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     poa_manager->activate ();
 
     // Spawn a thread for the orb
-    ACE_Thread_Manager *thread_mgr = ACE_Thread_Manager::instance();
+    ACE_Thread_Manager * const thread_mgr = ACE_Thread_Manager::instance();
     thread_mgr->spawn (orb_thread, orb.in ());
 
     // Create a local event channel and register it with the RootPOA.

@@ -16,14 +16,14 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (ns_ptr,
                   ACE_Naming_Context,
                   1);
-  ACE_Name_Options *name_options =
+  ACE_Name_Options * const name_options =
     ns_ptr->name_options ();
 
   ACE_Naming_Context *ns_ptr1;
   ACE_NEW_RETURN (ns_ptr1,
                   ACE_Naming_Context,
                   1);
-  ACE_Name_Options *name_options1 =
+  ACE_Name_Options * const name_options1 =
     ns_ptr1->name_options ();
 
   ACE_TCHAR address_arg1[BUFSIZ];
@@ -39,7 +39,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     address_arg1,
     0
   };
-  int m_argc =
+  int const m_argc =
     sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
 
   ACE_OS::sprintf (address_arg2,

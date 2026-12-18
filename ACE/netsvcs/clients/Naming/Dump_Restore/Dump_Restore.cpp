@@ -416,7 +416,7 @@ Dump_Restore::bind (const char *key,
                     const char *value,
                     const char *type)
 {
-  int result = ns_context_->bind (key,
+  int const result = ns_context_->bind (key,
                                   value,
                                   type);
   if (result == -1)
@@ -441,7 +441,7 @@ Dump_Restore::bind (const char *key,
 int
 Dump_Restore::unbind (const char *key)
 {
-  int result = ns_context_->unbind (key);
+  int const result = ns_context_->unbind (key);
 
   if (result == -1)
   {

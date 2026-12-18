@@ -156,14 +156,14 @@ Leader_Follower_Task::svc ()
             {
               // Eat a little CPU
               /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-              u_long n = 11UL;
+              u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
 
           //
           // Record stats for this message.
           //
-          ACE_hrtime_t latency_from_start_of_burst =
+          ACE_hrtime_t const latency_from_start_of_burst =
             ACE_OS::gethrtime () - start_of_burst;
           this->latency_stats_.sample (latency_from_start_of_burst);
 

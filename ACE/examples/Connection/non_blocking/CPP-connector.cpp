@@ -76,7 +76,7 @@ Peer_Handler<PEER_STREAM>::connected ()
 {
   char buf[BUFSIZ];
 
-  ssize_t n = ACE_OS::read (ACE_STDIN,
+  ssize_t const n = ACE_OS::read (ACE_STDIN,
                             buf,
                             sizeof buf);
 
@@ -113,7 +113,7 @@ Peer_Handler<PEER_STREAM>::stdio ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("in stdio\nplease enter input..: ")));
 
-  ssize_t n = ACE_OS::read (ACE_STDIN,
+  ssize_t const n = ACE_OS::read (ACE_STDIN,
                             buf,
                             sizeof buf);
   if (n > 0)
@@ -239,7 +239,7 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   // initialization.
   this->inherited::open (ACE_Reactor::instance ());
 
-  ACE_TCHAR const *r_addr = argc > 1 ? argv[1] :
+  ACE_TCHAR const * const r_addr = argc > 1 ? argv[1] :
     ACE_SERVER_ADDRESS (ACE_DEFAULT_SERVER_HOST,
                         ACE_DEFAULT_SERVER_PORT_STR);
   ACE_Time_Value timeout (argc > 2

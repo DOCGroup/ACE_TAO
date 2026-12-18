@@ -328,7 +328,7 @@ Server_i::run ()
                   first_test_ior.in (),
                   second_test_ior.in ()));
 
-      int write_result =
+      int const write_result =
         this->write_iors_to_file (first_test_ior.in (),
                                   second_test_ior.in ());
       if (write_result != 0)

@@ -264,7 +264,7 @@ test_i::oneway_method (CORBA::Long session_id,
   this->invocations_received_[iteration] = 1;
   ++this->number_of_invocations_received_;
 
-  ACE_hrtime_t time_of_current_call =
+  ACE_hrtime_t const time_of_current_call =
     ACE_OS::gethrtime ();
 
   if (this->first_invocation_)
@@ -304,7 +304,7 @@ test_i::twoway_method (CORBA::Long &session_id,
   this->invocations_received_[iteration] = 1;
   ++this->number_of_invocations_received_;
 
-  ACE_hrtime_t time_of_current_call =
+  ACE_hrtime_t const time_of_current_call =
     ACE_OS::gethrtime ();
 
   if (this->first_invocation_)
@@ -344,7 +344,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int parse_args_result =
+      int const parse_args_result =
         parse_args (argc, argv);
       if (parse_args_result != 0)
       {
@@ -376,7 +376,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fopen (ior_file, "w");
       ACE_ASSERT (output_file != nullptr);
 
-      u_int result =
+      u_int const result =
         ACE_OS::fprintf (output_file,
                          "%s",
                          ior.in ());

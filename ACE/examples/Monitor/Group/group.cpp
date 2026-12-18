@@ -20,7 +20,7 @@ public:
   int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
+    MC_ADMINMANAGER* const mgr =
       ACE_Dynamic_Service<Monitor_Admin_Manager>::instance ("MC_ADMINMANAGER");
 
     ACE::Monitor_Control::Monitor_Base *cpu_monitor =
@@ -85,7 +85,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Register the group as an auto-updated monitor point.
   MC_ADMINMANAGER* mgr =
     ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-  bool good_add = mgr->admin ().monitor_point (group, ACE_Time_Value (2));
+  bool const good_add = mgr->admin ().monitor_point (group, ACE_Time_Value (2));
 
   if (!good_add)
     {

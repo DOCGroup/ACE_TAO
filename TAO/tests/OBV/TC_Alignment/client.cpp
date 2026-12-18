@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      test_var objref = test::_narrow (obj.in ());
+      test_var const objref = test::_narrow (obj.in ());
 
       for (CORBA::Long i = 1; i < 8; i += 2)
         {

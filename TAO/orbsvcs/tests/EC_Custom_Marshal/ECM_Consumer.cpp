@@ -88,7 +88,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
             }
         }
 
-      int min_priority =
+      int const min_priority =
         ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
       // Enable FIFO scheduling
 
@@ -192,7 +192,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
   this->recv_count_ += events.length ();
 
-  int x = this->event_count_ / 10;
+  int const x = this->event_count_ / 10;
   if (this->recv_count_ % x == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -226,7 +226,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
       // already!)?
 
       // Note that there is no copying
-      int byte_order = e.data.payload[0];
+      int const byte_order = e.data.payload[0];
 
       ACE_Message_Block* mb =
         ACE_Message_Block::duplicate (e.data.payload.mb ());

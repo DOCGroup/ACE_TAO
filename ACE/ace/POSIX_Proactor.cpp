@@ -653,7 +653,7 @@ ACE_AIOCB_Notify_Pipe_Manager::notify ()
 {
   // Send the result pointer through the pipe.
   char char_send = 0;
-  ssize_t ret_val = ACE::send (this->pipe_.write_handle (),
+  ssize_t const ret_val = ACE::send (this->pipe_.write_handle (),
                                &char_send,
                                sizeof (char_send));
 
@@ -820,7 +820,7 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
       // Get the error and return status of the aio_ operation.
       int error_status  = 0;
       size_t transfer_count = 0;
-      int flg_completed = this->get_result_status (result_list_[ai],
+      int const flg_completed = this->get_result_status (result_list_[ai],
                                                    error_status,
                                                    transfer_count);
 

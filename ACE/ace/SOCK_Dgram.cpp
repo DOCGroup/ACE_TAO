@@ -78,7 +78,7 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
                       -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      ssize_t rcv_len = ACE_OS::recvfrom (this->get_handle (),
+      ssize_t const rcv_len = ACE_OS::recvfrom (this->get_handle (),
                                           (char *) io_vec->iov_base,
                                           inlen,
                                           flags,

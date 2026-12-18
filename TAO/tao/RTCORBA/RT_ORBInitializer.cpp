@@ -172,7 +172,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  TAO_Network_Priority_Mapping_Manager_var safe_network_manager =
+  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager =
     network_manager;
 
   info->register_initial_reference ("NetworkPriorityMappingManager",

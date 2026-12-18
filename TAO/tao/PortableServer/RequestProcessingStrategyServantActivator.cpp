@@ -120,7 +120,7 @@ namespace TAO
       // the POA policy and is considered to be in error. The POA
       // will raise an OBJ_ADAPTER system exception for the
       // request.
-      bool may_activate =
+      bool const may_activate =
         this->poa_->is_servant_activation_allowed (servant, wait_occurred_restart_call);
 
       if (!may_activate)

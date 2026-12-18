@@ -39,7 +39,7 @@ void loadunloadcycle ()
     result
   ));
 
-  DllORB * p_orb =
+  DllORB * const p_orb =
     ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
   CORBA::ORB_var v_orb;

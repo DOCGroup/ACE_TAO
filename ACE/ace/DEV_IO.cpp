@@ -67,7 +67,7 @@ ACE_DEV_IO::send (size_t n, ...) const
   ACE_NOTSUP_RETURN (-1);
 #else
   va_list argp;
-  int total_tuples = static_cast<int> (n / 2);
+  int const total_tuples = static_cast<int> (n / 2);
   iovec *iovp;
 #if defined (ACE_HAS_ALLOCA)
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
@@ -119,7 +119,7 @@ ACE_DEV_IO::recv (size_t n, ...) const
   ACE_NOTSUP_RETURN (-1);
 #else
   va_list argp;
-  int total_tuples = static_cast<int> (n / 2);
+  int const total_tuples = static_cast<int> (n / 2);
   iovec *iovp;
 #if defined (ACE_HAS_ALLOCA)
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));

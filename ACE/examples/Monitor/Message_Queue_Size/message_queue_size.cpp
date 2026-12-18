@@ -37,7 +37,7 @@ public:
     name_str += buf;
 
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER* mgr =
+    MC_ADMINMANAGER* const mgr =
       ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
     /// Call on the administrator class to look up the desired monitors.
@@ -82,7 +82,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// The message string is 11 bytes long so the message queue will
   /// grow and shrink in 11-byte increments.
   ACE_Message_Block *mb {};
-  char const *msg = "Hidely Ho!";
+  char const * const msg = "Hidely Ho!";
 
   /// Run the monitor checker in a separate thread.
   Monitor_Checker monitor_checker (std::addressof (monitored_queue));

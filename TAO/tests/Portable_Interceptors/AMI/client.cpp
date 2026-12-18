@@ -100,9 +100,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      unsigned long request_count =
+      unsigned long const request_count =
         Echo_Client_Request_Interceptor::request_count;
-      unsigned long response_count =
+      unsigned long const response_count =
         Echo_Client_Request_Interceptor::reply_count
         + Echo_Client_Request_Interceptor::other_count
         + Echo_Client_Request_Interceptor::exception_count;
@@ -139,9 +139,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 static void
 test_synchronous (Test::Echo_ptr echo)
 {
-  unsigned long initial_request_count =
+  unsigned long const initial_request_count =
     Echo_Client_Request_Interceptor::request_count;
-  unsigned long initial_reply_count =
+  unsigned long const initial_reply_count =
     Echo_Client_Request_Interceptor::reply_count;
 
   for (unsigned long i = 0; i != ITERATIONS; ++i)
@@ -150,9 +150,9 @@ test_synchronous (Test::Echo_ptr echo)
         echo->echo_operation ("dummy message");
     }
 
-  unsigned long total_request_count =
+  unsigned long const total_request_count =
     Echo_Client_Request_Interceptor::request_count - initial_request_count;
-  unsigned long total_reply_count =
+  unsigned long const total_reply_count =
     Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
 
   if (total_request_count != ITERATIONS || total_reply_count != ITERATIONS)
@@ -189,11 +189,11 @@ test_ami (CORBA::ORB_ptr orb,
   echo_handler =
     echo_handler_impl->_this ();
 
-  unsigned long initial_reply_count =
+  unsigned long const initial_reply_count =
     Echo_Client_Request_Interceptor::reply_count;
-  unsigned long initial_request_count =
+  unsigned long const initial_request_count =
     Echo_Client_Request_Interceptor::request_count;
-  unsigned long initial_other_count =
+  unsigned long const initial_other_count =
     Echo_Client_Request_Interceptor::other_count;
 
   for (unsigned long i = 0; i != ITERATIONS; ++i)
@@ -208,7 +208,7 @@ test_ami (CORBA::ORB_ptr orb,
   unsigned long total_request_count =
     Echo_Client_Request_Interceptor::request_count -
     (total_reply_count + initial_request_count);
-  unsigned long total_other_count =
+  unsigned long const total_other_count =
     Echo_Client_Request_Interceptor::other_count - initial_other_count;
 
   if (total_request_count != ITERATIONS || total_other_count != ITERATIONS)

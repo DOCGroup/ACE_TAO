@@ -52,7 +52,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
 {
   ACE_TRACE ("processRecords");
 
-  size_t mapLength = map->current_size ();
+  size_t const mapLength = map->current_size ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Found %d records\n\n"),
               mapLength));
@@ -91,7 +91,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
   // Delete everything we processed.
   for (int j = 0; j < i ; j++)
     {
-      int result = map->unbind (todelete[j],
+      int const result = map->unbind (todelete[j],
                                 shmem_allocator);
       if (result == -1)
         {
@@ -120,7 +120,7 @@ int addRecords(HASH_MAP *map, ALLOCATOR *shmem_allocator)
   ACE_TRACE ("addRecords");
 
   char buf[32];
-  int mapLength = static_cast<int> (map->current_size ());
+  int const mapLength = static_cast<int> (map->current_size ());
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Map has %d entries; adding 20 more\n"),
               mapLength));

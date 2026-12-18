@@ -58,7 +58,7 @@ Handler::handle_input (ACE_HANDLE h)
 
   if (h == ACE_STDIN)
     {
-      ssize_t result = ACE_OS::read (h, buf, BUFSIZ);
+      ssize_t const result = ACE_OS::read (h, buf, BUFSIZ);
 
       if (result > 0)
         {
@@ -89,7 +89,7 @@ Handler::handle_input (ACE_HANDLE h)
       ACE_INET_Addr remote_addr;
 
       // Receive message from multicast group.
-      ssize_t result = this->mcast_.recv (buf,
+      ssize_t const result = this->mcast_.recv (buf,
                                           sizeof buf,
                                           remote_addr);
 

@@ -401,7 +401,7 @@ fill_receptacles (char const */* type */,
     }
 
   // Clear the preference intrerpreter of superfluous items.
-  size_t num_offers = pref_inter.num_offers ();
+  size_t const num_offers = pref_inter.num_offers ();
   for (size_t j = 0; j < num_offers; j++)
     {
       CosTrading::Offer* offer {};

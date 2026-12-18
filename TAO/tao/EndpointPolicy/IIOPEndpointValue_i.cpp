@@ -27,7 +27,7 @@ IIOPEndpointValue_i::IIOPEndpointValue_i (char const* host, CORBA::UShort port)
 CORBA::Boolean
 IIOPEndpointValue_i::is_equivalent (TAO_Endpoint const* endpoint) const
 {
-  TAO_IIOP_Endpoint const* iep =
+  TAO_IIOP_Endpoint const* const iep =
     dynamic_cast<TAO_IIOP_Endpoint const*> (endpoint);
   if (iep == nullptr)
   {
@@ -52,7 +52,7 @@ CORBA::Boolean
 IIOPEndpointValue_i::validate_acceptor(TAO_Acceptor * acceptor,
                                        bool is_multi_prot) const
 {
-  TAO_IIOP_Acceptor *iacc = dynamic_cast<TAO_IIOP_Acceptor *>(acceptor);
+  TAO_IIOP_Acceptor * const iacc = dynamic_cast<TAO_IIOP_Acceptor *>(acceptor);
   if (iacc == nullptr)
   {
     return false;

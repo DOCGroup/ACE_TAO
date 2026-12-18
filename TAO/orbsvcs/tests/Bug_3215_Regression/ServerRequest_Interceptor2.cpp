@@ -137,7 +137,7 @@ TAO249_ServerRequest_Interceptor2::get_now () const
   TimeBase::TimeT const timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
   // Now in posix
-  ACE_Time_Value time_value = ACE_OS::gettimeofday ();
+  ACE_Time_Value const time_value = ACE_OS::gettimeofday ();
 
   TimeBase::TimeT sec_part  = time_value.sec ();
   sec_part = sec_part  * 10000000;

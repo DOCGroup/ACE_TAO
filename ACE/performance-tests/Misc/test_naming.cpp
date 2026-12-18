@@ -109,7 +109,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
 
       ACE_NS_WString val (temp_val);
 
-      int resolve_result = ns_context->resolve (w_name, w_value, type_out);
+      int const resolve_result = ns_context->resolve (w_name, w_value, type_out);
       if (resolve_result != result) {
         ACE_ERROR ((LM_ERROR, "resolved failed!"));
       }
@@ -136,7 +136,7 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
   ACE_Profile_Timer timer;
 
   ACE_Naming_Context ns_context;
-  ACE_Name_Options *name_options = ns_context.name_options ();
+  ACE_Name_Options * const name_options = ns_context.name_options ();
   name_options->parse_args (argc, argv);
 
   if (light == 0)  // Use SYNC
@@ -147,7 +147,7 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
     }
   else  // Use NO-SYNC
     {
-      ACE_TCHAR const *p = ACE::basename (name_options->process_name (),
+      ACE_TCHAR const * const p = ACE::basename (name_options->process_name (),
                                           ACE_DIRECTORY_SEPARATOR_CHAR);
       ACE_TCHAR s[5 /* strlen ("light") */ + MAXNAMELEN + 1];
       ACE_OS::sprintf (s, ACE_TEXT("light%s"), p);

@@ -39,7 +39,7 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE file_descriptor = ACE_OS::open (file_name,
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name,
                                              flags,
                                              ACE_DEFAULT_FILE_PERMS);
 
@@ -152,7 +152,7 @@ FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 
   CORBA::Octet const *data = &buffer[0];
 
-  ssize_t len = ACE_OS::write (file_descriptor,
+  ssize_t const len = ACE_OS::write (file_descriptor,
                                data,
                                buffer.length ());
   if (len > 0)
@@ -166,10 +166,10 @@ FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 File::Descriptor::DataBuffer *
 FileImpl::Descriptor::read (CORBA::Long num_bytes)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (num_bytes);
-  ssize_t length = ACE_OS::read (file_descriptor, buffer, num_bytes);
+  ssize_t const length = ACE_OS::read (file_descriptor, buffer, num_bytes);
 
   if (length > 0)
     return new File::Descriptor::DataBuffer (length,
@@ -185,7 +185,7 @@ CORBA::ULong
 FileImpl::Descriptor::lseek (CORBA::ULong offset,
                              CORBA::Long whence)
 {
-  ACE_HANDLE file_descriptor = this->fd ();
+  ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Long result = static_cast<CORBA::Long> (ACE_OS::lseek (file_descriptor,
                                                     offset,

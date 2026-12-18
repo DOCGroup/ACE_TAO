@@ -244,7 +244,7 @@ TAO_UIOP_Profile::to_string () const
   TAO::ObjectKey::encode_sequence_to_string (key.inout(),
                                             this->ref_object_key_->object_key ());
 
-  u_int buflen = (8 /* "corbaloc" */ +
+  u_int const buflen = (8 /* "corbaloc" */ +
                   1 /* colon separator */ +
                   std::strlen (::prefix_) +
                   1 /* colon separator */ +

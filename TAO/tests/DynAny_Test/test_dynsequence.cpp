@@ -148,7 +148,7 @@ Test_DynSequence::run_test ()
           "testing: set_elements_as_dyn_any/get_elements_as_dyn_any/equal\n"
         ));
 
-      static char const *values[] =
+      static char const * const values[] =
       {
         "zero",
         "one",

@@ -85,7 +85,7 @@ CORBA::Object_ptr
 TAO_FT_IOGR_Property::get_primary (
     CORBA::Object_ptr ior)
 {
-  TAO_Profile *pfile =
+  TAO_Profile * const pfile =
     this->get_primary_profile (ior);
 
   if (pfile == nullptr)
@@ -100,7 +100,7 @@ TAO_FT_IOGR_Property::get_primary (
   CORBA::String_var id =
     CORBA::string_dup (ior->_stubobj ()->type_id.in ());
 
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   // Make a stub Object
   TAO_Stub *stub {};
@@ -321,7 +321,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
 CORBA::Boolean
 TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::TagFTGroupTaggedComponent &fgtc) const
 {
-  TAO_Stub *stub =
+  TAO_Stub * const stub =
     iogr->_stubobj ();
 
   if (stub == nullptr)
@@ -381,7 +381,7 @@ TAO_FT_IOGR_Property::remove_primary_tag (
        i < mprofile.profile_count ();
        ++i)
     {
-      TAO_Profile* profile = mprofile.get_profile (i);
+      TAO_Profile* const profile = mprofile.get_profile (i);
 
       // Get the Tagged Components
       TAO_Tagged_Components &pfile_tagged =

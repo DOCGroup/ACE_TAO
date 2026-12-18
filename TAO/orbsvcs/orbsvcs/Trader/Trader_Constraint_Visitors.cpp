@@ -9,7 +9,7 @@ TAO_Trader_Constraint_Evaluator (CosTrading::Offer* offer,
 {
   this->props_.close ();
   this->props_.open ();
-  int length = offer->properties.length ();
+  int const length = offer->properties.length ();
 
   // Create a map of property names to their values.
   for (int i = 0; i < length; i++)
@@ -56,7 +56,7 @@ TAO_Trader_Constraint_Validator
 {
   CosTradingRepos::ServiceTypeRepository::PropStructSeq const& prop_seq =
     type_struct.props;
-  int length = prop_seq.length ();
+  int const length = prop_seq.length ();
 
   // Create a map of the service type properties to their types.
   for (int i = 0; i < length; i++)

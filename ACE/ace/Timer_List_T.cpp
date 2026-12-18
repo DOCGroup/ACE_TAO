@@ -108,7 +108,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::earliest_time () const
 {
   ACE_TRACE ("ACE_Timer_List_T::earliest_time");
-  ACE_Timer_Node_T<TYPE>* first = this->get_first_i();
+  ACE_Timer_Node_T<TYPE>* const first = this->get_first_i();
   if (first != nullptr)
     {
       return first->get_timer_value ();
@@ -410,7 +410,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
 {
   ACE_TRACE ("ACE_Timer_List_T::get_first_i");
-  ACE_Timer_Node_T<TYPE>* first = this->head_->get_next();
+  ACE_Timer_Node_T<TYPE>* const first = this->head_->get_next();
   if (first != this->head_) // Note : is_empty() uses get_first()
     {
       return first;
@@ -424,7 +424,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::remove_first ()
 {
   ACE_TRACE ("ACE_Timer_List_T::remove_first");
-  ACE_Timer_Node_T<TYPE>* first = this->get_first();
+  ACE_Timer_Node_T<TYPE>* const first = this->get_first();
   if (first != nullptr) {
     this->unlink(first);
     return first;

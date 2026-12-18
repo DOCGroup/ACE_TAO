@@ -93,7 +93,7 @@ object_creation_test (PortableServer::POA_ptr poa,
       PortableServer::ObjectId_var oid
         (PortableServer::string_to_ObjectId (buf));
 
-      ACE_hrtime_t start =
+      ACE_hrtime_t const start =
         ACE_OS::gethrtime ();
 
       CORBA::Object_var object;

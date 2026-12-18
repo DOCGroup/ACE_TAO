@@ -269,7 +269,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
 {
   ACE_TRACE ("ACE_Timer_Heap_T::close");
 
-  size_t current_size =
+  size_t const current_size =
     this->cur_size_;
 
   // Clean up all the nodes still in the queue

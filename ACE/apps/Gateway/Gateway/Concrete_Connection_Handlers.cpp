@@ -122,7 +122,7 @@ Consumer_Handler::send (ACE_Message_Block *event)
               this->connection_id ()));
 
   ssize_t const len = event->length ();
-  ssize_t n = this->peer ().send (event->rd_ptr (), len);
+  ssize_t const n = this->peer ().send (event->rd_ptr (), len);
 
   if (n <= 0)
     {
@@ -349,7 +349,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   ssize_t header_received = 0;
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
-  ssize_t header_bytes_left_to_read =
+  ssize_t const header_bytes_left_to_read =
     HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
@@ -408,10 +408,10 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   // subtracting how much we've already read from the
   // event->header_.len_ we complete the data_bytes_left_to_read...
 
-  ssize_t data_bytes_left_to_read =
+  ssize_t const data_bytes_left_to_read =
     ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
-  ssize_t data_received =
+  ssize_t const data_received =
     !data_bytes_left_to_read
     ? 0 // peer().recv() should not be called when data_bytes_left_to_read is 0.
     : this->peer ().recv (this->msg_frag_->wr_ptr (), data_bytes_left_to_read);

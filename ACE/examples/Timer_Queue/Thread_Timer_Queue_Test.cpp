@@ -94,7 +94,7 @@ Input_Task::add_timer (void *argument)
   u_long useconds = *reinterpret_cast<int *> (argument);
   ACE_Time_Value interval (useconds / usecs_,
                            useconds % usecs_);
-  ACE_Time_Value expire_at = ACE_OS::gettimeofday () + interval;
+  ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
 
   Handler *h;
 
@@ -201,7 +201,7 @@ Thread_Timer_Queue_Test_Driver::run_test ()
 int
 Thread_Timer_Queue_Test_Driver::display_menu ()
 {
-  static char menu[] =
+  static char const menu[] =
     "Usage:\n"
     "1 <microseconds>: setups a new timer\n"
     "2 <timerid>: removes a timer\n"

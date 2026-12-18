@@ -75,7 +75,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      TimeoutObj_var timeout_var =
+      TimeoutObj_var const timeout_var =
         TimeoutObj::_narrow (object.in ());
 
       CORBA::String_var ior =

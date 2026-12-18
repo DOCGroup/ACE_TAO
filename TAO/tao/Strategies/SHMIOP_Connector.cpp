@@ -162,7 +162,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   TAO_SHMIOP_Connection_Handler *svc_handler {};
 
   // Connect.
-  int result = this->base_connector_.connect (svc_handler,
+  int const result = this->base_connector_.connect (svc_handler,
                                               remote_address,
                                               synch_options);
 
@@ -214,7 +214,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
     }
 
   // Add the handler to Cache
-  int retval =
+  int const retval =
     this->orb_core ()->lane_resources ().transport_cache ().cache_transport (std::addressof (desc),
                                                                              transport);
 

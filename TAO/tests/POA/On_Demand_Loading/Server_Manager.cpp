@@ -116,7 +116,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Initialize the ORB.
       orb_ = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;
@@ -325,7 +325,7 @@ Server_i::run ()
                   first_test_ior.in (),
                   second_test_ior.in ()));
 
-      int write_result =
+      int const write_result =
         this->write_iors_to_file (first_test_ior.in (),
                                   second_test_ior.in ());
       if (write_result != 0)

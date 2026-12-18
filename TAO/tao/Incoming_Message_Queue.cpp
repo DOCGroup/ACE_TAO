@@ -20,7 +20,7 @@ TAO_Incoming_Message_Queue::~TAO_Incoming_Message_Queue ()
        i < sz;
        ++i)
     {
-      TAO_Queued_Data *qd = this->dequeue_head ();
+      TAO_Queued_Data * const qd = this->dequeue_head ();
       TAO_Queued_Data::release (qd);
     }
 }
@@ -68,7 +68,7 @@ TAO_Incoming_Message_Queue::dequeue_tail ()
   // Put the head in tmp.
   head->next (this->last_added_->next ());
 
-  TAO_Queued_Data *ret_qd = this->last_added_;
+  TAO_Queued_Data * const ret_qd = this->last_added_;
 
   this->last_added_ = head;
 

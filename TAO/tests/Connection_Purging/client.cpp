@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               CORBA::Object_var tmp =
                 orb->string_to_object (iorfile.c_str ());
 
-              test_var test =
+              test_var const test =
                 test::_narrow (tmp.in ());
 
               if (CORBA::is_nil (test.in ()))

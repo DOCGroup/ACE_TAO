@@ -22,7 +22,7 @@ namespace Test
         {
         case 'b':
           {
-            int tmp =
+            int const tmp =
               ACE_OS::atoi (get_opts.opt_arg ());
 
             if (tmp)
@@ -188,7 +188,7 @@ namespace Test
         CORBA::Object_var tmp =
           orb->string_to_object (ior);
 
-        Hang_var test =
+        Hang_var const test =
           Hang::_narrow (tmp.in ());
 
         if (CORBA::is_nil (test.in ()))

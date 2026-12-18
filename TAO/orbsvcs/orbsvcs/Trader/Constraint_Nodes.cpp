@@ -606,7 +606,7 @@ operator== (TAO_Literal_Constraint const& left,
             TAO_Literal_Constraint const& right)
 {
   bool return_value {};
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -638,7 +638,7 @@ operator< (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
   bool return_value {};
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -670,7 +670,7 @@ operator> (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
   bool return_value {};
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -717,7 +717,7 @@ TAO_Literal_Constraint
 operator+ (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -748,7 +748,7 @@ TAO_Literal_Constraint
 operator- (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -779,7 +779,7 @@ TAO_Literal_Constraint
 operator* (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)
@@ -810,7 +810,7 @@ TAO_Literal_Constraint
 operator/ (TAO_Literal_Constraint const& left,
            TAO_Literal_Constraint const& right)
 {
-  TAO_Expression_Type widest_type =
+  TAO_Expression_Type const widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
 
   switch (widest_type)

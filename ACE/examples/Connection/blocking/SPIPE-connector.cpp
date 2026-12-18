@@ -52,7 +52,7 @@ Peer_Handler::open (void *)
     }
   else // If iterations_ has been set, send iterations_ buffers.
     {
-      char const *buffer =
+      char const * const buffer =
         "Oh give me a home\n"
         "Where the buffalo roam,\n"
         "And the deer and the antelope play.\n"
@@ -78,7 +78,7 @@ Peer_Handler::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ] {};
 
-  ssize_t n = ACE_OS::read (ACE_STDIN,
+  ssize_t const n = ACE_OS::read (ACE_STDIN,
                             buf,
                             sizeof buf);
 

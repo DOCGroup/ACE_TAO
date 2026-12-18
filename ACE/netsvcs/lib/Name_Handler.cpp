@@ -174,14 +174,14 @@ ACE_Name_Handler::send_reply (ACE_INT32 status,
   this->name_reply_.errnum (err);
 
   this->name_reply_.init ();
-  int len = this->name_reply_.encode (buf);
+  int const len = this->name_reply_.encode (buf);
 
   if (len == -1)
   {
     return -1;
   }
 
-  ssize_t n = this->peer ().send (buf, len);
+  ssize_t const n = this->peer ().send (buf, len);
 
   if (n != len)
     {
@@ -304,7 +304,7 @@ ACE_Name_Handler::recv_request ()
     case sizeof (ACE_UINT32):
       {
         // Transform the length into host byte order.
-        ssize_t length = ACE_NTOHL (this->name_request_.length ());
+        ssize_t const length = ACE_NTOHL (this->name_request_.length ());
 
         // Do a sanity check on the length of the message.
         if (length > (ssize_t) sizeof this->name_request_)
@@ -516,7 +516,7 @@ ACE_Name_Handler::lists ()
                           this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // Get the index into the list table
-  int index = ACE_LIST_MAP (this->name_request_.msg_type (),
+  int const index = ACE_LIST_MAP (this->name_request_.msg_type (),
                             ACE_Name_Request::LIST_OP_MASK);
 
   // Print the message type

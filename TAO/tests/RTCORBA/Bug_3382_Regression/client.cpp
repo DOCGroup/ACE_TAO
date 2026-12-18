@@ -67,7 +67,7 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      Test_var server =
+      Test_var const server =
         Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -120,12 +120,12 @@ Task::svc ()
       RTCORBA::PriorityMapping *pm =
         mapping_manager->mapping ();
 
-      int sched_policy =
+      int const sched_policy =
         this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
-      int max_priority =
+      int const max_priority =
         ACE_Sched_Params::priority_max (sched_policy);
-      int min_priority =
+      int const min_priority =
         ACE_Sched_Params::priority_min (sched_policy);
 
       CORBA::Short native_priority =
@@ -223,7 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();

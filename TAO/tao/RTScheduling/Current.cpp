@@ -90,7 +90,7 @@ TAO_RTScheduler_Current::update_scheduling_segment (char const *name,
                                                     CORBA::Policy_ptr sched_param,
                                                     CORBA::Policy_ptr implicit_sched_param)
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -105,7 +105,7 @@ TAO_RTScheduler_Current::update_scheduling_segment (char const *name,
 void
 TAO_RTScheduler_Current::end_scheduling_segment (char const *name)
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
     {
@@ -122,7 +122,7 @@ RTScheduling::DistributableThread_ptr
 TAO_RTScheduler_Current::lookup(RTScheduling::Current::IdType const & id)
 {
   RTScheduling::DistributableThread_var DT;
-  int result = this->dt_hash_.find (id,
+  int const result = this->dt_hash_.find (id,
                                     DT);
   if (result == 0)
     {
@@ -145,7 +145,7 @@ TAO_RTScheduler_Current::spawn (RTScheduling::ThreadAction_ptr start,
                                 CORBA::ULong stack_size,
                                 RTCORBA::Priority base_priority)
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -164,7 +164,7 @@ TAO_RTScheduler_Current::spawn (RTScheduling::ThreadAction_ptr start,
 RTScheduling::Current::IdType *
 TAO_RTScheduler_Current::id ()
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -177,7 +177,7 @@ TAO_RTScheduler_Current::id ()
 CORBA::Policy_ptr
 TAO_RTScheduler_Current::scheduling_parameter ()
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -190,7 +190,7 @@ TAO_RTScheduler_Current::scheduling_parameter ()
 CORBA::Policy_ptr
 TAO_RTScheduler_Current::implicit_scheduling_parameter ()
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -203,7 +203,7 @@ TAO_RTScheduler_Current::implicit_scheduling_parameter ()
 RTScheduling::Current::NameList *
 TAO_RTScheduler_Current::current_scheduling_segment_names ()
 {
-  TAO_RTScheduler_Current_i *impl = this->implementation ();
+  TAO_RTScheduler_Current_i * const impl = this->implementation ();
 
   if (impl == nullptr)
   {
@@ -228,10 +228,10 @@ TAO_RTScheduler_Current::the_priority (RTCORBA::Priority the_priority)
 TAO_RTScheduler_Current_i*
 TAO_RTScheduler_Current::implementation (TAO_RTScheduler_Current_i* new_current)
 {
-  TAO_TSS_Resources *tss =
+  TAO_TSS_Resources * const tss =
     TAO_TSS_Resources::instance ();
 
-  TAO_RTScheduler_Current_i *old =
+  TAO_RTScheduler_Current_i * const old =
     static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   tss->rtscheduler_current_impl_ = new_current;
 
@@ -241,10 +241,10 @@ TAO_RTScheduler_Current::implementation (TAO_RTScheduler_Current_i* new_current)
 TAO_RTScheduler_Current_i*
 TAO_RTScheduler_Current::implementation ()
 {
-  TAO_TSS_Resources *tss =
+  TAO_TSS_Resources * const tss =
     TAO_TSS_Resources::instance ();
 
-  TAO_RTScheduler_Current_i* impl =
+  TAO_RTScheduler_Current_i* const impl =
     static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   return impl;
 }
@@ -318,7 +318,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
   if (this->guid_.length () == 0)
     {
       //Generate GUID
-      size_t temp = ++TAO_RTScheduler_Current::guid_counter;
+      size_t const temp = ++TAO_RTScheduler_Current::guid_counter;
       this->guid_.length (sizeof(size_t));
       std::memcpy (this->guid_.get_buffer (), &temp, sizeof(size_t));
 
@@ -339,7 +339,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
         this->dt_ = TAO_DistributableThread_Factory::create_DT ();
 
       //Add new DT to map
-      int result = this->dt_hash_->bind (this->guid_,
+      int const result = this->dt_hash_->bind (this->guid_,
                                          this->dt_);
 
       // Error in binding to the map - cancel thread.
@@ -368,7 +368,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
          sched_param,
          implicit_sched_param);
 
-      TAO_TSS_Resources *tss =
+      TAO_TSS_Resources * const tss =
         TAO_TSS_Resources::instance ();
 
       TAO_RTScheduler_Current_i *new_current {};
@@ -516,7 +516,7 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
 {
   // Activate thread.
   long const default_flags = THR_NEW_LWP | THR_JOINABLE;
-  long flags =
+  long const flags =
     default_flags |
     this->orb_->orb_params ()->scope_policy () |
     this->orb_->orb_params ()->sched_policy ();
@@ -587,7 +587,7 @@ DTTask::svc ()
 {
   try
     {
-      TAO_TSS_Resources *tss =
+      TAO_TSS_Resources * const tss =
         TAO_TSS_Resources::instance ();
 
       tss->rtscheduler_current_impl_ = this->current_;
@@ -696,7 +696,7 @@ TAO_RTScheduler_Current_i::cleanup_DT ()
 void
 TAO_RTScheduler_Current_i::cleanup_current ()
 {
-  TAO_TSS_Resources *tss =
+  TAO_TSS_Resources * const tss =
     TAO_TSS_Resources::instance ();
 
   tss->rtscheduler_current_impl_ = this->previous_current_;
@@ -712,12 +712,12 @@ TAO_RTScheduler_Current_i::delete_all_currents ()
 
   while (current != nullptr)
     {
-      TAO_RTScheduler_Current_i* prev_current = current->previous_current_;
+      TAO_RTScheduler_Current_i* const prev_current = current->previous_current_;
       current->cleanup_current ();
       current = prev_current;
     }
 
-  TAO_TSS_Resources *tss =
+  TAO_TSS_Resources * const tss =
     TAO_TSS_Resources::instance ();
 
   tss->rtscheduler_current_impl_ = tss->rtscheduler_previous_current_impl_;

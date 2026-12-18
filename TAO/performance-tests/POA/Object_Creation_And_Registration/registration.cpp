@@ -150,7 +150,7 @@ reverse_map_effectiveness (test_i *servants)
   TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const& parameters =
     TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
-  u_long active_object_map_size = parameters.active_object_map_size_;
+  u_long const active_object_map_size = parameters.active_object_map_size_;
 
   // Hash counters
   u_long *hash_counter = new u_long[active_object_map_size];
@@ -167,7 +167,7 @@ reverse_map_effectiveness (test_i *servants)
   // Calculate the effectiveness of the hash.
   for (i = 0; i < iterations; i++)
     {
-      u_long hash_index = ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
+      u_long const hash_index = ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
       hash_counter[hash_index]++;
     }
 
@@ -333,7 +333,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB first.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;

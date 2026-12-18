@@ -411,7 +411,7 @@ TAO_PropertySet::define_property (char const *property_name,
                                      CosPropertyService::normal);
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
-  int ret = this->hash_table_.bind (hash_key,
+  int const ret = this->hash_table_.bind (hash_key,
                                     hash_value,
                                     entry_ptr);
 

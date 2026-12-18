@@ -386,7 +386,7 @@ int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
 
   // max value a client can send us - TODO: replace this with an
   // api to get actual string length
-  int status = cmu_snmp::parse( raw_pdu, (unsigned char *)iovec_.iov_base,
+  int const status = cmu_snmp::parse( raw_pdu, (unsigned char *)iovec_.iov_base,
                      community_name, comm_len,
                      version, iovec_.iov_len);
   if (status != 0)

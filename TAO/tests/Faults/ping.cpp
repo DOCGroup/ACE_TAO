@@ -85,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      PingObject_var server =
+      PingObject_var const server =
         PingObject::_narrow (object.in ());
 
       CORBA::String_var ior =

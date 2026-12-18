@@ -20,7 +20,7 @@ static TAO_Queued_Message *
 create_new_message ()
 {
   // First create a message block
-  size_t block_size =
+  size_t const block_size =
     64 + ACE_OS::rand () % (max_block_length - 64);
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
@@ -32,7 +32,7 @@ create_new_message ()
 static void push_back_message (TAO_Queued_Message *&head,
                                TAO_Queued_Message *&tail)
 {
-  TAO_Queued_Message *msg = create_new_message ();
+  TAO_Queued_Message * const msg = create_new_message ();
   msg->push_back (head, tail);
 }
 
@@ -40,7 +40,7 @@ static void push_back_message (TAO_Queued_Message *&head,
 static void push_front_message (TAO_Queued_Message *&head,
                                 TAO_Queued_Message *&tail)
 {
-  TAO_Queued_Message *msg = create_new_message ();
+  TAO_Queued_Message * const msg = create_new_message ();
   msg->push_front (head, tail);
 }
 
@@ -50,7 +50,7 @@ static void del_message (TAO_Queued_Message *&head,
                          TAO_Queued_Message *&tail)
 {
   // ACE_DEBUG ((LM_DEBUG, "Removing message\n"));
-  TAO_Queued_Message *current = head;
+  TAO_Queued_Message * const current = head;
   current->remove_from_list (head, tail);
 
   // Simulate message writing: each message is 'sent' using
@@ -86,7 +86,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   // using command line options.
 
   ACE_hrtime_t const current_hrtime = ACE_OS::gethrtime ();
-  ACE_UINT32 seed =
+  ACE_UINT32 const seed =
     ACE_CU64_TO_CU32(current_hrtime);
   ACE_OS::srand (seed);
 

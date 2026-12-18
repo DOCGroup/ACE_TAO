@@ -187,7 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         child_poa->create_reference_with_id (objectID.in (),
                                              "IDL:test:1.0");
 
-      test_var testObject =
+      test_var const testObject =
         test::_narrow (objectREF.in ());
 
       testObject->normal();

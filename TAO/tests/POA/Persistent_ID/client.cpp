@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int parse_args_result =
+      int const parse_args_result =
         parse_args (argc, argv);
       if (parse_args_result != 0)
       {
@@ -66,12 +66,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (IOR);
 
-      test_var test1 =
+      test_var const test1 =
         test::_narrow (object.in ());
 
       test1->method ();
 
-      test_var test2 =
+      test_var const test2 =
         test1->create_POA ();
 
       test2->method ();
@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ex._name()));
         }
 
-      test_var test3 =
+      test_var const test3 =
         test1->create_POA ();
 
       test2->method ();

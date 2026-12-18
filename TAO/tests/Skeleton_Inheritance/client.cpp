@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_DEBUG, "OK: no_name is unknown.\n"));
         }
-      char const * name = "IDL:Skeleton_Inheritance/Interface_1:1.0";
+      char const * const name = "IDL:Skeleton_Inheritance/Interface_1:1.0";
       if (if_3->_is_a (name))
         {
           ACE_DEBUG ((LM_DEBUG, "OK: <%C> is known.\n",

@@ -58,7 +58,7 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 
   // Get the protocol object corresponding to the receiver stream and
   // send the data received from sender to the receiver.
-  int result =
+  int const result =
     DISTRIBUTER::instance ()->sender_protocol_object ()->send_frame (frame);
 
   if (result < 0)
@@ -317,7 +317,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       root_poa.in ());
 
       // Initialize the Distributer
-      int result =
+      int const result =
         DISTRIBUTER::instance ()->init (argc,
                                         argv);
 

@@ -231,7 +231,7 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
   }
 #endif
 
-  int result = ACE_OS::connect (new_stream.get_handle (),
+  int const result = ACE_OS::connect (new_stream.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size ());
 
@@ -282,7 +282,7 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
   }
 #endif
 
-  int result = ACE_OS::connect (new_stream.get_handle (),
+  int const result = ACE_OS::connect (new_stream.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size (),
                                 qos_params);

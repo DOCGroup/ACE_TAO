@@ -367,7 +367,7 @@ Options::twoway_client_test (void *)
 
   timer.elapsed_time_incr (tv);
   double const real_time = static_cast<double> (tv.sec () * ACE_ONE_SECOND_IN_USECS + tv.usec ());
-  double messages_per_sec =
+  double const messages_per_sec =
     iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
   ACE_DEBUG ((LM_DEBUG,

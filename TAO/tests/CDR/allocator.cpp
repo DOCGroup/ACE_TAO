@@ -184,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_hrtime_t usecs = tv.sec ();
           usecs *= static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_USECS);
           usecs += tv.usec ();
-          double average =
+          double const average =
             static_cast<double> (ACE_HRTIME_CONVERSION(usecs)) / repeat;
 
           if (!quiet)
@@ -250,7 +250,7 @@ Application_Simulator::upcall (unsigned int* seed)
         {
           if (ACE_OS::rand_r (seed) % 10000 < 5000)
             {
-              int size = ACE_OS::rand_r (seed) %
+              int const size = ACE_OS::rand_r (seed) %
                 this->max_fragment_size_ + 1;
               ACE_NEW (*i, char[size]);
             }

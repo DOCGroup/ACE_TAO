@@ -42,7 +42,7 @@ Simple_Server_i::validate_protocol ()
            iter != end_iter;
            ++iter)
         {
-          TAO_Transport *t =
+          TAO_Transport * const t =
             (*iter).int_id_.transport ();
 
           // @@ Worst possible way to check. If SSLIOP had a tag

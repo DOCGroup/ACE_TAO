@@ -49,7 +49,7 @@ namespace TAO
           return;
         }
 
-      TAO_ORB_Core_TSS_Resources *tss =
+      TAO_ORB_Core_TSS_Resources * const tss =
         t_->orb_core ()->get_tss_resources ();
 
       tss->upcalls_temporarily_suspended_on_this_thread_ = true;
@@ -68,7 +68,7 @@ namespace TAO
           return;
         }
 
-      TAO_ORB_Core_TSS_Resources *tss =
+      TAO_ORB_Core_TSS_Resources * const tss =
         this->t_->orb_core ()->get_tss_resources ();
 
       tss->upcalls_temporarily_suspended_on_this_thread_ = false;

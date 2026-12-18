@@ -14,7 +14,7 @@ int send_unicast (ACE_INET_Addr const &to)
   const char *message = "this is the message!\n";
   ACE_INET_Addr my_addr (static_cast<u_short> (10101));
   ACE_SOCK_Dgram udp (my_addr);
-  ssize_t sent = udp.send (message,
+  ssize_t const sent = udp.send (message,
                            ACE_OS::strlen (message) + 1,
                            to);
   udp.close ();
@@ -34,8 +34,8 @@ void echo_dgram ()
   ACE_INET_Addr your_addr {};
   ACE_SOCK_Dgram udp (my_addr);
   char buff[BUFSIZ];
-  size_t buflen = sizeof (buff);
-  ssize_t recv_cnt = udp.recv (buff, buflen, your_addr);
+  size_t const buflen = sizeof (buff);
+  ssize_t const recv_cnt = udp.recv (buff, buflen, your_addr);
   if (recv_cnt > 0)
   {
     udp.send (buff, static_cast<size_t> (buflen), your_addr);
@@ -51,7 +51,7 @@ void echo_dgram ()
 static void show_codgram ()
 {
   char buff[BUFSIZ];
-  size_t buflen = sizeof (buff);
+  size_t const buflen = sizeof (buff);
   // Exclude 3
   ACE_TCHAR const *peer = ACE_TEXT ("other_host:8042");
   ACE_INET_Addr peer_addr (peer);

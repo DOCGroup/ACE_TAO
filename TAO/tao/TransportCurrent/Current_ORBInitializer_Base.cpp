@@ -20,7 +20,7 @@ namespace TAO
     {
       // Narrow to a TAO_ORBInitInfo object to get access to the
       // allocate_tss_slot_id() TAO extension.
-      TAO_ORBInitInfo_var tao_info =
+      TAO_ORBInitInfo_var const tao_info =
         TAO_ORBInitInfo::_narrow (info);
 
       if (CORBA::is_nil (tao_info.in ()))

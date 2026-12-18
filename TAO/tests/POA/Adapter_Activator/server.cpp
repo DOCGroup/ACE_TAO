@@ -246,7 +246,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB first.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;
@@ -354,7 +354,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   second_ior.in (),
                   third_ior.in ()));
 
-      int write_result = write_iors_to_file (first_ior.in (),
+      int const write_result = write_iors_to_file (first_ior.in (),
                                              second_ior.in (),
                                              third_ior.in ());
       if (write_result != 0)

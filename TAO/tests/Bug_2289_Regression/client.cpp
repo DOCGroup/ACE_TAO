@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      MyInterface_var test_ref =
+      MyInterface_var const test_ref =
         MyInterface::_narrow (object.in ());
 
       CORBA::String_var ior =
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object (server_ior);
 
-      MyInterface_var server =
+      MyInterface_var const server =
         MyInterface::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))

@@ -65,7 +65,7 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
   if (this->ext())
     {
       index+=2;
-      int extension_data_size = ntohs(*(ACE_UINT16*)&buffer[index]);
+      int const extension_data_size = ntohs(*(ACE_UINT16*)&buffer[index]);
       index+=2;
       index+=extension_data_size;
 
@@ -333,7 +333,7 @@ TAO_AV_RTP_Object::handle_input ()
   // Handles the incoming RTP packet input.
   this->frame_.rd_ptr (this->frame_.base ());
 
-  int n = this->transport_->recv (this->frame_.rd_ptr (),
+  int const n = this->transport_->recv (this->frame_.rd_ptr (),
                                   this->frame_.size ());
   if (n == 0)
   {
@@ -392,7 +392,7 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
   int result = -1;
   RTP_Packet *rtp_packet;
-  ACE_UINT32 csrc_count = 0;  // Assume for now no mixers/translators
+  ACE_UINT32 const csrc_count = 0;  // Assume for now no mixers/translators
   ACE_UINT32 *csrc_list {};
 
   if (frame_info != nullptr)
@@ -463,7 +463,7 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
 
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
-      ACE_UINT32 ts = (ACE_UINT32)
+      ACE_UINT32 const ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
                        ((double)now.usec () * samples_per_usec) +
                        this->timestamp_offset_);
@@ -515,7 +515,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
 {
   int result = -1;
   RTP_Packet *rtp_packet = nullptr;
-  ACE_UINT32 csrc_count = 0;  // Assume for now no mixers/translators
+  ACE_UINT32 const csrc_count = 0;  // Assume for now no mixers/translators
   ACE_UINT32 *csrc_list {};
 
   if (this->connection_gone_)
@@ -595,7 +595,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
 
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
-      ACE_UINT32 ts = (ACE_UINT32)
+      ACE_UINT32 const ts = (ACE_UINT32)
                       (now.sec () * samples_per_sec +
                        ((double)now.usec () * samples_per_usec) +
                        this->timestamp_offset_);
