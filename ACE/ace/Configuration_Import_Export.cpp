@@ -77,7 +77,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
             }
 
           // copy the beginnning of the line
-          ACE_OS::memcpy (temp_buffer, buffer, buffer_size);
+          std::memcpy (temp_buffer, buffer, buffer_size);
           read_pos = buffer_size - 1;
           buffer_size *= 2;
 #if defined (ACE_HAS_ALLOC_HOOKS)

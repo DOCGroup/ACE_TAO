@@ -765,7 +765,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
           if (def_type)
             *def_type = AF_INET6;
 
-          ACE_OS::memcpy (tmp_host, address + 1, len);
+          std::memcpy (tmp_host, address + 1, len);
           tmp_host[len] = '\0';
         }
     }
@@ -783,7 +783,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
                 return -1;
               }
 
-            ACE_OS::memcpy (tmp_host, address, len);
+            std::memcpy (tmp_host, address, len);
             tmp_host[len] = '\0';
           }
         else
@@ -848,7 +848,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
               return -1;
             }
 
-          ACE_OS::memcpy (tmp_host, address, len);
+          std::memcpy (tmp_host, address, len);
           tmp_host[len] = '\0';
         }
       specified_hostname = tmp_host;
