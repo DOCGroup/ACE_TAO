@@ -271,7 +271,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
-        short temp;
+        short temp {};
         std::memcpy(&temp, value, sizeof(temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
           {

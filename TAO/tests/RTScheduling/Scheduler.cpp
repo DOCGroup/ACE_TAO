@@ -115,8 +115,12 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
     {
       serv_cxt = request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
 
-      size_t gu_id;
-      std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), serv_cxt->context_data.length ());
+      size_t gu_id {};
+      if (serv_cxt->context_data.length () != sizeof (gu_id))
+        {
+          throw CORBA::MARSHAL ();
+        }
+      std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The Guid is %d\n",

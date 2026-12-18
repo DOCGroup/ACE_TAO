@@ -446,7 +446,7 @@ ACE_INET_Addr::set (u_short port_number,
 
   for (addrinfo *curr = res; curr; curr = curr->ai_next)
     {
-      ip46 addr;
+      ip46 addr {};
       std::memcpy (&addr, curr->ai_addr, curr->ai_addrlen);
 #ifdef ACE_HAS_IPV6
       if (curr->ai_family == AF_INET6)

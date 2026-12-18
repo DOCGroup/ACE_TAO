@@ -147,8 +147,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::increase_size (u_long size)
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_NEW_MALLOC_ARRAY (temp,
                             (ACE_timeprobe_t *) this->allocator ()->
-                            malloc (this->max_size_
-                                    * sizeof (ACE_timeprobe_t)),
+                            malloc (size * sizeof (ACE_timeprobe_t)),
                             ACE_timeprobe_t,
                             size);
       //FUZZ: enable check_for_lack_ACE_OS

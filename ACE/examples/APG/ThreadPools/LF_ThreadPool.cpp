@@ -212,7 +212,7 @@ void
 LF_ThreadPool::process_message (ACE_Message_Block *mb)
 {
   ACE_TRACE ("LF_ThreadPool::process_message");
-  int msgId;
+  int msgId {};
   std::memcpy (&msgId, mb->rd_ptr (), sizeof(int));
   mb->release ();
 

@@ -174,7 +174,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
         }
       else
         {
-          std::memcpy (this->rep_, s, len * sizeof (ACE_CHAR_T));
+          std::memmove (this->rep_, s, len * sizeof (ACE_CHAR_T));
           this->rep_[len] = 0;
           this->len_ = len;
         }
