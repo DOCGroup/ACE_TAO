@@ -3,6 +3,8 @@
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -17,7 +19,7 @@ Dynamic_Bitset::Dynamic_Bitset(Dynamic_Bitset const& other)
   , bit_size_(other.bit_size_)
   , buffer_(new block[other.buffer_size_])
 {
-  ACE_OS::memcpy(buffer_, other.buffer_, buffer_size_*BYTES_PER_BLOCK);
+  std::memcpy(buffer_, other.buffer_, buffer_size_*BYTES_PER_BLOCK);
 }
 
 ACE_INLINE

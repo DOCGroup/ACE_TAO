@@ -13,6 +13,7 @@
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "tao/Profile.inl"
@@ -279,7 +280,7 @@ TAO_Profile::create_tagged_profile ()
            i != encap.end ();
            i = i->next ())
         {
-          ACE_OS::memcpy (buffer, i->rd_ptr (), i->length ());
+          std::memcpy (buffer, i->rd_ptr (), i->length ());
           buffer += i->length ();
         }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
@@ -305,7 +306,7 @@ TAO_Profile::set_tagged_components (TAO_OutputCDR &out_cdr)
        iterator = iterator->cont ())
     {
       size_t const i_length = iterator->length ();
-      ACE_OS::memcpy (buf, iterator->rd_ptr (), i_length);
+      std::memcpy (buf, iterator->rd_ptr (), i_length);
 
       buf += i_length;
     }
@@ -367,7 +368,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
            iterator != nullptr;
            iterator = iterator->cont ())
         {
-          ACE_OS::memcpy (buf, iterator->rd_ptr (), iterator->length ());
+          std::memcpy (buf, iterator->rd_ptr (), iterator->length ());
           buf += iterator->length ();
         }
     }
@@ -399,7 +400,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
        iterator = iterator->cont ())
     {
       size_t const i_length = iterator->length ();
-      ACE_OS::memcpy (buf, iterator->rd_ptr (), i_length);
+      std::memcpy (buf, iterator->rd_ptr (), i_length);
 
       buf += i_length;
     }

@@ -12,6 +12,7 @@
 #include "HTBP_Filter_Factory.h"
 
 #include <memory>
+#include <cstring>
 #include "ace/Message_Block.h"
 #include "ace/Reactor.h"
 #include "ace/os_include/netinet/os_tcp.h"
@@ -260,7 +261,7 @@ ACE::HTBP::Channel::consume_error ()
   if (this->leftovers_.length() > 0)
     {
       result = (std::min) (n,this->leftovers_.length());
-      ACE_OS::memcpy (buf,this->leftovers_.rd_ptr(), result);
+      std::memcpy (buf,this->leftovers_.rd_ptr(), result);
       this->leftovers_.rd_ptr(result);
       buf += result;
     }
@@ -371,7 +372,7 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* 
   if (this->leftovers_.length() > 0)
     {
       result = (std::min) (n,this->leftovers_.length());
-      ACE_OS::memcpy (buf,this->leftovers_.rd_ptr(), result);
+      std::memcpy (buf,this->leftovers_.rd_ptr(), result);
       this->leftovers_.rd_ptr(result);
       buf = (char *)buf + result;
     }
@@ -403,7 +404,7 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
   if (this->leftovers_.length() > 0)
     {
       result = (std::min) (n,this->leftovers_.length());
-      ACE_OS::memcpy (buf,this->leftovers_.rd_ptr(), result);
+      std::memcpy (buf,this->leftovers_.rd_ptr(), result);
       this->leftovers_.rd_ptr(result);
       buf = (char *)buf + result;
     }
@@ -442,7 +443,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
                               (size_t) this->leftovers_.length());
           if (n > 0)
             {
-              ACE_OS::memcpy (iov[i].iov_base,this->leftovers_.rd_ptr(), n);
+              std::memcpy (iov[i].iov_base,this->leftovers_.rd_ptr(), n);
               this->leftovers_.rd_ptr(n);
               result += n;
             }
@@ -492,9 +493,7 @@ ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
       ACE_NEW_RETURN (io_vec->iov_base,
                       char[this->leftovers_.length()],-1);
       io_vec->iov_len = this->leftovers_.length();
-      ACE_OS::memcpy (io_vec->iov_base,
-                      this->leftovers_.rd_ptr(),
-                      io_vec->iov_len);
+      std::memcpy (io_vec->iov_base, this->leftovers_.rd_ptr(), io_vec->iov_len);
       result = io_vec->iov_len;
       this->leftovers_.length(0);
     }
