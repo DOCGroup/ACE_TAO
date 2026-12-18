@@ -109,37 +109,28 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                                 CORBA::Policy_out /*sched_param*/,
                                 CORBA::Policy_out /*implicit_sched_param*/)
 {
-  IOP::ServiceContext_var serv_cxt;
+  IOP::ServiceContext_var serv_cxt =
+    request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
 
-  try
+  size_t gu_id {};
+  if (serv_cxt->context_data.length () != sizeof (gu_id))
     {
-      serv_cxt = request_info->get_request_service_context (Server_Interceptor::SchedulingInfo);
-
-      size_t gu_id {};
-      if (serv_cxt->context_data.length () != sizeof (gu_id))
-        {
-          throw CORBA::MARSHAL ();
-        }
-      std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
-
-      ACE_DEBUG ((LM_DEBUG,
-                  "The Guid is %d\n",
-                  gu_id));
-
-      RTScheduling::Current::IdType* guid;
-      ACE_NEW (guid,
-               RTScheduling::Current::IdType);
-
-      guid->length (sizeof (size_t));
-      std::memcpy (guid->get_buffer (), serv_cxt->context_data.get_buffer (), sizeof (size_t));
-
-      guid_out = guid;
+      throw CORBA::MARSHAL ();
     }
-  catch (CORBA::Exception const &)
-    {
-      ACE_DEBUG ((LM_DEBUG,
-                  "Invalid Service Context\n"));
-    }
+  std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
+
+  ACE_DEBUG ((LM_DEBUG,
+              "The Guid is %d\n",
+              gu_id));
+
+  RTScheduling::Current::IdType* guid;
+  ACE_NEW (guid,
+           RTScheduling::Current::IdType);
+
+  guid->length (sizeof (size_t));
+  std::memcpy (guid->get_buffer (), serv_cxt->context_data.get_buffer (), sizeof (size_t));
+
+  guid_out = guid;
 }
 
 void
