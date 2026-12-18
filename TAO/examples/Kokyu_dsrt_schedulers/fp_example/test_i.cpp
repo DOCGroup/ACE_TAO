@@ -4,6 +4,7 @@
 #include "ace/ACE.h"
 #include "tao/debug.h"
 #include "ace/Countdown_Time.h"
+#include <cstring>
 #include <memory>
 
 #if !defined(__ACE_INLINE__)
@@ -19,9 +20,7 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
   int guid;
   RTScheduling::Current::IdType_var id = this->current_->id ();
 
-  ACE_OS::memcpy (&guid,
-                  id->get_buffer (),
-                  sizeof (id->length ()));
+  std::memcpy (&guid, id->get_buffer (), sizeof (id->length ()));
 
   ACE_High_Res_Timer timer;
   ACE_Time_Value elapsed_time {};

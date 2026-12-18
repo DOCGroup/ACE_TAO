@@ -24,7 +24,7 @@ ACE_UNIX_Addr::set_addr (void const *addr, int len)
   ACE_TRACE ("ACE_UNIX_Addr::set_addr");
 
   this->ACE_Addr::base_set (AF_UNIX, len);
-  ACE_OS::memcpy (std::addressof (this->unix_addr_), addr, len);
+  std::memcpy (std::addressof (this->unix_addr_), addr, len);
 }
 
 // Return a pointer to the underlying address.
