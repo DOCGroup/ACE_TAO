@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #if defined (ACE_HAS_THREADS)
 
 #include "ace/OS_NS_string.h"
@@ -100,7 +101,7 @@ public:
     ACE_Message_Block *mb
       = new ACE_Message_Block (sizeof (int),
                                ACE_Message_Block::MB_DATA);
-    ACE_OS::memcpy (mb->wr_ptr (), &item, sizeof item);
+    std::memcpy (mb->wr_ptr (), &item, sizeof item);
     mb->wr_ptr (sizeof (int));
     this->consumer_.putq (mb);
 

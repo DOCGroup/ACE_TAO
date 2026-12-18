@@ -8,6 +8,7 @@
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 unsigned long Echo_Client_Request_Interceptor::request_count = 0;
@@ -48,7 +49,7 @@ Echo_Client_Request_Interceptor::send_request (
   sc.context_id = ::service_id;
 
   CORBA::Octet *buf = CORBA::OctetSeq::allocbuf(magic_cookie_len);
-  ACE_OS::memcpy(buf, magic_cookie, magic_cookie_len);
+  std::memcpy(buf, magic_cookie, magic_cookie_len);
   sc.context_data.replace (magic_cookie_len, magic_cookie_len, buf, 1);
 
   // Add this context to the service context list.

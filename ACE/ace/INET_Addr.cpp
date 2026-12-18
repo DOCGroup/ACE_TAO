@@ -206,9 +206,7 @@ ACE_INET_Addr::set (ACE_INET_Addr const &sa)
   else
     {
       // It's ok to make the copy.
-      ACE_OS::memcpy (std::addressof (this->inet_addr_),
-                      &sa.inet_addr_,
-                      sa.get_size ());
+      std::memcpy (std::addressof (this->inet_addr_), &sa.inet_addr_, sa.get_size ());
 
       this->set_type (sa.get_type());
       this->set_size (sa.get_size());
@@ -449,7 +447,7 @@ ACE_INET_Addr::set (u_short port_number,
   for (addrinfo *curr = res; curr; curr = curr->ai_next)
     {
       ip46 addr {};
-      ACE_OS::memcpy (&addr, curr->ai_addr, curr->ai_addrlen);
+      std::memcpy (&addr, curr->ai_addr, curr->ai_addrlen);
 #ifdef ACE_HAS_IPV6
       if (curr->ai_family == AF_INET6)
         addr.in6_.sin6_port = encode ? ACE_NTOHS (port_number) : port_number;
@@ -620,7 +618,7 @@ ACE_INET_Addr::set (sockaddr_in const *addr, int len)
       {
         len = maxlen;
       }
-      ACE_OS::memcpy (std::addressof (this->inet_addr_.in4_), addr, len);
+      std::memcpy (std::addressof (this->inet_addr_.in4_), addr, len);
       this->base_set (AF_INET, len);
       return 0;
     }
@@ -632,7 +630,7 @@ ACE_INET_Addr::set (sockaddr_in const *addr, int len)
         {
           len = maxlen;
         }
-      ACE_OS::memcpy (std::addressof (this->inet_addr_.in6_), addr, len);
+      std::memcpy (std::addressof (this->inet_addr_.in6_), addr, len);
       this->base_set (AF_INET6, len);
       return 0;
     }
@@ -961,9 +959,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
 #endif
         this->inet_addr_.in4_.sin_family = AF_INET;
         this->set_size (sizeof (this->inet_addr_.in4_));
-        ACE_OS::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr),
-                        &ip4,
-                        len);
+        std::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr), &ip4, len);
       }
 #if defined (ACE_HAS_IPV6)
       else if (map == 0)
@@ -975,8 +971,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
 #endif
           this->inet_addr_.in4_.sin_family = AF_INET;
           this->set_size (sizeof (this->inet_addr_.in4_));
-          ACE_OS::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr),
-                          &ip4, len);
+          std::memcpy (std::addressof (this->inet_addr_.in4_.sin_addr), &ip4, len);
         }
       // If given an IPv4 address to copy to an IPv6 object, map it to
       // an IPv4-mapped IPv6 address.
@@ -991,9 +986,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
           if (ip4 == ACE_HTONL (INADDR_ANY))
             {
               in6_addr const ip6 = in6addr_any;
-              ACE_OS::memcpy (std::addressof (this->inet_addr_.in6_.sin6_addr),
-                              &ip6,
-                              sizeof (ip6));
+              std::memcpy (std::addressof (this->inet_addr_.in6_.sin6_addr), &ip6, sizeof (ip6));
               return 0;
             }
           else
@@ -1004,7 +997,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
               ACE_OS::memset (std::addressof (this->inet_addr_.in6_.sin6_addr), 0, 16);
               this->inet_addr_.in6_.sin6_addr.s6_addr[10] =
                 this->inet_addr_.in6_.sin6_addr.s6_addr[11] = 0xff;
-              ACE_OS::memcpy
+              std::memcpy
                 (std::addressof (this->inet_addr_.in6_.sin6_addr.s6_addr[12]), &ip4, 4);
             }
         }
@@ -1026,7 +1019,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
 #ifdef ACE_HAS_SOCKADDR_IN6_SIN6_LEN
       this->inet_addr_.in6_.sin6_len = sizeof (this->inet_addr_.in6_);
 #endif
-      ACE_OS::memcpy (std::addressof (this->inet_addr_.in6_.sin6_addr), ip_addr, len);
+      std::memcpy (std::addressof (this->inet_addr_.in6_.sin6_addr), ip_addr, len);
       return 0;
     } /* end len == 16 */
 #endif /* ACE_HAS_IPV6 */
@@ -1156,7 +1149,7 @@ ACE_INET_Addr::get_ip_address () const
           // Return the last 32 bits of the address
           char *thisaddrptr = static_cast<char *> (this->ip_addr_pointer ());
           thisaddrptr += 128/8 - 32/8;
-          ACE_OS::memcpy (&addr, thisaddrptr, sizeof (addr));
+          std::memcpy (&addr, thisaddrptr, sizeof (addr));
           return ACE_NTOHL (addr);
         }
 
