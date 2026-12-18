@@ -1743,7 +1743,7 @@ ACEXML_Parser::parse_children_definition ()
         // @@ close the element definition in the validator.
         break;
       default:
-        int status = this->parse_child (1);
+        int status = this->parse_child (true);
         if (status != 0)
         {
           return -1;
@@ -2653,14 +2653,14 @@ ACEXML_Parser::pop_context (bool GE_ref)
       this->fatal_error (ACE_TEXT ("Unable to read top element of input stack"));
     }
   ACEXML_Char* reference {};
-  if (GE_ref == 1 && this->GE_reference_.size() > 0)
+  if (GE_ref && this->GE_reference_.size() > 0)
     {
       if (this->GE_reference_.pop (reference) < 0)
         {
           this->fatal_error (ACE_TEXT ("Internal Parser Error"));
         }
     }
-  else if (GE_ref == 0 && this->PE_reference_.size() > 0)
+  else if (!GE_ref && this->PE_reference_.size() > 0)
     {
       if (this->PE_reference_.pop (reference) < 0)
         {
@@ -2669,7 +2669,7 @@ ACEXML_Parser::pop_context (bool GE_ref)
     }
   nrelems = this->ctx_stack_.size();
 
-  if (this->external_entity_ && (GE_ref == 0 || GE_ref == 1))
+  if (this->external_entity_)
     this->external_entity_--;
 
   this->content_handler_->setDocumentLocator (this->current_->getLocator());

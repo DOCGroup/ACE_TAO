@@ -229,7 +229,7 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
 bool
 CC_LockSet::try_lock_i (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, false);
   // If the lock we try is compatible with the locks we hold we just
   // opdates the count. Otherwise we return false.
   if (compatible (lm) == 0)
@@ -277,7 +277,7 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
 bool
 CC_LockSet::lock_held (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, true);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, false);
   if (lock_[lm] > 0)
     return true;
   else

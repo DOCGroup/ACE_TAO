@@ -93,7 +93,7 @@ size_t const ACE_MAX_THREADS = 4;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting %s test at %D\n"), program))
 
 #ifndef ACE_START_TEST
-#  define ACE_START_TEST(NAME) ACE_START_TEST_TEMPLATE (NAME, 0)
+#  define ACE_START_TEST(NAME) ACE_START_TEST_TEMPLATE (NAME, false)
 #endif /* ACE_START_TEST */
 
 #ifndef ACE_END_TEST
@@ -103,7 +103,7 @@ size_t const ACE_MAX_THREADS = 4;
 #endif /* ACE_END_TEST */
 
 #ifndef ACE_APPEND_LOG
-#  define ACE_APPEND_LOG(NAME) ACE_START_TEST_TEMPLATE (NAME, 1)
+#  define ACE_APPEND_LOG(NAME) ACE_START_TEST_TEMPLATE (NAME, true)
 #endif /* ACE_APPEND_LOG */
 
 #define ACE_END_LOG \

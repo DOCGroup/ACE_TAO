@@ -412,7 +412,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (arr_c[1].length () != 1 || arr_c[1][0] != 10)
         {
-          ACE_DEBUG( (LM_ERROR, "arr_c[1] is wrong\n")); testFailed = 1;
+          ACE_DEBUG( (LM_ERROR, "arr_c[1] is wrong\n")); testFailed = true;
         }
       else if (arr_b[zero].length () != 1 || arr_b[zero][0] != 8)
         {
@@ -420,7 +420,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (arr_b[one].length () != 1 || arr_b[one][0] != 22)
         {
-          ACE_DEBUG( (LM_ERROR, "arr_b[1] is wrong\n")); testFailed = 1;
+          ACE_DEBUG( (LM_ERROR, "arr_b[1] is wrong\n")); testFailed = true;
         }
       else if (arr_ret[zero].length () != 1 || arr_ret[zero][0] != 7)
         {
@@ -428,7 +428,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (arr_ret[one].length () != 1 || arr_ret[one][0] != 21)
         {
-          ACE_DEBUG( (LM_ERROR, "arr_ret[1] is wrong\n")); testFailed = 1;
+          ACE_DEBUG( (LM_ERROR, "arr_ret[1] is wrong\n")); testFailed = true;
         }
       else
       {

@@ -206,4 +206,10 @@ wchar_reference::match_warray (short , ACE_OS::WChar const *)
   return false;
 }
 
+bool
+wchar_reference::match_except (short, ACE_OS::WChar const *)
+{
+  return false;
+}
+
 #endif // ACE_HAS_WCHAR
