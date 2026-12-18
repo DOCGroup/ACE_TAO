@@ -32,7 +32,7 @@ public:
   TAO_Policy_Manager (TAO_Policy_Manager const &) = delete;
   TAO_Policy_Manager &operator= (TAO_Policy_Manager const &) = delete;
   TAO_Policy_Manager (TAO_Policy_Manager &&) = delete;
-  TAO_Policy_Manager & operator= (TAO_Policy_Manager &&) = delete;
+  TAO_Policy_Manager &operator= (TAO_Policy_Manager &&) = delete;
   TAO_Policy_Manager ();
 
   /// Obtain a single policy.

@@ -41,7 +41,7 @@ namespace TAO
     ORBInitializer_Registry (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry &operator= (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry (ORBInitializer_Registry &&) = delete;
-    void operator= (ORBInitializer_Registry &&) = delete;
+    ORBInitializer_Registry &operator= (ORBInitializer_Registry &&) = delete;
     ORBInitializer_Registry ();
 
     /// Added to provide registration for the several static service

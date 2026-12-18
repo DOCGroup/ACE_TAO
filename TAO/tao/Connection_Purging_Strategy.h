@@ -31,6 +31,8 @@ class TAO_Transport;
 class TAO_Export TAO_Connection_Purging_Strategy
 {
 public:
+  TAO_Connection_Purging_Strategy (TAO_Connection_Purging_Strategy const &) = delete;
+  TAO_Connection_Purging_Strategy (TAO_Connection_Purging_Strategy &&) = delete;
   TAO_Connection_Purging_Strategy &operator= (TAO_Connection_Purging_Strategy const &) = delete;
   TAO_Connection_Purging_Strategy &operator= (TAO_Connection_Purging_Strategy &&) = delete;
   TAO_Connection_Purging_Strategy () = delete;

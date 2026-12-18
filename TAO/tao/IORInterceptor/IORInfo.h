@@ -43,7 +43,7 @@ public:
   TAO_IORInfo (TAO_IORInfo const &) = delete;
   TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
   TAO_IORInfo (TAO_IORInfo &&) = delete;
-  void operator= (TAO_IORInfo &&) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
   TAO_IORInfo (TAO_Root_POA *poa);
 
   /**

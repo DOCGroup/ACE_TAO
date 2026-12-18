@@ -116,13 +116,13 @@ protected:
   size_t total_bytes_ {};
 
   /// The current state of the proxy.
-  State state_;
+  State state_ {IDLE};
 
   /// Amount of time to wait between reconnection attempts.
-  long timeout_;
+  long timeout_ {1};
 
   /// Maximum amount of time to wait between reconnection attempts.
-  long max_timeout_;
+  long max_timeout_ {32};
 
   /// Indicates which role the proxy plays ('S' == Supplier and 'C' ==
   /// Consumer).
