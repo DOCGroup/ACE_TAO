@@ -73,7 +73,6 @@ public:
   /// ACE_Intrusive_Auto_Ptr_Rep. An ACE_Intrusive_Auto_Ptr_Rep
   /// is created if necessary.
   void operator = (ACE_Intrusive_Auto_Ptr<X> const &r);
-  void operator = (ACE_Intrusive_Auto_Ptr<X> &&) = delete;
 
   /// Redirection operator
   X *operator-> () const;
