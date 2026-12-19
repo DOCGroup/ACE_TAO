@@ -105,8 +105,7 @@ Worker_Task::svc ()
       Message_Block *message_block =
         dynamic_cast<Message_Block *> (mb);
 
-      ACE_hrtime_t start_of_burst_for_this_message_block =
-        message_block->start_of_burst_;
+      ACE_hrtime_t const start_of_burst_for_this_message_block = message_block->start_of_burst_;
 
       mb->release ();
 
@@ -128,15 +127,14 @@ Worker_Task::svc ()
         {
           // Eat a little CPU
           /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-          u_long n = 11UL;
+          u_long const n = 11UL;
           ACE::is_prime (n, 2, n / 2);
         }
 
       //
       // Record stats for this message.
       //
-      ACE_hrtime_t latency_from_start_of_burst =
-        ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
+      ACE_hrtime_t const latency_from_start_of_burst = ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
       this->latency_stats_.sample (latency_from_start_of_burst);
 
       this->throughput_stats_.sample ();
@@ -188,7 +186,7 @@ IO_Task::svc ()
                                          start_of_burst),
                           -1);
 
-          int result = this->putq (message_block);
+          int const result = this->putq (message_block);
           if (result == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -212,7 +210,7 @@ IO_Task::svc ()
                                          (int)ACE_Message_Block::MB_STOP),
                       -1);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
       if (result == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

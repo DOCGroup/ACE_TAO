@@ -119,7 +119,7 @@ TAO_ECG_Mcast_EH::handle_input (ACE_HANDLE fd)
   size_t const subscriptions_size = this->subscriptions_.size ();
   for (size_t i = 0; i != subscriptions_size; ++i)
     {
-      ACE_SOCK_Dgram_Mcast *socket = this->subscriptions_[i].dgram;
+      ACE_SOCK_Dgram_Mcast * const socket = this->subscriptions_[i].dgram;
       if (socket->get_handle () == fd)
         {
           return this->receiver_->handle_input (*socket);
@@ -210,7 +210,7 @@ TAO_ECG_Mcast_EH::delete_unwanted_subscriptions (
 
       // This subscription is no longer needed - remove from reactor,
       // close and delete the socket.
-      ACE_SOCK_Dgram_Mcast *socket = this->subscriptions_[i].dgram;
+      ACE_SOCK_Dgram_Mcast * const socket = this->subscriptions_[i].dgram;
       (void) this->reactor ()->remove_handler (socket->get_handle (),
                                                ACE_Event_Handler::READ_MASK);
       (void) socket->close();

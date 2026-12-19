@@ -177,7 +177,7 @@ namespace Test {
         const char *buf =
           reinterpret_cast <const char *> (sc->context_data.get_buffer ());
 
-        long requestID = ACE_OS::atoi (buf);
+        long const requestID = ACE_OS::atoi (buf);
 
         this->push_request_info (requestID);
       }

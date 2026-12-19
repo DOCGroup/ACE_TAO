@@ -423,9 +423,7 @@ TAO::Storable_FlatFileStream::sync ()
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
 {
-  int n =
-    ACE_OS::fprintf(this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n",
-                    str.length (), str.c_str ());
+  int const n = ACE_OS::fprintf(this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -675,7 +673,7 @@ TAO::Storable_FlatFileStream::restore_backup ()
   FILE * backup = ACE_OS::fopen (backup_name.c_str (),
                                  "r");
   this->rewind ();
-  int result = file_copy(backup, this->fl_);
+  int const result = file_copy(backup, this->fl_);
   ACE_OS::fclose (backup);
   this->flush ();
   this->clear ();
@@ -745,7 +743,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
             }
           return ret;
         }
-      size_t rootlen = std::strlen(rpath);
+      size_t const rootlen = std::strlen(rpath);
       if ((rootlen + directory.length() +1) > PATH_MAX)
         {
           if (TAO_debug_level > 0)
@@ -780,7 +778,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
     }
   while ((ent = ::getmntent(mt)) != nullptr)
     {
-      size_t len = std::strlen(ent->mnt_dir);
+      size_t const len = std::strlen(ent->mnt_dir);
 
       if (len > dirlen || len < match)
         {

@@ -103,7 +103,7 @@ struct Send_Messages
 
   int create_messages (const char test_message[])
   {
-    int limit = this->number_of_messages_ / this->chain_limit_;
+    int const limit = this->number_of_messages_ / this->chain_limit_;
     ACE_NEW_RETURN (this->send_block_,
                     User_Class *[limit],
                     -1);

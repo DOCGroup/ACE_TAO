@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::string_to_ObjectId ("TimeServer");
 
       // Create an object
-      Time_impl *time_servant = new Time_impl;
+      Time_impl * const time_servant = new Time_impl;
       PortableServer::ServantBase_var self_manage (time_servant);
 
       poa->activate_object_with_id (ServerId.in (),

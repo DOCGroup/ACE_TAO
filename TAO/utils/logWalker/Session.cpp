@@ -121,7 +121,7 @@ Session::default_service (const char *addrspec)
 
   static long next_def_pid {};
   --next_def_pid;
-  HostProcess *hp = new HostProcess ("defaulted",next_def_pid);
+  HostProcess * const hp = new HostProcess ("defaulted",next_def_pid);
   hp->proc_name(name);
   hp->add_listen_endpoint (ep);
   this->processes_.bind(next_def_pid,hp);
@@ -163,7 +163,7 @@ Session::find_host_i (const Endpoint &endpoint, bool server)
 HostProcess *
 Session::find_host (const Endpoint &endpoint, bool server)
 {
-  HostProcess *result = find_host_i (endpoint, server);
+  HostProcess * const result = find_host_i (endpoint, server);
   if (result != nullptr)
   {
     return result;

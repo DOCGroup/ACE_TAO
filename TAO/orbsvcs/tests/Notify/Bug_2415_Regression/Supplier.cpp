@@ -117,7 +117,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 static void
 SendEvent ()
 {
-  static char const* types[] = { "good", "bad", "ugly" };
+  static char const* const types[] = { "good", "bad", "ugly" };
 
   CosNotification::StructuredEvent event {};
 

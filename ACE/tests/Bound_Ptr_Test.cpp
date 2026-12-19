@@ -351,8 +351,8 @@ run_main (int, ACE_TCHAR *[])
     ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p2(p);
     ACE_Weak_Bound_Ptr<Parent, ACE_Null_Mutex> p3(p);
     ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p4(p);
-    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p5 = p2;
-    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> p6 = p3;
+    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> const p5 = p2;
+    ACE_Strong_Bound_Ptr<Parent, ACE_Null_Mutex> const p6 = p3;
     ACE_Weak_Bound_Ptr<Parent, ACE_Null_Mutex> p7(p1);
     p8 = p2;
     p->child_->do_something ();
@@ -394,10 +394,10 @@ run_main (int, ACE_TCHAR *[])
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r2(r);
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r3(r);
     ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r4(r);
-    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r5 = r2;
-    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> r6 = r1;
+    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> const r5 = r2;
+    ACE_Strong_Bound_Ptr<Printer, ACE_Null_Mutex> const r6 = r1;
     ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> r7(r1);
-    ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> r8 = r2;
+    ACE_Weak_Bound_Ptr<Printer, ACE_Null_Mutex> const r8 = r2;
     r9 = r3;
     r9->print ();
   }

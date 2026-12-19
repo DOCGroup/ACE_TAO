@@ -72,8 +72,8 @@ Mem_Map_Stream::recv (size_t &len)
   }
 
 
-  char const *s = this->recv_pos_;
-  ACE_OFF_T olen = static_cast <ACE_OFF_T> (len);
+  char const * const s = this->recv_pos_;
+  ACE_OFF_T const olen = static_cast <ACE_OFF_T> (len);
   this->seek (olen, SEEK_CUR);
   len = this->get_pos_ - s;
   return s;
@@ -197,10 +197,7 @@ Mem_Map_Stream::grow_file_and_remap ()
   // file.
   ACE_Time_Value tv (*OPTIONS::instance ()->timeout ());
 
-  ssize_t n = this->svc_handler_->peer ().recv_n (buf,
-                                                  sizeof buf,
-                                                  0,
-                                                  std::addressof (tv));
+  ssize_t const n = this->svc_handler_->peer ().recv_n (buf, sizeof buf, 0, std::addressof (tv));
   if (n == -1)
     {
       if (OPTIONS::instance ()->debug ())

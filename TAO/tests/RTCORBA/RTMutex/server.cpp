@@ -228,7 +228,7 @@ struct Mutex_Test_Data
 static void *
 mutex_test_thread (void *args)
 {
-  Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
+  Mutex_Test_Data * const data = reinterpret_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
   int *shared_var = data->shared_var;
@@ -339,7 +339,7 @@ static void *
 mutex_test_try_lock_thread (void *args)
 {
   // test out try_lock() failure cases
-  Mutex_Test_Data *data = reinterpret_cast<Mutex_Test_Data *> (args);
+  Mutex_Test_Data * const data = reinterpret_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
   CORBA::Boolean result {};

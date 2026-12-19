@@ -252,7 +252,7 @@ int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
 }
 
 int AC_Input_Handler::open (void *) {
-  ACE_HANDLE handle = peer ().get_handle ();
+  ACE_HANDLE const handle = peer ().get_handle ();
   if (reactor ()->register_handler
         (handle, this, ACE_Event_Handler::READ_MASK) == -1)
   {

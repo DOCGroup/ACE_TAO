@@ -201,8 +201,7 @@ TAO_GOA::create_request_processing_policy (PortableServer::RequestProcessingPoli
 char *
 TAO_GOA::the_name ()
 {
-  char * name =
-    this->TAO_Regular_POA::the_name ();
+  char * const name = this->TAO_Regular_POA::the_name ();
   return name;
 }
 
@@ -486,7 +485,7 @@ TAO_GOA::associate_group_with_ref (
       throw PortableGroup::NotAGroupObject ();
     }
 
-  PortableGroup_Request_Dispatcher *rd =
+  PortableGroup_Request_Dispatcher * const rd =
     dynamic_cast <PortableGroup_Request_Dispatcher*>(
       this->orb_core_.request_dispatcher());
   if (!rd)

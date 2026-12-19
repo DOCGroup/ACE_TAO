@@ -80,7 +80,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
                         size_t n,
                         int event_type)
 {
-  Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
+  Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
   // Initialize the header.
   new (std::addressof (event->header_)) Event_Header (n,
@@ -128,11 +128,9 @@ Peer_Handler::transmit_stdin ()
                       -1);
 
       // Cast the message block payload into an <Event> pointer.
-      Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
+      Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
 
-      ssize_t n = ACE_OS::read (ACE_STDIN,
-                                event->data_,
-                                sizeof event->data_);
+      ssize_t const n = ACE_OS::read (ACE_STDIN, event->data_, sizeof event->data_);
       switch (n)
         {
         case 0:
@@ -313,9 +311,9 @@ Peer_Handler::put (ACE_Message_Block *mb, ACE_Time_Value *)
 int
 Peer_Handler::send (ACE_Message_Block *mb)
 {
-  size_t len = mb->length ();
+  size_t const len = mb->length ();
 
-  ssize_t n = this->peer ().send (mb->rd_ptr (), len);
+  ssize_t const n = this->peer ().send (mb->rd_ptr (), len);
 
   if (n <= 0)
     {
@@ -354,12 +352,11 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
                     ACE_Message_Block (sizeof (Event)),
                     -1);
 
-  Event *event = reinterpret_cast<Event *> (this->msg_frag_->rd_ptr ());
+  Event * const event = reinterpret_cast<Event *> (this->msg_frag_->rd_ptr ());
   ssize_t header_received {};
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
-  ssize_t header_bytes_left_to_read =
-    HEADER_SIZE - this->msg_frag_->length ();
+  ssize_t const header_bytes_left_to_read = HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
     {
@@ -419,11 +416,10 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
   // <event->header_.len_> we complete the
   // <data_bytes_left_to_read>...
 
-  ssize_t data_bytes_left_to_read =
-    ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
+  ssize_t const data_bytes_left_to_read = ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
   // peer().recv() should not be called when data_bytes_left_to_read is 0.
-  ssize_t data_received = !data_bytes_left_to_read ? 0 :
+  ssize_t const data_received = !data_bytes_left_to_read ? 0 :
     this->peer ().recv (this->msg_frag_->wr_ptr (),
                         data_bytes_left_to_read);
 
@@ -504,8 +500,7 @@ Peer_Handler::handle_input (ACE_HANDLE sd)
 int
 Peer_Handler::await_connection_id ()
 {
-  ssize_t n = this->peer ().recv (std::addressof (this->connection_id_),
-                                  sizeof this->connection_id_);
+  ssize_t const n = this->peer ().recv (std::addressof (this->connection_id_), sizeof this->connection_id_);
 
   if (n != static_cast<ssize_t> (sizeof this->connection_id_))
     {
@@ -579,7 +574,7 @@ Peer_Handler::subscribe ()
                   ACE_Message_Block (sizeof (Event)),
                   -1);
 
-  Subscription *subscription =
+  Subscription * const subscription =
     reinterpret_cast<Subscription *> ((reinterpret_cast<Event *> (mb->rd_ptr ()))->data_);
   subscription->connection_id_ =
     Options::instance ()->connection_id ();
@@ -594,7 +589,7 @@ Peer_Handler::await_events ()
 {
   ACE_Message_Block *mb {};
 
-  ssize_t n = this->recv (mb);
+  ssize_t const n = this->recv (mb);
 
   switch (n)
     {
@@ -620,7 +615,7 @@ Peer_Handler::await_events ()
         // We got a valid event, so let's process it now!  At the
         // moment, we just print out the event contents...
 
-        Event *event = reinterpret_cast<Event *> (mb->rd_ptr ());
+        Event * const event = reinterpret_cast<Event *> (mb->rd_ptr ());
         this->total_bytes_ += mb->length ();
 
         ACE_DEBUG ((LM_DEBUG,
@@ -669,8 +664,7 @@ Peer_Handler::handle_close (ACE_HANDLE,
                   ACE_TEXT ("shutting down Peer on handle %H\n"),
                   this->get_handle ()));
 
-      ACE_Reactor_Mask mask =
-        ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
+      ACE_Reactor_Mask const mask = ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
 
       // Explicitly remove ourselves for ACE_STDIN (the <ACE_Reactor>
       // removes the HANDLE.  Note that <ACE_Event_Handler::DONT_CALL>

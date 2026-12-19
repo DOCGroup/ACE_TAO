@@ -406,7 +406,7 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
 
   ACE_CString const options (str);
 
-  size_t len = options.length ();
+  size_t const len = options.length ();
 
   char const option_delimiter = '&';
 
@@ -453,7 +453,7 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
         }
       else if (end != ACE_CString::npos)
         {
-          ACE_CString opt = options.substring (begin, end);
+          ACE_CString const opt = options.substring (begin, end);
 
           ACE_CString::size_type const slot = opt.find ("=");
 

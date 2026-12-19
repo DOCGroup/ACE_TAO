@@ -716,7 +716,7 @@ TAO_CEC_ProxyPushSupplier::invoke_to_consumer (TAO_CEC_TypedEvent const &typed_e
     {
       typed_consumer_obj_->_create_request (0, // ctx
                                             typed_event.operation_,
-                                            typed_event.list_,
+                                            typed_event.list_.in (),
                                             0, // result
                                             0, // exception_list,
                                             0, // context_list,
@@ -789,7 +789,7 @@ TAO_CEC_ProxyPushSupplier::reactive_invoke_to_consumer (TAO_CEC_TypedEvent const
     {
       typed_consumer_obj_->_create_request (0, // ctx
                                             typed_event.operation_,
-                                            typed_event.list_,
+                                            typed_event.list_.in (),
                                             0, // result
                                             0, // exception_list,
                                             0, // context_list,

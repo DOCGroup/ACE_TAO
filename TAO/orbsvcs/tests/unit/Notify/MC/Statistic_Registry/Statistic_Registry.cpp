@@ -30,7 +30,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
       TAO_Singleton_Manager::instance ()->init ();
 
       // Test registry acquisition.
-      Monitor_Point_Registry* reg = Monitor_Point_Registry::instance ();
+      Monitor_Point_Registry* const reg = Monitor_Point_Registry::instance ();
 
       if (reg == nullptr)
         {

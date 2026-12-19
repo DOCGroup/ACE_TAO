@@ -69,7 +69,7 @@ Foo_i::op5 ()
 void
 Foo_i::done ()
 {
-  unsigned num_left = --this->num_clients_;
+  unsigned const num_left = --this->num_clients_;
 
   ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) A client has reported that it is done(). "

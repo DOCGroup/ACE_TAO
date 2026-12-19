@@ -64,7 +64,7 @@ namespace ACE
           Monitor_Control_Types::Data data (this->monitor_->type ());
           this->monitor_->retrieve (data);
           Constraint_Visitor visitor (data);
-          bool satisfied = interpreter.evaluate (visitor);
+          bool const satisfied = interpreter.evaluate (visitor);
 
           if (satisfied && i->second.control_action != nullptr)
             {

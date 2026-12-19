@@ -50,7 +50,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var messenger_obj = consumer->get_typed_consumer();
 
     // Narrow the interface
-    Messenger_var messenger = Messenger::_narrow(messenger_obj.in () );
+    Messenger_var const messenger = Messenger::_narrow(messenger_obj.in () );
 
     // Create an event (just a string in this case).
     CORBA::String_var const eventData = CORBA::string_dup ("Hello, world.");

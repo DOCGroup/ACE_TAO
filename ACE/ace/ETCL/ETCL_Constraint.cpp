@@ -393,7 +393,7 @@ ETCL_Literal_Constraint::operator- ()
 Literal_Type
 ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 {
-  Literal_Type rhs_type = rhs.expr_type ();
+  Literal_Type const rhs_type = rhs.expr_type ();
   Literal_Type return_value = rhs_type;
 
   if (rhs_type != this->type_)

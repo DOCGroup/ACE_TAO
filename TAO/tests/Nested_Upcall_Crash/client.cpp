@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Timer timer (local_peer.in (), peer.in ());
 
       ACE_Time_Value interval (0, 50 * Clock_Ticks::get_usecs_per_tick ());
-      ACE_Reactor * reactor = orb->orb_core()->reactor();
+      ACE_Reactor * const reactor = orb->orb_core()->reactor();
       reactor->schedule_timer(std::addressof (timer), 0, interval, interval);
 
       ACE_Time_Value run_time (120, 0);

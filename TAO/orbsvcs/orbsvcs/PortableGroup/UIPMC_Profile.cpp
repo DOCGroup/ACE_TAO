@@ -441,7 +441,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   // Port can have name thus letters and '-' are allowed.
   static const char port_chars[] =
     "-0123456789ABCDEFGHIGKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-  size_t port_len = std::strlen (string);
+  size_t const port_len = std::strlen (string);
   if (ACE_OS::strspn (string, port_chars) != port_len)
     {
       // Throw an exception if it's not a proper port
@@ -719,7 +719,7 @@ TAO_UIPMC_Profile::update_cached_group_component ()
        iterator != nullptr;
        iterator = iterator->cont ())
     {
-      size_t i_length = iterator->length ();
+      size_t const i_length = iterator->length ();
       std::memcpy (buf, iterator->rd_ptr (), i_length);
 
       buf += i_length;

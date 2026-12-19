@@ -89,7 +89,7 @@ Performance_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 'c':                 // Not used. (# of connections.)
         {
-          long connections = ACE_OS::atoi (get_opt.opt_arg ());
+          long const connections = ACE_OS::atoi (get_opt.opt_arg ());
 
           if (connections < 0)
             {
@@ -300,7 +300,7 @@ Performance_Test_Options::print_results ()
   ACE_Profile_Timer::Rusage rusage;
   this->_itimer.elapsed_rusage (rusage);
 
-  size_t total    = this->count ();
+  size_t const total    = this->count ();
   double const nbytes = total * this->msg_size ();
   double const cpu_time = et.user_time + et.system_time;
 

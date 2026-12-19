@@ -132,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableInterceptor::ServerRequestInterceptor_var
         server_interceptor = temp_initializer->server_interceptor ();
 
-      Simple_ServerRequestInterceptor_var interceptor =
+      Simple_ServerRequestInterceptor_var const interceptor =
         Simple_ServerRequestInterceptor::_narrow (
            server_interceptor.in ());
 

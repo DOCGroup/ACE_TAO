@@ -18,7 +18,7 @@ void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *
   if (ami_return_val)
   {
     time_ = time;
-    time_t t = time_;
+    time_t const t = time_;
     ACE_TCHAR const *time_str = ACE_OS::ctime (&t);
     if (time_str != nullptr) {
       std::cout << std::endl << "Message sent at " <<

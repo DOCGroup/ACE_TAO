@@ -17,7 +17,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   u_short const logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : LOGGER_PORT;
-  ACE_TCHAR const *logger_host = argc > 2 ? argv[2] : LOGGER_HOST;
+  ACE_TCHAR const * const logger_host = argc > 2 ? argv[2] : LOGGER_HOST;
 
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;

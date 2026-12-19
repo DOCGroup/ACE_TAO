@@ -27,9 +27,9 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Manager :
 {
 public:
   TAO_RTScheduler_Manager (TAO_RTScheduler_Manager const &) = delete;
-  void operator= (TAO_RTScheduler_Manager const &) = delete;
+  TAO_RTScheduler_Manager &operator= (TAO_RTScheduler_Manager const &) = delete;
   TAO_RTScheduler_Manager (TAO_RTScheduler_Manager &&) = delete;
-  void operator= (TAO_RTScheduler_Manager &&) = delete;
+  TAO_RTScheduler_Manager &operator= (TAO_RTScheduler_Manager &&) = delete;
   TAO_RTScheduler_Manager () = default;
 
   TAO_RTScheduler_Manager (TAO_ORB_Core* orb);

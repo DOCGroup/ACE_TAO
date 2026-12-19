@@ -50,9 +50,9 @@ class TAO_PI_Export TAO_ORBInitInfo
 public:
   TAO_ORBInitInfo () = delete;
   TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
-  void operator= (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo const &) = delete;
   TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
-  void operator= (TAO_ORBInitInfo &&) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo &&) = delete;
   TAO_ORBInitInfo (TAO_ORB_Core *orb_core,
                    int argc,
                    char *argv[],

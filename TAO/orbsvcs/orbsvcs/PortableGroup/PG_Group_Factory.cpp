@@ -227,7 +227,7 @@ int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name,
     TAO::PG_Object_Group * a_group = (*it).int_id_;
     // If the group has the group name in the property
     //
-    char const* a_group_name = a_group->get_name ();
+    char const* const a_group_name = a_group->get_name ();
     if (a_group_name != nullptr && std::strcmp (target_group_name, a_group_name) == 0)
       { // This is the group we were looking for
         group_target = a_group;

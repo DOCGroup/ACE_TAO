@@ -14,7 +14,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   while (ACE_OS::fgets (buf, sizeof buf, stdin) != nullptr)
     {
-      ssize_t n = ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (buf));
+      ssize_t const n = ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (buf));
 
       if (client.send (buf, n) != n)
       {

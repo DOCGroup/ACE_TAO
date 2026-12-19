@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = poa->id_to_reference (id2.in ());
     CORBA::String_var ior2 = orb->object_to_string(obj.in());
 
-    TAO_Root_POA * tpoa = dynamic_cast<TAO_Root_POA *>(poa.in());
+    TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *>(poa.in());
     obj = tpoa->id_to_reference_i (id1.in (), false);
     CORBA::String_var direct_ior1 = orb->object_to_string(obj.in());
 

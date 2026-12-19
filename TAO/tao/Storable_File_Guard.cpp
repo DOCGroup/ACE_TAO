@@ -109,7 +109,7 @@ TAO::Storable_File_Guard::reload ()
     }
   else if ( ! this->is_loaded_from_stream () || (rwflags_ & mode_write) )
     {
-      bool file_has_data = fl_->exists ();
+      bool const file_has_data = fl_->exists ();
 
       if (fl_->open () != 0)
         {

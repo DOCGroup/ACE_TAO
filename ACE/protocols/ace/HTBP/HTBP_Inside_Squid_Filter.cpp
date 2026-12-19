@@ -62,7 +62,7 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
     }
 
 
-  size_t size =
+  size_t const size =
     std::strlen (format)
     - 12    // subtract out the size of the format specifiers
     + std::strlen (cmd)
@@ -144,7 +144,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
                         0);
     }
   char *start = ch->leftovers().rd_ptr();
-  ACE_CString token = "Content-Length: ";
+  ACE_CString const token = "Content-Length: ";
   char *tpos = ACE_OS::strstr(start,token.c_str());
   char *nl = ACE_OS::strchr (start,'\n');
   if (tpos != nullptr)
@@ -226,7 +226,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
     }
 
   char *start = ch->leftovers().rd_ptr();
-  ACE_CString token = "Content-Length: ";
+  ACE_CString const token = "Content-Length: ";
   char *tpos = ACE_OS::strstr(start,token.c_str());
   char *nl = ACE_OS::strchr (start,'\n');
   if (tpos != nullptr)

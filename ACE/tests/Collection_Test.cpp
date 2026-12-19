@@ -46,7 +46,7 @@ void iterate_const (UNBOUNDED_SET const& set)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                   data->alloc_, (void *) data->dfunc_));
 
-      DATA data_second = *iterator;
+      DATA const data_second = *iterator;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%x,%x\n"),
                   data_second.alloc_, (void *) data_second.dfunc_));
 

@@ -166,7 +166,7 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
 #  if defined (ACE_WIN64)
   char const *fmt = "%I64x";
 #  else
-  char const *fmt = "%x";
+  char const * const fmt = "%x";
 #  endif /* ACE_WIN64 */
 #  if defined (ACE_HAS_TR24731_2005_CRT)
   if (::sscanf_s (argv[2], fmt, &client_handle_i) == 0)

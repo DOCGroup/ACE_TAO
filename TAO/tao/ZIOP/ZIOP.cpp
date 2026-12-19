@@ -219,8 +219,7 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
 
           if (decompress (compressor.in (), data.data, myout))
             {
-              size_t new_data_length = static_cast<size_t> (data.original_length +
-                                       TAO_GIOP_MESSAGE_HEADER_LEN);
+              size_t const new_data_length = static_cast<size_t> (data.original_length + TAO_GIOP_MESSAGE_HEADER_LEN);
 
               ACE_Message_Block mb (new_data_length);
               qd.msg_block ()->rd_ptr (initial_rd_ptr);
@@ -602,7 +601,7 @@ TAO_ZIOP_Loader::compress_data (TAO_OutputCDR &cdr,
 
   ACE_Message_Block* current = const_cast <ACE_Message_Block*> (cdr.current ());
 
-  char* initial_rd_ptr = current->rd_ptr();
+  char* const initial_rd_ptr = current->rd_ptr();
 
   // Set the read pointer to the point where the data starts
   current->rd_ptr (TAO_GIOP_MESSAGE_HEADER_LEN);

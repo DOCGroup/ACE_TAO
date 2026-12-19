@@ -13,7 +13,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 {
   // Disable protection for this insecure invocation test.
 
-  Security::QOP qop = Security::SecQOPNoProtection;
+  Security::QOP const qop = Security::SecQOPNoProtection;
 
   CORBA::Any no_protection;
   no_protection <<= qop;

@@ -156,7 +156,7 @@ dispatch (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) Dispatcher Thread started!\n")));
-  ACE_Reactor *r = reinterpret_cast <ACE_Reactor *> (arg);
+  ACE_Reactor * const r = reinterpret_cast <ACE_Reactor *> (arg);
   int result;
 
   r->owner (ACE_OS::thr_self ());
@@ -207,7 +207,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
   ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
-  ACE_Reactor *reactor1 = ACE_Reactor::instance ();
+  ACE_Reactor * const reactor1 = ACE_Reactor::instance ();
   ACE_Reactor *reactor2 = new ACE_Reactor ();
 
   Test_Task t1[TASK_COUNT];

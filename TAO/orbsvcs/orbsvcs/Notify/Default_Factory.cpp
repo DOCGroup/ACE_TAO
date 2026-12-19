@@ -36,9 +36,7 @@ public:
   }
 };
 
-TAO_Notify_Default_Factory::TAO_Notify_Default_Factory ()
-{
-}
+TAO_Notify_Default_Factory::TAO_Notify_Default_Factory () = default;
 
 TAO_Notify_Default_Factory::~TAO_Notify_Default_Factory () = default;
 

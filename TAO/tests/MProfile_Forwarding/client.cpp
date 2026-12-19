@@ -56,8 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (objref.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (objref.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

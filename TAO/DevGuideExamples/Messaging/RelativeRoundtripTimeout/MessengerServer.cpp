@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     // Write its stringified reference to a file
     PortableServer::ObjectId_var oid = poa->activate_object(messenger_servant.in());
     obj = poa->id_to_reference (oid.in ());
-    Messenger_var messenger = Messenger::_narrow(obj.in());
+    Messenger_var const messenger = Messenger::_narrow(obj.in());
     CORBA::String_var str = orb->object_to_string(messenger.in());
     std::ofstream fout(ACE_TEXT_ALWAYS_CHAR(ior_output_file));
     fout << str.in() << std::endl;

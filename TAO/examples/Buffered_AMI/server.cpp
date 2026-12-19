@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_i servant (orb.in ());
 
-      test_var server =
-        servant._this ();
+      test_var const server = servant._this ();
 
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
