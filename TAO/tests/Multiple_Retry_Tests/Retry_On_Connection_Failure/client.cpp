@@ -1,11 +1,14 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-bool oneway_call {};
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool oneway_call {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:"));
   int c;
@@ -14,11 +17,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'o':
-        oneway_call = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
+        options.oneway_call = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
 
       case '?':
@@ -38,16 +41,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object(ior);
+      CORBA::Object_var tmp = orb->string_to_object(options.ior);
 
       Test::Hello_var hello = Test::Hello::_narrow(tmp.in ());
 
@@ -55,11 +59,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Hello reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
-      if (oneway_call)
+      if (options.oneway_call)
         {
           CORBA::String_var the_string = CORBA::string_dup( "Test");
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Client sending string <%C> oneway\n",

@@ -6,14 +6,17 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
-ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
-int iterations = 20;
+struct Options
+{
+  ACE_TCHAR const *server_ior {ACE_TEXT ("file://server.ior")};
+  ACE_TCHAR const *admin_ior {ACE_TEXT ("file://admin.ior")};
+  int iterations {20};
+  int run_message_count_test {};
+  int run_timeout_test {};
+  int run_timeout_reactive_test {};
+  int run_buffer_size_test {};
+};
 
-int run_message_count_test = 0;
-int run_timeout_test = 0;
-int run_timeout_reactive_test = 0;
-int run_buffer_size_test = 0;
 
 constexpr int PAYLOAD_LENGTH = 1024;
 constexpr int BUFFERED_MESSAGES_COUNT = 10;
@@ -34,7 +37,7 @@ constexpr int LIVENESS_MAX_DEPTH = 256;
 constexpr double GIOP_OVERHEAD = 0.9;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:a:i:ctbr"));
   int c;
@@ -43,31 +46,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        server_ior = get_opts.opt_arg ();
+        options.server_ior = get_opts.opt_arg ();
         break;
 
       case 'a':
-        admin_ior = get_opts.opt_arg ();
+        options.admin_ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'c':
-        run_message_count_test = 1;
+        options.run_message_count_test = 1;
         break;
 
       case 't':
-        run_timeout_test = 1;
+        options.run_timeout_test = 1;
         break;
 
       case 'b':
-        run_buffer_size_test = 1;
+        options.run_buffer_size_test = 1;
         break;
 
       case 'r':
-        run_timeout_reactive_test = 1;
+        options.run_timeout_reactive_test = 1;
         break;
 
       case '?':
@@ -90,28 +93,29 @@ int
 run_message_count (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr root_poa,
                    Test::AMI_Buffering_ptr ami_buffering,
-                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options);
 int
 run_timeout (CORBA::ORB_ptr orb,
              PortableServer::POA_ptr root_poa,
              Test::AMI_Buffering_ptr ami_buffering,
-             Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+             Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options);
 
 int
 run_timeout_reactive (CORBA::ORB_ptr orb,
                       PortableServer::POA_ptr root_poa,
                       Test::AMI_Buffering_ptr oneway_buffering,
-                      Test::AMI_Buffering_Admin_ptr oneway_buffering_admin);
+                      Test::AMI_Buffering_Admin_ptr oneway_buffering_admin, Options const &options);
 
 int
 run_buffer_size (CORBA::ORB_ptr orb,
                  PortableServer::POA_ptr root_poa,
                  Test::AMI_Buffering_ptr ami_buffering,
-                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options);
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   int test_failed {};
   try
     {
@@ -136,13 +140,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(server_ior);
+        orb->string_to_object(options.server_ior);
 
       Test::AMI_Buffering_var ami_buffering =
         Test::AMI_Buffering::_narrow(tmp.in ());
@@ -151,12 +155,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::AMI_Buffering reference <%s>\n",
-                             server_ior),
+                             options.server_ior),
                             1);
         }
 
       tmp =
-        orb->string_to_object(admin_ior);
+        orb->string_to_object(options.admin_ior);
 
       Test::AMI_Buffering_Admin_var ami_buffering_admin =
         Test::AMI_Buffering_Admin::_narrow(tmp.in ());
@@ -165,7 +169,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::AMI_Buffering_Admin reference <%s>\n",
-                             admin_ior),
+                             options.admin_ior),
                             1);
         }
 
@@ -175,7 +179,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
 
-      if (run_message_count_test)
+      if (options.run_message_count_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running message count flushing test\n"));
@@ -183,9 +187,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_message_count (orb.in (),
                                root_poa.in (),
                                ami_buffering.in (),
-                               ami_buffering_admin.in ());
+                               ami_buffering_admin.in (), options);
         }
-      else if (run_timeout_test)
+      else if (options.run_timeout_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running timeout flushing test\n"));
@@ -193,9 +197,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_timeout (orb.in (),
                          root_poa.in (),
                          ami_buffering.in (),
-                         ami_buffering_admin.in ());
+                         ami_buffering_admin.in (), options);
         }
-      else if (run_timeout_reactive_test)
+      else if (options.run_timeout_reactive_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running timeout (reactive) flushing test\n"));
@@ -203,9 +207,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_timeout_reactive (orb.in (),
                                   root_poa.in (),
                                   ami_buffering.in (),
-                                  ami_buffering_admin.in ());
+                                  ami_buffering_admin.in (), options);
         }
-      else if (run_buffer_size_test)
+      else if (options.run_buffer_size_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running buffer size flushing test\n"));
@@ -213,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_buffer_size (orb.in (),
                              root_poa.in (),
                              ami_buffering.in (),
-                             ami_buffering_admin.in ());
+                             ami_buffering_admin.in (), options);
         }
       else
         {
@@ -384,7 +388,7 @@ int
 run_message_count (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr root_poa,
                    Test::AMI_Buffering_ptr ami_buffering,
-                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_MESSAGE_COUNT;
@@ -421,7 +425,7 @@ run_message_count (CORBA::ORB_ptr orb,
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -498,7 +502,7 @@ int
 run_timeout (CORBA::ORB_ptr orb,
              PortableServer::POA_ptr root_poa,
              Test::AMI_Buffering_ptr ami_buffering,
-             Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+             Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_TIMEOUT;
@@ -536,7 +540,7 @@ run_timeout (CORBA::ORB_ptr orb,
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -621,7 +625,7 @@ int
 run_timeout_reactive (CORBA::ORB_ptr orb,
                       PortableServer::POA_ptr root_poa,
                       Test::AMI_Buffering_ptr ami_buffering,
-                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_TIMEOUT;
@@ -659,7 +663,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -745,7 +749,7 @@ int
 run_buffer_size (CORBA::ORB_ptr orb,
                  PortableServer::POA_ptr root_poa,
                  Test::AMI_Buffering_ptr ami_buffering,
-                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin, Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_MESSAGE_BYTES;
@@ -780,7 +784,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong bytes_sent {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 

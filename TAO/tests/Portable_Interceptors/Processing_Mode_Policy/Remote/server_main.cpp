@@ -7,12 +7,15 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "server_interceptor.h"
 
-const ACE_TCHAR *output = ACE_TEXT ("test.ior");
+struct Options
+{
+  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
+};
 
 ACE_TString proc_mode_str;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
   int c;
@@ -27,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         proc_mode_str.set (get_opts.opt_arg ());
         break;
       case 'o':
-        output = get_opts.opt_arg ();
+        options.output = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -40,8 +43,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   if (parse_args (argc,
-                  argv) == -1)
+                  argv, options) == -1)
   {
     return -1;
   }
@@ -93,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       ACE_Manual_Event me;
-      Server_Task server_task (output,
+      Server_Task server_task (options.output,
                                orb.in (),
                                me,
                                ACE_Thread_Manager::instance ());

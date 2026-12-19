@@ -12,12 +12,15 @@
 #include "ace/Read_Buffer.h"
 #include "testC.h"
 
-static ACE_TCHAR *IOR = 0;
-static int servers = 2;
-static int iterations = 3;
+struct Client_Options
+{
+  ACE_TCHAR *ior {};
+  int servers {2};
+  int iterations {3};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:i:k:"));
   int c;
@@ -26,13 +29,13 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        IOR = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 's':
-        servers = ACE_OS::atoi (get_opts.opt_arg ());
+        options.servers = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -45,7 +48,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (IOR == 0)
+  if (options.ior == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant\n"),
@@ -57,11 +60,11 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 void
-do_calls (test_ptr test)
+do_calls (test_ptr test, Client_Options const &options)
 {
-  for (int j = 1; j <= servers; j++)
+  for (int j = 1; j <= options.servers; j++)
     {
-      for (int i = 1; i <= iterations; i++)
+      for (int i = 1; i <= options.iterations; i++)
         {
           // Invoke the doit() method of the test reference.
           CORBA::Long const result = test->doit ();
@@ -73,7 +76,7 @@ do_calls (test_ptr test)
         }
 
       // Don't forward the last server
-      if (j != servers)
+      if (j != options.servers)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Asking server to forward next time\n"));
@@ -85,13 +88,14 @@ do_calls (test_ptr test)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int const parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -99,12 +103,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get an object reference from the argument string.
       CORBA::Object_var object =
-        orb->string_to_object (IOR);
+        orb->string_to_object (options.ior);
 
       // Try to narrow the object reference to a test reference.
       test_var const test = test::_narrow (object.in ());
 
-      do_calls (test.in ());
+      do_calls (test.in (), options);
 
       test->shutdown ();
 

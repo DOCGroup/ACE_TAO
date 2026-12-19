@@ -7,12 +7,15 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
-ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
-CORBA::ULong protocol_type {};
+struct Client_Options
+{
+  ACE_TCHAR const *server_policy_ior {ACE_TEXT ("file://test1.ior")};
+  ACE_TCHAR const *default_policy_ior {ACE_TEXT ("file://test2.ior")};
+  CORBA::ULong protocol_type {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:p:"));
   int c, result;
@@ -21,15 +24,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 's':
-        ior1 = get_opts.opt_arg ();
+        options.server_policy_ior = get_opts.opt_arg ();
         break;
       case 'c':
-        ior2 = get_opts.opt_arg ();
+        options.default_policy_ior = get_opts.opt_arg ();
         break;
       case 'p':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%u",
-                           &protocol_type);
+                           &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -91,6 +94,7 @@ exception_test (Test_ptr server,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB, resolve references and parse arguments.
@@ -100,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -135,7 +139,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // Test object 1 (ClientProtocolPolicy set on server).
-      object = orb->string_to_object (ior1);
+      object = orb->string_to_object (options.server_policy_ior);
       Test_var const server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
       {
@@ -143,7 +147,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // Test object 2 (no client-exposed ClientProtocolPolicy).
-      object = orb->string_to_object (ior2);
+      object = orb->string_to_object (options.default_policy_ior);
       Test_var const server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
       {
@@ -166,7 +170,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "\n     Test 2\n"));
       RTCORBA::ProtocolList protocols;
       protocols.length (1);
-      protocols[0].protocol_type = protocol_type;
+      protocols[0].protocol_type = options.protocol_type;
       protocols[0].transport_protocol_properties =
         RTCORBA::ProtocolProperties::_nil ();
       protocols[0].orb_protocol_properties =
@@ -221,7 +225,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "\n     Test 5\n"));
       protocols.length (2);
       protocols[0].protocol_type = 3;
-      protocols[1].protocol_type = protocol_type;
+      protocols[1].protocol_type = options.protocol_type;
       policy_list[0] =
         rt_orb->create_client_protocol_policy (protocols);
 

@@ -4,11 +4,14 @@
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 bool dtor_called;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:"));
   int c;
@@ -17,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'i':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
       break;
       case '?':
       default:
@@ -33,16 +36,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
   {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, options) != 0)
     {
       return 1;
     }
 
-    CORBA::Object_var obj = orb->string_to_object (ior);
+    CORBA::Object_var obj = orb->string_to_object (options.ior);
 
       // Force a scope to observe destruction of the smart proxy.
     {
@@ -58,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in())) {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Object reference <%s> is nil.\n",
-                           ior),
+                           options.ior),
                           1);
       }
 

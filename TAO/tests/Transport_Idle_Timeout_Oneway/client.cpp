@@ -5,10 +5,13 @@
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Transport_Cache_Manager_T.h"
 
-static const char *ior = nullptr;
+struct Client_Options
+{
+  char const *ior {};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
@@ -17,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'k':
-          ior = get_opts.opt_arg ();
+          options.ior = get_opts.opt_arg ();
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -26,7 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  if (ior == nullptr)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) client: -k <IOR> is required\n")),
@@ -45,16 +48,17 @@ cache_size (CORBA::ORB_ptr orb)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
-      CORBA::Object_var object = orb->string_to_object (ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
       Test::OnewayIdle_var const test = Test::OnewayIdle::_narrow (object.in ());
       if (CORBA::is_nil (test.in ()))
         {

@@ -12,13 +12,16 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = 0;
-const ACE_TCHAR *input_ior = 0;
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {};
+  ACE_TCHAR const *input_ior {};
+  CORBA::ULong max_count {20};
+};
 A::RunMode mode_flag = A::RM_SLAVE;
-CORBA::ULong max_count = 20;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:k:c:dm"));
   int c;
@@ -27,18 +30,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'k':
-        input_ior = get_opts.opt_arg ();
+        options.input_ior = get_opts.opt_arg ();
         break;
       case 'm':
         mode_flag = A::RM_MASTER;
-        if (ior_output_file == 0)
-          ior_output_file = ACE_TEXT ("master.ior");
+        if (options.ior_output_file == 0)
+          options.ior_output_file = ACE_TEXT ("master.ior");
         break;
       case 'c':
-        max_count = ACE_OS::atoi (get_opts.opt_arg ());
+        options.max_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'd':
         TAO_debug_level++;
@@ -54,11 +57,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  if (ior_output_file == 0)
-    ior_output_file = ACE_TEXT ("slave.ior");
+  if (options.ior_output_file == 0)
+    options.ior_output_file = ACE_TEXT ("slave.ior");
 
-  if (input_ior == 0)
-    input_ior = (mode_flag == A::RM_SLAVE ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior"));
+  if (options.input_ior == 0)
+    options.input_ior = (mode_flag == A::RM_SLAVE ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior"));
 
   // Indicates successful parsing of the command line
   return 0;
@@ -67,6 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -88,14 +92,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       // create, activate and initialize AMI reply handler
       Test_Reply_i test_i_rh_srv(orb.in (),
-                                 max_count,
+                                 options.max_count,
                                  mode_flag);
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (test_i_rh_srv));
@@ -123,13 +127,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Servant activated\n"));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (options.ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+          FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
           if (output_file == 0)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
+                               options.ior_output_file),
                               1);
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
@@ -145,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
         // get object reference for opponent
-        object = orb->string_to_object (input_ior);
+        object = orb->string_to_object (options.input_ior);
         opponent = A::Test::_narrow (object.in ());
       } while (mode_flag == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
 
@@ -153,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot resolve opponent IOR: %s",
-                           input_ior),
+                           options.input_ior),
                            1);
       }
 

@@ -10,10 +10,13 @@
 #include <memory>
 #include "ace/SString.h"
 
-static ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
   int c;
@@ -22,7 +25,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'f':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -39,13 +42,13 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (char const *first_ior)
+write_iors_to_file (char const *first_ior, Server_Options const &options)
 {
-  FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+  FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
 
   if (output_file == 0)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                       ior_output_file),
+                       options.ior_output_file),
                       -1);
 
   int result = 0;
@@ -61,7 +64,7 @@ write_iors_to_file (char const *first_ior)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        first_ior,
-                       ior_output_file),
+                       options.ior_output_file),
                       -1);
 
   return 0;
@@ -70,11 +73,12 @@ write_iors_to_file (char const *first_ior)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -145,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,"%C\n",
                   database_agent_ior.in ()));
 
-      int const write_result = write_iors_to_file (database_agent_ior.in ());
+      int const write_result = write_iors_to_file (database_agent_ior.in (), options);
       if (write_result != 0)
       {
         return write_result;

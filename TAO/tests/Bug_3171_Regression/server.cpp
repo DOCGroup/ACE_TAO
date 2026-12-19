@@ -8,17 +8,20 @@
 #include "tao/PI/PI.h"
 #include "tao/LocalObject.h"
 
-int g_nthreads = 1;
+struct Test_Options
+{
+  int n_threads {1};
+  bool register_orb_initializer {true};
+  bool init_in_main {};
+};
 bool g_setTimeout = true;
-bool g_registerORBinitializer = true;
-bool g_initInMain = false;
 int g_argc;
 ACE_TCHAR ** g_argv;
 
-int initORB (int threadID);
+int initORB (int threadID, Test_Options const &options);
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("min:"));
   int c;
@@ -27,15 +30,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'm':
-        g_initInMain = true;
+        options.init_in_main = true;
         break;
 
       case 'i':
-        g_registerORBinitializer = false;
+        options.register_orb_initializer = false;
         break;
 
       case 'n':
-        g_nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.n_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -55,7 +58,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker ();
+  Worker (Test_Options const &options);
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
@@ -64,6 +67,7 @@ public:
   int svc () override;
 
 private:
+  Test_Options const options_;
 };
 
 class MyORBinitializer
@@ -101,24 +105,25 @@ private:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Test_Options options {};
   g_argc = argc;
   g_argv = argv;
 
   try
   {
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, options) != 0)
       return 1;
 
-    if (g_initInMain)
+    if (options.init_in_main)
     {
-      initORB (0);
+      initORB (0, options);
     }
 //  Run in both main and background thread
 //    else
     {
-      Worker worker;
+      Worker worker (options);
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           g_nthreads) != 0)
+                           options.n_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate ORB thread(s)\n"),
                           1);
@@ -136,7 +141,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Worker::Worker ()
+Worker::Worker (Test_Options const &options)
+  : options_ (options)
 {
 }
 
@@ -145,13 +151,13 @@ Worker::svc ()
 {
   static int threadID = 0;
 
-  initORB (++threadID);
+  initORB (++threadID, this->options_);
 
   return 0;
 }
 
 int
-initORB (int threadID)
+initORB (int threadID, Test_Options const &options)
 {
   try
   {
@@ -160,7 +166,7 @@ initORB (int threadID)
 
     ACE_DEBUG ((LM_DEBUG, "Initializing ORB \"%C\"\n", ORBid));
 
-    if (g_registerORBinitializer)
+    if (options.register_orb_initializer)
     {
       ACE_DEBUG ((LM_DEBUG, "Creating ORB initializer\n"));
       PortableInterceptor::ORBInitializer_var rCOI (

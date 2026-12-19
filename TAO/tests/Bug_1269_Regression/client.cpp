@@ -4,15 +4,19 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-bool do_shutdown = false;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool shutdown {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[]);
+parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -58,7 +62,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       policies[0]->destroy ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -85,7 +89,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         Test::Echo::_narrow (object_act.in ());
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object(options.ior);
 
       Test::Echo_Caller_var server =
         Test::Echo_Caller::_narrow (tmp.in ());
@@ -94,11 +98,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Echo_Caller reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
-      if (do_shutdown)
+      if (options.shutdown)
         {
           server->shutdown ();
           return 0;
@@ -127,7 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
   int c;
@@ -136,11 +140,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'x':
-        do_shutdown = true;
+        options.shutdown = true;
         break;
 
       case '?':

@@ -5,13 +5,16 @@
 #include "ace/Reactor.h"
 #include <memory>
 
-const ACE_TCHAR *host = ACE_TEXT("localhost");
-static int port = 10008;
+struct Client_Options
+{
+  ACE_TCHAR const *host {ACE_TEXT ("localhost")};
+  int port {10008};
+};
 const int iter = 55;
 int purged_handles {};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("h:p:"));
   int c;
@@ -20,10 +23,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'h':
-        host = get_opts.opt_arg ();
+        options.host = get_opts.opt_arg ();
         break;
       case 'p':
-        port = ACE_OS::atoi (get_opts.opt_arg ());
+        options.port = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -73,7 +76,8 @@ Purging_Handler::handle_close (ACE_HANDLE h,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  if (parse_args (argc, argv) == -1)
+  Client_Options options {};
+  if (parse_args (argc, argv, options) == -1)
   {
     return -1;
   }
@@ -90,8 +94,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   Purging_Handler ph[iter];
 
-  ACE_INET_Addr addr (port,
-                      host);
+  ACE_INET_Addr addr (options.port,
+                      options.host);
 
 
   ACE_Reactor *singleton =

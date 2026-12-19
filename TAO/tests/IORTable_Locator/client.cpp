@@ -2,10 +2,13 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *testIOR = ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY");
+struct Client_Options
+{
+  ACE_TCHAR const *test_ior {ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:"));
   int c;
@@ -14,7 +17,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'a':
-        testIOR = get_opts.opt_arg ();
+        options.test_ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -33,12 +36,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -49,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "OK, now try to resolve a remote "
                       "IORTable::Locator entry...\n"));
 
-          CORBA::Object_var clientObj = orb->string_to_object (testIOR);
+          CORBA::Object_var clientObj = orb->string_to_object (options.test_ior);
 
           simple::SimpleTest_T_var simpleTestClient =
             simple::SimpleTest_T::_narrow (clientObj.in ());

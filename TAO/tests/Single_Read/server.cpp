@@ -3,11 +3,14 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
-const ACE_TCHAR *client_done_file = ACE_TEXT("client_done.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+  ACE_TCHAR const *client_done_file {ACE_TEXT ("client_done.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:"));
   int c;
@@ -16,10 +19,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 's':
-        client_done_file = get_opts.opt_arg ();
+        options.client_done_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -39,6 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -54,12 +58,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
-      test_i servant (orb.in (), client_done_file);
+      test_i servant (orb.in (), options.client_done_file);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (servant));
@@ -73,11 +77,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+                           options.ior_output_file),
                           -1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);

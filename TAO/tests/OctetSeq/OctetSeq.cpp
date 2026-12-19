@@ -157,6 +157,15 @@ run (char* buf, size_t bufsize,
   return 0;
 }
 
+struct Options
+{
+  int iterations {64};
+  int low {128};
+  int high {65536};
+  int step {32};
+  int quiet {};
+};
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -164,12 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int n = 64;
-      int lo = 128;
-      int hi = 65536;
-      int s = 32;
-
-      int quiet = 0;
+      Options options {};
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("qn:l:h:s:"));
       int opt;
@@ -179,19 +183,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           switch (opt)
             {
             case 'n':
-              n = ACE_OS::atoi (get_opt.opt_arg ());
+              options.iterations = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'l':
-              lo = ACE_OS::atoi (get_opt.opt_arg ());
+              options.low = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'h':
-              hi = ACE_OS::atoi (get_opt.opt_arg ());
+              options.high = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 's':
-              s = ACE_OS::atoi (get_opt.opt_arg ());
+              options.step = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'q':
-              quiet = 1;
+              options.quiet = 1;
               break;
 
             case '?':
@@ -218,25 +222,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "  hi : %d\n"
                   "  s  : %d\n"
                   "  n  : %d\n",
-                  lo, hi, s, n));
+                  options.low, options.high, options.step, options.iterations));
 
       // Create a "big" buffer and fill it up.
-      char* buf = new char[hi];
+      char* buf = new char[options.high];
       CORBA::Long l = 0xdeadbeef;
-      for (int i = 0; i < hi / static_cast<int> (sizeof (l)); ++i)
+      for (int i = 0; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {
           std::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
         }
 
-      if (run (buf, hi,
-               n, lo, s, quiet,
+      if (run (buf, options.high,
+               options.iterations, options.low, options.step, options.quiet,
                ACE_TEXT ("OCTET"), test_write_octet, test_read_octet) != 0)
       {
         return 1;
       }
 
-      if (run (buf, hi,
-               n, lo, s, quiet,
+      if (run (buf, options.high,
+               options.iterations, options.low, options.step, options.quiet,
                ACE_TEXT ("CHAR"), test_write_char, test_read_char) != 0)
       {
         return 1;

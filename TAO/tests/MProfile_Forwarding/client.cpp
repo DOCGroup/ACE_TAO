@@ -3,10 +3,13 @@
 #include "ace/OS_NS_unistd.h"
 #include "testC.h"
 
-const ACE_TCHAR *ior_input_file = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior_input_file {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
@@ -15,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_input_file = get_opts.opt_arg ();
+        options.ior_input_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -36,18 +39,19 @@ run_test (Simple_Server_ptr server);
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
       {
         return -1;
       }
 
       CORBA::Object_var objref =
-        orb->string_to_object (ior_input_file);
+        orb->string_to_object (options.ior_input_file);
 
       if (objref.in () == nullptr)
         {

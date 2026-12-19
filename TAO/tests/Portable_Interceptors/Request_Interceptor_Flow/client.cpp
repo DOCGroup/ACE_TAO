@@ -5,10 +5,13 @@
 
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior = 0;
+struct Options
+{
+  ACE_TCHAR const *ior {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 3)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -22,8 +25,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        if (ior == 0)
-          ior = get_opts.opt_arg ();
+        if (options.ior == 0)
+          options.ior = get_opts.opt_arg ();
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -144,6 +147,7 @@ server_test (Test_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer =
@@ -161,13 +165,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             argv,
                                             "Client ORB");
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
       CORBA::Object_var object =
-        orb->string_to_object (ior);
+        orb->string_to_object (options.ior);
 
       Test_var const server = Test::_narrow (object.in ());
 
@@ -175,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 

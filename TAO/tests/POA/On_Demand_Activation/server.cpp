@@ -12,10 +12,13 @@
 #include "Servant_Locator.h"
 #include "ace/OS_NS_stdio.h"
 
-static ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c;
@@ -24,7 +27,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'f':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -43,13 +46,13 @@ parse_args (int argc, ACE_TCHAR **argv)
 
 static int
 write_iors_to_file (char const *first_ior,
-                    char const *second_ior)
+                    char const *second_ior, Server_Options const &options)
 {
   char ior_output_file_1[BUFSIZ];
   char ior_output_file_2[BUFSIZ];
 
-  ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-  ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
+  ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
+  ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
 
   FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, "w");
   FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, "w");
@@ -92,12 +95,13 @@ write_iors_to_file (char const *first_ior,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -238,7 +242,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  first_test_ior.in (),
                  second_test_ior.in ()));
 
-      int const write_result = write_iors_to_file (first_test_ior.in (), second_test_ior.in ());
+      int const write_result = write_iors_to_file (first_test_ior.in (), second_test_ior.in (), options);
       if (write_result != 0)
       {
         return write_result;
