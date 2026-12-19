@@ -189,8 +189,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
     ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
       ("ORBInitializer_Registry");
 
-
-// Right! It should not have been global.
+  // Right! It should not have been global.
   if (oir1 != nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,

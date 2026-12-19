@@ -861,7 +861,7 @@ public:
 
   /// The list is unbounded, so this always returns false.
   /**
-   * Since the list is unbounded, the method simply returns 0.
+   * Since the list is unbounded, the method simply returns false.
    */
   int is_full () const;
   /// @}

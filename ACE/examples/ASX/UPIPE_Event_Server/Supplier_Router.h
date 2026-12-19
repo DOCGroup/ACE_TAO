@@ -53,7 +53,11 @@ protected:
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
 
-  // Dynamic linking hooks inherited from Peer_Router.
+  /// @}
+
+  /// @name Dynamic linking hooks inherited from Peer_Router
+  /// @{
+
   int info (ACE_TCHAR **info_string, size_t length) const override;
 };
 

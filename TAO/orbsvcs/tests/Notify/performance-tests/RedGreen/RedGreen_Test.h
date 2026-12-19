@@ -215,7 +215,6 @@ protected:
       const CosNotification::EventTypeSeq & added,
       const CosNotification::EventTypeSeq & removed) override;
 
-  // = StructuredPushSupplier methods
   void push_structured_event (
       const CosNotification::StructuredEvent & notification) override;
 

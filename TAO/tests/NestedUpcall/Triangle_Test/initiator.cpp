@@ -23,9 +23,7 @@ Initiator_Server::Initiator_Server ()
 {
 }
 
-// Reads the Object A/B IOR from a file
-// A_B == 0, means read Object A's IOR
-// A_B == 1, means read Object B's IOR
+// Read one object's IOR from a file.
 
 int
 Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)

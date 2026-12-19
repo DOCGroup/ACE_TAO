@@ -507,9 +507,7 @@ int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
   return 0;
 }
 
-
-//=============[Oid::StrToOid( char *string, SmiLPOID dst) ]==============
-// convert a string to an oid
+/// Convert a dotted string to an OID value.
 int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
 {
   size_t index = 0;
@@ -642,12 +640,8 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
 
 }
 
-
-//===============[Oid::left_comparison( n, Oid) ]=================================
-// compare the n rightmost bytes (right-to-left)
-// returns 0, equal
-// returns -1, <
-// returns 1 , >
+/// Compare the requested number of rightmost sub-identifiers.
+/// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
 int Oid::right_comparison( const unsigned long n, Oid const &o) const
 {
    // oid to compare must have at least the same number

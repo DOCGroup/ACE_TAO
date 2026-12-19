@@ -94,8 +94,6 @@ test_codec (IOP::Codec_ptr codec)
   CORBA::Any data {};
   data <<= value;
 
-  // ----------------------------------------------------------
-
   CORBA::OctetSeq_var encoded_data {};
   CORBA::Any_var decoded_data {};
   Foo::Bar const *extracted_value {};
