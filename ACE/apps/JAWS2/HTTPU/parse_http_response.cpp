@@ -38,10 +38,10 @@ Parse_HTTP_Response::init (char const *response)
       return;
     }
 
-  int n = ::sscanf (this->response_, "HTTP/%d.%d %d %*s",
-                    &(this->major_version_),
-                    &(this->minor_version_),
-                    &(this->code_));
+  int const n = ::sscanf (this->response_, "HTTP/%d.%d %d %*s",
+                          &(this->major_version_),
+                          &(this->minor_version_),
+                          &(this->code_));
 
   if (n == 3)
     {

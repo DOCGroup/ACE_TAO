@@ -57,13 +57,13 @@ JAWS_FILE::mem_map (int length,
           this->map_ = new ACE_Mem_Map;
           if (this->map_ != 0)
             {
-              int r = this->map_->map (this->get_handle (),
-                                       static_cast<size_t> (length),
-                                       prot,
-                                       share,
-                                       addr,
-                                       offset,
-                                       sa);
+              int const r = this->map_->map (this->get_handle (),
+                                             static_cast<size_t> (length),
+                                             prot,
+                                             share,
+                                             addr,
+                                             offset,
+                                             sa);
               if (r < 0)
                 {
                   delete this->map_;

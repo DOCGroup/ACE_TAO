@@ -26,7 +26,7 @@ BS_Client::BS_Client ()
 
       for (int i = 0; i < this->count_; i++)
         {
-          Protocol_Record *prp = std::addressof (this->protocol_record_[i]);
+          Protocol_Record * const prp = std::addressof (this->protocol_record_[i]);
 
           this->sorted_record_[i] = prp;
 

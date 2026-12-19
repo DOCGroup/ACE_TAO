@@ -1354,7 +1354,7 @@ TAO_MonitorEventChannel::is_duplicate_name (TAO_MonitorEventChannel::Map const &
 void
 TAO_MonitorEventChannel::remove_list_name (Monitor_Control_Types::NameList& list, ACE_CString const &name)
 {
-  size_t size = list.size ();
+  size_t const size = list.size ();
 
   for (size_t i = 0; i < size; ++i)
     {

@@ -140,9 +140,7 @@ get_if_index (char const *const interface, int &if_index)
                         -1);
     }
 
-  int result = ACE_OS::ioctl (s,
-                              SIOCGIFINDEX,
-                              reinterpret_cast<char *> (std::addressof (if_req)));
+  int const result = ACE_OS::ioctl (s, SIOCGIFINDEX, reinterpret_cast<char *> (std::addressof (if_req)));
 
   if (result == -1)
     {
@@ -660,7 +658,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
           else
             *dot = '\0';
         }
-      int num = ACE_OS::atoi (to_search);
+      int const num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)
         {
           return -1;

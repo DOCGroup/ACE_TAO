@@ -70,7 +70,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
   RTCORBA::ServerProtocolPolicy_var server_protocol_policy =
     RTCORBA::ServerProtocolPolicy::_narrow (protocol.in ());
 
-  TAO_ServerProtocolPolicy *server_protocol =
+  TAO_ServerProtocolPolicy * const server_protocol =
     dynamic_cast <TAO_ServerProtocolPolicy *>
                       (server_protocol_policy.in ());
 
@@ -190,7 +190,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   RTCORBA::PriorityBandedConnectionPolicy_var priority_bands
     = RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy.in ());
 
-  TAO_PriorityBandedConnectionPolicy *bands_policy =
+  TAO_PriorityBandedConnectionPolicy * const bands_policy =
     dynamic_cast<TAO_PriorityBandedConnectionPolicy *> (priority_bands.in ());
 
   // If priority banded connections are set, make sure that:

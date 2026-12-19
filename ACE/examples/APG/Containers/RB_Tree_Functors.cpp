@@ -42,7 +42,7 @@ int Tree_Example::run ()
   for (int i = 0; i < 100; i++)
     {
       ACE_NEW_RETURN (d, DataElement (i), -1);
-      int result = tree_.bind(i, d);
+      int const result = tree_.bind(i, d);
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Bind"), -1);
@@ -53,7 +53,7 @@ int Tree_Example::run ()
   for (int j = 0; j < 100; j++)
     {
       DataElement* d {};
-      int result = tree_.find (j, d);
+      int const result = tree_.find (j, d);
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Find"), -1);
@@ -111,7 +111,7 @@ int Tree_Example::remove_all ()
   for (int i = 0; i < 100; i++)
     {
       DataElement * d {};
-      int result = tree_.unbind (i, d);
+      int const result = tree_.unbind (i, d);
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Unbind"), -1);

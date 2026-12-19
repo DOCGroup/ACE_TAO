@@ -16,7 +16,7 @@
 class PMS_Flo : public PM_Server
 {
 public:
-  PMS_Flo ();
+  PMS_Flo () = default;
 
 protected:
   int encode (char *packet, int &total_bytes) override;

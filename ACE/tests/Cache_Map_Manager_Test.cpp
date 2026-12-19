@@ -93,7 +93,7 @@ static KEY *lookup_array = nullptr;
 static void
 run_iterator_cache (MAP_CACHE &cache)
 {
-  size_t iterations = cache.current_size ();
+  size_t const iterations = cache.current_size ();
   size_t counter = 0;
   MAP_CACHE::iterator end = cache.end ();
 

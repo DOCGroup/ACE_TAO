@@ -10,7 +10,7 @@
 class  Test_i : public virtual POA_Test
 {
 public:
-  Test_i ();
+  Test_i () = default;
 
   virtual ~Test_i ();
 

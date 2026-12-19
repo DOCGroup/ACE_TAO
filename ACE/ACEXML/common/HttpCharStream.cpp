@@ -277,11 +277,11 @@ ACEXML_HttpCharStream::send_request ()
 {
   char* path = ACE::strnew (ACE_TEXT_ALWAYS_CHAR (this->url_addr_->get_path_name()));
   std::unique_ptr<char[]> path_ptr (path);
-  size_t commandsize = ACE_OS::strlen (path)
-                       + std::strlen (this->url_addr_->get_host_name ())
-                       + 20     // Extra
-                       + 1      // NUL byte
-                       + 16 ;   // Protocol filler...
+  size_t const commandsize = ACE_OS::strlen (path)
+                             + std::strlen (this->url_addr_->get_host_name ())
+                             + 20     // Extra
+                             + 1      // NUL byte
+                             + 16 ;   // Protocol filler...
 
   char* command;
   ACE_NEW_RETURN (command, char[commandsize], -1);
@@ -297,7 +297,7 @@ ACEXML_HttpCharStream::send_request ()
   ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
   // Send the command to the connected server.
-  int retval = static_cast<int> (this->stream_->send_n (command, bytes, std::addressof (tv)));
+  int const retval = static_cast<int> (this->stream_->send_n (command, bytes, std::addressof (tv)));
   if (retval <= 0)
   {
     return -1;

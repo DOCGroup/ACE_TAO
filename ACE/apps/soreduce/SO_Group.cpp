@@ -101,7 +101,7 @@ SO_Group::add_executable (char const *path)
         *dot = 0;
       }
 
-    char * libname = line + 3; // skip over "lib"
+    char * const libname = line + 3; // skip over "lib"
 
     // check to see if this is a new library
     int found = 0;

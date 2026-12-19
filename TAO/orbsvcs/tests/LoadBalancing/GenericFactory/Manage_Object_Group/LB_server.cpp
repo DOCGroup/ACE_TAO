@@ -108,7 +108,7 @@ LB_server::create_basic_object_group ()
 {
   try
     {
-      char const *repository_id = "IDL:Test/Basic:1.0";
+      char const * const repository_id = "IDL:Test/Basic:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);
@@ -145,7 +145,7 @@ LB_server::create_simple_object_group ()
 {
   try
     {
-      char const *repository_id = "IDL:Test/Simple:1.0";
+      char const * const repository_id = "IDL:Test/Simple:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);

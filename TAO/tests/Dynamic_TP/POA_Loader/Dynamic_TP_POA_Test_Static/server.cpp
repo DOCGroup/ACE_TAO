@@ -59,7 +59,7 @@ long
 next_parm (ACE_TCHAR const **pstart)
 {
   ACE_TCHAR *sep {};
-  long rtn = ACE_OS::strtol (*pstart, &sep, 10);
+  long const rtn = ACE_OS::strtol (*pstart, &sep, 10);
   *pstart = sep + 1;
   if (!(**pstart == '-' || (**pstart >= '0' && **pstart <= '9')))
     ++(*pstart);
@@ -135,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy> csd_strategy =
+  TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy> const csd_strategy =
     new TAO_DTP_POA_Strategy (&dtp_config, false);
 
   // Tell the strategy to apply itself to the child poa.

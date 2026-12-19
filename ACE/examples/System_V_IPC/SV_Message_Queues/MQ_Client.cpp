@@ -14,7 +14,7 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  long pid = long (ACE_OS::getpid ());
+  long const pid = long (ACE_OS::getpid ());
   ACE_SV_Message_Queue msgque (SRV_KEY);
   Message_Block send_msg (SRV_ID,
                           pid,

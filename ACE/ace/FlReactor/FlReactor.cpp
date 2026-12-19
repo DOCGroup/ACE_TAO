@@ -203,7 +203,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 template <typename FD> void
 ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 {
-  ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
 #if defined (ACE_WIN32)
   ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (static_cast<ACE_SOCKET> (fd));
 #else
@@ -251,7 +251,7 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 void
 ACE_FlReactor::fl_timeout_proc (void* reactor)
 {
-  ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
 
   self->timeout_needs_rearm_ = true;
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -390,10 +390,7 @@ ACE_FlReactor::schedule_timer (ACE_Event_Handler *event_handler,
   ACE_TRACE ("ACE_FlReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long result = ACE_Select_Reactor::schedule_timer (event_handler,
-                                                    arg,
-                                                    delay,
-                                                    interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
   if (result == -1)
     return -1;
   else

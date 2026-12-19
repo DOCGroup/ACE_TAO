@@ -78,7 +78,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
   // Enable FIFO scheduling
@@ -150,11 +150,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        marker.accumulate_into (throughput);
        CORBA::Short price =0;
        CORBA::Long cost =0;
-       ACE_hrtime_t throughput_base = ACE_OS::gethrtime ();
+       ACE_hrtime_t const throughput_base = ACE_OS::gethrtime ();
        for (i = 0; i < niterations ; ++i)
          {
            // Record current time.
-           ACE_hrtime_t latency_base = ACE_OS::gethrtime ();
+           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
 
            price = server->box_prices ();
 
@@ -164,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            }
 
            // Grab timestamp again.
-           ACE_hrtime_t now = ACE_OS::gethrtime ();
+           ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
            // Record statistics.
            marker.sample (now - throughput_base,

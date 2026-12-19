@@ -28,7 +28,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
   this->initialized_ = true;
 
-  ACE_Service_Gestalt *gestalt = ACE_Service_Config::current ();
+  ACE_Service_Gestalt * const gestalt = ACE_Service_Config::current ();
 
   ACE_Service_Object * const rt_loader =
     ACE_Dynamic_Service<ACE_Service_Object>::instance (
@@ -62,7 +62,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       if (0 != (current_arg = arg_shifter.get_the_parameter
                   (ACE_TEXT("-ORBPriorityMapping"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("continuous")) == 0)
             {
@@ -93,7 +93,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-ORBSchedPolicy"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("SCHED_OTHER")) == 0)
             {
@@ -124,7 +124,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-ORBScopePolicy"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("SYSTEM")) == 0)
             {
@@ -147,7 +147,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                  (ACE_TEXT("-RTORBNetworkPriorityMapping"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
                                   ACE_TEXT("linear")) == 0)
             {
@@ -159,7 +159,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                    (ACE_TEXT("-RTORBDynamicThreadIdleTimeout"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
           dynamic_thread_time = ACE_Time_Value (0, timeout);
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_IDLE;
@@ -168,7 +168,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
       else if (0 != (current_arg = arg_shifter.get_the_parameter
                                    (ACE_TEXT("-RTORBDynamicThreadRunTime"))))
         {
-          ACE_TCHAR const *name = current_arg;
+          ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
           dynamic_thread_time = ACE_Time_Value (0, timeout);
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_FIXED;

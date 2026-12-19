@@ -96,7 +96,7 @@ PP_Test_Server::init (int argc, ACE_TCHAR **argv)
 int
 PP_Test_Server::run ()
 {
-  int result = this->orb_manager_.run ();
+  int const result = this->orb_manager_.run ();
 
 
   if (result == -1)

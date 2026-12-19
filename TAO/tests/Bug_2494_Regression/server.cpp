@@ -126,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
-      char const *fname = "server_terminated";
+      char const * const fname = "server_terminated";
       FILE *output_file = ACE_OS::fopen (fname, "w");
       if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,

@@ -114,8 +114,7 @@ Server_i::enable_multicast (char const *ior)
   }
 
   // Get reactor instance from TAO.
-  ACE_Reactor* reactor =
-    this->orb_->orb_core ()->reactor ();
+  ACE_Reactor* const reactor = this->orb_->orb_core ()->reactor ();
 
   // Instantiate a handler which will handle client requests for the
   // bootstrappable service, received on the multicast port.

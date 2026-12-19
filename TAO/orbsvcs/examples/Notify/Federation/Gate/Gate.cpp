@@ -85,7 +85,7 @@ init (ConsumerAdmin_ptr consumer_admin,
 ACE_THR_FUNC_RETURN Gate::
 tracker_thunk (void* arg)
 {
-  Gate* a = reinterpret_cast<Gate*> (arg);
+  Gate* const a = reinterpret_cast<Gate*> (arg);
   a->tracker ();
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -134,7 +134,7 @@ tracker ()
     OctetSeq seq (seqn);
     seq.length (seqn);
 
-    char* buffer = reinterpret_cast<char*> (seq.get_buffer ());
+    char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
     if (socket_.recv (buffer, n) != n)
     {
@@ -210,7 +210,7 @@ push_structured_event (StructuredEvent const& e)
   OctetSeq seq (size);
   seq.length (size);
 
-  char* buffer = reinterpret_cast<char*> (seq.get_buffer ());
+  char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
   {
     char *buf = buffer;

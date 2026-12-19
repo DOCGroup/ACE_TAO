@@ -76,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      UDP_var udp_var =
-        UDP::_narrow (object.in ());
+      UDP_var const udp_var = UDP::_narrow (object.in ());
 
       if (CORBA::is_nil (udp_var.in ()))
         {
@@ -115,8 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      UDP_var udpHandler_var =
-        UDP::_narrow (object_act.in ());
+      UDP_var const udpHandler_var = UDP::_narrow (object_act.in ());
 
       // Instantiate client
       UDP_Client_i *client = new UDP_Client_i (orb.in (),

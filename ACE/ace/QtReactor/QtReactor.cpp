@@ -145,7 +145,7 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   ACE_UNUSED_ARG (p_handle);
   ACE_HANDLE const handle = this->handle_from_sender ();
 #else
-  ACE_HANDLE handle = ACE_HANDLE( p_handle );
+  ACE_HANDLE const handle = ACE_HANDLE( p_handle );
 #endif
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
@@ -182,7 +182,7 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   ACE_UNUSED_ARG (p_handle);
   ACE_HANDLE const handle = this->handle_from_sender ();
 #else
-  ACE_HANDLE handle = ACE_HANDLE( p_handle );
+  ACE_HANDLE const handle = ACE_HANDLE( p_handle );
 #endif
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
@@ -218,7 +218,7 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   ACE_UNUSED_ARG (p_handle);
   ACE_HANDLE const handle = this->handle_from_sender ();
 #else
-  ACE_HANDLE handle = ACE_HANDLE( p_handle );
+  ACE_HANDLE const handle = ACE_HANDLE( p_handle );
 #endif
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS

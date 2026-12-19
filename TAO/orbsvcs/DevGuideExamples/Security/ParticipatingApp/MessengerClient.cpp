@@ -74,8 +74,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj =
       orb->string_to_object( ior );
 
-    Messenger_var messenger =
-      Messenger::_narrow( obj.in() );
+    Messenger_var const messenger = Messenger::_narrow( obj.in() );
 
     CORBA::String_var message =
       CORBA::string_dup( "Terminating messenger service!" );

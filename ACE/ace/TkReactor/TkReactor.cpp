@@ -81,7 +81,7 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_TkReactor::TimerCallbackProc (ClientData cd)
 {
-  ACE_TkReactor *self = static_cast<ACE_TkReactor *> (cd);
+  ACE_TkReactor * const self = static_cast<ACE_TkReactor *> (cd);
   self->timeout_ = nullptr;
 
   // Deal with any timer events
@@ -102,9 +102,9 @@ void
 ACE_TkReactor::InputCallbackProc (ClientData cd,
                                   int /* mask */)
 {
-  ACE_TkReactor_Input_Callback *callback = (ACE_TkReactor_Input_Callback *) cd;
-  ACE_TkReactor *self = callback->reactor_;
-  ACE_HANDLE handle = callback->handle_;
+  ACE_TkReactor_Input_Callback * const callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
+  ACE_TkReactor * const self = callback->reactor_;
+  ACE_HANDLE const handle = callback->handle_;
 
   // my copy isn't const.
   ACE_Time_Value zero = ACE_Time_Value::zero;
@@ -121,10 +121,10 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (handle + 1,
-                               wait_set.rd_mask_,
-                               wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+  int const result = ACE_OS::select (wait_set.select_width (),
+                                     wait_set.rd_mask_,
+                                     wait_set.wr_mask_,
+                                     wait_set.ex_mask_, &zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
@@ -186,8 +186,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_TkReactor::register_handler_i");
 
-  int result = ACE_Select_Reactor::register_handler_i (handle,
-                                                       handler, mask);
+  int const result = ACE_Select_Reactor::register_handler_i (handle, handler, mask);
   if (result == -1)
     {
       return -1;
@@ -388,9 +387,7 @@ ACE_TkReactor::reset_timer_interval
   ACE_TRACE ("ACE_TkReactor::reset_timer_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  int result = ACE_Select_Reactor::timer_queue_->reset_interval
-    (timer_id,
-     interval);
+  int const result = ACE_Select_Reactor::timer_queue_->reset_interval (timer_id, interval);
 
   if (result == -1)
     return -1;
@@ -410,10 +407,7 @@ ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
   ACE_TRACE ("ACE_TkReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long result = ACE_Select_Reactor::schedule_timer (event_handler,
-                                                    arg,
-                                                    delay,
-                                                    interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
   if (result == -1)
     return -1;
   else

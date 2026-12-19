@@ -156,7 +156,7 @@ TAO_EC_Basic_ObserverStrategy::supplier_qos_update (
   this->fill_qos (s_qos);
 
   RtecEventChannelAdmin::Observer_var *tmp {};
-  int size = this->create_observer_list (tmp);
+  int const size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 
   for (int i = 0; i != size; ++i)
@@ -200,7 +200,7 @@ TAO_EC_Basic_ObserverStrategy::consumer_qos_update (
   this->fill_qos (c_qos);
 
   RtecEventChannelAdmin::Observer_var *tmp {};
-  int size = this->create_observer_list (tmp);
+  int const size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 
   for (int i = 0; i != size; ++i)

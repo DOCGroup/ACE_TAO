@@ -497,8 +497,7 @@ ACE_CDR::mb_align (ACE_Message_Block *mb)
 int
 ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 {
-  size_t newsize =
-    ACE_CDR::first_size (minsize + ACE_CDR::MAX_ALIGNMENT);
+  size_t const newsize = ACE_CDR::first_size (minsize + ACE_CDR::MAX_ALIGNMENT);
 
   if (newsize <= mb->size ())
     {
@@ -516,7 +515,7 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
   // Do the equivalent of ACE_CDR::mb_align() here to avoid having
   // to allocate an ACE_Message_Block on the stack thereby avoiding
   // the manipulation of the data blocks reference count
-  size_t mb_len = mb->length ();
+  size_t const mb_len = mb->length ();
   char *start = ACE_ptr_align_binary (db->base (),
                                       ACE_CDR::MAX_ALIGNMENT);
 
@@ -570,10 +569,8 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
 #if !defined (ACE_CDR_IGNORE_ALIGNMENT)
   // We must copy the contents of src into the new buffer, but
   // respecting the alignment.
-  ptrdiff_t srcalign =
-    ptrdiff_t(src->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
-  ptrdiff_t dstalign =
-    ptrdiff_t(dst->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
+  ptrdiff_t const srcalign = ptrdiff_t(src->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
+  ptrdiff_t const dstalign = ptrdiff_t(dst->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
   ptrdiff_t offset = srcalign - dstalign;
   if (offset < 0)
     {

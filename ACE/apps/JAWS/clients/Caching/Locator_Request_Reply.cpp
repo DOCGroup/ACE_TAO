@@ -94,7 +94,7 @@ ACE_URL_Locator_Request::encode ()
 {
   ACE_TRACE ("ACE_URL_Locator_Request::encode");
 
-  size_t buf_size = this->size ();
+  size_t const buf_size = this->size ();
   size_t total_length = 0;
 
   ACE_NEW_RETURN (this->buffer_, char [buf_size], 0);
@@ -149,7 +149,7 @@ ACE_URL_Locator_Request::decode (void *buffer)
     }
   // Check if we have a valid buffer available.
 
-  char *cbuffer = static_cast<char *> (buffer);
+  char * const cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
   size_t total_length = 0;
@@ -346,7 +346,7 @@ ACE_URL_Locator_Reply::encode ()
 {
   ACE_TRACE ("ACE_URL_Locator_Reply::encode");
 
-  size_t buf_size = this->size ();
+  size_t const buf_size = this->size ();
   size_t total_length = 0;
 
   ACE_NEW_RETURN (this->buffer_, char [buf_size], 0);
@@ -392,7 +392,7 @@ ACE_URL_Locator_Reply::decode (void *buffer)
     }
   // Check if we have a buffer available.
 
-  char *cbuffer = static_cast<char *> (buffer);
+  char * const cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
   size_t total_length = 0;

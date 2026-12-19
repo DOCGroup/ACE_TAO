@@ -136,7 +136,7 @@ Test_Task::handle_input (ACE_HANDLE)
 static void *
 worker (void *args)
 {
-  ACE_Reactor *reactor = static_cast<ACE_Reactor *> (args);
+  ACE_Reactor * const reactor = static_cast<ACE_Reactor *> (args);
 
   reactor->owner (ACE_Thread::self ());
 
@@ -165,7 +165,7 @@ worker (void *args)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Reactor *react1 = ACE_Reactor::instance ();
+  ACE_Reactor * const react1 = ACE_Reactor::instance ();
   ACE_Reactor *react2 = new ACE_Reactor ();
   Test_Task tt1[MAX_TASKS] {};
   Test_Task tt2[MAX_TASKS] {};

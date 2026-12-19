@@ -42,7 +42,7 @@ most_eligible (DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>& item)
       return -1;
     }
 
-  PRIO_QUEUE_ITERATOR start = dispatch_items_prio_queue_.begin ();
+  PRIO_QUEUE_ITERATOR const start = dispatch_items_prio_queue_.begin ();
   PRIO_QUEUE_ENTRY &ent = (*start);
   item = ent.item ();
   return 0;
@@ -233,7 +233,7 @@ change_prio (int old_prio, int new_prio, int policy)
 {
   if (dispatch_items_prio_queue_.current_size ())
     {
-      PRIO_QUEUE_ITERATOR end_iter = dispatch_items_prio_queue_.end ();
+      PRIO_QUEUE_ITERATOR const end_iter = dispatch_items_prio_queue_.end ();
       PRIO_QUEUE_ITERATOR iter;
       int prio = 0;
 

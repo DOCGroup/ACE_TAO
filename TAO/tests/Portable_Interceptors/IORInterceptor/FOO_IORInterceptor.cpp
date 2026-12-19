@@ -63,7 +63,8 @@ FOO_IORInterceptor::establish_components (
               name.in ()));
 
 
-  // Add the tagged component to all IIOP profiles.
+  // Use a distinct tag so the client can verify the profile-specific registration.
+  component.tag = FOO::IIOP_COMPONENT_ID;
   info->add_ior_component_to_profile (component,
                                       IOP::TAG_INTERNET_IOP);
 

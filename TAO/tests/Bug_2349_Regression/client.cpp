@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      foo_var server = foo::_narrow (tmp.in ());
+      foo_var const server = foo::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

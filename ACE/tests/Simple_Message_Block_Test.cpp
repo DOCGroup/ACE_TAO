@@ -60,7 +60,7 @@ run_main (int, ACE_TCHAR *[])
   // Same set of tests but with locking_strategy set.
   {
     ACE_Lock_Adapter <ACE_SYNCH_MUTEX> mutex;
-    ACE_Lock *lock = std::addressof (mutex);
+    ACE_Lock * const lock = std::addressof (mutex);
 
     {
       // Checks normal stack deletes.
@@ -138,7 +138,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
       mb1->locking_strategy (lock);
 
-      ACE_Message_Block *mb2 = mb1->duplicate ();
+      ACE_Message_Block * const mb2 = mb1->duplicate ();
 
       mb1->cont (mb2);
       mb1->release ();
@@ -168,7 +168,7 @@ run_main (int, ACE_TCHAR *[])
   {
     // Checks failure of copy when "virtual" allocation (using mark)
     // is too small
-    char message[]="abcdefghijklmnop";
+    char const message[]="abcdefghijklmnop";
     ACE_Message_Block mb1 (std::strlen (message) + 1);
     ACE_Message_Block mb2 (std::strlen (message) + 1);
 

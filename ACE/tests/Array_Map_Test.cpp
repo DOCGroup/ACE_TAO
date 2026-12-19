@@ -98,7 +98,7 @@ insertion_removal_test ()
   ACE_TEST_ASSERT (!phonetic[0].is_empty ()); // Sanity check.
 
   Map foo (phonetic[0]);  // Copy construction
-  Map bar = foo;          // Assignment
+  Map const bar = foo;          // Assignment
 
   if (!(foo == bar))
     {

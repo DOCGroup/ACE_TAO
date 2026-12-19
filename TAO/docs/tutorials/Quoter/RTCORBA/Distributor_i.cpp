@@ -102,7 +102,7 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
         }
 
 
-      StockQuoter_i *quoter = new StockQuoter_i;
+      StockQuoter_i * const quoter = new StockQuoter_i;
       PortableServer::ServantBase_var owner_transfer (quoter);
       PortableServer::ObjectId *oid =
         this->rt_poa_->activate_object_with_priority (quoter,
@@ -412,7 +412,7 @@ StockDistributorHome_i::create_distributor ()
   // Create a new instance of the <StockDistributor_i>. Then
   // activate the <distributor> under the located POA. This will cause
   // the object to have the <CLIENT_PROPAGATED> policies.
-  StockDistributor_i *servant = new StockDistributor_i (this->rt_poa_.in ());
+  StockDistributor_i * const servant = new StockDistributor_i (this->rt_poa_.in ());
   PortableServer::ServantBase_var distributor_owner_transfer = servant;
   this->dist_id_ = this->rt_poa_->activate_object (servant);
 

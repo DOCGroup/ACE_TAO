@@ -212,7 +212,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Activate the signaler with the POA
       sig_impl.reset( new sig_i(orb));
-      sig_var sig = sig_impl->_this ();
+      sig_var const sig = sig_impl->_this ();
 
       CORBA::String_var ior =
         orb->object_to_string (sig.in ());

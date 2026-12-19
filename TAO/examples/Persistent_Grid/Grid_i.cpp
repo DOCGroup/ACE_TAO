@@ -220,7 +220,7 @@ Grid_Factory_i::shutdown ()
 void
 Grid_Factory_i::cleanup ()
 {
-  char const *name = "Array";
+  char const * const name = "Array";
 
   if (this->pool_t_->unbind (name) == -1)
     {
