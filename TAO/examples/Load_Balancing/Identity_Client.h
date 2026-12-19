@@ -68,7 +68,7 @@ private:
    * is true, and round robin group otherwise.  Round robin is the
    * default.
    */
-  size_t use_random_;
+  bool use_random_;
 };
 
 #endif /* IDENTITY_CLIENT_H_ */

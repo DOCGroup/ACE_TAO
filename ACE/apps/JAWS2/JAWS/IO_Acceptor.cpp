@@ -118,7 +118,7 @@ JAWS_IO_Asynch_Acceptor::open (ACE_INET_Addr const &address, int backlog)
 
   return this->acceptor_.open (address,
                                JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE,
-                               1,
+                               true,
                                backlog,
                                1,
                                0,

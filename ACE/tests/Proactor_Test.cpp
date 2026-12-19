@@ -301,7 +301,7 @@ MyTask::start (int num_threads,
                       -1);
   }
 
-  for (; num_threads > 0; num_threads--)
+  for (; num_threads > 0; --num_threads)
     {
       sem_.acquire ();
     }

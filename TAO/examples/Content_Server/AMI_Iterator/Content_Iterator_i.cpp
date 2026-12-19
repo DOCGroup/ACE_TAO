@@ -78,7 +78,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Error during read")),
-                        0);
+                        false);
     }
 
   ACE_DEBUG ((LM_DEBUG,

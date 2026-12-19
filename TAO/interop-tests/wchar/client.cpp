@@ -142,7 +142,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wchar (data_set,wc);
           }
-        return 0;
+        return false;
       }
     case ANY_WSTRING_TO_SERVER:
       {
@@ -159,7 +159,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wstring (data_set,ws);
           }
-        return 0;
+        return false;
       }
     case ANY_WSTRING_ECHO:
       {
@@ -171,7 +171,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wstring (data_set,ws);
           }
-        return 0;
+        return false;
       }
     case WSTRUCTSEQ_FROM_SERVER:
       {
@@ -200,7 +200,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     default:
       break;
     }
-  return 0;
+  return false;
 }
 
 short

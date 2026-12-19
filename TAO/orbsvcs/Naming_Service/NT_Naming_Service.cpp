@@ -63,7 +63,7 @@ TAO_NT_Naming_Service::handle_control (DWORD control_code)
 
       try
         {
-          TAO_ORB_Core_instance ()->orb ()->shutdown (1);
+          TAO_ORB_Core_instance ()->orb ()->shutdown (true);
         }
       catch (CORBA::Exception const &)
         {

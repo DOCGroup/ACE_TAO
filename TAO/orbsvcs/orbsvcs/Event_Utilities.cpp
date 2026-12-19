@@ -16,7 +16,7 @@ ACE_ConsumerQOS_Factory::
   : designator_set_ (0),
     event_initializer_ (initializer)
 {
-  qos_.is_gateway = 0;
+  qos_.is_gateway = false;
 
   // Allocate the space requested by the application....
   qos_.dependencies.length (qos_max_len);
@@ -170,7 +170,7 @@ ACE_SupplierQOS_Factory::
                              CORBA::ULong qos_max_len)
   : event_initializer_ (initializer)
 {
-  qos_.is_gateway = 0;
+  qos_.is_gateway = false;
 
   // Allocate the space requested by the application....
   qos_.publications.length (qos_max_len);

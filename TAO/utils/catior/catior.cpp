@@ -30,7 +30,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
       while ((opt = get_opt ()) != EOF)
         {
           // some arguments have been supplied
-          have_argument = 1;
+          have_argument = true;
           switch (opt)
             {
             case 'n':

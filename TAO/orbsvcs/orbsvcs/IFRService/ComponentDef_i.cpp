@@ -154,7 +154,7 @@ TAO_ComponentDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 ACE_TEXT("id"),
                                                 holder);
@@ -248,7 +248,7 @@ TAO_ComponentDef_i::describe_i ()
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (attrs_key,
                                             stringified,
-                                            0,
+                                            false,
                                             attr_key);
 
       TAO_ExtAttributeDef_i impl (this->repo_);
@@ -396,7 +396,7 @@ TAO_ComponentDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &suppor
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                             supported_path,
                                             TAO_IFR_Service_Utils::tmp_key_,
-                                            0);
+                                            false);
       TAO_IFR_Service_Utils::name_exists (&TAO_InterfaceDef_i::name_clash,
                                           this->section_key_,
                                           this->repo_,
@@ -470,7 +470,7 @@ TAO_ComponentDef_i::base_component_i (CORBA::ComponentIR::ComponentDef_ptr base_
                               this->repo_->root_key (),
                               base_path,
                               TAO_IFR_Service_Utils::tmp_key_,
-                              0
+                              false
                             );
   TAO_IFR_Service_Utils::name_exists (&TAO_ComponentDef_i::name_clash,
                                       this->section_key_,

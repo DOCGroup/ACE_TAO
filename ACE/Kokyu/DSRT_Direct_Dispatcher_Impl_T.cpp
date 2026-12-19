@@ -38,7 +38,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::
 DSRT_Direct_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                          int sched_scope)
   :DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>(sched_policy, sched_scope),
-   sched_queue_modified_ (0),
+   sched_queue_modified_ (false),
    sched_queue_modified_cond_ (sched_queue_modified_cond_lock_)
 {
   //Run scheduler thread at highest priority

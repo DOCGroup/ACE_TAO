@@ -88,7 +88,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
 
         default:
           npos = i;
-          found = 1;
+          found = true;
           break;
         }
     }

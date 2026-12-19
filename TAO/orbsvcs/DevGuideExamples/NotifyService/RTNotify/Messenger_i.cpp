@@ -50,8 +50,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = DEFAULT_PRIORITY;
   tpl_params.stacksize = 0;
-  tpl_params.allow_borrowing = 0;
-  tpl_params.allow_request_buffering = 0;
+  tpl_params.allow_borrowing = false;
+  tpl_params.allow_request_buffering = false;
   tpl_params.max_buffered_requests = 0;
   tpl_params.max_request_buffer_size = 0;
   tpl_params.lanes.length (2);
@@ -137,5 +137,5 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   current_->the_priority (HIGH_PRIORITY);
   consumer_proxy_->push_structured_event (event);
 
-  return 1;
+  return true;
 }

@@ -266,7 +266,7 @@ TAO_Notify_Tests_Activation_Manager::start ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  this->started_ = 1;
+  this->started_ = true;
 
   this->started_condition_.signal (); //@@ use timed wait.
 }

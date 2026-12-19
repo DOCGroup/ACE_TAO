@@ -128,7 +128,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   if (this->accept (this->new_remote_stream, // stream
                     nullptr, // remote address
                     nullptr, // timeout
-                    1, // restart
+                    true, // restart
                     reset_new_handle  // reset new handler
                     ) == -1)
     return -1;

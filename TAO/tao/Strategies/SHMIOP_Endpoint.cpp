@@ -175,7 +175,7 @@ TAO_SHMIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 
   if (endpoint == nullptr)
   {
-    return 0;
+    return false;
   }
 
   return

@@ -435,8 +435,8 @@ public:
    */
   int is_empty () const;
 
-  /// Always returns 0 since the stack is unbounded.
-  int is_full () const;
+  /// Always returns false since the stack is unbounded.
+  bool is_full () const;
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
   /// @{
@@ -861,7 +861,7 @@ public:
 
   /// The list is unbounded, so this always returns false.
   /**
-   * Since the list is unbounded, the method simply returns 0.
+   * Since the list is unbounded, the method simply returns false.
    */
   int is_full () const;
   /// @}

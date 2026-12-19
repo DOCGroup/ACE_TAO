@@ -108,7 +108,7 @@ namespace TAO
           // parameter of TRUE, incoming requests are rejected.
 
           // Else mark entry as closed...
-          active_object_map_entry->deactivated_ = 1;
+          active_object_map_entry->deactivated_ = true;
         }
     }
 
@@ -209,7 +209,7 @@ namespace TAO
           this->poa_->key_to_object_params_.set (system_id,
                                                  servant->_interface_repository_id (),
                                                  servant,
-                                                 1,
+                                                 true,
                                                  priority,
                                                  indirect);
 
@@ -407,7 +407,7 @@ namespace TAO
               // state may change by the time we get the lock again.
               // Therefore, indicate to the caller that all conditions
               // need to be checked again.
-              wait_occurred_restart_call = 1;
+              wait_occurred_restart_call = true;
 
               ++this->waiting_servant_deactivation_;
 
@@ -664,7 +664,7 @@ namespace TAO
         system_id,
         servant->_interface_repository_id (),
         servant,
-        1,
+        true,
         priority,
         true);
 
@@ -915,7 +915,7 @@ namespace TAO
       this->poa_->key_to_object_params_.set (system_id,
                                        intf,
                                        servant,
-                                       1,
+                                       true,
                                        priority,
                                        true);
 

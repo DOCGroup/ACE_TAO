@@ -374,7 +374,7 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::get_id ()
 template <class LOCK_TYPE> int
 TAO_Service_Offer_Iterator<LOCK_TYPE>::has_more_offers ()
 {
-  return (this->offer_iter_ != nullptr) ? ! this->offer_iter_->done () : 0;
+  return (this->offer_iter_ != nullptr) ? ! this->offer_iter_->done () : false;
 }
 
 template <class LOCK_TYPE> CosTrading::Offer*

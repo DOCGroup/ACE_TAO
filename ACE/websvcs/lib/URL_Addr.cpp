@@ -118,71 +118,71 @@ ACE_URL_Addr::create_address (const ACE_TCHAR *url)
   return addr;
 }
 
-int
+bool
 ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
 {
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (ftp, url, ftp_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (mailto, url, mailto_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (file, url, file_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (afs, url, afs_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (news, url, news_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (nntp, url, nntp_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (cid, url, cid_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (mid, url, mid_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (wais, url, wais_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (prospero, url, prospero_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (telnet, url, telnet_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (rlogin, url, rlogin_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (tn3270, url, tn3270_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (gopher, url, gopher_size) == 0)
     {
-      return 1;
+      return true;
     }
 
-  return 0;
+  return false;
 }
 
 ACE_URL_Addr_Visitor::~ACE_URL_Addr_Visitor () = default;

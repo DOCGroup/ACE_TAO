@@ -615,7 +615,7 @@ TAO_Unique_Id_Strategy::remaining_activations (
   ACE_UNUSED_ARG (servant);
 
   // Since servant are always unique here, return false.
-  return 0;
+  return false;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -771,11 +771,11 @@ TAO_Multiple_Id_Strategy::remaining_activations (
 
       if (entry->servant_ == servant)
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 #endif
 
@@ -1114,7 +1114,7 @@ TAO_No_Hint_Strategy::recover_key (PortableServer::ObjectId const &system_id,
   user_id.replace (system_id.maximum (),
                    system_id.length (),
                    const_cast<CORBA::Octet *> (system_id.get_buffer ()),
-                   0);
+                   false);
 
   return 0;
 }

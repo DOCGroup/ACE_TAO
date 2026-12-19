@@ -971,7 +971,7 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
   policy_seq.replace (REQUEST_ID + 1,
                       counter,
                       policy_buffer,
-                      1);
+                      true);
 }
 
 void
@@ -1019,7 +1019,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
                   CosTrading::TraderName new_name (length - 1,
                                                    length - 1,
                                                    buf,
-                                                   1);
+                                                   true);
 
                   new_policy.value <<= new_name;
                   counter++;
@@ -1037,7 +1037,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
   // Create the new sequence
   policy_seq.replace (REQUEST_ID + 1,
                       counter,
-                      policy_buffer, 1);
+                      policy_buffer, true);
 }
 
 TAO_Offer_Modifier::
@@ -1375,7 +1375,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
   // the search cardinality counter.
   if (return_value)
     {
-      this->search_card_--;
+      --this->search_card_;
       if (this->search_card_ == 0)
         {
           CORBA::String_var search_card =
@@ -1443,7 +1443,7 @@ TAO_Offer_Filter::limits_applied ()
       temp[i++] = CORBA::string_dup (policy_name_ptr->in ());
     }
 
-  return new CosTrading::PolicyNameSeq (size, size, temp, 1);
+  return new CosTrading::PolicyNameSeq (size, size, temp, true);
 }
 
 TAO_Property_Filter::

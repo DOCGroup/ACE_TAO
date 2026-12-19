@@ -240,7 +240,7 @@ Policy_Verifier::check_reference (CORBA::Object_ptr object,
   if (CORBA::is_nil (object))
     {
       ACE_DEBUG ((LM_DEBUG, msg));
-      return 0;
+      return false;
     }
-  return 1;
+  return true;
 }

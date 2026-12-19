@@ -131,7 +131,7 @@ MyTask::create_proactor ()
         }
 #endif
 
-      proactor_ = new ACE_Proactor (proactor, 1);
+      proactor_ = new ACE_Proactor (proactor, true);
 
       ACE_Proactor::instance(proactor_);
       event_.signal ();
@@ -224,7 +224,7 @@ Receiver::Receiver ()
 Receiver::~Receiver ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
-  sessions_--;
+  --sessions_;
   ACE_OS::closesocket (this->handle_);
   ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%d\n", sessions_));
 }
@@ -791,7 +791,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (host == 0) // Acceptor
     {
       // Simplify, initial read with  zero size
-      if (acceptor.open (ACE_INET_Addr (port),0,1) == 0)
+      if (acceptor.open (ACE_INET_Addr (port),0,true) == 0)
         {
           rc = 1;
         }

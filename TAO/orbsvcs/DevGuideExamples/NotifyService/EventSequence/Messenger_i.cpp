@@ -111,5 +111,5 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
 
   consumer_proxy_->push_structured_events (events);
 
-  return 1;
+  return true;
 }

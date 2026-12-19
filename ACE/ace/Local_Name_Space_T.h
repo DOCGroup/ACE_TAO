@@ -220,10 +220,10 @@ private:
   /// Factor out code from bind() and rebind().
   int shared_bind (ACE_NS_WString const &name,
                    ACE_NS_WString const &value,
-                   char const *type, int rebind);
+                   char const *type, bool rebind);
   int shared_bind_i (ACE_NS_WString const &name,
                      ACE_NS_WString const &value,
-                     char const *type, int rebind);
+                     char const *type, bool rebind);
 
   /// Allocate the appropriate type of map manager that stores the
   /// key/value binding.

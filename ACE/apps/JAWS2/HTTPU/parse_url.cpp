@@ -13,7 +13,7 @@ HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
     port_ (-1),
     url_path_ {},
     error_ (URL_ERROR_NONE),
-    is_cgi_ (0)
+    is_cgi_ (false)
 {
   this->init (url);
 }
