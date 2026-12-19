@@ -14,6 +14,8 @@
 #include "global_extern.h"
 #include "nr_extern.h"
 
+#include <utility>
+
 ast_visitor_tmpl_module_ref::ast_visitor_tmpl_module_ref (
       ast_visitor_context *ctx)
   : ast_visitor_tmpl_module_inst (ctx, true)
