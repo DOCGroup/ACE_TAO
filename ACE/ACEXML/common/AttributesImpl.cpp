@@ -34,7 +34,7 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Char const *uri,
   {
     return -1;
   }
-  size_t length = this->attrs_.size ();
+  size_t const length = this->attrs_.size ();
   this->attrs_.size (length + 1);
   this->setAttribute (length,
                       uri,
@@ -52,7 +52,7 @@ ACEXML_AttributesImpl::addAttribute (ACEXML_Attribute const &att)
   {
     return -1;
   }
-  size_t length = this->attrs_.size ();
+  size_t const length = this->attrs_.size ();
   this->attrs_.size (length + 1);
   this->attrs_[length] = att;
   return static_cast<int> (length);
@@ -84,7 +84,7 @@ ACEXML_AttributesImpl::isDuplicate (ACEXML_Char const *uri,
 int
 ACEXML_AttributesImpl::removeAttribute (size_t index)
 {
-  size_t length = this->attrs_.size ();
+  size_t const length = this->attrs_.size ();
 
   if (index >= length)
   {

@@ -441,7 +441,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
   CORBA::ULong send_count =
     request_count (oneway_buffering_admin);
 
-  int liveness_test_iterations = static_cast<int> (send_count);
+  int const liveness_test_iterations = static_cast<int> (send_count);
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
@@ -583,11 +583,7 @@ run_message_count (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
-    run_liveness_test (orb,
-                       oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -682,10 +678,7 @@ run_timeout (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -789,10 +782,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -896,10 +886,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {

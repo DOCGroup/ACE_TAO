@@ -9,7 +9,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int retval = server.init (argc, argv);
+      int const retval = server.init (argc, argv);
 
       if (retval == -1)
         return -1;

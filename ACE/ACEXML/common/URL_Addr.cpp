@@ -43,7 +43,7 @@ ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
 ACEXML_Char const *
 ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
 {
-  size_t size = this->calculate_length (ipaddr_format);
+  size_t const size = this->calculate_length (ipaddr_format);
   if (size > this->addr_string_len_)
     {
       ACE_ALLOCATOR_RETURN (this->addr_string_,
@@ -80,7 +80,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
   }
 
   ACEXML_Char const* http = ACE_TEXT ("http://");
-  size_t http_len = ACE_OS::strlen (http);
+  size_t const http_len = ACE_OS::strlen (http);
 
   // Check validity of URL
   if (ACE_OS::strncmp (http, s, http_len) != 0)
@@ -116,7 +116,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
     }
 
   // Set the addr
-  int result = this->ACE_INET_Addr::set (port, host_name);
+  int const result = this->ACE_INET_Addr::set (port, host_name);
 
   if (result == -1)
   {

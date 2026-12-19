@@ -24,7 +24,7 @@ ServerApp::ServerApp()
 int
 ServerApp::run_i(int argc, ACE_TCHAR* argv[])
 {
-  int result = this->init(argc, argv);
+  int const result = this->init(argc, argv);
   if (result != 0)
     {
       return result;
@@ -57,15 +57,14 @@ ServerApp::init(int argc, ACE_TCHAR* argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int result = this->parse_args(argc, argv);
+  int const result = this->parse_args(argc, argv);
 
   if (result != 0)
     {
       return result;
     }
 
-  unsigned num_clients = this->num_remote_clients_ +
-                         this->num_collocated_clients_;
+  unsigned const num_clients = this->num_remote_clients_ + this->num_collocated_clients_;
 
   TheAppShutdown->init (this->orb_.in (), num_clients);
 
@@ -108,7 +107,7 @@ ServerApp::collocated_setup()
   for (unsigned i = 0; i < this->num_collocated_clients_; i++)
     {
       // Dole out the servant object references in a round-robin fashion.
-      unsigned servant_index = i % this->num_servants_;
+      unsigned const servant_index = i % this->num_servants_;
 
       ServantListType::T_stub_var obj = this->servants_.objref(servant_index);
       ClientEngine_Handle engine = new Foo_A_ClientEngine(obj.in(), ++client_id_start);
@@ -258,7 +257,7 @@ ServerApp::arg_dependency_checks()
 int
 ServerApp::set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min)
 {
-  int tmp = ACE_OS::atoi(arg);
+  int const tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {
@@ -309,8 +308,7 @@ ServerApp::check_validity ()
       return false;
     }
 
-  unsigned num_clients = this->num_remote_clients_ +
-                         this->num_collocated_clients_;
+  unsigned const num_clients = this->num_remote_clients_ + this->num_collocated_clients_;
 
   Foo_A_Statistics stats (num_clients);
 

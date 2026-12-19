@@ -67,10 +67,10 @@ client (void *arg)
   // Test Bug 3606
   ACE_Time_Value const def_timeout (ACE_DEFAULT_TIMEOUT);
   ACE_Time_Value tv (def_timeout);
-  int result = ACE::handle_ready (cli_stream.get_handle (), std::addressof (tv),
-                                  true, // read_ready
-                                  true, // write_ready
-                                  false);
+  int const result = ACE::handle_ready (cli_stream.get_handle (), std::addressof (tv),
+                                        true, // read_ready
+                                        true, // write_ready
+                                        false);
   // we expect the handle to be at least write_ready since it is freshly connected.
   if (result == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("ACE::handle_ready")), 0);

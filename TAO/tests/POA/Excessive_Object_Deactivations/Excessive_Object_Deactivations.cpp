@@ -126,8 +126,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
 
   CORBA::Object_var const object = poa->id_to_reference (id);
 
-  test_var test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   test->deactivate_self ();
 

@@ -413,7 +413,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     clients[i]->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
                           ACE_DEFAULT_THREAD_PRIORITY);
 
-  int result = ACE_Thread_Manager::instance ()->wait ();
+  int const result = ACE_Thread_Manager::instance ()->wait ();
 
   for (i = 0; i < threads; i++)
     delete clients[i];

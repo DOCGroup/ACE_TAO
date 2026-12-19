@@ -117,14 +117,14 @@ Client::show ()
 void
 Client::x_cb (Fl_Widget *, void *cookie)
 {
-  Client *self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client*> (cookie);
   self->x_changed ();
 }
 
 void
 Client::y_cb (Fl_Widget *, void *cookie)
 {
-  Client *self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client*> (cookie);
   self->y_changed ();
 }
 

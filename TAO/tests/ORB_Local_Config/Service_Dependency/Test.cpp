@@ -284,7 +284,7 @@ testServiceDependency (int, ACE_TCHAR *[])
     // Start a block to limit the lifespan of a gestalt
     ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
 
-    int result = one->process_directive
+    int const result = one->process_directive
       (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("TAO_Codeset",
                                      "TAO_Codeset",
                                      TAO_VERSION,
@@ -297,7 +297,7 @@ testServiceDependency (int, ACE_TCHAR *[])
                        -1);
     }
 
-    TAO_Codeset_Manager_Factory_Base *factory =
+    TAO_Codeset_Manager_Factory_Base * const factory =
       ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance
       (one.get (), "TAO_Codeset");
 

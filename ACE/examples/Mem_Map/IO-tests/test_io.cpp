@@ -123,7 +123,7 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
 
   for (i = 0; test_vector[i] != nullptr; i++)
     {
-      ACE_HANDLE hfile = fileno (output_fp);
+      ACE_HANDLE const hfile = fileno (output_fp);
       if (ACE_OS::ftruncate (hfile, 0) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

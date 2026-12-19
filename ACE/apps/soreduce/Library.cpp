@@ -199,7 +199,7 @@ Library::set_path (char const *p)
 {
   char abspath[1000] {};
   ACE_OS::memset (abspath,0,1000);
-  ssize_t abspathlen = ACE_OS::readlink(p,abspath,999);
+  ssize_t const abspathlen = ACE_OS::readlink(p,abspath,999);
   ACE_CString path (p);
   if (abspathlen > 0) {
     abspath[abspathlen] = 0;
@@ -245,7 +245,7 @@ comparator (dirent const **d1, dirent const **d2)
 void
 Library::load_modules ()
 {
-  ACE_CString subdir = path_ + "/.shobj";
+  ACE_CString const subdir = path_ + "/.shobj";
 
   struct dirent **dent {};
   num_modules_ = ACE_OS::scandir(ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str()),
@@ -309,7 +309,7 @@ Library::write_export_list (int show_ref_counts)
   }
 
   ACE_CString const excludedfilename = path_ + "/excluded_modules";
-  ACE_CString rcpath = path_ + "/usage_metrics";
+  ACE_CString const rcpath = path_ + "/usage_metrics";
 
   ofstream exclusions (excludedfilename.c_str());
   if (!exclusions) {
@@ -333,7 +333,7 @@ Library::write_export_list (int show_ref_counts)
   for (int i = 0; i < num_modules_ ; i++)
     if (modules_[i]->extref()) {
       if (show_ref_counts) {
-        ACE_CString fname = rcpath + "/" +  modules_[i]->name();
+        ACE_CString const fname = rcpath + "/" +  modules_[i]->name();
         ofstream countfile (fname.c_str ());
         countfile << "Exported symbols:" << endl;
         for (Signature const *sig = modules_[i]->exports ().first ();

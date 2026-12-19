@@ -45,7 +45,7 @@ private:
   /// Only the ProxyPushSupplier can read the private fields.
   friend class TAO_CEC_ProxyPushSupplier;
 
-  CORBA::NVList_ptr list_;
+  CORBA::NVList_var list_;
   CORBA::String_var operation_;
 };
 

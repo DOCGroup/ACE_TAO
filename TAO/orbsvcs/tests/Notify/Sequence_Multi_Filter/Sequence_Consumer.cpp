@@ -102,7 +102,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     Consumer_Client client;
 
-    int status = client.init (argc, argv);
+    int const status = client.init (argc, argv);
     ACE_ASSERT(status == 0);
     ACE_UNUSED_ARG(status);
 

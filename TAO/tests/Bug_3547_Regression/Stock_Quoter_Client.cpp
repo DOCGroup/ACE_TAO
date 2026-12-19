@@ -61,7 +61,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           "Cannot activate threads\n"),
                          1);
 
-    UDPTestI_var server = UDPTestI::_narrow (udp_obj.in ());
+    UDPTestI_var const server = UDPTestI::_narrow (udp_obj.in ());
 
     Stock_Quoter_var const quoter = Stock_Quoter::_narrow (stock_quoter_obj.in ());
 

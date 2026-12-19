@@ -25,7 +25,7 @@ int
 Reactor_Timer_Handler::handle_timeout (ACE_Time_Value const &,
                                        void const *)
 {
-  ACE_Time_Value txv = ACE_OS::gettimeofday ();
+  ACE_Time_Value const txv = ACE_OS::gettimeofday ();
   ACE_DEBUG ((LM_DEBUG,
               "\nTimer #%d fired at %d.%06d (%T)!\n",
               this->tid_,
@@ -136,7 +136,7 @@ Reactor_Timer_Queue_Test_Driver::~Reactor_Timer_Queue_Test_Driver ()
 int
 Reactor_Timer_Queue_Test_Driver::display_menu ()
 {
-  static char menu[] =
+  static char const menu[] =
     "\n*****\n"
     "1) Schedule timer <usec>\n"
     "2) Cancel timer <id>\n"

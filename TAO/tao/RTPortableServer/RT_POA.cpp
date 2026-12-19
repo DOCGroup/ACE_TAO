@@ -150,7 +150,7 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
       RTCORBA::PriorityBandedConnectionPolicy_var priority_bands
         = RTCORBA::PriorityBandedConnectionPolicy::_narrow (bands.in ());
 
-      TAO_PriorityBandedConnectionPolicy *priority_bands_i =
+      TAO_PriorityBandedConnectionPolicy * const priority_bands_i =
         dynamic_cast <TAO_PriorityBandedConnectionPolicy *>
                           (priority_bands.in ());
 
@@ -223,7 +223,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
   RTCORBA::ServerProtocolPolicy_var server_protocol_policy =
     RTCORBA::ServerProtocolPolicy::_narrow (protocol.in ());
 
-  TAO_ServerProtocolPolicy *server_protocol =
+  TAO_ServerProtocolPolicy * const server_protocol =
     dynamic_cast <TAO_ServerProtocolPolicy *> (server_protocol_policy.in ());
 
   // Filter for server protocol.
@@ -298,7 +298,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
   RTCORBA::PriorityBandedConnectionPolicy_var priority_bands
     = RTCORBA::PriorityBandedConnectionPolicy::_narrow (bands.in ());
 
-  TAO_PriorityBandedConnectionPolicy *priority_bands_i =
+  TAO_PriorityBandedConnectionPolicy * const priority_bands_i =
     dynamic_cast <TAO_PriorityBandedConnectionPolicy *> (priority_bands.in ());
 
   return this->create_stub_object (object_key,

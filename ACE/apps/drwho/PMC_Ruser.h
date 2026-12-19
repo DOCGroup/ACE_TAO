@@ -16,7 +16,7 @@
 class PMC_Ruser : public PM_Client
 {
 public:
-  PMC_Ruser ();
+  PMC_Ruser () = default;
   void process () override;
 
 protected:

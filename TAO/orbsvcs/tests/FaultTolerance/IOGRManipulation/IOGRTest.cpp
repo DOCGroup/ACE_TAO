@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
       // Domain id
-      char const *id = "iogr_regression";
+      char const * const id = "iogr_regression";
       ft_tag_component.group_domain_id = id;
 
       // Object group id

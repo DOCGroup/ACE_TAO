@@ -84,8 +84,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy ();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy ();
 
   // Tell the strategy to apply itself to the child poa.
   if (csd_tp_strategy->apply_to(child_poa.in()) == false)
@@ -186,7 +185,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           {
-            int tmp = ACE_OS::atoi(get_opts.opt_arg());
+            int const tmp = ACE_OS::atoi(get_opts.opt_arg());
             if (tmp < 1)
               {
                 this->usage_statement ();

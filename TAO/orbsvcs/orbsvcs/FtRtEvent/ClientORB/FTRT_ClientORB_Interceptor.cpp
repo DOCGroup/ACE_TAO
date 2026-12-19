@@ -69,7 +69,7 @@ FTRT_ClientORB_Interceptor::send_request (
     sc.context_data.length (length);
 
       // Now copy over each byte.
-    char* base = mb.data_block ()->base ();
+    char* const base = mb.data_block ()->base ();
     for(CORBA::ULong i = 0; i < length; i++)
       {
         sc.context_data[i] = base[i];

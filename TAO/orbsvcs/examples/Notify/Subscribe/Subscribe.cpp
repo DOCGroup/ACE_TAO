@@ -305,11 +305,9 @@ Subscribe_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq co
 void
 Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
-  char const* domain_name =
-    notification.header.fixed_header.event_type.domain_name;
+  char const* const domain_name = notification.header.fixed_header.event_type.domain_name;
 
-  char const* type_name =
-    notification.header.fixed_header.event_type.type_name;
+  char const* const type_name = notification.header.fixed_header.event_type.type_name;
 
   bool found {};
 

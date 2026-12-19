@@ -184,7 +184,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_
   // synchronous request.
   if (!synch_request.is_nil())
     {
-      int srw = synch_request->wait();
+      int const srw = synch_request->wait();
       if (srw == false)
         {
           // Raise exception when request was cancelled.
@@ -193,7 +193,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_
     }
   else if (!synch_with_server_request.is_nil())
     {
-      bool swsr = synch_with_server_request->wait();
+      bool const swsr = synch_with_server_request->wait();
       if (swsr == false)
         {
           // Raise exception when request was cancelled.

@@ -107,10 +107,10 @@ Logger::log (ACE_Log_Record &log_record)
   else
     {
       ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN];
-      int result = log_record.format_msg (ACE_LOG_MSG->local_host (),
-                                          ACE_LOG_MSG->flags (),
-                                          verbose_msg,
-                                          ACE_Log_Record::MAXVERBOSELOGMSGLEN);
+      int const result = log_record.format_msg (ACE_LOG_MSG->local_host (),
+                                                ACE_LOG_MSG->flags (),
+                                                verbose_msg,
+                                                ACE_Log_Record::MAXVERBOSELOGMSGLEN);
       if (result == 0)
         {
           if (use_log_msg)
@@ -548,8 +548,7 @@ test_ostream ()
   std::unique_ptr<char[]> b (buffer);
 
   // Read the file into the buffer.
-  ssize_t size = file.recv (buffer,
-                            info.size_);
+  ssize_t const size = file.recv (buffer, info.size_);
   if (size != info.size_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

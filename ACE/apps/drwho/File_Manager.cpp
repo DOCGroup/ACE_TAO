@@ -78,7 +78,7 @@ int
 File_Manager::open_passwd_file ()
 {
   char *filename = const_cast<char *> ("passwd-XXXXXX");
-  ACE_HANDLE f = ACE_OS::mkstemp (filename);
+  ACE_HANDLE const f = ACE_OS::mkstemp (filename);
   FILE *fp = ACE_OS::fdopen (f, "w");
 
   if (fp == 0)
@@ -140,7 +140,7 @@ File_Manager::open_friends_file (char const *filename)
     {
       directory[0] = '\0';
 
-      char const *home = ACE_OS::getenv ("HOME");
+      char const * const home = ACE_OS::getenv ("HOME");
       if (home != nullptr)
         {
           ACE_OS::strcat (directory, home);

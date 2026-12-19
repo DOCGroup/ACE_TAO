@@ -23,9 +23,7 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
     }
   else
     {
-      CORBA::NVList_ptr list;
-
-      // Get the operation paramter information from the IFR cache.
+      // Get the operation parameter information from the IFR cache.
       TAO_CEC_Operation_Params *oper_params =
         this->typed_event_channel_->find_from_ifr_cache (request->operation () );
 
@@ -37,10 +35,12 @@ TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
                           ACE_TEXT ("***** Operation not found in IFR cache *****\n")));
             }
 
-          this->typed_event_channel_->create_list (0, list);
+          CORBA::NVList_var list;
+          this->typed_event_channel_->create_list (0, list.out ());
         }
       else
         {
+          CORBA::NVList_ptr list {};
           // Populate the NVList from the parameter information.
           this->typed_event_channel_->create_operation_list (oper_params, list);
 

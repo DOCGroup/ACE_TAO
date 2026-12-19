@@ -36,7 +36,7 @@ Alt_Mapping_Client<T>::run_sii_test ()
 {
   CORBA::ULong i = 0;  // loop index
   Options *opt = OPTIONS::instance (); // get the options
-  char const *opname = this->test_object_->opname (); // operation
+  char const * const opname = this->test_object_->opname (); // operation
 
   if (opt->debug ())
     ACE_DEBUG ((LM_DEBUG,

@@ -74,8 +74,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
     cin >> price;
     cin.ignore (1, '\n');
 
-    Quoter_Stock_i *stock =
-      new Quoter_Stock_i (symbol, full_name, price);
+    Quoter_Stock_i * const stock = new Quoter_Stock_i (symbol, full_name, price);
 
     PortableServer::ServantBase_var servant = stock;
 

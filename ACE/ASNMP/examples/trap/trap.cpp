@@ -162,7 +162,7 @@ int trapapp::run ()
        " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc {};
-   char const *name = address_.resolve_hostname(rc);
+   char const * const name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -176,7 +176,7 @@ int trapapp::run ()
      cout << "Trap was written to network...\n";
    }
    else {
-    char const *ptr = snmp_.error_string();
+    char const * const ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: trap command failed reason: " << ptr << endl;
   }
 

@@ -38,8 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ssize_t len =
-    ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
+  ssize_t const len = ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
 
   if (cli_file.send (argv[2], len) != len)
     {

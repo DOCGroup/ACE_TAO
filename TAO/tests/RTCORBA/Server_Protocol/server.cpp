@@ -265,8 +265,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Check ServerProtocol configurations.
-      int result = check_server_protocol_at_root_poa (orb.in (),
-                                                      root_poa.in ());
+      int const result = check_server_protocol_at_root_poa (orb.in (), root_poa.in ());
       if (result != 0)
       {
         return -1;

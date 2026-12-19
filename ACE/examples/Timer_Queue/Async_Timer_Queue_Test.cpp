@@ -96,9 +96,9 @@ Async_Timer_Queue::schedule (u_int microsecs)
   ACE_NEW (eh, Async_Timer_Handler);
 
   // Schedule the timer to run in the future.
-  long tid = this->tq_.schedule(eh,
-                                0, // Note that our "magic cookie" ACT is always NULL.
-                                ACE_OS::gettimeofday () + tv);
+  long const tid = this->tq_.schedule(eh,
+                                      0, // Note that our "magic cookie" ACT is always NULL.
+                                      ACE_OS::gettimeofday () + tv);
 
   if (tid == -1)
     ACE_ERROR ((LM_ERROR, "%p\n", "schedule_timer"));
@@ -226,7 +226,7 @@ int
 Async_Timer_Queue_Test_Driver::display_menu ()
 {
   // The menu of options provided to the user.
-  static char menu[] =
+  static char const menu[] =
     "****\n"
     "1) schedule timer <usecs>\n"
     "2) cancel timer <timer_id>\n"

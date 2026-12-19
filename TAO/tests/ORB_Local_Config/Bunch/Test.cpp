@@ -36,14 +36,14 @@ testCompatibility (int, ACE_TCHAR *[])
 
     svcname = ACE_TEXT ("CORBANAME_Parser");
 
-    ACE_Service_Object* p20 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
+    ACE_Service_Object* const p20 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
     if (p20 == 0)
       ACE_ERROR_RETURN ((LM_DEBUG,
                          ACE_TEXT("Expected %s locally, in one\n"), svcname), -1);
 
     svcname = ACE_TEXT ("CORBALOC_Parser");
 
-    ACE_Service_Object* p21 =  ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
+    ACE_Service_Object* const p21 =  ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), svcname);
     if (p21 == 0)
       ACE_ERROR_RETURN ((LM_DEBUG,
                          ACE_TEXT("Expected %s locally, in one\n"), svcname), -1);

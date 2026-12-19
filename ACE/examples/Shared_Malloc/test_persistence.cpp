@@ -31,7 +31,7 @@ public:
 
   Employee (char const *name, u_long id) : id_ (id)
   {
-    size_t len = std::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
@@ -50,7 +50,7 @@ public:
       shmem_allocator->free (this->name_);
     }
 
-    size_t len = std::strlen (name) + 1;
+    size_t const len = std::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
     ACE_OS::strcpy (this->name_, name);
   }
@@ -257,7 +257,7 @@ GUI_Handler::list_employees ()
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee *employee = reinterpret_cast<Employee *> (temp);
+        Employee * const employee = reinterpret_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),
@@ -274,7 +274,7 @@ GUI_Handler::list_employees ()
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee *employee = reinterpret_cast<Employee *> (temp);
+        Employee * const employee = reinterpret_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),

@@ -143,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "%C\n",
                   ior.in ()));
 
-      int write_result = write_iors_to_file (ior.in ());
+      int const write_result = write_iors_to_file (ior.in ());
       if (write_result != 0)
       {
         return write_result;

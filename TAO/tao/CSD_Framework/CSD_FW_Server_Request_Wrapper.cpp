@@ -340,7 +340,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
 
       // To avoid duplicating and copying the data block, allow the
       // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
-          ACE_Message_Block *mb = const_cast<ACE_Message_Block *> (cdr->start ());
+          ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
           TAO_OutputCDR outcdr (mb);
 
           if (! from->marshal_args (outcdr))
@@ -355,7 +355,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
       // held by the message block owned by the TAO_InputCDR.  We need to
       // make sure that the results of marshaling are propagated back to the
       // message block in the TAO_InputCDR.
-          ACE_Message_Block const *begin = outcdr.begin ();
+          ACE_Message_Block const * const begin = outcdr.begin ();
           if (begin == outcdr.current ())
             {
           // A chain was not made, so we can just adjust the read and write

@@ -57,11 +57,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        output_file);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
 
       if (result == frame->length ())
         {
@@ -93,8 +89,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
       this->mb_.wr_ptr (n);
 
       // Send frame.
-      int result =
-        RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
+      int const result = RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
 
       if (result < 0)
         {
@@ -310,9 +305,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "Output File Opened Successfully\n"));
         }
 
-      int result =
-        RECEIVER::instance ()->init (argc,
-                                     argv);
+      int const result = RECEIVER::instance ()->init (argc, argv);
 
       //        // Start sending data.
       //        result = SENDER::instance ()->pace_data ();

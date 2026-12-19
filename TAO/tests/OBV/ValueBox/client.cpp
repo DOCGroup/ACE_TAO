@@ -91,7 +91,7 @@ int box_test1 (BoxT *valuebox, UT val1, UT val2)
     copy->_remove_ref ();
 
     // try downcast...then we can check that copy was correct.
-    BoxT *down = BoxT::_downcast (copy);
+    BoxT * const down = BoxT::_downcast (copy);
     if (down == nullptr)
       {
         fail++;

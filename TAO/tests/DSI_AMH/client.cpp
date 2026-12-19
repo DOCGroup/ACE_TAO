@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 0; i < niterations; ++i)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
-          ACE_hrtime_t retval =  roundtrip->test_method (start);
+          ACE_hrtime_t const retval =  roundtrip->test_method (start);
 
           if (TAO_debug_level > 0)
           {

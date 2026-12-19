@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = orb->string_to_object (ior);
 
-      Test_var test = Test::_narrow (object.in ());
+      Test_var const test = Test::_narrow (object.in ());
 
       VariableLengthInfo_var variable_info;
       test->do_something_VariableLength (variable_info);
