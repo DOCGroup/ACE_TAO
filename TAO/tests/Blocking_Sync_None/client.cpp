@@ -4,11 +4,14 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_time.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int iterations = 1000;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int iterations {1000};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:"));
   int c;
@@ -17,11 +20,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -40,18 +43,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object(options.ior);
 
       Test::Blocking_Sync_None_var blocking_sync_none =
         Test::Blocking_Sync_None::_narrow (tmp.in ());
@@ -60,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "ERROR: Nil reference in Blocking_Sync_None reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -97,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test running . . .\n"));
       int blocked_calls {};
-      for (int i = 0; i != iterations; ++i)
+      for (int i = 0; i != options.iterations; ++i)
         {
           ACE_Time_Value const start = ACE_OS::gettimeofday ();
 
@@ -117,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      if (blocked_calls > iterations / 20)
+      if (blocked_calls > options.iterations / 20)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: More than 5% (%d) of the calls blocked\n",

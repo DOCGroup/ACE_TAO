@@ -3,10 +3,13 @@
 #include "Manager_Handler.h"
 #include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
@@ -15,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -33,6 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -54,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -69,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Controller_var controller =
         Test::Controller::_narrow (object_act.in ());
 
-      object = orb->string_to_object (ior);
+      object = orb->string_to_object (options.ior);
 
       Test::Manager_var manager =
         Test::Manager::_narrow (object.in ());

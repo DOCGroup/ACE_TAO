@@ -4,13 +4,16 @@
 #include "ace/OS_NS_unistd.h"
 #include "testC.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+};
 int do_shutdown = 0;
 
-const ACE_TCHAR *name = ACE_TEXT("file://amba.ior");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:m:"));
   int c;
@@ -23,11 +26,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.primary_ior = get_opts.opt_arg ();
         break;
 
       case 'm':
-        name = get_opts.opt_arg ();
+        options.secondary_ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -50,23 +53,24 @@ run_test (Simple_Server_ptr server);
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       // Primary server
       CORBA::Object_var object_primary =
-        orb->string_to_object (ior);
+        orb->string_to_object (options.primary_ior);
 
       //Secondary server
       CORBA::Object_var object_secondary =
-        orb->string_to_object (name);
+        orb->string_to_object (options.secondary_ior);
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_ptr IORM =
@@ -90,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.primary_ior),
                             1);
         }
 

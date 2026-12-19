@@ -3,12 +3,15 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-int msglen = 100; //default length of reply message is 100 bytes
-int nthreads = 2;
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+struct Server_Options
+{
+  int message_length {100};
+  int thread_count {2};
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+}; //default length of reply message is 100 bytes
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:n:l:t:"));
   int c;
@@ -17,15 +20,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 'l':
-        msglen = ACE_OS::atoi( get_opts.opt_arg ());
+        options.message_length = ACE_OS::atoi( get_opts.opt_arg ());
         break;
 
       case 'n':
-        nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.thread_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -46,6 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // Initialize the ORB
@@ -72,19 +76,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       // Parse the arguments
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       ACE_DEBUG(( LM_DEBUG, "ior file = %s\t#threads = %d\t"
                   "msglen = %d\n",
-                  ior_output_file, nthreads, msglen));
+                  options.ior_output_file, options.thread_count, options.message_length));
 
       // Create the factory servant
       Object_Factory_i *factory_impl {};
       ACE_NEW_THROW_EX (factory_impl,
-                        Object_Factory_i (orb.in (), msglen),
+                        Object_Factory_i (orb.in (), options.message_length),
                         CORBA::NO_MEMORY ());
       PortableServer::ServantBase_var safe (factory_impl);
 
@@ -104,12 +108,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (factory.in ());
 
       // If the ior_output_file exists, output the ior to it
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
 
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+                           options.ior_output_file),
                           1);
 
       ACE_OS::fprintf (output_file, "%s", ior.in ());
@@ -122,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Worker worker (orb.in ());
 
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+                           options.thread_count) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot activate server threads\n"),

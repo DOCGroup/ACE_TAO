@@ -5,16 +5,19 @@
 #include "tao/Invocation_Utils.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int shutdown {};
+  int expected_exception_kind {TAO::FOE_NON};
+  int num_requests {1};
+  int expected_exceptions {1};
+};
 int nthreads = 1;
-int do_shutdown = 0;
 static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
-int expect_ex_kind = TAO::FOE_NON;
-int num_requests = 1;
-int expect_num_ex = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:e:i:n:"));
   int c;
@@ -23,23 +26,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        options.shutdown = 1;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'e':
-        expect_ex_kind = ACE_OS::atoi (get_opts.opt_arg ());
+        options.expected_exception_kind = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'i':
-        num_requests = ACE_OS::atoi (get_opts.opt_arg ());
+        options.num_requests = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'n':
-        expect_num_ex = ACE_OS::atoi (get_opts.opt_arg ());
+        options.expected_exceptions = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -55,7 +58,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  if (ACE_OS::strncmp (ior,
+  if (ACE_OS::strncmp (options.ior,
                        corbaloc_prefix,
                        ACE_OS::strlen (corbaloc_prefix)) != 0)
   {
@@ -69,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
+  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   // = The Task_Base methods
   int svc () override;
@@ -93,22 +96,25 @@ private:
   // Flag for test completion. The result is
   // collected before done.
   bool done_;
+private:
+  Client_Options const options_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      Worker worker (orb.in ());
+      Worker worker (orb.in (), options);
 
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
@@ -119,10 +125,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constexpr int timeout = 30;
       int now {};
       while (now < timeout
-        && ((expect_ex_kind != TAO::FOE_NON
-             && worker.received_ex_kind () != expect_ex_kind
-             && worker.num_received_ex () != expect_num_ex)
-            || expect_ex_kind == TAO::FOE_NON))
+        && ((options.expected_exception_kind != TAO::FOE_NON
+             && worker.received_ex_kind () != options.expected_exception_kind
+             && worker.num_received_ex () != options.expected_exceptions)
+            || options.expected_exception_kind == TAO::FOE_NON))
       {
         std::cout << ".";
         now += 1;
@@ -133,10 +139,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.done ();
 
-      if (do_shutdown)
+      if (options.shutdown)
         {
           CORBA::Object_var object =
-            orb->string_to_object (ior);
+            orb->string_to_object (options.ior);
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -149,13 +155,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr ()->wait ();
 
-      if (worker.received_ex_kind () != expect_ex_kind
-        || worker.num_received_ex () != expect_num_ex)
+      if (worker.received_ex_kind () != options.expected_exception_kind
+        || worker.num_received_ex () != options.expected_exceptions)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
           ("(%P|%t)client: test failed - expected is different from received. "
           "expected %d/%d received %d/%d.\n"),
-          expect_ex_kind, expect_num_ex, worker.received_ex_kind (), worker.num_received_ex()),
+          options.expected_exception_kind, options.expected_exceptions,
+          worker.received_ex_kind (), worker.num_received_ex()),
                           1);
       }
 
@@ -170,11 +177,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Worker::Worker (CORBA::ORB_ptr orb)
+Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
 :    orb_ (CORBA::ORB::_duplicate (orb)),
      received_ex_kind_ (TAO::FOE_NON),
      num_received_ex_ (0),
-     done_ (false)
+     done_ (false),
+    options_ (options)
 {
 }
 
@@ -184,7 +192,7 @@ Worker::svc ()
   try
     {
       CORBA::Object_var object =
-        this->orb_->string_to_object (ior);
+        this->orb_->string_to_object (this->options_.ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -192,11 +200,11 @@ Worker::svc ()
         {
           ACE_ERROR ((LM_ERROR,
                       "Object reference <%s> is nil.\n",
-                      ior));
+                      this->options_.ior));
           return 0;
         }
 
-      for (int i = 0; i < num_requests; ++i)
+      for (int i = 0; i < this->options_.num_requests; ++i)
       {
         try {
           CORBA::Boolean r =

@@ -120,13 +120,16 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-ACE_TCHAR const *bands_file = ACE_TEXT("bands");
-ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
-ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *bands_file {ACE_TEXT ("bands")};
+  ACE_TCHAR const *client_propagated_ior {ACE_TEXT ("test1.ior")};
+  ACE_TCHAR const *server_declared_ior {ACE_TEXT ("test2.ior")};
+};
 
 // Parse command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:o:n:"));
   int c;
@@ -135,15 +138,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'n':
-        ior_output_file1 = get_opts.opt_arg ();
+        options.client_propagated_ior = get_opts.opt_arg ();
         break;
 
       case 'o':
-        ior_output_file2 = get_opts.opt_arg ();
+        options.server_declared_ior = get_opts.opt_arg ();
         break;
 
       case 'b':
-        bands_file = get_opts.opt_arg ();
+        options.bands_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -162,13 +165,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-get_priority_bands (RTCORBA::PriorityBands &bands)
+get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options)
 {
   //
   // Read bands from a file.
   //
   FILE *file =
-    ACE_OS::fopen (bands_file, "r");
+    ACE_OS::fopen (options.bands_file, "r");
 
   if (file == nullptr)
   {
@@ -337,6 +340,7 @@ poa_creation_exception_test (PortableServer::POA_ptr root_poa,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   CORBA::ORB_var orb;
 
   try
@@ -349,7 +353,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Parse arguments.
       int result =
         parse_args (argc,
-                    argv);
+                    argv, options);
       if (result != 0)
       {
         return result;
@@ -383,7 +387,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain priority bands to be used in this test from the file
       // specified by the user.
       RTCORBA::PriorityBands bands;
-      result = get_priority_bands (bands);
+      result = get_priority_bands (bands, options);
       if (result != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -519,7 +523,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       result = create_object (client_propagated_poa.in (),
                               orb.in (),
                               &server_impl,
-                              ior_output_file1);
+                              options.client_propagated_ior);
       if (result != 0)
       {
         return result;
@@ -531,7 +535,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       result = create_object (server_declared_poa.in (),
                               orb.in (),
                               &server_impl2,
-                              ior_output_file2);
+                              options.server_declared_ior);
       if (result != 0)
       {
         return result;

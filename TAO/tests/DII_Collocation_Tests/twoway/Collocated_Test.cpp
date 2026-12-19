@@ -5,18 +5,21 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("server.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://server.ior");
-const ACE_TCHAR *simple_test_output = ACE_TEXT("simple_test.ior");
-const ACE_TCHAR *simple_test_input = ACE_TEXT("file://simple_test.ior");
+struct Test_Options
+{
+  ACE_TCHAR const *output {ACE_TEXT ("server.ior")};
+  ACE_TCHAR const *input {ACE_TEXT ("file://server.ior")};
+  ACE_TCHAR const *simple_test_output {ACE_TEXT ("simple_test.ior")};
+  ACE_TCHAR const *simple_test_input {ACE_TEXT ("file://simple_test.ior")};
+  ACE_CString server_orb {};
+  ACE_CString client_orb {};
+};
 // static int named_orbs = 0;
-ACE_CString server_orb;
-ACE_CString client_orb;
 
 CORBA::Boolean debug = 0;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:nd"));
   int c;
@@ -25,15 +28,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        output = get_opts.opt_arg ();
+        options.output = get_opts.opt_arg ();
         break;
       case 'k':
-        input = get_opts.opt_arg ();
+        options.input = get_opts.opt_arg ();
         break;
       case 'n':
         // named_orbs = 1;
-        server_orb.set ("server_orb");
-        client_orb.set ("client_orb");
+        options.server_orb.set ("server_orb");
+        options.client_orb.set ("client_orb");
         break;
       case 'd':
         debug = 1;
@@ -50,8 +53,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Test_Options options {};
   if (parse_args (argc,
-                  argv) == -1)
+                  argv, options) == -1)
     return -1;
 
   try
@@ -60,11 +64,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var sorb =
         CORBA::ORB_init (satc.get_argc (),
                          satc.get_TCHAR_argv (),
-                         server_orb.c_str ());
+                         options.server_orb.c_str ());
 
       ACE_Manual_Event me;
-      Server_Task server_task (output,
-                               simple_test_output,
+      Server_Task server_task (options.output,
+                               options.simple_test_output,
                                sorb.in (),
                                me,
                                ACE_Thread_Manager::instance ());
@@ -83,10 +87,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var corb =
         CORBA::ORB_init (catc.get_argc (),
                          catc.get_TCHAR_argv (),
-                         client_orb.c_str ());
+                         options.client_orb.c_str ());
 
-      Client_Task client_task (input,
-                               simple_test_input,
+      Client_Task client_task (options.input,
+                               options.simple_test_input,
                                corb.in (),
                                ACE_Thread_Manager::instance ());
 
@@ -102,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Now that all threads have completed we can destroy the ORB
       sorb->destroy ();
-      if (server_orb != client_orb)
+      if (options.server_orb != options.client_orb)
         {
           corb->destroy ();
         }

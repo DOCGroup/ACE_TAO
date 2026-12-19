@@ -6,13 +6,16 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-static ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
-static int iterations = 12;
-static CORBA::ULong work = 2;
-static int make_banded_invocations = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior_1")};
+  int iterations {12};
+  CORBA::ULong work {2};
+  int make_banded_invocations {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:k:i:w:"));
   int c;
@@ -21,19 +24,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'b':
-        make_banded_invocations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.make_banded_invocations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'w':
-        work = ACE_OS::atoi (get_opts.opt_arg ());
+        options.work = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -46,10 +49,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-w <work> (default to %d)\n"
                            "\n",
                            argv [0],
-                           make_banded_invocations,
-                           ior,
-                           iterations,
-                           work),
+                           options.make_banded_invocations,
+                           options.ior,
+                           options.iterations,
+                           options.work),
                           -1);
       }
 
@@ -61,7 +64,7 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -70,12 +73,15 @@ public:
   int svc () override;
 
   CORBA::ORB_var orb_;
+private:
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb, Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -85,7 +91,7 @@ Task::svc ()
   try
     {
       CORBA::Object_var object =
-        this->orb_->string_to_object (ior);
+        this->orb_->string_to_object (this->options_.ior);
 
       test_var test =
         test::_narrow (object.in ());
@@ -111,7 +117,7 @@ Task::svc ()
       RTCORBA::Priority high_priority =
         default_thread_priority + 1;
 
-      if (make_banded_invocations)
+      if (this->options_.make_banded_invocations)
         {
           RTCORBA::PriorityBands bands;
           bands.length (2);
@@ -135,23 +141,23 @@ Task::svc ()
 
       rt_current->the_priority (low_priority);
 
-      test->initialize (iterations * 2);
+      test->initialize (this->options_.iterations * 2);
 
       int i = 0;
       char iteration_description[BUFSIZ];
-      for (i = 0; i != iterations; ++i)
+      for (i = 0; i != this->options_.iterations; ++i)
         {
           ACE_OS::sprintf (iteration_description, "L:%02d", i);
-          test->method (work,
+          test->method (this->options_.work,
                         iteration_description);
         }
 
       rt_current->the_priority (high_priority);
 
-      for (i = 0; i != iterations; ++i)
+      for (i = 0; i != this->options_.iterations; ++i)
         {
           ACE_OS::sprintf (iteration_description, "H:%02d", i);
-          test->method (work,
+          test->method (this->options_.work,
                         iteration_description);
         }
     }
@@ -167,13 +173,14 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
       int result =
-        parse_args (argc, argv);
+        parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -191,7 +198,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

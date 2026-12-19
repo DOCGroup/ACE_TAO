@@ -13,12 +13,15 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
 
-static ACE_TCHAR const *iorfile = 0;
-static ACE_TCHAR const *filename = ACE_TEXT ("test");
-static ACE_TCHAR const *message = ACE_TEXT ("POA rules!!");
+struct Client_Options
+{
+  ACE_TCHAR const *ior_file {};
+  ACE_TCHAR const *filename {ACE_TEXT ("test")};
+  ACE_TCHAR const *message {ACE_TEXT ("POA rules!!")};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:f:m:"));
   int c;
@@ -30,13 +33,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ++TAO_debug_level;
         break;
       case 'k':
-        iorfile = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
       case 'f':
-        filename = get_opts.opt_arg ();
+        options.filename = get_opts.opt_arg ();
         break;
       case 'm':
-        message = get_opts.opt_arg ();
+        options.message = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -50,7 +53,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  if (iorfile == 0)
+  if (options.ior_file == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant"), -1);
@@ -63,25 +66,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       // Parse the command-line arguments to get the IOR
-      parse_args (argc, argv);
+      parse_args (argc, argv, options);
 
       // parse args should catch this, but just in case...
-      if (iorfile == 0)
+      if (options.ior_file == 0)
         return 0;
 
       // Read the file, and get the IOR
-      ACE_HANDLE input_file = ACE_OS::open (iorfile, 0);
+      ACE_HANDLE input_file = ACE_OS::open (options.ior_file, 0);
       if (input_file == ACE_INVALID_HANDLE)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot open input file %s for reading IOR\n",
-                             iorfile),
+                             options.ior_file),
                             -1);
         }
       ACE_Read_Buffer ior_buffer (input_file);
@@ -103,12 +107,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       File::System_var file_system = File::System::_narrow (object.in ());
 
       // Creat the file filename i.e "test"
-      File::Descriptor_var fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (filename),
+      File::Descriptor_var fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (options.filename),
                                                    O_CREAT | O_RDWR);
 
-      int const message_length = ACE_OS::strlen (message) + 1;
+      int const message_length = ACE_OS::strlen (options.message) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
-      ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (message));
+      ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (options.message));
       File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, 1);
 
       // write the message to the file

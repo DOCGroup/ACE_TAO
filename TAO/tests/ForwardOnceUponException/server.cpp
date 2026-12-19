@@ -5,13 +5,16 @@
 #include "tao/Invocation_Utils.h"
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-int expect_servant_calls = 1;
-int raise_exception = TAO::FOE_NON;
-int num_requests = 1;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  int expect_servant_calls {1};
+  int raise_exception {TAO::FOE_NON};
+  int num_requests {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:r:i:"));
   int c;
@@ -20,16 +23,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'e':
-        raise_exception = ACE_OS::atoi (get_opts.opt_arg ());
+        options.raise_exception = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'r':
-        expect_servant_calls = ACE_OS::atoi (get_opts.opt_arg ());
+        options.expect_servant_calls = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'i':
-        num_requests = ACE_OS::atoi (get_opts.opt_arg ());
+        options.num_requests = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -46,6 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -66,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -98,11 +102,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       //ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+                           options.ior_output_file),
                           1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
@@ -116,15 +120,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If expect_servant_calls is 0, it means it's the request forward looping case so the
       // servant continue receiving calls from a single request. We can not determine how many
       // servant calls but it should be more than the number of requests.
-      if ((expect_servant_calls == 0 && (server_impl.ncalls () > num_requests))
-        || (expect_servant_calls > 0 && (server_impl.ncalls () == expect_servant_calls)))
+      if ((options.expect_servant_calls == 0 && (server_impl.ncalls () > options.num_requests))
+        || (options.expect_servant_calls > 0 && (server_impl.ncalls () == options.expect_servant_calls)))
       {
         return 0;
       }
       else
         ACE_ERROR_RETURN ((LM_ERROR,
                           "server: Test failed - expected %d servant calls but got %d calls \n",
-                           expect_servant_calls, server_impl.ncalls ()),
+                           options.expect_servant_calls, server_impl.ncalls ()),
                           1);
      }
   catch (CORBA::Exception const &ex)

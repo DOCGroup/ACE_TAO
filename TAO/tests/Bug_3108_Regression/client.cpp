@@ -2,15 +2,18 @@
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool server_shutdown {true};
+  int task_count {45};
+};
 
 test_var global_client;
 int iterations = 100;
-bool server_shutdown = true;
-int n_tasks = 45;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:x"));
   int c;
@@ -19,13 +22,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'c':
-        n_tasks = ACE_OS::atoi (get_opts.opt_arg ());
+        options.task_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'x':
-        server_shutdown = false;
+        options.server_shutdown = false;
         break;
       case '?':
       default:
@@ -77,28 +80,29 @@ Client::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var obj = orb->string_to_object (ior);
+      CORBA::Object_var obj = orb->string_to_object (options.ior);
       test_var const server = test::_narrow (obj.in ());
       if (CORBA::is_nil (server.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
                                "Nil reference <%s>\n",
-                               ior),
+                               options.ior),
                               1);
           }
 
       Client client (server.in ());
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
-                           n_tasks) != 0)
+                           options.task_count) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                               "Cannot activate client threads\n"),
@@ -107,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       client.thr_mgr ()->wait ();
 
-      if (server_shutdown)
+      if (options.server_shutdown)
         {
           server->shutdown ();
         }

@@ -4,10 +4,13 @@
 #include "Client_Request_Interceptor.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior1 = 0;
+struct Options
+{
+  ACE_TCHAR const *ior {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 3)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -21,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'f':
-        ior1 = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -37,6 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   int status = 0;
 
   try
@@ -57,13 +61,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             argv,
                                             "Client ORB");
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
       CORBA::Object_var object =
-        orb->string_to_object (ior1);
+        orb->string_to_object (options.ior);
 
       RedirectionTest::test_var server =
         RedirectionTest::test::_narrow (object.in ());
@@ -72,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior1),
+                             options.ior),
                             1);
         }
 

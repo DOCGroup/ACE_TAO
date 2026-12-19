@@ -6,10 +6,13 @@
 #include "orb_initializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior_filename = ACE_TEXT("server.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_filename {ACE_TEXT ("server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:m:n:t"));
   int c;
@@ -19,7 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
         case 'o':
-          ior_filename = get_opts.opt_arg ();
+          options.ior_filename = get_opts.opt_arg ();
           break;
         case '?':
         default:
@@ -38,6 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // Create the ORB initializer.
@@ -69,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
@@ -90,11 +94,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var iorstr =
         orb->object_to_string (server.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_filename, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_filename, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s\n",
-                           ior_filename),
+                           options.ior_filename),
                           1);
       ACE_OS::fprintf (output_file, "%s", iorstr.in());
       ACE_OS::fclose (output_file);

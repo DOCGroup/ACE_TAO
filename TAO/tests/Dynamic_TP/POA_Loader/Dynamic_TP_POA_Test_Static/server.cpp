@@ -9,8 +9,12 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Thread_Manager.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
-int sleep_sec = 1;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+  int sleep_sec {1};
+  ACE_TCHAR const *parms {ACE_TEXT ("{-1,1,-1,0,60,0}")};
+};
 
 // The parms below must be in a particular order for this test.
 // min_threads_ = -1;
@@ -20,10 +24,9 @@ int sleep_sec = 1;
 // timeout_ = 60;
 // queue_depth_ = 0;
 
-const ACE_TCHAR *parms = ACE_TEXT ("{-1,1,-1,0,60,0}");
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:p:"));
   int c;
@@ -32,13 +35,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'p':
-        parms = get_opts.opt_arg ();
+        options.parms = get_opts.opt_arg ();
         break;
       case 's':
-        sleep_sec = ACE_OS::strtol(get_opts.opt_arg (),NULL,0);
+        options.sleep_sec = ACE_OS::strtol(get_opts.opt_arg (),NULL,0);
         break;
       case '?':
       default:
@@ -67,10 +70,10 @@ next_parm (ACE_TCHAR const **pstart)
 }
 
 void
-set_parms (TAO_DTP_Definition * this_config)
+set_parms (TAO_DTP_Definition * this_config, Server_Options const &options)
 {
   // Get past the brace
-  ACE_TCHAR const *pstart = parms + 1;
+  ACE_TCHAR const *pstart = options.parms + 1;
 
   // min_threads_ = -1;
   this_config->min_threads_ = next_parm (&pstart);
@@ -89,6 +92,7 @@ set_parms (TAO_DTP_Definition * this_config)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -110,13 +114,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         return 1;
 
 
       TAO_DTP_Definition dtp_config {};
 
-      set_parms(&dtp_config);
+      set_parms(&dtp_config, options);
 
       //dtp_config.min_threads_ = -1;
       //dtp_config.init_threads_ = 5;
@@ -131,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : stack_size_ = %d\n"),dtp_config.stack_size_));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : timeout_ = %d\n"),dtp_config.timeout_.sec()));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : queue_depth_ = %d\n"),dtp_config.queue_depth_));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : sleep_sec = %d\n"),sleep_sec));
+      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : sleep_sec = %d\n"),options.sleep_sec));
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
@@ -167,11 +171,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file %s for writing IOR: %C",
-                           ior_output_file,
+                           options.ior_output_file,
                            ior.in ()),
                               1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
@@ -180,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,"Server calling hello->sleep_sec()\n"));
       // Set the sleep time for the Hello object
-      hello->sleep_sec(sleep_sec);
+      hello->sleep_sec(options.sleep_sec);
 
       ACE_DEBUG ((LM_DEBUG,"Server calling orb::run()\n"));
       orb->run ();

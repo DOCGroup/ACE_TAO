@@ -8,12 +8,15 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
+  ACE_TCHAR const *input {ACE_TEXT ("file://test.ior")};
+};
 ACE_CString server_orb;
 ACE_CString client_orb;
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o"));
   int c;
@@ -22,10 +25,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        output = get_opts.opt_arg ();
+        options.output = get_opts.opt_arg ();
         break;
       case 'k':
-        input = get_opts.opt_arg ();
+        options.input = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -39,8 +42,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   if (parse_args (argc,
-                  argv) == -1)
+                  argv, options) == -1)
   {
     return -1;
   }
@@ -68,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          server_orb.c_str ());
 
       ACE_Manual_Event me;
-      Server_Task server_task (output,
+      Server_Task server_task (options.output,
                                sorb.in (),
                                me,
                                ACE_Thread_Manager::instance ());
@@ -89,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          catc.get_TCHAR_argv (),
                          client_orb.c_str ());
 
-      Client_Task client_task (input,
+      Client_Task client_task (options.input,
                                corb.in (),
                                ACE_Thread_Manager::instance ());
 
