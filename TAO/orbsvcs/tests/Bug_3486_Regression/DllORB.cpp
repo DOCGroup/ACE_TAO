@@ -34,7 +34,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
         {
           if ((currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
             {
-              int num = ACE_OS::atoi (currentArg);
+              int const num = ACE_OS::atoi (currentArg);
               if (num >= 1)
               {
                 threadCnt = num;

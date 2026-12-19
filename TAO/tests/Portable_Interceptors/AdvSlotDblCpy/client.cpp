@@ -34,7 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::Object_var const obj = orb->string_to_object (argv[1]);
-      InvokeMe_var server = InvokeMe::_narrow (obj.in ());
+      InvokeMe_var const server = InvokeMe::_narrow (obj.in ());
 
       always Shutdown( server.in ()); // When goes out of scope!
       server->invoke_me ();

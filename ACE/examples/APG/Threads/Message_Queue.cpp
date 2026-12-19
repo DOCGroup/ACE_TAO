@@ -58,8 +58,7 @@ Message_Receiver::shut_down_message ()
 int
 Message_Receiver::read_header (DeviceCommandHeader *dch)
 {
-  ssize_t result =
-    this->peer ().recv_n (dch, sizeof (DeviceCommandHeader));
+  ssize_t const result = this->peer ().recv_n (dch, sizeof (DeviceCommandHeader));
   if (result <= 0)
   {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
@@ -73,8 +72,7 @@ int
 Message_Receiver::copy_payload (ACE_Message_Block *mb,
                                 int payload_length)
 {
-  ssize_t result =
-    this->peer ().recv_n (mb->wr_ptr (), payload_length);
+  ssize_t const result = this->peer ().recv_n (mb->wr_ptr (), payload_length);
 
  if (result <= 0)
    {
@@ -153,7 +151,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   report_usage (argc, argv);
 
-  u_short port = ACE_OS::atoi (argv[1]);
+  u_short const port = ACE_OS::atoi (argv[1]);
 
   HA_Device_Repository rep;
   HA_CommandHandler handler (rep);

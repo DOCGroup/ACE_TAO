@@ -91,7 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // 3. Create and activate threads for the thread pool.
     ORB_Task task (orb.in());
-    int retval = task.activate (THR_NEW_LWP | THR_JOINABLE, nthreads);
+    int const retval = task.activate (THR_NEW_LWP | THR_JOINABLE, nthreads);
     if (retval != 0) {
       std::cerr << "Failed to activate " << nthreads << " threads." << std::endl;
       return 1;

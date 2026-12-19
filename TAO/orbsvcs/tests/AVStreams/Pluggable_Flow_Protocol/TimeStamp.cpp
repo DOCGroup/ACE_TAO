@@ -142,7 +142,7 @@ TimeStamp_Protocol_Object::send_frame (ACE_Message_Block *frame,
 
   frame->cont (timestamp);
 
-  ssize_t result = this->transport_->send (frame);
+  ssize_t const result = this->transport_->send (frame);
   if (result < 0)
     return result;
   return 0;
@@ -158,7 +158,7 @@ int
 TimeStamp_Protocol_Object::send_frame (char const* buf,
                                        size_t len)
 {
-  int result = this->transport_->send (buf, len, 0);
+  int const result = this->transport_->send (buf, len, 0);
   if (result < 0)
     return result;
   return 0;

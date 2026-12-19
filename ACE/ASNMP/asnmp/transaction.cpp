@@ -49,7 +49,7 @@ int transaction::run ()
   int rc, done = 0;
   int retry_counter {};
   ACE_Time_Value to (params_.get_timeout (), 0); // seconds
-  ACE_Reactor *reactor = ACE_Reactor::instance ();
+  ACE_Reactor * const reactor = ACE_Reactor::instance ();
 
   // 1. register io port for read access
   if (reactor->register_handler (session_.get_handle (), this,
@@ -93,7 +93,7 @@ int transaction::run (transaction_result *r)
     int rc;
 
     // 1. register io port for read access
-    ACE_Reactor * reactor = ACE_Reactor::instance();
+    ACE_Reactor * const reactor = ACE_Reactor::instance();
     if (reactor->register_handler (session_.get_handle (),
                                   this,
                                   READ_MASK) == -1)
@@ -121,7 +121,7 @@ int transaction::handle_input (ACE_HANDLE)
   // OS allocates iovec_.iov_base ptr and len
   delete [] static_cast<char *> (receive_iovec_.iov_base);
   reset_receive_buffer(receive_iovec_);
-  int rc = session_.recv(&receive_iovec_, receive_addr_, 0);
+  int const rc = session_.recv(&receive_iovec_, receive_addr_, 0);
   if (rc == -1)
     {
       delete [] (char*) receive_iovec_.iov_base;

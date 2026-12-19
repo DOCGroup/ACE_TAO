@@ -16,7 +16,7 @@
 class PMC_Flo : public PM_Client
 {
 public:
-  PMC_Flo ();
+  PMC_Flo () = default;
   void process () override;
 
 protected:

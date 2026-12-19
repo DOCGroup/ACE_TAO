@@ -13,7 +13,7 @@ public:
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const * = nullptr) override
   {
-    time_t epoch = (static_cast<timespec_t> (current_time)).tv_sec;
+    time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("handle_timeout: %s"),
                 ACE_OS::ctime(&epoch)));
@@ -77,11 +77,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 2 code/ch07
   MyTimerHandler *handler = new MyTimerHandler ();
-  long timerId =
-    ACE_Reactor::instance ()->schedule_timer (handler,
-                                              nullptr,
-                                              initialDelay,
-                                              interval);
+  long const timerId = ACE_Reactor::instance ()->schedule_timer (handler, nullptr, initialDelay, interval);
   // Listing 2
 
 #if !defined (ACE_LACKS_UNIX_SIGNALS)

@@ -261,7 +261,7 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
   // Something else: please make the EventSourceID for the
   // supplier also an option...
 
-  ACE_TCHAR const *c = ACE_TEXT(" "); // space
+  ACE_TCHAR const * const c = ACE_TEXT(" "); // space
   ACE_TCHAR *tok {};
 
  // if nothing was specified on the command line use defaults..
@@ -321,7 +321,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
   // them (just call insert_source() or insert_type() in the
   // parse_args routine).
 
-  ACE_TCHAR const *c = ACE_TEXT(" "); // space
+  ACE_TCHAR const * const c = ACE_TEXT(" "); // space
   ACE_TCHAR *tok {};
 
   consumer_qos.start_disjunction_group ();

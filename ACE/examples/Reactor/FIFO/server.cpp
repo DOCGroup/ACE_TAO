@@ -63,7 +63,7 @@ FIFO_Recv_Handler::handle_input (ACE_HANDLE)
 
   ACE_Str_Buf msg (buf, 0, sizeof buf);
 
-  ssize_t n = this->fifo_reader_.recv (msg);
+  ssize_t const n = this->fifo_reader_.recv (msg);
 
   if (n < 0)
     {

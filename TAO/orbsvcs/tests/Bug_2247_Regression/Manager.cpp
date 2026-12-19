@@ -537,8 +537,7 @@ Client_i::init ()
     this->orb_->string_to_object (data);
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {

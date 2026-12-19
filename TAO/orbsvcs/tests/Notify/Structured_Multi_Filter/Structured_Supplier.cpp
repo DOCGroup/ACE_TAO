@@ -210,7 +210,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_ptr orb = client.orb ();
 
     sig_impl.reset( new sig_i(orb));
-    sig_var sig = sig_impl->_this ();
+    sig_var const sig = sig_impl->_this ();
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
@@ -230,7 +230,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         client.orb ()->object_to_string (sig.in ());
 
-      FILE *output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");
+      FILE * const output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");
       ACE_ASSERT (output_file != nullptr);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);

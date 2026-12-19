@@ -103,9 +103,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             case CORBA::tk_alias:
             case CORBA::tk_except:
               {
-                char const *id = tc->id ();
+                char const * const id = tc->id ();
 
-                char const *name = tc->name ();
+                char const * const name = tc->name ();
 
                 CORBA::ULong length {};
 

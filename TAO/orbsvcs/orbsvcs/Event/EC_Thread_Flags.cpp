@@ -62,7 +62,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
   if (s == nullptr)
     return;
 
-  char const* SEPARATORS = " |"; // this should probably be at class level
+  char const* const SEPARATORS = " |"; // this should probably be at class level
   char* ptr {};
   char* tok = ACE_OS::strtok_r (s, SEPARATORS, &ptr);
   while (tok != nullptr)

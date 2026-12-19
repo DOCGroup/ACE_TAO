@@ -47,10 +47,7 @@ Parse_HTTP_Request::init (char const *request)
     }
 
   char buf[BUFSIZ];
-  int n = ::sscanf (this->request_, "%s %*s HTTP/%d.%d",
-                    buf,
-                    &(this->major_version_),
-                    &(this->minor_version_));
+  int const n = ::sscanf (this->request_, "%s %*s HTTP/%d.%d", buf, &(this->major_version_), &(this->minor_version_));
 
   if (n == 1 || n == 3)
     {

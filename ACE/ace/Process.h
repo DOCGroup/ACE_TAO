@@ -502,9 +502,9 @@ class ACE_Export ACE_Process
 {
 public:
   ACE_Process (const ACE_Process &) = delete;
-  void operator= (const ACE_Process &) = delete;
+  ACE_Process &operator= (ACE_Process const &) = delete;
   ACE_Process (ACE_Process &&) = delete;
-  void operator= (ACE_Process &&) = delete;
+  ACE_Process &operator= (ACE_Process &&) = delete;
   friend class ACE_Process_Manager;
 
   /// Default construction.  Use ACE_Process::spawn() to start a process.

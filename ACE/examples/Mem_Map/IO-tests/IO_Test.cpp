@@ -97,7 +97,7 @@ Block_Read_Write_Test::run_test (int iterations,
                                  FILE *output_fp)
 {
   ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
-  ACE_HANDLE ofd = ACE_OS::fileno (output_fp);
+  ACE_HANDLE const ofd = ACE_OS::fileno (output_fp);
 
   this->tm_.start ();
 
@@ -163,7 +163,7 @@ Mmap1_Test::run_test (int iterations,
                       FILE *output_fp)
 {
   ACE_Mem_Map map_input (ACE_OS::fileno (input_fp));
-  void *src = map_input.addr ();
+  void * const src = map_input.addr ();
 
   if (src == MAP_FAILED)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%C"), this->name ()), -1);
@@ -218,8 +218,8 @@ Mmap2_Test::run_test (int iterations,
                           size,
                           PROT_WRITE,
                           MAP_SHARED);
-  void *src = map_input.addr ();
-  void *dst = map_output.addr ();
+  void * const src = map_input.addr ();
+  void * const dst = map_output.addr ();
 
   if (src == MAP_FAILED || dst == MAP_FAILED)
     {

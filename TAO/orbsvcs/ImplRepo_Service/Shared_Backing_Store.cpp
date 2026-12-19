@@ -1275,7 +1275,7 @@ Shared_Backing_Store::LocatorListings_XMLHandler::remove_unmatched(
   Locator_Repository::AIMap::CONST_ITERATOR aiit (this->unmatched_activators_);
   for (; aiit.next (aientry); aiit.advance ())
     {
-      int ret = repo.activators().unbind (aientry->ext_id_);
+      int const ret = repo.activators().unbind (aientry->ext_id_);
       if (ret != 0)
         {
           ORBSVCS_ERROR((LM_ERROR,

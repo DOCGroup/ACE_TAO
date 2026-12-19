@@ -191,9 +191,6 @@ TAO_Root_POA::TAO_Root_POA (TAO_Root_POA::String const &name,
     poa_manager_factory_ (* (object_adapter->poa_manager_factory_)),
 #endif
 
-    tagged_component_ (),
-    tagged_component_id_ (),
-    profile_id_array_ (0),
     policies_ (policies),
     adapter_state_ (PortableInterceptor::HOLDING),
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
@@ -311,8 +308,7 @@ TAO_Root_POA::~TAO_Root_POA ()
 void
 TAO_Root_POA::complete_destruction_i ()
 {
-  bool doing_complete_destruction =
-    this->waiting_destruction_ != false;
+  bool const doing_complete_destruction = this->waiting_destruction_ != false;
 
   // No longer awaiting destruction.
   this->waiting_destruction_ = false;
@@ -348,9 +344,7 @@ TAO_Root_POA::complete_destruction_i ()
     }
 
   // Remove POA from the Object Adapter.
-  int result = this->object_adapter ().unbind_poa (this,
-                                                   this->folded_name_,
-                                                   this->system_name_.in ());
+  int const result = this->object_adapter ().unbind_poa (this, this->folded_name_, this->system_name_.in ());
   if (result != 0)
     {
       throw ::CORBA::OBJ_ADAPTER ();
@@ -1047,7 +1041,7 @@ TAO_Root_POA::add_ior_component (TAO_MProfile & mprofile,
 
   for (CORBA::ULong i = 0; i < profile_count; ++i)
     {
-      TAO_Profile *profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       profile->add_tagged_component (component);
     }
@@ -1067,7 +1061,7 @@ TAO_Root_POA::add_ior_component_to_profile (
 
   for (CORBA::ULong i = 0; i < profile_count; ++i)
     {
-      TAO_Profile *profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       if (profile->tag () == profile_id)
         {
@@ -2055,21 +2049,7 @@ TAO_Root_POA::
 save_ior_component_and_profile_id (IOP::TaggedComponent const &component,
                                    IOP::ProfileId profile_id)
 {
-  // The length of this->tagged_component_id_ is the same as the
-  // length of the profile_id_array_ since we are trying to make a
-  // one-to-one link between these two arrays. So, whenever
-  // this->tagged_component_id_ is increased, we need to increase the
-  // size of this->profile_id_array_ also.
-
-  CORBA::ULong const old_len = this->tagged_component_id_.length ();
-
-  CORBA::ULong const new_len = old_len + 1;
-
-  this->tagged_component_id_.length (new_len);
-  this->tagged_component_id_[old_len] = component;
-
-  this->profile_id_array_.size (new_len);
-  this->profile_id_array_[old_len] = profile_id;
+  this->profile_components_.emplace_back (profile_id, component);
 }
 
 TAO_Stub *
@@ -2145,19 +2125,15 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
     this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
 
   // Add the saved tagged components methods to the profiles.
-  CORBA::ULong len = this->tagged_component_.length ();
+  CORBA::ULong const len = this->tagged_component_.length ();
   for (CORBA::ULong i = 0; i != len; ++i)
     {
       this->add_ior_component (mprofile, this->tagged_component_[i]);
     }
 
-  len = this->tagged_component_id_.length ();
-
-  for (CORBA::ULong k = 0; k != len; ++k)
+  for (Profile_Components::value_type const &entry : this->profile_components_)
     {
-      this->add_ior_component_to_profile (mprofile,
-                                          this->tagged_component_id_[k],
-                                          this->profile_id_array_[k]);
+      this->add_ior_component_to_profile (mprofile, entry.second, entry.first);
     }
 
   return stub;

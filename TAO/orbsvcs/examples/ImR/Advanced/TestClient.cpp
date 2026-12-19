@@ -163,7 +163,7 @@ int TestClient::svc ()
   // Every invocation of svc increates the thread count
   instance_++;
   int threadNum = instance_;
-  size_t vec_size = iors_.size();
+  size_t const vec_size = iors_.size();
 
   ACE_DEBUG((LM_DEBUG, "* Client Thread started (%d.%d.%d.%d)\n",
              threadNum, iterations_, vec_size, requestCount_));

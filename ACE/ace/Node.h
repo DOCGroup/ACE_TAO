@@ -34,7 +34,7 @@ template<class T, class C = void>
 class ACE_Node
 {
 public:
-  void operator= (const ACE_Node<T, C> &) = delete;
+  ACE_Node &operator= (ACE_Node const &) = delete;
   friend class ACE_Unbounded_Queue<T>;
   friend class ACE_Unbounded_Queue_Iterator<T>;
   friend class ACE_Unbounded_Queue_Const_Iterator<T>;

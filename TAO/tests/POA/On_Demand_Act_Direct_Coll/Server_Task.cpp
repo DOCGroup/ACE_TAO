@@ -120,7 +120,7 @@ Server_Task::svc ()
      ACE_DEBUG((LM_DEBUG,"<%C>\n",
                   first_test_ior.in ()));
 
-     int write_result = write_iors_to_file (first_test_ior.in ());
+     int const write_result = write_iors_to_file (first_test_ior.in ());
      if (write_result != 0)
      {
         return write_result;

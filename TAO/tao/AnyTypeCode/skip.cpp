@@ -806,8 +806,7 @@ TAO_Marshal_Array::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
     default:
       while (bounds-- && continue_skipping)
         {
-          int stop =
-            TAO_Marshal_Object::perform_skip (tc2.in (), stream);
+          int const stop = TAO_Marshal_Object::perform_skip (tc2.in (), stream);
           if (stop == TAO::TRAVERSE_STOP)
             {
               continue_skipping = false;

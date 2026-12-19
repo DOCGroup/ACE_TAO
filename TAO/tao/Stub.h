@@ -58,8 +58,8 @@ public:
   TAO_Stub () = delete;
   TAO_Stub (TAO_Stub const &) = delete;
   TAO_Stub (TAO_Stub &&) = delete;
-  TAO_Stub &operator = (TAO_Stub const &) = delete;
-  TAO_Stub &operator = (TAO_Stub &&) = delete;
+  TAO_Stub &operator= (TAO_Stub const &) = delete;
+  TAO_Stub &operator= (TAO_Stub &&) = delete;
 #if (TAO_HAS_CORBA_MESSAGING == 1)
   /**
    * Returns the effective policy if @a type is a known client-exposed

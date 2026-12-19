@@ -134,8 +134,7 @@ ACE_Proactor_Timer_Handler::svc ()
 
           // Get current time from timer queue since we don't know
           // which <gettimeofday> was used.
-          ACE_Time_Value cur_time =
-            this->proactor_.timer_queue ()->gettimeofday ();
+          ACE_Time_Value const cur_time = this->proactor_.timer_queue ()->gettimeofday ();
 
           // Compare absolute time with curent time received from the
           // timer queue.
@@ -712,12 +711,8 @@ ACE_Proactor::schedule_timer (ACE_Handler &handler,
                               ACE_Time_Value const &interval)
 {
   // absolute time.
-  ACE_Time_Value absolute_time =
-    this->timer_queue_->gettimeofday () + time;
-  long result = this->timer_queue_->schedule (&handler,
-                                              act,
-                                              absolute_time,
-                                              interval);
+  ACE_Time_Value const absolute_time = this->timer_queue_->gettimeofday () + time;
+  long const result = this->timer_queue_->schedule (&handler, act, absolute_time, interval);
   if (result != -1)
     {
       // Signal the timer thread to make sure that new events are

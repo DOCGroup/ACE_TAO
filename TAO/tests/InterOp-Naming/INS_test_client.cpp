@@ -32,7 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               CORBA::ORB::ObjectIdList_var list =
                 orb->list_initial_services ();
 
-              size_t length = list->length ();
+              size_t const length = list->length ();
 
               if (length > 0)
                 {

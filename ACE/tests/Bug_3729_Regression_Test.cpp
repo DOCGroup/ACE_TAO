@@ -20,7 +20,7 @@ int run_main (int, ACE_TCHAR *[])
   int status = 0;     // Innocent until proven guilty
 
   // Test is_multicast()
-  Multicast_Address mcast_addresses[] =
+  Multicast_Address const mcast_addresses[] =
     {
       { "223.0.0.5:23006", false },
       { "224.0.0.0:23006", true },

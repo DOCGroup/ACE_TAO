@@ -351,7 +351,7 @@ Client_Test::rebind (const char *key,
                      const char *value,
                      const char *type)
 {
-  int result = NAMING_CONTEXT ()->rebind (key, value, type );
+  int const result = NAMING_CONTEXT ()->rebind (key, value, type );
   return result == 1 ? 0 : result;
 }
 

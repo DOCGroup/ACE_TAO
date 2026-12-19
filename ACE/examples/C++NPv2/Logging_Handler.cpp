@@ -117,7 +117,7 @@ int Logging_Handler::log_record ()
       return -1;
     }
   else {
-    int result = write_log_record (mblk);
+    int const result = write_log_record (mblk);
     mblk->release (); // Free up the contents.
     return result == -1 ? -1 : 0;
   }

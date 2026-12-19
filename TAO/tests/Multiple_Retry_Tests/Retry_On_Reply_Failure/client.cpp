@@ -106,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int timeout = 30;
+      int const timeout = 30;
       int now = 0;
       while (now < timeout &&
              ((expect_ex_kind == 0 && !worker.invocation_completed ()) ||
@@ -127,8 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       server->shutdown ();
 
@@ -139,9 +138,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       worker.thr_mgr ()->wait ();
 
 
-      bool expect_no_ex =
+      bool const expect_no_ex =
         expect_ex_kind == TAO::FOE_NON && worker.num_received_ex () == 0 && worker.invocation_completed ();
-      bool expect_ex_received =
+      bool const expect_ex_received =
         expect_ex_kind == worker.received_ex_kind () && worker.num_received_ex () > 0 && !worker.invocation_completed ();
       if (expect_no_ex || expect_ex_received)
         {
@@ -181,8 +180,7 @@ Worker::svc ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

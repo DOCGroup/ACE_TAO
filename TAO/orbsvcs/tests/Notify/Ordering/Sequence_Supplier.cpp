@@ -148,7 +148,7 @@ SendBatch (int batch_id)
   events.length (BATCH_SIZE);
   for (CORBA::Long i = 0; i < BATCH_SIZE; ++i)
   {
-    int id = batch_id * BATCH_SIZE + i;
+    int const id = batch_id * BATCH_SIZE + i;
 
     CosNotification::StructuredEvent event {};
 
@@ -194,7 +194,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     Supplier_Client client;
-    int status = client.init (argc, argv);
+    int const status = client.init (argc, argv);
     ACE_UNUSED_ARG(status);
     ACE_ASSERT(status == 0);
 

@@ -85,7 +85,7 @@ TAO_Notify_SequenceProxyPushConsumer::get_proxy_type_name () const
 void
 TAO_Notify_SequenceProxyPushConsumer::validate ()
 {
-  TAO_Notify_Supplier* sup = this->supplier ();
+  TAO_Notify_Supplier* const sup = this->supplier ();
   if (sup != nullptr && ! sup->is_alive (true))
   {
     if (TAO_debug_level > 0)

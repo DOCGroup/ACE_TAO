@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      ACE_CString ior = data;
+      ACE_CString const ior = data;
       ior_buffer.alloc ()->free (data);
       ACE_OS::close (input_file);
 
@@ -106,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       File::Descriptor_var fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (filename),
                                                    O_CREAT | O_RDWR);
 
-      int message_length = ACE_OS::strlen (message) + 1;
+      int const message_length = ACE_OS::strlen (message) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
       ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (message));
       File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, 1);

@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     while (true)
     {
-      ssize_t s = socket.size ();
+      ssize_t const s = socket.size ();
 
       if (first)
         {

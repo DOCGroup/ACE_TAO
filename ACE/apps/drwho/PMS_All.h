@@ -16,7 +16,7 @@
 class PMS_All : public PM_Server
 {
 public:
-  PMS_All ();
+  PMS_All () = default;
 
 protected:
   Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;

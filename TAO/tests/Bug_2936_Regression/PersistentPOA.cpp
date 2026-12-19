@@ -29,7 +29,7 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      DllORB *p_orb = ACE_Dynamic_Service<DllORB>::instance (ORBname_);
+      DllORB * const p_orb = ACE_Dynamic_Service<DllORB>::instance (ORBname_);
 
       mv_orb = p_orb->orb ();
 

@@ -170,7 +170,7 @@ ACE_Token_Manager::check_deadlock (ACE_Tokens *token, ACE_Token_Proxy *proxy)
           ACE_TPQ_Entry *e {};
           owners.pop (e);
           // If the owner is waiting on another token, recurse.
-          ACE_Tokens *twf = this->token_waiting_for (e->client_id ());
+          ACE_Tokens * const twf = this->token_waiting_for (e->client_id ());
           if ((twf != nullptr) &&
               (this->check_deadlock (twf, proxy) == 1))
             {

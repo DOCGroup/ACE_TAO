@@ -77,7 +77,3 @@ PMS_Usr::decode (char *packet, int &packet_length)
                   -1);
   return 1;
 }
-
-PMS_Usr::PMS_Usr ()
-{
-}

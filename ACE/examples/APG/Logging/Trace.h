@@ -17,7 +17,7 @@ public:
       this->line_   = line;
       this->file_   = file;
 
-      ACE_Log_Msg *lm = ACE_LOG_MSG;
+      ACE_Log_Msg * const lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
           && lm->trace_active () == 0)
         {
@@ -43,7 +43,7 @@ public:
 
   ~Trace ()
     {
-      ACE_Log_Msg *lm = ACE_LOG_MSG;
+      ACE_Log_Msg * const lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
           && lm->trace_active () == 0)
         {

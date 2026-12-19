@@ -74,8 +74,7 @@ namespace Test
 
         CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-        Hang_var test =
-          Hang::_narrow (object.in ());
+        Hang_var const test = Hang::_narrow (object.in ());
 
         CORBA::String_var ior =
           orb->object_to_string (test.in ());

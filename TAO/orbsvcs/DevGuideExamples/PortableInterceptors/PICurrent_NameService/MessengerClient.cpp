@@ -12,7 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      ClientInitializer* temp_initializer = new ClientInitializer;
+      ClientInitializer* const temp_initializer = new ClientInitializer;
 
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
@@ -50,7 +50,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       }
 
-      Messenger_var messenger = Messenger::_narrow( obj.in() );
+      Messenger_var const messenger = Messenger::_narrow( obj.in() );
       if( CORBA::is_nil( messenger.in() ) ) {
         std::cerr << "Not a Messenger reference" << std::endl;
         return 1;
