@@ -1014,7 +1014,7 @@ Consumer_Main::load_ids()
       *eb = 0;
       if (pb < eb)
       {
-        int value = ACE_OS::atoi(pb);
+        int const value = ACE_OS::atoi(pb);
         switch (++field)
         {
         case 1:

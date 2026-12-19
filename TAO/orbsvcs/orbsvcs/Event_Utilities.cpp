@@ -140,7 +140,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
 void event_debug (char const* p,
                   RtecEventComm::Event const& event)
 {
-  size_t l = std::strlen (p);
+  size_t const l = std::strlen (p);
   ORBSVCS_DEBUG ((LM_DEBUG,
               "%*.*s - event.source: %d (0x%x)\n"
               "%*.*s   event.type: %d (0x%x)\n",

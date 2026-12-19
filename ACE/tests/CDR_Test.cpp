@@ -184,7 +184,7 @@ short_stream ()
   }
 
   ACE_Message_Block const *out_mb = os.begin ();
-  size_t len = out_mb->length ();
+  size_t const len = out_mb->length ();
 
   // Create an input stream (copy constructor)
   ACE_InputCDR is (os);

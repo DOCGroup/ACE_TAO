@@ -345,7 +345,7 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
 

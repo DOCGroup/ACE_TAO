@@ -39,11 +39,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        output_file);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
 
       if (result == frame->length ())
         {
@@ -92,9 +88,7 @@ Receiver::init (int,
                 ACE_TCHAR *[])
 {
   // Initialize the endpoint strategy with the orb and poa.
-  int result =
-    this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                   TAO_AV_CORE::instance ()->poa ());
+  int const result = this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
   {
     return result;

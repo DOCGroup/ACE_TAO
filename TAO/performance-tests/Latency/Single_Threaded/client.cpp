@@ -115,7 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
       for (int i = 0; i < niterations; ++i)
         {
-          ACE_hrtime_t start = ACE_OS::gethrtime ();
+          ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
           (void) roundtrip->test_method (start);
 

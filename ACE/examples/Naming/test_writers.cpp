@@ -14,8 +14,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (ns_ptr,
                   ACE_Naming_Context,
                   1);
-  ACE_Name_Options *name_options =
-    ns_ptr->name_options ();
+  ACE_Name_Options * const name_options = ns_ptr->name_options ();
 
   const ACE_TCHAR *m_argv[] =
   {
@@ -24,7 +23,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     0
   };
 
-  int m_argc = sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
+  int const m_argc = sizeof (m_argv) / sizeof (ACE_TCHAR *) -1;
 
   name_options->parse_args (m_argc,
                             (ACE_TCHAR **) m_argv);

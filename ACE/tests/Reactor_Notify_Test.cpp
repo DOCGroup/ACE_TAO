@@ -464,7 +464,7 @@ static int
 run_notify_purge_test ()
 {
   int status;
-  ACE_Reactor *r = ACE_Reactor::instance ();
+  ACE_Reactor * const r = ACE_Reactor::instance ();
   {
     Purged_Notify n1;
     Purged_Notify *n2;

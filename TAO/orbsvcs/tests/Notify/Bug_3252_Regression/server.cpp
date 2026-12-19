@@ -48,7 +48,7 @@ loadNotify(ACE_Service_Config & service_config)
 {
   try
   {
-    DllOrb * p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
+    DllOrb * const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
     CORBA::ORB_var v_orb = p_orb->orb();
 
     CORBA::Object_var v_poa = v_orb->resolve_initial_references("RootPOA");

@@ -48,7 +48,7 @@ public:
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("ClientTask start.\n")));
       int i {};
-      ACE_Time_Value due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
+      ACE_Time_Value const due = ACE_OS::gettimeofday () + ACE_Time_Value (test_duration);
 
     while (ACE_OS::gettimeofday () < due)
       {

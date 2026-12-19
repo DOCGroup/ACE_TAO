@@ -705,7 +705,7 @@ TAO_PG_ObjectGroupManager::member_already_present (
   // Multiple members from different object groups may reside at the
   // same location.  Iterate through the list to attempt to find a
   // match.
-  size_t len = groups.size ();
+  size_t const len = groups.size ();
   for (size_t i = 0; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,
@@ -731,7 +731,7 @@ TAO_PG_ObjectGroupManager::get_object_group_position (
   // Multiple members from different object groups may reside at the
   // same location.  Iterate through the list to attempt to find a
   // match.
-  size_t len = groups.size ();
+  size_t const len = groups.size ();
   for (size_t i = 0; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,

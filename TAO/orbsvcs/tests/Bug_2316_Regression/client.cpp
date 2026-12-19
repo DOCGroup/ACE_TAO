@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj =orb->string_to_object (uipmc_ior);
 
       CORBA::Object_var tmp = orb->string_to_object (ior);
-      server_var server = server::_narrow (tmp.in ());
+      server_var const server = server::_narrow (tmp.in ());
 
       try
         {

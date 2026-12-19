@@ -58,12 +58,10 @@ void
 test_i::method ()
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources *tss =
-    this->orb_->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = this->orb_->orb_core ()->get_tss_resources ();
 
   /// Get the lane attribute in TSS.
-    TAO_Thread_Lane *lane =
-      static_cast<TAO_Thread_Lane *> (tss->lane_);
+    TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane *> (tss->lane_);
 
     if (debug)
       {
@@ -205,8 +203,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
 
   CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
-  test_var test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   write_iors_to_file (test.in (),
                       orb);
@@ -289,8 +286,7 @@ rt_poa (CORBA::ORB_ptr orb,
 
   CORBA::Object_var const object = poa->id_to_reference (id_act.in ());
 
-  test_var test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   write_iors_to_file (test.in (),
                       orb);
@@ -390,10 +386,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =

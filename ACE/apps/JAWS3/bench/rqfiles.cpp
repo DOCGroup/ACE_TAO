@@ -28,7 +28,7 @@ public:
   int handle_input (ACE_HANDLE handle) override
   {
     char buf[8 * 1024];
-    int result = this->peer ().recv (buf, sizeof (buf));
+    int const result = this->peer ().recv (buf, sizeof (buf));
     if (result <= 0)
       {
         ACE_Reactor::instance ()->cancel_wakeup (handle, ACE_Event_Handler::READ_MASK);

@@ -116,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Sleeper sleeper (orb.in ());
 
       ACE_Time_Value interval(0, 500000);
-      ACE_Reactor * reactor = orb->orb_core()->reactor();
+      ACE_Reactor * const reactor = orb->orb_core()->reactor();
       reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
 
       // ACE_Time_Value run_time(600, 0);

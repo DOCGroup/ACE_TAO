@@ -367,7 +367,7 @@ char const *Vb::to_string_oid ()
 char const *Vb::to_string ()
 {
   int len = std::strlen(iv_vb_oid_.to_string());
-  char const *ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
+  char const * const ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
   len += std::strlen (ptr) + 3 + 1; // " / " + null
   ACE_NEW_RETURN(output_, char[len], "");
   ACE_OS::sprintf(output_, "%s / %s", iv_vb_oid_.to_string(), ptr);

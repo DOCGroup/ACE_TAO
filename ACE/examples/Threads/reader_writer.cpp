@@ -95,7 +95,7 @@ reader (void *)
         ACE_DEBUG ((LM_DEBUG, "(%t) writers found!!!\n"));
       }
 
-      ACE_thread_t thr_id = shared_thr_id;
+      ACE_thread_t const thr_id = shared_thr_id;
 
       for (int loop = 1; loop <= n_loops; loop++)
         {

@@ -37,7 +37,7 @@ server_i::run_no_ops (client_ptr remote_partner,
   while (iterations != 0)
     {
       CORBA::ULong *pointer_to_iterations = &iterations;
-      size_t sizeof_pointer_to_iterations = sizeof (pointer_to_iterations);
+      size_t const sizeof_pointer_to_iterations = sizeof (pointer_to_iterations);
 
       act act_for_iterations (sizeof_pointer_to_iterations);
       act_for_iterations.length (sizeof_pointer_to_iterations);
@@ -47,7 +47,7 @@ server_i::run_no_ops (client_ptr remote_partner,
       CORBA::ULong got_reply {};
 
       CORBA::ULong *pointer_to_flag = &got_reply;
-      size_t sizeof_pointer_to_flag = sizeof (pointer_to_flag);
+      size_t const sizeof_pointer_to_flag = sizeof (pointer_to_flag);
 
       act act_for_flag (sizeof_pointer_to_flag);
       act_for_flag.length (sizeof_pointer_to_flag);

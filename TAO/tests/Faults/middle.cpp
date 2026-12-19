@@ -76,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -100,8 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Simple_Server_var middle =
-        Simple_Server::_narrow (object_act.in ());
+      Simple_Server_var const middle = Simple_Server::_narrow (object_act.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (middle.in ());

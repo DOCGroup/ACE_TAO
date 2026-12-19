@@ -544,7 +544,7 @@ int run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_HAS_IPV6 not set; no IPv6 tests run\n")));
 #endif
 
-  struct Address loopback_addresses[] =
+  struct Address const loopback_addresses[] =
     { {"127.0.0.1", true}, {"127.1.2.3", true}
       , {"127.0.0.0", true}, {"127.255.255.255", true}
       , {"126.255.255.255", false}, {"128.0.0.0", false}, {nullptr, true}

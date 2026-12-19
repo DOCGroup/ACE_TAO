@@ -22,7 +22,7 @@ ClientTask::add_engine(ClientEngine* engine)
 int
 ClientTask::open(void*)
 {
-  size_t num_threads = this->engines_.size();
+  size_t const num_threads = this->engines_.size();
 
   if (num_threads == 0)
     {
@@ -57,7 +57,7 @@ ClientTask::svc()
 
   try
   {
-    bool exec_ret = engine->execute();
+    bool const exec_ret = engine->execute();
     if (exec_ret == false)
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);

@@ -1786,8 +1786,7 @@ Client::initiate_read ()
 #else /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
   // Try to read more chunks
-  size_t blksize = ( complete_message_length > BUFSIZ ) ?
-                     complete_message_length : BUFSIZ;
+  size_t const blksize = ( complete_message_length > BUFSIZ ) ? complete_message_length : BUFSIZ;
 
   ACE_Message_Block *mb {};
 

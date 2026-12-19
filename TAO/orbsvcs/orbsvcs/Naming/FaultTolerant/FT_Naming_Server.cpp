@@ -967,7 +967,7 @@ TAO_FT_Naming_Server::recover_iors ()
   size_t index[2] = {FT_ROOT, FT_GROUP};
   for (int i = 0; i < 2; i++)
     {
-      ACE_TString fname = this->iors_[index[i]].filename_;
+      ACE_TString const fname = this->iors_[index[i]].filename_;
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_INFO, ACE_TEXT ("recover_ior <%C>\n"),
@@ -981,7 +981,7 @@ TAO_FT_Naming_Server::recover_iors ()
       CORBA::Object_ptr obj = CORBA::Object::_nil();
       try
         {
-          ACE_TString combined_ior = ACE_TEXT ("file://") + fname;
+          ACE_TString const combined_ior = ACE_TEXT ("file://") + fname;
           obj = this->orb_->string_to_object (combined_ior.c_str());
           if (!CORBA::is_nil (obj))
             {

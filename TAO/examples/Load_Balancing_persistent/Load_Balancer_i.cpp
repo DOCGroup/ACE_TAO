@@ -667,8 +667,8 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
     throw Load_Balancer::duplicate_member ();
   }
 
-  size_t id_len = std::strlen (member.id) + 1;
-  size_t ref_len = std::strlen (member.obj) + 1;
+  size_t const id_len = std::strlen (member.id) + 1;
+  size_t const ref_len = std::strlen (member.obj) + 1;
 
   char *mem_alloc = static_cast<char *> (this->allocator_->malloc (id_len + ref_len));
 

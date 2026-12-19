@@ -262,7 +262,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // creating thread pool
       ACE_Thread_Manager the_ace_manager;
       the_ace_manager.open ();
-      int thread_pool_id = the_ace_manager.spawn_n (
+      int const thread_pool_id = the_ace_manager.spawn_n (
         pool_size, ACE_THR_FUNC (run_orb_within_thread), 0, THR_DETACHED | THR_NEW_LWP);
       if (thread_pool_id == -1) {
         ACE_ERROR_RETURN ((LM_ERROR, "Cannot spawn thread pool\n"), 1);

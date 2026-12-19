@@ -274,7 +274,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::adjust (void *item)
       return 0;
     }
 
-  Cache_Heap_Item *real_item = static_cast<Cache_Heap_Item *> (item);
+  Cache_Heap_Item * const real_item = static_cast<Cache_Heap_Item *> (item);
 
   // Make sure the item is where it thinks it is.
   if (this->heap_[real_item->heap_idx_] != real_item)

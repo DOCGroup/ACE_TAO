@@ -323,7 +323,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
       srv_con.context_data [i] = seq_buf [i];
     }
 
-  int importance = sched_param_var->importance ();
+  int const importance = sched_param_var->importance ();
   CORBA::OctetSeq int_buf (sizeof (importance));
   int_buf.length (int_buf.maximum ());
   std::memcpy (int_buf.get_buffer (), &importance, sizeof (importance));

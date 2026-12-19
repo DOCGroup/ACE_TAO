@@ -1439,7 +1439,7 @@ TAO_MCastConfigIf::set_dev_params (char const * flowName,
 int
 TAO_MCastConfigIf::in_flowSpec (AVStreams::flowSpec const& flow_spec, char const *flow_name)
 {
-  size_t len = std::strlen (flow_name);
+  size_t const len = std::strlen (flow_name);
   for (CORBA::ULong i = 0; i < flow_spec.length (); i++)
     if (ACE_OS::strncmp (flow_spec[i], flow_name, len) == 0)
       {

@@ -16,7 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
 
     CORBA::Object_var obj = orb->string_to_object(ior.c_str());
 
-    Messenger_var messenger = Messenger::_narrow(obj.in());
+    Messenger_var const messenger = Messenger::_narrow(obj.in());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Unable to get a Messenger reference." << std::endl;
       return 1;

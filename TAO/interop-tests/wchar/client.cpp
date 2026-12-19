@@ -248,7 +248,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 't':
         {
-          int tnum = ACE_OS::atoi(get_opts.opt_arg());
+          int const tnum = ACE_OS::atoi(get_opts.opt_arg());
           if (tnum >= 0 && tnum < LAST_TEST)
             {
               tests_to_run |= (1 << tnum);

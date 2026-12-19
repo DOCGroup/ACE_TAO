@@ -178,9 +178,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       break;
     }
 
-  size_t hostname_len = ACE_OS::strlen (hostname);
-  size_t e1_len = ACE_OS::strlen (e1_format) + 5; // 5 for the port#
-  size_t e2_len = ACE_OS::strlen (e2_format) + 5;
+  size_t const hostname_len = ACE_OS::strlen (hostname);
+  size_t const e1_len = ACE_OS::strlen (e1_format) + 5; // 5 for the port#
+  size_t const e2_len = ACE_OS::strlen (e2_format) + 5;
   ACE_TCHAR **extra = 0;
   ACE_NEW_RETURN (extra, ACE_TCHAR *[num_extra], -1);
 

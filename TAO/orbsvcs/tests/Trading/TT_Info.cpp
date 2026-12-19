@@ -269,7 +269,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *current_arg = arg_shifter.get_current ();
+      ACE_TCHAR const * const current_arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (current_arg, ACE_TEXT("-f")) == 0 ||
           ACE_OS::strcmp (current_arg, ACE_TEXT("-federate")) == 0)
@@ -291,7 +291,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
 
           if (arg_shifter.is_parameter_next ())
             {
-              ACE_TCHAR const* file_name = arg_shifter.get_current ();
+              ACE_TCHAR const* const file_name = arg_shifter.get_current ();
               ior_file = ACE_OS::fopen (file_name, "r");
 
               if (ior_file == nullptr)

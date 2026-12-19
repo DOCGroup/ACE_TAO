@@ -196,7 +196,7 @@ update_schedule_i (Guid_t guid, Block_Flag_t flag)
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
-  int found = this->ready_queue_.find (guid, dispatch_item);
+  int const found = this->ready_queue_.find (guid, dispatch_item);
 
 #ifdef KOKYU_DSRT_LOGGING
   if (found == 0)

@@ -47,7 +47,7 @@ initialize (TEST_MALLOC *allocator)
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Test_Data)),
                         nullptr);
-  Test_Data *data1 = new (ptr) Test_Data;
+  Test_Data * const data1 = new (ptr) Test_Data;
 
   data1->i1_ = 111;
   data1->i2_ = 222;
@@ -63,7 +63,7 @@ initialize (TEST_MALLOC *allocator)
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Test_Data)),
                         nullptr);
-  Test_Data *data2 = new (ptr) Test_Data;
+  Test_Data * const data2 = new (ptr) Test_Data;
 
   data1->next_ = nullptr;
   data1->i1_ = 111;

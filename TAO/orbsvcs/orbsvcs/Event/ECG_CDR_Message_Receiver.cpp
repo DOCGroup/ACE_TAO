@@ -224,7 +224,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::get_request (CORBA::ULong request_id)
     }
 
   // Return array location for <request_id>.
-  int index = request_id % this->size_;
+  int const index = request_id % this->size_;
   return this->fragmented_requests_ + index;
 }
 
@@ -271,7 +271,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
   iov[1].iov_len  = ACE_MAX_DGRAM_SIZE;
 
   ACE_INET_Addr from;
-  ssize_t n = dgram.recv (iov, iovcnt, from);
+  ssize_t const n = dgram.recv (iov, iovcnt, from);
 
   if (n == -1)
     {

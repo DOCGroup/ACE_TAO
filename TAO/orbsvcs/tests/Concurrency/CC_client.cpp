@@ -327,8 +327,8 @@ CC_Client::run_extended_tests (ACE_TCHAR *params)
 
   ACE_DEBUG((LM_DEBUG, "Number of arguments: %i\n", no_of_args));
 
-  char *cmd  = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
-  char *arg1 = ACE_OS::strtok (nullptr, ";");
+  char * const cmd  = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
+  char * const arg1 = ACE_OS::strtok (nullptr, ";");
   //  char *arg2 = ACE_OS::strtok (0, ";");
 
   // A possible scenario using test 1,2, and 3 Create and lock the

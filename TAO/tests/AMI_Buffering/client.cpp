@@ -329,7 +329,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
   CORBA::ULong send_count =
     ami_buffering_admin->request_count ();
 
-  int liveness_test_iterations = int(send_count);
+  int const liveness_test_iterations = int(send_count);
   ACE_DEBUG ((LM_DEBUG, " liveness_test_iterations = %d\n",
               liveness_test_iterations));
 
@@ -479,7 +479,7 @@ run_message_count (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
+  int const liveness_test_failed =
     run_liveness_test (orb,
                        reply_handler.in (),
                        ami_buffering,
@@ -602,7 +602,7 @@ run_timeout (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
+  int const liveness_test_failed =
     run_liveness_test (orb,
                        reply_handler.in (),
                        ami_buffering,
@@ -843,7 +843,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
         }
     }
 
-  int liveness_test_failed =
+  int const liveness_test_failed =
     run_liveness_test (orb,
                        reply_handler.in (),
                        ami_buffering,

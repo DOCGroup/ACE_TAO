@@ -105,7 +105,7 @@ Vault_Client_Request_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  char const *id = tc->id ();
+  char const * const id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -192,7 +192,7 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  char const *id = tc->id ();
+  char const * const id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -306,7 +306,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  char const *id = tc->id ();
+  char const * const id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -376,7 +376,7 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  char const *id = tc->id ();
+  char const * const id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();

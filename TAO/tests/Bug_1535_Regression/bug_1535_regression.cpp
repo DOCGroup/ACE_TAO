@@ -42,7 +42,7 @@ test_create_object_before_servant_reactivation (
   PortableServer::ObjectId_var oid =
     PortableServer::string_to_ObjectId ("TestServant");
 
-  char const * id = _tc_Test->id ();
+  char const * const id = _tc_Test->id ();
 
   CORBA::Object_var object =
     persistent_poa->create_reference_with_id (
@@ -97,7 +97,7 @@ test_create_object_before_POA_reactivation (
   PortableServer::ObjectId_var oid =
     PortableServer::string_to_ObjectId ("TestServant");
 
-  char const * id = _tc_Test->id ();
+  char const * const id = _tc_Test->id ();
 
   CORBA::Object_var object =
     persistent_poa->create_reference_with_id (oid.in (),
@@ -147,8 +147,7 @@ test_no_implicit_activation (
   try
     {
       // Implicit activation should fail
-      Test_var myservant =
-          myhello._this ();
+      Test_var const myservant = myhello._this ();
     }
   catch (PortableServer::POA::WrongPolicy const &)
     {

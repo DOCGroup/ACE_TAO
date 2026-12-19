@@ -250,8 +250,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     event[0].data.any_value <<= eventData;
 #else
     // Use the octet sequence payload instead
-    char *tmpstr = const_cast<char *>(ACE_TEXT_ALWAYS_CHAR (ecname));
-    size_t len = std::strlen(tmpstr) +1;
+    char * const tmpstr = const_cast<char *>(ACE_TEXT_ALWAYS_CHAR (ecname));
+    size_t const len = std::strlen(tmpstr) +1;
     event[0].data.payload.replace (
       len,
       len,

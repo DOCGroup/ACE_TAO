@@ -26,7 +26,7 @@ handler (int)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  long pid = long (ACE_OS::getpid ());
+  long const pid = long (ACE_OS::getpid ());
   Message_Block recv_msg (SRV_ID);
   Message_Block send_msg (0,
                           pid,

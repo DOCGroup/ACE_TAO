@@ -226,7 +226,7 @@ Client_Task::dump_node (BaseNode *bn, int indent)
   int i = indent;
   for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
 
-  StringNode *sn = StringNode::_downcast (bn);
+  StringNode * const sn = StringNode::_downcast (bn);
   if (sn != nullptr)
   {
     ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %s\n",

@@ -176,7 +176,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 {
   try
     {
-      char const *repository_id = "IDL:Test/Simple:1.0";
+      char const * const repository_id = "IDL:Test/Simple:1.0";
 
       CORBA::Object_var obj = this->orb_->string_to_object (factory1_ior);
       PortableGroup::GenericFactory_var factory1_obj =

@@ -136,7 +136,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 
           // null terminate the name
           *end = 0;
-          ACE_TCHAR* name = buffer + 1;
+          ACE_TCHAR* const name = buffer + 1;
           end+=2;
           // determine the type
           if (*end == '\"')

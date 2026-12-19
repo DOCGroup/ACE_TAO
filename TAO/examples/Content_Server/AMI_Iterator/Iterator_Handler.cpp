@@ -146,8 +146,7 @@ int
 Iterator_Handler::get_viewer (char *viewer,
                               size_t length)
 {
-  char const *content_type =
-    this->metadata_->content_type.in ();
+  char const * const content_type = this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {

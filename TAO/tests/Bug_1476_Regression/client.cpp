@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            iter != end_iter;
            ++iter)
         {
-          TAO_Transport* transport = (*iter).int_id_.transport ();
+          TAO_Transport* const transport = (*iter).int_id_.transport ();
           if (!transport->queue_is_empty () && !transport->is_connected ())
             {
               tranportwithqueue = true;

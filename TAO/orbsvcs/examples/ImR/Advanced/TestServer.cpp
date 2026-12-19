@@ -80,7 +80,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  string curDir = getWorkingPath ();
+                  string const curDir = getWorkingPath ();
                   ACE_OS::strncpy( buffer, curDir.c_str (), sizeof (buffer));
                   j = curDir.length();
                 }
@@ -94,7 +94,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  string curDir = getWorkingPath ();
+                  string const curDir = getWorkingPath ();
                   ACE_OS::strncpy (buffer, curDir.c_str (), sizeof( buffer));
                   j = curDir.length();
                 }
@@ -211,7 +211,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
       {
         string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
         string::size_type i = name.find_first_of("=");
-        string value = name.substr(i +  1, name.length() - 1);
+        string const value = name.substr(i +  1, name.length() - 1);
         name.resize(i);
         expectedEnv_.push_back(std::make_pair(name, value));
         break;
@@ -317,7 +317,7 @@ bool TestServer::verifyEnvironment () const
   bool err {};
 
   // Check paths
-  string currentDir = getWorkingPath();
+  string const currentDir = getWorkingPath();
   if (expectedDir_.empty() == false && currentDir != expectedDir_)
   {
     ACE_DEBUG((LM_DEBUG, "Error: directory paths (%C,%C) do not match.\n",
@@ -533,7 +533,7 @@ void TestServer::buildObjects ()
         // Make entry into ior table using the non IMRified object ref.
         CORBA::Object_var obj = tmp_poa->id_to_reference_i (oid.in (), false);
         CORBA::String_var ior = orb_->object_to_string (obj.in ());
-        string key = (poaName + "/" + objName);
+        string const key = (poaName + "/" + objName);
         iorTable_->bind (key.c_str (), ior.in ());
 
         if (writeIORFile_)

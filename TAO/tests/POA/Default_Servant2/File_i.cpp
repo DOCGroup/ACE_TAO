@@ -41,9 +41,7 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE file_descriptor = ACE_OS::open (file_name,
-                                             flags,
-                                             ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name, flags, ACE_DEFAULT_FILE_PERMS);
 
   if (file_descriptor == ACE_INVALID_HANDLE)
     {
@@ -155,9 +153,7 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 
   const CORBA::Octet *data = &buffer[0];
 
-  ssize_t len = ACE_OS::write (file_descriptor,
-                               data,
-                               buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor, data, buffer.length ());
   if (len > 0)
   {
     return len;
@@ -172,7 +168,7 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
   ACE_HANDLE const file_descriptor = this->fd ();
 
   CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (num_bytes);
-  int length = ACE_OS::read (file_descriptor, buffer, num_bytes);
+  int const length = ACE_OS::read (file_descriptor, buffer, num_bytes);
 
   if (length > 0)
     {

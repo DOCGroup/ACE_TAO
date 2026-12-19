@@ -169,7 +169,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
 
   ACE_OS::strncpy (namebuf, ACE_TEXT_CHAR_TO_TCHAR(addy.get_host_addr ()), MAXHOSTNAMELEN);
 
-  u_long verb_level = this->verbosity_conversion (verbosity);
+  u_long const verb_level = this->verbosity_conversion (verbosity);
 
   rec.print (namebuf,
              verb_level,

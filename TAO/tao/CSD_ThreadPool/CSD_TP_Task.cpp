@@ -238,7 +238,7 @@ TAO::CSD::TP_Task::close(u_long flag)
 
       bool calling_thread_in_tp {};
 
-      ACE_thread_t my_thr_id = ACE_OS::thr_self ();
+      ACE_thread_t const my_thr_id = ACE_OS::thr_self ();
 
       // Check whether the calling thread(calling orb shutdown) is one of the
       // threads in the pool. If it is then it should not wait itself.

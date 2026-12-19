@@ -1674,7 +1674,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
         // can't help much.
         if (biter.next ()->grp_id_ == grp_id)
           {
-            ACE_Thread_Descriptor_Base *tdb = biter.advance_and_remove (false);
+            ACE_Thread_Descriptor_Base * const tdb = biter.advance_and_remove (false);
             copy_table[copy_count++] = *tdb;
             delete tdb;
           }
@@ -1983,7 +1983,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
         // If threads are created as THR_DETACHED or THR_DAEMON, we can't help much here.
         if (titer.next ()->task_ == task)
           {
-            ACE_Thread_Descriptor_Base *tdb = titer.advance_and_remove (false);
+            ACE_Thread_Descriptor_Base * const tdb = titer.advance_and_remove (false);
 # ifndef ACE_LACKS_PTHREAD_JOIN
             copy_table[copy_count++] = *tdb;
 # endif

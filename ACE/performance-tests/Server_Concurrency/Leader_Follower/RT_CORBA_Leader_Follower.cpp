@@ -218,7 +218,7 @@ Leader_Follower_Task::svc ()
             {
               // Eat a little CPU
               /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-              u_long n = 11UL;
+              u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
 
@@ -347,7 +347,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   test_timer.elapsed_time (elapsed_time);
 
-  double elapsed_time_per_invocation =
+  double const elapsed_time_per_invocation =
     static_cast<double> (
         ACE_UINT64_DBLCAST_ADAPTER (elapsed_time / number_of_messages)
       );

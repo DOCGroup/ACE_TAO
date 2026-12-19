@@ -150,7 +150,7 @@ TAO_MonitorEventChannelFactory::TAO_MonitorEventChannelFactory (char const *name
 TAO_MonitorEventChannelFactory::~TAO_MonitorEventChannelFactory ()
 {
   Monitor_Point_Registry* instance = Monitor_Point_Registry::instance ();
-  size_t size = this->stat_names_.size ();
+  size_t const size = this->stat_names_.size ();
 
   for (size_t i = 0; i < size; ++i)
     {

@@ -301,7 +301,7 @@ namespace ACE
               cacheval.connection () == connection &&
               cacheval.state () == ConnectionCacheValue::CST_BUSY)
           {
-            connection_type* conn = cacheval.connection ();
+            connection_type* const conn = cacheval.connection ();
             cacheval.connection (nullptr);
             cacheval.state (ConnectionCacheValue::CST_CLOSED);
             if (this->set_connection (key, cacheval))

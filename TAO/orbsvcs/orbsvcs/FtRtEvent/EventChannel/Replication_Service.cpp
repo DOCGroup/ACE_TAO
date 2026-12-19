@@ -154,21 +154,21 @@ namespace FTRTEC
 
   int  Replication_Service::acquire_read ()
   {
-    int r =  replication_strategy->acquire_read();
+    int const r =  replication_strategy->acquire_read();
     TAO_FTRTEC::Log(3, ACE_TEXT("Read Lock acquired %d\n"), r);
     return r;
   }
 
   int  Replication_Service::acquire_write ()
   {
-    int r= replication_strategy->acquire_write();
+    int const r= replication_strategy->acquire_write();
     TAO_FTRTEC::Log(3, ACE_TEXT("Write Lock acqured %d\n"), r);
     return r;
   }
 
   int  Replication_Service::release ()
   {
-    int r= replication_strategy->release();
+    int const r= replication_strategy->release();
     TAO_FTRTEC::Log(3, ACE_TEXT("Lock Released %d\n"), r);
     return r;
   }

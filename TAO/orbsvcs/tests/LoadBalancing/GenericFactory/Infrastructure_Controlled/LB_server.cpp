@@ -153,7 +153,7 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
 {
   try
     {
-      char const *repository_id = "IDL:Test/Simple:1.0";
+      char const * const repository_id = "IDL:Test/Simple:1.0";
 
       Factory factory_object1;
       Factory factory_object2;

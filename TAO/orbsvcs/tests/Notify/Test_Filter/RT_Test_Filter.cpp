@@ -129,7 +129,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
     ACE_DEBUG ((LM_DEBUG, "TAO_Notify_Tests_RT_Test_Filter (%x) ::match_structured (%t)\n", this));
   }
 
-  TAO_Root_POA *poa = dynamic_cast<TAO_Root_POA*>(this->_default_POA ());
+  TAO_Root_POA * const poa = dynamic_cast<TAO_Root_POA*>(this->_default_POA ());
 
   ACE_ASSERT (poa != nullptr);
 
@@ -142,12 +142,10 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
     RTCORBA::Current::_narrow (object.in ());
 
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources *tss =
-    orb->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = orb->orb_core ()->get_tss_resources ();
 
   // Get the lane attribute in TSS.
-  TAO_Thread_Lane *lane =
-    static_cast<TAO_Thread_Lane*> (tss->lane_);
+  TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane*> (tss->lane_);
 
   // Check if the event carries a Priority.
   CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;

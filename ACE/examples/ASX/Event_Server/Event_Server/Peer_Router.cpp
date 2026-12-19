@@ -19,7 +19,7 @@ Peer_Router_Context::send_peers (ACE_Message_Block *mb)
   int iterations {};
 
   // Skip past the header and get the message to send.
-  ACE_Message_Block *data_block = mb->cont ();
+  ACE_Message_Block * const data_block = mb->cont ();
 
   // Use an iterator to "multicast" the data to *all* the registered
   // peers.  Note that this doesn't really multicast, it just makes a
@@ -302,8 +302,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
       return -1;
     }
 
-  ssize_t n = this->peer ().recv (db->rd_ptr (),
-                                  db->size ());
+  ssize_t const n = this->peer ().recv (db->rd_ptr (), db->size ());
 
   if (n == -1)
     {
@@ -378,7 +377,7 @@ Peer_Router::context () const
 int
 Peer_Router::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())

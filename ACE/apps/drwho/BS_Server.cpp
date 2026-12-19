@@ -25,7 +25,7 @@ BS_Server::BS_Server (char const *packet)
 
   for (int i = 0; i < this->count_; i++)
     {
-      Protocol_Record *rec_ptr = std::addressof (this->protocol_record_[i]);
+      Protocol_Record * const rec_ptr = std::addressof (this->protocol_record_[i]);
 
       this->sorted_record_[i] = rec_ptr;
       rec_ptr->key_name1_ = buf_ptr;

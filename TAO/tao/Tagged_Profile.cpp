@@ -21,7 +21,7 @@ TAO_Tagged_Profile::extract_object_key (IOP::TaggedProfile &profile)
     this->orb_core_->lane_resources ().acceptor_registry ();
 
   // Get the right acceptor for the tag in the TaggedProfile
-  TAO_Acceptor *acceptor = acceptor_registry.get_acceptor (profile.tag);
+  TAO_Acceptor * const acceptor = acceptor_registry.get_acceptor (profile.tag);
 
   if (acceptor)
     {

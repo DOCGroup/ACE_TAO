@@ -134,7 +134,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 
   while (1) { // will loop on comma only.
     size_t len {};
-    size_t ndx = endpoints.size();
+    size_t const ndx = endpoints.size();
     endpoints.size(ndx+1);
     bool uiop_compatible {};
     TAO_ConnectorSetIterator conn_iter = nullptr;
@@ -209,9 +209,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
 
   for (size_t i = 0; i < endpoints.size(); i++)
     {
-      ACE_CString full_ep = endpoints[i].prot_addr_ +
-        endpoints[i].obj_key_sep_ +
-        obj_key;
+      ACE_CString const full_ep = endpoints[i].prot_addr_ + endpoints[i].obj_key_sep_ + obj_key;
       char const *str = full_ep.c_str();
       endpoints[i].profile_->parse_string (str);
       int const share = orb->orb_core()->orb_params()->shared_profile();

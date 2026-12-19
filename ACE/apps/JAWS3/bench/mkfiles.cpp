@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   char filename[1024];
-  char const *seventyfive_bytes = "\
+  char const * const seventyfive_bytes = "\
 01010101010101010101010101010101010101010101010101010101010101010101010101\n\
 ";
 

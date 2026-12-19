@@ -89,7 +89,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
               // @@Naga:Instead of making a new connector every time we should try and see if a connector exists
               // for this transport already and hence we can reuse it.
 
-              TAO_AV_Connector *connector = transport_factory->make_connector ();
+              TAO_AV_Connector * const connector = transport_factory->make_connector ();
 
               if (connector != nullptr)
                 {
@@ -127,8 +127,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
               if (control_flow_factory != nullptr)
                 {
-                  TAO_AV_Connector *control_connector =
-                    transport_factory->make_connector ();
+                  TAO_AV_Connector * const control_connector = transport_factory->make_connector ();
 
                   if (control_connector != nullptr)
                     {
@@ -290,7 +289,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
                       if (control_flow_factory != nullptr)
                         {
-                          TAO_AV_Acceptor *acceptor = transport_factory->make_acceptor ();
+                          TAO_AV_Acceptor * const acceptor = transport_factory->make_acceptor ();
                           if (acceptor != nullptr)
                             {
                               if (acceptor->open (endpoint,
@@ -384,8 +383,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
   }
 
   // make an acceptor
-  TAO_AV_Acceptor *acceptor =
-    transport_factory->make_acceptor();
+  TAO_AV_Acceptor * const acceptor = transport_factory->make_acceptor();
 
   if (acceptor == nullptr)
   {
@@ -425,7 +423,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
                             -1);
         }
 
-      TAO_AV_Acceptor *control_acceptor = transport_factory->make_acceptor ();
+      TAO_AV_Acceptor * const control_acceptor = transport_factory->make_acceptor ();
 
       if (control_acceptor == nullptr)
         {

@@ -201,7 +201,7 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
   IOP::TaggedComponent tc;
   tc.tag = IOP::TAG_FT_GROUP;
 
-  TAO_Stub const* stub = obj->_stubobj ();
+  TAO_Stub const* const stub = obj->_stubobj ();
   // check for forward_profiles, branching to speed up operation on base_profiles
   if (stub->forward_profiles ())
     {
@@ -335,7 +335,7 @@ TimeBase::TimeT
 TAO_FT_Service_Callbacks::now ()
 {
   // Grab the localtime on the machine where this is running
-  ACE_Time_Value time_val = ACE_OS::gettimeofday ();
+  ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
   TimeBase::TimeT sec_part  = (static_cast<TimeBase::TimeT> (time_val.sec ())) * 10000000;
   TimeBase::TimeT usec_part = (static_cast<TimeBase::TimeT> (time_val.usec ())) * 10;
 

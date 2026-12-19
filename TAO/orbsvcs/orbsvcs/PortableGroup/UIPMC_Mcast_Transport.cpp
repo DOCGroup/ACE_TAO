@@ -51,7 +51,7 @@ TAO_UIPMC_Mcast_Transport::cleanup_packets (bool expired_only)
 {
   if (expired_only)
     {
-      TAO_MIOP_Resource_Factory *factory =
+      TAO_MIOP_Resource_Factory * const factory =
         ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
           this->orb_core_->configuration(),
           ACE_TEXT ("MIOP_Resource_Factory"));
@@ -301,7 +301,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
       // The buffer on the stack which will be used to hold the input
       // messages.
       char buf [MIOP_MAX_DGRAM_SIZE + ACE_CDR::MAX_ALIGNMENT];
-      char *aligned_buf = ACE_ptr_align_binary (buf, ACE_CDR::MAX_ALIGNMENT);
+      char * const aligned_buf = ACE_ptr_align_binary (buf, ACE_CDR::MAX_ALIGNMENT);
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
       (void) ACE_OS::memset (buf, '\0', sizeof buf);
@@ -318,7 +318,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
           bool stop_packet {};
           u_long id_hash {};
 
-          char *start_data =
+          char * const start_data =
             this->recv_packet (aligned_buf, MIOP_MAX_DGRAM_SIZE, from_addr,
                                packet_length, packet_number, stop_packet, id_hash);
 

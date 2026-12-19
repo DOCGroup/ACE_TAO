@@ -129,8 +129,8 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
   handler = nullptr;
 
   // Get the waiter index
-  JAWS_Waiter *waiter = JAWS_Waiter_Singleton::instance ();
-  int waiter_index = waiter->index ();
+  JAWS_Waiter * const waiter = JAWS_Waiter_Singleton::instance ();
+  int const waiter_index = waiter->index ();
 
   mb = ts_db;
   do

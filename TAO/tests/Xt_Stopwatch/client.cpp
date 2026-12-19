@@ -8,15 +8,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   XtAppContext app {};
-  Widget toplevel = XtAppInitialize (&app,
-                                     "Start & Stop",
-                                     0,
-                                     nullptr,
-                                     &argc,
-                                     argv,
-                                     nullptr,
-                                     nullptr,
-                                     0);
+  Widget const toplevel = XtAppInitialize (&app, "Start & Stop", 0, nullptr, &argc, argv, nullptr, nullptr, 0);
 
   TAO::XtResource_Loader xt_loader (app);
 
@@ -115,7 +107,7 @@ Client::start_callback (Widget /*widget*/,
                         XtPointer client_data,
                         XtPointer)
 {
-  Client *self = static_cast<Client *> (client_data);
+  Client * const self = static_cast<Client *> (client_data);
   self->start_hook ();
 }
 
@@ -124,7 +116,7 @@ Client::stop_callback (Widget /*widget*/,
                        XtPointer client_data,
                        XtPointer )
 {
-  Client *self = static_cast<Client *> (client_data);
+  Client * const self = static_cast<Client *> (client_data);
   self->stop_hook ();
 }
 

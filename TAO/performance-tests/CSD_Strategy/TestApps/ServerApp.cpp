@@ -61,9 +61,9 @@ ServerApp::run_i (int argc, ACE_TCHAR *argv[])
   // Wait for all CSD task threads exit.
   ACE_Thread_Manager::instance ()->wait ();
 
-  unsigned num_operations = this->stats_.total();
+  unsigned const num_operations = this->stats_.total();
 
-  double ops_per_msec = (1.0 * num_operations) / tv.msec();
+  double const ops_per_msec = (1.0 * num_operations) / tv.msec();
 
   ACE_DEBUG((LM_DEBUG, "%s,%d,%d,%d,%.2f\n",
              this->scenario_id_.c_str(),
@@ -85,7 +85,7 @@ ServerApp::init (int argc, ACE_TCHAR *argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int result = this->parse_args(argc, argv);
+  int const result = this->parse_args(argc, argv);
 
   if (result != 0)
     {
@@ -318,7 +318,7 @@ ServerApp::arg_dependency_checks ()
 int
 ServerApp::set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min)
 {
-  int tmp = ACE_OS::atoi(arg);
+  int const tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {

@@ -89,8 +89,7 @@ createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nth
   CORBA::ULong const minThreads = 1;
   CORBA::ULong const dynamicThreads = nthreads - minThreads;
 
-  TAO_Protocols_Hooks *tph =
-    orb->orb_core ()->get_protocols_hooks ();
+  TAO_Protocols_Hooks * const tph = orb->orb_core ()->get_protocols_hooks ();
 
   RTCORBA::Priority dfltThreadPrio;
 
