@@ -1,4 +1,5 @@
 #include "tao/Strategies/DIOP_Transport.h"
+#include <cstring>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
 
@@ -129,7 +130,7 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   char buf [ACE_MAX_DGRAM_SIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) ACE_OS::memset (buf,
+  (void) std::memset (buf,
                          '\0',
                          sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */

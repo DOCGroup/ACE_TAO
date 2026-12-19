@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ACE_OS::strcpy (buf, "hello");
+  std::strcpy (buf, "hello");
   size = ACE_Utils::truncate_cast<int> (std::strlen (buf) + 1);
 
   for (i = 0; i < iterations; i++)

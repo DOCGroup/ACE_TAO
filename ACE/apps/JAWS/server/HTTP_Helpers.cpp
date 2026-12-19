@@ -222,8 +222,8 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
 {
   char inalphabet[256], decoder[256];
 
-  ACE_OS::memset (inalphabet, 0, sizeof (inalphabet));
-  ACE_OS::memset (decoder, 0, sizeof (decoder));
+  std::memset (inalphabet, 0, sizeof (inalphabet));
+  std::memset (decoder, 0, sizeof (decoder));
 
   for (int i = std::strlen (HTTP_Helper::alphabet_) - 1;
        i >= 0;
@@ -359,7 +359,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
             }
         }
       *outdata = '\0';
-      ACE_OS::strcpy (data, buf);
+      std::strcpy (data, buf);
     }
 
   return (error ? nullptr : data);

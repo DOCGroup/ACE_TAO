@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+#include <cstdlib>
 #include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Log_Msg.h"
@@ -203,7 +204,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = p;
       }
       *colon1++ = '\0';
-      this->port_ = ACE_OS::atoi (colon1);
+      this->port_ = std::atoi (colon1);
     }
 
   // user, no passwd, no port
@@ -227,7 +228,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = at;
       }
       *colon2++ = '\0';
-      this->port_ = ACE_OS::atoi (colon2);
+      this->port_ = std::atoi (colon2);
     }
 
   // user, passwd, no port
@@ -255,7 +256,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = at;
       }
       *colon2++ = '\0';
-      this->port_ = ACE_OS::atoi (colon2);
+      this->port_ = std::atoi (colon2);
     }
 
   // impossible!
@@ -337,14 +338,14 @@ HTTP_Parse_URL::is_cgi (char const *path)
 {
   int yes;
 
-  yes = (ACE_OS::strchr (path, '?') != nullptr);
+  yes = (std::strchr (path, '?') != nullptr);
   if (!yes && (std::strlen (path) >= 3))
   {
-    yes = (ACE_OS::strstr (path, "cgi") != nullptr);
+    yes = (std::strstr (path, "cgi") != nullptr);
   }
   if (!yes)
   {
-    yes = (ACE_OS::strstr (path, "asp") != nullptr);
+    yes = (std::strstr (path, "asp") != nullptr);
   }
 
   this->is_cgi_ = yes;

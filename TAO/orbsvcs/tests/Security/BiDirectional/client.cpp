@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstdlib>
 #include "test_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
@@ -166,7 +167,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       pre_call_connections,
                       cur_connections));
 
-          ACE_OS::abort ();
+          std::abort ();
         }
 
       root_poa->destroy (true, true);

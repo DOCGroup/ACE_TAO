@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include "orbsvcs/Log_Macros.h"
@@ -117,7 +118,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   // Pull off the "hostname:port#token/" part of the objref
   // Copy the string because we are going to modify it...
 
-  char const *okd = ACE_OS::strchr (ior, this->object_key_delimiter_);
+  char const *okd = std::strchr (ior, this->object_key_delimiter_);
 
   if (okd == nullptr || okd == ior)
     {
@@ -132,7 +133,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   // Length of host string.
   CORBA::ULong length_host {};
 
-  char const *cp_pos = ACE_OS::strchr (ior, ':');  // Look for a port
+  char const *cp_pos = std::strchr (ior, ':');  // Look for a port
 
   if (cp_pos == ior)
     {
@@ -154,7 +155,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
       tmp[length_port] = '\0';
 
       this->endpoint_.port_ =
-        static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+        static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
 
       length_host = cp_pos - ior;
     }

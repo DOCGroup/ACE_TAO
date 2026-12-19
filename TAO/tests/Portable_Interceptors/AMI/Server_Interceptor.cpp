@@ -41,7 +41,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
     ri->get_request_service_context (id);
 
   if (sc->context_data.length () != magic_cookie_len
-      || ACE_OS::memcmp(
+      || std::memcmp(
                 magic_cookie, sc->context_data.get_buffer(),
                 magic_cookie_len) != 0)
     {

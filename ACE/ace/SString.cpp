@@ -261,7 +261,7 @@ ACE_SString::ACE_SString (char const *s,
     {
       this->len_ = std::strlen (s);
       this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
-      ACE_OS::strcpy (this->rep_, s);
+      std::strcpy (this->rep_, s);
     }
 }
 
@@ -328,7 +328,7 @@ ACE_SString::operator= (ACE_SString const &s)
           this->rep_ = static_cast<char *> (this->allocator_->malloc (s.len_ + 1));
         }
       this->len_ = s.len_;
-      ACE_OS::strcpy (this->rep_, s.rep_);
+      std::strcpy (this->rep_, s.rep_);
     }
 
   return *this;

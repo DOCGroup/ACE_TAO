@@ -8,6 +8,7 @@
  */
 
 #include "ace/OS_main.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Stream.h"
 #include "ace/UPIPE_Acceptor.h"
@@ -160,7 +161,7 @@ peer2 (void *)
                   s_buf));
     }
 
-  ACE_OS::strcpy (s_buf,
+  std::strcpy (s_buf,
                   "this is the peer2 response!");
 
   if (s_stream.send (s_buf, 30) == -1)

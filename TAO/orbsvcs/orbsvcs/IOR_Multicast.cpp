@@ -59,7 +59,7 @@ TAO_IOR_Multicast::init (char const *ior,
                          TAO_Service_ID service_id)
 {
   // Look for a '@' incase a nic is specified.
-  char const *tmpnic = ACE_OS::strchr (mcast_addr, '@');
+  char const *tmpnic = std::strchr (mcast_addr, '@');
 
   CORBA::String_var actual_mcast_addr;
   CORBA::ULong length_addr {};

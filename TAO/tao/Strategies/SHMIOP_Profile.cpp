@@ -1,4 +1,5 @@
 #include "tao/Strategies/SHMIOP_Profile.h"
+#include <cstdlib>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
 
@@ -162,10 +163,10 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
   ACE_OS::strncpy (tmp.inout (), cp + 1, length);
   tmp[length] = '\0';
 
-  if (ACE_OS::strspn (tmp.in (), "1234567890") == length)
+  if (std::strspn (tmp.in (), "1234567890") == length)
     {
       this->endpoint_.port_ =
-        static_cast <CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+        static_cast <CORBA::UShort> (std::atoi (tmp.in ()));
     }
   else
     {

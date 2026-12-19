@@ -129,7 +129,7 @@ ACE_Message_Block::crunch ()
       }
 
       size_t const len = this->length ();
-      (void) ACE_OS::memmove (this->base (),
+      (void) std::memmove (this->base (),
                               this->rd_ptr (),
                               len);
       this->rd_ptr (this->base ());
@@ -378,7 +378,7 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
       ACE_ALLOCATOR (this->base_,
                      static_cast<char *> (this->allocator_strategy_->malloc (size)));
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-      (void) ACE_OS::memset (this->base_,
+      (void) std::memset (this->base_,
                              '\0',
                              size);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */

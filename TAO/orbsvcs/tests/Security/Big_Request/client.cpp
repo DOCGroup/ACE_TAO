@@ -1,4 +1,5 @@
 #include "TX_ObjectC.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
@@ -105,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       data_output->length ()));
 
           if (data_output->length () != len
-              || ACE_OS::memcmp (data_input.get_buffer (),
+              || std::memcmp (data_input.get_buffer (),
                                  data_output->get_buffer (),
                                  len) != 0)
             {

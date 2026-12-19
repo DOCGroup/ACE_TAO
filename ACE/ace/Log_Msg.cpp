@@ -2528,7 +2528,7 @@ void ACE_Log_Formatter::prepare_format ()
         }
       if (!escaped)
         {
-          ACE_OS::strcpy (this->fmt_out_, "%");
+          std::strcpy (this->fmt_out_, "%");
           this->fp_ = this->fmt_out_ + 1;
           this->last_star_ = 0;
           if (!this->process_conversion ())
@@ -2543,7 +2543,7 @@ void ACE_Log_Formatter::prepare_format ()
 
 bool ACE_Log_Formatter::process_conversion ()
 {
-  size_t const n = ACE_OS::strspn (this->format_, "-+ #0123456789.Lh");
+  size_t const n = std::strspn (this->format_, "-+ #0123456789.Lh");
   size_t const fspace = sizeof this->fmt_out_ - (this->fp_ - this->fmt_out_);
   if (n >= fspace || !this->format_[n])
     {
@@ -2584,13 +2584,13 @@ bool ACE_Log_Formatter::process_conversion ()
 #else
                          4));
 #endif
-      ACE_OS::memset (this->bp_, ' ', len);
+      std::memset (this->bp_, ' ', len);
       ACE_UPDATE_COUNT (this->bspace_, len);
       this->bp_ += len;
       break;
 
     case 'l':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               this->logger_->linenum ());
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2608,7 +2608,7 @@ bool ACE_Log_Formatter::process_conversion ()
 #else
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
-        ACE_OS::strcpy (this->fp_, "s");
+        std::strcpy (this->fp_, "s");
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_, msg);
         ACE_UPDATE_COUNT (this->bspace_, len);
         this->bp_ += len;
@@ -2631,7 +2631,7 @@ bool ACE_Log_Formatter::process_conversion ()
           }
         else
           {
-            ACE_OS::strcpy (this->fp_, "s");
+            std::strcpy (this->fp_, "s");
             len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                     pri);
             ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2641,7 +2641,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'n':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               ACE_Log_Msg::program_name_ ?
                               ACE_Log_Msg::program_name_ : "<unknown>");
@@ -2650,7 +2650,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'N':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               this->logger_->file () ?
                               this->logger_->file () : "<unknown file>");
@@ -2659,7 +2659,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 'P':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               static_cast<int> (this->logger_->getpid ()));
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2667,7 +2667,7 @@ bool ACE_Log_Formatter::process_conversion ()
       break;
 
     case 't':
-      ACE_OS::strcpy (this->fp_, "u");
+      std::strcpy (this->fp_, "u");
       len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                               ACE_OS::thr_self ());
       ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2700,7 +2700,7 @@ bool ACE_Log_Formatter::process_conversion ()
     case '?':
       {
         ACE_Stack_Trace trc(3); // 3 stack frames between here and user code
-        ACE_OS::strcpy (this->fp_, "s");
+        std::strcpy (this->fp_, "s");
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                 trc.c_str ());
         ACE_UPDATE_COUNT (this->bspace_, len);
@@ -2719,34 +2719,34 @@ bool ACE_Log_Formatter::process_conversion ()
       this->copy_trunc ("Aborting...", 11);
       return false;
     case 'A': // ACE_timer_t is a typedef for double on all platforms
-      ACE_OS::strcpy (this->fp_, "f");
+      std::strcpy (this->fp_, "f");
       return false;
 
     case 'b':
-      ACE_OS::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER + 1); // skip %
       return false;
     case 'B':
-      ACE_OS::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER + 1); // skip %
       return false;
 
     case 'H':
 #if defined (ACE_WIN32)
-      ACE_OS::strcpy (this->fp_, "p");
+      std::strcpy (this->fp_, "p");
 #else
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
 #endif
       return false;
 
     case 'C': case 'p': case 'S':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       // the remaining parts of case 'p' are handled in prepare_format
       return false;
 
     case 'q':
-      ACE_OS::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
       return false;
     case 'Q':
-      ACE_OS::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER + 1); // skip %
       return false;
 
     case 'r':
@@ -2759,34 +2759,34 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
 
     case 'R':
-      ACE_OS::strcpy (this->fp_, "d");
+      std::strcpy (this->fp_, "d");
       return false;
 
     case 'w': case 'z':
-      ACE_OS::strcpy (this->fp_, "u");
+      std::strcpy (this->fp_, "u");
       return false;
     case 'W':
-      ACE_OS::strcpy (this->fp_, "ls");
+      std::strcpy (this->fp_, "ls");
       return false;
     case 'Z':
 #if (defined ACE_WIN32 && !defined ACE_USES_WCHAR)
-      ACE_OS::strcpy (this->fp_, "S");
+      std::strcpy (this->fp_, "S");
 #elif defined ACE_WIN32
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
 #else
-      ACE_OS::strcpy (this->fp_, "ls");
+      std::strcpy (this->fp_, "ls");
 #endif
       return false;
 
     case '@':
-      ACE_OS::strcpy (this->fp_, "p");
+      std::strcpy (this->fp_, "p");
       return false;
     case ':':
       if (sizeof (time_t) == 8)
         ACE_OS::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
       else
         {
-          ACE_OS::strcpy (this->fp_, "d");
+          std::strcpy (this->fp_, "d");
         }
       return false;
 

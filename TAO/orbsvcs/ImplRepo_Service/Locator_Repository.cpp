@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include "Locator_Repository.h"
 #include "ImR_Locator_i.h"
 
@@ -227,7 +228,7 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
 
           if (port_number != nullptr)
           {
-            port = static_cast<CORBA::UShort> (ACE_OS::atoi (port_number));
+            port = static_cast<CORBA::UShort> (std::atoi (port_number));
           }
         }
       if (port == 0)

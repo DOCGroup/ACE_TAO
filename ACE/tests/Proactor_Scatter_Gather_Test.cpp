@@ -23,6 +23,7 @@
  *  @author Edan Ayal <edanayal@yahoo.com> */
 
 #include "test_config.h"
+#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   // This currently only works on Win32 platforms (NT SP2 and above).
@@ -1534,7 +1535,7 @@ run_main (int argc, ACE_TCHAR *argv[])
             // compare lengths
             if ((original_file.size () == reconstructed_file.size ()) &&
                 // and if same size, compare file data
-                (0 == ACE_OS::memcmp (original_file.addr (),
+                (0 == std::memcmp (original_file.addr (),
                                       reconstructed_file.addr (),
                                       original_file.size ())))
               success = 0;

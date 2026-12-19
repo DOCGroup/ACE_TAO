@@ -1,4 +1,5 @@
 #include "tao/CDR.h"
+#include <cstring>
 #include "tao/Timeprobe.h"
 #include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
@@ -77,7 +78,7 @@ TAO_OutputCDR::TAO_OutputCDR (size_t size,
   // Zero out the buffer if we allocated the buffer.
   if (size == 0)
     {
-      (void) ACE_OS::memset (this->current()->wr_ptr(),
+      (void) std::memset (this->current()->wr_ptr(),
                              0,
                              this->current()->space());
     }

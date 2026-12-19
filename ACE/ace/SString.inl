@@ -154,7 +154,7 @@ ACE_INLINE ACE_SString::size_type
 ACE_SString::find (char const *s, size_type pos) const
 {
   char *substr = this->rep_ + pos;
-  char *pointer = ACE_OS::strstr (substr, s);
+  char *pointer = std::strstr (substr, s);
   if (pointer == nullptr)
     {
       return ACE_SString::npos;
@@ -169,7 +169,7 @@ ACE_INLINE ACE_SString::size_type
 ACE_SString::find (char c, size_type pos) const
 {
   char *substr = this->rep_ + pos;
-  char *pointer = ACE_OS::strchr (substr, c);
+  char *pointer = std::strchr (substr, c);
   if (pointer == nullptr)
     {
       return ACE_SString::npos;

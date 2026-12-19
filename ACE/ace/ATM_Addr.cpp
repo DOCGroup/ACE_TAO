@@ -1,6 +1,7 @@
 // Defines the Internet domain address family address format.
 
 #include "ace/ATM_Addr.h"
+#include <cstring>
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
@@ -490,7 +491,7 @@ ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
                     & (sap.atm_addr_.atmsap),
                     0));
 #else
-  return ACE_OS::memcmp (&atm_addr_,
+  return std::memcmp (&atm_addr_,
                          &sap.atm_addr_,
                          sizeof (ATM_Addr)) == 0;
 #endif /*  ACE_HAS_LINUX_ATM */

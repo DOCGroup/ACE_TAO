@@ -7,6 +7,7 @@
  */
 
 #include    <string>
+#include <cstdlib>
 #include <cstring>
 #include    <map>
 #include    <algorithm>
@@ -128,7 +129,7 @@ vary_temp (long temp)
       delta = 0;
     }
 
-  if (ACE_OS::rand() % 2)
+  if (std::rand() % 2)
     {
       delta = -delta;
     }
@@ -315,7 +316,7 @@ ICP_Persist (const char *file)
   if  (!db)
     {
       std::cerr << "Error opening " << m_filename << std::endl;
-      ACE_OS::exit (1);
+      std::exit (1);
     }
 
   // Read device details, one attribute per line.
@@ -357,7 +358,7 @@ ICP_Persist::
   if  (!db)
     {
       std::cerr << "Error opening " << m_filename << std::endl;
-      ACE_OS::exit (1);
+      std::exit (1);
     }
 
   // Write the state details for each device.
@@ -373,14 +374,14 @@ ICP_Persist::
   if  (!db)
     {
       std::cerr << "Error writing " << m_filename << std::endl;
-      ACE_OS::exit (1);
+      std::exit (1);
     }
 
   db.close ();
   if  (!db)
     {
       std::cerr << "Error closing " << m_filename << std::endl;
-      ACE_OS::exit (1);
+      std::exit (1);
     }
 }
 

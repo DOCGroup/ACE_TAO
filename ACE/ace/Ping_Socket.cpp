@@ -1,4 +1,5 @@
 #include "ace/Ping_Socket.h"
+#include <cstring>
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1)
 
@@ -101,8 +102,8 @@ ACE_Ping_Socket::ACE_Ping_Socket (ACE_Addr const & local,
 {
   ACE_TRACE ("ACE_Ping_Socket::ACE_Ping_Socket");
 
-  ACE_OS::memset (icmp_send_buff_, 0, sizeof (icmp_send_buff_));
-  ACE_OS::memset (icmp_recv_buff_, 0, sizeof (icmp_recv_buff_));
+  std::memset (icmp_send_buff_, 0, sizeof (icmp_send_buff_));
+  std::memset (icmp_recv_buff_, 0, sizeof (icmp_recv_buff_));
 
   if (this->open (local, protocol, reuse_addr) == -1)
     {
@@ -147,7 +148,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
   ACE_Time_Value *wait_time = const_cast<ACE_Time_Value *> (timeout);
   ACE_Time_Value const half_millisec (0, 500);
 
-  ACE_OS::memset (icmp_recv_buff_, 0, sizeof icmp_recv_buff_);
+  std::memset (icmp_recv_buff_, 0, sizeof icmp_recv_buff_);
 
   do
     {

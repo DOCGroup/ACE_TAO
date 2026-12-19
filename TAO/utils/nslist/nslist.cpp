@@ -9,6 +9,7 @@
  */
 
 #include "ace/SString.h"
+#include <cstring>
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "tao/Endpoint.h"
@@ -185,7 +186,7 @@ namespace
     char buf[256]= {'\0'};
     if (endpoint->addr_to_string (buf, sizeof(buf)-1u) < 0)
     {
-      ACE_OS::strcpy( buf, "{Endpoint too long}" );
+      std::strcpy( buf, "{Endpoint too long}" );
     }
     ACE_DEBUG ((LM_DEBUG, " Endpoint: %C\n", buf));
   }

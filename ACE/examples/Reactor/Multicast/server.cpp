@@ -176,7 +176,7 @@ Server_Events::handle_input (ACE_HANDLE)
         ACE_NTOHL (log_record_->sequence_number);
 
       for (char *message_end = this->message_ + std::strlen (this->message_) - 1;
-           ACE_OS::strchr ("\r\n \t", *message_end) != nullptr;
+           std::strchr ("\r\n \t", *message_end) != nullptr;
            )
         {
           *message_end-- = '\0';

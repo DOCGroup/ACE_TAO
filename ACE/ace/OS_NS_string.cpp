@@ -1,4 +1,5 @@
 #include "ace/ACE.h"
+#include <cstring>
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
@@ -244,7 +245,7 @@ ACE_OS::strnstr (char const *s1, char const *s2, size_t len2)
 
   for (size_t i = 0; i <= len; i++)
     {
-      if (ACE_OS::memcmp (s1 + i, s2, len2) == 0)
+      if (std::memcmp (s1 + i, s2, len2) == 0)
         {
          // Found a match!  Return the index.
           return s1 + i;

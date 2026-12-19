@@ -408,17 +408,17 @@ TAO_Naming_Context::to_url (char const *addr, char const *sn)
   char *str_url = CORBA::string_alloc (static_cast<CORBA::ULong> (no_char + sizeof (prefix)));
 
   // Copy 'prefix' to the return parameter.
-  char *dest = ACE_OS::strcpy (str_url , prefix);
+  char *dest = std::strcpy (str_url , prefix);
 
   /// move to end of dest string
   dest += std::strlen(dest);
 
   // Concatenate the address
-  dest = ACE_OS::strcat (dest, addr);
+  dest = std::strcat (dest, addr);
 
   /// Concatenate the seperator between the addr and Name
   dest += std::strlen(dest);
-  dest = ACE_OS::strcat (dest, "#");
+  dest = std::strcat (dest, "#");
 
   /// move to end of dest string
   dest += std::strlen(dest);

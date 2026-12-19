@@ -1,4 +1,5 @@
 #include "tao/ORB.h"
+#include <cstdlib>
 #include "tao/ORB_Table.h"
 #include "tao/Connector_Registry.h"
 #include "tao/IOR_Parser.h"
@@ -818,7 +819,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
 
   static char const mcast_prefix[] = "mcast://:::";
 
-  if ((ACE_OS::strncmp (default_init_ref.in (),
+  if ((std::strncmp (default_init_ref.in (),
                         mcast_prefix,
                         sizeof (mcast_prefix) - 1) == 0))
     {
@@ -834,7 +835,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
 
           if (port_number != nullptr)
             {
-              port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+              port = static_cast<unsigned short> (std::atoi (port_number));
             }
           else
           {
@@ -1473,7 +1474,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       // pair.
 
       // support limited oref ACE_OS::strcmp.
-      (void) ACE_OS::memset (buf, 0, sizeof (buf));
+      (void) std::memset (buf, 0, sizeof (buf));
 
       // Marshal the objref into an encapsulation bytestream.
       (void) cdr.write_octet (TAO_ENCAP_BYTE_ORDER);
@@ -1496,7 +1497,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
 
       CORBA::String_var string = cp;
 
-      ACE_OS::strcpy (cp, ior_prefix);
+      std::strcpy (cp, ior_prefix);
       cp += sizeof (ior_prefix) - 1;
 
       for (ACE_Message_Block const *i = cdr.begin (); i != nullptr; i = i->cont ())
@@ -1591,7 +1592,7 @@ CORBA::ORB::string_to_object (char const *str)
       return ior_parser->parse_string (str, this);
     }
 
-  if (ACE_OS::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
+  if (std::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
     {
       return this->ior_string_to_object (str + sizeof ior_prefix - 1);
     }

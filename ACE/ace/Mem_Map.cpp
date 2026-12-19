@@ -1,6 +1,7 @@
 // Defines the member functions for the memory mapping facility.
 
 #include "ace/Mem_Map.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Mem_Map.inl"
@@ -254,7 +255,7 @@ ACE_Mem_Map::ACE_Mem_Map ()
     close_handle_ (false)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
-  ACE_OS::memset (this->filename_, 0, sizeof this->filename_);
+  std::memset (this->filename_, 0, sizeof this->filename_);
 }
 
 // Map a file specified by FILE_NAME.
@@ -307,7 +308,7 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
 
-  ACE_OS::memset (this->filename_,
+  std::memset (this->filename_,
                   0,
                   sizeof this->filename_);
   if (this->map (handle,

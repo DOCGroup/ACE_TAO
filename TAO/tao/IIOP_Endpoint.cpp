@@ -351,7 +351,7 @@ TAO_IIOP_Endpoint::object_addr_i () const
   if (!this->is_ipv6_decimal_)
     {
       is_ipv4_decimal_ =
-        ACE_OS::strspn (this->host_.in (), ".0123456789") ==
+        std::strspn (this->host_.in (), ".0123456789") ==
                                 std::strlen (this->host_.in ());
     }
 
@@ -559,7 +559,7 @@ TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
   find_preferred_interfaces (this->host_.in (), csv, preferred);
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
   size_t i {};
-  while (i < count && ACE_OS::strstr (preferred[i].c_str(), "if=") != nullptr)
+  while (i < count && std::strstr (preferred[i].c_str(), "if=") != nullptr)
     {
       // For now we disregard these with IIOP
       ++i;

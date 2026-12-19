@@ -39,8 +39,8 @@ Invocation::init (const char * text, size_t offset, Thread *thread)
   {
     GIOP_Buffer::init_leadin (Session::tao_version());
   }
-  const char *size_str = ACE_OS::strstr(text, GIOP_Buffer::size_leadin);
-  const char *id = size_str == nullptr ? nullptr : ACE_OS::strchr(size_str, '[');
+  const char *size_str = std::strstr(text, GIOP_Buffer::size_leadin);
+  const char *id = size_str == nullptr ? nullptr : std::strchr(size_str, '[');
   if (size_str == nullptr || id == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
@@ -49,7 +49,7 @@ Invocation::init (const char * text, size_t offset, Thread *thread)
       return false;
   }
 
-  if( ACE_OS::strstr(text,"Request") == nullptr)
+  if( std::strstr(text,"Request") == nullptr)
     {
       this->repl_octets_ = new GIOP_Buffer(text, offset, thread, this);
     }

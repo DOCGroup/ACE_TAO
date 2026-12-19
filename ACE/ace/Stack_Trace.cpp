@@ -265,7 +265,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
       if (trcLibFuncs.lvlInfoGet (fp, pc, &osCtx, &prevFp, &prevPc, &prevFn)
           == ERROR)
         {
-          ACE_OS::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
+          std::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
           return;
         }
 
@@ -483,7 +483,7 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbghelp_functions dbg;
   if (!load_dbghelp_library_if_needed (&dbg))
     {
-      ACE_OS::strcpy (static_cast<char *> (usrarg),
+      std::strcpy (static_cast<char *> (usrarg),
                       "<error loading dbghelp.dll>");
       if (dbg.hMod)
         {

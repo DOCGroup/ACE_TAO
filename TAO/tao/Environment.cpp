@@ -1,4 +1,5 @@
 #include "tao/Environment.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
 #include "tao/default_environment.h"
@@ -144,10 +145,10 @@ CORBA::Environment::exception_type () const
 
   char const * const id = this->exception_->_rep_id ();
 
-  if ((ACE_OS::strncmp (id,
+  if ((std::strncmp (id,
                         sysex_prefix,
                         sizeof sysex_prefix - 1) == 0
-       && ACE_OS::strncmp (id + sizeof sysex_prefix - 1,
+       && std::strncmp (id + sizeof sysex_prefix - 1,
                            typecode_extra,
                            sizeof typecode_extra - 1) != 0))
     {

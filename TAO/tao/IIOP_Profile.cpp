@@ -1,4 +1,5 @@
 #include "tao/IIOP_Profile.h"
+#include <cstdlib>
 
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
 
@@ -225,10 +226,10 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
           this->endpoint_.port_ = 2809; // default IIOP port for
           // parsing corbaloc strings
         }
-      else if (tmp.in () != nullptr && ACE_OS::strspn (tmp.in (), "1234567890") == length_port)
+      else if (tmp.in () != nullptr && std::strspn (tmp.in (), "1234567890") == length_port)
         {
           this->endpoint_.port_ =
-            static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+            static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
         }
       else
         {
@@ -537,7 +538,7 @@ TAO_IIOP_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  ACE_OS::strcpy(buf, "corbaloc:");
+  std::strcpy(buf, "corbaloc:");
 
   for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {

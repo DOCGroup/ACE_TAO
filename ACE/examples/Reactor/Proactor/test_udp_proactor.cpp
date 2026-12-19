@@ -294,7 +294,7 @@ Sender::open (ACE_TCHAR const *host,
   // create a message block for the message body
   ACE_Message_Block* body {};
   ACE_NEW_RETURN (body, ACE_Message_Block (100), -1);
-  ACE_OS::memset (body->wr_ptr (), 'X', 100);
+  std::memset (body->wr_ptr (), 'X', 100);
   body->wr_ptr (100); // always remember to update the wr_ptr ()
 
   // set body as the cont of msg.  This associates the 2 message blocks so

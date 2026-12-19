@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/Notify/ETCL_FilterFactory.h"
 #include "orbsvcs/Notify/ETCL_Filter.h"
@@ -222,7 +223,7 @@ TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type, CORBA::Long 
     char const* value {};
     if (attrs.find ("FilterId", value))
     {
-      TAO_Notify_Object::ID const id = ACE_OS::atoi (value);
+      TAO_Notify_Object::ID const id = std::atoi (value);
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,

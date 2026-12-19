@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/Admin.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/Notify/Validate_Worker_T.h"
 
@@ -169,7 +170,7 @@ TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const &attrs)
   char const* value {};
   if (attrs.find ("InterFilterGroupOperator", value))
     {
-      this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (ACE_OS::atoi (value));
+      this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (std::atoi (value));
     }
 
   if (attrs.find ("default", value))

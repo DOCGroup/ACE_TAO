@@ -43,7 +43,7 @@ TAO_SSLIOP_PASSWORD_CALLBACK_NAME (char *buf,
       // will be occupied by the password.
       if (copy_len < size)
       {
-        ACE_OS::memset (buf + copy_len, 0, size - copy_len);
+        std::memset (buf + copy_len, 0, size - copy_len);
       }
 
       // Make sure we don't overflow the OpenSSL supplied buffer.

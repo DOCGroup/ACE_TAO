@@ -1,5 +1,6 @@
 #ifndef ACE_IOS_STREAM_HANDLER_CPP
 #define ACE_IOS_STREAM_HANDLER_CPP
+#include <cstring>
 
 #include "ace/INet/INet_Log.h"
 #include "ace/INet/StreamHandler.h"
@@ -371,7 +372,7 @@ namespace ACE
                 copy_len = (mb_remain->length () > char_length) ?
                                 char_length :
                                 mb_remain->length ();
-                ACE_OS::memmove (&buf[recv_char_count],
+                std::memmove (&buf[recv_char_count],
                                   mb_remain->rd_ptr (),
                                   copy_len);
                 char_length -= copy_len;
@@ -394,7 +395,7 @@ namespace ACE
             // subtract what we possibly already copied from mb_remain
             copy_len = max_copy_len - copy_len;
 
-            ACE_OS::memmove (&buf[recv_char_count],
+            std::memmove (&buf[recv_char_count],
                               mb->rd_ptr (),
                               copy_len);
             recv_char_count += copy_len;

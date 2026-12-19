@@ -1,4 +1,5 @@
 #include "tao/FILE_Parser.h"
+#include <cstring>
 
 #if (TAO_HAS_FILE_PARSER == 1)
 
@@ -18,7 +19,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 bool
 TAO_FILE_Parser::match_prefix (char const *ior_string) const
 {
-  return (ACE_OS::strncmp (ior_string,
+  return (std::strncmp (ior_string,
                            ::file_prefix,
                            sizeof (::file_prefix) - 1) == 0);
 }

@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Multihomed_INET_Addr.h"
 #include "ace/Log_Msg.h"
@@ -127,7 +128,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
       // Check that the primary address in the in_out_sockaddr array
       // matches the primary address reported by the superclass
-      if (ACE_OS::memcmp(in_out_sockaddr6, addr.get_addr(),
+      if (std::memcmp(in_out_sockaddr6, addr.get_addr(),
                          sizeof(sockaddr_in6))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed second get_addresses check ")
@@ -141,7 +142,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
       for (j = 1, pointer6 = &in_out_sockaddr6[1];
            j < i + 1;
            ++j, ++pointer6) {
-        if (ACE_OS::memcmp(pointer6, stay_out[j-1].get_addr(),
+        if (std::memcmp(pointer6, stay_out[j-1].get_addr(),
                            sizeof(sockaddr_in6))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed get_addresses check ")

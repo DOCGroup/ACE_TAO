@@ -2928,10 +2928,10 @@ TAO_ORB_Core::resolve_rir (char const *name)
 
       // Check if the protocol is corbaloc: or mcast:.
       // If it is, set the object_key_delimiter.
-      if ((ACE_OS::strncmp (default_init_ref.in (),
+      if ((std::strncmp (default_init_ref.in (),
                             corbaloc_prefix,
                             sizeof corbaloc_prefix -1) == 0) ||
-          (ACE_OS::strncmp (default_init_ref.in (),
+          (std::strncmp (default_init_ref.in (),
                             mcast_prefix,
                             sizeof mcast_prefix -1) == 0))
         {

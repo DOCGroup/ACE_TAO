@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/PortableGroup/UIPMC_Profile.h"
 #include "orbsvcs/PortableGroup/miopconf.h"
@@ -243,7 +244,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   // The Domain ID is terminated with a '-'.
 
   // Look for the group domain delimitor.
-  char const *pos = ACE_OS::strchr (string, '-');
+  char const *pos = std::strchr (string, '-');
 
   if (pos == nullptr)
     {
@@ -264,7 +265,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   // Skip past the last '-'.
   string = pos + 1;
-  pos = ACE_OS::strchr (string, '-');
+  pos = std::strchr (string, '-');
 
   bool parse_group_ref_version_flag {};
 
@@ -277,7 +278,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   else
     {
       // Look for a slash as the separator.
-      pos = ACE_OS::strchr (string, '/');
+      pos = std::strchr (string, '/');
 
       if (pos == nullptr)
         {
@@ -290,7 +291,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
         }
     }
 
-  if (ACE_OS::strspn (string, "0123456789") !=
+  if (std::strspn (string, "0123456789") !=
       static_cast<size_t> (pos - string))
     {
       // Throw an exception if it's not a proper number
@@ -306,7 +307,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   // Convert the group_id into numerical form.
   PortableGroup::ObjectGroupId group_id =
-    ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
+    std::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version {};
   PortableGroup::ObjectGroupRefVersion ref_version = 0;
@@ -314,7 +315,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     {
       // Try to find the group version.  It is terminated by a '/'.
       string = pos + 1;
-      pos = ACE_OS::strchr (string, '/');
+      pos = std::strchr (string, '/');
       if (pos == nullptr)
         {
           // The group version was expected but not found,
@@ -326,7 +327,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
             CORBA::COMPLETED_NO);
         }
 
-      if (ACE_OS::strspn (string, "0123456789") !=
+      if (std::strspn (string, "0123456789") !=
           static_cast<size_t> (pos - string))
         {
           // Throw an exception if it's not a proper number
@@ -340,14 +341,14 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       ACE_CString str_group_ref_ver (string, pos - string);
 
       ref_version =
-        ACE_OS::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
+        std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 
   // Parse the group multicast address.
   // The multicast address is terminated by a ':'.
   string = pos + 1;
-  pos = ACE_OS::strrchr (string, ':');
+  pos = std::strrchr (string, ':');
 
   if (pos == nullptr)
     {
@@ -380,7 +381,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     {
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
-      pos = ACE_OS::strchr (string, ']');
+      pos = std::strchr (string, ']');
       if (pos == nullptr)
         {
           // No valid IPv6 address specified.
@@ -413,7 +414,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     }
 
   size_t const mcast_addr_len = mcast_addr.length ();
-  if (ACE_OS::strspn (mcast_addr.c_str (),
+  if (std::strspn (mcast_addr.c_str (),
                       ".:0123456789ABCDEFabcdef") != mcast_addr_len)
     {
       // Throw an exception if it's not a proper IPv4/IPv6 address
@@ -442,7 +443,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   static const char port_chars[] =
     "-0123456789ABCDEFGHIGKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   size_t const port_len = std::strlen (string);
-  if (ACE_OS::strspn (string, port_chars) != port_len)
+  if (std::strspn (string, port_chars) != port_len)
     {
       // Throw an exception if it's not a proper port
       throw CORBA::INV_OBJREF (

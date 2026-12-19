@@ -175,7 +175,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
                     input (param,
                            param->buffer->input_ + amount,
                            read_more);
-                    ACE_OS::memmove (param->buffer->input_,
+                    std::memmove (param->buffer->input_,
                                      param->buffer->input_ + read_more,
                                      amount);
                   }
@@ -547,7 +547,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
           buffer->size_ = current - buffer->index_;
           if (buffer->size_ != 0 && buffer->index_ != 0)
             {
-              ACE_OS::memmove (buffer->input_,
+              std::memmove (buffer->input_,
                                buffer->input_ + buffer->index_, buffer->size_);
             }
           buffer->index_ = 0;
@@ -584,7 +584,7 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
             reinterpret_cast<ACE_Byte*> (target),
             ACE_YY_CONVERSION_SPACE) == ACE_Encoding_Converter::CONVERSION_OK)
         {
-          ACE_OS::strcpy (param->buffer->input_ + skip_bytes, target);
+          std::strcpy (param->buffer->input_ + skip_bytes, target);
           param->buffer->size_ = std::strlen (target) + skip_bytes;
           status = true;
         }
@@ -644,7 +644,7 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     {
       if (source_size >= boms[i].length_)
         {
-          if (ACE_OS::memcmp (source,
+          if (std::memcmp (source,
                               boms[i].data_, boms[i].length_) == 0)
             {
               bytes_used = boms[i].length_;

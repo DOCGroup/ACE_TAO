@@ -52,7 +52,7 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
       counter = reinterpret_cast<ACE_UINT32 *> (ptr);
       *counter = 0;
       char * poa_id_ptr = ptr + counter_len;
-      ACE_OS::strcpy (poa_id_ptr, poa_id);
+      std::strcpy (poa_id_ptr, poa_id);
 
       TAO_Persistent_Index_ExtId name (poa_id_ptr);
       TAO_Persistent_Index_IntId entry (counter, hash_map);

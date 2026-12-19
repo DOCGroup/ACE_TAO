@@ -6,6 +6,7 @@
 // other things.
 
 #include "ace/High_Res_Timer.h"
+#include <cstdlib>
 #include <cstring>
 
 #if !defined (__ACE_INLINE__)
@@ -105,7 +106,7 @@ ACE_High_Res_Timer::get_cpuinfo ()
             {
               // If this is an Alpha chip, then the BogoMips rating is
               // usable...
-              if (ACE_OS::strncmp (arg,
+              if (std::strncmp (arg,
                                    "Alpha",
                                    5) == 0)
                 {
@@ -489,7 +490,7 @@ ACE_High_Res_Timer::get_env_global_scale_factor (ACE_TCHAR const *env)
       char const *env_value = ACE_OS::getenv (ACE_TEXT_ALWAYS_CHAR (env));
       if (env_value != nullptr)
         {
-          int const value = ACE_OS::atoi (env_value);
+          int const value = std::atoi (env_value);
           if (value > 0)
             {
               ACE_High_Res_Timer::global_scale_factor (value);

@@ -1,5 +1,6 @@
 //
 #include <memory>
+#include <cstring>
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE_Utils
@@ -158,7 +159,7 @@ namespace ACE_Utils
   ACE_INLINE bool
   UUID::operator == (UUID const &right) const
   {
-    return 0 == ACE_OS::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
+    return 0 == std::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
   }
 
   ACE_INLINE bool

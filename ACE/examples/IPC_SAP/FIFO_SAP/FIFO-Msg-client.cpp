@@ -1,4 +1,5 @@
 #include "ace/FIFO_Send_Msg.h"
+#include <cstdio>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_stdlib.h"
@@ -19,7 +20,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_OS::srand (unsigned (ACE_OS::time (nullptr)));
 
-  while (ACE_OS::fgets (buf, sizeof buf, stdin) != nullptr)
+  while (std::fgets (buf, sizeof buf, stdin) != nullptr)
     {
       msg.len = std::strlen (buf) + 1;
       if (client.send (ACE_OS::rand () % 11, &msg) == -1)
@@ -35,7 +36,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 #include "ace/os_include/os_stdio.h"
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_OS::fprintf (stderr, "This feature is not supported\n");
+  std::fprintf (stderr, "This feature is not supported\n");
   return 0;
 }
 #endif /* ACE_HAS_STREAM_PIPES */

@@ -92,7 +92,7 @@ Hello::test_bounded_string_arg (char const *message)
                           ACE_TEXT("got bounded string: %s\n"),
                           message));
     }
-  if (ACE_OS::strncmp (message, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
+  if (std::strncmp (message, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
   {
     ERROR_COUNT ("Hello::test_bounded_string_arg")
   }

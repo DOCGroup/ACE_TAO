@@ -10,6 +10,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Mem_Map.h"
 #include "ace/Lib_Find.h"
 #include "ace/OS_NS_string.h"
@@ -261,7 +262,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Now do a memcmp -- the orig file and the second temporary file
   // should be identical.
-  ACE_TEST_ASSERT (ACE_OS::memcmp (temp_mmap2.addr (),
+  ACE_TEST_ASSERT (std::memcmp (temp_mmap2.addr (),
                               mmap.addr (),
                               mmap.size ()) == 0);
 
