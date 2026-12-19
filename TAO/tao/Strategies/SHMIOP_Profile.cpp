@@ -165,8 +165,7 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   if (std::strspn (tmp.in (), "1234567890") == length)
     {
-      this->endpoint_.port_ =
-        static_cast <CORBA::UShort> (std::atoi (tmp.in ()));
+      this->endpoint_.port_ = static_cast <CORBA::UShort> (std::atoi (tmp.in ()));
     }
   else
     {

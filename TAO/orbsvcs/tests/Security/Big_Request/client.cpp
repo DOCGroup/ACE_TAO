@@ -106,9 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       data_output->length ()));
 
           if (data_output->length () != len
-              || std::memcmp (data_input.get_buffer (),
-                                 data_output->get_buffer (),
-                                 len) != 0)
+              || std::memcmp (data_input.get_buffer (), data_output->get_buffer (), len) != 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "ERROR: Received octet sequence does not match "

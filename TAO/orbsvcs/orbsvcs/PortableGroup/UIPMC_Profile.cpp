@@ -291,8 +291,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
         }
     }
 
-  if (std::strspn (string, "0123456789") !=
-      static_cast<size_t> (pos - string))
+  if (std::strspn (string, "0123456789") != static_cast<size_t> (pos - string))
     {
       // Throw an exception if it's not a proper number
       throw CORBA::INV_OBJREF (
@@ -306,8 +305,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   ACE_CString str_group_id (string, pos - string);
 
   // Convert the group_id into numerical form.
-  PortableGroup::ObjectGroupId group_id =
-    std::strtoull (str_group_id.c_str (), nullptr, 10);
+  PortableGroup::ObjectGroupId group_id = std::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version {};
   PortableGroup::ObjectGroupRefVersion ref_version = 0;
@@ -327,8 +325,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
             CORBA::COMPLETED_NO);
         }
 
-      if (std::strspn (string, "0123456789") !=
-          static_cast<size_t> (pos - string))
+      if (std::strspn (string, "0123456789") != static_cast<size_t> (pos - string))
         {
           // Throw an exception if it's not a proper number
           throw CORBA::INV_OBJREF (
@@ -340,8 +337,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
       ACE_CString str_group_ref_ver (string, pos - string);
 
-      ref_version =
-        std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
+      ref_version = std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 
@@ -414,8 +410,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     }
 
   size_t const mcast_addr_len = mcast_addr.length ();
-  if (std::strspn (mcast_addr.c_str (),
-                      ".:0123456789ABCDEFabcdef") != mcast_addr_len)
+  if (std::strspn (mcast_addr.c_str (), ".:0123456789ABCDEFabcdef") != mcast_addr_len)
     {
       // Throw an exception if it's not a proper IPv4/IPv6 address
       throw CORBA::INV_OBJREF (

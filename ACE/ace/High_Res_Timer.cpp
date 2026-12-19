@@ -106,9 +106,7 @@ ACE_High_Res_Timer::get_cpuinfo ()
             {
               // If this is an Alpha chip, then the BogoMips rating is
               // usable...
-              if (std::strncmp (arg,
-                                   "Alpha",
-                                   5) == 0)
+              if (std::strncmp (arg, "Alpha", 5) == 0)
                 {
                   supported = true;
                 }

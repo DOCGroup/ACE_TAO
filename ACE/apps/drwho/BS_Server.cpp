@@ -79,9 +79,7 @@ BS_Server::insert (char const *key_name, int max_len)
         {
           mid = (hi + lo + 1) / 2;
 
-          cmp = std::strncmp (key_name,
-                                 buffer[mid]->get_login (),
-                                 max_len);
+          cmp = std::strncmp (key_name, buffer[mid]->get_login (), max_len);
           if (cmp < 0)
             {
               hi = mid - 1;

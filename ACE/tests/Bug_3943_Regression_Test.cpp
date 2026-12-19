@@ -877,8 +877,8 @@ Svc_Handler::recv_data ()
                     }
 
                   if (std::memcmp(partOfBufferStart,
-                                     &(expectedBuffer[expChar - START_CHAR]),
-                                     partOfBufferEnd - partOfBufferStart) != 0)
+                                  &(expectedBuffer[expChar - START_CHAR]),
+                                  partOfBufferEnd - partOfBufferStart) != 0)
                     {
                       badData = true;
                     }

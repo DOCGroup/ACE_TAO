@@ -111,9 +111,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
 
   // Allow scoped identifiers
   CORBA::Boolean done = false;
-  char const * pos =
-    std::strstr (ident,
-                    double_colon);
+  char const * pos = std::strstr (ident, double_colon);
 
   do
   {

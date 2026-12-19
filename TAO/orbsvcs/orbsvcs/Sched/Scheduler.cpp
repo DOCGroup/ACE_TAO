@@ -218,13 +218,11 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
       (void) std::fprintf (file, "%s, %d\n",
-                              static_cast<char const *> (tmp.entry_point),
-                              info.dependencies[i].number_of_calls);
+                           static_cast<char const *> (tmp.entry_point),
+                           info.dependencies[i].number_of_calls);
     }
 
-  (void) std::fprintf (file, "# end dependencies\n%d\n%d\n\n",
-                          info.priority,
-                          info.preemption_subpriority);
+  (void) std::fprintf (file, "# end dependencies\n%d\n%d\n\n", info.priority, info.preemption_subpriority);
 
 }
 

@@ -36,9 +36,7 @@ bool
 TAO_CORBALOC_Parser::match_prefix (char const *ior_string) const
 {
   // Check if the prefix is 'corbaloc:' and return the result.
-  return (std::strncmp (ior_string,
-                           prefix,
-                           prefix_len) == 0);
+  return (std::strncmp (ior_string, prefix, prefix_len) == 0);
 }
 
 CORBA::Object_ptr

@@ -1087,8 +1087,7 @@ TAO_Notify_Constraint_Visitor::visit_twiddle (ETCL_Binary_Expr *binary)
           TAO_ETCL_Literal_Constraint right;
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
-            (std::strstr (static_cast<char const *> (right),
-                             static_cast<char const *> (left)) != nullptr);
+            (std::strstr (static_cast<char const *> (right), static_cast<char const *> (left)) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }

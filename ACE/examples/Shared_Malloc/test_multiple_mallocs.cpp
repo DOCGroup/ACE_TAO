@@ -72,8 +72,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       ACE_ALLOCATOR_RETURN (data,
                             shmem_request->malloc (std::strlen (request_string) + 1),
                             1);
-      std::strcpy (static_cast<char *> (data),
-                      request_string);
+      std::strcpy (static_cast<char *> (data), request_string);
 
       if (shmem_request->bind ("foo",
                                data) == -1)
@@ -106,8 +105,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       ACE_ALLOCATOR_RETURN (data,
                             shmem_response->malloc (std::strlen (response_string) + 1),
                             1);
-      std::strcpy (static_cast<char *> (data),
-                      response_string);
+      std::strcpy (static_cast<char *> (data), response_string);
 
       if (shmem_response->bind ("foo",
                                 data) == -1)

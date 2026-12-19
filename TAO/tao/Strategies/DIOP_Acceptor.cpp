@@ -685,9 +685,7 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
       unsigned short portno {};
       if (port_separator_loc != nullptr)
         {
-          portno =
-            static_cast<u_short> (std::atoi (port_separator_loc +
-                                                sizeof (':')));
+          portno = static_cast<u_short> (std::atoi (port_separator_loc + sizeof (':')));
         }
       this->default_address_.set_port_number (portno);
 

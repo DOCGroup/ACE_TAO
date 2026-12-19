@@ -516,8 +516,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
             {
               // cgi path next points to an ``absolute'' path
             extra_path_info = uri_string;
-            in_cgi_path =
-              (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
+            in_cgi_path = (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
           }
         else
           {

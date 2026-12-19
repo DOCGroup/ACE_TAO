@@ -120,9 +120,7 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) std::memset (buf,
-                         '\0',
-                         sizeof buf);
+  (void) std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block

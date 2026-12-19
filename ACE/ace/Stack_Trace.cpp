@@ -483,8 +483,7 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbghelp_functions dbg;
   if (!load_dbghelp_library_if_needed (&dbg))
     {
-      std::strcpy (static_cast<char *> (usrarg),
-                      "<error loading dbghelp.dll>");
+      std::strcpy (static_cast<char *> (usrarg), "<error loading dbghelp.dll>");
       if (dbg.hMod)
         {
           FreeLibrary (dbg.hMod);

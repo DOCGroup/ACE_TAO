@@ -27,8 +27,7 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
     }
   else
     {
-      this->min_number_of_threads_ =
-        std::atoi (JAWS_DEFAULT_MIN_THYBRID_THREADS);
+      this->min_number_of_threads_ = std::atoi (JAWS_DEFAULT_MIN_THYBRID_THREADS);
     }
 
   if (this->min_number_of_threads_ <= 0)
@@ -43,8 +42,7 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
     }
   else
     {
-      this->max_number_of_threads_ =
-        std::atoi (JAWS_DEFAULT_MAX_THYBRID_THREADS);
+      this->max_number_of_threads_ = std::atoi (JAWS_DEFAULT_MAX_THYBRID_THREADS);
     }
 
   if (this->max_number_of_threads_ <= 0)

@@ -351,8 +351,7 @@ TAO_IIOP_Endpoint::object_addr_i () const
   if (!this->is_ipv6_decimal_)
     {
       is_ipv4_decimal_ =
-        std::strspn (this->host_.in (), ".0123456789") ==
-                                std::strlen (this->host_.in ());
+        std::strspn (this->host_.in (), ".0123456789") == std::strlen (this->host_.in ());
     }
 
   // If this is *not* an IPv4 decimal address at first try to

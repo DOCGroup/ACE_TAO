@@ -34,8 +34,8 @@ ACE_UNIX_Addr::operator == (ACE_UNIX_Addr const &sap) const
     }
 #endif /* ACE_LINUX */
   return std::strncmp (this->unix_addr_.sun_path + i,
-                          sap.unix_addr_.sun_path + i,
-                          sizeof (this->unix_addr_.sun_path) - 1) == 0;
+                       sap.unix_addr_.sun_path + i,
+                       sizeof (this->unix_addr_.sun_path) - 1) == 0;
 }
 
 /// Compare two addresses for inequality.

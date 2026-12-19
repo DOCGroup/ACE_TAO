@@ -201,8 +201,7 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
       if (std::strspn (tmp.in (), "1234567890") == length_port)
         {
-          this->endpoint_.port_ =
-            static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
+          this->endpoint_.port_ = static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
         }
       else
         {

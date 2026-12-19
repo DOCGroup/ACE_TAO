@@ -161,8 +161,7 @@ peer2 (void *)
                   s_buf));
     }
 
-  std::strcpy (s_buf,
-                  "this is the peer2 response!");
+  std::strcpy (s_buf, "this is the peer2 response!");
 
   if (s_stream.send (s_buf, 30) == -1)
     {

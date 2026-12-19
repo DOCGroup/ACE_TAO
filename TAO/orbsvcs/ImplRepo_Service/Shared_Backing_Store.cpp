@@ -345,8 +345,7 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
         (extra_params[Shared_Backing_Store::REPO_ID].first ==
          this->repo_values_[Shared_Backing_Store::REPO_ID].first))
       {
-        repo_id =
-          std::atoi(extra_params[Shared_Backing_Store::REPO_ID].second.c_str());
+        repo_id = std::atoi(extra_params[Shared_Backing_Store::REPO_ID].second.c_str());
       }
     else
       {

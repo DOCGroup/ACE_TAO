@@ -79,9 +79,7 @@ namespace ACE
             putback = 4;
           }
 
-        std::memmove (this->read_buffer_.get () + (4 - putback),
-                         this->gptr () - putback,
-                         putback * sizeof (char_type));
+        std::memmove (this->read_buffer_.get () + (4 - putback), this->gptr () - putback, putback * sizeof (char_type));
 
         if (this->interceptor_)
           {

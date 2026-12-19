@@ -401,9 +401,7 @@ Counting_Service::handle_input (ACE_HANDLE)
                   this->peer ().get_handle (),
                   buf));
       // Read and return the current value in the file.
-      if (std::strncmp (buf,
-                           "read",
-                           4) == 0)
+      if (std::strncmp (buf, "read", 4) == 0)
         {
           return this->read ();
         }

@@ -114,9 +114,7 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
       return false;
     }
 
-  return (std::memcmp (std::addressof (this->inet_addr_),
-                          &sap.inet_addr_,
-                          this->get_size ()) == 0);
+  return (std::memcmp (std::addressof (this->inet_addr_), &sap.inet_addr_, this->get_size ()) == 0);
 }
 
 bool
@@ -905,8 +903,8 @@ ACE_INET_Addr::get_host_name_i (char hostname[], size_t len) const
 #if defined (ACE_HAS_IPV6)
   if ((this->get_type () == PF_INET6 &&
        0 == std::memcmp (std::addressof (this->inet_addr_.in6_.sin6_addr),
-                            &in6addr_any,
-                            sizeof (this->inet_addr_.in6_.sin6_addr)))
+                         &in6addr_any,
+                         sizeof (this->inet_addr_.in6_.sin6_addr)))
       ||
       (this->get_type () == PF_INET &&
        this->inet_addr_.in4_.sin_addr.s_addr == INADDR_ANY))

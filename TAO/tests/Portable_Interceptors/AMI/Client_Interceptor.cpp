@@ -61,10 +61,7 @@ Echo_Client_Request_Interceptor::send_request (
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || std::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp(magic_cookie, rc->context_data.get_buffer(), magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM();
     }
@@ -81,10 +78,7 @@ Echo_Client_Request_Interceptor::receive_reply (
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || std::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp(magic_cookie, rc->context_data.get_buffer(), magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM();
     }
@@ -101,10 +95,7 @@ Echo_Client_Request_Interceptor::receive_other (
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || std::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp(magic_cookie, rc->context_data.get_buffer(), magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM ();
     }

@@ -308,9 +308,7 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
 
-  std::memset (this->filename_,
-                  0,
-                  sizeof this->filename_);
+  std::memset (this->filename_, 0, sizeof this->filename_);
   if (this->map (handle,
                  len,
                  prot,

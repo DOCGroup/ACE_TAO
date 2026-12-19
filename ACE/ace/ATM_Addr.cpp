@@ -491,9 +491,7 @@ ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
                     & (sap.atm_addr_.atmsap),
                     0));
 #else
-  return std::memcmp (&atm_addr_,
-                         &sap.atm_addr_,
-                         sizeof (ATM_Addr)) == 0;
+  return std::memcmp (&atm_addr_, &sap.atm_addr_, sizeof (ATM_Addr)) == 0;
 #endif /*  ACE_HAS_LINUX_ATM */
 }
 

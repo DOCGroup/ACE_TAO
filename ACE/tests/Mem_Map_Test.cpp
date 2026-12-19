@@ -262,9 +262,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Now do a memcmp -- the orig file and the second temporary file
   // should be identical.
-  ACE_TEST_ASSERT (std::memcmp (temp_mmap2.addr (),
-                              mmap.addr (),
-                              mmap.size ()) == 0);
+  ACE_TEST_ASSERT (std::memcmp (temp_mmap2.addr (), mmap.addr (), mmap.size ()) == 0);
 
   // Delete the test file
   mmap.remove ();
