@@ -42,9 +42,7 @@ TAO_AV_Flow_Protocol_Item::TAO_AV_Flow_Protocol_Item (ACE_CString const &name)
 
 // TAO_AV_Connector_Registry
 
-TAO_AV_Connector_Registry::TAO_AV_Connector_Registry ()
-{
-}
+TAO_AV_Connector_Registry::TAO_AV_Connector_Registry () = default;
 
 int
 TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
@@ -207,9 +205,7 @@ TAO_AV_Connector_Registry::~TAO_AV_Connector_Registry ()
 
 // TAO_AV_Acceptor_Registry
 
-TAO_AV_Acceptor_Registry::TAO_AV_Acceptor_Registry ()
-{
-}
+TAO_AV_Acceptor_Registry::TAO_AV_Acceptor_Registry () = default;
 
 TAO_AV_Acceptor_Registry::~TAO_AV_Acceptor_Registry ()
 {
@@ -501,9 +497,7 @@ TAO_AV_Acceptor_Registry::close_all ()
 
 // TAO_AV_Transport
 
-TAO_AV_Transport::TAO_AV_Transport ()
-{
-}
+TAO_AV_Transport::TAO_AV_Transport () = default;
 
 TAO_AV_Transport::~TAO_AV_Transport () = default;
 
@@ -675,16 +669,12 @@ TAO_AV_Flow_Handler::callback (TAO_AV_Callback *callback)
 }
 
 // TAO_AV_Connector
-TAO_AV_Connector::TAO_AV_Connector ()
-{
-}
+TAO_AV_Connector::TAO_AV_Connector () = default;
 
 TAO_AV_Connector::~TAO_AV_Connector () = default;
 
 // TAO_AV_Acceptor
-TAO_AV_Acceptor::TAO_AV_Acceptor ()
-{
-}
+TAO_AV_Acceptor::TAO_AV_Acceptor () = default;
 
 TAO_AV_Acceptor::~TAO_AV_Acceptor () = default;
 

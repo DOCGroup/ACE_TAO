@@ -16,7 +16,7 @@
 class PMS_Ruser : public PM_Server
 {
 public:
-  PMS_Ruser ();
+  PMS_Ruser () = default;
 
 protected:
   char *handle_protocol_entries (char *bp, Drwho_Node *hp) override;

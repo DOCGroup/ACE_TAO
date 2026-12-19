@@ -13,8 +13,7 @@ namespace ACE
 {
   namespace INet
   {
-    ConnectionKey::ConnectionKey ()
-      {}
+    ConnectionKey::ConnectionKey () = default;
 
     ConnectionKey::~ConnectionKey () = default;
 
@@ -76,10 +75,10 @@ namespace ACE
       }
 
     ConnectionHolder::~ConnectionHolder () = default;
-    ConnectionHolder::ConnectionHolder () {}
+    ConnectionHolder::ConnectionHolder () = default;
 
     ConnectionFactory::~ConnectionFactory () = default;
-    ConnectionFactory::ConnectionFactory () {}
+    ConnectionFactory::ConnectionFactory () = default;
 
     ConnectionCacheValue::ConnectionCacheValue ()
       : state_ (CST_INIT),

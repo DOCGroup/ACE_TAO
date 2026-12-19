@@ -16,7 +16,7 @@
 class PMS_Usr : public PM_Server
 {
 public:
-  PMS_Usr ();
+  PMS_Usr () = default;
 
 protected:
   int encode (char *packet, int &total_bytes) override;

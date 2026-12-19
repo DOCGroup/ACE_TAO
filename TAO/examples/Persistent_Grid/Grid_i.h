@@ -28,6 +28,7 @@ public:
   Grid_Factory_i (Grid_Factory_i const&) = delete;
   Grid_Factory_i (Grid_Factory_i&&) = delete;
   Grid_Factory_i& operator= (Grid_Factory_i&&) = delete;
+  Grid_Factory_i& operator= (Grid_Factory_i const&) = delete;
 
   /// This function creates and returns a @c Grid.
   Grid_ptr make_grid (CORBA::Short,
@@ -54,8 +55,6 @@ private:
 
   /// Hold the pool of name pool_name_
   pool_t *pool_t_ {};
-
-  void operator= (const Grid_Factory_i &);
 };
 
 
