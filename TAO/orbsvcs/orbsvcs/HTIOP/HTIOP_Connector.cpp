@@ -376,7 +376,7 @@ TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 
   char const *protocol[] = { "htiop" };
 
-  size_t slot = ACE_OS::strchr (endpoint, ':') - endpoint;
+  size_t slot = std::strchr (endpoint, ':') - endpoint;
 
   size_t const len0 = std::strlen (protocol[0]);
 

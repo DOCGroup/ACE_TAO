@@ -320,14 +320,14 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   // @ Mostly the address is just a host:port but in case it is
   // host:port#token, remove the #token before this is processed
   // - priyanka
-  address = ACE_OS::strtok (const_cast<char *> (address), "#");
+  address = std::strtok (const_cast<char *> (address), "#");
 
   // In the common scenario, Acceptor is in the server that is
   // outside the firewall. It means the address that is sent to
   // us can be a ACE::HTBP::Outside_Addr which is of the form
   // host:port:token. The last :token has to be taken into
   // consideration.
-  char const *port_separator_loc = ACE_OS::strchr (address, ':');
+  char const *port_separator_loc = std::strchr (address, ':');
 
   char const *specified_hostname {};
   char tmp_host[MAXHOSTNAMELEN + 1];

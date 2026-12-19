@@ -9,6 +9,7 @@
  */
 
 #include "ace/OS_main.h"
+#include <cstdio>
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
@@ -77,8 +78,7 @@ Logger::log (ACE_Log_Record &log_record)
         }
       else
         {
-          ACE_OS::printf ("Recursive Logger callback = %s",
-                          ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
+          std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
         }
     }
   else
@@ -98,8 +98,7 @@ Logger::log (ACE_Log_Record &log_record)
             }
           else
             {
-              ACE_OS::printf ("Recursive Logger callback = %s",
-                              ACE_TEXT_ALWAYS_CHAR (verbose_msg));
+              std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (verbose_msg));
             }
         }
     }

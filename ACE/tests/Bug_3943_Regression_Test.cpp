@@ -11,6 +11,7 @@
 /// @author Brian Johnson <johnsonb@ociweb.com>
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/SOCK_Connector.h"
 #include "ace/LOCK_SOCK_Acceptor.h"
 #include "ace/Acceptor.h"
@@ -875,9 +876,9 @@ Svc_Handler::recv_data ()
                         partOfBufferEnd - partOfBufferStart;
                     }
 
-                  if (ACE_OS::memcmp(partOfBufferStart,
-                                     &(expectedBuffer[expChar - START_CHAR]),
-                                     partOfBufferEnd - partOfBufferStart) != 0)
+                  if (std::memcmp(partOfBufferStart,
+                                  &(expectedBuffer[expChar - START_CHAR]),
+                                  partOfBufferEnd - partOfBufferStart) != 0)
                     {
                       badData = true;
                     }

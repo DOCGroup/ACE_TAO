@@ -10,6 +10,7 @@
 
 
 #include    <string>
+#include <cstdlib>
 #include <cstring>
 #include    <map>
 #include    <algorithm>
@@ -129,7 +130,7 @@ vary_temp (long temp)
       {
         delta = 0;
       }
-    if (ACE_OS::rand() % 2)
+    if (std::rand() % 2)
       {
         delta = -delta;
       }

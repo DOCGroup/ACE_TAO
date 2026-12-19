@@ -34,7 +34,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
     {
       // Extract lookup value (it is followed by '@').
       char const * location {};
-      location = ACE_OS::strchr (data, '@');
+      location = std::strchr (data, '@');
       if (!location)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -51,7 +51,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
       // Extract mcast address to be mapped to just extracted lookup
       // value.
       location = nullptr;
-      location = ACE_OS::strchr (data, ' ');
+      location = std::strchr (data, ' ');
       if (location)
         {
           len = location - data;

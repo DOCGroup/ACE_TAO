@@ -1,4 +1,5 @@
 #include "BS_Server.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
@@ -60,7 +61,7 @@ BS_Server::insert (char const *key_name, int max_len)
   Protocol_Record **buffer = this->sorted_record_;
 
   // First check the cache...
-  if (ACE_OS::strncmp (last_lookup, key_name, max_len) == 0)
+  if (std::strncmp (last_lookup, key_name, max_len) == 0)
     {
       if (result == 0)
         return 0;
@@ -68,7 +69,7 @@ BS_Server::insert (char const *key_name, int max_len)
   else
     {
       // Store this away in the cache for the next iteration.
-      ACE_OS::strncpy (last_lookup, key_name, max_len);
+      std::strncpy (last_lookup, key_name, max_len);
 
       int hi = this->count_ - 1;
       int lo = 0;
@@ -78,9 +79,7 @@ BS_Server::insert (char const *key_name, int max_len)
         {
           mid = (hi + lo + 1) / 2;
 
-          cmp = ACE_OS::strncmp (key_name,
-                                 buffer[mid]->get_login (),
-                                 max_len);
+          cmp = std::strncmp (key_name, buffer[mid]->get_login (), max_len);
           if (cmp < 0)
             {
               hi = mid - 1;
@@ -93,7 +92,7 @@ BS_Server::insert (char const *key_name, int max_len)
 
       // This line is very subtle... ;-)
       if (!(cmp == 0
-            || ACE_OS::strncmp (key_name, buffer[--mid]->get_login (), max_len) == 0))
+            || std::strncmp (key_name, buffer[--mid]->get_login (), max_len) == 0))
         {
           result = 0;
           return nullptr;

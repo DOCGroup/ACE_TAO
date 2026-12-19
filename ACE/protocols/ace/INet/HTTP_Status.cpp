@@ -1,4 +1,5 @@
 #include "ace/INet/HTTP_Status.h"
+#include <cstdlib>
 #include "ace/INet/HeaderBase.h"
 #include "ace/OS_NS_stdlib.h"
 
@@ -84,7 +85,7 @@ namespace ACE
 
     void Status::set_status(ACE_CString const& status)
       {
-        Code const istat = static_cast<Code> (ACE_OS::atoi (status.c_str ()));
+        Code const istat = static_cast<Code> (std::atoi (status.c_str ()));
         if (istat == HTTP_NONE || get_reason (istat) == HTTP_REASON_UNKNOWN)
           {
             this->code_ = INVALID;

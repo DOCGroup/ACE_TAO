@@ -1,5 +1,6 @@
 // ACE_HTBP_Filter.cpp
 #include "ace/Log_Msg.h"
+#include <cstdlib>
 #include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "HTBP_Session.h"
@@ -145,13 +146,13 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     }
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
+  char *tpos = std::strstr(start,token.c_str());
+  char *nl = std::strchr (start,'\n');
   if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol(tpos,nullptr,10));
       start = nl+1;
     }
 
@@ -227,13 +228,13 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
 
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
+  char *tpos = std::strstr(start,token.c_str());
+  char *nl = std::strchr (start,'\n');
   if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol(tpos,nullptr,10));
       start = nl+1;
     }
 

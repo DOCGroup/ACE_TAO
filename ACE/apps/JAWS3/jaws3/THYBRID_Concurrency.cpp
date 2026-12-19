@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdlib.h"
+#include <cstdlib>
 #include "ace/Message_Block.h"
 
 #ifndef JAWS_BUILD_DLL
@@ -22,12 +23,11 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   value = JAWS_Options::instance ()->getenv ("JAWS_MIN_THYBRID_THREADS");
   if (value != nullptr)
     {
-      this->min_number_of_threads_ = ACE_OS::atoi (value);
+      this->min_number_of_threads_ = std::atoi (value);
     }
   else
     {
-      this->min_number_of_threads_ =
-        ACE_OS::atoi (JAWS_DEFAULT_MIN_THYBRID_THREADS);
+      this->min_number_of_threads_ = std::atoi (JAWS_DEFAULT_MIN_THYBRID_THREADS);
     }
 
   if (this->min_number_of_threads_ <= 0)
@@ -38,12 +38,11 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   value = JAWS_Options::instance ()->getenv ("JAWS_MAX_THYBRID_THREADS");
   if (value != nullptr)
     {
-      this->max_number_of_threads_ = ACE_OS::atoi (value);
+      this->max_number_of_threads_ = std::atoi (value);
     }
   else
     {
-      this->max_number_of_threads_ =
-        ACE_OS::atoi (JAWS_DEFAULT_MAX_THYBRID_THREADS);
+      this->max_number_of_threads_ = std::atoi (JAWS_DEFAULT_MAX_THYBRID_THREADS);
     }
 
   if (this->max_number_of_threads_ <= 0)

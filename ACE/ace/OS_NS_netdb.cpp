@@ -52,7 +52,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
     LANA_ENUM   lenum;
     unsigned char result;
 
-    ACE_OS::memset (&ncb, 0, sizeof(ncb));
+    std::memset (&ncb, 0, sizeof(ncb));
     ncb.ncb_command = NCBENUM;
     ncb.ncb_buffer  = reinterpret_cast<unsigned char*> (&lenum);
     ncb.ncb_length  = sizeof(lenum);
@@ -61,7 +61,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
     for(int i = 0; i < lenum.length; i++)
       {
-        ACE_OS::memset (&ncb, 0, sizeof(ncb));
+        std::memset (&ncb, 0, sizeof(ncb));
         ncb.ncb_command  = NCBRESET;
         ncb.ncb_lana_num = lenum.lana [i];
 
@@ -74,8 +74,8 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
         }
 
         ADAPTERSTAT adapter;
-        ACE_OS::memset (&ncb, 0, sizeof (ncb));
-        ACE_OS::strcpy (reinterpret_cast<char*> (ncb.ncb_callname), "*");
+        std::memset (&ncb, 0, sizeof (ncb));
+        std::strcpy (reinterpret_cast<char*> (ncb.ncb_callname), "*");
         ncb.ncb_command     = NCBASTAT;
         ncb.ncb_lana_num    = lenum.lana[i];
         ncb.ncb_buffer      = reinterpret_cast<unsigned char*> (&adapter);
@@ -124,7 +124,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
     }
 
   struct ifreq ifr;
-  ACE_OS::strcpy (ifr.ifr_name, p_if->ifa_name);
+  std::strcpy (ifr.ifr_name, p_if->ifa_name);
   ::freeifaddrs (ifap);
 
   ACE_HANDLE handle =
@@ -468,7 +468,7 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
       return EAI_OVERFLOW;
     }
 
-  ACE_OS::strcpy (host, hp->h_name);
+  std::strcpy (host, hp->h_name);
   return 0;
 }
 #endif /* ACE_LACKS_GETNAMEINFO */

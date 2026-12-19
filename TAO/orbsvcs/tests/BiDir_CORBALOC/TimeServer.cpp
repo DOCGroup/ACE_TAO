@@ -1,4 +1,5 @@
 #include "TimeModuleS.h"
+#include <cstdlib>
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
@@ -39,7 +40,7 @@ TimeModule::TimeOfDay Time_impl::get_gmt ()
 void
 Time_impl::Shutdown ()
 {
-  ACE_OS::exit (0);
+  std::exit (0);
 }
 
 int

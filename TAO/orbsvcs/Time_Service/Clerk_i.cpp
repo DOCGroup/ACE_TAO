@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "Clerk_i.h"
 #include "tao/debug.h"
 #include "ace/Read_Buffer.h"
@@ -44,7 +45,7 @@ Clerk_i::read_ior (ACE_TCHAR const * filename)
     {
       for (char * str = ACE_OS::strtok (data, "\n");
            str != nullptr;
-           str = ACE_OS::strtok (nullptr, "\n"))
+           str = std::strtok (nullptr, "\n"))
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT("iors -> |%C|\n"),

@@ -125,7 +125,7 @@ TAO_HTTP_Reader::receive_reply ()
   if (peer ().recv_n (buf, MTU, nullptr, &num_recvd) >= 0)
     {
       //Make sure that response type is 200 OK
-      if (ACE_OS::strstr (buf,"200 OK") == nullptr)
+      if (std::strstr (buf,"200 OK") == nullptr)
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
                               "TAO (%P|%t) - HTTP_Reader::receive_reply, Response is not 200 OK\n" ), -1);

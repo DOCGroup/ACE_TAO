@@ -524,7 +524,7 @@ ACE::strsplit_r (char *str,
 
   if (next_start != nullptr)
     {
-      char *tok_loc = ACE_OS::strstr (next_start, token);
+      char *tok_loc = std::strstr (next_start, token);
 
       if (tok_loc != nullptr)
         {

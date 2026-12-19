@@ -1,4 +1,5 @@
 #include "tao/Transport.h"
+#include <cstring>
 #include <memory>
 
 #include "tao/LF_Follower.h"
@@ -2130,9 +2131,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) ACE_OS::memset (buf,
-                         '\0',
-                         sizeof buf);
+  (void) std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block

@@ -9,6 +9,7 @@
 
 #if !defined (_DRIVER_CPP_)
 #define _DRIVER_CPP_
+#include <cstdio>
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -47,8 +48,8 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::get_next_request ()
 
   this->display_menu ();
 
-  ACE_OS::printf ("please enter your choice: ");
-  ACE_OS::fflush (stdout);
+  std::printf ("please enter your choice: ");
+  std::fflush (stdout);
 
   // reads input from the user
   if (this->read_input (buf, sizeof buf) <= 0)

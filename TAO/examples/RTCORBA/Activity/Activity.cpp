@@ -1,4 +1,5 @@
 #include "Activity.h"
+#include <cstdio>
 #include "Thread_Task.h"
 #include "Job_i.h"
 #include "POA_Holder.h"
@@ -368,9 +369,9 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
                         "Unable to open %s for writing: %p\n",
                         current_arg));
 
-          ACE_OS::fprintf (file, "ignore");
+          std::fprintf (file, "ignore");
 
-          ACE_OS::fclose (file);
+          std::fclose (file);
 
           arg_shifter.consume_arg ();
         }

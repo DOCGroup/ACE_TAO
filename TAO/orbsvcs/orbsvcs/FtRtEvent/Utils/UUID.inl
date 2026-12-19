@@ -25,7 +25,7 @@ UUID::UUID(unsigned char const* id)
 ACE_INLINE
 bool UUID::operator == (UUID const &other) const
 {
-  return ACE_OS::memcmp(this->rep_.uuid, other.rep_.uuid, BINARY_LENGTH) == 0;
+  return std::memcmp(this->rep_.uuid, other.rep_.uuid, BINARY_LENGTH) == 0;
 }
 
 ACE_INLINE

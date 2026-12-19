@@ -64,8 +64,8 @@ TAO_Notify_EventType::recompute_hash ()
   // values or something, but fix this code!
   //
   char buffer[BUFSIZ];
-  ACE_OS::strcpy (buffer, this->event_type_.domain_name.in ());
-  ACE_OS::strcat (buffer, this->event_type_.type_name.in ());
+  std::strcpy (buffer, this->event_type_.domain_name.in ());
+  std::strcat (buffer, this->event_type_.type_name.in ());
 
   this->hash_value_ =  ACE::hash_pjw (buffer);
 }

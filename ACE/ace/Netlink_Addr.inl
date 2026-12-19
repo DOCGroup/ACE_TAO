@@ -18,7 +18,7 @@ ACE_INLINE void ACE_Netlink_Addr::set(int pid, int gid)
 
 ACE_INLINE void ACE_Netlink_Addr::reset ()
 {
-  ACE_OS::memset (&this->nl_, 0, sizeof (this->nl_));
+  std::memset (&this->nl_, 0, sizeof (this->nl_));
   this->nl_.nl_family = AF_NETLINK;
 }
 

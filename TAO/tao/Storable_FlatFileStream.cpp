@@ -5,6 +5,7 @@
  */
 
 #include "tao/Storable_FlatFileStream.h"
+#include <cstdio>
 #include <cstring>
 
 #include "ace/OS_NS_unistd.h"
@@ -186,7 +187,7 @@ TAO::Storable_FlatFileStream::open()
     {
       flags = O_WRONLY, fdmode = "w";
     }
-  if( ACE_OS::strchr(mode_.c_str(), 'c') )
+  if( std::strchr(mode_.c_str(), 'c') )
     {
       flags |= O_CREAT;
     }
@@ -423,7 +424,7 @@ TAO::Storable_FlatFileStream::sync ()
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
 {
-  int const n = ACE_OS::fprintf(this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
+  int const n = std::fprintf(this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -458,9 +459,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
     int const strSize = bufSize + 1; // Account for newline
     std::unique_ptr<char[]> str_array (new char[strSize]);
     str_array[0] = '\0';
-    if (ACE_OS::fgets (str_array.get (),
-                       strSize,
-                       this->fl_) == nullptr
+    if (std::fgets (str_array.get (), strSize, this->fl_) == nullptr
         && bufSize != 0)
       {
         this->throw_on_read_error (badbit);
@@ -474,8 +473,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_UINT32 i)
 {
-  int const n =
-    ACE_OS::fprintf (this->fl_, ACE_UINT32_FORMAT_SPECIFIER_ASCII "\n", i);
+  int const n = std::fprintf (this->fl_, ACE_UINT32_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -496,8 +494,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_UINT32 &i)
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_UINT64 i)
 {
-  int const n =
-    ACE_OS::fprintf (this->fl_, ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n", i);
+  int const n = std::fprintf (this->fl_, ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -518,8 +515,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_UINT64 &i)
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_INT32 i)
 {
-  int const n =
-    ACE_OS::fprintf (this->fl_, ACE_INT32_FORMAT_SPECIFIER_ASCII "\n", i);
+  int const n = std::fprintf (this->fl_, ACE_INT32_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -540,8 +536,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_INT32 &i)
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_INT64 i)
 {
-  int const n =
-    ACE_OS::fprintf (this->fl_, ACE_INT64_FORMAT_SPECIFIER_ASCII "\n", i);
+  int const n = std::fprintf (this->fl_, ACE_INT64_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -784,7 +779,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
         {
           continue;
         }
-      if (len >= match &&ACE_OS::strstr (dir, ent->mnt_dir) == dir)
+      if (len >= match &&std::strstr (dir, ent->mnt_dir) == dir)
         {
           match = len;
           ret = (ACE_OS::strcasecmp (ent->mnt_type, "nfs") == 0);

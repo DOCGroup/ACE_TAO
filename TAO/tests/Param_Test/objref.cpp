@@ -72,7 +72,7 @@ Test_ObjRef::init_parameters (Param_Test_ptr objref)
 
   try
     {
-      ACE_OS::strcpy (msg_str, "make_cofee");
+      std::strcpy (msg_str, "make_cofee");
 
       // first get a Coffee object
       this->in_ = objref->make_coffee ();
@@ -82,7 +82,7 @@ Test_ObjRef::init_parameters (Param_Test_ptr objref)
       desc.name = Coffee_Flavor [index];
 
       // set the attribute of the object
-      ACE_OS::strcpy (msg_str, "set coffee attribute");
+      std::strcpy (msg_str, "set coffee attribute");
       this->in_->description (desc); // set the attribute for the in object
 
       this->inout_ = Coffee::_nil ();
