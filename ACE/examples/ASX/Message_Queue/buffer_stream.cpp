@@ -11,6 +11,7 @@
 #include <memory>
 #include "ace/OS_NS_string.h"
 #include <cstring>
+#include <iterator>
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -270,10 +271,10 @@ Filter::put (ACE_Message_Block *mb,
     }
   else
     {
-      char buf[BUFSIZ];
+      char buf[BUFSIZ + 1];
 
       // Stash a copy of the buffer away.
-      ACE_OS::strncpy (buf, mb->rd_ptr (), sizeof buf);
+      ACE_OS::strsncpy (buf, mb->rd_ptr (), std::size (buf));
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).
@@ -283,7 +284,7 @@ Filter::put (ACE_Message_Block *mb,
 
       // Prepend the line count in front of the buffer.
       ACE_OS::sprintf (mb->rd_ptr (),
-                       ACE_SIZE_T_FORMAT_SPECIFIER
+                       ACE_SIZE_T_FORMAT_SPECIFIER_ASCII
                        ": %s",
                        this->count_++,
                        buf);
