@@ -21,7 +21,7 @@ protected:
   int decode (char *packet, int &total_bytes) override;
 
 public:
-  PMC_All ();
+  PMC_All () = default;
   void process () override;
 };
 

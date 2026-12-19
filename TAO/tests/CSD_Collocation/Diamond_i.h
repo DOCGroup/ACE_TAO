@@ -10,7 +10,7 @@
 class Top_i : public POA_Diamond::Top
 {
 public:
-  Top_i ();
+  Top_i () = default;
   ~Top_i () override;
 
   /// Returns the shape of this object.
@@ -33,7 +33,7 @@ public:
 class Right_i : public POA_Diamond::Right
 {
 public:
-  Right_i ();
+  Right_i () = default;
   ~Right_i () override;
 
   /// Returns the shape of this object.
@@ -49,7 +49,7 @@ public:
 class Buttom_i : public POA_Diamond::Buttom
 {
 public:
-  Buttom_i ();
+  Buttom_i () = default;
   ~Buttom_i () override;
 
   /// Returns the shape of this object.

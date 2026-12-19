@@ -484,11 +484,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
 
       ACE_Event_Handler_var const safe_handler (handler);
 
-      long timer_id =
-        reactor->schedule_timer (handler,
-                                 one_second_timeout,
-                                 one_second,
-                                 one_second);
+      long const timer_id = reactor->schedule_timer (handler, one_second_timeout, one_second, one_second);
       if (timer_id == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -837,11 +833,7 @@ simple_event_handler (ACE_Reactor *reactor)
         new Simple_Event_Handler (events,
                                   1);
 
-      long timer_id =
-        reactor->schedule_timer (handler,
-                                 one_second_timeout,
-                                 one_second,
-                                 one_second);
+      long const timer_id = reactor->schedule_timer (handler, one_second_timeout, one_second, one_second);
       if (timer_id == -1)
         {
           ACE_ERROR ((LM_ERROR,

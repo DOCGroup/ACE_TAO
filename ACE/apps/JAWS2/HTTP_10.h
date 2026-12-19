@@ -17,7 +17,7 @@ class JAWS_HTTP_10_Request;
 class JAWS_HTTP_10_Read_Task : public JAWS_Pipeline_Handler
 {
 public:
-  JAWS_HTTP_10_Read_Task ();
+  JAWS_HTTP_10_Read_Task () = default;
   ~JAWS_HTTP_10_Read_Task () override;
 
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override;
@@ -30,7 +30,7 @@ private:
 class JAWS_HTTP_10_Parse_Task : public JAWS_Pipeline_Handler
 {
 public:
-  JAWS_HTTP_10_Parse_Task ();
+  JAWS_HTTP_10_Parse_Task () = default;
   ~JAWS_HTTP_10_Parse_Task () override;
 
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override;
@@ -41,7 +41,7 @@ public:
 class JAWS_HTTP_10_Write_Task : public JAWS_Pipeline_Handler
 {
 public:
-  JAWS_HTTP_10_Write_Task ();
+  JAWS_HTTP_10_Write_Task () = default;
   ~JAWS_HTTP_10_Write_Task () override;
 
   int handle_put (JAWS_Data_Block *data, ACE_Time_Value *tv) override;

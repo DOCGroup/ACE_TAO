@@ -121,7 +121,7 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
   ACE_CString command_line = ACEXML_escape_cstring (info.cmdline);
   ACE_CString wdir = ACEXML_escape_cstring (info.dir);
   ACE_CString partial_ior = ACEXML_escape_cstring (info.partial_ior);
-  ACE_CString ior = ACEXML_escape_cstring (info.ior);
+  ACE_CString const ior = ACEXML_escape_cstring (info.ior);
   ACE_CString amodestr =
     ImR_Utils::activationModeToString (info.activation_mode_);
 

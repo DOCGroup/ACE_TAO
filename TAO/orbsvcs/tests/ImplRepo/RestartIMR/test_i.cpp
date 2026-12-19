@@ -11,8 +11,6 @@ char * Test_Dummy_i::getMessage ()
    return CORBA::string_dup("Test::Dummy---->Hello World");
 }
 
-Test_Time_i::Test_Time_i () = default;
-
 Test_Time_i::~Test_Time_i () = default;
 
 ::CORBA::Long Test_Time_i::current_time ()
@@ -27,4 +25,3 @@ void Test_Time_i::shutdown ()
               "%s\n",
               "Time_i is shutting down"));
 }
-

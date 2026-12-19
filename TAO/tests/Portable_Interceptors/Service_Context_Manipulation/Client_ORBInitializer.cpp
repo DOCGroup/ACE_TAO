@@ -1,8 +1,6 @@
 #include "Client_ORBInitializer.h"
 #include "client_interceptor.h"
 
-Client_ORBInitializer::Client_ORBInitializer () = default;
-
 void
 Client_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
@@ -29,4 +27,3 @@ Client_ORBInitializer::post_init (
 
   info->add_client_request_interceptor (client_interceptor.in ());
 }
-
