@@ -7,6 +7,7 @@
 // We need this to be able to check for ACE_HAS_ICMP_SUPPORT
 #include "ace/config-all.h"
 #include <cstring>
+#include <iterator>
 #include "test_config.h"
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1) && \
@@ -988,9 +989,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'b':     // ip-address of the interface to bind to
-          ACE_OS::strncpy (local_ip_to_bind,
-                           ACE_TEXT_ALWAYS_CHAR (get_opt.optarg),
-                           sizeof local_ip_to_bind);
+          if (ACE_OS::strlen (get_opt.optarg) >= std::size (local_ip_to_bind))
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("-b address is too long\n")), -1);
+            }
+          ACE_OS::strsncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
 
           if (!ACE_OS::strlen (local_ip_to_bind) ||
               b_temp_addr.set ((u_short)0, local_ip_to_bind) != 0)

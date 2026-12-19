@@ -46,18 +46,16 @@ string normalizePath (string const &dir, char delim, bool toLower)
       return string ();
     }
 
-  char buffer[PATH_MAX + 2] {};
+  string buffer;
 
   string::size_type i = 0;
 
-  for (; ACE_OS::ace_isspace (dir[i]); i++)
+  for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); i++)
     {
       // No action.
     }
 
   string::size_type const begin = i;
-
-  int j {};
 
   for (; i < dir.size (); i++)
     {
@@ -70,7 +68,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
           // Convert to proper delim
           else
             {
-              buffer[j] = delim; j++;
+              buffer.push_back (delim);
             }
         }
       else if (dir[i] == '.')
@@ -80,9 +78,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy( buffer, curDir.c_str (), sizeof (buffer));
-                  j = curDir.length();
+                  buffer = getWorkingPath ();
                 }
               else
                 {
@@ -94,40 +90,27 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy (buffer, curDir.c_str (), sizeof( buffer));
-                  j = curDir.length();
+                  buffer = getWorkingPath ();
                 }
 
-              int k = j;
-
-              for (; buffer[k] != delim; k--)
+              string::size_type k = buffer.find_last_of (delim);
+              if (k != string::npos && k != 0)
                 {
-                  // No action.
+                  k = buffer.find_last_of (delim, k - 1);
                 }
-
-              k--;
-
-              for (; buffer[k] != delim; k--)
-                {
-                  // No action.
-                }
-
-              j = (k + 1);
+              buffer.resize (k == string::npos ? 0 : k + 1);
               i += 2;
             }
           else
             {
               if (toLower)
                 {
-                  buffer[j] = ACE_OS::ace_tolower (dir[i]);
+                  buffer.push_back (ACE_OS::ace_tolower (dir[i]));
                 }
               else
                 {
-                  buffer[j] = dir[i];
+                  buffer.push_back (dir[i]);
                 }
-
-              j++;
             }
         }
       // normal character
@@ -135,24 +118,21 @@ string normalizePath (string const &dir, char delim, bool toLower)
         {
           if (toLower)
             {
-              buffer[j] = ACE_OS::ace_tolower (dir[i]);
+              buffer.push_back (ACE_OS::ace_tolower (dir[i]));
             }
           else
             {
-              buffer[j] = dir[i];
+              buffer.push_back (dir[i]);
             }
-
-          j++;
         }
     }
 
-  if (buffer[j - 1] == delim)
+  if (!buffer.empty () && buffer.back () == delim)
     {
-      j--;
+      buffer.pop_back ();
     }
 
-  buffer[j] ='\0';
-  return string(buffer);
+  return buffer;
 }
 
 TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
