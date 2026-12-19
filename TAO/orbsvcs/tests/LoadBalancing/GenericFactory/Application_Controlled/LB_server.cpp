@@ -139,7 +139,7 @@ LB_server::create_object_group ()
 {
   try
     {
-      char const *repository_id = "IDL:Test/Basic:1.0";
+      char const * const repository_id = "IDL:Test/Basic:1.0";
 
       if (this->parse_args (argc_, argv_) != 0)
                     return -1;

@@ -22,7 +22,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Options is a singleton
-  Options *options = Options::instance ();
+  Options * const options = Options::instance ();
   options->parse_args (argc, argv);
 
   // Explain what is going to happen
@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-      int total = options->length_ + options->offset_;
+      int const total = options->length_ + options->offset_;
       ACE_Message_Block mb (total);
 
       // Open the file to be sent

@@ -4,9 +4,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_Peer::TAO_Notify_Peer ()
-{
-}
+TAO_Notify_Peer::TAO_Notify_Peer () = default;
 
 TAO_Notify_Peer::~TAO_Notify_Peer () = default;
 

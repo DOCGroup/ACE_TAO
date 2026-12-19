@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      char const *orb_name = "";
+      char const * const orb_name = "";
       CORBA::ORB_var orb_ptr =
         CORBA::ORB_init (argc, argv, orb_name);
 

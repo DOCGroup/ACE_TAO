@@ -736,10 +736,6 @@ LoggingWorker::end ()
     }
 }
 
-Worker::Worker ()
-{
-}
-
 void
 Worker::orb (CORBA::ORB_ptr orb)
 {
@@ -809,4 +805,3 @@ ACE_STATIC_SVC_REQUIRE(TAO_MonitorAndControl)
 #if defined (TAO_AS_STATIC_LIBS)
 ACE_STATIC_SVC_REQUIRE(ACE_Logging_Strategy)
 #endif
-

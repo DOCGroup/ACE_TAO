@@ -75,7 +75,7 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   char buf[BUFSIZ];
   ACE_INET_Addr from_addr;
 
-  ssize_t n = this->endpoint_.recv (buf, sizeof buf, from_addr);
+  ssize_t const n = this->endpoint_.recv (buf, sizeof buf, from_addr);
 
   if (n == -1)
     {

@@ -28,7 +28,7 @@ void Temperature_Monitor2::record_temperature (float temp)
 // Listing 2 code/ch21
 void Temperature_Monitor2::record_history (float temp)
 {
-  int now = static_cast<int> (ACE_OS::time ());
+  int const now = static_cast<int> (ACE_OS::time ());
   this->shared_context_.rebind ("lastUpdate", now);
 
   Name_Binding_Ptr counter
@@ -87,7 +87,7 @@ void Temperature_Monitor2::record_failure ()
   Name_Binding_Ptr lastReset (this->naming_context_.fetch ("lastReset"));
   Name_Binding_Ptr resetCount (this->naming_context_.fetch ("resetCount"));
 
-  int now = static_cast<int> (ACE_OS::time ());
+  int const now = static_cast<int> (ACE_OS::time ());
 
   int lastFailureTime;
   int lastResetTime {};

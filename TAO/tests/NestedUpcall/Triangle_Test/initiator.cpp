@@ -31,7 +31,7 @@ int
 Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle = ACE_OS::open (filename,0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename,0);
 
   if (f_handle == ACE_INVALID_HANDLE)
     {
@@ -279,8 +279,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Initiator_Server initiator_Server;
 
-      int retval =
-        initiator_Server.init (argc, argv);
+      int const retval = initiator_Server.init (argc, argv);
 
       if (retval == -1)
       {

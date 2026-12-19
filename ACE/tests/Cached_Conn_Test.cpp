@@ -165,8 +165,7 @@ cached_connect (STRATEGY_CONNECTOR &con,
   // Perform a blocking connect to the server using the Strategy
   // Connector with a connection caching strategy.
   Svc_Handler *svc_handler {};
-  int result = con.connect (svc_handler,
-                            remote_addr);
+  int const result = con.connect (svc_handler, remote_addr);
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -189,8 +188,7 @@ server (ACCEPTOR *acceptor)
   // Create a new <Svc_Handler> to consume the data.
   Svc_Handler svc_handler;
 
-  int result = acceptor->accept (&svc_handler,
-                                 &cli_addr);
+  int const result = acceptor->accept (&svc_handler, &cli_addr);
   if (result == -1)
     {
       return -1;

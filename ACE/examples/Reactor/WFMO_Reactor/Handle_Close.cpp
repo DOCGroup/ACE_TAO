@@ -38,9 +38,7 @@ write_to_pipe (ACE_Pipe &pipe)
   char const *data = "hello";
   size_t const len = std::strlen (data);
 
-  ssize_t result = ACE::send (pipe.write_handle (),
-                              data,
-                              len);
+  ssize_t const result = ACE::send (pipe.write_handle (), data, len);
   ACE_TEST_ASSERT (static_cast<size_t> (result) == len);
 }
 
@@ -165,9 +163,7 @@ public:
                                              ACE_Reactor::ADD_MASK);
     ACE_TEST_ASSERT (result != -1);
 
-    ACE_Reactor_Mask old_masks =
-      ACE_Event_Handler::WRITE_MASK |
-      ACE_Event_Handler::EXCEPT_MASK;
+    ACE_Reactor_Mask const old_masks = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::EXCEPT_MASK;
 
     ACE_TEST_ASSERT (old_masks ==
                 static_cast<ACE_Reactor_Mask> (result));
@@ -178,7 +174,7 @@ public:
                                          ACE_Reactor::GET_MASK);
     ACE_TEST_ASSERT (result != -1);
 
-    ACE_Reactor_Mask current_masks =
+    ACE_Reactor_Mask const current_masks =
       ACE_Event_Handler::READ_MASK |
       ACE_Event_Handler::WRITE_MASK |
       ACE_Event_Handler::EXCEPT_MASK;
@@ -187,7 +183,7 @@ public:
                 static_cast<ACE_Reactor_Mask> (result));
 
     // Remove for writing
-    ACE_Reactor_Mask mask = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::DONT_CALL;
+    ACE_Reactor_Mask const mask = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::DONT_CALL;
     result = this->reactor ()->remove_handler (this,
                                                mask);
     ACE_TEST_ASSERT (result == 0);

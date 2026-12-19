@@ -54,7 +54,7 @@ ACE_Intrusive_List<T>::push_front (T *node)
 template<class T> T *
 ACE_Intrusive_List<T>::pop_front ()
 {
-  T *node = this->head_;
+  T * const node = this->head_;
   if (node != nullptr)
     {
       this->unsafe_remove (node);
@@ -65,7 +65,7 @@ ACE_Intrusive_List<T>::pop_front ()
 template<class T> T *
 ACE_Intrusive_List<T>::pop_back ()
 {
-  T *node = this->tail_;
+  T * const node = this->tail_;
   if (node != nullptr)
     {
       this->unsafe_remove (node);

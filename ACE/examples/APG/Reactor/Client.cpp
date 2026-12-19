@@ -58,8 +58,7 @@ int Client::handle_timeout (ACE_Time_Value const &, void const *)
 
   ACE_Message_Block *mb = nullptr;
   ACE_NEW_RETURN (mb, ACE_Message_Block (128), -1);
-  int nbytes = ACE_OS::sprintf
-    (mb->wr_ptr (), "Iteration %d\n", this->iterations_);
+  int const nbytes = ACE_OS::sprintf (mb->wr_ptr (), "Iteration %d\n", this->iterations_);
   ACE_ASSERT (nbytes > 0);
   mb->wr_ptr (static_cast<size_t> (nbytes));
   this->putq (mb);
@@ -74,8 +73,7 @@ int Client::handle_output (ACE_HANDLE)
   ACE_Time_Value nowait (ACE_OS::gettimeofday ());
   while (-1 != this->getq (mb, &nowait))
     {
-      ssize_t send_cnt =
-        this->peer ().send (mb->rd_ptr (), mb->length ());
+      ssize_t const send_cnt = this->peer ().send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
         {
           ACE_ERROR ((LM_ERROR,

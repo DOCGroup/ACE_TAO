@@ -31,6 +31,8 @@ class TAO_Export TAO_Base_Transport_Property
   : public TAO_Transport_Descriptor_Interface
 {
 public:
+  TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property const &) = delete;
+  TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property &&) = delete;
   TAO_Base_Transport_Property () = default;
   TAO_Base_Transport_Property (TAO_Endpoint *endpoint,
                                CORBA::Boolean flag = false);

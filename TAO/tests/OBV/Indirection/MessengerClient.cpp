@@ -17,7 +17,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     ConfigValueFactory::register_new_factory(* orb.in());
 
     CORBA::Object_var obj = orb->string_to_object(server_ior);
-    ValueServer_var tst = ValueServer::_narrow(obj.in());
+    ValueServer_var const tst = ValueServer::_narrow(obj.in());
     ACE_ASSERT(! CORBA::is_nil(tst.in()));
 
     // invoke operations and print the results

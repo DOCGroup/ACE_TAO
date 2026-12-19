@@ -58,7 +58,7 @@ ClientApp::client_setup ()
 int
 ClientApp::run_engine ()
 {
-  bool result = this->engine_->execute(this->num_loops_);
+  bool const result = this->engine_->execute(this->num_loops_);
   return result ? 0 : -1;
 }
 
@@ -160,7 +160,7 @@ ClientApp::arg_dependency_checks ()
 int
 ClientApp::set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min)
 {
-  int tmp = ACE_OS::atoi(arg);
+  int const tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {

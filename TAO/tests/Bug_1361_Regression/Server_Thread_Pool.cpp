@@ -37,7 +37,7 @@ Thread_Pool::shutdown ()
 {
   thr_mgr_->cancel_grp (grp_id_);
 
-  int n_threads = nt_.value ();
+  int const n_threads = nt_.value ();
   for (int i = 0; i < n_threads; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,

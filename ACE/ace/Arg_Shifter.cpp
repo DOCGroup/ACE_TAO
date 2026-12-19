@@ -139,7 +139,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::cur_arg_strncasecmp (CHAR_TYPE const *flag)
     }
 
   size_t const flag_length = ACE_OS::strlen (flag);
-  CHAR_TYPE const *arg = this->temp_[this->current_index_];
+  CHAR_TYPE const * const arg = this->temp_[this->current_index_];
 
   if (ACE_OS::strncasecmp (arg, flag, flag_length) != 0)
     {

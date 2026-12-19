@@ -98,7 +98,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   ACE_DEBUG ((LM_DEBUG, "\n Received id %d-%d\n", first_id, last_id));
 
-  int events_length = static_cast<int>(events.length());
+  int const events_length = static_cast<int>(events.length());
 
   CORBA::Long previous_id = first_id;
 

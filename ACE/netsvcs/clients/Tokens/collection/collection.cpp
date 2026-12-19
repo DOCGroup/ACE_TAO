@@ -29,7 +29,7 @@ static int remote = 0;
 static void *
 run_thread (void *vp)
 {
-  ACE_Token_Proxy *collection = (ACE_Token_Proxy *) vp;
+  ACE_Token_Proxy * const collection = (ACE_Token_Proxy *) vp;
 
   int count = iterations;
   while (count--)

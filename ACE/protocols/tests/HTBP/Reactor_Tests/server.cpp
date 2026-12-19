@@ -133,7 +133,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
       ACE::HTBP::Session *session = (*ch)->session();
 
       ACE::HTBP::Stream *stream = new ACE::HTBP::Stream(session);
-      ACE_Event_Handler *handler = session->handler();
+      ACE_Event_Handler * const handler = session->handler();
 
       if (handler == nullptr)
         {
@@ -189,7 +189,7 @@ Stream_Handler::handle_input (ACE_HANDLE h)
               ACE_TEXT (" (%H) read %b:\n%C\n"),
               h, n, buffer));
 
-  char const *tok_loc = ACE_OS::strstr (buffer, "goodbye");
+  char const * const tok_loc = ACE_OS::strstr (buffer, "goodbye");
   if (tok_loc != nullptr)
     {
       this->reactor()->end_event_loop();
@@ -257,7 +257,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   if (notifier_file != nullptr)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
-      char const *msg = "server ready";
+      char const * const msg = "server ready";
       ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
       ACE_OS::fclose (f);
     }

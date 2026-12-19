@@ -4,9 +4,7 @@
 #include "ace/OS_NS_unistd.h"
 
 ACE_INLINE
-Handle_R_Dgram::Handle_R_Dgram ()
-{
-}
+Handle_R_Dgram::Handle_R_Dgram () = default;
 
 ACE_INLINE int
 Handle_R_Dgram::open (ACE_INET_Addr const &r, int async)

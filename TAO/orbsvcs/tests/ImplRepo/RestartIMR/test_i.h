@@ -22,7 +22,7 @@ class  Test_Time_i
   : public virtual POA_Test::Time
 {
 public:
-  Test_Time_i ();
+  Test_Time_i () = default;
 
   virtual ~Test_Time_i ();
 

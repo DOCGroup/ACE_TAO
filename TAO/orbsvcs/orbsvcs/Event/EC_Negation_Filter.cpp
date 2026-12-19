@@ -35,8 +35,7 @@ TAO_EC_Negation_Filter::size () const
 int
 TAO_EC_Negation_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
-  int n =
-    this->child_->filter (event, qos_info);
+  int const n = this->child_->filter (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push (event, qos_info);
@@ -49,8 +48,7 @@ int
 TAO_EC_Negation_Filter::filter_nocopy (RtecEventComm::EventSet& event,
                                    TAO_EC_QOS_Info& qos_info)
 {
-  int n =
-    this->child_->filter_nocopy (event, qos_info);
+  int const n = this->child_->filter_nocopy (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push_nocopy (event, qos_info);

@@ -34,8 +34,7 @@ TAO_HTTP_Parser::parse_string (char const *nior,
   // Skip the prefix, we know it is there because this method in only
   // called if <match_prefix> returns 1.
   ACE_TString ior = ACE_TEXT_CHAR_TO_TCHAR (nior);
-  ACE_TCHAR const *http_url =
-    ior.c_str () + sizeof (::file_prefix) + 1;
+  ACE_TCHAR const * const http_url = ior.c_str () + sizeof (::file_prefix) + 1;
 
   ACE_TCHAR *hostname = nullptr;
   ACE_TCHAR *filename = nullptr;

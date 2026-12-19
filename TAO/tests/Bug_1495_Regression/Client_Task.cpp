@@ -38,7 +38,7 @@ Client_Task::svc ()
           ACE_OS::sleep (1);
         }
 
-      ACE_TString infile = ACE_TString (ACE_TEXT("file://")) + this->input_;
+      ACE_TString const infile = ACE_TString (ACE_TEXT("file://")) + this->input_;
 
       CORBA::Object_var object =
         this->corb_->string_to_object (infile.c_str ());

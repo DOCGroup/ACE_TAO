@@ -531,7 +531,7 @@ TAO_Codeset_Manager_i::get_translator_i (TAO_Codeset_Descriptor& cd,
   for (TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();
        tlist; tlist = tlist->next_)
     {
-      TAO_Codeset_Translator_Factory *fact = tlist->translator_factory_;
+      TAO_Codeset_Translator_Factory * const fact = tlist->translator_factory_;
       if (fact && tcs == fact->tcs ())
       {
         return fact;

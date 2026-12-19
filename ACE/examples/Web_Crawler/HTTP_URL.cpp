@@ -23,7 +23,7 @@ HTTP_URL::HTTP_URL (ACE_URL_Addr const &url_addr,
 ssize_t
 HTTP_URL::send_request ()
 {
-  size_t commandsize =
+  size_t const commandsize =
     ACE_OS::strlen (this->url_addr ().get_path_name ())
     + ACE_OS::strlen (this->url_addr ().get_host_name ())
     + 20 // Extra
@@ -53,7 +53,7 @@ HTTP_URL::send_request ()
                        this->url_addr ().get_host_name ());
 
       // The complete Host header must be sent.
-      ssize_t retval =
+      ssize_t const retval =
         this->stream ().send_n (cmd_ptr.get (),
                                 std::strlen (cmd_ptr.get ()),
                                 const_cast<ACE_Time_Value *>

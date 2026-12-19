@@ -152,7 +152,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
     ACE_Time_Value *val)
 {
   // Narrow to the RT Stub.
-  TAO_RT_Stub *rt_stub = dynamic_cast <TAO_RT_Stub *> (r.stub ());
+  TAO_RT_Stub * const rt_stub = dynamic_cast <TAO_RT_Stub *> (r.stub ());
 
   if (!rt_stub)
   {
@@ -199,8 +199,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   else
     {
       // Get the protocol hooks.
-      TAO_Protocols_Hooks *protocol_hooks =
-        r.stub ()->orb_core ()->get_protocols_hooks ();
+      TAO_Protocols_Hooks * const protocol_hooks = r.stub ()->orb_core ()->get_protocols_hooks ();
 
       if (protocol_hooks != nullptr)
         {

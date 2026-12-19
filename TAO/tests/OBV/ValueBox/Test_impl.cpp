@@ -305,7 +305,7 @@ Test_impl::array_op4 (::StringArray const p1,
       rotate_string (p);
     }
 
-  StringArray_slice *sa = StringArray_alloc ();
+  StringArray_slice * const sa = StringArray_alloc ();
 
   for (i=0; i<array_len; i++)
     {

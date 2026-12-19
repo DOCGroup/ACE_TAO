@@ -188,7 +188,7 @@ public:
           }
 
         // Choose a worker.
-        Worker *worker = choose_worker ();
+        Worker * const worker = choose_worker ();
 
         // Ask the worker to do the job.
         worker->perform (request);
@@ -270,7 +270,7 @@ Manager::shut_down ()
   do
     {
       iter.next (worker_ptr);
-      Worker *worker = (*worker_ptr);
+      Worker * const worker = (*worker_ptr);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Attempting shutdown of %d\n"),
                   thread_id (worker)));
 

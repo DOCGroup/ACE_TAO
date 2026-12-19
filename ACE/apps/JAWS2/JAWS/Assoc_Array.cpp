@@ -55,7 +55,7 @@ JAWS_Assoc_Array<KEY,DATA>::index (KEY const &k)
 template <class KEY, class DATA> DATA *
 JAWS_Assoc_Array<KEY,DATA>::find (KEY const &k)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
   return (i < this->maxsize_) ? this->d_array_[i] : nullptr;
 }
@@ -69,7 +69,7 @@ JAWS_Assoc_Array<KEY,DATA>::find_by_index (int i)
 template <class KEY, class DATA> DATA *
 JAWS_Assoc_Array<KEY,DATA>::insert (KEY const &k, DATA const &d)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
   if (i == this->maxsize_)
     return 0;
@@ -98,7 +98,7 @@ JAWS_Assoc_Array<KEY,DATA>::insert (KEY const &k, DATA const &d)
 template <class KEY, class DATA> int
 JAWS_Assoc_Array<KEY,DATA>::remove (KEY const &k)
 {
-  int i = this->find_i (k);
+  int const i = this->find_i (k);
 
   if (i == this->maxsize_)
     {

@@ -134,8 +134,7 @@ Connection_Manager::add_to_receivers (CosNaming::BindingList &binding_list)
        i++)
     {
       // Get the receiver name from the binding list.
-      ACE_CString receiver_name =
-        binding_list [i].binding_name [0].id.in ();
+      ACE_CString const receiver_name = binding_list [i].binding_name [0].id.in ();
 
       CosNaming::Name name (1);
       name.length (1);
@@ -151,10 +150,7 @@ Connection_Manager::add_to_receivers (CosNaming::BindingList &binding_list)
         AVStreams::MMDevice::_narrow (obj.in ());
 
       // Add this receiver to the receiver map.
-      ACE_CString flowname =
-        this->sender_name_ +
-        "_" +
-        receiver_name;
+      ACE_CString const flowname = this->sender_name_ + "_" + receiver_name;
       this->receivers_.bind (flowname,
                              receiver_device);
     }
@@ -171,8 +167,7 @@ Connection_Manager::connect_to_receivers ()
       // Initialize the QoS
       AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
-      ACE_CString flowname =
-        (*iterator).ext_id_;
+      ACE_CString const flowname = (*iterator).ext_id_;
 
       // Create the forward flow specification to describe the flow.
       TAO_Forward_FlowSpec_Entry sender_entry (flowname.c_str (),
