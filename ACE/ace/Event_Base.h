@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Event_Base
 {
 public:
+  ACE_Event_Base (ACE_Event_Base &&) = delete;
+  ACE_Event_Base &operator= (ACE_Event_Base &&) = delete;
   ACE_Event_Base (const ACE_Event_Base& event) = delete;
   const ACE_Event_Base &operator= (const ACE_Event_Base &rhs) = delete;
   /// Implicitly destroy the event variable.

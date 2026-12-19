@@ -39,6 +39,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Config_ImpExp_Base
 {
 public:
+  ACE_Config_ImpExp_Base (ACE_Config_ImpExp_Base &&) = delete;
+  ACE_Config_ImpExp_Base &operator= (ACE_Config_ImpExp_Base &&) = delete;
   ACE_Config_ImpExp_Base () = delete;
   ACE_Config_ImpExp_Base (const ACE_Config_ImpExp_Base&) = delete;
   ACE_Config_ImpExp_Base& operator= (const ACE_Config_ImpExp_Base&) = delete;

@@ -58,6 +58,8 @@ template <class ACE_LOCK>
 class ACE_Guard
 {
 public:
+  ACE_Guard (ACE_Guard &&) = delete;
+  ACE_Guard &operator= (ACE_Guard &&) = delete;
   ACE_Guard () = delete;
   void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
   ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;

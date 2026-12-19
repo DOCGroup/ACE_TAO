@@ -48,6 +48,8 @@ template <typename CHAR_TYPE>
 class ACE_Arg_Shifter_T
 {
 public:
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
+  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
   ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
   ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T const &) = delete;
   /**

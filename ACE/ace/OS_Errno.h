@@ -39,6 +39,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Errno_Guard
 {
 public:
+  ACE_Errno_Guard (ACE_Errno_Guard &&) = delete;
+  ACE_Errno_Guard &operator= (ACE_Errno_Guard &&) = delete;
   ACE_Errno_Guard (const ACE_Errno_Guard &) = delete;
   ACE_Errno_Guard &operator= (const ACE_Errno_Guard &) = delete;
   ///  Stash the value of @a error into @c error_ and initialize the

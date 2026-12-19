@@ -2023,6 +2023,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_OS_Thread_Mutex_Guard
 {
 public:
+  ACE_OS_Thread_Mutex_Guard (ACE_OS_Thread_Mutex_Guard &&) = delete;
+  ACE_OS_Thread_Mutex_Guard &operator= (ACE_OS_Thread_Mutex_Guard &&) = delete;
   ACE_OS_Thread_Mutex_Guard &operator= (const ACE_OS_Thread_Mutex_Guard &) = delete;
   ACE_OS_Thread_Mutex_Guard (const ACE_OS_Thread_Mutex_Guard &) = delete;
   /// Implicitly and automatically acquire the lock.

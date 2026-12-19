@@ -28,6 +28,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_File_Lock
 {
 public:
+  ACE_File_Lock (ACE_File_Lock &&) = delete;
+  ACE_File_Lock &operator= (ACE_File_Lock &&) = delete;
   void operator= (const ACE_File_Lock &) = delete;
   ACE_File_Lock (const ACE_File_Lock &) = delete;
   /**

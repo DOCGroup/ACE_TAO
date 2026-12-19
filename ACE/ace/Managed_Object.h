@@ -36,6 +36,8 @@ template <class TYPE>
 class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
+  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> &&) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> &&) = delete;
   ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter ();
@@ -92,6 +94,8 @@ template <class TYPE>
 class ACE_Managed_Object
 {
 public:
+  ACE_Managed_Object (ACE_Managed_Object<TYPE> &&) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> &&) = delete;
   ACE_Managed_Object () = delete;
   ACE_Managed_Object (ACE_Managed_Object<TYPE> const &) = delete;
   ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> const &) = delete;

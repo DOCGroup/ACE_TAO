@@ -31,6 +31,8 @@ template <>
 class ACE_Condition<ACE_Null_Mutex>
 {
 public:
+  ACE_Condition (ACE_Condition &&) = delete;
+  ACE_Condition &operator= (ACE_Condition &&) = delete;
   ACE_Condition () = delete;
   void operator= (const ACE_Condition<ACE_Null_Mutex> &) = delete;
   ACE_Condition (const ACE_Condition<ACE_Null_Mutex> &) = delete;

@@ -41,6 +41,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Thread_Mutex
 {
 public:
+  ACE_Thread_Mutex (ACE_Thread_Mutex &&) = delete;
+  ACE_Thread_Mutex &operator= (ACE_Thread_Mutex &&) = delete;
   void operator= (const ACE_Thread_Mutex &) = delete;
   ACE_Thread_Mutex (const ACE_Thread_Mutex &) = delete;
   ACE_Thread_Mutex (ACE_TCHAR const *name = nullptr,

@@ -17,6 +17,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Null_Barrier
 {
 public:
+  ACE_Null_Barrier (ACE_Null_Barrier &&) = delete;
+  ACE_Null_Barrier &operator= (ACE_Null_Barrier &&) = delete;
   void operator= (const ACE_Null_Barrier &) = delete;
   ACE_Null_Barrier (const ACE_Null_Barrier &) = delete;
   /// Initialize the barrier to synchronize <count> threads.

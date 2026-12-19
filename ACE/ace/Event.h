@@ -33,6 +33,8 @@ template <class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Event_T : public ACE_Event_Base
 {
 public:
+  ACE_Event_T (ACE_Event_T &&) = delete;
+  ACE_Event_T &operator= (ACE_Event_T &&) = delete;
   ACE_Event_T (const ACE_Event_T<TIME_POLICY>& event) = delete;
   const ACE_Event_T &operator= (const ACE_Event_T<TIME_POLICY> &rhs) = delete;
   /// Constructor that creates event.

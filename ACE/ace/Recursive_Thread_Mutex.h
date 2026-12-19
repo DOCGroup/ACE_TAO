@@ -32,6 +32,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Recursive_Thread_Mutex
 {
 public:
+  ACE_Recursive_Thread_Mutex (ACE_Recursive_Thread_Mutex &&) = delete;
+  ACE_Recursive_Thread_Mutex &operator= (ACE_Recursive_Thread_Mutex &&) = delete;
   void operator= (const ACE_Recursive_Thread_Mutex &) = delete;
   ACE_Recursive_Thread_Mutex (const ACE_Recursive_Thread_Mutex &) = delete;
   /// Initialize a recursive mutex.

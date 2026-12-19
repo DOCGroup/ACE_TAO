@@ -40,6 +40,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Name_Proxy : public ACE_Event_Handler
 {
 public:
+  ACE_Name_Proxy (ACE_Name_Proxy &&) = delete;
+  ACE_Name_Proxy &operator= (ACE_Name_Proxy &&) = delete;
   ACE_Name_Proxy (const ACE_Name_Proxy &) = delete;
   ACE_Name_Proxy &operator= (const ACE_Name_Proxy &) = delete;
   ACE_Name_Proxy ();
