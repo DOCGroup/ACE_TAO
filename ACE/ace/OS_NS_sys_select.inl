@@ -1,3 +1,4 @@
+#include <memory>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_macros.h"
 #include "ace/Time_Value.h"
@@ -23,7 +24,11 @@ ACE_OS::select (int width,
       timep = std::addressof (copy);
     }
 #else
-  timeval const *timep = (timeout == 0 ? (timeval const *)0 : *timeout);
+  timeval const *timep = nullptr;
+  if (timeout != nullptr)
+    {
+      timep = *timeout;
+    }
 #endif /* ACE_HAS_NONCONST_SELECT_TIMEVAL */
 #if defined (ACE_LACKS_SELECT)
   ACE_UNUSED_ARG (width);

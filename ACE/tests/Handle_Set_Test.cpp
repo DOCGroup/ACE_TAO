@@ -16,6 +16,8 @@
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
 #include "ace/ACE.h"
+#include "ace/INET_Addr.h"
+#include "ace/SOCK_Dgram.h"
 #include "ace/Containers.h"
 
 #include <algorithm>
@@ -466,6 +468,34 @@ test_checked_operations ()
 }
 
 static void
+test_select_timeout ()
+{
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  ACE_TEST_ASSERT (socket.open (address) == 0);
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_Handle_Set original;
+  ACE_TEST_ASSERT (original.set_bit_checked (handle) == 0);
+
+  ACE_Handle_Set read_set (*original.fdset ());
+  fd_set *native = read_set;
+  ACE_TEST_ASSERT (native != nullptr && native == read_set.fdset ());
+  ACE_TEST_ASSERT (read_set.num_set () == 1 && read_set.is_set (handle));
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), read_set,
+                                &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (!read_set.is_set (handle) && read_set.num_set () == 0);
+  ACE_TEST_ASSERT (read_set.select_width () == 0 && read_set.fdset () == nullptr);
+
+  ACE_Handle_Set except_set (original);
+  read_set = original;
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), &read_set, nullptr,
+                                &except_set, &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && read_set.select_width () == 0);
+  ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
+  ACE_TEST_ASSERT (socket.close () == 0);
+}
+
+static void
 test_duplicates (size_t count)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -646,6 +676,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   test_partial_sync ();
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   test_checked_operations ();
+  test_select_timeout ();
 
   int const count = argc > 1
     ? ACE_OS::atoi (argv[1])

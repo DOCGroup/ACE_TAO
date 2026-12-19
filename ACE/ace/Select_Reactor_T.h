@@ -719,7 +719,12 @@ protected:
 
   /// This flag is used to keep track of whether we are actively handling
   /// events or not.
-  sig_atomic_t deactivated_ {};
+  sig_atomic_t deactivated_;
+
+private:
+  int move_handle (ACE_HANDLE handle,
+                   ACE_Select_Reactor_Handle_Set &source,
+                   ACE_Select_Reactor_Handle_Set &destination);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

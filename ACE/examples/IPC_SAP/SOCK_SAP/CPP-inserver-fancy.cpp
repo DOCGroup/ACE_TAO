@@ -12,8 +12,8 @@
 #include "ace/Singleton.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_sys_select.h"
 #include "ace/Handle_Set.h"
+#include "ace/OS_NS_sys_select.h"
 
 #include "CPP-inserver-fancy.h"
 
@@ -545,22 +545,24 @@ Handler_Factory::handle_events ()
       return -1;
     }
 
+  ACE_HANDLE const twoway_handle = this->twoway_acceptor_.get_handle ();
+  ACE_HANDLE const oneway_handle = this->oneway_acceptor_.get_handle ();
   ACE_Handle_Set handles;
-  handles.set_bit (this->twoway_acceptor_.get_handle ());
-  handles.set_bit (this->oneway_acceptor_.get_handle ());
+  if (handles.set_bit_checked (twoway_handle) == -1
+      || handles.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), -1);
+    }
 
   // Performs the iterative server activities.
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
-      int const result = ACE_OS::select (temp.select_width (),
-                                         temp,
-                                         nullptr,
-                                         nullptr,
-                                         timeout);
+      int const select_width = handles.select_width ();
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -574,13 +576,13 @@ Handler_Factory::handle_events ()
         }
       else
         {
-          if (temp.is_set (this->twoway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               this->create_handler (this->twoway_acceptor_,
                                     &Handler_Factory::make_twoway_handler,
                                     "twoway");
             }
-          if (temp.is_set (this->oneway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               this->create_handler (this->oneway_acceptor_,
                                     &Handler_Factory::make_oneway_handler,

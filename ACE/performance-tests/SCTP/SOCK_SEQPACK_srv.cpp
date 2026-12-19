@@ -302,10 +302,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // a file decriptor set
   ACE_Handle_Set handle_set;
   // add the acceptor socket to the file descriptor set.
-  handle_set.set_bit(acceptor_socket.get_handle());
+  ACE_HANDLE const acceptor_handle = acceptor_socket.get_handle ();
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   for (;;){
-    ACE_Time_Value timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there
@@ -313,11 +317,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int const result = ACE_OS::select((int) (acceptor_socket.get_handle()) +1,
-                                      (fd_set *) temp,
-                                      nullptr,
-                                      nullptr,
-                                      timeout);
+    int const select_width = temp.select_width ();
+    int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.
     if (result == -1)
@@ -330,7 +331,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                   ACE_TEXT ("(%P|%t) select timed out\n")));
     }
     else { // case where a file descriptor was actually set
-      if (!(temp.is_set(acceptor_socket.get_handle()))){
+      if (temp.is_set_checked (acceptor_socket.get_handle ()) != 1){
         // CANNOT BE REACHED
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),
